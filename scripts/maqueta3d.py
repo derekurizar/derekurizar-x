@@ -1478,7 +1478,7 @@ def gates_comunes(m, R, avisos):
     # si hay marcas, y las que declaran las fichas de sus piezas (`capas`, siempre; o un parámetro con `capa`, si la pieza lo
     # trae o tiene defecto): el pie nombra la fuente de cada una (las claves del set: fuente.json → pie_claves; un esquema
     # no tiene geodatos)
-    usadas = capas_usadas(m["mundo"], R["mundo"]["escala"], bool(R["marcas"]))
+    usadas = capas_usadas(m["mundo"], R["mundo"]["escala"], bool(R["marcas"]), m.get("eventos") or ())
     for capa in sorted(usadas):
         clave = R["_pie_claves"].get(capa)
         if clave and clave.lower() not in str(C.get("pie") or "").lower():
@@ -1898,7 +1898,7 @@ def protocolo_ms(dur_s, factor=1):
     return int(round(base * factor))
 
 
-def capas_usadas(mundo, escala, hay_marcas):
+def capas_usadas(mundo, escala, hay_marcas, eventos=()):
     """Las capas de geodatos que un mundo usa: las de su escala, los lugares si hay marcas y las de las fichas de sus piezas
     (`capas`, o un parámetro con `capa` que la pieza trae o tiene por defecto). De aquí salen el gate M3D7 y el pie."""
     usadas = set((ficha(escala, "mundo") or {}).get("capas") or []) | ({"lugares"} if hay_marcas else set())
@@ -1907,6 +1907,14 @@ def capas_usadas(mundo, escala, hay_marcas):
         usadas.update(fp.get("capas") or [])
         for nombre, d in (fp.get("parametros") or {}).items():
             if d.get("capa") and (mp.get(nombre) if mp.get(nombre) is not None else d.get("defecto")):
+                usadas.add(d["capa"])
+    # un EVENTO también puede dibujar una capa de geodatos (llover sobre unos `departamentos` usa `divisiones`): el pie
+    # tiene que nombrar su fuente igual que si la usara una pieza (M3D7)
+    for ev in eventos or ():
+        fe = ficha((ev or {}).get("tipo"), "evento") or {}
+        usadas.update(fe.get("capas") or [])
+        for nombre, d in (fe.get("parametros") or {}).items():
+            if d.get("capa") and (ev.get(nombre) if ev.get(nombre) is not None else d.get("defecto")):
                 usadas.add(d["capa"])
     return usadas
 

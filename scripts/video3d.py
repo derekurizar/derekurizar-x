@@ -1456,9 +1456,10 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
     # el pie nombra SOLO las fuentes de lo que el video dibuja (m256): por set, las capas de todos sus mundos
     hay_marcas = any(e.get("marcas") for e in escenas_de(g))
     por_set = {}
-    for v in MUNDOS.values():
+    for k_m, v in MUNDOS.items():
         if (v.get("escala") or "pais") != "esquema" and v.get("set"):
-            por_set.setdefault(v["set"], set()).update(M3.capas_usadas(v, v.get("escala") or "pais", hay_marcas))
+            ev_m = [ev for e_ in escenas_de(g) if mundo_de_escena(g, e_) == k_m for ev in e_.get("eventos") or []]   # un evento también usa capas (llover)
+            por_set.setdefault(v["set"], set()).update(M3.capas_usadas(v, v.get("escala") or "pais", hay_marcas, ev_m))
             por_set[v["set"]].update(p_.get("tipo") for p_ in v.get("piezas") or [])   # una pieza que se llama como su capa (frontera, fallas…)
     pies = list(dict.fromkeys(p for p in (pie_de_capas(s_, u) for s_, u in por_set.items()) if p))
     if len(" · ".join(pies)) > 132:
