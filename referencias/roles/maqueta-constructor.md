@@ -24,6 +24,27 @@ escribes una pieza del motor.
    usarlo (su ejemplo con los valores del brief).
 3. Lee **dos módulos parecidos** del catálogo (el `modulo` de su entrada: un evento si escribes un evento, una pieza si
    escribes una pieza) y sus fichas. No leas `motor.js` entero: lo que te da el núcleo está en `ctx` (el contrato lo lista).
+4. Si va sobre un lugar real de la capital (escala `ciudad`), el set se elige por lo que cubre (`maqueta3d.py sets`):
+   `capital` = el centro (zonas 1–5, 8–11 y 13: El Trébol, la Reforma, el Incienso) y es el de siempre; `capital-norte` = el
+   norte y los barrancos del río Las Vacas (zonas 1, 2, 5, 6 y 17: el puente Belice, la CA-9 Norte como arteria
+   `atlantico`), para lo que queda al este de lon −90.49. Un mundo usa UN set (sus metros locales no son los mismos). Un
+   puente real que la fuente marca ya lo tienden `calles` y `carretera` (el tablero, m503): no escribas otro encima.
+
+## Modificar un módulo que ya existe (`modificar: true`, m499)
+
+Cuando el brief pide cambiar **cómo se ve** un tipo del catálogo (un techo, un material, una pose, un lugar que
+publica) y no un parámetro: edita ese módulo, no escribas otro. Hay videos entregados que lo usan, así que:
+
+- **No rompas su ficha:** ningún parámetro cambia de nombre, de tipo ni de defecto; lo nuevo entra como un parámetro
+  opcional cuyo defecto deja la pieza como estaba, salvo que el brief pida cambiar el aspecto de siempre.
+- **No rompas lo que publica:** `_lugares`, `_caminos`, `_alturas`, `_cosas` y lo de `MAQ.<TIPO>` siguen ahí con sus
+  nombres (otros módulos los leen); puedes sumar, no quitar.
+- Pasa `maqueta_modulo.py check` de ese tipo **y de los eventos que corren sobre él** (los que lo nombran en `piezas` o
+  `usa` de su ficha), mira las hojas y vuelve a registrar.
+
+Si dos briefs de la misma tanda piden el mismo objeto, te llegan juntos: un solo módulo con parámetros para lo que
+cambia de un uso a otro (m532). Un evento que corre sobre una pieza de la misma tanda te llega con esa pieza ya
+registrada: pruébalo con ella y lee su estado publicado (`MAQ.<PIEZA>`, `ctx.fase`), sin copiar sus cuentas (m478).
 
 ## Qué escribes
 

@@ -111,7 +111,10 @@ Escribe `<TRABAJO>/direccion.json`:
   escena de cierre: la última oración de la voz, tras la frase final («Sígueme: en la segunda parte, …»).
 - **Briefs** (lo que no está en el catálogo), ≤ 3:
   `{"id": "b1", "tipo_sugerido": "…", "clase": "pieza|evento|objeto", "escala": "…", "que_se_ve": "…", "parametros": "…", "frase": "la oración literal"}`.
-  El constructor lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya existía.
+  El constructor lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya existía. **Dos briefs del
+  mismo objeto son uno** (m532: tres constructores hicieron tres copias de la misma ladera): si dos mundos necesitan
+  la misma cosa, un solo brief con sus dos usos. Un brief de `evento` que corre sobre una pieza de otro brief lo dice
+  (`sobre: "b1"`): el Workflow construye la pieza primero (m478).
 
 ## Modo GANCHOS
 
@@ -151,8 +154,16 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
 
 - **Corrección**: aplica las faltas del crítico que bloquean (los arreglos probados, tal cual), sin tocar el gancho que
   eligió el usuario, y deja `guion --check` en 0.
+- **Corrección antes de la voz** (el usuario ya eligió el cierre): pon el cierre elegido tal cual en la escena de cierre
+  (`guion.cierre_elegido = {id, por: "usuario"}`), aplica las mejoras que aprobó (no están probadas: pruébalas tú con el
+  gate; la que lo rompa queda fuera, en `fallas[]` como «SIN APLICAR: …») y sus correcciones de texto (narración, escena
+  y anclas a la vez). **Rehaz los captions desde el guion final**: terminan con el cierre elegido, cada número con su
+  cifra y su alcance, una cifra de otro año con su año o en pasado (m495, m488). No corras `tiempos`: aún no hay voz. Lo
+  que pida cambiar una pieza va en `briefs[]` (`modificar: true` si es un módulo que ya existe).
 - **Cierres**: `<TRABAJO>/cierres.json` = `{"candidatos": [5 × {id, forma, texto, final, por_que}]}`: c1 = el cierre del
-  guion tal cual; los otros, formas distintas de `referencias/cierres.md` (consecuencia, legado, pregunta…). Prueba cada
+  guion tal cual; los otros, formas distintas de `referencias/cierres.md` (consecuencia, legado, pregunta…). **Ningún
+  cierre declara lo que no se verificó** (m506: un candidato decía «lo que abrió el cráter sigue en disputa»): el gate
+  lo rechaza (H37) en la copia. Prueba cada
   uno **puesto en una copia** con `base/` y **todos** los `<TRABAJO>/*.json` (sin los `verificacion_*.json`, C3D15 falla
   en la copia; m364): `rm -rf /tmp/v3d-cierre && mkdir -p /tmp/v3d-cierre && cp -R <TRABAJO>/base <TRABAJO>/*.json
   /tmp/v3d-cierre/`, cambia la escena de cierre de la copia y corre
@@ -169,6 +180,18 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
 - **Lo dibujado también se afirma**: un trazo, un extremo, una dirección, un alcance o una cantidad de cosas que se
   mueven se dibujan solo si un hecho verificado los sostiene; lo demás va a `no_afirmar`. **Lo que se mueve no inventa
   datos**: un tráfico o una multitud ilustran; si un número se lee en pantalla, pasa por una cifra verificada (C3D5).
+- **Lo que no se verificó no se dice** (usuario, 2026-11-21; H37 en `guion --check`, m504): ni «no se sabe», ni «nunca
+  se publicó», ni «sigue en disputa», en la voz, la pantalla, el `final` o los captions. Cada escena que afirma algo
+  sin número lleva `hechos: [ids]` de los `verificacion_*.json`; un id sin verificar falla. Una cifra en disputa solo
+  sale con `disputa: true`, su `fuente` en pantalla y «según …» en la voz (C3D4, m524).
+- **Con una frase de víctimas, nadie se acerca al peligro** (m520): ningún actor camina hacia el hueco, el borde o el
+  agua mientras la voz cuenta muertos; lo que se mueve va lejos.
+- **La cámara nunca termina en el borde del mundo** (m519): ninguna clave deja ver el fin del suelo ni vacío bajo el
+  horizonte; el último cuadro de cada tramo se mira en el storyboard (aviso M3D21).
+- **Quién se ve** (usuario, 2026-11-27; m491): si la voz habla de mujeres, las figuras que las representan son el
+  objeto `mujer`, no `persona` (aviso 3C13).
+- **Un mundo solo lleva claves del catálogo** (m535): lo que quieras anotar va en `mundos.<id>.notas` (texto libre);
+  cualquier otra clave suelta falla en `guion --check`.
 - **Un esquema no se lee como lugar real**: sin nombres reales en sus lugares, con su aviso.
 - Ninguna cifra ni texto dentro del 3D: van en la capa. Personas: muñecos sin rostro.
 

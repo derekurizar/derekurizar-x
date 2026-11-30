@@ -50,8 +50,13 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
 6. **El gancho** (`veredicto: "elegir_gancho"`): muéstrale las hojas de `<TRABAJO>/ganchos/<id>/` y la voz de cada uno
    (y la recomendación del crítico); reanuda con `args.gancho`. Si elige una familia marcada «NO REPETIR» (G3D2), díselo.
    `args.auto` deja la recomendación del crítico (solo si el usuario lo pide).
-7. **El cierre** (`veredicto: "elegir_cierre"`, `cierres`): el usuario elige uno de los 5 o dicta el suyo; ponlo en la
-   escena de cierre de `guion.json` y vuelve a correr `video3d.py guion <TRABAJO> --check` y `storyboard`. Con
+7. **El cierre** (`veredicto: "elegir_cierre"`, `cierres`, `mejoras`): el usuario elige uno de los 5 o dicta el suyo, y
+   dice cuáles de las `mejoras` sin probar del crítico quiere y qué cambiaría del texto. Reanuda con `resumeFromRunId`
+   y `args.cierre` (el id `c1`…`c5` o el texto dictado), `args.mejoras_aprobadas` (`true` o sus números: 1 = la
+   primera) y `args.correcciones_texto`, **repitiendo los demás args tal cual** (lo anterior sale de la caché): el
+   director pone el cierre, aplica las mejoras, rehace el caption desde el cierre elegido y deja `guion --check` y el
+   storyboard → `listo_para_voz` (con `sin_aplicar[]` para el reporte). Nada de eso se hace ya a mano ni con agentes
+   sueltos; un ajuste suelto posterior va con `video3d.py aplicar` (también `--elemento caption`, `--agregar`, `--voz`). Con
    `veredicto: "corregir"`, decide con el usuario las `faltas_pendientes` (si las aprueba, reanuda con
    `args.correcciones_aprobadas` y el Workflow sigue a los cierres, m363); con `"construir"` (el guion solo falla por M3D que
    arregla una pieza), lanza al constructor con los `briefs` y reanuda con `args.pistas` (m369); con `"no_es_3d"`, propón el flujo de la `nota`;

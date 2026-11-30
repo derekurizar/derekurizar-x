@@ -5159,7 +5159,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Con veredicto pasa, las mejoras NO probadas del crítico (texto de la escena 6, subtítulo) no tienen camino en el Workflow antes de la voz: se aplicaron lanzando al video3d-director suelto.",
       "propuesta": "args.mejoras_aprobadas (ids o texto) que, al reanudar tras elegir_cierre, haga una pasada de MODO CORRECCIÓN del director con guion --check y storyboard.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m470",
@@ -5247,7 +5247,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "El crítico aprobó el guion pero dejó mejoras sin probar (cámara del valle, «donde vivimos», 2012 repetido) y el usuario pidió corregir antes de grabar: no hay camino para aplicarlas antes de la voz (correcciones_aprobadas solo corre si la crítica no pasa, y retoque_visual exige tiempos con la voz real). Se grabó primero y se corrigió con retoque_visual.",
       "propuesta": "Que args.correcciones_aprobadas también aplique las mejoras no probadas cuando la crítica pasa, o que retoque_visual sin audio use los tiempos estimados (tiempos --estimado) en vez de exigir la voz.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m478",
@@ -5258,7 +5258,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Los briefs b1 (pieza cortecorteza) y b2 (evento focos que corre sobre ella) se construyeron en paralelo: focos se probó con las medidas de subduccion y hubo que rehacerlo (b3) cuando cortecorteza ya existía.",
       "propuesta": "Si un brief de evento nombra una pieza de otro brief de la misma tanda, construir la pieza primero y el evento después (orden por dependencia).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m479",
@@ -5324,7 +5324,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Con correcciones_aprobadas el director devolvió faltan_datos por un cartel final que ya estaba corregido (no faltaba ninguna cifra); hubo que reanudar a mano",
       "propuesta": "Antes de devolver faltan_datos, comprobar que `faltan` nombre cifras ausentes de base/datos.json; si es otra cosa (texto ya aplicado), seguir a los cierres",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m485",
@@ -5390,7 +5390,7 @@
       "archivo": "sesiones/video3d-chixoy-hasta-tu-casa/guion.json",
       "problema": "C3D7: unos 6 s sin nada nuevo en el 3D al final del pago (escena 12); la mejora del crítico (apagar las luces de Alta Verapaz con el embalse encendido) no se aplicó.",
       "propuesta": "Que el Workflow aplique las mejoras C3D7 probadas antes de devolver los cierres, o un evento `apagar` sobre las luces de un departamento en el catálogo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m491",
@@ -5456,7 +5456,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Tras elegir_cierre y las mejoras aprobadas, la sesión tuvo que lanzar a mano al director y al constructor (no hay reanudación del Workflow para aplicar cierre + mejoras sin probar).",
       "propuesta": "Un `args.cierre` + `args.mejoras_aprobadas` que aplique el cierre, mande los briefs al constructor una vez y corra storyboard.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m497",
@@ -5478,7 +5478,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Aplicar las mejoras del crítico antes de grabar obliga a usar desde: retoque_visual, que exige `tiempos` con la voz real. Sin audio/palabras_N.json falla tras 2 reparaciones, aunque guion --check ya estaba en 0 y los cambios quedaron aplicados.",
       "propuesta": "Sin audio/ en el TRABAJO, el retoque se cierra con guion --check y storyboard (sin tiempos), o se suma un modo desde: 'mejoras' para la etapa previa a la voz.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m499",
@@ -5489,7 +5489,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "La mejora del techo de lámina (cambio de una pieza, no del guion) no llegó al constructor en el retoque. Hubo que lanzar un maqueta-constructor a mano.",
       "propuesta": "En el retoque, una mejora que nombra una pieza o un lugar publicado por una pieza pasa al constructor como brief, como ya ocurre en la fase de guion.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m500",
@@ -5555,7 +5555,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Con la crítica en «pasa» no hay forma de pedir correcciones de texto que la sesión o el usuario ven después (correcciones_aprobadas solo corre si el veredicto es corregir); hubo que lanzar al director suelto.",
       "propuesta": "args.correcciones_texto: el director las aplica en una pasada (con guion --check y storyboard) aunque la crítica haya pasado, antes de los cierres.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m506",
@@ -5852,7 +5852,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Dos constructores en paralelo hicieron dos piezas de la misma ladera (faldalago y faldalodo) y luego una tercera copia (faldacanton)",
       "propuesta": "Antes de lanzar constructores en paralelo, agrupar los briefs que tocan el mismo objeto en un solo constructor; fundir faldacanton en faldalago",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m533",
@@ -5918,7 +5918,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Las pruebas de estilo se dibujaron antes de que el constructor hiciera la pieza geotermica: el sustituto (acuiferocorte, receta campo) salió como una ciudad de edificios y no servía para comparar.",
       "propuesta": "Dibujar las pruebas de estilo (elegir_estilo) después del paso Constructor, con las piezas construidas; o rehacer los cuadros de estilos/ con el ejemplo del brief cuando la pieza era PENDIENTE.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m539",

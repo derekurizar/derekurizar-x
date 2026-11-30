@@ -119,6 +119,7 @@ Desde el 2026-11-15 la dirección, los ganchos, el guion y el `maqueta.json` no 
 | Guion | el director | narración, `direccion.json` final, `guion.json`, `guion --check` en 0, `storyboard`; un brief nuevo va al constructor UNA vez |
 | Crítica | `video-critico` en «Modo 3D» (≤ 2 pasadas; el director corrige) | `critica.json` |
 | Cierres | el director | `cierres.json` (5, cada uno probado en una copia con `guion --check`); **el usuario elige** (`elegir_cierre`) |
+| Antes de la voz | el director (y el constructor, una vez, si una mejora pide una pieza) | solo al reanudar con `args.cierre`, `args.mejoras_aprobadas` o `args.correcciones_texto`: el cierre elegido en el guion, las mejoras aprobadas, el caption rehecho desde ese cierre, `guion --check` y `storyboard` → `listo_para_voz` |
 
 Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
 
@@ -131,6 +132,16 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
 - `corregir` tras la crítica (m363): el usuario revisa `faltas_pendientes`; si las aprueba, `args.correcciones_aprobadas`
   (`true`, o el texto de lo que aprobó) hace que el director las aplique en una pasada y el Workflow sigue a las mejoras
   probadas y a los 5 cierres, sin otra crítica.
+- `elegir_cierre` (ola I: m469, m477, m496, m498, m505): `args.cierre` = el id (`c1`…`c5`) o el texto que dicte el
+  usuario; `args.mejoras_aprobadas` = `true` o los números de las `mejoras` sin probar que aprobó; `args.correcciones_texto`
+  = lo que quiera cambiar del texto. Con los demás args repetidos tal cual, todo lo anterior sale de la caché y corre
+  solo la fase «Antes de la voz», que devuelve `listo_para_voz` con `corregidas[]` y `sin_aplicar[]`.
+- **Briefs** (m478, m532, m499): los que piden el mismo objeto (`tipo_sugerido`) van a un solo constructor; las piezas y
+  los objetos se construyen antes que los eventos, que reciben lo ya registrado; un brief con `modificar: true` cambia
+  un módulo que ya existe. Con el estilo en duda, los cuadros de `estilos/` se rehacen con las piezas ya construidas
+  antes de preguntar (m538).
+- **Retoque visual sin voz** (m498): `desde: "retoque_visual"` corre `tiempos` solo si ya hay audio; antes de la voz
+  cierra con `guion --check` y el storyboard.
 
 El vocabulario (qué se puede dibujar) **no se lista en ningún workflow ni guía**: todos leen el catálogo
 (`maqueta3d.py catalogo --para sesion|realizador|critico [--escala E]`), que escribe solo `maqueta3d.py catalogo
@@ -312,11 +323,22 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
 
 - **Con voz real** (`tiempos.json` con `real: true`) corre `guion --check` y luego `tiempos`; las fallas M3D de `guion
   --check` (medidas con los tiempos estimados) no deshacen: decide `tiempos`, con los segundos reales (m348). Antes de la
-  voz (el `tiempos.json` estimado que deja el storyboard) solo corre `guion --check` (m326).
+  voz (el `tiempos.json` estimado que deja `guion --check`) solo corre `guion --check` (m326).
+- **`guion --check` no pisa la voz** (m487): con `tiempos.json` real y la misma voz en cada escena, rehace la maqueta
+  con los segundos reales; si la voz cambió, vuelve a los estimados y dice qué escenas regrabar.
 - **Dos elementos en un ajuste:** `--set ELEMENTO@CLAVE=VALOR` toca otro elemento de la misma escena en el mismo ajuste
   (`--elemento camara:1 --set azimut=-20 --set camara:2@azimut=-10`): dos claves de cámara que solo pasan juntas (m348).
 - **`--sugerir`:** si el ajuste de una clave de cámara falla, prueba esa clave con otros azimuts (±60°) y elevaciones
-  (±25°) y dice qué rango pasa M3D4–M3D6 (m381); son ≈ 24 corridas de los gates.
+  (±25°) y dice qué rango pasa M3D4–M3D6 (m381; ≈ 24 corridas de los gates). Con una marca prueba su `alto` (20–300 px)
+  y, si ninguno pasa, su ventana (`dura`), en 9:16 y 4:5 (m471). `tiempos` y `guion --check` avisan además de la `dura`
+  que cabe entre dos cifras seguidas y del titular que queda justo, con el comando listo (m485, m508).
+- **`--sugerir bucle`** (sin `--elemento`): pone el encuadre de la primera clave del gancho en la última del cierre y lo
+  deja solo si pasa los gates (C3D10, m460).
+- **`--agregar CLASE`** (`marcas`, `cifras`, `anotaciones`, `eventos`, `camara`): crea un elemento nuevo en la escena con
+  sus `--set`; mismo rastro (`antes: null`) y mismo deshacer (m514).
+- **`--elemento caption --set tiktok="…"`:** corrige el texto de publicación sin tocar los tiempos (m467).
+- **`--voz N --cambia "frase" --por-texto "frase"`:** para una retoma que pide otra frase (V23): cambia el texto de la
+  escena, la narración y toda ancla que la cite; corre `guion --check` y deja dicho qué regrabar (`voz --sueltas N`) (m531).
 
 ## Concordancia: gates C3D (`video3d.py guion --check`)
 
@@ -325,21 +347,21 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
 | C3D1 | Un estilo con su razón (y nadie más declara estilo), la idea visual, el protagonista, 4 escenas o más (tope: ≈ una cada 7 s del objetivo, y nunca menos de 9), gancho primero y cierre al final |
 | C3D2 | Cada `dice` y `hasta_dice` es una frase que la voz de esa escena dice |
 | C3D3 | Cada lugar que la voz nombra tiene su marca (en esa escena o viva de antes) o es adonde mira la cámara; las marcas y la cámara usan lugares que existen (del set, de la receta, de `mundo.lugares` o publicados por una pieza: `<pieza>.<lugar>`) |
-| C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente; aviso si la voz la atribuye o repite una fórmula de atribución |
-| C3D5 | Cada número que se lee en pantalla tiene respaldo (como V2 para la voz), también cada año del contador de un `correranios` |
+| C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente; aviso si la voz la atribuye o repite una fórmula de atribución. Una cifra **en disputa** (dos fuentes que no coinciden; `datos --sumar` la trae marcada) solo sale con `disputa: true`, su `fuente` en pantalla y atribuida en la voz (m524) |
+| C3D5 | Cada número que se lee en pantalla tiene respaldo (como V2 para la voz), también cada año del contador de un `correranios`; el número de una dirección («zona 6», «12 calle») no cuenta (m509) |
 | C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular; `portada_t` válido y aviso si la portada muestra el evento a medias |
 | C3D7 | Ritmo: aviso a los 6 s sin nada nuevo en pantalla; falla a los 9 s |
 | C3D8 | El cierre: frase final corta, sin anunciar el final, sin «sígueme» ni fuentes en la voz, ≤ 160 caracteres |
 | C3D9 | Duración estimada dentro del objetivo ±20 %; aviso si un video de más de 60 s no trae ningún `sfx` (m403, m413) |
-| C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle) |
-| C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido` u `oscuro`, y todo mundo se usa |
+| C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle), con el comando que lo prueba (`aplicar --sugerir bucle`) |
+| C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido` u `oscuro`, y todo mundo se usa; un mundo solo lleva claves del catálogo (las notas del director, en `notas`; m535) |
 | C3D13 | No se vuelve a un mundo a mitad del video (solo el cierre puede volver al del gancho) |
 | C3D14 | **La ficha de escena:** cada mundo de cerca (`esquema`, `ciudad`) trae `escena: {que_pasa, quien, con_que, se_mueve, sostiene[]}`: lo que ocurre ahí en la realidad, quién lo hace, con qué y qué se mueve en pantalla |
 | C3D15 | **Realidad:** cada entrada de `escena.sostiene` es `{que, hecho: <id verificado>}` o `{que, generico: true}`; si todo es genérico, `escena.ilustrativa` dice por qué (un mecanismo, un lugar cualquiera) |
 | C3D16 | **Se explica:** al entrar a un mundo de cerca, un titular o una marca dice dónde estamos en los primeros 3 s |
 | C3D17 | **Gente:** si `escena.quien` nombra personas, en la escena hay ≥ 2 haciendo algo (objetos con `gente`, piezas con `personas`) |
 | C3D18 | **Un objeto, un papel:** el mismo objeto no se rotula como dos cosas distintas (la casa no es beneficio, bodega y tostador) |
-| C3D19 | **La hora:** `mundos.<id>.hora` (`amanecer`, `dia`, `atardecer`, `noche`) distinta del día lleva `hora_razon`; un salto de hora entre escenas de cerca seguidas entra con `oscuro` o lleva `salto_hora` (la frase de la voz) |
+| C3D19 | **La hora:** `mundos.<id>.hora` (`amanecer`, `dia`, `atardecer`, `noche`) distinta del día lleva `hora_razon`; un salto de hora entre escenas de cerca seguidas entra con `oscuro`, con `fundido` si el mundo es además otro lugar (otra escala, set o receta; m476), o lleva `salto_hora` (la frase de la voz) |
 | C3D11 | Un pin cuyo texto dice una distancia («A 25 km») declara `separada_de` con la pieza de la que está a esa distancia: M3D11 mide que en pantalla no queden pegados |
 
 Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura, separación, en 9:16 y 4:5) los corre
@@ -367,6 +389,15 @@ Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura,
   cola, cómo cruza una autopista), no para afirmar geografía: lleva «Esquema» en el aviso y sus lugares y marcas usan
   nombres genéricos (centro, plaza, entrada), nunca el de un lugar real (M3D12). Si la historia pasa en un lugar real, el
   mundo es `ciudad` (un set con sus calles y edificios de OpenStreetMap, que el pie nombra) o `pais`.
+- **Lo que no se verificó no se dice** (usuario, 2026-11-21; H37 también en 3D desde el 2026-11-30, m504): ni la voz,
+  ni la pantalla, ni el `final`, ni los cierres candidatos, ni los captions declaran un hueco («no se sabe», «nunca se
+  publicó») ni una disputa («la causa sigue en disputa»). Una disputa solo se cuenta si es un hecho verificado como tal
+  (`en_disputa` con ≥ 2 fuentes) que la escena ancla. Cada escena que afirma algo sin número lleva `hechos: [ids]` de
+  los `verificacion_*.json` (o el guion, `hechos_voz`): el gate rechaza un id sin verificar y `entregar` los lleva a
+  `fuentes.md`.
+- **El caption es parte de la pieza:** cada número suyo sale de una cifra verificada, una cifra de otro periodo no va en
+  presente sin su año y el texto sale del cierre elegido (m488, m495). Los gates de la ola I son FALLA en los TRABAJOS
+  preparados desde el 2026-11-30 y aviso en los anteriores.
 - Ninguna cifra ni texto dentro del 3D: van en la capa, donde los gates los revisan.
 - Personas: muñecos sin rostro; nunca el parecido de una persona real.
 
@@ -429,7 +460,10 @@ de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
   cuando la forma o la luz lo valgan, no por costumbre. La primera vez, Cycles compila sus kernels (≈ 3.5 min).
 - Un cuadro suelto de three.js: segundos (por eso los ganchos y el storyboard se ven antes de la voz).
 - **Límite del render:** 600 s + 40 s por segundo de video (un render 3D va a ≈ 2–4× la duración); si lo pasa se detiene con
-  todos sus procesos y dice dónde está el registro. `MAQUETA_RENDER_LIMITE_S=<segundos>` lo sube en una máquina lenta.
+  todos sus procesos y dice dónde está el registro. `MAQUETA_RENDER_LIMITE_S=<segundos>` lo sube en una máquina lenta. El tiempo que
+  HyperFrames espera a cada captura (`--protocol-timeout`) crece con la duración (300 s + 10 s por segundo de video); si
+  una captura lo pasa (`CAPTURE_PROTOCOL_TIMEOUT`), el render se reintenta una vez con el doble (m468, m492;
+  `MAQUETA_PROTOCOLO_MS=<milisegundos>` lo fija a mano).
 - **Vigía del render (m370):** desde que arranca el navegador, si en 90 s no sale un cuadro nuevo (el progreso
   `@hf-progress` de HyperFrames), el render se da por colgado, se detiene y se reintenta UNA vez antes de fallar (el
   tramo garita-2 del trébol esperó 1261 s sin capturar nada; al reintentar, 27 s). `MAQUETA_VIGIA_S=<segundos>` lo cambia
