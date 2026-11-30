@@ -31,18 +31,22 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 #progreso i { flex: 1; height: 6px; background: color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 3px; overflow: hidden; }
 #progreso i b { display: block; height: 100%; width: 0; background: var(--ink); }
 /* titular: kicker en Mono y el texto como el golpe de arriba (Archivo 900 condensado, mayúsculas), alineado a la izquierda */
-.titulo { position: absolute; top: var(--tit-y); left: var(--izq); width: var(--col); will-change: transform, opacity; }
+/* Pureza y nitidez (ola I, 2026-11-30): nada de `will-change: transform` en lo que se ESCALA al entrar (marcas, cifras,
+   «Sígueme»…). Con él, Chrome dibuja la capa una sola vez, a la escala del primer cuadro en que aparece (0.6), y después
+   la estira: en un video completo las tarjetas salían blandas, y el mismo segundo dibujado directo o tras otros daba otro
+   cuadro (48 dB). Solo `opacity`: cada cuadro se dibuja a su escala. */
+.titulo { position: absolute; top: var(--tit-y); left: var(--izq); width: var(--col); will-change: opacity; }
 .titulo .kicker { font: 600 26px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 85%, transparent); margin-bottom: 14px; }
 .titulo .texto { font: 900 var(--tit-px)/.94 Archivo, sans-serif; font-stretch: 62.5%; text-transform: uppercase; letter-spacing: -.005em;
   text-shadow: 0 2px 22px color-mix(in srgb, var(--sombra) 80%, transparent); text-wrap: balance; }
 /* cifra: el valor en Archivo condensado 900, su rótulo y la fuente */
-.cifra { position: absolute; left: var(--izq); bottom: calc(var(--h) - var(--cifra-fin)); max-width: var(--cifra-ancho); transform-origin: 0 100%; will-change: transform, opacity; }
+.cifra { position: absolute; left: var(--izq); bottom: calc(var(--h) - var(--cifra-fin)); max-width: var(--cifra-ancho); transform-origin: 0 100%; will-change: opacity; }
 .cifra .valor { font: 900 var(--cifra-px)/.84 Archivo, sans-serif; font-stretch: 62.5%; text-transform: uppercase; white-space: nowrap;
   text-shadow: 0 4px 40px color-mix(in srgb, var(--sombra) 85%, transparent); }
 .cifra .rotulo { margin-top: 10px; font: 800 var(--rotulo-px)/1.05 Archivo, sans-serif; letter-spacing: -.01em; text-shadow: 0 2px 16px color-mix(in srgb, var(--sombra) 85%, transparent); }
 .cifra .fuente { margin-top: 10px; font: 600 20px/1.2 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 80%, transparent); }
 /* marca: un punto en el ancla proyectada, la línea y la tarjeta */
-.pin { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform, opacity; opacity: 0; }
+.pin { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: opacity; opacity: 0; }
 .pin .dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tarjeta-bg) 85%, transparent), 0 0 16px color-mix(in srgb, var(--ink) 55%, transparent); }
 .pin .stem { position: absolute; left: -1.5px; bottom: 0; width: 3px; height: var(--alto, 110px); background: color-mix(in srgb, var(--ink) 82%, transparent); }
@@ -70,7 +74,7 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
   color: color-mix(in srgb, var(--ink) 80%, transparent); }
 /* «Sígueme» a mitad del video: el botón propio, sin cuenta (en crema: el acento es del 3D) */
 .vseguir { position: absolute; top: var(--seguir-y); right: var(--seguir-der); display: flex; align-items: center; gap: 14px; padding: 8px 12px 8px 8px; border-radius: 40px;
-  background: color-mix(in srgb, var(--sombra) 88%, transparent); border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent); opacity: 0; will-change: transform, opacity; }
+  background: color-mix(in srgb, var(--sombra) 88%, transparent); border: 2px solid color-mix(in srgb, var(--ink) 18%, transparent); opacity: 0; will-change: opacity; }
 .vseguir .bt, #cierre .bt { position: relative; overflow: hidden; width: 226px; height: 54px; border-radius: 27px; background: var(--ink); border: 3px solid var(--ink);
   display: flex; align-items: center; justify-content: center; }
 .bt .lbl, .bt .ya { position: absolute; display: flex; align-items: center; gap: 8px; font: 800 28px/1 Archivo, sans-serif; white-space: nowrap; }
@@ -88,7 +92,7 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 #cierre .frase { font: 800 var(--frase-px)/1.04 Archivo, sans-serif; letter-spacing: -.02em; }
 #cierre .frase span { display: inline-block; margin-right: .24em; opacity: .35; }
 #cierre .frase span.ya { opacity: 1; }
-#cierre .sigue { opacity: 0; will-change: transform, opacity; }
+#cierre .sigue { opacity: 0; will-change: opacity; }
 #cierre .sigue .fila { display: flex; align-items: center; gap: 26px; margin-bottom: 10px; }
 #cierre .sigue .t { font: 600 28px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
 #cierre .sigue .c { display: flex; align-items: center; gap: 22px; margin-top: var(--red-gap); }
@@ -110,11 +114,11 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 .anot-sombra { fill: none; stroke: var(--sombra); stroke-width: 7; stroke-linejoin: round; opacity: .55; }
 .anot-etq { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; white-space: nowrap; padding: 9px 16px 8px; border-radius: 999px;
   background: color-mix(in srgb, var(--tarjeta-bg) 88%, transparent); color: var(--tarjeta-ink); border: 1.5px solid color-mix(in srgb, var(--tarjeta-ink) 55%, transparent);
-  font: 800 34px/1 Archivo, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px color-mix(in srgb, var(--sombra) 60%, transparent); will-change: transform, opacity; opacity: 0; }
+  font: 800 34px/1 Archivo, sans-serif; font-variant-numeric: tabular-nums; box-shadow: 0 6px 18px color-mix(in srgb, var(--sombra) 60%, transparent); will-change: opacity; opacity: 0; }
 .anot-etq small { font: 600 20px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; margin-left: 10px; color: color-mix(in srgb, var(--tarjeta-ink) 72%, transparent); }
 .anot-rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font: 800 38px/1 Archivo, sans-serif; font-variant-numeric: tabular-nums; color: var(--ink);
-  text-shadow: 0 2px 14px color-mix(in srgb, var(--sombra) 90%, transparent), 0 0 3px var(--sombra); will-change: transform, opacity; opacity: 0; }
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--sombra) 90%, transparent), 0 0 3px var(--sombra); will-change: opacity; opacity: 0; }
 .anot-reloj { position: absolute; left: 0; top: 0; padding: 12px 18px 10px; border-radius: var(--radio); white-space: nowrap;
   background: color-mix(in srgb, var(--tarjeta-bg) 86%, transparent); border: 1.5px solid color-mix(in srgb, var(--tarjeta-ink) 45%, transparent); color: var(--tarjeta-ink);
-  font: 700 54px/1 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; letter-spacing: .02em; will-change: transform, opacity; opacity: 0; }
+  font: 700 54px/1 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; letter-spacing: .02em; will-change: opacity; opacity: 0; }
 .anot-reloj small { display: block; margin-bottom: 8px; font: 600 20px/1 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--tarjeta-ink) 72%, transparent); }

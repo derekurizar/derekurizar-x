@@ -125,6 +125,12 @@ ok(MOVER.resolver({"actor": "carro", "a": 100}, X, "mover")["s"] == 100.0, "move
 ok(MOVER.resolver({"actor": "carro", "a": 100, "antes_m": 30}, X, "mover")["s"] == 70.0, "m521: antes_m frena 30 m antes")
 ok(MOVER.resolver({"actor": "carro", "a": 10, "antes_m": 30}, X, "mover")["s"] == 0.0, "m521: antes_m no pasa del inicio del camino")
 
+# ---- pureza y nitidez de la capa: nada de `will-change: transform` (Chrome dibuja la capa a la escala del primer cuadro y la
+# estira: tarjetas blandas y un cuadro que depende del recorrido)
+css = open(os.path.join(M3.MOTOR, "capa.css"), encoding="utf-8").read()
+import re as _re  # noqa: E402
+ok(not _re.search(r"will-change\s*:[^;]*transform", _re.sub(r"/\*.*?\*/", "", css, flags=_re.S)), "capa.css: `will-change: transform` vuelve la capa dependiente del recorrido (solo `opacity`)")
+
 for x in F:
     print("FALLA", x)
 print("[ola I · herramientas de la maqueta] %s" % ("ok" if not F else "%d fallas" % len(F)))
