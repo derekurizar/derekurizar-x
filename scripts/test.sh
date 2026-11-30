@@ -2604,6 +2604,7 @@ paso "3b · piezas para explicar: cada100, puntos, equivale, sigla, tacha, etapa
 paso "la mesa con oficio en el 16:9 de /youtube-long (2026-11-20): CSS de cada pieza, entradas, superficie y carpeta por acto, miniatura, sonidos y Portada A (YT26)" python3 scripts/pruebas/youtube_oficio.py
 paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del disco (mesa_modulo.py check --sin-render)" bash -c "python3 scripts/mesa_modulo.py --check >/dev/null && python3 scripts/mesa_modulo.py check disco --sin-render >/dev/null"
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
+paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--voz/--sugerir, veto H37, caption con respaldo, disputa, m535)" python3 scripts/pruebas/olai_video3d.py
 paso "/video-3d · serie de 2 o 3 partes (preparar --serie, S3D1–S3D5, invitación y letrero de la Parte 1) y el estilo dominante (C3D1)" python3 scripts/pruebas/video3d_serie.py
 paso "/video-3d · motor Blender: geografía del set y anotaciones sobre la placa (gates, mundo_placa) y la tinta de la capa por tramo" python3 scripts/pruebas/maqueta_blender_geografia.py
 paso "ola 1 · métricas (partes de serie y largos, 3D, duracion|promesa|plataforma, vistas por día)" python3 scripts/pruebas/ola1_metricas.py

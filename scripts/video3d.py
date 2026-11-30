@@ -25,13 +25,20 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
   ganchos TRABAJO --check [--cuadros] [--clips] | --usar ID
         ganchos.json (5 candidatos a escena 1): reglas del gancho; cuadros y clip mudo de cada candidato; copia el elegido;
         avisa si la familia repite la de los últimos 2 videos 3D (rotación)
-  guion TRABAJO --check              gates C3D1–C3D11 (concordancia) + V2–V5 (un caption por plataforma) → locucion.json
-                                     y maqueta.json (estimado)
+  guion TRABAJO --check              gates C3D1–C3D19 (concordancia) + V2–V5 (un caption por plataforma, con sus números
+                                     respaldados) + H37 (lo no verificado no se dice) → locucion.json y maqueta.json
+                                     (estimado; con la voz ya grabada y sin cambios en ella, conserva los tiempos reales)
   aplicar TRABAJO --escena N --elemento CLASE:I --set [ELEMENTO@]CLAVE=VALOR [--quitar CLAVE] [--por "…"] [--sugerir]
                                      ajusta lo que se ve en una escena (marca, cámara, cifra, evento, anotación, titular)
                                      sin tocar la voz; rastro en guion.ajustes; corre guion --check (y tiempos, con voz
                                      real: tiempos.json con real: true) y deshace si fallan; --sugerir: con una clave de
                                      cámara que falla, el rango de azimut y elevación que pasa
+                                     cámara que falla, el rango de azimut y elevación que pasa; con una marca, su `alto`
+                                     y su ventana (m471)
+  aplicar TRABAJO --escena N --agregar CLASE --set CLAVE=VALOR …   un elemento NUEVO en la escena (m514)
+  aplicar TRABAJO --elemento caption --set tiktok="…"              el texto de publicación, sin tocar los tiempos (m467)
+  aplicar TRABAJO --voz N --cambia "frase" --por-texto "frase"     cambia una frase de la voz y sus anclas; luego se regraba (m531)
+  aplicar TRABAJO --sugerir bucle    el cierre termina en el encuadre del gancho, si pasa los gates (C3D10, m460)
   aplicar TRABAJO --elemento portada_t --set valor=S|evento [--quitar valor]   la portada (cuadro 0) con rastro (m415)
   storyboard TRABAJO                 un cuadro por clave de cámara y por evento → storyboard/hoja.jpg (antes de la voz)
   voz | voz-falsa | descargar | partir | escuchar TRABAJO […]    → scripts/video.py (los mismos comandos de /video;
@@ -92,6 +99,31 @@ RE_DISTANCIA = re.compile(r"\b\d[\d.,]*\s*(?:km|kil[oó]metros?|m|metros?)\b", r
 HANDLE = "@DerekUrizar"
 # m339: una fórmula de atribución en la voz («según Cornell», «de acuerdo con el INE»): la fórmula y su primera palabra
 RE_ATRIBUCION = re.compile(r"\b(?:seg[uú]n|de acuerdo con)\s+(?:(?:el|la|los|las|un|una)\s+)?[\w-]+", re.I)
+
+
+# Ola I (2026-11-30): los gates nuevos que rechazan un guion (veto de lo no verificado, números del caption, claves
+# sueltas en un mundo, cifra en disputa sin atribuir) son FALLA en los TRABAJOS preparados desde ese día y AVISO en los
+# anteriores (un video ya entregado se puede retocar sin rehacer su guion), como V19 (m218).
+OLA_I_DESDE = "2026-11-30"
+# m504, m506 (usuario, 2026-11-21: lo que no se pudo verificar no se dice): además del veto H37 de historia.py, en 3D
+# «la causa sigue en disputa», «nadie lo ha resuelto»: una disputa solo se cuenta si es un hecho verificado como tal
+# (estado en_disputa con ≥ 2 fuentes) que la escena ancla en `hechos`
+RE_DISPUTA = re.compile(r"\b(?:sigue|siguen|continua|continuan|esta|estan|queda|quedan|permanece|permanecen)\s+(?:aun\s+|todavia\s+)?en\s+(?:disputa|discusion|debate|duda)\b"
+                        r"|\b(?:sin|no se ha|no se han)\s+(?:resolver(?:se)?|resuelto|aclarar(?:se)?|aclarado)\b|\bnadie\s+(?:lo\s+|la\s+)?(?:ha\s+)?(?:sabe|resuelto|aclarado)\b")
+# m491 (usuario, 2026-11-27): si la voz habla de mujeres, las figuras que las representan son `mujer`, nunca `persona`
+RE_MUJERES = re.compile(r"\b(?:mujer(?:es)?|madres?|mam[aá]s?|comadronas?|embarazadas?|parturientas?|ni[nñ]as?|abuelas?|se[nñ]oras?|esposas?|hijas?|maternas?|parto|partos|viudas?|trabajadoras?|vendedoras?|tejedoras?)\b", re.I)
+RE_VERBO_PASADO = re.compile(r"\b(?:era|eran|fue|fueron|hab[ií]a|hab[ií]an|hubo|estaba|estaban|ten[ií]a|ten[ií]an|\w{3,}(?:aba|aban|aron|ieron|[ií]a|[ií]an|[oó]))\b", re.I)
+
+
+CLAVES_MUNDO_GUION = ("estilo", "estilo_razon", "protagonista")   # lo que un mundo del GUION lleva además de lo del catálogo (estilo por mundo y su razón, su protagonista)
+# en un caption «163 m» son metros (verificacion.sueltos lee «m» y «mm» como millones): la unidad abreviada se escribe entera
+RE_UNIDAD_CORTA = re.compile(r"(?<=\d)\s?(mm|cm|km|m)\b(?!\.?\s*(?:de\s+)?(?:quetzales|d[oó]lares|personas|habitantes))")
+UNIDAD_LARGA = {"mm": " milímetros", "cm": " centímetros", "km": " kilómetros", "m": " metros"}
+RE_PRESENTE = re.compile(r"\b(?:es|son|est[aá]|est[aá]n|tiene|tienen|hay|llega|llegan|alcanza|alcanzan|cubre|cubren|suma|suman|vive|viven|mide|miden|produce|producen)\b", re.I)
+
+
+def de_ola_i(st):
+    return str((st or {}).get("fecha") or "") >= OLA_I_DESDE
 
 
 def leer(p):
@@ -288,8 +320,9 @@ def cifras_ok(trabajo):
         if c.get("veredicto") not in ("verificada", "ajustada"):
             continue
         v = c.get("valor_final", c.get("valor"))
-        if isinstance(v, (int, float)) and not isinstance(v, bool):
-            valores.add((round(float(v), 6), VM.factor_unidad(c.get("unidad"))))
+        for x in (v if isinstance(v, (list, tuple)) else [v]):   # m474: un rango [min, max] respalda sus dos extremos
+            if isinstance(x, (int, float)) and not isinstance(x, bool):
+                valores.add((round(float(x), 6), VM.factor_unidad(c.get("unidad"))))
         por_id[c["id"]] = c
     return sorted(valores, key=lambda x: (x[0], str(x[1]))), por_id
 
@@ -324,6 +357,86 @@ def verificados(trabajo):
             if isinstance(h, dict) and h.get("id") and (h.get("estado") in ("confirmado", "una_fuente") or h.get("veredicto") in ("verificada", "ajustada")):
                 out.setdefault(h["id"], h)
     return out
+
+
+def disputas_ok(trabajo):
+    """{id: hecho} de los verificacion_*.json en estado en_disputa con ≥ 2 fuentes distintas: la DISPUTA es el hecho
+    verificado (dos fuentes que no coinciden); solo así la voz puede decir que algo está en disputa (m504, m524)."""
+    out = {}
+    try:
+        nombres = sorted(n for n in os.listdir(trabajo) if n.startswith("verificacion") and n.endswith(".json"))
+    except OSError:
+        nombres = []
+    for n in nombres:
+        try:
+            d = leer(os.path.join(trabajo, n))
+        except (OSError, ValueError):
+            continue
+        for h in (d.get("hechos") or []) + (d.get("cifras") or []):
+            if isinstance(h, dict) and h.get("id") and h.get("estado") == "en_disputa":
+                urls = {f.get("url") for f in h.get("fuentes") or h.get("evidencia") or [] if isinstance(f, dict) and f.get("url") and not no_cuenta(f)}
+                if len(urls) >= 2:
+                    out.setdefault(h["id"], h)
+    return out
+
+
+def textos_guion(g):
+    """Todo lo que el guion DICE o ESCRIBE: [(dónde, texto, n de escena o None)]. La voz y el `final` de cada escena, sus
+    titulares, marcas, cifras y anotaciones, y los captions."""
+    out = []
+    for e in escenas_de(g):
+        n = e.get("n")
+        for k in ("texto", "final"):
+            if isinstance(e.get(k), str) and e[k].strip():
+                out.append(("escena %s (%s)" % (n, "voz" if k == "texto" else k), e[k], n))
+        for clase, o in elementos(e):
+            for c in ("texto", "sub", "kicker", "rotulo", "fuente"):
+                if isinstance(o.get(c), str) and o[c].strip():
+                    out.append(("escena %s (%s.%s)" % (n, clase, c), o[c], n))
+    for k, v in (g.get("caption") if isinstance(g.get("caption"), dict) else {}).items():
+        if isinstance(v, str):
+            out.append(("caption.%s" % k, v, None))
+    return out
+
+
+def revisar_no_verificado(g, trabajo):
+    """m504, m506 · V2/H37 en 3D: (1) ninguna frase declara lo que la investigación no encontró (el veto H37 de
+    historia.py: «no se sabe», «nunca se ha publicado»…); (2) nada «sigue en disputa» salvo que la escena ancle en `hechos`
+    un hecho verificado como disputa; (3) cada id de `escena.hechos` es un hecho que se puede afirmar. → (graves, avisos):
+    las graves son FALLA en los TRABAJOS de la ola I."""
+    import historia as HI   # el veto vive ahí (H37); historia no importa video3d
+    graves, avisos = [], []
+    ok_ids, disp = hechos_ok(trabajo), disputas_ok(trabajo)
+    hechos_de = {}
+    for e in escenas_de(g):
+        hs = e.get("hechos")
+        if hs is None:
+            continue
+        if not isinstance(hs, list):
+            graves.append("V2 escena %s: `hechos` es una lista de ids de los verificacion_*.json (lo que esa escena afirma)" % e.get("n"))
+            continue
+        hechos_de[e.get("n")] = set(hs)
+        malos = [i for i in hs if i not in ok_ids and i not in disp]
+        if malos:
+            graves.append("V2 escena %s: `hechos` %s no es un hecho confirmado, de una_fuente o una disputa con dos fuentes de los verificacion_*.json: "
+                          "lo que no se verificó no se dice (usuario, 2026-11-21)" % (e.get("n"), ", ".join(map(str, malos))))
+    for donde, texto, n in textos_guion(g):
+        plano = VD._plano(VD.sin_pausas(texto or ""))
+        m = HI.RE_HUECO.search(plano)
+        if m:
+            graves.append("H37 %s: «%s» declara lo que no se pudo verificar (usuario, 2026-11-21): lo que no se verificó no se dice; "
+                          "quita la frase" % (donde, m.group()))
+            continue
+        m = RE_DISPUTA.search(plano)
+        if m and not (n is not None and hechos_de.get(n, set()) & set(disp)):
+            graves.append("H37 %s: «%s»: una disputa solo se cuenta si es un hecho verificado como tal (estado en_disputa con ≥ 2 fuentes) "
+                          "y la escena lo ancla en `hechos`; si no, lo que no se verificó no se dice (usuario, 2026-11-21)" % (donde, m.group()))
+    # lo que la voz afirma sin número: con hechos investigados y sin ningún ancla, el guion no dice qué sostiene cada frase
+    hay_hechos = any(not i.startswith("anio-") for i in verificados(trabajo) if i not in cifras_ok(trabajo)[1])
+    if hay_hechos and not hechos_de and not g.get("hechos_voz"):
+        avisos.append("V2 la investigación trae hechos verificados y el guion no ancla ninguno: pon en cada escena que afirma algo sin número "
+                      "sus `hechos` (ids de verificacion_*.json) o `guion.hechos_voz`; así el gate y el crítico cotejan hechos, no solo cifras (m504)")
+    return graves, avisos
 
 
 def revisar_escenas(g, MUNDOS, trabajo):
@@ -595,6 +708,61 @@ def revisar_caption(g):
     return fallas
 
 
+RE_NUM_CAPTION = re.compile(r"(?<![\w#@])\d[\d,]*(?:\.\d+)?")
+
+
+def revisar_caption_datos(g, valores, por_id, trabajo, st):
+    """m488, m495 y el defecto que destaparon (el caption 3D no cotejaba sus números): (1) cada número de un caption con
+    respaldo, como «V2 caption» de /video; (2) una cifra de un periodo pasado no se escribe en presente sin su año («La
+    cobertura es de 90.55 %» con un dato de 2023); (3) el caption no termina con el `final` de un cierre que no se eligió.
+    → (graves, avisos)."""
+    graves, avisos = [], []
+    cap = g.get("caption") if isinstance(g.get("caption"), dict) else {}
+    hoy = str((st or {}).get("fecha") or datetime.date.today().isoformat())[:4]
+    cierre = next((e for e in escenas_de(g) if e.get("tipo") == "cierre"), {})
+    elegido = VD._norm(" ".join(str(cierre.get(k) or "") for k in ("final", "texto")))
+    otros = []
+    ruta_c = os.path.join(trabajo, "cierres.json")
+    if os.path.exists(ruta_c):
+        try:
+            for c in leer(ruta_c).get("candidatos") or []:
+                fin = str((c or {}).get("final") or "").strip()
+                if len(fin) >= 12 and VD._norm(fin) not in elegido:
+                    otros.append((c.get("id"), fin))
+        except (OSError, ValueError, AttributeError):
+            pass
+    pasadas = {}
+    for c in por_id.values():
+        anios = re.findall(r"\b(?:19|20)\d{2}\b", str(c.get("periodo") or ""))
+        v = c.get("valor_final", c.get("valor"))
+        if anios and max(anios) < hoy and isinstance(v, (int, float)) and not isinstance(v, bool) and c.get("unidad") != "año":
+            pasadas[round(float(v), 6)] = max(anios)
+    for k, v in cap.items():
+        if not isinstance(v, str):
+            continue
+        cuerpo = re.sub(r"[#@][\w-]+", " ", v)   # un hashtag o un handle no es un dato
+        medible = RE_UNIDAD_CORTA.sub(lambda m: UNIDAD_LARGA[m.group(1)], VD.sin_direcciones(cuerpo))
+        sin = VM.sueltos(VD.exentar_de_cada(medible, valores), valores, ())
+        if sin:
+            graves.append("V2 caption.%s: números sin respaldo: %s (cada número del texto para publicar sale de una cifra verificada de "
+                          "base/datos.json, como en la voz)" % (k, ", ".join(map(str, sin))))
+        for oracion in re.split(r"(?<=[.!?…])\s+|\n+", cuerpo):
+            for m in RE_NUM_CAPTION.finditer(oracion):
+                try:
+                    x = round(float(m.group().replace(",", "")), 6)
+                except ValueError:
+                    continue
+                if (x in pasadas and RE_PRESENTE.search(oracion) and not RE_VERBO_PASADO.search(oracion)
+                        and not re.search(r"\b(?:19|20)\d{2}\b", oracion.replace(m.group(), " ", 1))):
+                    avisos.append("V5 caption.%s: «%s» es un dato de %s y la oración va en presente y sin año («%s»): di el año o ponla en "
+                                  "pasado (m488)" % (k, m.group(), pasadas[x], oracion.strip()[:70]))
+        for cid, fin in otros:
+            if VD._norm(fin) in VD._norm(v):
+                avisos.append("V5 caption.%s termina con el cierre %s («%s»), que no es el elegido: el caption sale del cierre del guion (m495)"
+                              % (k, cid, fin[:60]))
+    return graves, avisos
+
+
 def secuencias_de(loc):
     grupos, out, fallas = {}, [], []
     for x in loc:
@@ -628,7 +796,7 @@ def tiene_sfx(x):
 
 
 def revisar_guion(g, st, trabajo):
-    """C3D1–C3D11 y V2–V4 sobre guion.json → (fallas, avisos, locución)."""
+    """C3D1–C3D19 y V2–V4 sobre guion.json → (fallas, avisos, locución)."""
     fallas, avisos = [], []
     escenas = escenas_de(g)
     valores, por_id = cifras_ok(trabajo)
@@ -666,18 +834,22 @@ def revisar_guion(g, st, trabajo):
                 fallas.append("C3D19 el mundo «%s»: `hora` «%s» (hay: %s)" % (mid_h, h, ", ".join(HORAS)))
             elif h not in (None, "dia") and not ((mu_h or {}).get("hora_razon") or "").strip():
                 fallas.append("C3D19 el mundo «%s» va de «%s»: di por qué en `hora_razon` (eso pasa a esa hora en la realidad, o marca el paso del tiempo)" % (mid_h, h))
-        hora_prev = None
+        hora_prev, lugar_prev = None, None
         for mid_h, n_h, trans, e_h in entradas:
             mu_h = MUNDOS.get(mid_h) or {}
             if (mu_h.get("escala") or "pais") not in ESCALAS_CERCA:
                 continue
             h = mu_h.get("hora") or "dia"
-            if hora_prev is not None and h != hora_prev and trans != "oscuro":
+            lugar = (mu_h.get("escala"), mu_h.get("set"), mu_h.get("receta"))
+            # m476: si además de la hora cambia el LUGAR (otra escala, otro set u otra receta), el fundido ya dice que es
+            # otro sitio y otro momento: no hace falta pasar por negro (el cuadro negro lo marcó el crítico, 3C10)
+            otro_lugar = trans == "fundido" and lugar_prev is not None and lugar != lugar_prev
+            if hora_prev is not None and h != hora_prev and trans != "oscuro" and not otro_lugar:
                 dicho = e_h.get("salto_hora")
                 if not (dicho and VD._norm(dicho) in VD._norm(e_h.get("texto") or "")):
-                    fallas.append("C3D19 escena %s: se pasa de «%s» a «%s» sin que se note: entra con `transicion: \"oscuro\"` o pon en `salto_hora` la "
-                                  "frase de la voz que lo dice" % (n_h, hora_prev, h))
-            hora_prev = h
+                    fallas.append("C3D19 escena %s: se pasa de «%s» a «%s» sin que se note: entra con `transicion: \"oscuro\"`, con `fundido` si el "
+                                  "mundo es otro lugar (otra escala, set o receta), o pon en `salto_hora` la frase de la voz que lo dice" % (n_h, hora_prev, h))
+            hora_prev, lugar_prev = h, lugar
         vistos = set()
         for i, (mid, n, tipo) in enumerate(rachas):
             if mid in vistos and not (i == len(rachas) - 1 and tipo == "cierre"):
@@ -686,6 +858,15 @@ def revisar_guion(g, st, trabajo):
             vistos.add(mid)
     elif any(e.get("mundo") for e in escenas):
         fallas.append("C3D12 una escena dice `mundo` y el guion tiene uno solo: con varios mundos van en `mundos` ({id: mundo})")
+    # m535: un mundo solo lleva lo que el catálogo conoce; las notas del director van en `notas` (texto libre)
+    for mid_x, mu_x in MUNDOS.items():
+        fm = M3.ficha((mu_x or {}).get("escala") or "pais", "mundo") or {}
+        extra = [k for k in (mu_x or {}) if k not in (fm.get("parametros") or {}) and k not in M3.COMUNES["mundo"] and k not in CLAVES_MUNDO_GUION
+                 and not str(k).startswith("_")]
+        if extra:
+            (fallas if de_ola_i(st) else avisos).append("C3D12 el mundo «%s» lleva %s, que el catálogo no conoce (maqueta3d.py catalogo --escala %s): se ignora al "
+                                                       "dibujar; si es una nota, va en `notas` (texto libre); si es un parámetro, revisa su nombre"
+                                                       % (mid_x, ", ".join("`%s`" % k for k in extra), (mu_x or {}).get("escala") or "pais"))
     f_esc, a_esc = revisar_escenas(g, MUNDOS, trabajo)
     fallas += f_esc
     avisos += a_esc
@@ -767,7 +948,7 @@ def revisar_guion(g, st, trabajo):
             lugares_e.update(lug_m.get(w_id) or {})
         norm = [VD._norm(w["text"]) for w in hab]
         # V2 cada número de la voz con respaldo
-        sin = VM.sueltos(x["pantalla"], valores, ())
+        sin = VM.sueltos(VD.sin_direcciones(x["pantalla"]), valores, ())   # m509: «zona 18» nombra un lugar, no es una cifra
         if sin:
             fallas.append("V2 escena %d: números sin respaldo en la voz: %s (falta la cifra verificada en base/datos.json)"
                           % (n, ", ".join(map(str, sin))))
@@ -833,6 +1014,19 @@ def revisar_guion(g, st, trabajo):
                     fallas.append("C3D4 escena %d: la cifra «%s» lleva `rotulo` (qué cuenta)" % (n, o.get("valor")))
                 if c and c.get("una_fuente") and not (o.get("fuente") or "").strip():
                     fallas.append("C3D4 escena %d: «%s» sale de una sola fuente: lleva `fuente` en pantalla" % (n, o.get("valor")))
+                # m524: una cifra en disputa (dos fuentes que no coinciden) solo sale declarada (`disputa: true`), con la
+                # fuente en pantalla y ATRIBUIDA en la voz de su escena («según Asazgua»)
+                if c and c.get("en_disputa"):
+                    if o.get("disputa") is not True:
+                        fallas.append("C3D4 escena %d: la cifra «%s» está en disputa (%s): decláralo con `disputa: true`" % (n, o.get("valor"), o.get("cifra")))
+                    if not (o.get("fuente") or "").strip():
+                        fallas.append("C3D4 escena %d: «%s» está en disputa: lleva `fuente` en pantalla (de quién es ese número)" % (n, o.get("valor")))
+                    if not RE_ATRIBUCION.search(e.get("texto") or ""):
+                        fallas.append("C3D4 escena %d: «%s» está en disputa: la voz de la escena la atribuye («según …»); un número discutido "
+                                      "no se dice como propio" % (n, o.get("valor")))
+                elif o.get("disputa"):
+                    fallas.append("C3D4 escena %d: `disputa: true` en «%s», y esa cifra no está en disputa en base/datos.json (datos --sumar la trae "
+                                  "marcada cuando su verificación lo dice con ≥ 2 fuentes)" % (n, o.get("valor")))
         # C3D3 cada lugar que la voz nombra tiene su marca (en esta escena o viva de antes) o es adonde mira la cámara;
         # vale la marca puesta en ese lugar o la que lo nombra en su tarjeta (varios pueblos comparten nombre)
         marcas_e = list(e.get("marcas") or []) + vivas
@@ -875,6 +1069,8 @@ def revisar_guion(g, st, trabajo):
         for d in dichas:
             formulas.setdefault(d, []).append(e.get("n"))
         unicas = [o.get("cifra") for o in e.get("cifras") or [] if (por_id.get(o.get("cifra")) or {}).get("una_fuente")]
+        if any(o.get("disputa") is True for o in e.get("cifras") or []):   # m524: lo que está en disputa SÍ se atribuye en la voz
+            unicas = []
         if dichas and unicas:
             avisos.append("C3D4 escena %s: la voz atribuye («%s») y la cifra %s es de una sola fuente: su fuente va en pantalla "
                           "(`fuente`), no en la voz; la atribución hablada es para lo que está en disputa, los alegatos y las citas"
@@ -963,7 +1159,9 @@ def revisar_guion(g, st, trabajo):
             avisos.append("C3D10 el gancho abre en el mundo «%s» y el cierre está en «%s»: el bucle se nota si el último cuadro vuelve a lo que abrió"
                           % (mundo_de_escena(g, escenas[0]), mundo_de_escena(g, c)))
         elif m0 != mf:
-            avisos.append("C3D10 el gancho mira «%s» y el cierre «%s»: si el último cuadro se parece al primero, el bucle no se nota" % (m0, mf))
+            avisos.append("C3D10 el gancho mira «%s» y el cierre «%s»: el bucle se nota si el último cuadro vuelve al primero; pruébalo con "
+                          "`python3 scripts/video3d.py aplicar %s --sugerir bucle` (pone ese encuadre en la última clave del cierre y lo deja "
+                          "solo si pasa los gates; m460)" % (m0, mf, rel(trabajo)))
 
     # m248: `hechos_voz` (opcional) = los ids verificados de lo que la voz afirma sin número; entregar los lleva a fuentes.md
     hv = g.get("hechos_voz")
@@ -979,8 +1177,24 @@ def revisar_guion(g, st, trabajo):
         f_se, a_se = revisar_serie(g, st, loc)
         fallas += f_se
         avisos += a_se
+    # m504, m506: lo que no se verificó no se dice (voz, pantalla, `final` y captions) y los hechos que cada escena ancla
+    g_nv, a_nv = revisar_no_verificado(g, trabajo)
+    (fallas if de_ola_i(st) else avisos).extend(g_nv)
+    avisos += a_nv
+    # m491: la voz habla de mujeres y las figuras del mundo son `persona`
+    for e in escenas:
+        if not RE_MUJERES.search(e.get("texto") or ""):
+            continue
+        mu_e = MUNDOS.get(mundo_de_escena(g, e)) or {}
+        dibujo = json.dumps([mu_e.get("piezas") or [], e.get("eventos") or []], ensure_ascii=False)
+        if '"persona"' in dibujo and not re.search(r'"(?:mujer|embarazada|comadrona)"', dibujo):
+            avisos.append("3C13 escena %s: la voz habla de mujeres («%s») y las figuras de su mundo son `persona`: quien las representa es el "
+                          "objeto `mujer` (usuario, 2026-11-27; m491)" % (e.get("n"), RE_MUJERES.search(e.get("texto") or "").group()))
     # V5 el texto para publicar: un caption por plataforma (sin él, entregar no escribe caption.md)
     fallas += revisar_caption(g)
+    g_cap, a_cap = revisar_caption_datos(g, valores, por_id, trabajo, st)
+    (fallas if de_ola_i(st) else avisos).extend(g_cap)
+    avisos += a_cap
     # V19 obligatoria (m218): `palabra_clave` declarada y en los primeros 100 caracteres de caption.tiktok (desde el 2026-11-18)
     f_clave, av_clave = VD.revisar_clave_obligatoria(g.get("palabra_clave"), g.get("caption") or {}, st.get("fecha"))
     fallas += f_clave
@@ -1281,10 +1495,28 @@ def cmd_preparar(a):
         shutil.copyfile(origen, datos)
     elif not os.path.exists(datos):
         escribir(datos, {"slug": a.slug, "fecha": datetime.date.today().isoformat(), "cifras": []})
-    escribir(os.path.join(trabajo, "video3d.json"), {
+    # m486, m507, m518: la fuente primaria PROPIA de una empresa, un gremio o una asociación (eegsa.com de su red, agies.org
+    # de sus normas, guatecana.com del azúcar) se declara aquí; historia.py leer / hechos la cuentan como fuente propia sin
+    # tener que crear un encuadre.json a mano. Un `preparar` repetido no borra los que ya estaban
+    ruta_st = os.path.join(trabajo, "video3d.json")
+    propios = []
+    if os.path.exists(ruta_st):
+        try:
+            propios = [d for d in leer(ruta_st).get("dominios_propios") or [] if isinstance(d, str)]
+        except (OSError, ValueError):
+            propios = []
+    for d in getattr(a, "dominio_propio", None) or []:
+        d = re.sub(r"^https?://", "", str(d).strip().lower()).split("/")[0]
+        d = d[4:] if d.startswith("www.") else d
+        if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", d):
+            return falla("--dominio-propio «%s» no es un dominio (p. ej. eegsa.com)" % d)
+        if d not in propios:
+            propios.append(d)
+    escribir(ruta_st, {
         "tipo": "video3d", "slug": a.slug, "tema": a.tema, "fecha": datetime.date.today().isoformat(), "paleta": paleta,
         "musica": (pista or VD.elegir_musica(paleta, None))["id"], "musica_tema": a.musica_tema, "duracion_s": a.duracion,
         "desde": rel(os.path.abspath(a.desde)) if a.desde else None, "estado": "preparado", "modo": a.modo,
+        **({"dominios_propios": propios} if propios else {}),
         **({"serie": serie} if serie else {})})
     if serie:   # el plan de la serie: sesiones/video3d-serie-<slug>/serie.json (qué parte es cada TRABAJO)
         plan = plan or {"version": 1, "slug": a.serie, "de": a.de, "paleta": paleta, "musica_tema": a.musica_tema,
@@ -1294,7 +1526,8 @@ def cmd_preparar(a):
                                 key=lambda x: x["n"])
         escribir(ruta_plan_serie(a.serie), plan)
         print("SERIE %s · parte %d de %d · plan %s" % (a.serie, a.parte, a.de, rel(ruta_plan_serie(a.serie))))
-    print("TRABAJO %s · paleta %s · música %s · objetivo %d s" % (rel(trabajo), paleta, estado(trabajo)["musica"], a.duracion))
+    print("TRABAJO %s · paleta %s · música %s · objetivo %d s%s" % (rel(trabajo), paleta, estado(trabajo)["musica"], a.duracion,
+                                                               " · fuentes propias: %s" % ", ".join(propios) if propios else ""))
     print(rel(trabajo))
     return 0
 
@@ -1418,7 +1651,10 @@ def anios_de_hechos(verif):
 def no_cuenta(f):
     """Una fuente que el verificador marcó «NO CUENTA» (historia.py leer: no es oficial, medio de la lista, academia ni
     archivo) sirve de mapa, no de respaldo."""
-    return f.get("cuenta") is False or "NO CUENTA" in "%s %s" % (f.get("medio") or "", f.get("nota") or "")
+    if f.get("cuenta") is False or "NO CUENTA" in "%s %s" % (f.get("medio") or "", f.get("nota") or ""):
+        return True
+    import historia as HI   # m493: OpenStreetMap, Nominatim y Overpass sirven para `lugares`, nunca como fuente de un hecho
+    return bool(f.get("url")) and HI.es_osm(f.get("url"))
 
 
 def cifra_de_historia(c):
@@ -1427,15 +1663,35 @@ def cifra_de_historia(c):
     valor_final = valor, url/cita/archivo de la primera fuente que cuente; `texto` hace de `concepto` si falta.
     → (cifra, None) o (None, por qué no entra)."""
     est = c.get("estado")
-    if est not in ("confirmado", "una_fuente"):
+    if est not in ("confirmado", "una_fuente", "en_disputa"):
         return None, "estado «%s»" % est
     fuentes = [f for f in c.get("fuentes") or c.get("evidencia") or []
                if isinstance(f, dict) and f.get("url") and f.get("cita") and not no_cuenta(f)]
+    # m473: un geodato medido sobre un set propio (design/sets3d/<set>/<capa>.json) respalda una ESTIMACIÓN con su `calculo`
+    # (la CA-2 que no entra a la capital: 48.5 km del Palacio); no trae url ni cita: su archivo y el cálculo son la evidencia
+    if not fuentes and est == "una_fuente" and c.get("tipo_hecho") == "estimacion" and str(c.get("calculo") or "").strip():
+        import historia as HI
+        geo = [(f, HI.geodato_de(f)) for f in c.get("fuentes") or c.get("evidencia") or [] if isinstance(f, dict)]
+        geo = [(f, g) for f, g in geo if g and os.path.isfile(os.path.join(RAIZ, g[0]))]
+        if geo:
+            f0, (ruta_g, set_g) = geo[0]
+            out = dict(c, veredicto="verificada", valor_final=c.get("valor_final", c.get("valor")), url=ruta_g,
+                       cita="geodato medido sobre el set «%s»: %s" % (set_g, str(c["calculo"]).strip()), archivo=ruta_g,
+                       evidencia=[f for f, _ in geo], una_fuente=True, geodato=True)
+            if not out.get("concepto"):
+                out["concepto"] = c.get("texto") or c["id"]
+            return out, None
     if not fuentes:
         return None, "sin una fuente que cuente con url y cita"
+    # m524: en disputa = dos fuentes que cuentan y no coinciden. Entra MARCADA (en_disputa: true): el guion solo puede
+    # usarla declarándolo (`disputa: true`), con su fuente en pantalla y atribuida en la voz (C3D4)
+    if est == "en_disputa" and len({f["url"] for f in fuentes}) < 2:
+        return None, "estado «en_disputa» con menos de dos fuentes que cuenten"
     f0 = fuentes[0]
     out = dict(c, veredicto="verificada", valor_final=c.get("valor_final", c.get("valor")), url=f0["url"], cita=f0["cita"],
                archivo=f0.get("archivo"), evidencia=fuentes, una_fuente=bool(c.get("una_fuente")) or est == "una_fuente")
+    if est == "en_disputa":
+        out["en_disputa"] = True
     if not out.get("concepto"):
         out["concepto"] = c.get("texto") or c["id"]
     return out, None
@@ -1545,16 +1801,78 @@ def cmd_guion(a):
         for f in fallas:
             print("FALLA", f)
         return 1
-    escribir(os.path.join(trabajo, "locucion.json"), loc)
-    try:
-        maqueta, tiempos, _ = construir(trabajo, g, loc, real=False)
-    except ValueError as ex:
-        return falla("C3D2 %s" % ex)
+    # m487: con la voz ya grabada, `guion --check` no pisa los tiempos reales. Si la voz de cada escena es la misma que se
+    # grabó (un ajuste de caption, de una marca, de la cámara), la maqueta se rehace con los segundos reales; si cambió,
+    # los tiempos reales ya no valen: quedan los estimados y hay que regrabar esas escenas y correr `tiempos`
+    ruta_loc, ruta_t = os.path.join(trabajo, "locucion.json"), os.path.join(trabajo, "tiempos.json")
+    real, cambiadas = False, []
+    if os.path.exists(ruta_t) and leer(ruta_t).get("real") and os.path.exists(ruta_loc):
+        antes = {x.get("n"): x.get("voz") for x in leer(ruta_loc).get("escenas") or []}
+        ahora = {x.get("n"): x.get("voz") for x in loc["escenas"]}
+        cambiadas = sorted(n for n in set(antes) | set(ahora) if antes.get(n) != ahora.get(n))
+        real = not cambiadas
+    escribir(ruta_loc, loc)
+    maqueta = None
+    if real:
+        VD.V20_FALLAS.clear()
+        try:
+            maqueta, tiempos, _ = construir(trabajo, g, loc, real=True)
+        except ValueError as ex:
+            print("AVISO la voz grabada ya no casa con el guion (%s): quedan tiempos estimados; regraba esa escena y corre tiempos" % ex)
+            real = False
+    if maqueta is None:
+        try:
+            maqueta, tiempos, _ = construir(trabajo, g, loc, real=False)
+        except ValueError as ex:
+            return falla("C3D2 %s" % ex)
+        if cambiadas:
+            print("AVISO cambió la voz de la(s) escena(s) %s y ya había voz real: los tiempos vuelven a ser estimados; regraba con "
+                  "`video3d.py voz %s --sueltas %s` y corre `tiempos`" % (", ".join(map(str, cambiadas)), rel(trabajo), " ".join(map(str, cambiadas))))
     ruta = os.path.join(trabajo, "maqueta.json")
     escribir(ruta, maqueta)
-    escribir(os.path.join(trabajo, "tiempos.json"), tiempos)
-    print("→ %s y %s (tiempos estimados) · C3D1–C3D11, V2–V5 ok" % (rel(os.path.join(trabajo, "locucion.json")), rel(ruta)))
+    escribir(ruta_t, tiempos)
+    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real):
+        print("AVISO", x)
+    print("→ %s y %s (tiempos %s) · C3D1–C3D19, V2–V5 ok" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados"))
     return revisar_maqueta(ruta)
+
+
+MARGEN_LECTURA = 1.15   # m508: con tiempos estimados, un titular a menos de 15 % de su tiempo de lectura suele fallar M3D5 con la voz real
+
+
+def pistas_lectura(trabajo, g, maqueta, estimado):
+    """m485, m508: lo que M3D5 va a rechazar (o está por rechazar), con el arreglo medido. Dos cifras seguidas en una
+    oración: la `dura` de la primera que cabe antes de la segunda (o «no cabe»). Con tiempos estimados, el titular que
+    queda justo. → textos de aviso con el comando `aplicar` listo."""
+    out = []
+    capa = maqueta.get("capa") or {}
+    cmd = "python3 scripts/video3d.py aplicar %s --escena %%d --elemento %%s --set %%s" % rel(trabajo)
+    de_cifra = [(e["n"], i) for e in escenas_de(g) for i, _ in enumerate(e.get("cifras") or [])]
+    cifras = capa.get("cifras") or []
+    if len(de_cifra) == len(cifras):
+        for k, (a_, b_) in enumerate(zip(cifras, cifras[1:])):
+            nec = M3.lectura_s(a_.get("valor"), a_.get("rotulo"))
+            hueco = b_["t"] - a_["t"]
+            if a_["hasta"] <= b_["t"] + 1e-6 and a_["hasta"] - a_["t"] >= nec - 1e-6:
+                continue
+            n, i = de_cifra[k]
+            if hueco >= nec:
+                out.append("cifra «%s» (escena %d): la siguiente («%s») entra %.1f s después y esta se lee en %.1f s: cabe con dura=%.1f → %s"
+                           % (a_.get("valor"), n, b_.get("valor"), hueco, nec, int(hueco * 10 - 0.5) / 10.0, cmd % (n, "cifras:%d" % i, "dura=%.1f" % (int(hueco * 10 - 0.5) / 10.0))))
+            else:
+                out.append("cifra «%s» (escena %d): se lee en %.1f s y la siguiente («%s») entra a los %.1f s: no cabe; separa la frase en dos "
+                           "oraciones, acorta el rótulo o deja una sola cifra en pantalla" % (a_.get("valor"), n, nec, b_.get("valor"), hueco))
+    if estimado:
+        con_titular = [e["n"] for e in escenas_de(g) if e.get("titular")]
+        tit = capa.get("titulares") or []
+        if len(con_titular) == len(tit):
+            for n, o in zip(con_titular, tit):
+                nec = M3.lectura_s(o.get("kicker"), o.get("texto"))
+                dur = o["hasta"] - o["t"]
+                if nec - 1e-6 <= dur < nec * MARGEN_LECTURA:
+                    out.append("titular «%s» (escena %d): %.1f s en pantalla para %.1f s de lectura (margen < 15 %%, con tiempos estimados): con la "
+                               "voz real puede fallar M3D5; dale más → %s" % (o.get("texto"), n, dur, nec, cmd % (n, "titular", "hasta=%d" % (n + 1))))
+    return out
 
 
 def tiempos_clave(maqueta):
@@ -1700,7 +2018,7 @@ def cmd_tiempos(a):
     ruta = os.path.join(trabajo, "maqueta.json")
     escribir(ruta, maqueta)
     escribir(os.path.join(trabajo, "tiempos.json"), tiempos)
-    for x in avisos:
+    for x in avisos + pistas_lectura(trabajo, g, maqueta, estimado=False):
         print("AVISO", x)
     for x in VD.V20_FALLAS:
         print("FALLA", x)
@@ -1724,6 +2042,8 @@ def formatos(a):
 def cmd_render(a):
     trabajo = os.path.abspath(a.trabajo)
     ruta = os.path.join(trabajo, "maqueta.json")
+    if not os.path.exists(os.path.join(trabajo, "tiempos.json")) or not os.path.exists(ruta):
+        return falla("no hay maqueta.json ni tiempos.json en %s: corre guion --check (y tiempos tras la voz)" % rel(trabajo))
     if not leer(os.path.join(trabajo, "tiempos.json")).get("real") and not a.estimado:
         return falla("maqueta.json tiene tiempos estimados: corre tiempos tras la voz (o render --estimado para una prueba)")
     for f in formatos(a):
@@ -1912,7 +2232,8 @@ def cmd_entregar(a):
     # m248: los hechos sin número que la voz afirma (una opinión atribuida, lo que hace una institución, un lugar): los
     # ids de `guion.hechos_voz`, con su fuente y su cita, como las cifras
     hv = verificados(trabajo)
-    hechos = [hv[i] for i in dict.fromkeys(g.get("hechos_voz") or []) if i in hv]
+    ids_h = list(g.get("hechos_voz") or []) + [i for e in escenas_de(g) for i in (e.get("hechos") if isinstance(e.get("hechos"), list) else [])]
+    hechos = [hv[i] for i in dict.fromkeys(ids_h) if i in hv]
     if hechos:
         lineas += ["", "## Hechos que dice la voz", ""]
         for h in hechos:
@@ -1938,6 +2259,7 @@ def cmd_entregar(a):
 
 
 CLASES_APLICAR = ("camara", "eventos", "marcas", "cifras", "anotaciones", "titular")
+CLASES_AGREGAR = ("camara", "eventos", "marcas", "cifras", "anotaciones")   # m514: lo que `aplicar --agregar` puede crear
 
 
 def valor_de(texto):
@@ -1999,6 +2321,182 @@ def sugerir_camara(ruta, original, escena, idx, pasos, con_voz):
         f.write(original)
 
 
+SUGERIR_ALTO = (20, 60, 110, 150, 190, 230, 260, 300)   # px sobre el ancla; 110 es el de siempre
+SUGERIR_DURA = (2.0, 2.5, 3.0, 4.0)
+
+
+def sugerir_marca(ruta, original, escena, idx, pasos, con_voz):
+    """m471: una marca que se pisa con otra (M3D4) se arregla casi siempre con otro `alto`, pero el valor que sirve no se
+    adivina (190 empeoró; pasó 20). Prueba cada `alto` y, si ninguno pasa, cada `dura` de su ventana, uno a la vez y sin
+    el ajuste que falló; dice cuáles pasan los gates en 9:16 y 4:5 y deja guion.json como estaba."""
+    print("sugerir: probando la marca marcas:%d de la escena %d (≈ %d corridas de los gates)…" % (idx, escena, len(SUGERIR_ALTO) + len(SUGERIR_DURA)))
+
+    def probar(clave, valores, quita=()):
+        pasan = []
+        for v in valores:
+            g = json.loads(original)
+            mk = next(e for e in g["escenas"] if e.get("n") == escena)["marcas"][idx]
+            if mk.get(clave, 110 if clave == "alto" else None) == v:
+                continue
+            for k in quita:
+                mk.pop(k, None)
+            mk[clave] = v
+            escribir(ruta, g)
+            if not gates_aplicar(pasos, con_voz)[0]:
+                pasan.append(v)
+        return pasan
+    base = json.loads(original)
+    hoy = next(e for e in base["escenas"] if e.get("n") == escena)["marcas"][idx]
+    altos = probar("alto", SUGERIR_ALTO)
+    print("sugerir · alto (hoy %s): %s" % (hoy.get("alto", 110), ", ".join("%g" % v for v in altos) if altos else "ningún `alto` pasa solo"))
+    if not altos:
+        duras = probar("dura", SUGERIR_DURA, quita=("hasta_dice", "hasta"))
+        print("sugerir · dura (su ventana, desde su `dice`): %s" % (", ".join("%g s" % v for v in duras) if duras else
+              "ninguna ventana corta pasa sola: la marca choca con el encuadre; mueve su `dice` o la clave de cámara (camara:I --sugerir)"))
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(original)
+
+
+CLAVES_ENCUADRE = ("mira", "azimut", "elevacion", "dist_km", "dist_m", "mira_lev_m", "mira_lev_km", "fov")
+
+
+def aplicar_bucle(a, trabajo, ruta, original, g):
+    """m460 · C3D10: el último cuadro vuelve a lo que abrió el gancho. Copia el encuadre de la PRIMERA clave de cámara del
+    gancho en la ÚLTIMA del cierre y corre los gates; si pasan, se queda (con su rastro en guion.ajustes); si no, se
+    deshace y lo dice. Solo vale si gancho y cierre están en el mismo mundo (un lugar de otro mundo no existe en este)."""
+    esc = escenas_de(g)
+    cierre = next((e for e in esc if e.get("tipo") == "cierre"), None)
+    if not esc or not cierre or not (esc[0].get("camara") and cierre.get("camara")):
+        return falla("--sugerir bucle: el gancho y el cierre llevan cada uno su clave de cámara")
+    if mundo_de_escena(g, esc[0]) != mundo_de_escena(g, cierre):
+        return falla("--sugerir bucle: el gancho abre en el mundo «%s» y el cierre está en «%s»: el bucle pide que el cierre vuelva a ese mundo "
+                     "(C3D13 lo permite solo al cierre); eso es un cambio de guion, no de una clave" % (mundo_de_escena(g, esc[0]), mundo_de_escena(g, cierre)))
+    c0, cf = esc[0]["camara"][0], cierre["camara"][-1]
+    cam = {k: c0[k] for k in CLAVES_ENCUADRE if k in c0 and c0[k] != cf.get(k)}
+    quita = [k for k in CLAVES_ENCUADRE if k in cf and k not in c0]
+    if not cam and not quita:
+        print("el cierre ya termina en el encuadre del gancho (%s): nada que aplicar" % c0.get("mira"))
+        return 0
+    antes = {k: cf.get(k) for k in list(cam) + quita}
+    cf.update(cam)
+    for k in quita:
+        cf.pop(k, None)
+    el = "camara:%d" % (len(cierre["camara"]) - 1)
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": cierre.get("n"), "elemento": el, "antes": antes,
+                                        "cambios": cam, "quita": quita, "por": a.por or "C3D10: el cierre vuelve al encuadre del gancho"})
+    escribir(ruta, g)
+    ruta_t = os.path.join(trabajo, "tiempos.json")
+    con_voz = os.path.exists(ruta_t) and bool(leer(ruta_t).get("real"))
+    pasos = [["guion", trabajo, "--check"]] + ([["tiempos", trabajo]] if con_voz else [])
+    paso, fallas = gates_aplicar(pasos, con_voz)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        for p_ in pasos:
+            subprocess.run([sys.executable, os.path.abspath(__file__)] + p_, cwd=RAIZ, capture_output=True)
+        return falla("el encuadre del gancho no pasa los gates como último cuadro del cierre: deshecho. Prueba esa clave con "
+                     "`aplicar --escena %s --elemento %s --set mira=%s --sugerir` (azimut y elevación que sí pasan)" % (cierre.get("n"), el, json.dumps(c0.get("mira"), ensure_ascii=False)))
+    print("ajuste aplicado · escena %s · %s · el cierre termina en el encuadre del gancho (%s) · %s ok" % (cierre.get("n"), el, json.dumps(cam, ensure_ascii=False), " + ".join(p_[0] for p_ in pasos)))
+    return 0
+
+
+CLAVES_ANCLA = ("dice", "hasta_dice", "velo_dice", "salto_hora")
+
+
+def aplicar_voz(a, trabajo, ruta, original, g):
+    """m531: una retoma (V23, una palabra que la voz traba) pide cambiar la FRASE, no solo regrabarla. Cambia `--cambia`
+    por `--por-texto` en el texto de la escena --voz N, en `guion.narracion` y en toda ancla de esa escena que la cite
+    (`dice`, `hasta_dice`, `velo_dice`, `salto_hora`, `cambios[].dice`); corre guion --check y, si falla, lo deshace.
+    No corre `tiempos`: la voz grabada ya no dice eso; después va `voz --sueltas N` y `tiempos`."""
+    viejo, nuevo = (a.cambia or "").strip(), (a.por_texto or "").strip()
+    if not viejo or not nuevo:
+        return falla("--voz N va con --cambia \"frase de hoy\" y --por-texto \"frase nueva\"")
+    esc = next((e for e in g.get("escenas") or [] if isinstance(e, dict) and e.get("n") == a.voz), None)
+    if not esc:
+        return falla("el guion no tiene la escena %s" % a.voz)
+    donde = [k for k in ("texto", "final") if isinstance(esc.get(k), str) and viejo in esc[k]]
+    if not donde:
+        return falla("la escena %d no dice «%s» (va literal, como está en su `texto`)" % (a.voz, viejo))
+    if sum(esc[k].count(viejo) for k in donde) > 1:
+        return falla("la escena %d dice «%s» más de una vez: da una frase más larga para que sea única" % (a.voz, viejo))
+    tocadas = []
+
+    def anclas(o, ruta_o=""):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in CLAVES_ANCLA and isinstance(v, str) and VD._norm(viejo) in VD._norm(v):
+                    o[k] = re.sub(re.escape(viejo), lambda _m: nuevo, v, flags=re.I) if re.search(re.escape(viejo), v, re.I) else nuevo
+                    tocadas.append("%s%s" % (ruta_o, k))
+                else:
+                    anclas(v, "%s%s." % (ruta_o, k))
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                anclas(v, "%s%d." % (ruta_o[:-1] + ":" if ruta_o.endswith(".") else ruta_o, i))
+    for k in donde:
+        esc[k] = esc[k].replace(viejo, nuevo)
+    anclas(esc)
+    en_narracion = 0
+
+    def narracion(o):
+        nonlocal en_narracion
+        if isinstance(o, str):
+            en_narracion += o.count(viejo)
+            return o.replace(viejo, nuevo)
+        if isinstance(o, dict):
+            return {k: narracion(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [narracion(v) for v in o]
+        return o
+    if g.get("narracion"):
+        g["narracion"] = narracion(g["narracion"])
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": a.voz, "elemento": "voz", "antes": {"frase": viejo},
+                                        "cambios": {"frase": nuevo}, "anclas": tocadas, "quita": [], "por": a.por or ""})
+    escribir(ruta, g)
+    paso, fallas = gates_aplicar([["guion", trabajo, "--check"]], False)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        subprocess.run([sys.executable, os.path.abspath(__file__), "guion", trabajo, "--check"], cwd=RAIZ, capture_output=True)
+        return falla("`guion --check` falla con la frase nueva: deshecho (guion.json como estaba)")
+    print("voz cambiada · escena %d · «%s» → «%s» · %d ancla(s)%s%s · guion --check ok" % (a.voz, viejo, nuevo, len(tocadas), " (%s)" % ", ".join(tocadas) if tocadas else "",
+                                                                                 "" if en_narracion or not g.get("narracion") else " · AVISO: `narracion` no traía la frase literal"))
+    print("sigue: python3 scripts/video3d.py voz %s --sueltas %d  →  regrabar esa escena  →  python3 scripts/video3d.py tiempos %s" % (rel(trabajo), a.voz, rel(trabajo)))
+    return 0
+
+
+def aplicar_caption(a, trabajo, ruta, original, g):
+    """m467: el texto de publicación se corrige sin pasar por el guion ni por la voz: --elemento caption --set tiktok="…"
+    (una clave por plataforma; --quitar no vale: V5 pide las cuatro). Rastro en guion.ajustes; corre guion --check (que
+    con la voz real no toca los tiempos, m487) y lo deshace si falla."""
+    plataformas = [k for k, _ in VD.PLATAFORMAS]
+    cam = {}
+    for par in a.set or []:
+        k, igual, val = par.partition("=")
+        if not igual or k.strip() not in plataformas:
+            return falla("--elemento caption va con --set PLATAFORMA=\"texto\" (%s); llegó «%s»" % (", ".join(plataformas), par[:60]))
+        cam[k.strip()] = val   # texto tal cual (un caption que empieza por un número no es JSON)
+    if not cam:
+        return falla("nada que aplicar: --set tiktok=\"…\" (%s)" % ", ".join(plataformas))
+    cap = g.get("caption") if isinstance(g.get("caption"), dict) else {}
+    antes = {k: cap.get(k) for k in cam}
+    cap.update(cam)
+    g["caption"] = cap
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": None, "elemento": "caption", "antes": antes,
+                                        "cambios": cam, "quita": [], "por": a.por or ""})
+    escribir(ruta, g)
+    paso, fallas = gates_aplicar([["guion", trabajo, "--check"]], False)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        subprocess.run([sys.executable, os.path.abspath(__file__), "guion", trabajo, "--check"], cwd=RAIZ, capture_output=True)
+        return falla("`guion --check` falla con ese caption: deshecho (guion.json como estaba)")
+    print("ajuste aplicado · caption · %s · guion --check ok" % ", ".join(cam))
+    return 0
+
+
 def cmd_aplicar(a):
     """m303: un ajuste de lo que se VE en un guion que ya tiene voz (la ventana de una marca, una clave de cámara, la
     duración de un titular) sin editar guion.json a mano ni lanzar un retoque del Workflow por un campo. Solo toca los
@@ -2008,6 +2506,28 @@ def cmd_aplicar(a):
     ruta = os.path.join(trabajo, "guion.json")
     original = open(ruta, encoding="utf-8").read()
     g = json.loads(original)
+    if getattr(a, "voz", None) is not None:
+        return aplicar_voz(a, trabajo, ruta, original, g)
+    if getattr(a, "sugerir", None) == "bucle":
+        return aplicar_bucle(a, trabajo, ruta, original, g)
+    if getattr(a, "agregar", None):
+        # m514: un elemento NUEVO (el rótulo que faltaba) sin lanzar al director: se añade vacío al final de su lista y
+        # los --set lo llenan; mismo rastro (antes: null) y mismo deshacer si los gates fallan
+        if a.agregar not in CLASES_AGREGAR or a.escena is None:
+            return falla("--agregar va con --escena N y CLASE en %s" % ", ".join(CLASES_AGREGAR))
+        if a.elemento:
+            return falla("--agregar CLASE crea el elemento: no va con --elemento")
+        esc_n = next((e for e in g.get("escenas") or [] if isinstance(e, dict) and e.get("n") == a.escena), None)
+        if not esc_n:
+            return falla("el guion no tiene la escena %s" % a.escena)
+        if not a.set:
+            return falla("--agregar %s va con sus --set CLAVE=VALOR (p. ej. --set texto=\"…\" --set en=lugar --set dice=\"…\")" % a.agregar)
+        esc_n.setdefault(a.agregar, []).append({})
+        a.elemento = "%s:%d" % (a.agregar, len(esc_n[a.agregar]) - 1)
+    if not a.elemento:
+        return falla("falta --elemento CLASE:I (o --agregar CLASE, --voz N, --sugerir bucle)")
+    if a.elemento == "caption":
+        return aplicar_caption(a, trabajo, ruta, original, g)
     if a.elemento == "portada_t":
         # m415: la portada (cuadro 0) es del guion, no de una escena: --set valor=S (segundos dentro del gancho) o
         # valor="evento"; --quitar valor la devuelve al cuadro 0. El rastro va en guion.ajustes como los demás
@@ -2081,7 +2601,7 @@ def cmd_aplicar(a):
             quita = list(a.quitar or []) if el == a.elemento else []
             if not cam and not quita:
                 continue
-            antes = {k: o.get(k) for k in list(cam) + quita}
+            antes = None if getattr(a, "agregar", None) and el == a.elemento else {k: o.get(k) for k in list(cam) + quita}
             o.update(cam)
             for k in quita:
                 o.pop(k, None)
@@ -2113,12 +2633,21 @@ def cmd_aplicar(a):
         print("\n".join(fallas)[:3000])
         with open(ruta, "w", encoding="utf-8") as f:
             f.write(original)
-        if clase == "camara" and getattr(a, "sugerir", False):
+        sug = getattr(a, "sugerir", None)
+        if sug and getattr(a, "agregar", None):
+            print("AVISO --sugerir no prueba un elemento recién agregado: agrégalo primero con valores que pasen")
+        elif clase == "camara" and sug:
             sugerir_camara(ruta, original, a.escena, int(idx), pasos, con_voz)
+        elif clase == "marcas" and sug:
+            sugerir_marca(ruta, original, a.escena, int(idx), pasos, con_voz)
+        elif sug:
+            print("AVISO --sugerir prueba claves de cámara (azimut, elevación) y marcas (`alto`, ventana); para %s no hay barrido" % clase)
         for p_ in pasos:   # deja locucion.json y maqueta.json como estaban
             subprocess.run([sys.executable, os.path.abspath(__file__)] + p_, cwd=RAIZ, capture_output=True)
-        if clase == "camara" and not getattr(a, "sugerir", False) and any(re.search(r"M3D[456]\b", l) for l in fallas):
+        if clase == "camara" and not sug and any(re.search(r"M3D[456]\b", l) for l in fallas):
             print("PISTA: con --sugerir, aplicar prueba el azimut y la elevación de esa clave y dice qué rango pasa M3D4–M3D6 (m381)")
+        if clase == "marcas" and not sug and any(re.search(r"M3D4\b", l) for l in fallas):
+            print("PISTA: con --sugerir, aplicar prueba otros `alto` (y ventanas) de esa marca y dice cuáles pasan M3D4 en 9:16 y 4:5 (m471)")
         return falla("`%s` falla con el ajuste: deshecho (guion.json como estaba)" % " ".join(paso[:1] + paso[2:] or paso[:1]))
     print("ajuste aplicado · escena %d · %s · %s%s · %s ok" % (a.escena, a.elemento, json.dumps({k: v for k, v in por_elemento.items() if v}, ensure_ascii=False),
                                                          " · quita %s" % ", ".join(a.quitar) if a.quitar else "",
@@ -2146,6 +2675,8 @@ def main():
     s.add_argument("--parte", type=int, help="qué parte es este TRABAJO (1…--de)")
     s.add_argument("--de", type=int, help="cuántas partes tiene la serie (2 o 3)")
     s.add_argument("--titulo", help="el título de esta parte (por defecto, el tema)")
+    s.add_argument("--dominio-propio", dest="dominio_propio", action="append", metavar="DOMINIO",
+                   help="la fuente primaria propia de una empresa, gremio o asociación (eegsa.com, agies.org): historia.py la cuenta en este TRABAJO; se repite (m507)")
     s = sub.add_parser("estilo", help="qué dibuja cada estilo, cuánto se ha usado y cuál domina; --check: C3D1 sobre direccion.json")
     s.add_argument("trabajo")
     s.add_argument("--check", action="store_true")
@@ -2178,15 +2709,21 @@ def main():
     s = sub.add_parser("aplicar", help="ajusta un elemento visual de una escena (no la voz) y vuelve a correr los gates")
     s.add_argument("trabajo")
     s.add_argument("--escena", type=int, help="la escena del elemento (no va con portada_t)")
-    s.add_argument("--elemento", required=True, help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular o portada_t (m415: --set valor=S)")
+    s.add_argument("--elemento", help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular, portada_t (m415: --set valor=S) o caption (m467: --set tiktok=\"…\")")
+    s.add_argument("--agregar", metavar="CLASE", help="m514: crea un elemento nuevo de esa clase en la escena (marcas, cifras, anotaciones, eventos, camara) con los --set")
+    s.add_argument("--voz", type=int, metavar="N", help="m531: cambia una frase de la VOZ de la escena N (con --cambia y --por-texto) y sus anclas; después se regraba esa escena")
+    s.add_argument("--cambia", help="con --voz: la frase de hoy, literal")
+    s.add_argument("--por-texto", dest="por_texto", help="con --voz: la frase nueva")
     s.add_argument("--set", action="append", help="CLAVE=VALOR (VALOR en JSON si se puede); se repite; ELEMENTO@CLAVE=VALOR toca otro elemento de la escena en el mismo ajuste (dos claves de cámara que solo pasan juntas)")
     s.add_argument("--quitar", action="append", help="CLAVE que se quita del elemento; se repite")
     s.add_argument("--por", help="por qué (la falla del gate que lo pide: «M3D4 marca Ladera alta 76 %%»)")
-    s.add_argument("--sugerir", action="store_true", help="si el ajuste de una clave de cámara falla, prueba otros azimuts y elevaciones y dice qué rango pasa M3D4–M3D6 (m381)")
+    s.add_argument("--sugerir", nargs="?", const="auto", choices=("auto", "bucle"),
+                   help="si el ajuste falla, prueba y dice qué pasa los gates: de una clave de cámara, azimuts y elevaciones (m381); de una marca, su `alto` y su ventana (m471). "
+                        "`--sugerir bucle` (sin --elemento): pone el encuadre del gancho en la última clave del cierre y lo deja si pasa (C3D10, m460)")
     s = sub.add_parser("storyboard")
     s.add_argument("--sin-escenas", action="store_true", help="solo la hoja del storyboard, sin la hoja ni la medida de cada mundo")
     s.add_argument("trabajo")
-    s.add_argument("--formato", default="9:16")
+    s.add_argument("--formato", default="9:16", choices=("9:16", "4:5"))
     for nombre in ("render", "montar"):
         s = sub.add_parser(nombre)
         s.add_argument("trabajo")

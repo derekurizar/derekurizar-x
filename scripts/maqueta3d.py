@@ -61,9 +61,9 @@ PORTADA_T = 0.1
 VOCABULARIO = os.path.join(SETS, "vocabulario.json")
 CLASES = {"pieza": "piezas", "evento": "eventos", "objeto": "objetos", "anotacion": "anotaciones", "mundo": "mundos"}   # clase → carpeta en video/maqueta/
 ESCALAS = ("pais", "ciudad", "esquema")
-TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos", "lista_objetos")
+TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos", "lista_objetos", "lista_numeros")
 COMUNES = {"pieza": ("id", "tipo"), "evento": ("tipo", "t", "dur", "sfx"), "anotacion": ("tipo", "t", "hasta", "sfx"),   # campos comunes (no van en la ficha)
-           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar")}   # escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298
+           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar", "notas")}   # escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298; notas: texto libre del director (m535)
 # capas del dibujo del terreno que el guion puede apagar (mundo.capas; por defecto todas encendidas). Hoy las usa el
 # estilo `plano`: curvas de nivel, líneas del fondo del mar y retícula de paralelos y meridianos (usuario, 2026-11-15:
 # con `plano` se pregunta siempre si se quieren todas o una versión limpia)
@@ -1116,7 +1116,7 @@ def gates_formato(m, R):
                     pisa += 1
                 t += 0.1
             if tot and pisa / tot > 0.25:
-                F("M3D4", "las marcas «%s» y «%s» se pisan %d %% del tiempo que comparten: cambia el `alto` de una (p. ej. 190) o separa sus ventanas"
+                F("M3D4", "las marcas «%s» y «%s» se pisan %d %% del tiempo que comparten: cambia el `alto` de una o separa sus ventanas (video3d.py aplicar … --sugerir prueba qué `alto` pasa)"
                   % (ka["texto"], kb["texto"], round(100 * pisa / tot)))
 
     # M3D4 · los textos 2D de un evento (m354): un evento que pone texto en la capa (el contador de año de correranios) lo
@@ -1761,6 +1761,21 @@ def limite_render(dur_s):
         return RENDER_LIMITE_BASE_S + RENDER_LIMITE_POR_S * max(0.0, float(dur_s or 0))
 
 
+PROTOCOLO_BASE_MS, PROTOCOLO_POR_S_MS = 300000, 10000   # HyperFrames espera 300 s a cada captura: no basta en una placa larga
+RE_PROTOCOLO = re.compile(r"CAPTURE_PROTOCOL_TIMEOUT|Page\.captureScreenshot timed out|protocolTimeout", re.I)
+
+
+def protocolo_ms(dur_s, factor=1):
+    """m468, m492: cuánto espera HyperFrames a UNA captura del navegador (`--protocol-timeout`, 300 s por defecto). Dos
+    placas de > 3,000 cuadros se cayeron a media captura con ese valor y salieron con 1,200 s: crece con la duración
+    (300 s + 10 s por segundo de video). MAQUETA_PROTOCOLO_MS lo fija a mano; `factor` es el reintento (el doble)."""
+    try:
+        base = max(1000.0, float(os.environ["MAQUETA_PROTOCOLO_MS"]))
+    except (KeyError, ValueError):
+        base = PROTOCOLO_BASE_MS + PROTOCOLO_POR_S_MS * max(0.0, float(dur_s or 0))
+    return int(round(base * factor))
+
+
 def capas_usadas(mundo, escala, hay_marcas):
     """Las capas de geodatos que un mundo usa: las de su escala, los lugares si hay marcas y las de las fichas de sus piezas
     (`capas`, o un parámetro con `capa` que la pieza trae o tiene por defecto). De aquí salen el gate M3D7 y el pie."""
@@ -2117,23 +2132,35 @@ def renderizar(m, f, proy, final, registro, placa=None):
                 return 1
             extra = ["--video-frame-format", "png"]
         # un solo proceso de Chrome SIEMPRE: con varios, el video tiembla
-        orden = HF + ["render", "--fps", str(R["fps"]), "--workers", "1", "--crf", "18", "--quality", "delivery", "--browser-gpu"] + extra + ["-o", os.path.abspath(crudo)]
+        def orden_hf(factor):
+            return (HF + ["render", "--fps", str(R["fps"]), "--workers", "1", "--crf", "18", "--quality", "delivery", "--browser-gpu",
+                          "--protocol-timeout", str(protocolo_ms(R["dur"], factor))] + extra + ["-o", os.path.abspath(crudo)])
         # m370: con el vigía, un render que se cuelga al arrancar el navegador (o deja de sacar cuadros) se mata a los
-        # ≈ 90 s y se reintenta UNA vez, en vez de esperar todo su límite
+        # ≈ 90 s y se reintenta UNA vez, en vez de esperar todo su límite. m468, m492: si una captura pasa su tiempo de
+        # protocolo (CAPTURE_PROTOCOL_TIMEOUT), se reintenta UNA vez con el doble
+        factor, protocolo = 1, False
         for intento in (1, 2):
             if vigia_s() > 0:
-                p, seg = correr_vigilado(orden, proy, registro, limite_render(R["dur"]), vigia_s())
+                p, seg = correr_vigilado(orden_hf(factor), proy, registro, limite_render(R["dur"]), vigia_s())
             else:
-                p, seg = correr(orden, proy, registro, limite=limite_render(R["dur"]))
-            if p.returncode != VIGIA_RC:
+                p, seg = correr(orden_hf(factor), proy, registro, limite=limite_render(R["dur"]))
+            protocolo = p.returncode not in (0, 124, VIGIA_RC) and bool(RE_PROTOCOLO.search((p.stdout or "") + (p.stderr or "")))
+            if p.returncode != VIGIA_RC and not protocolo:
                 break
             if os.path.exists(crudo):
                 os.remove(crudo)
-            print("AVISO render %s: %s%s" % (f, p.stdout.strip().splitlines()[-1].strip(), "; reintento una vez" if intento == 1 else ""))
+            if protocolo:
+                print("AVISO render %s: una captura pasó su tiempo de protocolo (%d s)%s" % (f, protocolo_ms(R["dur"], factor) // 1000, "; reintento una vez con el doble" if intento == 1 else ""))
+                factor = 2
+            else:
+                print("AVISO render %s: %s%s" % (f, p.stdout.strip().splitlines()[-1].strip(), "; reintento una vez" if intento == 1 else ""))
         if p.returncode == VIGIA_RC:
             print("FALLA render %s: se colgó dos veces sin sacar cuadros (ver %s)" % (f, registro)); return 1
         if p.returncode == 124:
             print("FALLA render %s: pasó su límite de %.0f s para %.1f s de video y se detuvo (ver %s; en una máquina lenta, MAQUETA_RENDER_LIMITE_S=<segundos>)" % (f, limite_render(R["dur"]), R["dur"], registro)); return 1
+        if protocolo:
+            print("FALLA render %s: una captura pasó dos veces su tiempo de protocolo (%d s la segunda; ver %s): fíjalo a mano con "
+                  "MAQUETA_PROTOCOLO_MS=<milisegundos>" % (f, protocolo_ms(R["dur"], 2) // 1000, registro)); return 1
         if p.returncode != 0 or not os.path.exists(crudo):
             print("FALLA render %s: hyperframes devolvió %d (ver %s)" % (f, p.returncode, registro)); return 1
         info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=codec_name,pix_fmt,width,height,nb_read_frames",

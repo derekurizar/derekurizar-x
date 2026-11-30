@@ -5060,7 +5060,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "C3D10 avisa que el cierre no mira el mismo lugar que el gancho (pueblo.1.barrio-1 frente a pueblo.centro); el crítico propuso arreglarlo y M3D3/M3D6 lo rechazaron en la vuelta 1.",
       "propuesta": "Que guion --check proponga la clave de cámara de vuelta (último lugar = el del gancho) que pase M3D3/M3D6, como aplicar --sugerir.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m461",
@@ -5137,7 +5137,7 @@
       "archivo": "scripts/video3d.py (aplicar)",
       "problema": "aplicar no admite el caption: la corrección del crítico al caption (TikTok y Shorts, 3C5) se hizo con un script fuera de aplicar",
       "propuesta": "aplicar --elemento caption --set tiktok=… con rastro en guion.ajustes y revisar_caption",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m468",
@@ -5148,7 +5148,7 @@
       "archivo": "scripts/maqueta3d.py",
       "problema": "El render de la placa 9:16 (3,096 cuadros, 5 tramos) falló en el cuadro 745 con CAPTURE_PROTOCOL_TIMEOUT (Page.captureScreenshot > 300 s); se rehízo a mano con PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS=1200000.",
       "propuesta": "Que maqueta3d.py render pase --protocol-timeout (o la variable) escalado por el número de cuadros de la placa, y que producir lo reintente una vez con el doble antes de fallar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m469",
@@ -5181,7 +5181,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "M3D4 con la voz real (marcas Mixco y Santa Catarina Pinula de la escena 7 en 4:5): el `alto` sugerido (190) empeoraba; se probó a mano 190/260/220/20 hasta que 20 pasó.",
       "propuesta": "Extender `aplicar --sugerir` a las marcas: probar un barrido de `alto` y ventanas y decir qué valor pasa M3D4 en 9:16 y 4:5.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m472",
@@ -5236,7 +5236,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "C3D19 obliga a pasar por oscuro al cambiar de hora entre mundos de cerca; para quitar el cuadro negro que el crítico marcó (3C10) hubo que cambiar la hora del acceso de atardecer a día y se perdieron los faros de la hora pico.",
       "propuesta": "Permitir un fundido con cambio de hora cuando el mundo también cambia (otra escala o lugar), o que el director elija la hora pensando en la transición.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m477",
@@ -5335,7 +5335,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Con la voz real M3D5 falló en 4 escenas por dos cifras seguidas (dura fija del guion estimado); hubo que medir los huecos a mano y probar duraciones (una no cabía: 2.9 s de lectura en 3.1 s)",
       "propuesta": "Que `tiempos` sugiera la `dura` que cabe entre las dos cifras (o que `aplicar --sugerir` lo haga también para cifras y marcas)",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m486",
@@ -5357,7 +5357,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Tras la voz, `guion --check` reescribe maqueta.json con tiempos estimados y `entregar` falla («se montó con tiempos estimados») aunque solo se haya cambiado el caption; hubo que correr `tiempos` otra vez.",
       "propuesta": "Si existe tiempos.json con voz real, `guion --check` valida sin reescribir maqueta.json (o vuelve a aplicar los tiempos reales); y un `aplicar --elemento caption` para tocar el texto de publicación sin pasar por el guion.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m488",
@@ -5368,7 +5368,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "El caption dijo «La cobertura eléctrica del país es de 90.55 %» en presente con una cifra de 2023 (la voz sí decía «era»); se corrigió a mano antes de entregar.",
       "propuesta": "Que el gate del caption exija el año (o un verbo en pasado) junto a cada cifra cuyo periodo no es el actual, como 3C12 en la pantalla.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m489",
@@ -5412,7 +5412,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "La placa 9:16 (3,121 cuadros) falló con CAPTURE_PROTOCOL_TIMEOUT a 48 % con el protocolTimeout de 300 s; repetir con PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS=1200000 la sacó",
       "propuesta": "Que `render` fije un protocolTimeout mayor por defecto para videos de más de 90 s, o reintente una vez con el doble ante CAPTURE_PROTOCOL_TIMEOUT",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m493",
@@ -5445,7 +5445,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Los captions generalizan una cifra acotada: TikTok y Facebook dicen «cerros de hasta 70 m, a 75 grados» cuando la voz dice «en un tramo, a 75 grados»; y el de Facebook termina con el cierre c1 («el corte cede») aunque el usuario eligió c5.",
       "propuesta": "Que revisar_caption coteje el alcance de cada cifra con su `nota` (como 3C12) y que el caption se regenere desde el cierre elegido tras elegir_cierre.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m496",
@@ -5544,7 +5544,7 @@
       "archivo": "scripts/video3d.py · referencias/roles/video-critico/3d.md",
       "problema": "El guion pasó guion --check y la crítica 3D con hechos sin verificar en la voz: «se tragó una casa» (2010), «la causa sigue en disputa… otros, a la erosión» (la erosión era del estudio de 2007). El gate solo coteja cifras (V2), no las cláusulas de hechos, y 3C12 tampoco.",
       "propuesta": "guion --check: cada frase con verbo de hecho debe apuntar a un hecho verificado (hechos_voz) o fallar; vetar «sigue en disputa / no se sabe» (regla 2026-11-21) también en video3d; que el crítico en modo 3D coteje hechos, no solo cifras.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m505",
@@ -5566,7 +5566,7 @@
       "archivo": "referencias/roles/video3d-director.md",
       "problema": "Uno de los 5 cierres (c3) declaraba lo no verificado: «lo que abrió el cráter… sigue en disputa».",
       "propuesta": "El modo cierres prueba cada cierre contra el veto de lo no verificado (H37 de historia.py) además de guion --check.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m507",
@@ -5588,7 +5588,7 @@
       "archivo": "scripts/video3d.py guion --check",
       "problema": "M3D5 (titular del gancho 4.2 s < 4.7 s de lectura) solo falló con la voz real y detuvo producir.",
       "propuesta": "Con tiempos estimados, guion --check avisa cuando el titular queda a < 15 % de su tiempo de lectura y sugiere hasta: N.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m509",
@@ -5599,7 +5599,7 @@
       "archivo": "scripts/video3d.py (V2 en rótulos)",
       "problema": "El rótulo «muertos en 2007, zona 6» se rechazó porque el «6» de «zona 6» cuenta como cifra sin respaldo.",
       "propuesta": "Exentar «zona N» (y avenida/calle N) del cotejo de cifras.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m510",
@@ -5654,7 +5654,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "aplicar no puede AGREGAR un elemento (marcas:0 en una escena sin marcas → «no tiene marcas:0»); para sumar el rótulo de los aisladores hubo que lanzar al director.",
       "propuesta": "aplicar --agregar CLASE con --set, con el mismo rastro en guion.ajustes y el mismo deshacer si guion --check falla.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m515",
@@ -5764,7 +5764,7 @@
       "archivo": "scripts/video3d.py (C3D4, bloque m339)",
       "problema": "C3D4 avisa por la atribución hablada «según Asazgua» del +11 %, aunque la verificación lo dejó en disputa (otra fuente da ≈ 7 %); una cifra en_disputa en base/datos.json se queda fuera, así que no hay forma de declararlo.",
       "propuesta": "Que una cifra del guion pueda llevar \"disputa\": true (exige la segunda fuente en verificacion_*.json) y apague C3D4 en esa escena.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m525",
@@ -5841,7 +5841,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Una retoma por V23 (voz trabada en E3) exige cambiar el texto, pero `aplicar` no puede tocar la narración: hubo que lanzar un agente director a mano para cambiar «volvió a entrar» por «entró de nuevo»",
       "propuesta": "Un `aplicar --voz N --texto` (o modo `retoma_voz` del Workflow) que cambie la frase de una escena en narración, escena y anclas dice, y corra guion --check",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m532",
@@ -5885,7 +5885,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Los mundos llevan parámetros que el catálogo ignora (nota, aviso, sostiene_trazo, solo_blender, nota_hora): 8 avisos por corrida",
       "propuesta": "Que guion --check los rechace al escribirse (el director los usa como notas) o abrir un campo `notas` libre en el mundo",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m536",

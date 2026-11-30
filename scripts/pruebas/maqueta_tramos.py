@@ -175,6 +175,19 @@ if os.path.exists(os.path.join(FIXV, "guion.json")):
         ok(any(x.startswith("C3D19") for x in V3.revisar_guion(g8, st, T)[0]), "C3D19: una hora distinta del día sin `hora_razon` debía fallar")
         g8["mundos"]["pueblo"]["hora_razon"] = "el pueblo duerme: pasó de madrugada"
         ok(not any(x.startswith("C3D19") for x in V3.revisar_guion(g8, st, T)[0]), "C3D19: con su razón, la hora pasa")
+        # m476: entre dos mundos de cerca con otra hora, el fundido basta si además cambia el LUGAR (otra receta, set o
+        # escala); con corte, o si el lugar es el mismo, sigue pidiendo `oscuro` o `salto_hora`
+        def c3d19(gx):
+            return [x for x in V3.revisar_guion(gx, st, T)[0] if x.startswith("C3D19")]
+        g9 = copy.deepcopy(g8)
+        g9["mundos"]["plaza"] = {"escala": "esquema", "receta": "plaza", "piezas": []}
+        g9["escenas"][2]["mundo"] = "plaza"   # país → plaza (día) → pueblo (noche, el cierre, con fundido)
+        ok(not c3d19(g9), "C3D19 (m476): con fundido y otro lugar, el cambio de hora pasa: %s" % c3d19(g9))
+        g9["escenas"][-1]["transicion"] = "corte"
+        ok(c3d19(g9), "C3D19 (m476): con corte, el cambio de hora entre dos mundos de cerca debía fallar")
+        g9["escenas"][-1]["transicion"] = "fundido"
+        g9["mundos"]["plaza"]["receta"] = g9["mundos"]["pueblo"]["receta"]
+        ok(c3d19(g9), "C3D19 (m476): el mismo lugar a otra hora con fundido debía fallar (el fundido solo vale si cambia el lugar)")
         g4 = copy.deepcopy(g2)
         g4["mundos"]["sobra"] = {"escala": "esquema", "receta": "plaza", "piezas": []}
         ok(any(x.startswith("C3D12") for x in V3.revisar_guion(g4, st, T)[0]), "C3D12: un mundo sin usar debía fallar")

@@ -2065,11 +2065,21 @@ def exentar_de_cada(texto, vals):
     return RE_DE_CADA.sub(de_cada, texto)
 
 
+# m509: el número de una dirección no es una cifra: «zona 6», «avenida 7», «calle 12», «6a avenida», «12 calle» nombran un
+# lugar (el rótulo «muertos en 2007, zona 6» se rechazaba por el 6). «km 52» y «ruta 9» sí pueden ser un dato: no entran.
+RE_DIRECCION = re.compile(r"\b(zonas?|avenida|av\.|calle|calzada)\s+\d{1,2}(?:\s*(?:,|y)\s*\d{1,2})*\b(?![.,]\d)|\b\d{1,2}\s?(?:a\.?|ª)?\s+(avenida|calle)\b", re.I)
+
+
+def sin_direcciones(texto):
+    """El texto sin los números de sus direcciones (queda la palabra: «zona», «avenida», «calle»)."""
+    return RE_DIRECCION.sub(lambda m: " %s " % (m.group(1) or m.group(2)), texto or "")
+
+
 def sin_respaldo(texto, valores, extra=()):
     """Números de un texto de pantalla (golpe, pantalla, linea) sin respaldo: como `sueltos` con max_entero=1, y
-    «A de cada B» vale si B/A está respaldado (o A lo está cuando B = 100)."""
+    «A de cada B» vale si B/A está respaldado (o A lo está cuando B = 100). El número de una dirección no cuenta (m509)."""
     vals = list(valores) + [(round(float(x), 6), 1.0) for x in extra]
-    return VM.sueltos(exentar_de_cada(texto, vals), vals, max_entero=1)
+    return VM.sueltos(exentar_de_cada(sin_direcciones(texto), vals), vals, max_entero=1)
 
 
 def es_anio_o_fecha(seg_p, siguiente):
