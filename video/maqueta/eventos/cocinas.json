@@ -1,0 +1,87 @@
+{
+ "tipo": "cocinas",
+ "clase": "evento",
+ "cuando": "con qué cocinan los hogares del pueblo de casas: humo del techo (leña), cilindro de gas junto a la casa o nada, por tono o barrio",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "pueblo"
+   ],
+   "requerido": true,
+   "descripcion": "el pueblo (con `objeto: casa`: el dato es de hogares)"
+  },
+  "grupo": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "las casas que llevan la señal: un tono que tienen en `t` (acento, crema, gris, tenue: tras un `gente` marcar o repartir), «barrio-N» (el grupo N del último reparto u orden antes de `t`) o «K.barrio-N» (el del K-ésimo). El evento se ancla en el CENTRO de esas casas (lo que miden M3D6 y M3D9; con barrio-N es el lugar «<pieza>.barrio-N»): una toma de cerca que mira ahí puede quedarse lo que dure la frase"
+  },
+  "senal": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "humo",
+    "cilindro",
+    "nada"
+   ],
+   "defecto": "humo",
+   "descripcion": "humo: columna suave gris claro desde la cumbrera, sin llamas ni cantidad (de noche, fogón tenue en las ventanas) · cilindro: gas propano de 25 lb genérico junto al costado este de la casa (en el pasillo entre columnas), sin marca ni color propio, sin humo; se ve por los pasillos con la cámara al sur (azimut ≈ 0) · nada: sin señal (electricidad)"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "humo: qué tan alta y densa se ve la columna (ilustrativo: no es una medida de humo)"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2.2,
+   "descripcion": "cilindro: cuántas veces su tamaño real (0.31 × 0.62 m) para que se lea a 90–190 m (maqueta, no a escala)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "necesita": [
+  "pueblo"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "columna de humo por casa (bocanadas que suben y se abren con viento leve)",
+  "resplandor de fogón en las ventanas, de noche",
+  "cilindro de gas de 25 lb: pie, cuerpo con costura, hombro, válvula y aro de agarre",
+  "sombra de contacto del cilindro"
+ ],
+ "animado": "el humo sube sin parar desde que su casa entra (de oeste a este, en el 45 % de la duración); el cilindro brota con un rebote corto; todo se apaga con el `gente` que mueve esas casas (volver, otro reparto)",
+ "gente": "ninguna (las casas son las del pueblo)",
+ "distancia_m": 140,
+ "caja_m": [
+  8,
+  8,
+  20
+ ],
+ "ejemplo": {
+  "t": 4.2,
+  "dur": 2.0,
+  "tipo": "cocinas",
+  "pieza": "pueblo",
+  "grupo": "barrio-1",
+  "senal": "humo",
+  "intensidad": 0.6
+ }
+}

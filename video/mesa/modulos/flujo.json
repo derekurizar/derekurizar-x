@@ -1,0 +1,36 @@
+{
+ "id": "flujo",
+ "clase": "grafica",
+ "descripcion": "¿Quién elige a quién?: de 2 a 4 fichas en vertical unidas por flechas que se trazan; junto a cada flecha, cuántos pasan (puntos que se llenan) y su rótulo; la última, en el acento, es lo que resulta.",
+ "cuando": "La voz cuenta una cadena de elección o de filtro (postulación → Congreso → Corte; quién propone, quién vota, quién queda) y cuántos pasan en cada paso.",
+ "parametros": {
+  "cajas": {"tipo": "lista", "requerido": true, "descripcion": "De 2 a 4 cajas de arriba abajo: {nombre (1–4 palabras: quién es), que (1–5 palabras: qué hace)}; la última es lo que resulta y va en el acento."},
+  "pasos": {"tipo": "lista", "requerido": false, "descripcion": "Uno por flecha (cajas − 1): {cantidad (entero 1–60, opcional: un punto por cada uno, con respaldo), texto (rótulo de 1–3 palabras: «26 candidatos», «elige 13»)}."},
+  "fuente": {"tipo": "texto", "requerido": false, "descripcion": "La fuente, en letra chica al pie («Constitución Política, artículo 215»)."},
+  "caja2_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz que nombran la caja 2: la primera flecha se traza, sus puntos se llenan y la caja aterriza."},
+  "caja3_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz que nombran la caja 3 (segunda flecha)."},
+  "caja4_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz que nombran la caja 4 (tercera flecha)."}
+ },
+ "ejemplo": {"datos": {
+  "cajas": [
+   {"nombre": "Comisión de Postulación", "que": "Propone una lista"},
+   {"nombre": "Congreso", "que": "Vota y elige"},
+   {"nombre": "Corte Suprema de Justicia", "que": "13 magistrados"}
+  ],
+  "pasos": [
+   {"cantidad": 26, "texto": "26 candidatos"},
+   {"cantidad": 13, "texto": "elige 13"}
+  ],
+  "fuente": "Constitución Política, artículo 215"
+ }},
+ "tamano": [600, 640],
+ "fondo": "ninguno",
+ "sonido": "papel",
+ "sonidos": [
+  {"id": "tic", "en": "caja2"},
+  {"id": "tic", "en": "caja3"},
+  {"id": "tic", "en": "caja4"}
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

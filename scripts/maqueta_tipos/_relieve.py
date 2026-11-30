@@ -11,7 +11,8 @@ Un campo, en UNIDADES DE LA ESCENA (esquema y ciudad: metros), con su `caja` [x0
   plano(poligono, z)                {"tipo": "plano", "poligono": [x0, y0, …], "z": h}: una plataforma a una altura
   malla(caja, nx, ny, z, poligono)  {"tipo": "malla", "caja", "nx", "ny", "z": [fila por fila, de y0 a y1], "poligono"?}:
                                     una cuadrícula bilineal (cualquier otra forma: una ladera con terrazas)
-Donde varios campos cubren un punto manda el más alto; donde ninguno, el relieve es 0. El mismo cálculo que `relieve` de
+Donde varios campos cubren un punto manda el más alto; donde ninguno, el relieve es 0. Un campo con `hundir: True`
+resta (hundir(c)); uno con `solo_caminos` solo vale para lo que va por esos caminos (solo_caminos(c, nombres)). El mismo cálculo que `relieve` de
 video/maqueta/motor.js (los dos leen los mismos números, redondeados a centímetros)."""
 import math
 
@@ -83,14 +84,34 @@ def campo_en(c, x, y):
     return None
 
 
-def en(campos, x, y):
-    """El relieve de pieza en (x, y): el campo más alto que lo cubre; 0 si ninguno."""
-    h = None
+def en(campos, x, y, camino=None):
+    """El relieve de pieza en (x, y): el campo más alto que lo cubre; 0 si ninguno. Dos marcas opcionales por campo (m365,
+    el mismo cálculo que `relieve` de motor.js): `hundir: True` resta (manda el más hondo de ellos y se suma al más alto de
+    los demás: una barranca, una fosa) y `solo_caminos: [nombres]` solo vale para lo que va por esos caminos (`camino`)."""
+    h, b = None, None
     for c in campos or ():
+        sc = c.get("solo_caminos")
+        if sc and (camino is None or camino not in sc):
+            continue
         v = campo_en(c, x, y)
-        if v is not None and (h is None or v > h):
+        if v is None:
+            continue
+        if c.get("hundir"):
+            if b is None or v < b:
+                b = v
+        elif h is None or v > h:
             h = v
-    return h or 0.0
+    return (h or 0.0) + (b or 0.0)
+
+
+def hundir(campo):
+    """Marca un campo como relieve NEGATIVO (sus z van ≤ 0: lo que baja el suelo)."""
+    return dict(campo, hundir=True)
+
+
+def solo_caminos(campo, nombres):
+    """Un campo que solo vale para lo que sigue esos caminos (un tablero: lo de abajo no salta a él)."""
+    return dict(campo, solo_caminos=list(nombres))
 
 
 def revisar(campos, que, Falla):

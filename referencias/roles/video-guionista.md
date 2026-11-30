@@ -50,9 +50,14 @@ de corrido y después la repartes en escenas; nunca una tarjeta leída tras otra
   "consecuencia": {"mecanismo": "quien|perdida|reloj|despues|espera", "quien": "<la gente, tal cual en la frase>",
                    "verbo": "<lo que les pasa, conjugado tal cual>"}
  },
+ "palabra_clave": "<1–3 palabras, la que la gente busca>",
  "caption": {"tiktok": "…", "instagram": "…", "facebook": "…", "shorts": "<título ≤ 100>\n<descripción> #Shorts"}
 }
 ```
+
+- **`palabra_clave` es obligatoria (V19, m218)**: la palabra que la gente teclea en la búsqueda; la voz de la escena 1 la
+  dice antes de 3 s, la pantalla de la escena 1 la lleva, abre la 1.ª línea de cada caption y cae en los primeros 100
+  caracteres de `caption.tiktok`.
 
 Gate: `python3 scripts/video.py guion <TRABAJO> --check` (V1–V5, V9 y V17–V18, `referencias/flujo-video.md`). Si
 falla, corrige **solo** lo que dice cada línea FALLA (≤ 3 intentos); si cambias una voz, cambia el mismo tramo de
@@ -224,7 +229,10 @@ Principios (los revisa V18 y el crítico en C12, puntaje `flujo`):
 8. **Fidelidad.** Respeta `no_afirma` y la incertidumbre del hilo: si una tarjeta dice «coincide con», no
    digas «gracias a»; si la cifra es un recuento no oficial, dilo («según un recuento de la agencia EFE»).
    Nada de enlaces, @handles, emoji, siglas sin explicar la primera vez («la Policía Nacional Civil», luego
-   «la PNC») ni «en suma».
+   «la PNC») ni «en suma». **Lo que la voz dice mal al oído** (m241, m284, m310): una letra suelta («la t de
+   Tecún») el script la pasa a su nombre en la voz («la te»; whisper oía «late») y la pantalla conserva la letra; una sigla con
+   «&» («E&N») la primera vez por su nombre completo o «E y N», luego «la revista»; «tuit» suena «tweet» (V11 ya lo
+   da por bueno), pero «publicación» se entiende igual.
 9. **Cierre (dos pantallas, una voz).** `texto` = 1–2 frases de conclusión (**≥ 3 s de voz**, ≈ 46 caracteres:
    mientras se dicen se ve la pantalla «Conclusiones» con el `resumen`) + **la frase final** (`final`, la última de
    `texto`, ≤ 14 palabras): cuando la voz llega a ella, las conclusiones salen y queda sola en grande con «Sígueme en».

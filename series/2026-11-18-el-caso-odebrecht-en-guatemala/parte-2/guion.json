@@ -1,0 +1,325 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-2",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-2",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2012",
+   "titulo": "Los préstamos",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2016",
+   "titulo": "La denuncia",
+   "escena": 9
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Odebrecht se quedó con una carretera de Guatemala. Cuatro carriles hasta la frontera. Años después, alguien contaría cuántos kilómetros se ampliaron de verdad. La obra era la CA-2 Occidente, la carretera de la Costa Sur. Arrancaba en Cocales, en Suchitepéquez. Y llegaba a Tecún Umán, en San Marcos, junto a la frontera con México. Entonces, ampliarla a cuatro carriles le tocaría a Odebrecht, la constructora brasileña."
+  },
+  {
+   "acto": 2,
+   "texto": "Pero esa obra la iba a pagar Guatemala, con deuda. El 11 de octubre de 2012, el Congreso aprobó en un solo día cuatro préstamos por US$569.5 millones. Uno de los cuatro guardaba una condición. El préstamo de US$399 millones ya traía constructora: la obra tenía que ser de Odebrecht. Por eso, a finales de 2012 o a inicios de 2013, el Ministerio de Comunicaciones le adjudicó la ampliación de 140 kilómetros, y el ministro de entonces firmó el contrato por Q3 mil millones. Meses antes, el día del voto, la bancada de Líder dijo en el pleno: {250:m} mil quetzales por cada diputado a favor."
+  },
+  {
+   "acto": 3,
+   "texto": "Casi cuatro años después, a finales de julio de 2016, la Contraloría denunció la obra, y la fiscal Aldana lo hizo público: el Estado ya había pagado más de lo que se había construido. Dos años después, en 2018, la obra llevaba casi cinco años, y Odebrecht solo había ampliado unos 43 de los 140 kilómetros. Los otros 97 siguieron sin ampliar. Y una auditoría de la Contraloría señaló la obra sobrevalorada; por cuánto, ninguna fuente lo publicó. En la Costa Sur, 97 kilómetros se quedaron sin sus cuatro carriles. Lo que no se ha dicho es quién le abrió esa obra a Odebrecht."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p2h1",
+   "escena": 7
+  },
+  {
+   "id": "p2h2",
+   "escena": 10
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   6,
+   7,
+   8
+  ],
+  [
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 1879,
+ "duracion_s": 126.7,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 3,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "resultado",
+  "visual": "foto",
+  "pantalla": "Odebrecht y su carretera",
+  "linea": "Cuatro carriles hasta la frontera",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "Años después, alguien contaría cuántos kilómetros se ampliaron de verdad.",
+  "forma": "presagio",
+  "en": 2,
+  "pago": 11,
+  "revela": 1,
+  "pregunta": "¿Cuánto de la carretera de Odebrecht existía?"
+ },
+ "bisagra": {
+  "texto": "Uno de los cuatro guardaba una condición.",
+  "forma": "secreto",
+  "en": 5,
+  "pago": 6
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Odebrecht se quedó con una carretera de Guatemala. Cuatro carriles hasta la frontera.",
+   "voz": "Odebrecht se quedó con una carretera de Guatemala. Cuatro carriles hasta la frontera.",
+   "dur": 5.77,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "Años después, alguien contaría cuántos kilómetros se ampliaron de verdad.",
+   "voz": "Años después, alguien contaría cuántos kilómetros se ampliaron de verdad.",
+   "dur": 4.658,
+   "hechos": [
+    "pol-h13"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "deptos",
+   "pantalla": "La obra era la CA-2 Occidente, la carretera de la Costa Sur. Arrancaba en Cocales, en Suchitepéquez. Y llegaba a Tecún Umán, en San Marcos, junto a la frontera con México.",
+   "voz": "La obra era la CA-dos Occidente, la carretera de la Costa Sur. Arrancaba en Cocales, en Suchitepéquez. Y llegaba a Tecún Umán, en San Marcos, junto a la frontera con México.",
+   "dur": 12.195,
+   "hechos": [
+    "pol-h13"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Entonces, ampliarla a cuatro carriles le tocaría a Odebrecht, la constructora brasileña.",
+   "voz": "Entonces, ampliarla a cuatro carriles le tocaría a Odebrecht, la constructora brasileña.",
+   "dur": 6.298,
+   "hechos": [
+    "pol-h13"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Luiz gonzaga da silva filho · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "explica",
+   "pantalla": "Pero esa obra la iba a pagar Guatemala, con deuda. El 11 de octubre de 2012, el Congreso aprobó en un solo día cuatro préstamos por US$569.5 millones. Uno de los cuatro guardaba una condición.",
+   "voz": "Pero esa obra la iba a pagar Guatemala, con deuda. El once de octubre de dos mil doce, el Congreso aprobó en un solo día cuatro préstamos por quinientos sesenta y nueve millones quinientos mil dólares. Uno de los cuatro guardaba una condición.",
+   "dur": 17.007,
+   "hechos": [
+    "car-h02"
+   ],
+   "fotos": [],
+   "animacion": "embudo-filtro",
+   "mecanismo": "embudo"
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "El préstamo de US$399 millones ya traía constructora: la obra tenía que ser de Odebrecht.",
+   "voz": "El préstamo de trescientos noventa y nueve millones de dólares ya traía constructora: la obra tenía que ser de Odebrecht.",
+   "dur": 7.763,
+   "hechos": [
+    "odb-h02"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Por eso, a finales de 2012 o a inicios de 2013, el Ministerio de Comunicaciones le adjudicó la ampliación de 140 kilómetros, y el ministro de entonces firmó el contrato por Q3 mil millones.",
+   "voz": "Por eso, a finales de dos mil doce o a inicios de dos mil trece, el Ministerio de Comunicaciones le adjudicó la ampliación de ciento cuarenta kilómetros, y el ministro de entonces firmó el contrato por tres mil millones de quetzales.",
+   "dur": 14.594,
+   "hechos": [
+    "car-h04"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: expansion.mx",
+     "origen": "medio",
+     "licencia": "© expansion.mx (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "Meses antes, el día del voto, la bancada de Líder dijo en el pleno: 250 mil quetzales por cada diputado a favor.",
+   "voz": "Meses antes, el día del voto, la bancada de Líder dijo en el pleno: doscientos cincuenta mil quetzales por cada diputado a favor.",
+   "dur": 9.882,
+   "hechos": [
+    "pol-h12"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Casi cuatro años después, a finales de julio de 2016, la Contraloría denunció la obra, y la fiscal Aldana lo hizo público: el Estado ya había pagado más de lo que se había construido.",
+   "voz": "Casi cuatro años después, a finales de julio de dos mil dieciséis, la Contraloría denunció la obra, y la fiscal Aldana lo hizo público: el Estado ya había pagado más de lo que se había construido.",
+   "dur": 13.038,
+   "hechos": [
+    "car-h07"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: U.S. Department of State from United… · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "Dos años después, en 2018, la obra llevaba casi cinco años, y Odebrecht solo había ampliado unos 43 de los 140 kilómetros. Los otros 97 siguieron sin ampliar.",
+   "voz": "Dos años después, en dos mil dieciocho, la obra llevaba casi cinco años, y Odebrecht solo había ampliado unos cuarenta y tres de los ciento cuarenta kilómetros. Los otros noventa y siete siguieron sin ampliar.",
+   "dur": 13.924,
+   "hechos": [
+    "car-h12",
+    "pol-h24"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "Y una auditoría de la Contraloría señaló la obra sobrevalorada; por cuánto, ninguna fuente lo publicó.",
+   "voz": "Y una auditoría de la Contraloría señaló la obra sobrevalorada; por cuánto, ninguna fuente lo publicó.",
+   "dur": 7.865,
+   "hechos": [
+    "pol-h14"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "En la Costa Sur, 97 kilómetros se quedaron sin sus cuatro carriles. Lo que no se ha dicho es quién le abrió esa obra a Odebrecht. Sígueme: en la tercera parte te cuento quién era el ministro de esa carretera.",
+   "voz": "En la Costa Sur, noventa y siete kilómetros se quedaron sin sus cuatro carriles. Lo que no se ha dicho es quién le abrió esa obra a Odebrecht. Sígueme: en la tercera parte te cuento quién era el ministro de esa carretera.",
+   "dur": 16.451,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó",
+  "resumen": [
+   "Préstamo aprobado en 2012",
+   "Una obra pagada con deuda",
+   "A medio hacer en 2018"
+  ],
+  "texto": "En la Costa Sur, 97 kilómetros se quedaron sin sus cuatro carriles. Lo que no se ha dicho es quién le abrió esa obra a Odebrecht.",
+  "tipo": "remate",
+  "forma": "puente",
+  "final": "Lo que no se ha dicho es quién le abrió esa obra a Odebrecht.",
+  "invitacion": "Sígueme: en la tercera parte te cuento quién era el ministro de esa carretera.",
+  "id": "c2",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 2 de 7: Una carretera hacia la frontera · el caso Odebrecht\nOdebrecht se quedó con la ampliación de la CA-2 Occidente, de Cocales a Tecún Umán. Guatemala la pagó con un préstamo del Congreso. Cuánto se construyó.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 2 de 7: Una carretera hacia la frontera · el caso Odebrecht\nOdebrecht y una carretera de cuatro carriles hasta la frontera: el préstamo que aprobó el Congreso en 2012, el contrato y lo que quedó a medias.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 2 de 7: Una carretera hacia la frontera · el caso Odebrecht\nOdebrecht y la CA-2 Occidente: un préstamo aprobado en 2012 que ya traía constructora, y una obra que en 2018 seguía a medias.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "Odebrecht y la carretera hacia la frontera (2/7) #Shorts\nSerie · Parte 2 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

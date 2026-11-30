@@ -1,0 +1,176 @@
+{
+ "tipo": "suelocorte",
+ "clase": "pieza",
+ "cuando": "terreno urbano cortado de frente: roca a un lado, suelo blando al otro, dos edificios gemelos con su cimiento y una perforadora que saca muestras",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en una receta con suelo liso y sin ambiente en 120 m × tamano a la redonda. Publica, con su lev pegado a lo que nombran: roca y blando (en la cara del corte, dentro de su capa), edificio-roca, edificio-blando (en la azotea), cimiento-roca, cimiento-blando (en la cara, bajo cada gemelo), perforadora (a media torre) y muestras (la mesa). Una marca sobre ellos queda anclada; con la cámara lejos, alto 60–90"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el lado blando desde el lado de roca (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo; elevación 10–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 120 m de largo, 60 m de fondo y 40 m de corte; los gemelos de 14 × 14 m: una maqueta, no a escala). Entero en 9:16: dist_m ≈ 175–230 × tamano con mira_lev_m ≈ 30 × tamano; de cerca a la perforadora, mira «<id>.perforadora» a 40–70 m"
+  },
+  "pisos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "pisos de cada gemelo (los dos iguales; 3.2 m por piso). Ilustrativo: no es la altura de ningún edificio real"
+  },
+  "espesor_blando": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    0.8
+   ],
+   "defecto": 0.5,
+   "descripcion": "qué fracción del corte llena el suelo blando bajo el gemelo de la derecha (la roca baja en rampa desde el lado firme). Ilustrativo: sin metros ni cifra en pantalla"
+  },
+  "perforadora": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la perforadora genérica (sin marca ni color de fábrica) sobre un camión chico entre los gemelos: torre con martillo que golpea, varillas en la plataforma, conos, la mesa con la caja de muestras y el sondeo dibujado en la cara del corte con las muestras marcadas; en ciclo de 18.6 s: cuatro golpes bajan la varilla por el sondeo, la muestra (acento) sube por la torre y el técnico la lleva a la caja"
+  },
+  "obra": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2.5
+   ],
+   "defecto": 1.8,
+   "descripcion": "cuánto se agranda la obra del estudio (camión, torre, mesa de muestras y los dos técnicos) alrededor de la torre frente a los gemelos, para que se lea con la cámara a 170–230 m (maqueta, no a escala); 1 = proporción real. La torre y el sondeo de la cara no se corren"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "gente sin rostro: 1 técnico con casco atiende la torre y, tras los golpes, lleva la muestra a la caja de la mesa y vuelve; 2 otro técnico con casco revisa las muestras en la mesa (los dos agrandados con `obra`); 3–4 caminan por las aceras de la calle de atrás, 5–6 conversan frente a la entrada de cada gemelo. Ilustrativo: no es un conteo"
+  },
+  "cimiento": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "zapatas",
+    "placa",
+    "pilotes"
+   ],
+   "defecto": "zapatas",
+   "descripcion": "el cimiento de los dos gemelos, a la vista en el corte: zapatas aisladas con su pedestal y viga de amarre · placa (losa corrida bajo todo el edificio) · pilotes (un cabezal con pilotes que bajan hasta la roca). Tipos genéricos, sin decir cuál usa una obra concreta"
+  },
+  "sacude_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que llega la sacudida (la misma para los dos): la roca y su gemelo casi quietos (vibran poco y rápido); el blando y su gemelo se mecen amplio y lento (exagerado, sin cifras). La roca va fría y oscura y el blando cálido y claro, para que se distingan. También la enciende un evento que escriba la fase «sacudir» de la pieza (0–1; amplificar)"
+  },
+  "sacude_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos segundos dura la sacudida"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: grano y bandas de las capas, grietas de la roca, ventanas encendidas, árboles y la fase de cada ciclo"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "arbol"
+ ],
+ "ejemplo": {
+  "id": "suelo",
+  "tipo": "suelocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "pisos": 6,
+  "espesor_blando": 0.5,
+  "perforadora": true,
+  "obra": 1.8,
+  "personas": 4,
+  "cimiento": "zapatas",
+  "sacude_desde": 3.0,
+  "sacude_s": 5,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el corte: suelo de arriba, roca firme (fría y oscura) con sus juntas y grietas a la izquierda; a la derecha el suelo blando (cálido y claro) en capas finas sobre la roca, que baja en rampa",
+  "dos edificios gemelos de concreto: zócalo, losas que asoman piso por piso, columnas, ventanas por vano, pretil, cuarto de máquinas, tinaco y marquesina de entrada",
+  "el cimiento de cada gemelo a la vista en el corte (zapatas con pedestal y viga de amarre, placa o pilotes hasta la roca)",
+  "la perforadora genérica sobre un camión chico, agrandada con `obra`: cabina, chasis, llantas, torre de celosía con polea, cable, martillo, yunque y varilla; varillas en la plataforma y conos",
+  "el sondeo en la cara del corte con las muestras marcadas y la varilla con su muestreador que baja un tramo por golpe",
+  "la mesa plegable con la caja de muestras (medias cañas de suelo de cada capa) y los tubos de muestreo en una tarima",
+  "el terreno: patio de grama y tierra, banqueta, la calle de atrás con su raya, faroles y árboles",
+  "dos técnicos sin rostro con casco (uno en la torre que lleva la muestra a la caja, otro que revisa en la mesa) y gente que camina"
+ ],
+ "animado": "ciclo puro de t (18.6 s): el martillo sube con el cable y cae sobre el yunque cuatro veces, la varilla baja por el sondeo de la cara, sube con la muestra (acento) por la torre, el técnico la toma, camina a la mesa, la deja en la caja y vuelve; el otro técnico clasifica; la gente camina por las aceras; con la sacudida, la roca y su gemelo casi quietos y el suelo blando y su gemelo se mecen amplio y lento; de noche, ventanas, faroles y la lámpara de la torre",
+ "gente": true,
+ "poses": [
+  "atender",
+  "clasificar",
+  "caminar",
+  "hablar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  90,
+  320
+ ],
+ "caja_m": [
+  120,
+  60,
+  80
+ ]
+}

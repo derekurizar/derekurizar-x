@@ -17,5 +17,6 @@ La línea de tiempo de lo que cuenta el video (2026-11-16).
 - **2018** · Industrias Licoreras de Guatemala es el grupo que hoy lleva la casa Botrán; en 2018 abrió el museo Casa Botrán en Quetzaltenango, y su presidente era Jaime Botrán. · una fuente (La Hora) · La Hora
 - **2018-09-28** · Jaime Botrán: «Creemos y tenemos la esperanza que Casa Botrán atraerá al turista nacional e internacional a Quetzaltenango» · una fuente (La Hora) · La Hora
 - **2021-01-28** · Agexport otorgó a la Industria Licorera Quezalteca el Galardón Nacional a la Exportación 2020, como Exportador del Año. · confirmado · AGN, La Hora, Revista Estrategia y Negocios
+- **2021-01-28** · El presidente Alejandro Giammattei reveló en la gala el nombre de la Industria Licorera Quezalteca como ganadora de Exportador del Año. · una fuente (AGN) · AGN
 - **2021-01-28** · María Mercedes Sánchez: «nos refuerza ese compromiso que hemos tenido durante 20 años en representar a Guatemala en más de 123 países» · una fuente (AGN) · AGN
 - **2021-01-28** · El 28 de enero de 2021 la Industria Licorera Quezalteca ganó el Exportador del Año 2020 de Agexport; su gerente dijo que representa a Guatemala en más de 123 países. · una fuente (AGN) · AGN

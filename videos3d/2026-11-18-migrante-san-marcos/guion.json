@@ -1,0 +1,2555 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "texto": "De San Marcos, en Guatemala, salió el 9.2 % de quienes mandan remesas.",
+      "titular": {
+        "kicker": "SAN MARCOS · GUATEMALA",
+        "texto": "De aquí salió el 9.2 % de los que envían remesas"
+      },
+      "camara": [
+        {
+          "mira": [
+            -91.0,
+            15.2
+          ],
+          "dist_km": 650,
+          "azimut": 0,
+          "elevacion": 62
+        },
+        {
+          "al": "fin",
+          "mira": "san-marcos",
+          "dist_km": 90,
+          "azimut": -10,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "encender",
+          "lugares": [
+            "san-marcos"
+          ],
+          "dur": 2.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "San Marcos",
+          "lugar": "san-marcos",
+          "texto": "San Marcos",
+          "sub": "Departamento"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "9.2",
+          "valor": "9.2 %",
+          "rotulo": "de quienes envían remesas desde afuera son de San Marcos",
+          "cifra": "salida-c02",
+          "fuente": "OIM",
+          "dura": 4.4
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "acto": 1,
+      "texto": "Es el segundo departamento de origen, y no por ser el más pobre: su pobreza, 53.8 %, queda debajo del 56 % del país.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "san-marcos",
+          "dist_km": 110,
+          "azimut": 15,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "su pobreza",
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "53.8",
+          "valor": "53.8 %",
+          "rotulo": "de pobreza en San Marcos, debajo del promedio del país",
+          "cifra": "salida-c16",
+          "fuente": "INE"
+        }
+      ],
+      "n": 2,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "acto": 1,
+      "texto": "Lo que empuja es el trabajo: el 85.35 % de los que se fueron buscaba empleo o mejores ingresos.",
+      "camara": [
+        {
+          "dice": "el trabajo",
+          "mira": "san-marcos",
+          "dist_km": 80,
+          "azimut": 0,
+          "elevacion": 44
+        },
+        {
+          "al": "fin",
+          "mira": "san-marcos",
+          "dist_km": 60,
+          "azimut": -20,
+          "elevacion": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "85.35",
+          "valor": "85.35 %",
+          "rotulo": "se fue por trabajo o mejores ingresos",
+          "cifra": "salida-c04",
+          "fuente": "OIM"
+        }
+      ],
+      "n": 3,
+      "tipo": "desarrollo",
+      "eventos": [
+        {
+          "dice": "el trabajo",
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el trabajo",
+          "lugar": "san-marcos",
+          "texto": "San Marcos",
+          "sub": "Departamento"
+        }
+      ]
+    },
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "acto": 1,
+      "texto": "De los 20 municipios con más deportados, 10 son de San Marcos. En Tacaná, el primero, su alcalde lo resume: campesinos sin terreno y graduados sin trabajo.",
+      "camara": [
+        {
+          "dice": "más deportados",
+          "mira": "san-marcos",
+          "dist_km": 70,
+          "azimut": -25,
+          "elevacion": 44
+        },
+        {
+          "dice": "En Tacaná",
+          "mira": "tacana",
+          "dist_km": 35,
+          "azimut": -20,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": "tacana",
+          "dist_km": 40,
+          "azimut": -10,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "más deportados",
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 1.2
+        },
+        {
+          "dice": "En Tacaná",
+          "tipo": "encender",
+          "lugares": [
+            "tacana"
+          ],
+          "dur": 1.5
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En Tacaná",
+          "lugar": "tacana",
+          "texto": "Tacaná",
+          "sub": "Primero en tasa de deportados"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "10",
+          "valor": "10 de 20",
+          "rotulo": "municipios con más deportados son de San Marcos",
+          "cifra": "salida-c19",
+          "fuente": "IGM · Prensa Libre"
+        }
+      ],
+      "n": 4,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "acto": 1,
+      "texto": "La salida más usada hacia México está en el mismo departamento: Tecún Umán, a la orilla del Suchiate, la frontera más transitada con México. Esa orilla no solo ve salir gente.",
+      "camara": [
+        {
+          "dice": "en el mismo departamento",
+          "mira": [
+            -91.97,
+            14.82
+          ],
+          "dist_km": 100,
+          "azimut": -10,
+          "elevacion": 46
+        },
+        {
+          "dice": "Suchiate",
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 80,
+          "azimut": -15,
+          "elevacion": 48
+        },
+        {
+          "al": "fin",
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 40,
+          "azimut": -25,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en el mismo departamento",
+          "tipo": "mudar",
+          "desde": "san-marcos",
+          "hacia": "ciudad-tecun-uman",
+          "pieza": "pueblos",
+          "altura_km": 10,
+          "dur": 2.6
+        },
+        {
+          "dice": "Suchiate",
+          "tipo": "resaltar",
+          "pieza": "suchiate",
+          "lugar": "ciudad-tecun-uman",
+          "dur": 2.4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Tecún Umán",
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Tecún Umán",
+          "sub": "Ayutla, San Marcos"
+        }
+      ],
+      "n": 5,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "mapa",
+      "secuencia": 2,
+      "acto": 2,
+      "texto": "Hay un paso oficial, pero muchos cruzan el río en balsas de llanta, sin control migratorio.",
+      "camara": [
+        {
+          "dice": "un paso oficial",
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 28,
+          "azimut": -30,
+          "elevacion": 34
+        },
+        {
+          "dice": "pero muchos cruzan el río",
+          "mira": "cruce.rio",
+          "dist_m": 70,
+          "azimut": -60,
+          "elevacion": 16
+        },
+        {
+          "al": "fin",
+          "mira": "cruce.llegada",
+          "dist_m": 90,
+          "azimut": -45,
+          "elevacion": 20
+        }
+      ],
+      "cambios": [
+        {
+          "dice": "pero muchos cruzan el río",
+          "mundo": "camino",
+          "transicion": "fundido"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en balsas de llanta",
+          "lugar": "cruce.llegada",
+          "texto": "Cruce en balsa",
+          "sub": "Esquema"
+        }
+      ],
+      "n": 6,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 2,
+      "acto": 2,
+      "texto": "Del otro lado empiezan unos 3 mil kilómetros hasta la otra frontera de México. Cada año, unos {300:m} mil guatemaltecos se van de forma irregular a Estados Unidos.",
+      "camara": [
+        {
+          "dice": "hasta la otra frontera",
+          "mira": "cruce.monte",
+          "dist_m": 90,
+          "azimut": -10,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "migrante-1"
+          },
+          "dist_m": 26,
+          "azimut": 0,
+          "elevacion": 11,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3 mil",
+          "valor": "3 mil km",
+          "rotulo": "por México, de frontera a frontera",
+          "cifra": "ruta-c02",
+          "fuente": "MSF",
+          "hasta_dice": "Cada año"
+        },
+        {
+          "dice": "guatemaltecos",
+          "valor": "300 mil",
+          "rotulo": "se van de forma irregular cada año",
+          "cifra": "regreso-c19",
+          "fuente": "Cálculo oficial · AGN"
+        }
+      ],
+      "n": 7,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 2,
+      "acto": 2,
+      "texto": "Llegar toma de 15 días a un mes, y de los migrantes recientes de Guatemala, Honduras y El Salvador, el 55 % pagó a un coyote; un solo caso contó más de 20 mil dólares.",
+      "camara": [
+        {
+          "dice": "pagó a un coyote",
+          "mira": {
+            "actor": "migrante-1"
+          },
+          "dist_m": 15,
+          "azimut": -15,
+          "elevacion": 10,
+          "mira_lev_m": 1.4
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "migrante-1"
+          },
+          "dist_m": 22,
+          "azimut": 15,
+          "elevacion": 10,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "migrantes recientes",
+          "valor": "55 %",
+          "rotulo": "pagó a un coyote · migrantes recientes de Guatemala, Honduras y El Salvador",
+          "cifra": "ruta-c06",
+          "fuente": "La Hora",
+          "hasta_dice": "un solo caso"
+        },
+        {
+          "dice": "20 mil",
+          "valor": "US$20 mil",
+          "rotulo": "un solo caso",
+          "cifra": "ruta-c05",
+          "fuente": "La Hora",
+          "dura": 3.4
+        }
+      ],
+      "n": 8,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 2,
+      "acto": 2,
+      "texto": "Caminan juntos para protegerse: en la ruta hay robos, secuestros, extorsiones y torturas.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "migrante-2"
+          },
+          "dist_m": 16,
+          "azimut": 45,
+          "elevacion": 9,
+          "mira_lev_m": 1.4
+        }
+      ],
+      "cifras": [],
+      "n": 9,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 2,
+      "acto": 2,
+      "texto": "En 2024 murieron al menos 1,233 migrantes en las Américas.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -435,
+            420
+          ],
+          "dist_m": 130,
+          "azimut": 0,
+          "elevacion": 20
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1,233",
+          "valor": "1,233",
+          "rotulo": "migrantes muertos en las Américas en 2024",
+          "cifra": "ruta-c27",
+          "fuente": "OIM"
+        }
+      ],
+      "n": 10,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 3,
+      "acto": 3,
+      "texto": "En la frontera de Estados Unidos los encuentran sus autoridades: en el año fiscal 2025 fueron 36,113 guatemaltecos, 78 % menos que un año antes.",
+      "camara": [
+        {
+          "dice": "sus autoridades",
+          "mira": "frontera-norte.grupo",
+          "dist_m": 160,
+          "azimut": 5,
+          "elevacion": 14,
+          "mira_lev_m": 3
+        },
+        {
+          "dice": "fueron",
+          "mira": "frontera-norte.grupo",
+          "dist_m": 32,
+          "azimut": 10,
+          "elevacion": 10,
+          "mira_lev_m": 2
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -360,
+            400
+          ],
+          "dist_m": 140,
+          "azimut": 25,
+          "elevacion": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "sus autoridades",
+          "tipo": "resaltar",
+          "pieza": "frontera-norte",
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "sus autoridades",
+          "lugar": "frontera-norte.valla",
+          "texto": "La valla",
+          "sub": "Esquema",
+          "alto": 50,
+          "hasta_dice": "fueron"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "36,113",
+          "valor": "36,113",
+          "rotulo": "encuentros con guatemaltecos, año fiscal 2025",
+          "cifra": "ruta-c08",
+          "fuente": "CBP · La Hora"
+        }
+      ],
+      "n": 11,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 3,
+      "acto": 3,
+      "texto": "Muchos vuelven. En 2025, Guatemala recibió a 55,181 retornados. San Marcos, con al menos 6,043, fue el segundo departamento de origen.",
+      "camara": [
+        {
+          "dice": "retornados",
+          "mira": {
+            "actor": "bus-regreso"
+          },
+          "dist_m": 55,
+          "azimut": 40,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "bus-regreso"
+          },
+          "dist_m": 26,
+          "azimut": 55,
+          "elevacion": 16,
+          "mira_lev_m": 2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Muchos vuelven",
+          "tipo": "mover",
+          "actor": "bus-regreso",
+          "a": "regreso",
+          "dur": 19
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "55,181 retornados",
+          "valor": "55,181",
+          "rotulo": "retornados en 2025, por aire y por tierra",
+          "cifra": "regreso-c10",
+          "fuente": "IGM",
+          "dura": 4.6
+        },
+        {
+          "dice": "6,043",
+          "valor": "6,043",
+          "rotulo": "retornados de San Marcos en 2025 (corte parcial)",
+          "cifra": "regreso-c08",
+          "fuente": "IGM"
+        }
+      ],
+      "n": 12,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "camino",
+      "secuencia": 3,
+      "acto": 3,
+      "texto": "Y de los retornados que encuestó la OIM, el 73.8 % ya no quiere volver a viajar.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "bus-regreso"
+          },
+          "dist_m": 26,
+          "azimut": 70,
+          "elevacion": 16,
+          "mira_lev_m": 2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "73.8",
+          "valor": "73.8 %",
+          "rotulo": "de los retornados encuestados ya no quiere volver a viajar",
+          "cifra": "regreso-c17",
+          "fuente": "OIM"
+        }
+      ],
+      "n": 13,
+      "tipo": "desarrollo"
+    },
+    {
+      "mundo": "mapa",
+      "secuencia": 3,
+      "acto": 3,
+      "tipo": "cierre",
+      "transicion": "fundido",
+      "texto": "Los que México devuelve por tierra entran por Tecún Umán: la misma orilla por donde más gente sale.",
+      "final": "Por donde más gente sale, México devuelve a los que regresan por tierra.",
+      "camara": [
+        {
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 75,
+          "azimut": -25,
+          "elevacion": 46
+        },
+        {
+          "dice": "la misma orilla",
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 70,
+          "azimut": -15,
+          "elevacion": 46
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.97,
+            14.82
+          ],
+          "dist_km": 140,
+          "azimut": -10,
+          "elevacion": 42
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Tecún Umán",
+          "tipo": "resaltar",
+          "pieza": "suchiate",
+          "lugar": "ciudad-tecun-uman",
+          "dur": 2.4
+        },
+        {
+          "dice": "la misma orilla",
+          "tipo": "encender",
+          "lugares": [
+            "ciudad-tecun-uman"
+          ],
+          "dur": 1.5
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Tecún Umán",
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Tecún Umán",
+          "sub": "Frontera con México"
+        }
+      ],
+      "n": 14,
+      "velo_dice": "por donde más gente sale"
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "razon": "El mapa del país de día, con tinta por altura, es para recorridos y para dónde queda cada cosa: San Marcos, Tecún Umán y el Suchiate se leen sin que el estilo afirme una hora (noche sugeriría que salen de noche, y eso no está verificado). El tramo de México es una escena de cerca con gente que camina: va en `dia`.",
+    "confianza": "alta",
+    "candidatos": [
+      "color",
+      "noche"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "color",
+      "camino": "dia"
+    }
+  },
+  "idea_visual": "San Marcos se enciende en el mapa de Guatemala, un arco de luz salta a Tecún Umán y el Suchiate se ilumina; del otro lado del río la maqueta se vuelve un camino genérico donde un grupo con mochilas camina hasta una valla, y de ahí un bus vuelve por donde vinieron.",
+  "protagonista": "suchiate",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "suchiate",
+          "tipo": "rios",
+          "nombres": [
+            "Río Suchiate"
+          ],
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "san-marcos",
+            "tacana",
+            "malacatan",
+            "ciudad-tecun-uman",
+            "guatemala",
+            "quetzaltenango",
+            "huehuetenango"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "suchiate"
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 14,
+      "tamano_m": 3000,
+      "horizonte": "llano",
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {
+        "orilla": {
+          "x": -500,
+          "y": 50,
+          "nombre": "Orilla"
+        },
+        "camino": {
+          "x": -420,
+          "y": 360,
+          "nombre": "Camino"
+        },
+        "valla": {
+          "x": -420,
+          "y": 610,
+          "nombre": "Valla"
+        },
+        "regreso": {
+          "x": -560,
+          "y": 413,
+          "nombre": "Regreso"
+        },
+        "bus-inicio": {
+          "x": -300,
+          "y": 296,
+          "nombre": "Bus"
+        },
+        "inicio-1": {
+          "x": -460,
+          "y": 368.0,
+          "nombre": "Inicio"
+        },
+        "inicio-2": {
+          "x": -463,
+          "y": 369.35,
+          "nombre": "Inicio"
+        },
+        "inicio-3": {
+          "x": -466,
+          "y": 370.7,
+          "nombre": "Inicio"
+        },
+        "inicio-4": {
+          "x": -469,
+          "y": 372.05,
+          "nombre": "Inicio"
+        }
+      },
+      "piezas": [
+        {
+          "id": "cruce",
+          "tipo": "orillabalsas",
+          "lugar": [
+            -500,
+            50
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_rio_m": 80,
+          "balsas": 5,
+          "por_balsa": 3,
+          "balseros": true,
+          "impulso": "a_pie",
+          "gente_orilla": 10,
+          "vendedores": 3,
+          "ciclo_s": 14,
+          "semilla": 1
+        },
+        {
+          "id": "frontera-norte",
+          "tipo": "vallafrontera",
+          "lugar": [
+            -420,
+            610
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 360,
+          "alto_m": 6,
+          "patrullas": 3,
+          "agentes": 5,
+          "grupo": 10,
+          "llegada_s": 42,
+          "suelo": "pasto",
+          "bus": false,
+          "semilla": 1
+        },
+        {
+          "id": "via",
+          "tipo": "carretera",
+          "camino": "camino",
+          "carriles": 2,
+          "bordillo": true
+        },
+        {
+          "id": "migrante-1",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-1",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "caminar",
+          "variante": 1
+        },
+        {
+          "id": "migrante-2",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-2",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "caminar",
+          "variante": 2
+        },
+        {
+          "id": "migrante-3",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-3",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "cargar",
+          "variante": 3
+        },
+        {
+          "id": "migrante-4",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-4",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "caminar",
+          "variante": 4
+        },
+        {
+          "id": "bus-regreso",
+          "tipo": "actor",
+          "objeto": "buspasajeros",
+          "camino": "via.carril-2",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "bus-inicio"
+            }
+          ]
+        },
+        {
+          "id": "casa-0",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -500,
+            409.6
+          ],
+          "rumbo": 270,
+          "variante": 0
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -470,
+            402.1
+          ],
+          "rumbo": 270,
+          "variante": 1
+        },
+        {
+          "id": "casa-2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -445,
+            384.85
+          ],
+          "rumbo": 270,
+          "variante": 2
+        },
+        {
+          "id": "casa-3",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -410,
+            375.1
+          ],
+          "rumbo": 270,
+          "variante": 3
+        },
+        {
+          "id": "casa-4",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -385,
+            357.85
+          ],
+          "rumbo": 270,
+          "variante": 4
+        },
+        {
+          "id": "casa-5",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -355,
+            350.35
+          ],
+          "rumbo": 270,
+          "variante": 5
+        },
+        {
+          "id": "arbol-0",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -490,
+            367.1
+          ],
+          "variante": 0
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -462,
+            349.5
+          ],
+          "variante": 1
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -438,
+            333.7
+          ],
+          "variante": 2
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -420,
+            335.6
+          ],
+          "variante": 3
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -398,
+            320.7
+          ],
+          "variante": 4
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -372,
+            304.0
+          ],
+          "variante": 5
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -350,
+            304.1
+          ],
+          "variante": 6
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -330,
+            290.1
+          ],
+          "variante": 7
+        },
+        {
+          "id": "casa-b0",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -140,
+            197.6
+          ],
+          "rumbo": 90,
+          "variante": 6
+        },
+        {
+          "id": "casa-b1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -110,
+            176.1
+          ],
+          "rumbo": 90,
+          "variante": 7
+        },
+        {
+          "id": "casa-b2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -85,
+            172.85
+          ],
+          "rumbo": 90,
+          "variante": 8
+        },
+        {
+          "id": "casa-b3",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -40,
+            144.59999999999997
+          ],
+          "rumbo": 90,
+          "variante": 9
+        },
+        {
+          "id": "casa-b4",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -15,
+            141.34999999999997
+          ],
+          "rumbo": 90,
+          "variante": 10
+        },
+        {
+          "id": "casa-b5",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            20,
+            117.59999999999997
+          ],
+          "rumbo": 90,
+          "variante": 11
+        },
+        {
+          "id": "arbol-b0",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -160,
+            250.6
+          ],
+          "variante": 8
+        },
+        {
+          "id": "arbol-b1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -125,
+            240.85
+          ],
+          "variante": 9
+        },
+        {
+          "id": "arbol-b2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -95,
+            233.35
+          ],
+          "variante": 10
+        },
+        {
+          "id": "arbol-b3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -70,
+            210.1
+          ],
+          "variante": 11
+        },
+        {
+          "id": "arbol-b4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -30,
+            198.09999999999997
+          ],
+          "variante": 12
+        },
+        {
+          "id": "arbol-b5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            0,
+            190.59999999999997
+          ],
+          "variante": 13
+        },
+        {
+          "id": "arbol-b6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            35,
+            162.84999999999997
+          ],
+          "variante": 14
+        },
+        {
+          "id": "arbol-n0",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -520,
+            442.6
+          ],
+          "variante": 20
+        },
+        {
+          "id": "arbol-n1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -495,
+            440.35
+          ],
+          "variante": 21
+        },
+        {
+          "id": "arbol-n2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -470,
+            438.1
+          ],
+          "variante": 22
+        },
+        {
+          "id": "arbol-n3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            411.1
+          ],
+          "variante": 23
+        },
+        {
+          "id": "arbol-n4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -425,
+            408.85
+          ],
+          "variante": 24
+        },
+        {
+          "id": "arbol-n5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -400,
+            406.6
+          ],
+          "variante": 25
+        },
+        {
+          "id": "arbol-n6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -378,
+            378.7
+          ],
+          "variante": 26
+        },
+        {
+          "id": "arbol-n7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -352,
+            376.0
+          ],
+          "variante": 27
+        },
+        {
+          "id": "arbol-n8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -330,
+            375.1
+          ],
+          "variante": 28
+        },
+        {
+          "id": "arbol-n9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -305,
+            345.85
+          ],
+          "variante": 29
+        },
+        {
+          "id": "arbol-g0",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -590,
+            506.1
+          ],
+          "rumbo": 270,
+          "variante": 40
+        },
+        {
+          "id": "arbol-g1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -562,
+            499.5
+          ],
+          "rumbo": 270,
+          "variante": 41
+        },
+        {
+          "id": "arbol-g2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -534,
+            492.9
+          ],
+          "rumbo": 270,
+          "variante": 42
+        },
+        {
+          "id": "arbol-g3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -506,
+            471.3
+          ],
+          "rumbo": 270,
+          "variante": 43
+        },
+        {
+          "id": "arbol-g4",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -478,
+            464.7
+          ],
+          "rumbo": 270,
+          "variante": 44
+        },
+        {
+          "id": "arbol-g5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            443.1
+          ],
+          "rumbo": 270,
+          "variante": 45
+        },
+        {
+          "id": "arbol-g6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -422,
+            436.5
+          ],
+          "rumbo": 270,
+          "variante": 46
+        },
+        {
+          "id": "arbol-g7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -394,
+            429.9
+          ],
+          "rumbo": 270,
+          "variante": 47
+        },
+        {
+          "id": "arbol-g8",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -366,
+            408.3
+          ],
+          "rumbo": 270,
+          "variante": 48
+        },
+        {
+          "id": "arbol-g9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -338,
+            401.7
+          ],
+          "rumbo": 270,
+          "variante": 49
+        },
+        {
+          "id": "arbol-g10",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -310,
+            380.1
+          ],
+          "rumbo": 270,
+          "variante": 50
+        },
+        {
+          "id": "arbol-g11",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -282,
+            373.5
+          ],
+          "rumbo": 270,
+          "variante": 51
+        },
+        {
+          "id": "arbol-g12",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -578,
+            529.7
+          ],
+          "rumbo": 270,
+          "variante": 52
+        },
+        {
+          "id": "arbol-g13",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -550,
+            508.1
+          ],
+          "rumbo": 270,
+          "variante": 53
+        },
+        {
+          "id": "arbol-g14",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -522,
+            501.5
+          ],
+          "rumbo": 270,
+          "variante": 54
+        },
+        {
+          "id": "arbol-g15",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -494,
+            494.9
+          ],
+          "rumbo": 270,
+          "variante": 55
+        },
+        {
+          "id": "arbol-g16",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -466,
+            473.3
+          ],
+          "rumbo": 270,
+          "variante": 56
+        },
+        {
+          "id": "arbol-g17",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -438,
+            466.7
+          ],
+          "rumbo": 270,
+          "variante": 57
+        },
+        {
+          "id": "arbol-g18",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -410,
+            445.1
+          ],
+          "rumbo": 270,
+          "variante": 58
+        },
+        {
+          "id": "arbol-g19",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -382,
+            438.5
+          ],
+          "rumbo": 270,
+          "variante": 59
+        },
+        {
+          "id": "arbol-g20",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -354,
+            431.9
+          ],
+          "rumbo": 270,
+          "variante": 60
+        },
+        {
+          "id": "arbol-g21",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -326,
+            410.29999999999995
+          ],
+          "rumbo": 270,
+          "variante": 61
+        },
+        {
+          "id": "arbol-g22",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -298,
+            403.7
+          ],
+          "rumbo": 270,
+          "variante": 62
+        },
+        {
+          "id": "arbol-g23",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -270,
+            382.1
+          ],
+          "rumbo": 270,
+          "variante": 63
+        },
+        {
+          "id": "arbol-g24",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -590,
+            549.1
+          ],
+          "rumbo": 270,
+          "variante": 64
+        },
+        {
+          "id": "arbol-g25",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -562,
+            542.5
+          ],
+          "rumbo": 270,
+          "variante": 65
+        },
+        {
+          "id": "arbol-g26",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -534,
+            520.9
+          ],
+          "rumbo": 270,
+          "variante": 66
+        },
+        {
+          "id": "arbol-g27",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -506,
+            514.3
+          ],
+          "rumbo": 270,
+          "variante": 67
+        },
+        {
+          "id": "arbol-g28",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -478,
+            507.7
+          ],
+          "rumbo": 270,
+          "variante": 68
+        },
+        {
+          "id": "arbol-g29",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            486.1
+          ],
+          "rumbo": 270,
+          "variante": 69
+        },
+        {
+          "id": "arbol-g30",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -422,
+            479.5
+          ],
+          "rumbo": 270,
+          "variante": 70
+        },
+        {
+          "id": "arbol-g31",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -394,
+            457.9
+          ],
+          "rumbo": 270,
+          "variante": 71
+        },
+        {
+          "id": "arbol-g32",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -366,
+            451.3
+          ],
+          "rumbo": 270,
+          "variante": 72
+        },
+        {
+          "id": "arbol-g33",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -338,
+            444.7
+          ],
+          "rumbo": 270,
+          "variante": 73
+        },
+        {
+          "id": "arbol-g34",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -310,
+            423.1
+          ],
+          "rumbo": 270,
+          "variante": 74
+        },
+        {
+          "id": "arbol-g35",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -282,
+            416.5
+          ],
+          "rumbo": 270,
+          "variante": 75
+        },
+        {
+          "id": "arbol-g36",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -578,
+            572.7
+          ],
+          "rumbo": 270,
+          "variante": 76
+        },
+        {
+          "id": "arbol-g37",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -550,
+            551.1
+          ],
+          "rumbo": 270,
+          "variante": 77
+        },
+        {
+          "id": "arbol-g38",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -522,
+            544.5
+          ],
+          "rumbo": 270,
+          "variante": 78
+        },
+        {
+          "id": "arbol-g39",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -494,
+            522.9
+          ],
+          "rumbo": 270,
+          "variante": 79
+        },
+        {
+          "id": "arbol-g40",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -466,
+            516.3
+          ],
+          "rumbo": 270,
+          "variante": 80
+        },
+        {
+          "id": "arbol-g41",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -438,
+            509.7
+          ],
+          "rumbo": 270,
+          "variante": 81
+        },
+        {
+          "id": "arbol-g42",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -410,
+            488.1
+          ],
+          "rumbo": 270,
+          "variante": 82
+        },
+        {
+          "id": "arbol-g43",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -382,
+            481.5
+          ],
+          "rumbo": 270,
+          "variante": 83
+        },
+        {
+          "id": "arbol-g44",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -354,
+            459.9
+          ],
+          "rumbo": 270,
+          "variante": 84
+        },
+        {
+          "id": "arbol-g45",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -326,
+            453.29999999999995
+          ],
+          "rumbo": 270,
+          "variante": 85
+        },
+        {
+          "id": "arbol-g46",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -298,
+            446.7
+          ],
+          "rumbo": 270,
+          "variante": 86
+        },
+        {
+          "id": "arbol-g47",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -270,
+            425.1
+          ],
+          "rumbo": 270,
+          "variante": 87
+        },
+        {
+          "id": "arbol-g48",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -590,
+            592.1
+          ],
+          "rumbo": 270,
+          "variante": 88
+        },
+        {
+          "id": "arbol-g49",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -562,
+            585.5
+          ],
+          "rumbo": 270,
+          "variante": 89
+        },
+        {
+          "id": "arbol-g50",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -534,
+            563.9
+          ],
+          "rumbo": 270,
+          "variante": 90
+        },
+        {
+          "id": "arbol-g51",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -506,
+            557.3
+          ],
+          "rumbo": 270,
+          "variante": 91
+        },
+        {
+          "id": "arbol-g52",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -478,
+            535.7
+          ],
+          "rumbo": 270,
+          "variante": 92
+        },
+        {
+          "id": "arbol-g53",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            529.1
+          ],
+          "rumbo": 270,
+          "variante": 93
+        },
+        {
+          "id": "arbol-g54",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -422,
+            522.5
+          ],
+          "rumbo": 270,
+          "variante": 94
+        },
+        {
+          "id": "arbol-g55",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -394,
+            500.9
+          ],
+          "rumbo": 270,
+          "variante": 95
+        },
+        {
+          "id": "arbol-g56",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -366,
+            494.3
+          ],
+          "rumbo": 270,
+          "variante": 96
+        },
+        {
+          "id": "arbol-g57",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -338,
+            472.7
+          ],
+          "rumbo": 270,
+          "variante": 97
+        },
+        {
+          "id": "arbol-g58",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -310,
+            466.1
+          ],
+          "rumbo": 270,
+          "variante": 98
+        },
+        {
+          "id": "arbol-g59",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -282,
+            459.5
+          ],
+          "rumbo": 270,
+          "variante": 99
+        },
+        {
+          "id": "arbol-g60",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -578,
+            600.7
+          ],
+          "rumbo": 270,
+          "variante": 0
+        },
+        {
+          "id": "arbol-g61",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -550,
+            594.1
+          ],
+          "rumbo": 270,
+          "variante": 1
+        },
+        {
+          "id": "arbol-g62",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -522,
+            587.5
+          ],
+          "rumbo": 270,
+          "variante": 2
+        },
+        {
+          "id": "arbol-g63",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -494,
+            565.9
+          ],
+          "rumbo": 270,
+          "variante": 3
+        },
+        {
+          "id": "arbol-g64",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -466,
+            559.3
+          ],
+          "rumbo": 270,
+          "variante": 4
+        },
+        {
+          "id": "arbol-g65",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -438,
+            537.7
+          ],
+          "rumbo": 270,
+          "variante": 5
+        },
+        {
+          "id": "arbol-g66",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -410,
+            531.1
+          ],
+          "rumbo": 270,
+          "variante": 6
+        },
+        {
+          "id": "arbol-g67",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -382,
+            524.5
+          ],
+          "rumbo": 270,
+          "variante": 7
+        },
+        {
+          "id": "arbol-g68",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -354,
+            502.9
+          ],
+          "rumbo": 270,
+          "variante": 8
+        },
+        {
+          "id": "arbol-g69",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -326,
+            496.29999999999995
+          ],
+          "rumbo": 270,
+          "variante": 9
+        },
+        {
+          "id": "arbol-g70",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -298,
+            474.7
+          ],
+          "rumbo": 270,
+          "variante": 10
+        },
+        {
+          "id": "arbol-g71",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -270,
+            468.1
+          ],
+          "rumbo": 270,
+          "variante": 11
+        },
+        {
+          "id": "camion-parado",
+          "tipo": "actor",
+          "objeto": "camionsacos",
+          "lugar": [
+            -395,
+            349.35
+          ],
+          "rumbo": 336
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1.0,
+          "radio_m": 1400,
+          "semilla": 14
+        }
+      ],
+      "protagonista": "migrante-1",
+      "escena": {
+        "que_pasa": "Del otro lado del río la gente cruza en balsas de llanta y sigue a pie, en grupo, por una carretera; en la frontera de Estados Unidos hay una valla con patrullas, y un bus vuelve en sentido contrario con retornados (solo ilustra a los que México devuelve por tierra).",
+        "quien": "personas migrantes que caminan juntas, balseros y gente en la orilla, agentes genéricos junto a la valla (muñecos sin rostro ni insignia)",
+        "con_que": "balsas de tablas sobre cámaras de llanta, mochilas, la carretera, la valla de barrotes con su camino de patrulla, camionetas genéricas, un bus",
+        "se_mueve": "las balsas que cruzan y descargan gente; el grupo de cuatro que camina por la vía; las camionetas que llegan a la valla y el grupo que espera; el bus que avanza hacia el cruce",
+        "sostiene": [
+          {
+            "que": "balsas de dos cámaras de llanta con tablas encima",
+            "hecho": "visual-camino-h01"
+          },
+          {
+            "que": "balsas que llevan personas y bultos, varios viajes",
+            "hecho": "visual-camino-h02"
+          },
+          {
+            "que": "el cruce sin control migratorio",
+            "hecho": "ruta-h03"
+          },
+          {
+            "que": "el grupo que camina junto por México",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "personas a pie por una carretera",
+            "hecho": "visual-camino-h05"
+          },
+          {
+            "que": "valla de barrotes verticales con camino, luces y cámaras",
+            "hecho": "visual-camino-h06"
+          },
+          {
+            "que": "el bus de retornados por tierra",
+            "hecho": "visual-camino-h07"
+          },
+          {
+            "que": "el orden balsa, camino a pie, valla y bus de regreso",
+            "hecho": "visual-camino-h08"
+          },
+          {
+            "que": "agentes, camionetas y lo que pasa en el encuentro con la patrulla",
+            "generico": true
+          },
+          {
+            "que": "la luz de día (ninguna fuente dice la hora)",
+            "generico": true
+          },
+          {
+            "que": "mochilas, ropa y cuántas personas caminan o cruzan",
+            "generico": true
+          },
+          {
+            "que": "el campo con pasto, árboles, casas y el camión parado junto a la vía",
+            "generico": true
+          },
+          {
+            "que": "el balsero que empuja desde el agua (la vara no está confirmada)",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "gancho": {
+    "id": "g1",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "De San Marcos, en Guatemala, salió el 9.2 % de quienes mandan remesas. Es el segundo departamento de origen, y no por ser el más pobre: su pobreza, 53.8 %, queda debajo del 56 % del país. Lo que empuja es el trabajo: el 85.35 % de los que se fueron buscaba empleo o mejores ingresos. De los 20 municipios con más deportados, 10 son de San Marcos. En Tacaná, el primero, su alcalde lo resume: campesinos sin terreno y graduados sin trabajo. La salida más usada hacia México está en el mismo departamento: Tecún Umán, a la orilla del Suchiate, la frontera más transitada con México. Esa orilla no solo ve salir gente. Hay un paso oficial, pero muchos cruzan el río en balsas de llanta, sin control migratorio. Del otro lado empiezan unos 3 mil kilómetros hasta la otra frontera de México. Cada año, unos {300:m} mil guatemaltecos se van de forma irregular a Estados Unidos. Llegar toma de 15 días a un mes, y de los migrantes recientes de Guatemala, Honduras y El Salvador, el 55 % pagó a un coyote; un solo caso contó más de 20 mil dólares. Caminan juntos para protegerse: en la ruta hay robos, secuestros, extorsiones y torturas. En 2024 murieron al menos 1,233 migrantes en las Américas. En la frontera de Estados Unidos los encuentran sus autoridades: en el año fiscal 2025 fueron 36,113 guatemaltecos, 78 % menos que un año antes. Muchos vuelven. En 2025, Guatemala recibió a 55,181 retornados. San Marcos, con al menos 6,043, fue el segundo departamento de origen. Y de los retornados que encuestó la OIM, el 73.8 % ya no quiere volver a viajar. Los que México devuelve por tierra entran por Tecún Umán: la misma orilla por donde más gente sale.",
+  "hechos_voz": [
+    "salida-h01",
+    "salida-h08",
+    "salida-h09",
+    "salida-h06",
+    "ruta-h01",
+    "ruta-h03",
+    "ruta-h05",
+    "ruta-h06",
+    "ruta-h12",
+    "regreso-h07",
+    "regreso-h03",
+    "regreso-h11"
+  ],
+  "no_afirmar": [
+    "Que San Marcos sea más pobre que el país: su pobreza (53.8 %) está debajo de la nacional (56.0 %).",
+    "La ruta por carretera de la cabecera de San Marcos a Tecún Umán: no está verificada; la salida se dibuja como un arco de luz (mudar), nunca como trazo de carretera.",
+    "Cualquier lugar real de México en el esquema (ni ciudades, ni estados, ni el tren): el camino es genérico; «unos 3 mil km» es de MSF, una sola fuente.",
+    "Que el nuevo centro de retornados de Tecún Umán exista o esté construido: solo se anunció (regreso-h05 en disputa); no se dibuja ni se menciona como hecho.",
+    "Que todos los retornados vuelvan en bus o por Tecún Umán: la mayoría llega en vuelos de EE. UU. (regreso-h04); el bus ilustra solo a los que México devuelve por tierra.",
+    "Que la salida o el cruce ocurran de noche: ninguna fuente lo dice.",
+    "El precio del coyote como promedio: los más de 20 mil dólares son un caso (ruta-h08); los precios de Al Jazeera no cuentan (ruta-h09 no_confirmado).",
+    "Que vendieron sus casas para financiar el viaje (ruta-h11) y que la mitad no quiere volver a emigrar según MPI (regreso-h12): no confirmados.",
+    "Que San Marcos, Huehuetenango, Quiché y Quetzaltenango concentren 50 % de los retornados de 2025 (ruta-h10 no_confirmado).",
+    "El Darién: no es parte de la ruta desde Guatemala; su cifra no cuenta.",
+    "Cuántas personas caminan o cruzan: el grupo y las balsas ilustran, no cuentan; las capacidades de las balsas (OCC) son estimaciones y no se dibujan como cantidad.",
+    "Qué municipios exactos de San Marcos están entre los 20 con más deportados, salvo Tacaná (salida-h09): no se encienden otros.",
+    "Qué hace la Patrulla Fronteriza al encontrarlos y cómo son sus vehículos: agentes y camionetas genéricos, sin rostro ni insignia (visual-camino-h09).",
+    "La hora del camino: ninguna fuente dice día o noche (visual-camino-h10); la luz de día del esquema es genérica.",
+    "Escenas de violencia, muerte o secuestro dibujadas con personas: los peligros van solo en la voz."
+  ],
+  "aviso": "Esquema · el tramo de México no es un lugar real",
+  "promesa": {
+    "texto": "Esa orilla no solo ve salir gente.",
+    "escena": 5,
+    "paga": 14
+  },
+  "palabra_clave": "migrantes Guatemala",
+  "caption": {
+    "tiktok": "Migrantes Guatemala: de San Marcos salió el 9.2 % de quienes mandan remesas, y su pobreza (53.8 %) está debajo del 56 % del país. Lo que empuja es el trabajo: 85.35 %. Del Suchiate a la valla, y de regreso por Tecún Umán: 55,181 retornados en 2025.\n#Guatemala #SanMarcos #migración #migrantes",
+    "instagram": "San Marcos es el segundo departamento de origen de quienes mandan remesas: 9.2 %. No por ser el más pobre (53.8 % frente al 56 % nacional), sino por trabajo: el 85.35 % se fue buscando empleo o mejores ingresos.\n\nSe cruza el Suchiate en balsas de llanta, siguen unos 3 mil km por México, y en la frontera de EE. UU. sus autoridades encontraron a 36,113 guatemaltecos en el año fiscal 2025. En 2025 volvieron 55,181; San Marcos, segundo, con al menos 6,043.\n\nFuentes: OIM, INE, IGM, CBP, MSF.\n#Guatemala #SanMarcos #migración #migrantes #TecúnUmán",
+    "facebook": "De San Marcos salió el 9.2 % de los guatemaltecos que mandan remesas. Su pobreza (53.8 %) está debajo del promedio del país (56 %): lo que empuja es el trabajo (85.35 %). Cruzan el Suchiate en balsas, recorren unos 3 mil km por México y muchos vuelven: 55,181 retornados en 2025, y los que México devuelve por tierra entran por Tecún Umán.\n\nFuentes: OIM, INE, IGM, CBP, MSF.",
+    "shorts": "San Marcos: por qué se van y por dónde vuelven\nDel 9.2 % de remitentes de San Marcos al cruce del Suchiate, la valla de EE. UU. y los 55,181 retornados de 2025. Fuentes: OIM, INE, IGM, CBP, MSF.\n#Shorts #Guatemala #migración"
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 90,
+        "elevacion": 20
+      },
+      "cambios": {
+        "dist_m": 70,
+        "elevacion": 16
+      },
+      "quita": [],
+      "por": "3C11: el cruce del Suchiate no se lee como río; balsas como puntos a 150 m"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 150,
+        "elevacion": 22,
+        "azimut": -90
+      },
+      "cambios": {
+        "dist_m": 70,
+        "elevacion": 16,
+        "azimut": -60
+      },
+      "quita": [],
+      "por": "3C11 (probado): la clave «pero muchos cruzan el río» de cerca, a 70 m y 16°; azimut -60 para que la marca «Cruce en balsa» quede en cuadro (M3D4); la clave final vuelve a 90 m y 20°"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 70,
+        "elevacion": 16
+      },
+      "cambios": {
+        "dist_m": 90,
+        "elevacion": 20
+      },
+      "quita": [],
+      "por": "3C11 (probado): la clave «pero muchos cruzan el río» de cerca, a 70 m y 16°; azimut -60 para que la marca «Cruce en balsa» quede en cuadro (M3D4); la clave final vuelve a 90 m y 20°"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 70,
+        "elevacion": 16,
+        "azimut": -60
+      },
+      "cambios": {
+        "dist_m": 70,
+        "elevacion": 16,
+        "azimut": -45
+      },
+      "quita": [],
+      "por": "3C11 (probado): la clave «pero muchos cruzan el río» de cerca, a 70 m y 16°; azimut -45 para que la marca «Cruce en balsa» quede en cuadro (M3D4); la clave final vuelve a 90 m y 20°"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 90,
+        "elevacion": 20
+      },
+      "cambios": {
+        "dist_m": 90,
+        "elevacion": 20
+      },
+      "quita": [],
+      "por": "3C11 (probado): la clave «pero muchos cruzan el río» de cerca, a 70 m y 16°; azimut -45 para que la marca «Cruce en balsa» quede en cuadro (M3D4); la clave final vuelve a 90 m y 20°"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": -45
+      },
+      "cambios": {
+        "azimut": -60
+      },
+      "quita": [],
+      "por": "3C11: azimut -60 (con -90 a 70 m la marca «Cruce en balsa» queda 74 % en cuadro, M3D4); -60 cruza el río de lado y deja ver la orilla de llegada"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "mundo:camino.cruce",
+      "antes": {
+        "balsas": 4,
+        "gente_orilla": 8
+      },
+      "cambios": {
+        "balsas": 5,
+        "gente_orilla": 10
+      },
+      "quita": [],
+      "por": "3C11 claridad 2 (mundo camino): más balsas y más gente en la orilla para que el cruce se lea lleno; cantidad genérica, ilustra"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 12,
+      "elemento": "mundo:camino.bus-regreso",
+      "antes": {
+        "objeto": "bus"
+      },
+      "cambios": {
+        "objeto": "buspasajeros"
+      },
+      "quita": [],
+      "por": "brief del constructor: el bus de retornados se lee de cerca (crítica: el bus era una caja verde); cámaras E12–E13 a 16–20° de elevación"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 6,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_km": 25
+      },
+      "cambios": {
+        "dist_km": 28
+      },
+      "quita": [],
+      "por": "M3D3 tramo mapa-1 claves 10→11: zoom 1.11 (tope 1.10)"
+    },
+    {
+      "fecha": "2026-11-18",
+      "escena": 11,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 110
+      },
+      "cambios": {
+        "dist_m": 160
+      },
+      "quita": [],
+      "por": "M3D3 tramo camino-2 claves 8→9: paneo 0.92 (tope 0.85)"
+    }
+  ],
+  "id": "video3d-migrante-san-marcos",
+  "slug": "migrante-san-marcos",
+  "tema": "Un migrante de San Marcos hasta la frontera de Estados Unidos: por qué se va, el camino por Guatemala y México, y cuántos regresan deportados",
+  "fecha": "2026-11-18",
+  "paleta": "cielo",
+  "musica": "cielo-2",
+  "desde": "hilos/2026-10-11-remesas-deportaciones-2026",
+  "motor": "three",
+  "duracion_s": 132.2,
+  "creditos_voz": 2009
+}

@@ -162,7 +162,14 @@
     gd.setAttribute("position", new THREE.BufferAttribute(dpos, 3)); gd.setAttribute("color", new THREE.BufferAttribute(dcol, 3));
     const restos = new THREE.Mesh(gd, malla.material({})); restos.frustumCulled = false; restos.renderOrder = 3; restos.visible = false; scene.add(restos);
 
-    return { e, lodo, restos, pos, col, dpos, dcol, NS, NV, XY, G, S, HW, GC, K, base, FR, cosas, M, W2, suelo, marco, hw, grueso, A, esp, ph,
+    // m306 (`casas`): las casas que publica la faldavolcan (ctx.faldas[pieza]) y el vértice del lodo que cae sobre cada una
+    const FD = e.casas && ctx.faldas && ctx.faldas[e.pieza], casasQ = [];
+    if (FD) FD.casas.forEach((c, i) => {
+      let mejor = -1, dm = Infinity;
+      for (let q = 0; q < NV; q++) { const d = Math.hypot(XY[q * 2] - c.x, XY[q * 2 + 1] - c.y); if (d < dm) { dm = d; mejor = q; } }
+      if (mejor >= 0 && dm <= 8 * M) casasQ.push({ i, q: mejor, alto: c.alto_m / (e.tamano || 1) });
+    });
+    return { e, lodo, restos, pos, col, dpos, dcol, NS, NV, XY, G, S, HW, GC, K, base, FR, cosas, M, W2, suelo, marco, hw, grueso, A, esp, ph, FD, casasQ,
       cEspuma, cFresca, tmp: { m: new THREE.Matrix4(), q: new THREE.Quaternion(), q2: new THREE.Quaternion(), v: new THREE.Vector3(), ax: new THREE.Vector3(), s: new THREE.Vector3() } };
   }
 
@@ -209,6 +216,13 @@
     }
     P.lodo.geometry.attributes.position.needsUpdate = true; P.lodo.geometry.attributes.color.needsUpdate = true;
     P.lodo.visible = true;
+    // m306: cada casa bajo el lodo se hunde (la mitad y algo de lo que sube el lodo ahí, hasta 3/4 de su alto) y se le apagan
+    // las ventanas cuando el lodo pasa del antepecho; la falda lo aplica en su `en` (ctx.faldas[pieza].casa)
+    if (P.FD) for (const c of P.casasQ) {
+      const d = Math.max(0, (pos[c.q * 3 + 1] - G[c.q]) / M);
+      if (d <= 0.05 || AA[c.q] <= 0.02) continue;
+      P.FD.casa(c.i, Math.min(0.55 * d, 0.75 * c.alto), liso(0.8, 1.5, d));
+    }
     // ---- lo que arrastra
     const { dpos, dcol, tmp } = P, THREE = ctx.THREE;
     let n = 0;

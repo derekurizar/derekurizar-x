@@ -1,0 +1,99 @@
+{
+ "tipo": "cargar",
+ "clase": "evento",
+ "cuando": "trayectoria de carga en una estructuraobra: flechas en cada losa y pulsos que bajan por marcos o muros hasta el cimiento, que se enciende",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "estructuraobra"
+   ],
+   "requerido": true,
+   "descripcion": "la estructuraobra cuya carga se recorre (sus estructuras, pisos y cimientos)"
+  },
+  "sistema": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "marcos",
+    "muros",
+    "ambos"
+   ],
+   "defecto": "ambos",
+   "descripcion": "por cuál baja la fuerza: marcos (las cuatro columnas del frente, viga por viga, a las zapatas), muros (los machones del muro del frente, a la placa) o las dos que tenga la pieza"
+  },
+  "orden": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "simultaneo",
+    "uno-tras-otro"
+   ],
+   "defecto": "uno-tras-otro",
+   "descripcion": "con las dos estructuras: uno-tras-otro da la primera mitad del evento a los marcos y la segunda a los muros; simultaneo, las dos a la vez"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "largo de las flechas y cuánto se inclina el contorno fantasma (apenas). Ilustrativo: no es un coeficiente ni una fuerza"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el rastro tenue y el cimiento encendido se quedan al terminar (las flechas se van); false: todo se apaga en 1 s"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "reservado para variar el azar fijo (sin ella, la de la pieza)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "una flecha horizontal en acento que entra en cada losa por el lado, más grande cuanto más arriba",
+  "la viga de cada losa que se enciende de lado a lado cuando llega la flecha",
+  "pulsos de luz que bajan losa por losa por las cuatro columnas del frente (marcos) o por los tres machones del muro (muros)",
+  "el rastro que dejan, más intenso abajo, donde se suma lo de las losas de arriba",
+  "el cimiento que se enciende con cada pulso que llega: zapatas, pedestales y viga de amarre, o la placa con sus vigas de borde",
+  "un contorno fantasma de la estructura que se inclina apenas mientras actúa la fuerza y vuelve a plomo"
+ ],
+ "animado": "las flechas crecen, las vigas se encienden, los pulsos bajan (cada uno nace en un segundo fijo) y el cimiento se enciende pulso a pulso; al final las flechas se van y quedan el rastro tenue y el cimiento encendido, quietos (A1); todo función de t",
+ "gente": false,
+ "distancia_m": [
+  60,
+  200
+ ],
+ "caja_m": [
+  96,
+  52,
+  40
+ ],
+ "adelanto": {
+  "s": 1.0
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "cargar",
+  "pieza": "obra",
+  "sistema": "ambos",
+  "orden": "uno-tras-otro",
+  "intensidad": 0.6
+ }
+}

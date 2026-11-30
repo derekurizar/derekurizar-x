@@ -5,7 +5,7 @@ ElevenLabs (eleven_text_to_sound_v2) y queda congelada: /video nunca genera efec
   sfx.py --importar URLS.json   descarga cada efecto ({"whoosh": "<content_url>", …}), lo recorta (silencio inicial),
                                 lo pasa a WAV mono 48 kHz 16-bit con pico común −3 dBFS y escribe/actualiza catalogo.json
                                 (acepta también {"whoosh": {"url": …, "generation_id": …, "flow_id": …}})
-  sfx.py --check                K2: catálogo completo (los 14 ids fijos), archivos presentes, duración coherente
+  sfx.py --check                K2: catálogo completo (los 30 ids fijos), archivos presentes, duración coherente
   sfx.py                        lista el catálogo
 
 Exit: 0 ok · 1 falla · 2 uso incorrecto.
@@ -41,6 +41,26 @@ EFECTOS = {
     "whip": ("transición rápida (whip) en un «pero»", 0.4, "Very fast short swish whip pan, airy, crisp, dry, no tail, subtle", 0.7, -18),
     "papel": ("entrada de un documento o recorte", 0.6, "Single sheet of paper slid quickly onto a wooden desk, soft dry rustle, close-mic, short", 0.7, -20),
     "marcador": ("subrayado de una fecha o cifra", 0.5, "Quick felt-tip marker stroke on paper, short soft squeak, dry, close-mic", 0.7, -24),
+    # mesa con oficio (2026-11-18, aprobado por el usuario): un sonido por tipo de pieza, para que «papel» deje de
+    # sonar con todo (propuesta «Mesa dinámica»)
+    "obturador": ("entrada de una foto", 0.8, "Single vintage film camera shutter click with a short film advance lever, dry, close-mic, no tail", 0.7, -16),
+    "polaroid": ("foto que se revela (polaroid)", 1.6, "Instant camera shutter click followed by the short motorized whir of the print ejecting, dry, close-mic", 0.7, -16),
+    "teclas": ("texto que se teclea (lugar, fecha, expediente)", 1.2, "Quick burst of manual typewriter keystrokes, about eight crisp mechanical key strikes, dry, close-mic, no bell", 0.7, -18),
+    "campanilla": ("fin de una línea tecleada", 0.8, "Single small typewriter carriage return bell ding, bright, short natural ring, dry", 0.7, -22),
+    "cuerda": ("hilo que se tiende entre dos fotos", 0.8, "Taut thin string pulled tight and plucked once, short low twang with a slight creak, dry, close-mic", 0.7, -18),
+    "hojas": ("calendario que pasa hojas (salto de tiempo)", 1.2, "Quick flurry of paper calendar pages flipping rapidly, crisp dry rustles, close-mic, short", 0.7, -18),
+    "carpeta": ("carpeta de tramo (cambio de acto)", 1.0, "Thick cardboard file folder closing and sliding across a wooden desk, soft dry slap, close-mic", 0.7, -14),
+    "alfiler": ("alfiler que cae en el mapa", 0.5, "Single push pin pressed into a cork board, short soft tick with a tiny thud, dry, close-mic", 0.7, -16),
+    "escaner": ("luz de escáner sobre un documento", 1.4, "Short flatbed scanner light sweep, soft electronic motor hum gliding once across, quiet, dry", 0.6, -22),
+    "casete": ("inicio de una cita grabada (video, audio, llamada)", 1.0, "Cassette tape recorder play button pressed with a mechanical clunk and brief soft tape hiss, dry, close-mic", 0.7, -16),
+    # lampara: el primer prompt («soft … small») salió mudo (pico −42 dB); este es el segundo
+    "lampara": ("luz sobre la pieza nombrada", 0.5, "Single crisp desk lamp push-button switch click, clearly audible plastic click, dry, close-mic, no tail", 0.8, -18),
+    "roce": ("foto o ficha que se voltea", 0.6, "Single photo print flipped over on a wooden desk, quick soft paper swish and light tap, dry, close-mic", 0.7, -20),
+    "disco": ("objeto que entra (un disco)", 1.4, "Compact disc sliding out of a paper sleeve and spinning briefly on a desk, soft plastic whirr settling to a stop, dry", 0.6, -18),
+    # segunda tanda de la mesa (m397, aprobado por el usuario 2026-11-20): los tres que quedaron sin generar
+    "billetes": ("billetes que pasan de mano (ruta del dinero)", 1.0, "Short stack of paper banknotes riffled quickly with the thumb, crisp dry paper flutter, close-mic, no tail", 0.7, -18),
+    "impresora": ("ticket o recibo que se imprime", 1.4, "Small thermal receipt printer printing a short receipt, quick buzzing feed and a tiny paper tear, dry, close-mic", 0.7, -18),
+    "tictac": ("reloj que avanza (horas que pasan)", 1.6, "Mechanical wall clock ticking four times, steady crisp tick-tock, dry, close-mic, no chime", 0.7, -18),
 }
 IDS = tuple(EFECTOS)
 

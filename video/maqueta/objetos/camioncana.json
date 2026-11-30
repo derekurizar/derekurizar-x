@@ -1,0 +1,48 @@
+{
+ "tipo": "camioncana",
+ "clase": "objeto",
+ "cuando": "cabezal con uno o dos remolques de jaula alta cargados de caña, ruedas que giran: la fila que llega al ingenio; pose `vacio`, la jaula vacía",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 22.0,
+  "ancho_m": 2.6,
+  "alto_m": 3.9
+ },
+ "ejemplo": {
+  "objeto": "camioncana"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "cabezal de cofre largo con parrilla, defensa, espejos, estribos, tanques, luces de techo y dos escapes verticales",
+  "semirremolque de jaula alta (postes, travesaños, cabecera y trasera de malla, zócalo, luces de gálibo) sobre la quinta rueda",
+  "segundo remolque de jaula con lanza y carretilla (se quita con la pose `uno` o `uno_vacio`)",
+  "caña cortada en tallos tendidos que se ven entre los postes, en lomo sobre la jaula y asomando por la trasera, con hojas secas",
+  "ocho ejes con llantas dobles, rines y tuercas que giran con lo recorrido",
+  "tallos sueltos en el piso de la jaula vacía"
+ ],
+ "animado": "las ruedas giran con lo recorrido (vel × t o la distancia que da quien lo lleva); la cabina se mece en la suspensión y la carga cabecea al rodar; los escapes echan bocanadas que se tienden hacia atrás",
+ "gente": false,
+ "distancia_m": [
+  15,
+  160
+ ],
+ "caja_m": [
+  22.3,
+  4.4,
+  2.9
+ ],
+ "poses": [
+  "rodar",
+  "uno",
+  "vacio",
+  "uno_vacio"
+ ],
+ "notas": "Pose por defecto `rodar`: dos remolques cargados. `uno`: un remolque cargado; `vacio`: dos jaulas vacías (el regreso al campo); `uno_vacio`: una vacía. El número de remolques es una variante de dibujo, no un dato (la fuente no dice cuántas jaulas lleva un cabezal), y el largo de la ficha (22 m, el del tren de dos) es el que separa los camiones en un flujo. Sin logo, marca ni rótulo; el cabezal toma el color de la instancia (o el acento si es el protagonista), las jaulas un metal gastado; la caña va en un tono de paja neutro del estilo (la fuente no dice su color). Los remolques no se doblan en las curvas: úsalo en caminos rectos o de curva suave. De noche: faros, pilotos, luces de techo, de gálibo y cabina encendidos."
+}

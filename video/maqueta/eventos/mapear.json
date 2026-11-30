@@ -1,0 +1,105 @@
+{
+ "tipo": "mapear",
+ "clase": "evento",
+ "cuando": "el mapa de un dato cambia con la voz: se pinta, se encienden las que nombra, se levantan, muestra si mejoró o empeoró",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "mapadato"
+   ],
+   "requerido": true,
+   "descripcion": "el mapa"
+  },
+  "accion": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "pintar",
+    "neutro",
+    "encender",
+    "apagar",
+    "restaurar",
+    "levantar",
+    "bajar",
+    "cambio",
+    "mostrar",
+    "ocultar"
+   ],
+   "descripcion": "pintar: su color del gradiente · neutro: vuelve al gris · encender: SOLO estas a pleno, las demás se apagan · apagar: estas se apagan · restaurar: todas a pleno · levantar/bajar: bloques · cambio: color de mejoró (crema) o empeoró (acento) con `antes` · mostrar/ocultar"
+  },
+  "unidades": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "a cuáles (ids gt13, gt13-soloma); sin ella y sin `peores`/`mejores`, todas"
+  },
+  "peores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "descripcion": "atajo: las N peores (puesto 1…N), en ese orden"
+  },
+  "mejores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "descripcion": "atajo: las N mejores, de la mejor hacia abajo"
+  },
+  "orden": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "peor-al-final",
+    "peor-primero",
+    "oeste-este",
+    "norte-sur",
+    "juntos",
+    "como-viene"
+   ],
+   "defecto": "peor-al-final",
+   "descripcion": "en pintar, cambio y mostrar: en qué orden entra cada unidad (juntos: todas a la vez; como-viene: el de `unidades`)"
+  },
+  "km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "defecto": 8,
+   "descripcion": "en levantar: cuánto sube el bloque (km de la escena)"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [],
+ "animado": "unidad por unidad en su turno (pintar, cambio, mostrar) o todas a la vez",
+ "gente": false,
+ "ejemplo": {
+  "t": 0.0,
+  "dur": 2.0,
+  "tipo": "mapear",
+  "pieza": "mapa",
+  "accion": "levantar",
+  "peores": 1,
+  "km": 10
+ },
+ "necesita": [
+  "mapadato"
+ ]
+}

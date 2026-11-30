@@ -1,0 +1,51 @@
+{
+ "id": "minipanaderia",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: una panadería de barrio de una planta (ilustración sin marca) se arma: toldo a rayas, vitrina con panes y, al fondo, un horno de leña cuya boca se enciende en el acento con la voz; rótulo de papel debajo.",
+ "cuando": "La voz sitúa un negocio de pan o un comienzo pequeño (una panadería de barrio, dónde y cuándo empezó) o nombra su horno o su vitrina; es una ilustración, nunca la réplica de un local real.",
+ "parametros": {
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El rótulo de papel debajo de la miniatura (lugar · año), corto: ≤ 30 caracteres."
+  },
+  "enciende": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La parte que pasa al acento: «horno» (la boca y el fuego), «vitrina» (los panes) o «toldo»; sin él, nada se enciende."
+  },
+  "enciende_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz que encienden esa parte (si no viene, 2.2 s después de entrar)."
+  },
+  "etiqueta": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El texto de la etiqueta junto a la parte encendida (por defecto «El horno», «La vitrina» o «El toldo»)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "rotulo": "Ciudad de Guatemala · 1974",
+   "enciende": "horno"
+  }
+ },
+ "tamano": [
+  600,
+  560
+ ],
+ "fondo": "ninguno",
+ "sonido": "alfiler",
+ "sonidos": [
+  {
+   "id": "lampara",
+   "en": "enciende",
+   "si_no": 2.2,
+   "si": "enciende"
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

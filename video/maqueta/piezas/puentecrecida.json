@@ -1,0 +1,246 @@
+{
+ "tipo": "puentecrecida",
+ "clase": "pieza",
+ "cuando": "creciente de cerca: río pedregoso que sube turbio, se lleva una casa de la orilla, cae el tramo central de un puente y los vecinos se alejan",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el medio del puente (un lugar del mundo, o [x, y] en metros en un esquema): el lecho mide 90 m de orilla a orilla, la tierra alta queda a −rumbo y la vega con el barrio hacia `rumbo`, aguas arriba del puente (v < −15 m); la pieza ocupa ≈ 450 × 600 m"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va la carretera, de la tierra alta a la vega (grados; 0 = este, 90 = norte); el agua corre a la IZQUIERDA de ese rumbo. El puente de lado con el barrio al frente: mira = <id>.puente (o un punto entre el puente y <id>.barrio), azimut = rumbo, elevación 15–40°, dist_m 120–260; el hueco de cerca: mira = <id>.hueco, dist_m 50–90; el barrio: mira = <id>.barrio, azimut = rumbo + 300, dist_m 60–120; el borde del agua frente al barrio: <id>.orilla"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: casas de 6–8.4 × 5.6–7 m, puente de 114 m en cinco tramos de 22.8 m con losa de 10.4 m, gente de 1.75 m)"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.3,
+   "descripcion": "el agua al empezar (0 = cauces casi secos, 1 = al borde de la tierra alta); con 0.3 se ven varios cauces entre barras de grava"
+  },
+  "nivel_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.85,
+   "descripcion": "hasta dónde crece (con 0.85 tapa las barras, junta los cauces e inunda la vega del barrio ≈ 1 m); con `arrastra_s`, el agua ya llega al patio de la casa que se va aunque la crecida vaya a medias"
+  },
+  "crece_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el río empieza a crecer (sin él, el agua se queda en `nivel`)"
+  },
+  "crece_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto tarda en crecer de `nivel` a `nivel_final` (s; ilustrativo)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    30
+   ],
+   "defecto": 14,
+   "descripcion": "cuántas casas sencillas tiene el barrio (en filas de tres desde la orilla; sin material afirmado)"
+  },
+  "arrastra_casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "cuántas casas de la orilla se lleva el agua (una vivienda si la fuente dice una)"
+  },
+  "arrastra_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el agua se lleva la primera casa (techo en el acento: la que se va; es la de la orilla más cerca del centro del barrio, aguas arriba: queda al centro con mira <id>.barrio, azimut rumbo + 300…330, dist_m 60–90). La crecida llega a su patio 1.2 s antes y la rodea de espuma; en `arrastra_s` ya está ladeada hacia el río, flota aguas abajo girando y se hunde antes del puente en ≈ 6 s; la siguiente 1.6 s después; queda el piso); sin él no se lleva ninguna"
+  },
+  "cae_puente_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el tramo central del puente se hunde y cae (en ≈ 1.2 s su extremo de la vega está en el agua y el otro resbala del cabezal y queda en alto: la losa inclinada asoma con su baranda; salpica ≈ 1 s después de empezar; quedan el hueco y las varillas de los bordes, que se leen desde aguas arriba: mira <id>.hueco, azimut rumbo + 320…350, dist_m 50–90); sin él el puente queda en pie y los vehículos lo cruzan. Ilustra: no es la forma de caer de un puente real"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "vecinos de las casas que se quedan"
+  },
+  "salen_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que los vecinos salen por su puerta (uno cada ≈ 0.4 s) y se alejan del río cuesta arriba, donde se quedan de pie; sin él esperan frente a su puerta"
+  },
+  "linternas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "de noche, cada vecino con su linterna encendida (recurso de la noche, sin fuente); con false y sin `ventanas`, también quedan apagadas las ventanas"
+  },
+  "ventanas": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "de noche, ventanas encendidas en las casas (sin él, sigue a `linternas`: false las apaga; recurso de la noche, sin fuente)"
+  },
+  "ventanas_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que se encienden las ventanas (de noche, con `ventanas` o `linternas`): antes se ven los vidrios oscuros; cada casa enciende las suyas al azar (`semilla`) dentro de ≈ 1 s desde él, p. ej. cuando la voz dice el ruido que despierta al barrio. Sin él, encendidas desde el inicio"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "vehículos en la carretera (en este orden: carro desde la tierra alta, camión desde la vega, otro carro): con `cae_puente_s` llegan y frenan antes del hueco (≈ 1.1, 1.7 y 2.1 s después de la caída); sin él cruzan el puente"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas (tamaño, tono, corredor, tonel, tendedero), piedras, monte, cerros y vetas"
+  },
+  "gente_tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2.5
+   ],
+   "defecto": 1,
+   "descripcion": "agranda a los vecinos para que se lean de lejos (1 = 1.75 m; 1.8–2.2 para leerlos a 60–110 m en 9:16; llevan camisas claras para leerse de noche sin linternas)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro",
+  "camion"
+ ],
+ "ejemplo": {
+  "id": "crecida",
+  "tipo": "puentecrecida",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "nivel": 0.3,
+  "nivel_final": 0.85,
+  "crece_desde": 0.3,
+  "crece_s": 2.5,
+  "casas": 14,
+  "arrastra_casas": 1,
+  "arrastra_s": 1.4,
+  "cae_puente_s": 2.2,
+  "vecinos": 6,
+  "salen_s": 0.6,
+  "linternas": true,
+  "carros": 1,
+  "semilla": 1,
+  "gente_tamano": 1.6,
+  "ventanas": true,
+  "ventanas_s": 0.3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el lecho ancho de grava con barras, piedras y bolones, palos varados y tres cauces que serpentean",
+  "el agua turbia café cargada de arena, más clara que el suelo y distinta de la grava gris: sube, tapa las barras, junta los cauces e inunda la vega; vetas de limo, borbollones y espuma que bajan con la corriente y la estela de espuma aguas abajo de cada pila",
+  "los taludes de las dos orillas: la tierra alta de un lado y la vega baja del barrio del otro",
+  "el puente de carretera de concreto: losa sobre tres vigas, bordillos, barandas con postes, pilas dobles con cabezal y zapata, estribos con aleros",
+  "los terraplenes de acceso y la carretera asfaltada de dos carriles con raya central discontinua, orillas pintadas y hombros",
+  "el tramo central que se hunde y cae al agua con su salpicadura (queda inclinado, asomando con su baranda), y las varillas que quedan en los bordes del hueco",
+  "el barrio: casas sencillas con piso, zócalo, paredes, columnas de esquina, techo de una caída con aleros, puerta, ventanas con marco, corredor, tonel, muro de patio y tendedero con ropa",
+  "calles de tierra y pasos entre las casas",
+  "la casa de la orilla que el agua se lleva (techo en el acento), rodeada de espuma, y el piso roto que queda",
+  "vecinos de camisas claras que salen de sus casas y se alejan del río hacia lo alto",
+  "un carro (y un camión) que llegan y frenan antes del hueco",
+  "monte seco: zacate, matas, árboles ralos, y cerros secos al fondo",
+  "de noche: faros, ventanas (que se pueden apagar, o encender casa por casa desde `ventanas_s`) y linternas encendidas; el agua turbia más clara que el suelo"
+ ],
+ "animado": "de noche las ventanas del barrio se encienden casa por casa (con `ventanas_s`), el agua sube y corre (vetas, borbollones y espuma que bajan cada vez más rápido; estelas en las pilas), la casa de la orilla se ladea rodeada de espuma, flota aguas abajo girando y se hunde, el tramo central se hunde, cae con un extremo primero, salpica y queda inclinado en el agua, los vecinos salen por su puerta y caminan a lo alto, los vehículos llegan y frenan antes del hueco (o cruzan el puente si no cae)",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  60,
+  320
+ ],
+ "caja_m": [
+  450,
+  600,
+  60
+ ]
+}

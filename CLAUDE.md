@@ -25,6 +25,7 @@ carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del
 | `/departamento <nombre\|siguiente\|tablero>` | La serie de los 22: `/perfil` con el canon de dimensiones y luego `/video` en modo departamento | `flujo-departamento.md` | `videos.json` (`serie`, `sujeto`) |
 | `/congreso [<iniciativa N>\|<tema>]` | Una ley del Congreso en < 1 min: qué buscaba, los votos frente al umbral, diputados de cada lado | `flujo-congreso.md` | `congreso/<fecha>-<slug>/` · `congreso.json` |
 | `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min, 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
+| `/pueblo-100 [tema]` · `/relieve [tema]` | Las sagas de `/video-3d`: «si Guatemala fuera un pueblo de 100» y el mapa de un dato (22 departamentos o los municipios de UNO); sin tema buscan, verifican y producen; la escena la elige la forma del dato | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
 | `/youtube-long <serie\|ultima>` | Una serie entregada → UN video 16:9 de 8–20 min: un montaje que reutiliza la voz grabada | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
 | `/carrusel <slug\|ultimo\|carpeta> [9:16]` | 5–10 láminas 4:5 y su 9:16 desde un hilo o un dato; sin voz, créditos ni agentes | `flujo-carrusel.md` | `<original>/carrusel/` · `carruseles.json` |
 | `/agenda [hoy\|semana\|AAAA-MM-DD] [replan]` | El content manager: qué se publica cada día, dónde, a qué hora, y qué producir | `flujo-agenda.md` | `agenda/<AAAA-Wnn>/` |
@@ -69,7 +70,7 @@ y `memoria/noticias.json`.
    --registrar` la guarda en `memoria/costos.json` (de ahí salen las medianas que usa `/agenda`).
 9. **Los videos nunca generan música ni efectos**: solo `design/musica/catalogo.json` y `design/sfx/catalogo.json`; la
    música se elige por **tema** y la biblioteca crece solo cuando el usuario lo pide. Cada número de la locución tiene
-   respaldo (V2). El guion pasa la estructura de retención (V9): un gancho que cumple R1–R14 de
+   respaldo (V2). El guion pasa la estructura de retención (V9): un gancho que cumple R1–R15 de
    `referencias/ganchos.md` (se lee en silencio, sujeto reconocible, «Guatemala» en ≤ 6 s, voz ≤ 6 s con verbo, medida también
    sobre la voz real; familia y visual que rotan **sobre todo el feed**, no por flujo); una promesa que abre una pregunta de la historia, **nunca anuncia el video** («al final», «vas
    a ver», «quédate») y se paga en el último tercio, con su bisagra antes del giro (`referencias/promesas.md`, P1–P6);
@@ -125,6 +126,14 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   está seguro; dentro de la maqueta la cámara sí se mueve; el gancho es un evento 3D en el cuadro cero y cada toma nace
   en una frase de la voz; los geodatos se verifican como las cifras; «Maqueta · no a escala» es opcional
   (`flujo-video3d.md`).
+- **2026-11-18 · Portada A y la mesa con oficio**: el cuadro 0 es la foto a sangre en duotono con el número de la
+  parte y se encoge hasta su sitio en la mesa (la única escala animada); un sonido por tipo de pieza (30 efectos) y nada
+  entra igual dos veces seguidas; los agentes pueden crear objetos, animaciones, cifras o gráficas nuevas para la mesa.
+- **2026-11-21 · lo que no se pudo verificar no se dice**: ni en la voz, la pantalla, el cierre ni los captions; el hilo
+  sin pagar queda fuera sin mencionarlo (H17 `fuera`, H37 en `historia.py guion --check`).
+- **2026-11-27 · el estilo 3D se decide por mundo y nunca al azar**: el dominante de los últimos videos se compara
+  ante el usuario (C3D1). **Serie 3D de 2 o 3 partes solo si el usuario la pide**, dentro de `/video-3d` (S3D1–S3D7,
+  `flujo-video3d.md`).
 
 ## La mesa de archivo
 
@@ -142,6 +151,11 @@ El lenguaje de todos los videos menos `/video-3d` (`referencias/flujo-mesa.md`; 
 - **Repliegue por corte** cuando la pieza que entra no cabe; nunca para dar ritmo, nunca animando la escala.
 - **Tiempo de lectura** (MV8): un texto queda al frente ≥ 0.5 s + 0.3 s por palabra que la voz no dice.
 - **Una maqueta 3D puede vivir dentro de una mesa** (bloque `maqueta` del plano; ≤ 2 por video vertical).
+- **Miniaturas 3D** (2026-11-18): piezas low poly de three.js entre los papeles (módulo de clase `miniatura`, `MESA_3D`);
+  hay biblioteca y el `mesa-constructor` tiene libertad de hacer una nueva; ≤ 2 por video, giro único ≤ 15° y quietas.
+- **La mesa con oficio** (2026-11-18): la Portada A abre el cuadro 0 y baja a la mesa; cada pieza suena y entra a su
+  manera; lo que la mesa no sabe dibujar lo escribe el `mesa-constructor` (`video/mesa/modulos/`, `flujo-mesa.md` § 3c).
+  Desde el 2026-11-20 también en el 16:9 de `/youtube-long` (Portada A con el título del video, YT26).
 - **Render con un solo proceso** (`--workers 1`: con varios el video tiembla) y un render a la vez. Un trabajo empezado
   con un motor (`video.json → realizacion`) termina con él.
 - **De la voz al video en un comando**: `<flujo>.py producir <TRABAJO>` corre la cadena, se detiene con código 3 a

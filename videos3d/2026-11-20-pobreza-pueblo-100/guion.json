@@ -1,0 +1,601 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "plaza",
+      "secuencia": 1,
+      "texto": "Si Guatemala fuera un pueblo de cien, la pobreza lo partiría así.",
+      "titular": {
+        "kicker": "EL PUEBLO DE 100 · 1",
+        "texto": "La pobreza parte a Guatemala en dos. ¿Y tú?",
+        "dura": 5.6
+      },
+      "camara": [
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 44,
+          "azimut": 0,
+          "elevacion": 42
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo.centro",
+          "dist_m": 48,
+          "azimut": 0,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "repartir",
+          "grupos": [
+            "56:acento",
+            "44:gris"
+          ],
+          "dur": 3.0
+        }
+      ],
+      "portada_t": "evento",
+      "marcas": [
+        {
+          "dice": "la pobreza",
+          "lugar": "pueblo.1.barrio-1",
+          "texto": "56",
+          "sub": "en pobreza"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Que vuelvan todos a la plaza y den un paso al frente quienes viven en pobreza. Son el 56 %: más de la mitad del pueblo.",
+      "camara": [
+        {
+          "dice": "a la plaza",
+          "mira": "plaza",
+          "dist_m": 46,
+          "azimut": 0,
+          "elevacion": 42
+        },
+        {
+          "dice": "den un paso al frente",
+          "al": "fin",
+          "mira": "pueblo.centro",
+          "dist_m": 32,
+          "azimut": 35,
+          "elevacion": 26
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "volver",
+          "dur": 2.0
+        },
+        {
+          "dice": "den un paso al frente",
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 56,
+          "tono": "acento",
+          "dur": 2.5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "56 %",
+          "valor": "56",
+          "rotulo": "de cada 100 viven en pobreza",
+          "cifra": "pob-c01"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Es la primera medición oficial en una década. Y uno de estos cien eres tú.",
+      "camara": [
+        {
+          "mira": "pueblo.tu",
+          "dist_m": 32,
+          "azimut": -12,
+          "elevacion": 36
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo.tu",
+          "dist_m": 16,
+          "azimut": 0,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Y uno de estos cien eres tú",
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "tu",
+          "dur": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Y uno de estos cien",
+          "lugar": "pueblo.tu",
+          "texto": "Tú",
+          "dura": 2.0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Pero la pobreza no pesa igual para todos. Que cada quien camine a su rincón de la plaza.",
+      "camara": [
+        {
+          "dice": "para todos",
+          "al": "fin",
+          "mira": "pueblo.centro",
+          "dist_m": 40,
+          "azimut": 0,
+          "elevacion": 40
+        },
+        {
+          "dice": "rincón de la plaza",
+          "al": "fin",
+          "mira": "plaza",
+          "dist_m": 48,
+          "azimut": 0,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la pobreza no pesa igual",
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "volver",
+          "dur": 1.6
+        },
+        {
+          "dice": "Que cada quien camine",
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "repartir",
+          "grupos": [
+            "44:gris",
+            "40:crema",
+            "16:acento"
+          ],
+          "dur": 3.0
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Aquí, el 44 %, que no es pobre.",
+      "camara": [
+        {
+          "dice": "44 %",
+          "mira": "pueblo.2.barrio-1",
+          "dist_m": 32,
+          "azimut": -10,
+          "elevacion": 35,
+          "al": "fin"
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo.2.barrio-1",
+          "dist_m": 28,
+          "azimut": -14,
+          "elevacion": 33
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Aquí",
+          "lugar": "pueblo.2.barrio-1",
+          "texto": "No pobre"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "44 %",
+          "valor": "44",
+          "rotulo": "de cada 100 no son pobres",
+          "cifra": "pob-c04"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Aquí, el 39.8 %: le alcanza la comida, pero no la salud ni la educación.",
+      "camara": [
+        {
+          "dice": "39.8 %",
+          "mira": "pueblo.2.barrio-2",
+          "dist_m": 30,
+          "azimut": 0,
+          "elevacion": 34,
+          "al": "fin"
+        },
+        {
+          "dice": "pero no la salud",
+          "al": "fin",
+          "mira": "pueblo.2.barrio-2",
+          "dist_m": 26,
+          "azimut": 8,
+          "elevacion": 31
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "pero no la salud",
+          "lugar": "pueblo.2.barrio-2",
+          "texto": "Sin salud ni educación"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "39.8 %",
+          "valor": "40",
+          "rotulo": "de cada 100 en pobreza no extrema",
+          "cifra": "pob-c03",
+          "fuente": "INE, ENCOVI 2023 (vía La Hora)"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Y aquí, el 16.2 %: lo que consume no cubre ni la comida básica.",
+      "camara": [
+        {
+          "dice": "16.2 %",
+          "mira": "pueblo.2.barrio-3",
+          "dist_m": 30,
+          "azimut": 12,
+          "elevacion": 34,
+          "al": "fin"
+        },
+        {
+          "dice": "no cubre",
+          "al": "fin",
+          "mira": "pueblo.2.barrio-3",
+          "dist_m": 25,
+          "azimut": 18,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "no cubre",
+          "tipo": "resaltar",
+          "lugar": [
+            10.05,
+            0
+          ],
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Y aquí",
+          "lugar": "pueblo.2.barrio-3",
+          "texto": "Pobreza extrema"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "16.2 %",
+          "valor": "16",
+          "rotulo": "de cada 100 en pobreza extrema",
+          "cifra": "pob-c02",
+          "fuente": "INE, ENCOVI 2023 (vía La Hora)"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Ahora piensa en tu cuadra. Más de la mitad de tus vecinos no alcanza a cubrir salud ni educación.",
+      "final": "Más de la mitad de tus vecinos no alcanza a cubrir salud ni educación.",
+      "camara": [
+        {
+          "dice": "tu cuadra",
+          "mira": "pueblo.centro",
+          "dist_m": 46,
+          "azimut": 0,
+          "elevacion": 42
+        },
+        {
+          "dice": "más de la mitad",
+          "al": "fin",
+          "mira": "pueblo.centro",
+          "dist_m": 34,
+          "azimut": 35,
+          "elevacion": 28
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "volver",
+          "dur": 2.0
+        },
+        {
+          "dice": "más de la mitad",
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 56,
+          "tono": "acento",
+          "dur": 2.0
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La plaza de un pueblo a pleno día: la gente se lee como gente (cuerpo, sombra en las losas) y las camisas en acento se separan del resto; en «noche» las camisas pierden contraste y el pueblo se lee como una mancha. Episodio 1: fija el canon de la saga.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "contorno",
+      "noche"
+    ]
+  },
+  "idea_visual": "Cien guatemaltecos de pie en una plaza: 56 dan un paso al frente y se les enciende la camisa; luego el pueblo entero camina a tres barrios (44, 40 y 16) y el más chico es el único en acento.",
+  "protagonista": "pueblo",
+  "mundos": {
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 1,
+      "horizonte": "colinas",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            0
+          ],
+          "n": 100
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 45,
+          "centro": "centro",
+          "semilla": 4,
+          "evitar": [
+            [
+              0,
+              0,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -20,
+            12
+          ],
+          "variante": 0
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -15,
+            14
+          ],
+          "variante": 1
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -10,
+            12
+          ],
+          "variante": 2
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -5,
+            14
+          ],
+          "variante": 3
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            0,
+            12
+          ],
+          "variante": 4
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            5,
+            14
+          ],
+          "variante": 5
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            10,
+            12
+          ],
+          "variante": 6
+        },
+        {
+          "id": "arbol-8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            15,
+            14
+          ],
+          "variante": 7
+        },
+        {
+          "id": "arbol-9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            20,
+            12
+          ],
+          "variante": 8
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "El país dibujado como un pueblo de 100 personas reunidas en su plaza: quienes viven en pobreza dan un paso al frente; luego cada quien camina al barrio de su nivel (no pobre, pobreza no extrema, pobreza extrema) y al final todos vuelven a la plaza.",
+        "quien": "cien personas genéricas, muñecos sin rostro (la pieza pueblo)",
+        "con_que": "nada en las manos: la plaza de losas con sus bancas, faroles y jardineras",
+        "se_mueve": "las personas: un paso al frente con la camisa encendida, la caminata a tres barrios, el regreso; la cámara baja a «tú» y se abre cuando el pueblo se reparte",
+        "sostiene": [
+          {
+            "que": "56 de cada 100 dan el paso: la pobreza total",
+            "hecho": "pob-h03"
+          },
+          {
+            "que": "los grupos de 40 y de 16: pobreza no extrema (cubre la comida, no salud ni educación) y extrema (no cubre la comida básica)",
+            "hecho": "pob-h06"
+          },
+          {
+            "que": "la plaza ordenada en cuadrícula, como convención de esquema",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "el suelo liso de losas y una fuente o elemento sencillo, como referencia genérica",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "las bancas, los faroles y las jardineras",
+            "generico": true
+          },
+          {
+            "que": "los muñecos sin rostro, su ropa y su orden en cuadrícula",
+            "generico": true
+          },
+          {
+            "que": "los tres grupos como rincones de la plaza (categorías de consumo, no barrios donde vive alguien)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El pueblo es una metáfora estadística (la población en 100): la plaza no es un lugar real y la gente no representa a nadie; lo único que afirma son los números de cada grupo."
+      },
+      "hora": "dia"
+    }
+  },
+  "pie": "INE, ENCOVI 2023",
+  "aviso": "Esquema",
+  "gancho": {
+    "id": "g3",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Si Guatemala fuera un pueblo de cien, la pobreza lo partiría así. Que vuelvan todos a la plaza y den un paso al frente quienes viven en pobreza. Son el 56 %: más de la mitad del pueblo. Es la primera medición oficial en una década. Y uno de estos cien eres tú. Pero la pobreza no pesa igual para todos. Que cada quien camine a su rincón de la plaza. Aquí, el 44 %, que no es pobre. Aquí, el 39.8 %: le alcanza la comida, pero no la salud ni la educación. Y aquí, el 16.2 %: lo que consume no cubre ni la comida básica. Ahora piensa en tu cuadra. Más de la mitad de tus vecinos no alcanza a cubrir salud ni educación.",
+  "modo": "pueblo",
+  "saga": {
+    "nombre": "El pueblo de 100",
+    "episodio": 1,
+    "kicker": "EL PUEBLO DE 100 · 1"
+  },
+  "no_afirmar": [
+    "La pobreza urbana y la rural (pob-c05 y pob-c06): en disputa, no se usan.",
+    "La comparación con 2014 (pob-c07 y pob-h05): en disputa; nada de «bajó» ni «subió».",
+    "La línea de pobreza en quetzales (pob-h07): la fuente no dice la unidad de tiempo.",
+    "Que la plaza sea real o típica de algún municipio, o que tenga iglesia, municipalidad o kiosco.",
+    "Que los tres grupos sean barrios donde vive esa gente: son categorías de consumo de la ENCOVI.",
+    "Rasgos de los muñecos (ropa, piel, edad, oficio) que sugieran quién es pobre.",
+    "Una hora o época concreta: es de día por estilo.",
+    "Que la cuadrícula, los faroles, bancas o jardineras sean propios de los pueblos guatemaltecos.",
+    "Ningún número en pantalla fuera de 16, 40, 44 y 56."
+  ],
+  "hechos_voz": [
+    "pob-h03",
+    "pob-h04",
+    "pob-h06"
+  ],
+  "palabra_clave": "pobreza en Guatemala",
+  "caption": {
+    "tiktok": "Pobreza en Guatemala: si el país fuera un pueblo de 100, 56 vivirían en pobreza y 16 no cubrirían ni la comida básica. ENCOVI 2023 del INE. ¿De qué lado estaría tu cuadra?\n\n#Guatemala #pobreza #ENCOVI #datos",
+    "instagram": "Si Guatemala fuera un pueblo de 100 personas: 44 no son pobres, 40 viven en pobreza no extrema y 16 en pobreza extrema, con un consumo que no cubre ni la comida básica.\n\nEs la primera medición oficial de pobreza en una década (ENCOVI 2023, INE).\n\nEl pueblo de 100 · episodio 1.\n\n#Guatemala #pobreza #ENCOVI #datos #pueblode100",
+    "facebook": "Si Guatemala fuera un pueblo de 100 personas, 56 vivirían en pobreza: más de la mitad.\n\nDe esos 56, 16 están en pobreza extrema: lo que consumen no cubre ni la comida básica. Los otros 40 cubren la comida, pero no la salud ni la educación.\n\nFuente: INE, ENCOVI 2023 (desglose vía La Hora).",
+    "shorts": "Guatemala en un pueblo de 100: 56 viven en pobreza\nENCOVI 2023 del INE: 44 no pobres, 40 en pobreza no extrema y 16 en pobreza extrema.\n#Shorts #Guatemala #pobreza"
+  },
+  "portada_t": "evento",
+  "cierre": {
+    "id": "c2",
+    "forma": "consecuencia",
+    "elegido_por": "usuario"
+  },
+  "id": "video3d-pobreza-pueblo-100",
+  "slug": "pobreza-pueblo-100",
+  "tema": "Si Guatemala fuera un pueblo de 100: la pobreza (ENCOVI 2023)",
+  "fecha": "2026-11-20",
+  "paleta": "cielo",
+  "musica": "cielo-1",
+  "desde": null,
+  "motor": "three",
+  "duracion_s": 50.7,
+  "creditos_voz": 718
+}

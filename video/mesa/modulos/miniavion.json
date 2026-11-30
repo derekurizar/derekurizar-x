@@ -1,0 +1,56 @@
+{
+ "id": "miniavion",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: un avión monomotor genérico, sin insignias ni bandera, cruza unas cuadras y suelta panfletos que caen meciéndose y quedan en el acento sobre techos y calles; el avión frena quieto con su rótulo.",
+ "cuando": "La voz cuenta que un avión pasó sobre una ciudad y soltó algo (panfletos, volantes, propaganda, una advertencia): un sobrevuelo de intimidación o de campaña; ilustración genérica, nunca un modelo real ni la ciudad real.",
+ "parametros": {
+  "avion_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que el avión entra en cuadro (si no viene, a los 0.9 s)."
+  },
+  "panfletos_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que empiezan a caer los panfletos (si no viene, 0.9 s después del avión; el vuelo se alarga para que los suelte en el aire)."
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La etiqueta del avión, ≤ 16 caracteres (p. ej. «Sin bandera»); entra cuando el avión queda quieto."
+  },
+  "texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Qué soltó, abajo a la derecha, ≤ 22 caracteres (p. ej. «Bombas panfleteras»); entra cuando los panfletos tocan el suelo."
+  },
+  "cantidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "Cuántas hojas se dibujan (8–28, por defecto 18). Es dibujo, no dato: nunca se muestra como cifra."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "rotulo": "Sin bandera",
+   "texto": "Bombas panfleteras"
+  }
+ },
+ "tamano": [
+  640,
+  580
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "papel",
+   "en": "panfletos",
+   "si_no": 1.8,
+   "desfase": 1.1
+  }
+ ],
+ "creado": "2026-11-19",
+ "autor": "mesa-constructor"
+}

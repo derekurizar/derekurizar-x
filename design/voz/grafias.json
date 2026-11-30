@@ -1,0 +1,6 @@
+{
+  "_doc": "Grafías para la voz (m424): cómo se ESCRIBE en el prompt de ElevenLabs una palabra que en pantalla va de otra forma. Solo cambia la voz: la pantalla, los subtítulos y los gates siguen con la clave. La clave se busca como palabra entera y respetando mayúsculas. Lo lee scripts/numeros_es.py (segmentos → locución de todos los flujos); documentado en referencias/fragmentos/voz-mcp.md § Grafías. Una grafía nueva se prueba con una retoma corta antes de sumarla, con la fecha y lo medido en «por_que».",
+  "grafias": {
+    "PBSUCCESS": {"voz": "PB Success", "por_que": "2026-11-19, serie: «PBSUCCESS» salió deletreada (2.6 s) en 3 de 4 apariciones; «PB Success» salió bien (1.2 s)"}
+  }
+}

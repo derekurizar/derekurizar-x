@@ -50,6 +50,8 @@ Para la descripción o el primer comentario. Cada hecho que cuenta el video con 
 - El 13 de agosto de 2020 Litegua fue la primera empresa extraurbana en reanudar servicio, tras cinco meses de pandemia, con buses al 50 % de ocupación.
   - Soy502: https://www.soy502.com/articulo/primeros-buses-extraurbanos-reanudan-labores-63338
   - Publinews: https://www.publinews.gt/gt/noticias/2020/08/13/litegua-fuentes-norte-reanudan-operaciones.html
+- En Semana Santa de 2024 Litegua anunció salidas especiales desde su agencia de la zona 1 capitalina hacia Puerto Barrios, Morales y Río Dulce. *(una fuente: La Hora)*
+  - La Hora: https://lahora.gt/nacionales/dguzman/2024/03/21/semana-santa-se-puede-disfrutar-en-bus-conozca-algunas-de-las-opciones/
 
 ## Fotos
 
@@ -60,5 +62,8 @@ Para la descripción o el primer comentario. Cada hecho que cuenta el video con 
 - Foto de referencia: Luis-Ro Martinez · CC BY-SA 3.0 · https://commons.wikimedia.org/wiki/File:Km.20_Carretera_al_Atl%C3%A1ntico_-_panoramio.jpg
 - Foto de referencia: Chapinlandia999 · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Puente_de_Rio_Dulce_Guatemala.jpg
 - Foto: Publinews · © Publinews (crédito en pantalla) · https://www.publinews.gt/resizer/v2/SOYOOJXNSBAHHH7VHOLXJW7X7Y.jpg?smart=true&auth=8c4e89d8aab3a3cada18603bc3385a4631403b8f474b97d25df85d3ab52ae866&width=1200&height=630
+- Foto de referencia: Guateviews · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Street_in_Puerto_Barrios_Guatemala.jpg
+
+Geodatos: Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares: © OpenStreetMap
 
 Sígueme: TikTok @derekurizargt · Instagram @derekurizargt · Facebook Derek Urizar · YouTube @derekurizar · X @DerekUrizar

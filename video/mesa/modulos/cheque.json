@@ -1,0 +1,28 @@
+{
+ "id": "cheque",
+ "clase": "objeto",
+ "descripcion": "Un cheque de papel (ilustración, sin banco, firma ni cuenta) se desliza sobre la mesa; el monto se escribe a mano en su casilla cuando la voz lo dice, la fecha se teclea abajo y un sello de origen cae al final.",
+ "cuando": "La voz nombra un cheque o un pago concreto (cuánto, cuándo y de dónde llegó); vuelve como callback con «escrito»: true para que el cheque aparezca ya lleno, sin repetir la escritura.",
+ "parametros": {
+  "monto": {"tipo": "texto", "requerido": true, "descripcion": "El monto como se escribe, ≤ 12 caracteres («US$40,000»), con respaldo de las cifras."},
+  "monto_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que se escribe el monto."},
+  "fecha": {"tipo": "texto", "requerido": false, "descripcion": "La fecha del cheque, ≤ 22 caracteres («13 de mayo de 2009»), con respaldo."},
+  "fecha_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que se teclea la fecha."},
+  "origen": {"tipo": "texto", "requerido": false, "descripcion": "De dónde llegó, ≤ 16 caracteres («desde Panamá»): va como sello sobre el cheque."},
+  "origen_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que cae el sello de origen."},
+  "marca": {"tipo": "texto", "requerido": false, "descripcion": "La marca de ilustración (si no viene, «Ilustración»)."},
+  "escrito": {"tipo": "booleano", "requerido": false, "descripcion": "Callback: el cheque vuelve a entrar ya lleno (monto, fecha y sello puestos), sin repetir la escritura."},
+  "respaldo": {"tipo": "texto", "requerido": false, "descripcion": "Nota interna para el gate: de dónde salen monto, fecha y origen. No se dibuja."}
+ },
+ "ejemplo": {"datos": {"monto": "US$40,000", "fecha": "13 de mayo de 2009", "origen": "desde Panamá", "marca": "Ilustración"}},
+ "tamano": [760, 380],
+ "fondo": "ninguno",
+ "sonido": "papel",
+ "sonidos": [
+  {"id": "marcador", "en": "monto", "si_no": 0.8},
+  {"id": "teclas", "en": "fecha", "si_no": 1.7},
+  {"id": "sello", "en": "origen", "si_no": 2.5}
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

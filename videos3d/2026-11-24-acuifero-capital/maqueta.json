@@ -1,0 +1,2441 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 103.1667,
+  "protagonista": "acuifero",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "POZOS DE LA CAPITAL",
+        "texto": "Cada vez más hondo para encontrar agua",
+        "hasta": 4.4333
+      },
+      {
+        "t": 27.3,
+        "kicker": "EMPAGUA · UN POZO DE LA CIUDAD",
+        "texto": "La ciudad vive de sus pozos",
+        "hasta": 32.3
+      },
+      {
+        "t": 39.0333,
+        "kicker": "VALLE DE LA CIUDAD DE GUATEMALA",
+        "texto": "Una fosa entre dos bloques de roca",
+        "hasta": 44.0333
+      },
+      {
+        "t": 66.3667,
+        "kicker": "NORTE DEL VALLE",
+        "texto": "Lo que se midió",
+        "hasta": 69.5667
+      },
+      {
+        "t": 84.6,
+        "kicker": "OJO DE AGUA · 1976",
+        "texto": "El pozo que brotaba solo",
+        "hasta": 88.6
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "163",
+        "rotulo": "metros · 1978",
+        "fuente": "Insivumeh",
+        "t": 9.4667,
+        "hasta": 11.6667
+      },
+      {
+        "valor": "269.64",
+        "rotulo": "metros · 2020",
+        "fuente": "Funcagua",
+        "t": 13.1,
+        "hasta": 16.1
+      },
+      {
+        "valor": "+90",
+        "rotulo": "pozos de Empagua",
+        "t": 29.2,
+        "hasta": 31.0
+      },
+      {
+        "valor": "60 %",
+        "rotulo": "del agua de Empagua: de pozos",
+        "fuente": "Empagua",
+        "t": 31.3667,
+        "hasta": 34.3667
+      },
+      {
+        "valor": "32",
+        "rotulo": "pozos de Empagua",
+        "fuente": "ERIS-USAC",
+        "t": 66.8667,
+        "hasta": 69.0667
+      },
+      {
+        "valor": "9",
+        "rotulo": "metros por año en esos pozos · 1998–2011",
+        "fuente": "ERIS-USAC",
+        "t": 69.7,
+        "hasta": 73.2333
+      },
+      {
+        "valor": "40 veces",
+        "rotulo": "más de lo que se infiltra · Las Vacas",
+        "fuente": "Funcagua",
+        "t": 73.7333,
+        "hasta": 77.7333
+      },
+      {
+        "valor": "72 %",
+        "rotulo": "del agua sacada de los acuíferos del valle (dato de los noventa)",
+        "fuente": "Revista Geológica de América Central",
+        "t": 79.8333,
+        "hasta": 84.6
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.116
+      },
+      {
+        "text": "la",
+        "start": 0.158,
+        "end": 0.211
+      },
+      {
+        "text": "capital",
+        "start": 0.243,
+        "end": 0.591
+      },
+      {
+        "text": "de",
+        "start": 0.644,
+        "end": 0.707
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.728,
+        "end": 1.256
+      },
+      {
+        "text": "los",
+        "start": 1.277,
+        "end": 1.404
+      },
+      {
+        "text": "pozos",
+        "start": 1.477,
+        "end": 1.815
+      },
+      {
+        "text": "tienen",
+        "start": 1.857,
+        "end": 2.058
+      },
+      {
+        "text": "que",
+        "start": 2.1,
+        "end": 2.164
+      },
+      {
+        "text": "bajar",
+        "start": 2.205,
+        "end": 2.523
+      },
+      {
+        "text": "cada",
+        "start": 2.638,
+        "end": 2.965
+      },
+      {
+        "text": "vez",
+        "start": 3.029,
+        "end": 3.251
+      },
+      {
+        "text": "más",
+        "start": 3.325,
+        "end": 3.525
+      },
+      {
+        "text": "hondo.",
+        "start": 3.588,
+        "end": 4.116
+      },
+      {
+        "text": "En",
+        "start": 4.75,
+        "end": 4.887
+      },
+      {
+        "text": "1978,",
+        "start": 4.919,
+        "end": 6.745
+      },
+      {
+        "text": "un",
+        "start": 6.851,
+        "end": 6.956
+      },
+      {
+        "text": "pozo",
+        "start": 7.041,
+        "end": 7.315
+      },
+      {
+        "text": "del",
+        "start": 7.368,
+        "end": 7.483
+      },
+      {
+        "text": "valle",
+        "start": 7.547,
+        "end": 7.832
+      },
+      {
+        "text": "se",
+        "start": 7.885,
+        "end": 7.959
+      },
+      {
+        "text": "perforaba,",
+        "start": 8.001,
+        "end": 8.634
+      },
+      {
+        "text": "en",
+        "start": 8.666,
+        "end": 8.771
+      },
+      {
+        "text": "promedio,",
+        "start": 8.824,
+        "end": 9.468
+      },
+      {
+        "text": "a",
+        "start": 9.573,
+        "end": 9.679
+      },
+      {
+        "text": "163",
+        "start": 9.711,
+        "end": 10.903
+      },
+      {
+        "text": "metros;",
+        "start": 10.967,
+        "end": 11.494
+      },
+      {
+        "text": "en",
+        "start": 11.842,
+        "end": 11.959
+      },
+      {
+        "text": "2020,",
+        "start": 12.022,
+        "end": 13.088
+      },
+      {
+        "text": "a",
+        "start": 13.225,
+        "end": 13.289
+      },
+      {
+        "text": "casi",
+        "start": 13.352,
+        "end": 13.68
+      },
+      {
+        "text": "270.",
+        "start": 13.763,
+        "end": 15.167
+      },
+      {
+        "text": "Hubo",
+        "start": 15.633,
+        "end": 15.896
+      },
+      {
+        "text": "un",
+        "start": 15.928,
+        "end": 16.002
+      },
+      {
+        "text": "tiempo",
+        "start": 16.076,
+        "end": 16.456
+      },
+      {
+        "text": "en",
+        "start": 16.487,
+        "end": 16.551
+      },
+      {
+        "text": "que,",
+        "start": 16.635,
+        "end": 16.889
+      },
+      {
+        "text": "en",
+        "start": 16.942,
+        "end": 17.079
+      },
+      {
+        "text": "el",
+        "start": 17.142,
+        "end": 17.215
+      },
+      {
+        "text": "valle,",
+        "start": 17.29,
+        "end": 17.67
+      },
+      {
+        "text": "el",
+        "start": 17.712,
+        "end": 17.849
+      },
+      {
+        "text": "agua",
+        "start": 17.923,
+        "end": 18.124
+      },
+      {
+        "text": "de",
+        "start": 18.165,
+        "end": 18.229
+      },
+      {
+        "text": "un",
+        "start": 18.303,
+        "end": 18.398
+      },
+      {
+        "text": "pozo",
+        "start": 18.472,
+        "end": 18.767
+      },
+      {
+        "text": "salía",
+        "start": 18.82,
+        "end": 19.158
+      },
+      {
+        "text": "sola.",
+        "start": 19.211,
+        "end": 19.654
+      },
+      {
+        "text": "Pero",
+        "start": 19.844,
+        "end": 20.034
+      },
+      {
+        "text": "cuando",
+        "start": 20.065,
+        "end": 20.266
+      },
+      {
+        "text": "se",
+        "start": 20.308,
+        "end": 20.382
+      },
+      {
+        "text": "saca",
+        "start": 20.425,
+        "end": 20.699
+      },
+      {
+        "text": "más",
+        "start": 20.784,
+        "end": 21.026
+      },
+      {
+        "text": "de",
+        "start": 21.068,
+        "end": 21.121
+      },
+      {
+        "text": "lo",
+        "start": 21.164,
+        "end": 21.247
+      },
+      {
+        "text": "que",
+        "start": 21.301,
+        "end": 21.385
+      },
+      {
+        "text": "entra,",
+        "start": 21.448,
+        "end": 21.934
+      },
+      {
+        "text": "el",
+        "start": 22.039,
+        "end": 22.176
+      },
+      {
+        "text": "nivel",
+        "start": 22.25,
+        "end": 22.504
+      },
+      {
+        "text": "baja.",
+        "start": 22.556,
+        "end": 23.105
+      },
+      {
+        "text": "Y",
+        "start": 23.401,
+        "end": 23.465
+      },
+      {
+        "text": "en",
+        "start": 23.538,
+        "end": 23.58
+      },
+      {
+        "text": "la",
+        "start": 23.623,
+        "end": 23.685
+      },
+      {
+        "text": "ciudad,",
+        "start": 23.717,
+        "end": 24.308
+      },
+      {
+        "text": "el",
+        "start": 24.383,
+        "end": 24.488
+      },
+      {
+        "text": "asfalto",
+        "start": 24.551,
+        "end": 25.005
+      },
+      {
+        "text": "casi",
+        "start": 25.079,
+        "end": 25.301
+      },
+      {
+        "text": "no",
+        "start": 25.354,
+        "end": 25.416
+      },
+      {
+        "text": "deja",
+        "start": 25.469,
+        "end": 25.659
+      },
+      {
+        "text": "entrar",
+        "start": 25.681,
+        "end": 25.976
+      },
+      {
+        "text": "la",
+        "start": 26.039,
+        "end": 26.114
+      },
+      {
+        "text": "lluvia.",
+        "start": 26.145,
+        "end": 26.852
+      },
+      {
+        "text": "La",
+        "start": 27.3,
+        "end": 27.469
+      },
+      {
+        "text": "ciudad",
+        "start": 27.49,
+        "end": 27.934
+      },
+      {
+        "text": "vive",
+        "start": 27.996,
+        "end": 28.25
+      },
+      {
+        "text": "de",
+        "start": 28.303,
+        "end": 28.387
+      },
+      {
+        "text": "esa",
+        "start": 28.45,
+        "end": 28.694
+      },
+      {
+        "text": "agua:",
+        "start": 28.725,
+        "end": 29.168
+      },
+      {
+        "text": "más",
+        "start": 29.464,
+        "end": 29.695
+      },
+      {
+        "text": "de",
+        "start": 29.738,
+        "end": 29.78
+      },
+      {
+        "text": "90",
+        "start": 29.833,
+        "end": 30.224
+      },
+      {
+        "text": "pozos",
+        "start": 30.276,
+        "end": 30.615
+      },
+      {
+        "text": "de",
+        "start": 30.656,
+        "end": 30.73
+      },
+      {
+        "text": "Empagua",
+        "start": 30.751,
+        "end": 31.258
+      },
+      {
+        "text": "dan",
+        "start": 31.311,
+        "end": 31.458
+      },
+      {
+        "text": "el",
+        "start": 31.511,
+        "end": 31.564
+      },
+      {
+        "text": "60 %",
+        "start": 31.627,
+        "end": 32.694
+      },
+      {
+        "text": "de",
+        "start": 32.746,
+        "end": 32.788
+      },
+      {
+        "text": "lo",
+        "start": 32.831,
+        "end": 32.905
+      },
+      {
+        "text": "que",
+        "start": 32.936,
+        "end": 32.999
+      },
+      {
+        "text": "reparte.",
+        "start": 33.063,
+        "end": 33.675
+      },
+      {
+        "text": "Y",
+        "start": 33.971,
+        "end": 34.055
+      },
+      {
+        "text": "cada",
+        "start": 34.16,
+        "end": 34.425
+      },
+      {
+        "text": "edificio",
+        "start": 34.466,
+        "end": 35.089
+      },
+      {
+        "text": "abre",
+        "start": 35.163,
+        "end": 35.395
+      },
+      {
+        "text": "el",
+        "start": 35.416,
+        "end": 35.48
+      },
+      {
+        "text": "suyo",
+        "start": 35.554,
+        "end": 35.902
+      },
+      {
+        "text": "en",
+        "start": 35.945,
+        "end": 36.007
+      },
+      {
+        "text": "ese",
+        "start": 36.071,
+        "end": 36.261
+      },
+      {
+        "text": "acuífero,",
+        "start": 36.314,
+        "end": 36.936
+      },
+      {
+        "text": "advierte",
+        "start": 36.989,
+        "end": 37.506
+      },
+      {
+        "text": "la",
+        "start": 37.548,
+        "end": 37.612
+      },
+      {
+        "text": "San",
+        "start": 37.654,
+        "end": 37.781
+      },
+      {
+        "text": "Carlos.",
+        "start": 37.844,
+        "end": 38.572
+      },
+      {
+        "text": "La",
+        "start": 39.033,
+        "end": 39.191
+      },
+      {
+        "text": "ciudad",
+        "start": 39.212,
+        "end": 39.677
+      },
+      {
+        "text": "está",
+        "start": 39.761,
+        "end": 40.036
+      },
+      {
+        "text": "sobre",
+        "start": 40.089,
+        "end": 40.352
+      },
+      {
+        "text": "una",
+        "start": 40.416,
+        "end": 40.585
+      },
+      {
+        "text": "fosa,",
+        "start": 40.659,
+        "end": 41.229
+      },
+      {
+        "text": "un",
+        "start": 41.482,
+        "end": 41.609
+      },
+      {
+        "text": "valle",
+        "start": 41.661,
+        "end": 41.946
+      },
+      {
+        "text": "hundido",
+        "start": 41.999,
+        "end": 42.442
+      },
+      {
+        "text": "entre",
+        "start": 42.484,
+        "end": 42.674
+      },
+      {
+        "text": "los",
+        "start": 42.706,
+        "end": 42.811
+      },
+      {
+        "text": "bloques",
+        "start": 42.854,
+        "end": 43.181
+      },
+      {
+        "text": "de",
+        "start": 43.223,
+        "end": 43.276
+      },
+      {
+        "text": "Mixco",
+        "start": 43.329,
+        "end": 43.688
+      },
+      {
+        "text": "y",
+        "start": 43.72,
+        "end": 43.741
+      },
+      {
+        "text": "Santa",
+        "start": 43.804,
+        "end": 44.068
+      },
+      {
+        "text": "Catarina",
+        "start": 44.11,
+        "end": 44.553
+      },
+      {
+        "text": "Pinula.",
+        "start": 44.606,
+        "end": 45.187
+      },
+      {
+        "text": "Pómez",
+        "start": 45.481,
+        "end": 45.809
+      },
+      {
+        "text": "la",
+        "start": 45.882,
+        "end": 45.946
+      },
+      {
+        "text": "rellena",
+        "start": 46.02,
+        "end": 46.494
+      },
+      {
+        "text": "y",
+        "start": 46.6,
+        "end": 46.674
+      },
+      {
+        "text": "guarda",
+        "start": 46.759,
+        "end": 47.054
+      },
+      {
+        "text": "un",
+        "start": 47.107,
+        "end": 47.16
+      },
+      {
+        "text": "primer",
+        "start": 47.201,
+        "end": 47.508
+      },
+      {
+        "text": "acuífero;",
+        "start": 47.561,
+        "end": 48.236
+      },
+      {
+        "text": "debajo",
+        "start": 48.637,
+        "end": 49.049
+      },
+      {
+        "text": "hay",
+        "start": 49.101,
+        "end": 49.239
+      },
+      {
+        "text": "otro,",
+        "start": 49.291,
+        "end": 49.651
+      },
+      {
+        "text": "en",
+        "start": 49.692,
+        "end": 49.809
+      },
+      {
+        "text": "roca",
+        "start": 49.914,
+        "end": 50.157
+      },
+      {
+        "text": "volcánica",
+        "start": 50.189,
+        "end": 50.821
+      },
+      {
+        "text": "fracturada,",
+        "start": 50.864,
+        "end": 51.54
+      },
+      {
+        "text": "encerrado",
+        "start": 51.613,
+        "end": 52.257
+      },
+      {
+        "text": "bajo",
+        "start": 52.31,
+        "end": 52.521
+      },
+      {
+        "text": "ceniza.",
+        "start": 52.552,
+        "end": 53.207
+      },
+      {
+        "text": "El",
+        "start": 53.775,
+        "end": 53.912
+      },
+      {
+        "text": "agua",
+        "start": 53.954,
+        "end": 54.134
+      },
+      {
+        "text": "entra",
+        "start": 54.175,
+        "end": 54.376
+      },
+      {
+        "text": "por",
+        "start": 54.418,
+        "end": 54.524
+      },
+      {
+        "text": "los",
+        "start": 54.566,
+        "end": 54.704
+      },
+      {
+        "text": "cerros,",
+        "start": 54.725,
+        "end": 55.21
+      },
+      {
+        "text": "de",
+        "start": 55.274,
+        "end": 55.358
+      },
+      {
+        "text": "Mixco",
+        "start": 55.4,
+        "end": 55.822
+      },
+      {
+        "text": "a",
+        "start": 55.928,
+        "end": 56.034
+      },
+      {
+        "text": "Santa",
+        "start": 56.139,
+        "end": 56.382
+      },
+      {
+        "text": "Catarina",
+        "start": 56.424,
+        "end": 56.825
+      },
+      {
+        "text": "Pinula,",
+        "start": 56.867,
+        "end": 57.363
+      },
+      {
+        "text": "y",
+        "start": 57.479,
+        "end": 57.553
+      },
+      {
+        "text": "baja",
+        "start": 57.616,
+        "end": 57.902
+      },
+      {
+        "text": "hasta",
+        "start": 57.923,
+        "end": 58.165
+      },
+      {
+        "text": "esas",
+        "start": 58.218,
+        "end": 58.418
+      },
+      {
+        "text": "capas.",
+        "start": 58.472,
+        "end": 58.988
+      },
+      {
+        "text": "Encima,",
+        "start": 59.341,
+        "end": 59.805
+      },
+      {
+        "text": "la",
+        "start": 59.869,
+        "end": 59.932
+      },
+      {
+        "text": "divisoria",
+        "start": 59.974,
+        "end": 60.48
+      },
+      {
+        "text": "continental",
+        "start": 60.533,
+        "end": 61.135
+      },
+      {
+        "text": "parte",
+        "start": 61.219,
+        "end": 61.515
+      },
+      {
+        "text": "la",
+        "start": 61.558,
+        "end": 61.631
+      },
+      {
+        "text": "ciudad:",
+        "start": 61.663,
+        "end": 62.254
+      },
+      {
+        "text": "el",
+        "start": 62.444,
+        "end": 62.581
+      },
+      {
+        "text": "sur",
+        "start": 62.655,
+        "end": 62.887
+      },
+      {
+        "text": "drena",
+        "start": 62.961,
+        "end": 63.257
+      },
+      {
+        "text": "al",
+        "start": 63.278,
+        "end": 63.341
+      },
+      {
+        "text": "Pacífico;",
+        "start": 63.404,
+        "end": 64.143
+      },
+      {
+        "text": "el",
+        "start": 64.365,
+        "end": 64.481
+      },
+      {
+        "text": "norte,",
+        "start": 64.555,
+        "end": 64.998
+      },
+      {
+        "text": "al",
+        "start": 65.051,
+        "end": 65.157
+      },
+      {
+        "text": "Caribe.",
+        "start": 65.219,
+        "end": 65.906
+      },
+      {
+        "text": "Al",
+        "start": 66.367,
+        "end": 66.515
+      },
+      {
+        "text": "norte,",
+        "start": 66.568,
+        "end": 66.916
+      },
+      {
+        "text": "en",
+        "start": 66.937,
+        "end": 67.074
+      },
+      {
+        "text": "32",
+        "start": 67.127,
+        "end": 67.76
+      },
+      {
+        "text": "pozos",
+        "start": 67.866,
+        "end": 68.203
+      },
+      {
+        "text": "de",
+        "start": 68.256,
+        "end": 68.319
+      },
+      {
+        "text": "Empagua,",
+        "start": 68.351,
+        "end": 68.921
+      },
+      {
+        "text": "el",
+        "start": 69.059,
+        "end": 69.185
+      },
+      {
+        "text": "nivel",
+        "start": 69.259,
+        "end": 69.491
+      },
+      {
+        "text": "bajaba",
+        "start": 69.544,
+        "end": 69.881
+      },
+      {
+        "text": "unos",
+        "start": 69.934,
+        "end": 70.135
+      },
+      {
+        "text": "9",
+        "start": 70.209,
+        "end": 70.494
+      },
+      {
+        "text": "metros",
+        "start": 70.557,
+        "end": 70.905
+      },
+      {
+        "text": "por",
+        "start": 70.958,
+        "end": 71.085
+      },
+      {
+        "text": "año.",
+        "start": 71.116,
+        "end": 71.559
+      },
+      {
+        "text": "En",
+        "start": 71.96,
+        "end": 72.077
+      },
+      {
+        "text": "la",
+        "start": 72.119,
+        "end": 72.161
+      },
+      {
+        "text": "microcuenca",
+        "start": 72.203,
+        "end": 72.848
+      },
+      {
+        "text": "Las",
+        "start": 72.91,
+        "end": 73.027
+      },
+      {
+        "text": "Vacas",
+        "start": 73.079,
+        "end": 73.407
+      },
+      {
+        "text": "se",
+        "start": 73.565,
+        "end": 73.681
+      },
+      {
+        "text": "saca",
+        "start": 73.723,
+        "end": 73.934
+      },
+      {
+        "text": "unas",
+        "start": 73.987,
+        "end": 74.188
+      },
+      {
+        "text": "40",
+        "start": 74.272,
+        "end": 74.81
+      },
+      {
+        "text": "veces",
+        "start": 74.863,
+        "end": 75.201
+      },
+      {
+        "text": "lo",
+        "start": 75.254,
+        "end": 75.328
+      },
+      {
+        "text": "que",
+        "start": 75.369,
+        "end": 75.444
+      },
+      {
+        "text": "se",
+        "start": 75.486,
+        "end": 75.549
+      },
+      {
+        "text": "infiltra.",
+        "start": 75.602,
+        "end": 76.288
+      },
+      {
+        "text": "Al",
+        "start": 76.841,
+        "end": 76.999
+      },
+      {
+        "text": "sur,",
+        "start": 77.052,
+        "end": 77.443
+      },
+      {
+        "text": "Ojo",
+        "start": 77.601,
+        "end": 77.865
+      },
+      {
+        "text": "de",
+        "start": 77.908,
+        "end": 77.981
+      },
+      {
+        "text": "Agua",
+        "start": 78.055,
+        "end": 78.35
+      },
+      {
+        "text": "y",
+        "start": 78.414,
+        "end": 78.435
+      },
+      {
+        "text": "El",
+        "start": 78.499,
+        "end": 78.54
+      },
+      {
+        "text": "Diamante",
+        "start": 78.604,
+        "end": 79.153
+      },
+      {
+        "text": "llegaron",
+        "start": 79.29,
+        "end": 79.68
+      },
+      {
+        "text": "a",
+        "start": 79.733,
+        "end": 79.754
+      },
+      {
+        "text": "dar",
+        "start": 79.797,
+        "end": 79.923
+      },
+      {
+        "text": "el",
+        "start": 79.966,
+        "end": 80.029
+      },
+      {
+        "text": "72 %",
+        "start": 80.092,
+        "end": 81.559
+      },
+      {
+        "text": "del",
+        "start": 81.781,
+        "end": 81.929
+      },
+      {
+        "text": "agua",
+        "start": 81.971,
+        "end": 82.129
+      },
+      {
+        "text": "sacada",
+        "start": 82.171,
+        "end": 82.572
+      },
+      {
+        "text": "de",
+        "start": 82.615,
+        "end": 82.668
+      },
+      {
+        "text": "los",
+        "start": 82.699,
+        "end": 82.805
+      },
+      {
+        "text": "acuíferos",
+        "start": 82.868,
+        "end": 83.332
+      },
+      {
+        "text": "del",
+        "start": 83.364,
+        "end": 83.469
+      },
+      {
+        "text": "valle.",
+        "start": 83.522,
+        "end": 84.145
+      },
+      {
+        "text": "En",
+        "start": 84.6,
+        "end": 84.748
+      },
+      {
+        "text": "1976,",
+        "start": 84.801,
+        "end": 86.722
+      },
+      {
+        "text": "al",
+        "start": 86.859,
+        "end": 86.975
+      },
+      {
+        "text": "abrir",
+        "start": 87.027,
+        "end": 87.249
+      },
+      {
+        "text": "Ojo",
+        "start": 87.302,
+        "end": 87.46
+      },
+      {
+        "text": "de",
+        "start": 87.513,
+        "end": 87.576
+      },
+      {
+        "text": "Agua,",
+        "start": 87.65,
+        "end": 88.062
+      },
+      {
+        "text": "el",
+        "start": 88.199,
+        "end": 88.325
+      },
+      {
+        "text": "agua",
+        "start": 88.389,
+        "end": 88.558
+      },
+      {
+        "text": "de",
+        "start": 88.6,
+        "end": 88.664
+      },
+      {
+        "text": "uno",
+        "start": 88.748,
+        "end": 88.938
+      },
+      {
+        "text": "de",
+        "start": 88.98,
+        "end": 89.044
+      },
+      {
+        "text": "sus",
+        "start": 89.075,
+        "end": 89.223
+      },
+      {
+        "text": "pozos",
+        "start": 89.296,
+        "end": 89.635
+      },
+      {
+        "text": "salía",
+        "start": 89.655,
+        "end": 90.035
+      },
+      {
+        "text": "sola.",
+        "start": 90.099,
+        "end": 90.564
+      },
+      {
+        "text": "Después,",
+        "start": 90.965,
+        "end": 91.64
+      },
+      {
+        "text": "el",
+        "start": 91.777,
+        "end": 91.915
+      },
+      {
+        "text": "nivel",
+        "start": 91.988,
+        "end": 92.242
+      },
+      {
+        "text": "bajó.",
+        "start": 92.295,
+        "end": 92.959
+      },
+      {
+        "text": "La",
+        "start": 93.4,
+        "end": 93.548
+      },
+      {
+        "text": "lluvia",
+        "start": 93.569,
+        "end": 93.896
+      },
+      {
+        "text": "no",
+        "start": 94.012,
+        "end": 94.139
+      },
+      {
+        "text": "cambió,",
+        "start": 94.192,
+        "end": 94.762
+      },
+      {
+        "text": "dice",
+        "start": 95.057,
+        "end": 95.363
+      },
+      {
+        "text": "el",
+        "start": 95.416,
+        "end": 95.479
+      },
+      {
+        "text": "Instituto",
+        "start": 95.553,
+        "end": 96.113
+      },
+      {
+        "text": "Biosfera;",
+        "start": 96.145,
+        "end": 96.809
+      },
+      {
+        "text": "cambió",
+        "start": 97.21,
+        "end": 97.569
+      },
+      {
+        "text": "el",
+        "start": 97.611,
+        "end": 97.685
+      },
+      {
+        "text": "suelo",
+        "start": 97.791,
+        "end": 98.181
+      },
+      {
+        "text": "que",
+        "start": 98.245,
+        "end": 98.318
+      },
+      {
+        "text": "la",
+        "start": 98.361,
+        "end": 98.424
+      },
+      {
+        "text": "tapa",
+        "start": 98.476,
+        "end": 98.741
+      },
+      {
+        "text": "y",
+        "start": 98.783,
+        "end": 98.804
+      },
+      {
+        "text": "los",
+        "start": 98.856,
+        "end": 98.994
+      },
+      {
+        "text": "pozos",
+        "start": 99.068,
+        "end": 99.385
+      },
+      {
+        "text": "que",
+        "start": 99.426,
+        "end": 99.49
+      },
+      {
+        "text": "la",
+        "start": 99.532,
+        "end": 99.595
+      },
+      {
+        "text": "sacan.",
+        "start": 99.648,
+        "end": 100.366
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        27.3,
+        76.5667
+      ]
+    },
+    "seguir": {
+      "t": 51.6,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Corte esquemático",
+    "handle": "@DerekUrizar",
+    "aviso": "Corte esquemático · no a escala",
+    "cierre": {
+      "t": 94.6,
+      "frase": "La lluvia no cambió. El suelo y los pozos, sí.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "bajo": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "montanas",
+      "estilo": "noche",
+      "protagonista": "acuifero",
+      "piezas": [
+        {
+          "id": "acuifero",
+          "tipo": "acuiferocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 4,
+          "hondos": 1,
+          "nivel": 0.8,
+          "nivel_final": 0.22,
+          "cerro": true,
+          "lluvia": 0,
+          "carros": 10,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "Bajo una ciudad sobre un valle, los pozos sacan agua de las capas; el nivel baja alrededor de cada pozo; la lluvia entra por el cerro pero no por el asfalto; el pozo se alarga.",
+        "quien": "nadie",
+        "con_que": "pozos con bomba, tubos, capas de suelo, asfalto",
+        "se_mueve": "el agua que sube por los tubos, el nivel que se hunde en embudo y baja, el tubo que se alarga, la lluvia que entra por el cerro y escurre por la calle, los carros",
+        "ilustrativa": "Esquema del mecanismo de sobreextracción; no dibuja el valle real ni sus espesores.",
+        "sostiene": [
+          {
+            "que": "el nivel se hunde en embudo alrededor del pozo que bombea",
+            "hecho": "visual-bajo-h01"
+          },
+          {
+            "que": "el pozo somero se seca cuando el nivel baja del fondo del tubo",
+            "hecho": "visual-bajo-h02"
+          },
+          {
+            "que": "la lluvia entra por el cerro y escurre sobre el asfalto",
+            "hecho": "visual-bajo-h04"
+          },
+          {
+            "que": "urbanización, superficies impermeables y bombeo alteran la recarga",
+            "hecho": "visual-bajo-h03"
+          },
+          {
+            "que": "tubo de revestimiento con bomba sumergible y cable a la superficie",
+            "hecho": "visual-bajo-h05"
+          },
+          {
+            "que": "el tubo que se alarga (perforación promedio 163 m en 1978, 269.64 m en 2020)",
+            "hecho": "visual-bajo-h06"
+          },
+          {
+            "que": "el espesor y la forma de las capas, la ciudad y los carros",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "pozo": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 4,
+      "manzana_m": 90,
+      "altura_max_m": 40,
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "pozo-municipal",
+      "lugares": {
+        "predio": {
+          "x": -218,
+          "y": -218,
+          "nombre": "Pozo"
+        },
+        "edificio": {
+          "x": -172,
+          "y": -172,
+          "nombre": "Edificio"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles"
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "fachadas": true
+        },
+        {
+          "id": "pozo-municipal",
+          "tipo": "pozobombeo",
+          "lugar": [
+            -218,
+            -218
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "personas": 0,
+          "semilla": 2
+        },
+        {
+          "id": "pozo-edificio",
+          "tipo": "pozobombeo",
+          "lugar": [
+            -172,
+            -172
+          ],
+          "rumbo": 0,
+          "tamano": 0.6,
+          "personas": 0,
+          "semilla": 5
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.9,
+          "radio_m": 400,
+          "semilla": 3
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -240,
+            -160
+          ],
+          "hacia": [
+            -185,
+            -160
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 2
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -190,
+            -163
+          ],
+          "hacia": [
+            -235,
+            -163
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 5
+        },
+        {
+          "id": "vecino-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -160,
+            -250
+          ],
+          "hacia": [
+            -160,
+            -200
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 3
+        },
+        {
+          "id": "vecino-4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -146,
+            -150
+          ],
+          "hacia": [
+            -146,
+            -200
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 4
+        },
+        {
+          "id": "carro-1",
+          "tipo": "actor",
+          "objeto": "carro",
+          "desde": [
+            -330,
+            -155
+          ],
+          "hacia": [
+            -60,
+            -155
+          ]
+        },
+        {
+          "id": "carro-2",
+          "tipo": "actor",
+          "objeto": "carro",
+          "desde": [
+            -151,
+            -60
+          ],
+          "hacia": [
+            -151,
+            -330
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un pozo mecánico de la ciudad bombea agua del subsuelo a un tanque elevado y de ahí a las casas; junto a los edificios, un pozo propio hace lo mismo en pequeño.",
+        "quien": "vecinos que pasan por la calle, sin rol",
+        "con_que": "perforación con bomba, caseta con tablero, transformador de poste, tanque elevado, tubería a las casas",
+        "se_mueve": "el ventilador del motor, el agua que corre en pulsos del pozo al tanque y a las casas, vecinos que caminan, un carro",
+        "sostiene": [
+          {
+            "que": "pozo mecánico con bomba que sube el agua a la superficie",
+            "hecho": "visual-pozo-h01"
+          },
+          {
+            "que": "acometida eléctrica y transformador junto al pozo",
+            "hecho": "visual-pozo-h02"
+          },
+          {
+            "que": "caseta con tablero separada de la perforación",
+            "hecho": "visual-pozo-h03"
+          },
+          {
+            "que": "tanque elevado junto al pozo",
+            "hecho": "visual-pozo-h04"
+          },
+          {
+            "que": "pozo propio de un edificio, el mismo esquema en pequeño",
+            "hecho": "visual-pozo-h05"
+          },
+          {
+            "que": "más de 90 pozos de Empagua y 60 %",
+            "hecho": "nivel-h07"
+          },
+          {
+            "que": "cada edificio abre su pozo al mismo acuífero",
+            "hecho": "nivel-h10"
+          },
+          {
+            "que": "los vecinos, las calles y el carro",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "estilo": "noche",
+      "protagonista": "fosa",
+      "lugares": {
+        "roosevelt": {
+          "lon": -90.542207,
+          "lat": 14.613568,
+          "nombre": "Calzada Roosevelt"
+        },
+        "el-trebol": {
+          "lon": -90.5356,
+          "lat": 14.6128,
+          "nombre": "El Trébol"
+        },
+        "norte-valle": {
+          "lon": -90.49,
+          "lat": 14.66,
+          "nombre": "Norte del valle"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": false
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Amatitlán"
+          ]
+        },
+        {
+          "id": "rios-sur",
+          "tipo": "rios",
+          "nombres": [
+            "Río María Linda"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "santa-catarina-pinula",
+            "villa-nueva",
+            "chinautla"
+          ]
+        },
+        {
+          "id": "fosa",
+          "tipo": "fosavalle",
+          "puntos": [
+            [
+              -90.606,
+              14.631
+            ],
+            [
+              -90.55,
+              14.6
+            ],
+            [
+              -90.495,
+              14.569
+            ]
+          ],
+          "abre_desde": 0.8,
+          "abre_dur": 2.5,
+          "profundo_m": 500,
+          "fosa_desde": 0.22,
+          "fosa_hasta": 0.8,
+          "relleno": 0.42,
+          "ceniza": 0.1,
+          "nivel": 0.6,
+          "luces": true,
+          "esquematica": true
+        }
+      ]
+    },
+    "ojo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "hora_razon": "El campo de pozos se ve de día: es cuando pasa la gente por el camino y se lee el agua que brota.",
+      "protagonista": "campo",
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "manantialpozos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "epoca": "antes",
+          "cambia_desde": 6.0,
+          "personas": 3,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 320,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un campo de pozos junto a un manantial: el agua se junta en un tanque circular, pasa por la casa de máquinas y se bombea a la ciudad; en 1976 el pozo dejaba salir el agua sola.",
+        "quien": "vecinos que pasan caminando por el camino de afuera, sin rol",
+        "con_que": "pozos con caseta, tanque circular, casa de máquinas, tubería",
+        "se_mueve": "antes: el agua que sube sola por la boca del primer pozo y rebosa en un charco; hoy: los motores y ventiladores de todos los pozos y los vecinos que caminan",
+        "ilustrativa": "El nombre real va solo en el titular y la voz; el dibujo es un campo de pozos genérico.",
+        "sostiene": [
+          {
+            "que": "horizonte de colinas bajas y terreno llano",
+            "hecho": "visual-ojo-h01"
+          },
+          {
+            "que": "1976: el agua sale sola de la boca de un solo pozo (surgente)",
+            "hecho": "visual-ojo-h02"
+          },
+          {
+            "que": "hoy: pozos con bomba y tubería, sin pozo ni manantial seco",
+            "hecho": "visual-ojo-h03"
+          },
+          {
+            "que": "pozos con bomba de distintos diámetros, sin medidas",
+            "hecho": "visual-ojo-h04"
+          },
+          {
+            "que": "pozos, tanque circular, casa de máquinas y tubería a la ciudad",
+            "hecho": "visual-ojo-h10"
+          },
+          {
+            "que": "casetas genéricas, sin afirmar el número exacto",
+            "hecho": "visual-ojo-h05"
+          },
+          {
+            "que": "los pozos son de Empagua",
+            "hecho": "visual-ojo-h07"
+          },
+          {
+            "que": "el color de las casetas, el terreno y los vecinos que pasan",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "bajo-1",
+      "mundo": "bajo",
+      "desde": 0.0,
+      "hasta": 27.3,
+      "camara": [
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": 120,
+          "dist_m": 620,
+          "azimut": 0,
+          "elevacion": 14,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -60,
+            -150
+          ],
+          "mira_lev_m": 115,
+          "dist_m": 560,
+          "azimut": 0,
+          "elevacion": 13,
+          "t": 4.1
+        },
+        {
+          "mira": "acuifero.pozo-1",
+          "mira_lev_m": -60,
+          "dist_m": 440,
+          "azimut": 0,
+          "elevacion": 8,
+          "t": 6.8667
+        },
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": -30,
+          "dist_m": 540,
+          "azimut": -10,
+          "elevacion": 12,
+          "t": 15.6333
+        },
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": -40,
+          "dist_m": 500,
+          "azimut": 0,
+          "elevacion": 10,
+          "t": 19.8333
+        },
+        {
+          "mira": [
+            0,
+            -100
+          ],
+          "mira_lev_m": 10,
+          "dist_m": 520,
+          "azimut": 10,
+          "elevacion": 20,
+          "t": 23.4
+        },
+        {
+          "mira": [
+            0,
+            -80
+          ],
+          "mira_lev_m": 10,
+          "dist_m": 480,
+          "azimut": 14,
+          "elevacion": 22,
+          "t": 26.8667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "abatir",
+          "pieza": "acuifero",
+          "de": 0.8,
+          "a": 0.35,
+          "conos": true,
+          "alargar": "pozo-1",
+          "queda": true,
+          "dur": 5.5,
+          "sfx": "grave",
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "acuifero",
+          "dur": 1.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "acuifero",
+          "dur": 2.5,
+          "t": 15.6333
+        },
+        {
+          "tipo": "abatir",
+          "pieza": "acuifero",
+          "de": 0.35,
+          "a": 0.28,
+          "conos": true,
+          "queda": true,
+          "sfx": "grave",
+          "t": 19.8333,
+          "dur": 3.262
+        },
+        {
+          "tipo": "infiltrar",
+          "pieza": "acuifero",
+          "lluvia": 0.8,
+          "donde": "ambos",
+          "queda": true,
+          "dur": 3.9,
+          "t": 23.4
+        }
+      ]
+    },
+    {
+      "id": "pozo-2",
+      "mundo": "pozo",
+      "desde": 27.3,
+      "hasta": 39.0333,
+      "camara": [
+        {
+          "mira": "pozo-municipal.pozo",
+          "dist_m": 60,
+          "azimut": -150,
+          "elevacion": 30,
+          "mira_lev_m": 3,
+          "t": 27.3
+        },
+        {
+          "mira": "predio",
+          "dist_m": 150,
+          "azimut": -120,
+          "elevacion": 30,
+          "mira_lev_m": 4,
+          "t": 29.4667
+        },
+        {
+          "mira": "edificio",
+          "dist_m": 110,
+          "azimut": -70,
+          "elevacion": 24,
+          "mira_lev_m": 6,
+          "t": 33.9667
+        },
+        {
+          "mira": "edificio",
+          "dist_m": 90,
+          "azimut": -60,
+          "elevacion": 24,
+          "mira_lev_m": 6,
+          "t": 38.5667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "pozo-municipal",
+          "dur": 2.0,
+          "t": 27.3
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "pozo-edificio",
+          "dur": 2.5,
+          "sfx": "lampara",
+          "t": 33.9667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pozo-edificio.pozo",
+          "texto": "Pozo de un edificio",
+          "sub": "Dibujo genérico",
+          "t": 35.1667,
+          "hasta": 39.0333
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "valle-3",
+      "mundo": "valle",
+      "desde": 39.0333,
+      "hasta": 84.6,
+      "camara": [
+        {
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "dist_km": 50,
+          "azimut": -30,
+          "elevacion": 22,
+          "t": 39.0333
+        },
+        {
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "dist_km": 48,
+          "azimut": -30,
+          "elevacion": 21,
+          "t": 43.8
+        },
+        {
+          "mira": "fosa.superior",
+          "dist_km": 16,
+          "azimut": -30,
+          "elevacion": 14,
+          "t": 47.1
+        },
+        {
+          "mira": "fosa.inferior",
+          "dist_km": 16,
+          "azimut": -30,
+          "elevacion": 12,
+          "t": 48.6333
+        },
+        {
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "dist_km": 58,
+          "azimut": -20,
+          "elevacion": 36,
+          "t": 53.7667
+        },
+        {
+          "mira": "el-trebol",
+          "dist_km": 55,
+          "azimut": 0,
+          "elevacion": 50,
+          "t": 59.8667
+        },
+        {
+          "mira": "el-trebol",
+          "dist_km": 58,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 61.2333
+        },
+        {
+          "mira": [
+            -90.62,
+            14.32
+          ],
+          "dist_km": 120,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 62.4333
+        },
+        {
+          "mira": [
+            -90.6,
+            14.4
+          ],
+          "dist_km": 115,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 64.3667
+        },
+        {
+          "mira": "norte-valle",
+          "dist_km": 30,
+          "azimut": 10,
+          "elevacion": 40,
+          "t": 66.9333
+        },
+        {
+          "mira": "norte-valle",
+          "dist_km": 26,
+          "azimut": 20,
+          "elevacion": 38,
+          "t": 71.9667
+        },
+        {
+          "mira": "villa-nueva",
+          "dist_km": 30,
+          "azimut": -10,
+          "elevacion": 40,
+          "t": 76.8333
+        },
+        {
+          "mira": "villa-nueva",
+          "dist_km": 26,
+          "azimut": -15,
+          "elevacion": 38,
+          "t": 77.6
+        },
+        {
+          "mira": "villa-nueva",
+          "dist_km": 22,
+          "azimut": -20,
+          "elevacion": 34,
+          "t": 84.1333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.horst-oeste",
+          "dur": 1.6,
+          "t": 43.3333
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.horst-este",
+          "dur": 1.6,
+          "t": 43.8
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.superior",
+          "dur": 2.0,
+          "t": 47.1
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.inferior",
+          "dur": 2.4,
+          "t": 48.6333
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.ceniza",
+          "dur": 1.6,
+          "t": 51.6
+        },
+        {
+          "tipo": "recargar",
+          "pieza": "fosa",
+          "lugares": [
+            "mixco",
+            "santa-catarina-pinula"
+          ],
+          "hacia": "fosa.fosa",
+          "profundidad_km": 1.2,
+          "radio_km": 2.5,
+          "intensidad": 0.7,
+          "queda": true,
+          "dur": 5.0,
+          "t": 53.7667
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "el-trebol",
+          "dur": 2.2,
+          "sfx": "pulso",
+          "t": 59.8667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "lagos",
+          "dur": 3.0,
+          "t": 62.4333
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "villa-nueva",
+          "dur": 2.4,
+          "t": 77.6
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "sub": "bloque oeste",
+          "t": 43.0667,
+          "hasta": 45.3333
+        },
+        {
+          "lugar": "santa-catarina-pinula",
+          "texto": "Santa Catarina Pinula",
+          "sub": "bloque este",
+          "t": 43.5667,
+          "hasta": 45.6667
+        },
+        {
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "sub": "cerros de recarga",
+          "alto": 60,
+          "t": 55.0333,
+          "hasta": 58.3
+        },
+        {
+          "lugar": "santa-catarina-pinula",
+          "texto": "Santa Catarina Pinula",
+          "alto": 20,
+          "t": 57.2333,
+          "hasta": 59.1667
+        },
+        {
+          "lugar": "el-trebol",
+          "texto": "Divisoria continental",
+          "sub": "pasa por El Trébol",
+          "alto": 60,
+          "t": 59.6333,
+          "hasta": 63.3
+        },
+        {
+          "lugar": "amatitlan",
+          "texto": "Lago de Amatitlán",
+          "sub": "hacia el Pacífico",
+          "alto": 190,
+          "t": 63.0333,
+          "hasta": 66.3667
+        },
+        {
+          "lugar": "norte-valle",
+          "texto": "Norte del valle",
+          "sub": "cuenca del río Las Vacas",
+          "alto": 60,
+          "t": 66.3667,
+          "hasta": 76.5667
+        },
+        {
+          "lugar": "villa-nueva",
+          "texto": "Ojo de Agua y El Diamante",
+          "sub": "Villa Nueva",
+          "t": 77.3667,
+          "hasta": 84.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "norte-valle"
+          ],
+          "radio_m": 1500,
+          "t": 66.7,
+          "hasta": 73.2333
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "norte-valle"
+          ],
+          "radio_m": 3000,
+          "anillos": 3,
+          "t": 71.7,
+          "hasta": 76.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "ojo-4",
+      "mundo": "ojo",
+      "desde": 84.6,
+      "hasta": 93.4,
+      "camara": [
+        {
+          "mira": "campo.surgente",
+          "dist_m": 34,
+          "azimut": -30,
+          "elevacion": 20,
+          "mira_lev_m": 1,
+          "t": 84.6
+        },
+        {
+          "mira": "campo.surgente",
+          "dist_m": 26,
+          "azimut": -36,
+          "elevacion": 18,
+          "mira_lev_m": 1,
+          "t": 89.6667
+        },
+        {
+          "mira": "campo.campo",
+          "dist_m": 70,
+          "azimut": -70,
+          "elevacion": 26,
+          "t": 92.9667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "campo",
+          "dur": 1.8,
+          "sfx": "pulso",
+          "t": 89.6667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "bajo-5",
+      "mundo": "bajo",
+      "desde": 93.4,
+      "hasta": 103.1667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": 120,
+          "dist_m": 600,
+          "azimut": 0,
+          "elevacion": 14,
+          "t": 93.4
+        },
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": 120,
+          "dist_m": 620,
+          "azimut": 0,
+          "elevacion": 14,
+          "t": 100.3667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "infiltrar",
+          "pieza": "acuifero",
+          "lluvia": 0.7,
+          "donde": "ambos",
+          "queda": true,
+          "dur": 3.0,
+          "t": 93.4
+        },
+        {
+          "tipo": "abatir",
+          "pieza": "acuifero",
+          "de": 0.28,
+          "a": 0.22,
+          "conos": true,
+          "queda": true,
+          "dur": 2.2,
+          "t": 98.8667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.6
+    }
+  ]
+}

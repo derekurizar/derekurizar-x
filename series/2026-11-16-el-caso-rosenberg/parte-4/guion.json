@@ -1,0 +1,345 @@
+{
+ "id": "2026-11-16-el-caso-rosenberg-parte-4",
+ "tipo": "historia",
+ "slug": "el-caso-rosenberg-parte-4",
+ "tema": "el caso Rosenberg",
+ "fecha": "2026-11-16",
+ "pregunta": "Si ya estaban presos los que dispararon, ¿quién les pagó?",
+ "arco": "caso: un muerto que acusa, la crisis que desata, la investigación que da la vuelta a todo y los tribunales que nunca la cerraron del todo",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2009",
+   "titulo": "Los primos",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "Enero 2010",
+   "titulo": "La tesis",
+   "escena": 9
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Rosenberg ya estaba muerto cuando llegó un cheque. Fue a su oficina en Guatemala. Ese cheque llevaría a quien dio la orden: un nombre que nadie esperaba. La CICIG, comisión contra la impunidad, afirmó que eran US$40,000, llegados desde Panamá el 13 de mayo de 2009, tres días después de su asesinato. Pero la pista fuerte fueron los teléfonos: la CICIG analizó 100,000 llamadas. En octubre, el celular de un sicario ya preso llevó a alias Memín, el intermediario que contrató al grupo. Entonces el cheque cobró sentido: la CICIG dijo que la secretaria de Rosenberg lo mandó a uno de los hermanos Valdés Paiz, primos de su exesposa."
+  },
+  {
+   "acto": 2,
+   "texto": "Pero hubo más: el celular de las supuestas amenazas a Rosenberg, dijo la CICIG, lo compró su propio piloto. Ese celular todavía escondía desde dónde se hacían las llamadas. En noviembre, las pruebas de radiofrecuencia, sostiene la CICIG, lo ubicaron dentro del apartamento de Rosenberg. Entonces, para la CICIG, el cheque, el celular y el apartamento apuntaban al mismo hombre."
+  },
+  {
+   "acto": 3,
+   "texto": "El 12 de enero de 2010, Carlos Castresana, el español jefe de la CICIG, presentó sus conclusiones: «Fue el propio Rodrigo Rosenberg quien pidió la ayuda de los primos de su exesposa». Entonces, tras 8 meses, la CICIG afirmó que detrás del cheque estaba el muerto: Rosenberg organizó su propio asesinato. Según la CICIG, a los primos les dijo que un extorsionista lo amenazaba y les pidió matarlo; el blanco era él. Los Valdés Paiz, sostiene, contrataron sicarios que no sabían a quién iban a matar. La CICIG sostiene su tesis en 9,508 documentos y 78 testigos, y exoneró al presidente Colom y a quienes Rosenberg acusó en un video póstumo. Se culpaba, dijo la CICIG, por la muerte de la hija de Musa. Pero por qué lo hizo, nunca se supo. Ese mismo día, el 12 de enero, se ordenó capturar a los hermanos Valdés Paiz. ¿Le creería un tribunal a la CICIG?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p4h1",
+   "escena": 7
+  },
+  {
+   "id": "p4h2",
+   "sin_respuesta": "Por qué lo hizo, nunca se supo"
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "corrupcion-judicial",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2020,
+ "duracion_s": 140.1,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 3,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "Un cheque para Rosenberg",
+  "linea": "llegó cuando él ya estaba muerto",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "Ese cheque llevaría a quien dio la orden: un nombre que nadie esperaba.",
+  "forma": "presagio",
+  "en": 2,
+  "pago": 10,
+  "revela": 1,
+  "pregunta": "¿Quién encargó la muerte de Rosenberg?"
+ },
+ "bisagra": {
+  "texto": "Ese celular todavía escondía desde dónde se hacían las llamadas.",
+  "forma": "secreto",
+  "en": 7,
+  "pago": 7
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Rosenberg ya estaba muerto cuando llegó un cheque. Fue a su oficina en Guatemala.",
+   "voz": "Rosenberg ya estaba muerto cuando llegó un cheque. Fue a su oficina en Guatemala.",
+   "dur": 5.737,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Ese cheque llevaría a quien dio la orden: un nombre que nadie esperaba.",
+   "voz": "Ese cheque llevaría a quien dio la orden: un nombre que nadie esperaba.",
+   "dur": 5.096,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "tarjeta",
+   "pantalla": "La CICIG, comisión contra la impunidad, afirmó que eran US$40,000, llegados desde Panamá el 13 de mayo de 2009, tres días después de su asesinato.",
+   "voz": "La Cicig, comisión contra la impunidad, afirmó que eran cuarenta mil dólares, llegados desde Panamá el trece de mayo de dos mil nueve, tres días después de su asesinato.",
+   "dur": 11.397,
+   "hechos": [
+    "inv-h11"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "tarjeta",
+   "pantalla": "Pero la pista fuerte fueron los teléfonos: la CICIG analizó 100,000 llamadas.",
+   "voz": "Pero la pista fuerte fueron los teléfonos: la Cicig analizó cien mil llamadas.",
+   "dur": 5.918,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "En octubre, el celular de un sicario ya preso llevó a alias Memín, el intermediario que contrató al grupo. Entonces el cheque cobró sentido: la CICIG dijo que la secretaria de Rosenberg lo mandó a uno de los hermanos Valdés Paiz, primos de su exesposa.",
+   "voz": "En octubre, el celular de un sicario ya preso llevó a alias Memín, el intermediario que contrató al grupo. Entonces el cheque cobró sentido: la Cicig dijo que la secretaria de Rosenberg lo mandó a uno de los hermanos Valdés Paiz, primos de su exesposa.",
+   "dur": 17.473,
+   "hechos": [
+    "inv-h09",
+    "inv-h10",
+    "inv-h11",
+    "jui-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Pero hubo más: el celular de las supuestas amenazas a Rosenberg, dijo la CICIG, lo compró su propio piloto.",
+   "voz": "Pero hubo más: el celular de las supuestas amenazas a Rosenberg, dijo la Cicig, lo compró su propio piloto.",
+   "dur": 8.142,
+   "hechos": [
+    "inv-h06",
+    "inv-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "explica",
+   "pantalla": "Ese celular todavía escondía desde dónde se hacían las llamadas. En noviembre, las pruebas de radiofrecuencia, sostiene la CICIG, lo ubicaron dentro del apartamento de Rosenberg.",
+   "voz": "Ese celular todavía escondía desde dónde se hacían las llamadas. En noviembre, las pruebas de radiofrecuencia, sostiene la Cicig, lo ubicaron dentro del apartamento de Rosenberg.",
+   "dur": 10.613,
+   "hechos": [
+    "inv-h08"
+   ],
+   "fotos": [],
+   "animacion": "foco-contagio",
+   "mecanismo": "onda"
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "Entonces, para la CICIG, el cheque, el celular y el apartamento apuntaban al mismo hombre.",
+   "voz": "Entonces, para la Cicig, el cheque, el celular y el apartamento apuntaban al mismo hombre.",
+   "dur": 7.38,
+   "hechos": [
+    "inv-h11",
+    "inv-h06",
+    "inv-h08"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "cita",
+   "pantalla": "El 12 de enero de 2010, Carlos Castresana, el español jefe de la CICIG, presentó sus conclusiones: «Fue el propio Rodrigo Rosenberg quien pidió la ayuda de los primos de su exesposa».",
+   "voz": "El doce de enero de dos mil diez, Carlos Castresana, el español jefe de la Cicig, presentó sus conclusiones: «Fue el propio Rodrigo Rosenberg quien pidió la ayuda de los primos de su exesposa».",
+   "dur": 12.494,
+   "hechos": [
+    "inv-h12",
+    "inv-h25"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "Entonces, tras 8 meses, la CICIG afirmó que detrás del cheque estaba el muerto: Rosenberg organizó su propio asesinato.",
+   "voz": "Entonces, tras ocho meses, la Cicig afirmó que detrás del cheque estaba el muerto: Rosenberg organizó su propio asesinato.",
+   "dur": 8.934,
+   "hechos": [
+    "inv-h13",
+    "vid-h14"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "Según la CICIG, a los primos les dijo que un extorsionista lo amenazaba y les pidió matarlo; el blanco era él. Los Valdés Paiz, sostiene, contrataron sicarios que no sabían a quién iban a matar.",
+   "voz": "Según la Cicig, a los primos les dijo que un extorsionista lo amenazaba y les pidió matarlo; el blanco era él. Los Valdés Paiz, sostiene, contrataron sicarios que no sabían a quién iban a matar.",
+   "dur": 13.978,
+   "hechos": [
+    "inv-h12",
+    "inv-h14"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "tarjeta",
+   "pantalla": "La CICIG sostiene su tesis en 9,508 documentos y 78 testigos, y exoneró al presidente Colom y a quienes Rosenberg acusó en un video póstumo.",
+   "voz": "La Cicig sostiene su tesis en nueve mil quinientos ocho documentos y setenta y ocho testigos, y exoneró al presidente Colom y a quienes Rosenberg acusó en un video póstumo.",
+   "dur": 11.952,
+   "hechos": [
+    "vid-h14",
+    "inv-h15"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "golpe",
+   "pantalla": "Se culpaba, dijo la CICIG, por la muerte de la hija de Musa. Pero por qué lo hizo, nunca se supo.",
+   "voz": "Se culpaba, dijo la Cicig, por la muerte de la hija de Musa. Pero por qué lo hizo, nunca se supo.",
+   "dur": 8.132,
+   "hechos": [
+    "mus-h06"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cierre",
+   "pantalla": "Ese mismo día, el 12 de enero, se ordenó capturar a los hermanos Valdés Paiz. ¿Le creería un tribunal a la CICIG? Sígueme: en la quinta parte te cuento qué dijeron los tribunales sobre los primos de Rosenberg.",
+   "voz": "Ese mismo día, el doce de enero, se ordenó capturar a los hermanos Valdés Paiz. ¿Le creería un tribunal a la Cicig? Sígueme: en la quinta parte te cuento qué dijeron los tribunales sobre los primos de Rosenberg.",
+   "dur": 16.191,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Un cheque, un celular, un apartamento",
+   "La CICIG: él encargó su muerte",
+   "Colom quedó exonerado"
+  ],
+  "texto": "Ese mismo día, el 12 de enero, se ordenó capturar a los hermanos Valdés Paiz. ¿Le creería un tribunal a la CICIG?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Le creería un tribunal a la CICIG?",
+  "invitacion": "Sígueme: en la quinta parte te cuento qué dijeron los tribunales sobre los primos de Rosenberg.",
+  "hechos": [
+   "inv-h16"
+  ],
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 4 de 5: La tesis de la CICIG\nUn cheque desde Panamá, el celular de las amenazas y un apartamento: lo que siguió la CICIG hasta su conclusión de enero de 2010 sobre la muerte de Rodrigo Rosenberg.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #CasoRosenberg #CICIG #historia",
+  "instagram": "Serie · Parte 4 de 5: La tesis de la CICIG\nOcho meses de investigación: llamadas, un cheque y un celular que llevaron a la CICIG a una tesis que nadie esperaba sobre la muerte de Rosenberg.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #CasoRosenberg #CICIG #historia",
+  "facebook": "Serie · Parte 4 de 5: La tesis de la CICIG\nCómo la CICIG siguió los teléfonos y el dinero del caso Rosenberg, y qué concluyó Carlos Castresana el 12 de enero de 2010.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "El caso Rosenberg (4/5): la tesis de la CICIG #Shorts\nLo que la CICIG siguió hasta su conclusión de enero de 2010. #Guatemala #CasoRosenberg"
+ }
+}

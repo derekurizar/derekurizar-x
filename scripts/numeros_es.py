@@ -17,6 +17,8 @@ género cambia la lectura y no tiene sustantivo ni marca queda en AVISOS (el gat
 Uso: numeros_es.py --prueba | numeros_es.py "texto con 8,402.4 kg"   (exit 0 ok · 1 fallo · 2 uso)
 """
 import argparse
+import json
+import os
 import re
 import sys
 
@@ -182,6 +184,7 @@ RE_TOKEN = re.compile(
 RE_SIGUE = re.compile(r"\s+([\wáéíóúñü²]+)")
 RE_RANGO = re.compile(r"\s*[–-]\s*(" + NUM + r")(?![\d])")
 RE_ESCALA = re.compile(r"\s+(mil millones|millones|millón)\b")
+RE_MIL = re.compile(r"\s+mil\b(?!\s+mill)")   # m438: «Q250 mil» es una sola cifra (la unidad va al final)
 RE_MONEDA_TRAS = re.compile(r"\s+(dólares|dólar|quetzales|quetzal)\b")   # «1.15 dólares»: la moneda escrita después
 RE_UNIDAD = re.compile(r"\s*(%s)(?![\w²])" % "|".join(re.escape(u) for u in sorted(UNIDADES_ABREV, key=len, reverse=True)))
 NO_SUSTANTIVO = {"de", "a", "y", "en", "frente", "por", "con", "o", "al", "del", "mil", "millones", "millón"}
@@ -289,9 +292,52 @@ def sigla_de(palabra):
     return None
 
 
+# m424 (2026-11-19): grafías para la voz desde un archivo de datos (design/voz/grafias.json): «PBSUCCESS» en pantalla se
+# escribe «PB Success» en el prompt (la voz lo deletreaba). Como una sigla: segmento propio con p ≠ v; solo cambia la voz
+GRAFIAS_RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "design", "voz", "grafias.json")
+_GRAFIAS = []
+
+
+def grafias():
+    """{pantalla: voz} del diccionario de grafías (vacío si el archivo no está)."""
+    if not _GRAFIAS:
+        try:
+            with open(GRAFIAS_RUTA, encoding="utf-8") as f:
+                g = json.load(f).get("grafias") or {}
+        except (OSError, ValueError):
+            g = {}
+        _GRAFIAS.append({k: (v["voz"] if isinstance(v, dict) else v) for k, v in g.items()})
+    return _GRAFIAS[0]
+
+
+def _grafias(t):
+    """Segmentos de un tramo con las grafías de voz del diccionario como segmentos propios ({p, v, grafia})."""
+    g = grafias()
+    if not g:
+        return [{"p": t, "v": t, "num": False}]
+    rx = re.compile(r"(?<![\wÁÉÍÓÚÑáéíóúñ])(%s)(?![\wÁÉÍÓÚÑáéíóúñ])" % "|".join(re.escape(k) for k in sorted(g, key=len, reverse=True)))
+    out, pos = [], 0
+    for m in rx.finditer(t):
+        if m.start() > pos:
+            out.append({"p": t[pos:m.start()], "v": t[pos:m.start()], "num": False})
+        out.append({"p": m.group(1), "v": g[m.group(1)], "num": False, "grafia": m.group(1)})
+        pos = m.end()
+    if pos < len(t) or not out:
+        out.append({"p": t[pos:], "v": t[pos:], "num": False})
+    return out
+
+
 def _siglas(t):
     """Segmentos de un tramo sin cifras ni abreviaturas: cada sigla de la tabla es un segmento propio (p ≠ v en las
-    deletreadas y en las que llevan grafía de voz); una sigla desconocida deja una nota (no bloquea)."""
+    deletreadas y en las que llevan grafía de voz); una sigla desconocida deja una nota (no bloquea). Las grafías del
+    diccionario (m424) también van como segmento propio."""
+    segs = []
+    for x in _grafias(t):
+        segs += [x] if "grafia" in x else _siglas_tramo(x["p"])
+    return segs
+
+
+def _siglas_tramo(t):
     out, pos = [], 0
     for m in RE_SIGLA.finditer(t):
         k = m.group(1).upper()
@@ -366,6 +412,11 @@ def segmentos(texto):
         if tras:  # «1.15 dólares» se dice como «US$1.15»: «un dólar con quince centavos»
             dicho = _dinero(bruto, "Q" if tras.group(1).startswith("quetzal") else "US$", None)
             fin += tras.end()
+        elif moneda and not RE_ESCALA.match(resto) and RE_MIL.match(resto) and len(dec) <= 3:
+            # m438: «Q250 mil» → «doscientos cincuenta mil quetzales» (antes salía «doscientos cincuenta quetzales mil»)
+            total = entero * 1000 + (int(dec.ljust(3, "0")) if dec else 0)
+            dicho = "%s %s" % (_numero(str(total), "m", True), "quetzales" if moneda == "Q" else "dólares")
+            fin += RE_MIL.match(resto).end()
         elif moneda:
             esc = RE_ESCALA.match(resto)
             dicho = _dinero(bruto, moneda, esc.group(1) if esc else None)
@@ -423,6 +474,43 @@ def convertir(texto):
             [(s["p"], s["v"]) for s in segs if s["num"]])
 
 
+# m310 (2026-11-17, Quetzalteca): una letra suelta se escribe en la voz como se pronuncia, igual que las cifras en
+# palabras: whisper oyó «la t» como «late» y «t de» como «tede». _siglas ya lee la mayúscula tras un nombre propio
+# («Plan B» → «Plan be»); aquí, la consonante minúscula suelta (en español nunca es palabra: «la t» → «la te») y la
+# mayúscula tras un artículo o «letra» («la T de Tecún» → «la te de Tecún»). La pantalla y los subtítulos no cambian.
+# Vivía en video.py; se movió aquí para que /video-3d (video3d.segmentar) y /youtube-long (youtube.voz_nueva) la usen.
+RE_LETRA_MINUSCULA = re.compile(r"(?<![\w&'’.@#/-])([bcdfghjklmnñpqrstvwxz])(?![\w&'’/-]|\.\w)")
+RE_LETRA_TRAS_ARTICULO = re.compile(r"(?:%s)([%s])(?![\w&'’/-]|\.\w)" % (
+    "|".join(r"(?<=\b%s )" % a for a in ("la", "una", "las", "unas", "letra", "letras")), "".join(NOMBRES_LETRA)))
+
+
+def letras_sueltas(segs):
+    """m310: parte cada segmento de texto llano (p = v, sin cifra) donde la voz nombra una letra suelta: la letra es un
+    segmento propio con p = la letra y v = su nombre («te», «be», «uve doble»), como hace numeros_es con «Plan B».
+    Devuelve los segmentos nuevos (no bloquea nada)."""
+    out = []
+    for sg in segs:
+        if sg.get("num") or sg["p"] != sg["v"]:
+            out.append(sg)
+            continue
+        t, pos, hubo = sg["p"], 0, False
+        marcas = sorted([m for m in RE_LETRA_MINUSCULA.finditer(t)] + [m for m in RE_LETRA_TRAS_ARTICULO.finditer(t)],
+                        key=lambda m: m.start())
+        for m in marcas:
+            if m.start() < pos or "[" in t[:m.start()].split("]")[-1]:   # dentro de una marca de pausa: no se toca
+                continue
+            if m.start() > pos:
+                out.append({"p": t[pos:m.start()], "v": t[pos:m.start()], "num": False})
+            nombre = NOMBRES_LETRA[m.group(1).upper()]
+            out.append({"p": m.group(1), "v": nombre, "num": False})
+            pos, hubo = m.end(), True
+        if not hubo:
+            out.append(sg)
+        elif pos < len(t):
+            out.append({"p": t[pos:], "v": t[pos:], "num": False})
+    return out
+
+
 CASOS = [
     ("la CICIG, comisión de la ONU", "la Cicig, comisión de la Onu"),
     ("el MP y la FECI acusaron", "el eme pe y la Feci acusaron"),
@@ -459,6 +547,9 @@ CASOS = [
     ("1.2 millones de personas", "un millón doscientas mil personas"),
     ("US$1.2 millones", "un millón doscientos mil dólares"),
     ("Q1.5 mil millones", "mil quinientos millones de quetzales"),
+    # m438: dinero con «mil»: la unidad al final
+    ("Q250 mil por familia", "doscientos cincuenta mil quetzales por familia"),
+    ("US$1.5 mil", "mil quinientos dólares"),
     ("unos 1.25 millones.", "unos un millón doscientos cincuenta mil."),
     ("entre 2016–2026", "entre dos mil dieciséis y dos mil veintiséis"),
     ("de 2016–2026", "de dos mil dieciséis a dos mil veintiséis"),

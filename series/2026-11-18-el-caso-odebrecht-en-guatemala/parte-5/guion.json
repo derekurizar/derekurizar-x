@@ -1,0 +1,340 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-5",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-5",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2020",
+   "titulo": "La entrega",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "2019–2023",
+   "titulo": "Los abogados",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Guatemala buscaba al excandidato del caso Odebrecht. Lo detuvieron en Miami. Cayeron el ministro y el candidato, pero la primera condena del caso no iba a durar. En enero de 2018, el excandidato Manuel Baldizón aterrizó en Miami desde República Dominicana, pero su visa ya estaba revocada porque Guatemala pedía su captura. Detenido, pidió asilo: dijo que era un perseguido político. Esa misma semana, la fiscalía y la comisión Cicig, de la ONU, señalaron a los dos favoritos a la presidencia de 2015: Baldizón y Alejandro Sinibaldi, exministro de Comunicaciones, habrían captado y lavado fondos de Odebrecht. En 2019, en Estados Unidos, Baldizón recibió cuatro años de prisión por lavado."
+  },
+  {
+   "acto": 2,
+   "texto": "Mientras tanto, a Sinibaldi nadie lo encontraba. Pero el 24 de agosto de 2020, después de más de cuatro años prófugo, se entregó a la justicia en Guatemala. Ese día, Sinibaldi lo prometió así: Mi objetivo es contar toda la verdad, yo no actué solo, no me mandé solo, vamos a contar toda la verdad. Uno ya estaba en Guatemala, pero el otro seguía en Estados Unidos. Dos años después, en octubre de 2022, Estados Unidos deportó a Baldizón, y lo capturaron al llegar, porque tenía orden de captura por el caso Odebrecht. Así, los dos señalados quedaron en manos de la justicia de Guatemala."
+  },
+  {
+   "acto": 3,
+   "texto": "Para entonces, el caso ya tenía condenados en Guatemala, y no eran ellos dos. El 22 de julio de 2019, el Tribunal de Mayor Riesgo A condenó a tres abogados. Juan Manuel Molina Coronado y Jorge Antillón Klüssmann recibieron 14 años de prisión. Juan Ignacio Florido recibió 6. Pero el 13 de abril de 2023, la Sala Primera de Apelaciones anuló esa condena por vicios en el juicio y ordenó repetir el debate. Así, aquella condena de 2019 se vino abajo. El caso lo llevaban los fiscales que en 2018, con la Cicig, señalaron a Baldizón y a Sinibaldi. ¿Qué fue de esos fiscales?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p5h1",
+   "escena": 5
+  },
+  {
+   "id": "p5h2",
+   "escena": 11
+  },
+  {
+   "id": "p5h3",
+   "pregunta": "¿Qué fue de los fiscales del caso?",
+   "pasa_a": 6
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   7,
+   8
+  ],
+  [
+   10,
+   11,
+   12
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2059,
+ "duracion_s": 138.6,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 5,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "paradoja",
+  "visual": "foto",
+  "pantalla": "Lo buscaba Guatemala",
+  "linea": "y lo detuvieron en Miami",
+  "id": "g2",
+  "elegido_por": "usuario",
+  "recomendado": "g2"
+ },
+ "promesa": {
+  "texto": "la primera condena del caso no iba a durar.",
+  "forma": "presagio",
+  "en": 2,
+  "pago": 12,
+  "revela": 2,
+  "pregunta": "¿Quién terminó condenado en Guatemala por Odebrecht?"
+ },
+ "bisagra": {
+  "texto": "Uno ya estaba en Guatemala, pero el otro seguía en Estados Unidos.",
+  "forma": "contradiccion",
+  "en": 8,
+  "pago": 9
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Guatemala buscaba al excandidato del caso Odebrecht. Lo detuvieron en Miami.",
+   "voz": "Guatemala buscaba al excandidato del caso Odebrecht. Lo detuvieron en Miami.",
+   "dur": 5.479,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Cayeron el ministro y el candidato, pero la primera condena del caso no iba a durar.",
+   "voz": "Cayeron el ministro y el candidato, pero la primera condena del caso no iba a durar.",
+   "dur": 5.131,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "En enero de 2018, el excandidato Manuel Baldizón aterrizó en Miami desde República Dominicana, pero su visa ya estaba revocada porque Guatemala pedía su captura. Detenido, pidió asilo: dijo que era un perseguido político.",
+   "voz": "En enero de dos mil dieciocho, el excandidato Manuel Baldizón aterrizó en Miami desde República Dominicana, pero su visa ya estaba revocada porque Guatemala pedía su captura. Detenido, pidió asilo: dijo que era un perseguido político.",
+   "dur": 16.241,
+   "hechos": [
+    "jus-h13",
+    "pol-h10",
+    "pol-h25"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Esa misma semana, la fiscalía y la comisión Cicig, de la ONU, señalaron a los dos favoritos a la presidencia de 2015: Baldizón y Alejandro Sinibaldi, exministro de Comunicaciones, habrían captado y lavado fondos de Odebrecht.",
+   "voz": "Esa misma semana, la fiscalía y la comisión Cicig, de la Onu, señalaron a los dos favoritos a la presidencia de dos mil quince: Baldizón y Alejandro Sinibaldi, exministro de Comunicaciones, habrían captado y lavado fondos de Odebrecht.",
+   "dur": 15.716,
+   "hechos": [
+    "odb-h24"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "golpe",
+   "pantalla": "En 2019, en Estados Unidos, Baldizón recibió cuatro años de prisión por lavado.",
+   "voz": "En dos mil diecinueve, en Estados Unidos, Baldizón recibió cuatro años de prisión por lavado.",
+   "dur": 6.667,
+   "hechos": [
+    "jus-h14"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Mientras tanto, a Sinibaldi nadie lo encontraba. Pero el 24 de agosto de 2020, después de más de cuatro años prófugo, se entregó a la justicia en Guatemala.",
+   "voz": "Mientras tanto, a Sinibaldi nadie lo encontraba. Pero el veinticuatro de agosto de dos mil veinte, después de más de cuatro años prófugo, se entregó a la justicia en Guatemala.",
+   "dur": 10.881,
+   "hechos": [
+    "odb-h14"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "cita",
+   "pantalla": "Ese día, Sinibaldi lo prometió así: Mi objetivo es contar toda la verdad, yo no actué solo, no me mandé solo, vamos a contar toda la verdad.",
+   "voz": "Ese día, Sinibaldi lo prometió así: Mi objetivo es contar toda la verdad, yo no actué solo, no me mandé solo, vamos a contar toda la verdad.",
+   "dur": 10.999,
+   "hechos": [
+    "odb-h14"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Alejandro Jorge Sinibaldi Aparicio · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "Uno ya estaba en Guatemala, pero el otro seguía en Estados Unidos.",
+   "voz": "Uno ya estaba en Guatemala, pero el otro seguía en Estados Unidos.",
+   "dur": 4.668,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Dos años después, en octubre de 2022, Estados Unidos deportó a Baldizón, y lo capturaron al llegar, porque tenía orden de captura por el caso Odebrecht. Así, los dos señalados quedaron en manos de la justicia de Guatemala.",
+   "voz": "Dos años después, en octubre de dos mil veintidós, Estados Unidos deportó a Baldizón, y lo capturaron al llegar, porque tenía orden de captura por el caso Odebrecht. Así, los dos señalados quedaron en manos de la justicia de Guatemala.",
+   "dur": 14.897,
+   "hechos": [
+    "jus-h14"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "Para entonces, el caso ya tenía condenados en Guatemala, y no eran ellos dos.",
+   "voz": "Para entonces, el caso ya tenía condenados en Guatemala, y no eran ellos dos.",
+   "dur": 5.604,
+   "hechos": [
+    "jus-h23"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "explica",
+   "pantalla": "El 22 de julio de 2019, el Tribunal de Mayor Riesgo A condenó a tres abogados. Juan Manuel Molina Coronado y Jorge Antillón Klüssmann recibieron 14 años de prisión. Juan Ignacio Florido recibió 6.",
+   "voz": "El veintidós de julio de dos mil diecinueve, el Tribunal de Mayor Riesgo A condenó a tres abogados. Juan Manuel Molina Coronado y Jorge Antillón Klüssmann recibieron catorce años de prisión. Juan Ignacio Florido recibió seis.",
+   "dur": 15.64,
+   "hechos": [
+    "jus-h23"
+   ],
+   "fotos": [],
+   "animacion": "riel-anios",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 12,
+   "tipo": "explica",
+   "pantalla": "Pero el 13 de abril de 2023, la Sala Primera de Apelaciones anuló esa condena por vicios en el juicio y ordenó repetir el debate. Así, aquella condena de 2019 se vino abajo.",
+   "voz": "Pero el trece de abril de dos mil veintitrés, la Sala Primera de Apelaciones anuló esa condena por vicios en el juicio y ordenó repetir el debate. Así, aquella condena de dos mil diecinueve se vino abajo.",
+   "dur": 14.197,
+   "hechos": [
+    "jus-h24"
+   ],
+   "fotos": [],
+   "animacion": "riel-anios",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 13,
+   "tipo": "cierre",
+   "pantalla": "El caso lo llevaban los fiscales que en 2018, con la Cicig, señalaron a Baldizón y a Sinibaldi. ¿Qué fue de esos fiscales? Sígueme: en la sexta parte te cuento qué pasó con los fiscales del caso.",
+   "voz": "El caso lo llevaban los fiscales que en dos mil dieciocho, con la Cicig, señalaron a Baldizón y a Sinibaldi. ¿Qué fue de esos fiscales? Sígueme: en la sexta parte te cuento qué pasó con los fiscales del caso.",
+   "dur": 15.518,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Hasta 2023",
+  "resumen": [
+   "Baldizón: 4 años de prisión en EE. UU.",
+   "Sinibaldi se entregó en 2020",
+   "En 2023 se anuló la condena de 2019"
+  ],
+  "texto": "El caso lo llevaban los fiscales que en 2018, con la Cicig, señalaron a Baldizón y a Sinibaldi. ¿Qué fue de esos fiscales?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Qué fue de esos fiscales?",
+  "invitacion": "Sígueme: en la sexta parte te cuento qué pasó con los fiscales del caso."
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 5 de 7: La caída de los dos · el caso Odebrecht en Guatemala\nOdebrecht en Guatemala: Baldizón detenido en Miami y condenado en Estados Unidos, Sinibaldi entregado en 2020 y la condena de 2019 que una sala anuló en 2023.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 5 de 7: La caída de los dos · el caso Odebrecht en Guatemala\nOdebrecht y los dos señalados: el excandidato Manuel Baldizón, deportado en 2022, y el exministro Alejandro Sinibaldi, que se entregó tras más de cuatro años prófugo.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 5 de 7: La caída de los dos · el caso Odebrecht en Guatemala\nOdebrecht en Guatemala: cómo llegaron a la justicia Baldizón y Sinibaldi, y qué pasó con la condena de tres abogados del caso.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "Odebrecht: la caída de los dos (5/7) #Shorts\nSerie · Parte 5 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

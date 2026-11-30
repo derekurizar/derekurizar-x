@@ -1,0 +1,177 @@
+{
+ "tipo": "acuiferocorte",
+ "clase": "pieza",
+ "cuando": "bloque-diagrama de una ciudad sobre su acuífero: pozos hasta el agua, el nivel que se hunde en embudo al bombear y baja; lluvia que entra por el cerro",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con suelo liso y sin ambiente en 400 m × tamano a la redonda. Publica los lugares ciudad, cerro, capa-porosa, capa-sellante, roca (en la cara del frente) y pozo-1…n (en la boca de cada tubo), con su lev"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el cerro desde la ciudad (grados; 0 = este, 90 = norte). La cara del corte (con los pozos) se ve de frente con azimut = rumbo; elevación 12–28°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 500 m de largo, 300 m de fondo y 220 m de corte: una maqueta, no a escala). Para verlo entero en 9:16: dist_m ≈ 950 × tamano con mira_lev_m ≈ 120 × tamano (de cerca al corte de un pozo: 350–500)"
+  },
+  "pozos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos pozos bajan en el frente del corte: unos con su sitio genérico (patio, caseta con tablero, cabezal y motor, transformador de poste, tanque elevado) y otros como el pozo propio de un edificio"
+  },
+  "hondos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "cuántos de esos pozos cruzan la capa sellante hasta la roca fracturada (siguen dando agua aunque la capa porosa se seque); 0 = todos someros"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.75,
+   "descripcion": "dónde está el nivel freático en la capa porosa (1 = cerca del asfalto, 0 = sobre la capa sellante; ilustrativo, sin medida). Con 0.75 los pozos someros bombean; bajo ≈ 0.3 se secan"
+  },
+  "nivel_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "a qué nivel baja (con baja_desde); también lo mueve un evento que escriba la fase «bajar» de la pieza (0–1)"
+  },
+  "baja_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el nivel empieza a bajar de nivel a nivel_final (una frase como «cuando se saca más de lo que entra, el nivel baja»)"
+  },
+  "baja_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos segundos tarda en bajar"
+  },
+  "cerro": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un cerro de bosque a un lado (por donde la lluvia sí entra); sin él, la ciudad llena el bloque"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánta lluvia cae; en el cerro se infiltra hasta el nivel (puntos azules en el corte) y en el asfalto escurre por las calles (0 = seco)"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 10,
+   "descripcion": "carros genéricos por las calles (ilustrativos; nunca en el corte)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: edificios, colores, árboles, grano de las capas, grietas, lluvia y carros"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "acuifero",
+  "tipo": "acuiferocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "pozos": 4,
+  "hondos": 1,
+  "nivel": 0.8,
+  "nivel_final": 0.25,
+  "baja_desde": 2.0,
+  "baja_s": 5,
+  "cerro": true,
+  "lluvia": 0.6,
+  "carros": 10,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la ciudad sobre asfalto: calles con raya de centro, manzanas con banqueta y edificios de block con zócalo, ventanas por piso, pretil, tinaco y cuarto de máquinas",
+  "un cerro de bosque a un lado, con árboles más densos arriba",
+  "sitios de pozo genéricos: patio de grava con cerco, caseta de block con losa, puerta y tablero, cabezal con motor bajo un techito, descarga al tanque, tanque elevado de cuatro patas con riostras y techo cónico, poste con transformador y la acometida",
+  "pozos propios de edificios: el tubo baja desde la base de una torre",
+  "los tubos de los pozos en el corte, con la bomba sumergible al fondo y el cable a la superficie; los hondos cruzan la capa sellante",
+  "el corte: asfalto y relleno, la capa porosa con su grano (seca arriba, saturada abajo), la línea azul del nivel freático, la capa sellante en bandas y la roca fracturada con agua en sus grietas",
+  "el cono de abatimiento: el nivel se hunde en embudo junto a cada pozo que bombea",
+  "lluvia, infiltración en el cerro y escurrimiento en las calles; carros"
+ ],
+ "animado": "el agua sube en pulsos por los tubos de los pozos que alcanzan el agua; el nivel freático baja de nivel a nivel_final (o con la fase «bajar») y su embudo se recalcula; cuando queda bajo el fondo de un tubo, ese pozo se seca (sin pulsos ni cono) y los hondos siguen; la lluvia cae, se infiltra en el cerro y escurre por las calles; los carros circulan (todo función de t); de noche, ventanas, lámparas de las casetas y faros",
+ "gente": false,
+ "distancia_m": [
+  350,
+  1500
+ ],
+ "caja_m": [
+  500,
+  300,
+  330
+ ]
+}

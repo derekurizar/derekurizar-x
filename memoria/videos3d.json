@@ -388,6 +388,58 @@
       "estado": "listo"
     },
     {
+      "id": "video3d-el-trebol",
+      "slug": "el-trebol",
+      "tema": "El Trébol de la Ciudad de Guatemala, antes y ahora: del cruce en las afueras al intercambio vial más transitado de la capital",
+      "fecha": "2026-11-17",
+      "ruta": "videos3d/2026-11-17-el-trebol",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "capital",
+      "mundos": [
+        "ciudad:capital"
+      ],
+      "estilos": [
+        "contorno",
+        "dia"
+      ],
+      "por_mundo": {
+        "garita": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "obra": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "nudo": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "desnivel": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El mismo cruce al sur de la capital en sus épocas: las callecitas que se hunden y se vuelven tres puentes en 1959, la garita del Guarda Viejo por donde entraban mulas y carretas, el nudo de hoy con el Transmetro y la obra del AeroMetro, y el desnivel nuevo por donde la gente lo esquiva.",
+      "gancho": {
+        "id": "g1",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "Así era El Trébol de Guatemala antes de ser El Trébol."
+      },
+      "cierre": {
+        "texto": "Donde antes se juntaban los caminos para entrar a la ciudad, hoy se abren otros para rodearlo.",
+        "final": "De la puerta sur de la ciudad al nudo que hoy se esquiva."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-1",
+      "duracion_s": 69.9,
+      "creditos_voz": 991.9,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
       "id": "video3d-fuego-antes-despues-2018",
       "slug": "fuego-antes-despues-2018",
       "tema": "El volcán de Fuego antes y después de 2018: cómo el flujo piroclástico del 3 de junio cambió el lugar (barranca Las Lajas, San Miguel Los Lotes, El Rodeo, la RN-14) y qué hay ahí hoy",
@@ -494,6 +546,1020 @@
       "musica": "jade-1",
       "duracion_s": 62.3,
       "creditos_voz": 890,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-migrante-san-marcos",
+      "slug": "migrante-san-marcos",
+      "tema": "Un migrante de San Marcos hasta la frontera de Estados Unidos: por qué se va, el camino por Guatemala y México, y cuántos regresan deportados",
+      "fecha": "2026-11-18",
+      "ruta": "videos3d/2026-11-18-migrante-san-marcos",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "camino": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "San Marcos se enciende en el mapa de Guatemala, un arco de luz salta a Tecún Umán y el Suchiate se ilumina; del otro lado del río la maqueta se vuelve un camino genérico donde un grupo con mochilas camina hasta una valla, y de ahí un bus vuelve por donde vinieron.",
+      "gancho": {
+        "id": "g1",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "De San Marcos, en Guatemala, salió el 9.2 % de quienes mandan remesas."
+      },
+      "cierre": {
+        "texto": "Los que México devuelve por tierra entran por Tecún Umán: la misma orilla por donde más gente sale.",
+        "final": "Por donde más gente sale, México devuelve a los que regresan por tierra."
+      },
+      "paleta": "cielo",
+      "musica": "cielo-2",
+      "duracion_s": 132.2,
+      "creditos_voz": 2009,
+      "desde": "hilos/2026-10-11-remesas-deportaciones-2026",
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-corredor-seco-sombra",
+      "slug": "corredor-seco-sombra",
+      "tema": "¿Por qué el Corredor Seco es seco si está al lado de zonas lluviosas?",
+      "fecha": "2026-11-19",
+      "ruta": "videos3d/2026-11-19-corredor-seco-sombra",
+      "estilo": "color",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "corte": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "milpa": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Sobre el relieve real de Guatemala, el aire húmedo del Caribe es lo único en acento: entra con los alisios, sube por las sierras del norte, se vuelve lluvia en las cumbres y baja seco al valle medio del Motagua, que queda pardo entre montañas verdes.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala hay un valle donde casi no llueve, junto a montañas empapadas."
+      },
+      "cierre": {
+        "texto": "Las mismas montañas que se quedan con la lluvia le dejan al valle el aire seco.",
+        "final": "Las montañas se quedan con la lluvia; el valle, con el aire seco."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 87.8,
+      "creditos_voz": 1235,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-reclamo-de-belice",
+      "slug": "reclamo-de-belice",
+      "tema": "¿Por qué Guatemala reclamó Belice por más de un siglo?",
+      "fecha": "2026-11-19",
+      "ruta": "videos3d/2026-11-19-reclamo-de-belice",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad",
+        "esquema:costa",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "mapa": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "corte": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "tratado": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "camino": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "reclamo": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "consulta": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "audiencia": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una flecha de luz que sale de la capital hacia el mar y nunca llega: el camino prometido en 1859 que no se construyó, y la línea de la frontera con Belice que quedó encendida, esperando su fallo.",
+      "gancho": {
+        "id": "g2",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "Guatemala firmó esta frontera y un camino; solo quedó la línea."
+      },
+      "cierre": {
+        "texto": "El camino sigue sin existir, y la línea, sin un fallo que la cierre.",
+        "final": "Del tratado quedó la línea. Del camino, nada."
+      },
+      "paleta": "jade",
+      "musica": "corrupcion-investigacion",
+      "duracion_s": 107.6,
+      "creditos_voz": 1559,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-cocinar-lena-pueblo-100",
+      "slug": "cocinar-lena-pueblo-100",
+      "tema": "Si Guatemala fuera un pueblo de 100 hogares: con qué se cocina (Censo 2018)",
+      "fecha": "2026-11-20",
+      "ruta": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "estilo": "dia",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:plaza"
+      ],
+      "estilos": [
+        "dia"
+      ],
+      "por_mundo": {
+        "plaza": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Guatemala como un pueblo de 100 casas a pleno día: las 54 que cocinan con leña se encienden y echan un humo tenue; cada casa pasa a la calle de su cocina (leña, gas con su cilindro, una de electricidad, una de lo demás) y, al lado, dos pueblos de 100 casas, campo y ciudad, se encienden casi enteros y apenas un tercio.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "Si Guatemala fuera un pueblo de cien casas, más de la mitad cocinaría con leña."
+      },
+      "cierre": {
+        "texto": "En la ciudad manda el gas; en el campo, el fogón. Guatemala todavía cocina, sobre todo, con leña.",
+        "final": "Guatemala todavía cocina, sobre todo, con leña."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 55.6,
+      "creditos_voz": 777,
+      "desde": null,
+      "estado": "listo",
+      "modo": "pueblo"
+    },
+    {
+      "id": "video3d-pobreza-pueblo-100",
+      "slug": "pobreza-pueblo-100",
+      "tema": "Si Guatemala fuera un pueblo de 100: la pobreza (ENCOVI 2023)",
+      "fecha": "2026-11-20",
+      "ruta": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "estilo": "dia",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:plaza"
+      ],
+      "estilos": [
+        "dia"
+      ],
+      "por_mundo": {
+        "plaza": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Cien guatemaltecos de pie en una plaza: 56 dan un paso al frente y se les enciende la camisa; luego el pueblo entero camina a tres barrios (44, 40 y 16) y el más chico es el único en acento.",
+      "gancho": {
+        "id": "g3",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "Si Guatemala fuera un pueblo de cien, la pobreza lo partiría así."
+      },
+      "cierre": {
+        "id": "c2",
+        "forma": "consecuencia",
+        "elegido_por": "usuario",
+        "texto": "Ahora piensa en tu cuadra. Más de la mitad de tus vecinos no alcanza a cubrir salud ni educación.",
+        "final": "Más de la mitad de tus vecinos no alcanza a cubrir salud ni educación."
+      },
+      "paleta": "cielo",
+      "musica": "cielo-1",
+      "duracion_s": 50.7,
+      "creditos_voz": 718,
+      "desde": null,
+      "estado": "listo",
+      "modo": "pueblo"
+    },
+    {
+      "id": "video3d-acuifero-capital",
+      "slug": "acuifero-capital",
+      "tema": "Debajo de la capital, el agua se está acabando (acuífero).",
+      "fecha": "2026-11-24",
+      "ruta": "videos3d/2026-11-24-acuifero-capital",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "bajo": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "pozo": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "valle": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "ojo": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Bajo una ciudad a oscuras, el agua encendida se hunde y el tubo del pozo la persigue hacia abajo; el valle real, cortado como un pastel, muestra dónde vive esa agua.",
+      "gancho": {
+        "id": "g3",
+        "familia": "escala",
+        "elegido_por": "usuario",
+        "texto": "En la capital de Guatemala, los pozos tienen que bajar cada vez más hondo."
+      },
+      "cierre": {
+        "texto": "La lluvia no cambió, dice el Instituto Biosfera; cambió el suelo que la tapa y los pozos que la sacan.",
+        "final": "La lluvia no cambió. El suelo y los pozos, sí."
+      },
+      "paleta": "jade",
+      "musica": "jade-2",
+      "duracion_s": 103.2,
+      "creditos_voz": 1493.85,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-carreteras-capital",
+      "slug": "carreteras-capital",
+      "tema": "¿Por qué todas las carreteras pasan por la capital?",
+      "fecha": "2026-11-24",
+      "ruta": "videos3d/2026-11-24-carreteras-capital",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "ciudad:capital",
+        "esquema:campo",
+        "esquema:carretera",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "red": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "terremoto": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "traslado": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "caminos": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "kmcero": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "acceso": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El país a oscuras y sus rutas CA que se encienden desde cada frontera y cada puerto y corren, todas, a un solo punto de luz: la capital.",
+      "gancho": {
+        "id": "g1",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, la carretera de México a El Salvador pasa por la capital."
+      },
+      "cierre": {
+        "texto": "Las fronteras y los puertos se unen en un solo punto. Y quien maneja a la capital deja ahí sus horas.",
+        "final": "Y quien maneja a la capital deja ahí sus horas."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-2",
+      "duracion_s": 98.2,
+      "creditos_voz": 1434,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-mirador-lidar",
+      "slug": "mirador-lidar",
+      "tema": "Debajo de la selva de Petén hay ciudades más grandes que Tikal: El Mirador y lo que reveló el lidar",
+      "fecha": "2026-11-24",
+      "ruta": "videos3d/2026-11-24-mirador-lidar",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia"
+      ],
+      "por_mundo": {
+        "selva": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "peten": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "danta": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La selva de Petén se vuelve transparente bajo el barrido del lidar y debajo aparece, en acento, una ciudad entera: pirámides, plazas y calzadas que nadie veía desde el suelo.",
+      "gancho": {
+        "id": "g4",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "Así se ve la selva de Petén, en Guatemala, sin sus árboles."
+      },
+      "cierre": {
+        "texto": "La selva volvió a cerrarse encima: la ciudad sigue ahí, aunque desde el suelo no se vea.",
+        "final": "Bajo la selva: una ciudad del tamaño de Tikal, siglos antes de su apogeo."
+      },
+      "paleta": "jacaranda",
+      "musica": "jacaranda-2",
+      "duracion_s": 85.7,
+      "creditos_voz": 1214,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-por-que-tiembla",
+      "slug": "por-que-tiembla",
+      "tema": "¿Por qué tiembla tanto en Guatemala?",
+      "fecha": "2026-11-24",
+      "ruta": "videos3d/2026-11-24-por-que-tiembla",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "noche"
+      ],
+      "por_mundo": {
+        "placas": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "valle": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "corteza": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Guatemala a oscuras con sus pueblos encendidos y tres fuentes de temblor que se prenden una tras otra —la fosa en el mar, la grieta Polochic–Motagua que cruza el país y las fallas cortas bajo la capital—, hasta que un corte de la Tierra muestra que casi todos los focos se encienden debajo de los pueblos y no en el mar.",
+      "gancho": {
+        "id": "g4",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala y sus alrededores se registran unos 32 sismos cada día."
+      },
+      "cierre": {
+        "texto": "En Guatemala y sus alrededores, el temblor que más se repite no llega de lejos: nace bajo nuestros pies.",
+        "final": "El temblor que más se repite nace bajo nuestros pies."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-2",
+      "duracion_s": 98.8,
+      "creditos_voz": 1388,
+      "desde": "sesiones/video3d-volcanes-en-fila",
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-chixoy-hasta-tu-casa",
+      "slug": "chixoy-hasta-tu-casa",
+      "tema": "La electricidad de Chixoy hasta tu casa",
+      "fecha": "2026-11-25",
+      "ruta": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "cuenca": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "planta": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "red": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "barrio": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un hilo de luz que nace en el agua: el embalse de Chixoy se enciende en una Guatemala a oscuras, el agua corre por dentro de la montaña, hace girar cinco turbinas y sale como pulsos por las líneas hasta la ventana de una casa que se enciende.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "Este lago de Alta Verapaz mueve la mayor hidroeléctrica de Guatemala."
+      },
+      "cierre": {
+        "texto": "Pero en Alta Verapaz era de 52.25 %, la más baja del país, y ahí está el lago que mueve su mayor hidroeléctrica.",
+        "final": "El agua sale de Alta Verapaz. La luz le llegaba menos que a nadie."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-2",
+      "duracion_s": 100.9,
+      "creditos_voz": 1495,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-embarazada-al-hospital",
+      "slug": "embarazada-al-hospital",
+      "tema": "La embarazada de una aldea hasta el hospital más cercano",
+      "fecha": "2026-11-25",
+      "ruta": "videos3d/2026-11-25-embarazada-al-hospital",
+      "estilo": "noche",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:carretera",
+        "esquema:plaza",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "verapaz": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "casa": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "camino": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "hospital": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "demoras": {
+          "estilo": "dia",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "La puerta de emergencia se abre para una madre que llega: el mapa enciende las 2 h 20 de viaje desde una aldea de Alta Verapaz, la casa y el camino lo cuentan, y los cuatro montones de las demoras muestran que lo que más pesa es la atención al llegar.",
+      "gancho": {
+        "id": "g4",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, llegar al hospital no siempre salva a una madre."
+      },
+      "cierre": {
+        "texto": "Las 2 horas con 20 minutos de camino pesan. Pero en el país, lo que más madres se lleva es la atención al llegar.",
+        "final": "En el país, lo que más madres se lleva es la atención al llegar."
+      },
+      "paleta": "terracota",
+      "musica": "terracota-1",
+      "duracion_s": 104.0,
+      "creditos_voz": 1558,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-debajo-de-la-calle",
+      "slug": "debajo-de-la-calle",
+      "tema": "Debajo de una calle de la capital: tuberías, drenajes y cables.",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-debajo-de-la-calle",
+      "estilo": "plano",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:carretera"
+      ],
+      "estilos": [
+        "noche",
+        "plano"
+      ],
+      "por_mundo": {
+        "corte": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "colector": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "socavon": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "otrohueco": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una calle de la capital partida en corte como un pastel: arriba la maraña de cables en los postes, bajo el asfalto el agua potable que se escapa y, al fondo, el colector que un día cede y se traga la calle.",
+      "gancho": {
+        "id": "g4",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En la capital de Guatemala, parte del agua potable se escapa bajo la calle."
+      },
+      "cierre": {
+        "texto": "Lo que sostiene la calle no se ve, hasta el día en que deja de sostenerla.",
+        "final": "Lo que sostiene la calle no se ve hasta que deja de sostenerla."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-1",
+      "duracion_s": 78.3,
+      "creditos_voz": 1175,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-debajo-del-puente-belice",
+      "slug": "debajo-del-puente-belice",
+      "tema": "Debajo del Puente Belice: el asentamiento Jesús de la Buena Esperanza, en el barranco bajo el puente de la zona 6, y lo que le cae encima",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "estilo": "dia",
+      "motor": "three",
+      "set": null,
+      "mundos": [
+        "esquema:ciudad"
+      ],
+      "estilos": [
+        "contorno",
+        "dia",
+        "noche"
+      ],
+      "por_mundo": {
+        "barranco": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "grieta": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "deslave": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "bus": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "morgue": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "El barranco en corte: arriba el tablero de acero del puente Belice con su tráfico, debajo las casas apiñadas en la ladera con un techo a 3 m de las vigas y el río Las Vacas al fondo; todo lo que la historia cuenta le cae a ese barrio desde arriba.",
+      "gancho": {
+        "id": "g3",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "Arriba pasan los carros de la capital de Guatemala; abajo vive un barrio."
+      },
+      "cierre": {
+        "texto": "Todo lo que cae a ese barranco les cae a ellos. Y esa madrugada, fueron ellos los que abrieron la puerta.",
+        "final": "Todo lo que cae al barranco les cae a ellos."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-1",
+      "duracion_s": 99.8,
+      "creditos_voz": 1476,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-edificios-que-aguantan",
+      "slug": "edificios-que-aguantan",
+      "tema": "Debajo de un edificio en zona sísmica: cómo se construye para aguantar",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-edificios-que-aguantan",
+      "estilo": "plano",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "esquema:ciudad",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "amenaza": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "suelo": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "fuerza": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "sistemas": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "casas": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "aislador": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un edificio cortado de abajo hacia arriba en línea técnica: la sacudida entra por el suelo y cada capa que la norma pide (el suelo estudiado, el cimiento, los marcos y muros, las mochetas y soleras, el aislador) se enciende cuando le toca aguantarla.",
+      "gancho": {
+        "id": "g1",
+        "familia": "contraste",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, el mismo temblor tumba una casa y deja de pie la de al lado."
+      },
+      "cierre": {
+        "texto": "En una casa, el amarre son mochetas y soleras de concreto y hierro. La que queda en pie no tiene suerte: las tiene bien hechas.",
+        "final": "La que queda en pie no tiene suerte: tiene mochetas y soleras bien hechas."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-1",
+      "duracion_s": 104.2,
+      "creditos_voz": 1504,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-geotermica-zunil",
+      "slug": "geotermica-zunil",
+      "tema": "La geotérmica de Zunil: el calor de la tierra hecho luz",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-geotermica-zunil",
+      "estilo": "diorama",
+      "motor": "blender",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "arquitecto",
+        "diorama",
+        "plano"
+      ],
+      "por_mundo": {
+        "faldas": {
+          "estilo": "diorama",
+          "hora": "dia"
+        },
+        "planta": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "pais": {
+          "estilo": "arquitecto",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una planta quieta en la falda del volcán se abre como un corte y por dentro corre un circuito cerrado: el agua de hasta 290 °C sube sola, cede su calor a otro fluido que mueve la turbina y vuelve entera al fondo.",
+      "gancho": {
+        "id": "g1",
+        "familia": "ruptura",
+        "elegido_por": "usuario",
+        "texto": "Bajo una ladera de Guatemala hay agua líquida de hasta 290 grados."
+      },
+      "cierre": {
+        "texto": "Ese calor sigue ahí abajo, y el país usa muy poco de él.",
+        "final": "El calor sigue bajo la ladera. El país usa muy poco de él."
+      },
+      "paleta": "jade",
+      "musica": "jade-1",
+      "duracion_s": 66.3,
+      "creditos_voz": 951,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-ingenio-por-dentro",
+      "slug": "ingenio-por-dentro",
+      "tema": "«Por dentro»: el mecanismo que se ve funcionar — Un ingenio de azúcar: de la caña al saco",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-ingenio-por-dentro",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "contorno",
+        "noche",
+        "voxel"
+      ],
+      "por_mundo": {
+        "ingenio": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "sacos": {
+          "estilo": "voxel",
+          "hora": "dia"
+        },
+        "costa": {
+          "estilo": "noche",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un ingenio de juguete que se abre ante la cámara y deja ver la caña verde convertirse, máquina por máquina, en jugo, miel, cristales y sacos blancos, mientras su bagazo enciende las calderas.",
+      "gancho": {
+        "id": "g2",
+        "familia": "revelacion",
+        "elegido_por": "usuario",
+        "texto": "En un ingenio de Guatemala, la caña verde sale convertida en azúcar blanca."
+      },
+      "cierre": {
+        "texto": "La caña que endulza tu café también ayuda a prender tus luces cuando los ríos bajan.",
+        "final": "Tu azúcar también ayuda a prender tus luces cuando los ríos bajan."
+      },
+      "paleta": "maiz",
+      "musica": "maiz-1",
+      "duracion_s": 99.7,
+      "creditos_voz": 1491,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-libramiento-chimaltenango",
+      "slug": "libramiento-chimaltenango",
+      "tema": "Debajo del Libramiento de Chimaltenango: por qué se hundió",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "estilo": "plano",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:carretera",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "plano"
+      ],
+      "por_mundo": {
+        "chimal": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "talud": {
+          "estilo": "plano",
+          "hora": "dia"
+        },
+        "asfalto": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una pared de cerro cortada casi vertical junto a cuatro carriles nuevos: la lluvia entra por arriba, el agua brota por la cara del corte y la pared se viene encima de la carretera.",
+      "gancho": {
+        "id": "g5",
+        "familia": "recorrido",
+        "elegido_por": "usuario",
+        "texto": "En Guatemala, a un cerro cortado del Libramiento le brotó agua por la cara."
+      },
+      "cierre": {
+        "texto": "Un cerro partido casi en vertical deja salir el agua por la pared, y la pared cede. Cada lluvia vuelve a meter agua en ese cerro.",
+        "final": "Cada lluvia vuelve a meter agua en ese cerro."
+      },
+      "paleta": "atitlan",
+      "musica": "atitlan-1",
+      "duracion_s": 95.4,
+      "creditos_voz": 1414,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-mitch-1998",
+      "slug": "mitch-1998",
+      "tema": "El día que: Mitch, octubre de 1998, minuto a minuto en Guatemala",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-mitch-1998",
+      "estilo": "contorno",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "contorno",
+        "dia",
+        "papel"
+      ],
+      "por_mundo": {
+        "caribe": {
+          "estilo": "contorno",
+          "hora": "dia"
+        },
+        "cuenca": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "rio-hondo": {
+          "estilo": "dia",
+          "hora": "noche"
+        },
+        "saldo": {
+          "estilo": "papel",
+          "hora": "dia"
+        },
+        "regreso": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un remolino blanco se queda trabado sobre Honduras y nunca cruza como huracán; lo que entra a Guatemala es el agua: el Motagua y el Polochic se encienden y sus laderas se derrumban.",
+      "gancho": {
+        "id": "g3",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "A Guatemala, Mitch no llegó como huracán: llegó como lluvia."
+      },
+      "cierre": {
+        "texto": "El ojo se quedó en Honduras: a Guatemala la rompió el agua.",
+        "final": "El ojo se quedó en Honduras. A Guatemala la rompió el agua."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-2",
+      "duracion_s": 101.9,
+      "creditos_voz": 1445,
+      "desde": null,
+      "estado": "listo"
+    },
+    {
+      "id": "video3d-stan-panabaj",
+      "slug": "stan-panabaj",
+      "tema": "El día que: Stan y Panabaj, octubre de 2005 (un evento minuto a minuto)",
+      "fecha": "2026-11-29",
+      "ruta": "videos3d/2026-11-29-stan-panabaj",
+      "estilo": "papel",
+      "motor": "blender",
+      "set": "norte",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala",
+        "pais:norte"
+      ],
+      "estilos": [
+        "arquitecto",
+        "color",
+        "contorno",
+        "noche",
+        "papel"
+      ],
+      "por_mundo": {
+        "region": {
+          "estilo": "papel",
+          "hora": "dia"
+        },
+        "atitlan": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "madrugada": {
+          "estilo": "noche",
+          "hora": "dia"
+        },
+        "saldo": {
+          "estilo": "arquitecto",
+          "hora": "dia"
+        },
+        "camposanto": {
+          "estilo": "contorno",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Una línea que no cruza la frontera y una ladera que sí baja: el centro de Stan se queda en México, su lluvia cae sobre Guatemala y, de madrugada, el lodo del Tolimán cubre un pueblo dormido a la orilla del lago.",
+      "gancho": {
+        "id": "g2",
+        "familia": "caida",
+        "elegido_por": "usuario",
+        "texto": "La lluvia de Stan cayó sobre Guatemala sin que el huracán entrara."
+      },
+      "cierre": {
+        "texto": "Hoy, el mapa de amenaza del Tolimán pone a Panabaj como ejemplo de lo que puede bajar de esa ladera.",
+        "final": "La ladera sigue ahí, y Panabaj es su ejemplo."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-2",
+      "duracion_s": 92.8,
+      "creditos_voz": 1533,
       "desde": null,
       "estado": "listo"
     }

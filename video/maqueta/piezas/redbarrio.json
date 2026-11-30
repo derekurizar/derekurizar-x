@@ -1,0 +1,193 @@
+{
+ "tipo": "redbarrio",
+ "clase": "pieza",
+ "cuando": "la luz que llega a tu casa: barrio genérico con subestación, media en postes, transformador de poste, baja y acometida con medidor; las casas encienden",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del predio (un lugar del mundo o [x, y] en metros en un esquema). Con 14 casas ocupa ≈ 128 × 48 m a lo largo de `rumbo`: la subestación al fondo (u −46…−7), la calle hasta la esquina con una transversal. Con `suelo: \"liso\"` o en la receta campo, sin `edificios` ni `ambiente` encima (la pieza trae su barrio). Publica los lugares subestacion, transformador-at, linea-media, poste-transformador, linea-baja, acometida, casa (la protagonista), acera, esquina y tienda, y los caminos «<id>.calle» y «<id>.acera»"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va la calle, de la subestación a la esquina (grados; 0 = este, 90 = norte); los postes y la casa protagonista van en la acera de la IZQUIERDA y sus fachadas miran a la calle, hacia rumbo − 90. La cámara (ojo en mira + d·(sen az, −cos az)): la cadena entera desde la acera de enfrente: mira el lugar de la pieza, azimut = rumbo (± 15), elevación 20–35°, dist_m 90–150; el poste del transformador y la acometida: mira «<id>.poste-transformador», azimut = rumbo + 30, elevación 8–18°, dist_m 25–45; la casa con su familia y la luz del porche: mira «<id>.casa», azimut = rumbo ± 20, elevación 10–20°, dist_m 18–30. Con azimut = rumbo + 180 el ojo queda DETRÁS de las casas protagonistas (se ven patios y espaldas): para cámaras de azimut ≈ 180–210 usa rumbo 180"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: lotes de 9 m de frente, postes de 11 m, media a 10.5 m, baja a 7.8 m, casas de 3 a 5.8 m; la gente va ×1.15)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    30
+   ],
+   "defecto": 14,
+   "descripcion": "cuántas casas hay en la calle (la mitad de cada lado; alarga la calle 9 m por cada par). La de en medio del lado de los postes es la protagonista; la última del otro lado, en la esquina, es la tienda"
+  },
+  "postes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    16
+   ],
+   "defecto": 8,
+   "descripcion": "cuántos postes de concreto lleva la calle (repartidos parejo; el del transformador es el anterior al de la casa protagonista). No es el número real de ninguna red"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "1–2 = la familia en el corredor de la casa protagonista (de frente a la calle, bajo la luz del porche, a `familia_tamano`); 3 = y un niño; 4 = y el tendero tras el mostrador; 5 = y un cliente en la tienda; más = vecinos que caminan por las dos aceras. Muñecos sin rostro ni vestimenta de un pueblo"
+  },
+  "encendidas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "qué fracción de las casas tiene las ventanas encendidas desde el principio (0 = todas apagadas; la protagonista enciende primero en cuanto es > 0). Ilustrativo: la noche es decisión visual, no un dato"
+  },
+  "encendidas_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "qué fracción de las casas queda encendida cuando la energía termina de llegar (la protagonista siempre). Cada casa enciende cuando el frente alcanza su acometida"
+  },
+  "viaje_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que la energía empieza a recorrer la cadena en pulsos del acento: alta → transformador de la subestación → media por los postes → transformador de poste → baja → acometida → medidor de la casa protagonista, en ese orden; cada cambio de tensión brilla al pasar. Sin él, los cables quedan quietos y las ventanas como diga `encendidas`"
+  },
+  "viaje_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    30
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto tarda el frente de la subestación al medidor de la casa protagonista (alta 0–12 %, media 15–55 %, poste 55–62 %, baja 62–85 %, acometida 85–100 % del tiempo): cuadra la frase de la voz. Ilustrativo: la energía real no viaja a ese paso"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: ancho, fondo, color, pisos, techo y retiro de cada casa, qué casas encienden, árboles, carros y el paso de los vecinos"
+  },
+  "porche": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la luz del porche: un plafón con globo bajo el alero del corredor de la casa protagonista que enciende con ella (con el tramo «casa» de energizarbarrio, en una rampa corta; sin ese evento, cuando el viaje llega a su medidor o con `encendidas` > 0) y deja un charco cálido en el piso, el alero y la fachada, detrás de la familia. De noche es la luz principal de la toma; de día, un brillo tenue"
+  },
+  "familia_tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    1.5
+   ],
+   "defecto": 1.35,
+   "descripcion": "la escala de la familia del corredor y del niño (los vecinos van a 1.15): un poco más grandes para que se lean a tamaño de teléfono en la toma de la casa. Muñecos sin rostro"
+  },
+  "despejar": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin árboles en los patios ni en los fondos a menos de ≈ 14–16 m de la casa protagonista (a lo largo de la calle, en los dos lados) y las casas de enfrente, a esa distancia, de una planta: ni una copa ni un segundo piso tapan su frente y su corredor en la toma de cerca (dist_m 18–30, elevación ≥ 10°)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "barrio",
+  "tipo": "redbarrio",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "casas": 14,
+  "postes": 8,
+  "personas": 6,
+  "encendidas": 0,
+  "encendidas_final": 0.8,
+  "viaje_desde": 0.5,
+  "viaje_s": 3,
+  "semilla": 1,
+  "porche": true,
+  "familia_tamano": 1.35,
+  "despejar": true
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "subestación chica: patio de grava con malla y portón, torre de celosía y pórtico de entrada de la línea de alta, interruptores, transformador de alta a media (tanque con costillas, radiadores, conservador, aisladores altos y bajos), pórtico de salida de media, caseta de control y lámparas",
+  "calle con asfalto, raya discontinua y paso de cebra, aceras con bordillo y la esquina con una calle transversal",
+  "postes de concreto con cruceta, tirantes y aisladores de media, bastidor de tres carretes para la baja y luminarias hacia la calle; tres conductores de media y tres de baja con catenaria",
+  "poste del transformador: cortacircuitos, bajantes, transformador de poste de media a baja con aletas y aisladores, salida a la baja",
+  "acometida aérea de cada casa: del bastidor del poste al gancho en un mástil del predio y por tubo a la caja del medidor, en el límite con la calle y de frente a ella",
+  "casas de block con zócalo, hiladas, losa con pretil y tinaco o lámina a dos aguas, una o dos plantas, puerta y ventanas con marco, alféizar y barrotes, algunas con muro, reja y portón al frente",
+  "la casa protagonista con corredor, pilares, alero, lámpara en la puerta, la luz del porche (plafón con pantalla y globo bajo el alero) y su familia a escala de lectura",
+  "tienda de esquina abierta al frente: toldo a rayas, cortina enrollada, mostrador con vitrina, estantes con productos, refrigerador y cajas apiladas, tendero y cliente",
+  "carros estacionados, dos que pasan por la transversal, vecinos en la acera y árboles en los patios"
+ ],
+ "animado": "desde viaje_desde la energía recorre la cadena en pulsos del acento (alta, transformador de la subestación, media por los postes, transformador de poste, baja, acometida), cada transformador y el medidor brillan al pasar el frente y cada casa enciende sus ventanas cuando le llega; la protagonista y su luz del porche encienden también con el tramo «casa» de energizarbarrio y bañan el corredor, el alero y la fachada detrás de la familia; de noche luminarias, lámparas del patio, la de la puerta y la de la tienda con su charco de luz; carros con faros por la transversal, vecinos que caminan, la familia que conversa",
+ "gente": true,
+ "poses": [
+  "hablar",
+  "de_pie",
+  "atender",
+  "caminar"
+ ],
+ "distancia_m": [
+  20,
+  150
+ ],
+ "caja_m": [
+  128,
+  48,
+  17
+ ]
+}

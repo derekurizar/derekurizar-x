@@ -20,7 +20,8 @@
   "pais"
  ],
  "motores": [
-  "three"
+  "three",
+  "blender"
  ],
  "capas": [
   "lagos"

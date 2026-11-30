@@ -1,0 +1,1121 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "mapa",
+      "secuencia": 1,
+      "texto": "En Guatemala hay un valle donde casi no llueve, junto a montañas empapadas.",
+      "titular": {
+        "kicker": "ORIENTE DE GUATEMALA",
+        "texto": "Llueve en la sierra. Al lado, casi nada"
+      },
+      "camara": [
+        {
+          "mira": [
+            -89.2,
+            15.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": "alisios.valle",
+          "dist_km": 150,
+          "azimut": 10,
+          "elevacion": 42
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "llover",
+          "dur": 3.0,
+          "intensidad": 0.85,
+          "queda": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un valle",
+          "lugar": "alisios.valle",
+          "texto": "Valle del Motagua"
+        }
+      ],
+      "portada_t": "evento",
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "¿Por qué tan seco, tan cerca? La humedad llega del Caribe con los vientos alisios del nordeste.",
+      "camara": [
+        {
+          "dice": "La humedad llega del Caribe",
+          "mira": "alisios.mar",
+          "dist_km": 250,
+          "azimut": 60,
+          "elevacion": 48
+        },
+        {
+          "dice": "vientos alisios",
+          "mira": [
+            -88.15,
+            16.15
+          ],
+          "dist_km": 260,
+          "azimut": 95,
+          "elevacion": 48,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La humedad llega del Caribe",
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "entrar",
+          "dur": 4.0,
+          "intensidad": 0.85,
+          "queda": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "con los vientos alisios",
+          "lugar": "alisios.mar",
+          "texto": "Mar Caribe",
+          "sub": "Alisios del nordeste"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Choca con una muralla: las sierras de Chuacús, de las Minas y del Mico. La de las Minas sube hasta 3,015 metros y corre 130 kilómetros.",
+      "camara": [
+        {
+          "dice": "las sierras de Chuacús",
+          "mira": [
+            -89.45,
+            15.35
+          ],
+          "dist_km": 480,
+          "azimut": 110,
+          "elevacion": 66
+        },
+        {
+          "dice": "del Mico",
+          "mira": [
+            -89.45,
+            15.35
+          ],
+          "dist_km": 470,
+          "azimut": 105,
+          "elevacion": 66
+        },
+        {
+          "dice": "y corre",
+          "mira": "alisios.cumbre-2",
+          "dist_km": 170,
+          "azimut": 50,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "choca con una muralla",
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "subir",
+          "dur": 3.0,
+          "intensidad": 0.85,
+          "queda": true
+        },
+        {
+          "dice": "Chuacús",
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-1",
+          "dur": 1.0
+        },
+        {
+          "dice": "de las Minas",
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-2",
+          "dur": 1.0
+        },
+        {
+          "dice": "del Mico",
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-3",
+          "dur": 1.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Chuacús",
+          "lugar": "alisios.cumbre-1",
+          "texto": "Sierra de Chuacús",
+          "dura": 2.2,
+          "alto": 30
+        },
+        {
+          "dice": "de las Minas",
+          "lugar": "alisios.cumbre-2",
+          "texto": "Sierra de las Minas"
+        },
+        {
+          "dice": "del Mico",
+          "lugar": "alisios.cumbre-3",
+          "texto": "Montañas del Mico",
+          "alto": 190,
+          "dura": 2.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3,015",
+          "valor": "3,015",
+          "rotulo": "metros de altura",
+          "cifra": "mecanismo-c03",
+          "fuente": "CONAP",
+          "dura": 1.8
+        },
+        {
+          "dice": "130",
+          "valor": "130",
+          "rotulo": "kilómetros de largo",
+          "cifra": "mecanismo-c14",
+          "fuente": "CONAP",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "En sus alturas caen hasta 3,000 milímetros al año. Del otro lado, en el valle medio del Motagua, menos de {500:m}. El CONAP lo llama el valle más árido y seco de Centro América.",
+      "camara": [
+        {
+          "dice": "En sus alturas",
+          "mira": "alisios.cumbre-2",
+          "dist_km": 120,
+          "azimut": 40,
+          "elevacion": 36
+        },
+        {
+          "dice": "Del otro lado",
+          "mira": "alisios.valle",
+          "dist_km": 130,
+          "azimut": 60,
+          "elevacion": 40
+        },
+        {
+          "dice": "El CONAP lo llama",
+          "mira": "alisios.valle",
+          "dist_km": 105,
+          "azimut": 80,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En sus alturas",
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "llover",
+          "dur": 3.0,
+          "intensidad": 1.0,
+          "queda": true
+        },
+        {
+          "dice": "Del otro lado",
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "bajar",
+          "dur": 3.0,
+          "intensidad": 0.85,
+          "queda": true
+        },
+        {
+          "dice": "El CONAP lo llama",
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "secar",
+          "dur": 3.0,
+          "intensidad": 0.9,
+          "queda": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "valle medio del Motagua",
+          "lugar": "alisios.valle",
+          "texto": "Valle medio del Motagua",
+          "hasta_dice": "El CONAP lo llama"
+        },
+        {
+          "dice": "El CONAP lo llama",
+          "lugar": "alisios.valle",
+          "texto": "«El valle más árido y seco de Centro América»",
+          "sub": "CONAP",
+          "alto": 190
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3,000",
+          "valor": "3,000",
+          "rotulo": "milímetros al año, como máximo",
+          "cifra": "mecanismo-c02",
+          "fuente": "CONAP",
+          "hasta_dice": "Del otro lado"
+        },
+        {
+          "dice": "500",
+          "valor": "menos de 500",
+          "rotulo": "mm al año en el valle",
+          "cifra": "mecanismo-c01",
+          "fuente": "CONAP"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Las estaciones, cada una con su periodo, lo miden: Estanzuela, 730 milímetros al año; Morazán, {820:m}; la capital, {1,275:m}.",
+      "camara": [
+        {
+          "dice": "Las estaciones",
+          "mira": [
+            -89.42,
+            15.03
+          ],
+          "dist_km": 250,
+          "azimut": 105,
+          "elevacion": 62
+        },
+        {
+          "dice": "Morazán",
+          "mira": [
+            -89.42,
+            15.03
+          ],
+          "dist_km": 250,
+          "azimut": 105,
+          "elevacion": 62
+        },
+        {
+          "dice": "la capital",
+          "al": "fin",
+          "mira": [
+            -90.05,
+            14.82
+          ],
+          "dist_km": 260,
+          "azimut": 110,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Estanzuela",
+          "tipo": "encender",
+          "lugares": [
+            "estanzuela"
+          ],
+          "dur": 1.0
+        },
+        {
+          "dice": "Morazán",
+          "tipo": "encender",
+          "lugares": [
+            "morazan"
+          ],
+          "dur": 1.0
+        },
+        {
+          "dice": "la capital",
+          "tipo": "encender",
+          "lugares": [
+            "guatemala"
+          ],
+          "dur": 1.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Estanzuela",
+          "lugar": "estanzuela",
+          "texto": "Estanzuela, Zacapa",
+          "hasta_dice": "Morazán"
+        },
+        {
+          "dice": "Morazán",
+          "lugar": "morazan",
+          "texto": "Morazán, El Progreso",
+          "hasta_dice": "la capital",
+          "alto": 30
+        },
+        {
+          "dice": "la capital",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "alto": 30
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "730",
+          "valor": "730",
+          "rotulo": "milímetros al año en Estanzuela",
+          "cifra": "mecanismo-c04",
+          "fuente": "USAC, con datos de INSIVUMEH y MAGA",
+          "dura": 2.8
+        },
+        {
+          "dice": "{820:m}",
+          "valor": "820",
+          "rotulo": "en Morazán",
+          "cifra": "mecanismo-c05",
+          "fuente": "USAC, con datos de INSIVUMEH y MAGA",
+          "dura": 1.8
+        },
+        {
+          "dice": "{1,275:m}",
+          "valor": "1,275",
+          "rotulo": "en la capital",
+          "cifra": "mecanismo-c06",
+          "fuente": "USAC, con datos de INSIVUMEH y MAGA",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "mapa",
+      "texto": "Ese valle está en el núcleo del Corredor Seco.",
+      "camara": [
+        {
+          "dice": "Ese valle",
+          "mira": [
+            -89.75,
+            14.85
+          ],
+          "dist_km": 280,
+          "azimut": 85,
+          "elevacion": 55
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.75,
+            14.85
+          ],
+          "dist_km": 320,
+          "azimut": 70,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ese valle",
+          "tipo": "encender",
+          "lugares": [
+            "zacapa",
+            "guastatoya",
+            "chiquimula",
+            "jalapa"
+          ],
+          "dur": 1.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Ese valle",
+          "lugar": "zacapa",
+          "texto": "Núcleo del Corredor Seco",
+          "sub": "Zacapa, El Progreso, Chiquimula, Jalapa"
+        }
+      ],
+      "cifras": null
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 2,
+      "mundo": "corte",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "La clave es el aire. Húmedo, sube por la ladera y se enfría. Frío, ya no carga tanta agua y la suelta como lluvia.",
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "Una sierra, cortada de lado"
+      },
+      "camara": [
+        {
+          "mira": "centro",
+          "mira_lev_m": 80,
+          "dist_m": 2000,
+          "azimut": 0,
+          "elevacion": 36
+        },
+        {
+          "dice": "Frío",
+          "mira": "bloque.ladera-humeda",
+          "mira_lev_m": 80,
+          "dist_m": 2000,
+          "azimut": -10,
+          "elevacion": 36
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Húmedo, sube",
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "subir",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 5.0,
+          "queda": true
+        },
+        {
+          "dice": "Frío",
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "llover",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 4.5,
+          "queda": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Húmedo, sube",
+          "lugar": "bloque.ladera-humeda",
+          "texto": "Ladera húmeda"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 2,
+      "mundo": "corte",
+      "texto": "Cruza la cumbre, baja, se calienta y guarda la poca humedad que le queda. Al valle llega seco: es la sombra de lluvia.",
+      "camara": [
+        {
+          "mira": "bloque.cumbre",
+          "mira_lev_m": 80,
+          "dist_m": 2100,
+          "azimut": 0,
+          "elevacion": 36
+        },
+        {
+          "dice": "Al valle llega seco",
+          "mira": "bloque.valle",
+          "mira_lev_m": 80,
+          "dist_m": 2700,
+          "azimut": 0,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Cruza la cumbre",
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "bajar",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 5.0,
+          "queda": true
+        },
+        {
+          "dice": "Al valle llega seco",
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "secar",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 2.2,
+          "queda": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Cruza la cumbre",
+          "lugar": "bloque.cumbre",
+          "texto": "Cumbre",
+          "hasta_dice": "baja, se calienta"
+        },
+        {
+          "dice": "es la sombra de lluvia",
+          "lugar": "bloque.valle",
+          "texto": "Sombra de lluvia"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "milpa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Entre julio y agosto se suma la canícula; con El Niño, llueve aún menos. Si es severa, la sequía puede durar hasta 7 semanas y hay quien pierde más del 80 % de su cosecha.",
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "Una milpa del valle seco, en la canícula"
+      },
+      "camara": [
+        {
+          "mira": "centro",
+          "mira_lev_m": 1.4,
+          "dist_m": 20,
+          "azimut": 20,
+          "elevacion": 16
+        },
+        {
+          "dice": "Si es severa",
+          "mira": "centro",
+          "mira_lev_m": 1.2,
+          "dist_m": 14,
+          "azimut": -10,
+          "elevacion": 14
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se suma la canícula",
+          "tipo": "marchitar",
+          "pieza": "parcela",
+          "de": 0,
+          "a": 0.5,
+          "grietas": 0.3,
+          "nubes_sin_lluvia": true,
+          "gente": 2,
+          "matas": false,
+          "queda": true,
+          "semilla": 1,
+          "dur": 3.2
+        },
+        {
+          "dice": "Si es severa",
+          "tipo": "marchitar",
+          "pieza": "parcela",
+          "de": 0.5,
+          "a": 0.95,
+          "grietas": 0.6,
+          "nubes_sin_lluvia": true,
+          "gente": 2,
+          "matas": false,
+          "queda": true,
+          "semilla": 1,
+          "dur": 5.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "7 semanas",
+          "valor": "7",
+          "rotulo": "semanas de sequía",
+          "cifra": "mecanismo-c08",
+          "fuente": "USAC",
+          "dura": 2.4
+        },
+        {
+          "dice": "80 %",
+          "valor": "más del 80 %",
+          "rotulo": "de su cosecha",
+          "cifra": "mecanismo-c09",
+          "fuente": "USAC",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "mapa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Las mismas montañas que se quedan con la lluvia le dejan al valle el aire seco.",
+      "final": "Las montañas se quedan con la lluvia; el valle, con el aire seco.",
+      "camara": [
+        {
+          "mira": "alisios.valle",
+          "dist_km": 150,
+          "azimut": -15,
+          "elevacion": 42
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.2,
+            15.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Las mismas montañas",
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-2",
+          "dur": 1.5
+        },
+        {
+          "dice": "le dejan al valle",
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.valle",
+          "dur": 1.5
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "color",
+    "razon": "La idea visual es geografía de día: el relieve tintado por altura deja leer las sierras y el valle, y el contraste verde (barlovento) contra pardo (sotavento) es el dato. «noche» apagaría ese contraste; «plano» llena la sierra de curvas de nivel justo donde está el mecanismo.",
+    "confianza": "alta",
+    "candidatos": [
+      "color",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "mapa": "color",
+      "corte": "color",
+      "milpa": "dia"
+    }
+  },
+  "idea_visual": "Sobre el relieve real de Guatemala, el aire húmedo del Caribe es lo único en acento: entra con los alisios, sube por las sierras del norte, se vuelve lluvia en las cumbres y baja seco al valle medio del Motagua, que queda pardo entre montañas verdes.",
+  "protagonista": "alisios",
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 8,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Lago de Izabal"
+          ]
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "motagua",
+            "polochic"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "estanzuela",
+            "morazan",
+            "guatemala",
+            "zacapa",
+            "guastatoya",
+            "chiquimula",
+            "jalapa"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "alisios",
+          "tipo": "sombralluvia",
+          "entrada": [
+            -88.45,
+            15.98
+          ],
+          "rumbo_grados": 45,
+          "cresta_1": [
+            [
+              -90.85,
+              15.06
+            ],
+            [
+              -90.7,
+              15.05
+            ],
+            [
+              -90.55,
+              15.02
+            ],
+            [
+              -90.4,
+              14.99
+            ],
+            [
+              -90.25,
+              15.01
+            ]
+          ],
+          "cresta_2": [
+            [
+              -90.12,
+              15.04
+            ],
+            [
+              -90.0,
+              15.07
+            ],
+            [
+              -89.85,
+              15.16
+            ],
+            [
+              -89.7,
+              15.135
+            ],
+            [
+              -89.55,
+              15.17
+            ],
+            [
+              -89.4,
+              15.19
+            ],
+            [
+              -89.27,
+              15.26
+            ]
+          ],
+          "cresta_3": [
+            [
+              -88.97,
+              15.47
+            ],
+            [
+              -88.88,
+              15.55
+            ],
+            [
+              -88.8,
+              15.64
+            ],
+            [
+              -88.7,
+              15.67
+            ]
+          ],
+          "nombres": [
+            "Sierra de Chuacús",
+            "Sierra de las Minas",
+            "Montañas del Mico"
+          ],
+          "valle": [
+            [
+              -90.15,
+              14.89
+            ],
+            [
+              -89.95,
+              14.89
+            ],
+            [
+              -89.75,
+              14.92
+            ],
+            [
+              -89.6,
+              14.95
+            ],
+            [
+              -89.5,
+              14.98
+            ],
+            [
+              -89.4,
+              15.05
+            ],
+            [
+              -89.36,
+              15.11
+            ],
+            [
+              -89.45,
+              15.1
+            ],
+            [
+              -89.55,
+              15.05
+            ],
+            [
+              -89.65,
+              15.03
+            ],
+            [
+              -89.78,
+              14.98
+            ],
+            [
+              -89.95,
+              14.95
+            ],
+            [
+              -90.15,
+              14.94
+            ]
+          ],
+          "ancho_km": 160,
+          "densidad": 0.6,
+          "nubes": 0.85,
+          "lluvia": 0.7,
+          "tono_valle": "pardo",
+          "estado_inicial": "vacio",
+          "semilla": 3
+        }
+      ],
+      "protagonista": "alisios"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "bloque",
+          "tipo": "cortesombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "alto_cumbre": 0.75,
+          "bosque": 0.8,
+          "casas_valle": 0,
+          "rio": true,
+          "lluvia": 0,
+          "nubes": false,
+          "aire": false,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "bloque",
+      "escena": {
+        "que_pasa": "El aire húmedo que viene del mar sube por la ladera de una sierra, se enfría y suelta la lluvia de ese lado; cruza la cumbre, baja por el otro lado, se calienta y llega seco al valle: la sombra de lluvia.",
+        "quien": "nadie",
+        "con_que": "aire, nubes, lluvia y el relieve: una ladera húmeda con bosque y una ladera seca con monte bajo y un valle pardo",
+        "se_mueve": "paquetes de aire que suben azules por la ladera, la nube que se forma sobre la cumbre, la lluvia que cae solo de ese lado, el aire que baja naranja y el valle que se queda sin nube",
+        "sostiene": [
+          {
+            "que": "ladera de barlovento con bosque verde y nubes, donde cae la lluvia",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "las alturas con bosque; la condensación alimenta los ríos",
+            "hecho": "visual-corte-h02"
+          },
+          {
+            "que": "el aire azul sube por la ladera, se enfría y suelta lluvia, en orden",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "el aire naranja baja por sotavento, se calienta y no llueve",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "valle seco pardo con monte bajo genérico, sin especies",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "sin personas, máquinas ni vehículos: solo aire, nubes, lluvia y relieve",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "de día, sin mes ni estación",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "el aire húmedo que sube, se enfría y suelta la lluvia",
+            "hecho": "mecanismo-h04"
+          },
+          {
+            "que": "el aire que baja, se calienta y guarda su poca humedad",
+            "hecho": "mecanismo-h05"
+          },
+          {
+            "que": "la forma de la montaña y el río del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo: el bloque es genérico, sin nombres reales ni medidas; el mapa ya mostró el lugar."
+      },
+      "suelo": "liso",
+      "semilla": 7,
+      "tamano_m": 4000
+    },
+    "milpa": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "parcela",
+          "tipo": "milpaseca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "surcos": 16,
+          "personas": 3,
+          "verdor_inicial": 0.9,
+          "rancho": true,
+          "tonel": true,
+          "semilla": 1,
+          "verdor_final": 0.15,
+          "marchita_s": 1.5,
+          "marchita_dur": 10
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4
+        }
+      ],
+      "protagonista": "parcela",
+      "escena": {
+        "que_pasa": "En la canícula (de mediados de julio a agosto) la lluvia se corta sobre una parcela de un valle seco del oriente; con El Niño llueve menos y, si se alarga, la milpa se marchita y se pierde.",
+        "quien": "agricultores: tres que no labran, solo revisan las matas y miran el cielo",
+        "con_que": "la parcela de maíz y frijol; un rancho y un tonel genéricos, sin rótulo",
+        "se_mueve": "las matas que pasan de verde a amarillo y se doblan, el suelo que se agrieta (ilustrativo), la gente que revisa y nubes que pasan sin llover",
+        "sostiene": [
+          {
+            "que": "parcela de subsistencia con maíz y frijol y agricultores que la revisan",
+            "hecho": "visual-milpa-h01"
+          },
+          {
+            "que": "la milpa que se marchita y se pierde, sin cifra de matas",
+            "hecho": "visual-milpa-h03"
+          },
+          {
+            "que": "agricultores que no labran en la canícula, solo revisan y miran el cielo",
+            "hecho": "visual-milpa-h04"
+          },
+          {
+            "que": "la canícula de mediados de julio a agosto como agravante",
+            "hecho": "mecanismo-h07"
+          },
+          {
+            "que": "con El Niño, los valles de oriente reciben menos lluvia",
+            "hecho": "mecanismo-h10"
+          },
+          {
+            "que": "la sequía severa que se alarga y las pérdidas de cosecha",
+            "hecho": "mecanismo-h09"
+          },
+          {
+            "que": "el rancho, el tonel, la ropa y el suelo agrietado",
+            "generico": true
+          }
+        ]
+      },
+      "semilla": 5,
+      "tamano_m": 1600
+    }
+  },
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala hay un valle donde casi no llueve, junto a montañas empapadas. ¿Por qué tan seco, tan cerca? La humedad llega del Caribe con los vientos alisios del nordeste. Choca con una muralla: las sierras de Chuacús, de las Minas y del Mico. La de las Minas sube hasta 3,015 metros y corre 130 kilómetros. En sus alturas caen hasta 3,000 milímetros al año. Del otro lado, en el valle medio del Motagua, menos de {500:m}. El CONAP lo llama el valle más árido y seco de Centro América. Las estaciones, cada una con su periodo, lo miden: Estanzuela, 730 milímetros al año; Morazán, {820:m}; la capital, {1,275:m}. Ese valle está en el núcleo del Corredor Seco. La clave es el aire. Húmedo, sube por la ladera y se enfría. Frío, ya no carga tanta agua y la suelta como lluvia. Cruza la cumbre, baja, se calienta y guarda la poca humedad que le queda. Al valle llega seco: es la sombra de lluvia. Entre julio y agosto se suma la canícula; con El Niño, llueve aún menos. Si es severa, la sequía puede durar hasta 7 semanas y hay quien pierde más del 80 % de su cosecha. Las mismas montañas que se quedan con la lluvia le dejan al valle el aire seco.",
+  "hechos_voz": [
+    "lluvia-h09",
+    "mecanismo-h02",
+    "mecanismo-h03",
+    "mecanismo-h14",
+    "mecanismo-h04",
+    "mecanismo-h05",
+    "mecanismo-h07",
+    "mecanismo-h10"
+  ],
+  "palabra_clave": "Corredor Seco",
+  "promesa": "¿Por qué tan seco, tan cerca?",
+  "no_afirmar": [
+    "Que la Sierra de las Minas sola causa la sequedad: la barrera son las sierras de Chuacús, de las Minas y del Mico (Vargas Ulate).",
+    "Que la sombra de lluvia explica todo el Corredor Seco: explica su núcleo (Zacapa, El Progreso, Chiquimula, Jalapa).",
+    "Que la NASA habla de Guatemala: su explicación usa otro ejemplo; el mecanismo general se cuenta sin atribuirlo a NASA.",
+    "Que El Niño o la deforestación causan la sequedad: la canícula y El Niño solo agravan, al final.",
+    "Los 46 municipios del Corredor Seco (en disputa): no se dicen ni se dibujan.",
+    "Nada de la publicación INSIVUMEH 2018 (Izabal 3,230 mm, La Fragua, Cobán, Franja Transversal): no verificado.",
+    "No mezclar en una misma comparación cifras de periodos o fuentes distintas sin decirlo: el «menos de 500» (CONAP) va aparte de las estaciones (USAC, cada una con su periodo en pantalla).",
+    "No dibujar el contorno del Corredor Seco (no hay polígono verificado) ni la lluvia como mancha medida por ladera.",
+    "No dibujar una ruta exacta del viento ni un caudal: solo la dirección nordeste→suroeste de los alisios.",
+    "Lluvia de las partes altas de la Sierra de las Minas: CONAP da un rango de 700 a 3,000 mm; se dice «hasta 3,000», nunca «3,000» como promedio.",
+    "El bloque del corte es genérico: no es la Sierra de las Minas ni el valle del Motagua; sin nombres ni medidas.",
+    "Los colores azul y naranja del aire son convención de dibujo, no temperaturas medidas.",
+    "En la milpa: ni floración, ni calendario de siembra, ni cuántas matas se pierden; el suelo agrietado es ilustrativo."
+  ],
+  "caption": {
+    "tiktok": "Corredor Seco: por qué el valle del Motagua casi no recibe lluvia si está junto a sierras empapadas. La humedad del Caribe llega con los alisios, llueve en las alturas (hasta 3,000 mm al año, CONAP) y el aire baja seco: menos de 500 mm en el valle. Es la sombra de lluvia. #Guatemala #CorredorSeco #clima #Motagua",
+    "instagram": "Corredor Seco: el valle donde casi no llueve, junto a montañas empapadas.\n\nLa humedad entra del Caribe con los alisios del nordeste, sube por las sierras de Chuacús, de las Minas y del Mico y se vuelve lluvia en las alturas (hasta 3,000 mm al año). Del otro lado, el aire baja seco: el valle medio del Motagua recibe menos de 500 mm (CONAP). La canícula y El Niño solo agravan.\n\nFuentes: CONAP, USAC (datos de INSIVUMEH y MAGA), MAGA.\n\n#Guatemala #CorredorSeco #SierraDeLasMinas #clima #Zacapa",
+    "facebook": "¿Por qué el Corredor Seco es seco si está al lado de montañas donde llueve tanto? Las sierras de Chuacús, de las Minas y del Mico se quedan con la lluvia del Caribe (hasta 3,000 mm al año en las alturas) y al valle medio del Motagua el aire llega seco: menos de 500 mm (CONAP). En Estanzuela, 730 mm al año; en Morazán, 820; en la capital, 1,275 (USAC, cada estación con su periodo). Fuentes: CONAP, USAC, MAGA.",
+    "shorts": "Corredor Seco: por qué casi no llueve junto a sierras empapadas\nLa sombra de lluvia sobre el mapa de Guatemala: las sierras del norte se quedan con la lluvia del Caribe y el valle del Motagua recibe menos de 500 mm al año (CONAP). #Shorts #Guatemala #CorredorSeco"
+  },
+  "portada_t": "evento",
+  "id": "video3d-corredor-seco-sombra",
+  "slug": "corredor-seco-sombra",
+  "tema": "¿Por qué el Corredor Seco es seco si está al lado de zonas lluviosas?",
+  "fecha": "2026-11-19",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "motor": "three",
+  "duracion_s": 87.8,
+  "creditos_voz": 1235
+}

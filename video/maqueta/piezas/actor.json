@@ -107,7 +107,38 @@
   "pose": {
    "tipo": "texto",
    "requerido": false,
-   "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender; mira la ficha del objeto)"
+   "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir…; mira la ficha del objeto → poses)"
+  },
+  "pose_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo del video en que arranca la `pose` (su reloj corre desde ahí; antes, quieto en su pose de reposo): un volteo que vuelca justo con la frase"
+  },
+  "pose_param": {
+   "tipo": "mezcla",
+   "requerido": false,
+   "valores": [
+    "periodo",
+    "fase",
+    "mochila",
+    "mesa",
+    "alto",
+    "alcance",
+    "trecho",
+    "vara",
+    "tronco",
+    "papel",
+    "banco",
+    "taza",
+    "saco",
+    "pila",
+    "tazax"
+   ],
+   "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`"
   }
  },
  "escalas": [

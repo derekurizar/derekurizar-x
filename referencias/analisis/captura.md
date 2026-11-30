@@ -17,8 +17,18 @@ Formato común (lo normaliza `scripts/metricas.py importar`; los números pueden
  "publicaciones": [{"post_id": "…", "url": "…", "titulo": "…", "fecha_pub": "AAAA-MM-DDTHH:MM", "duracion_s": 172,
    "views": "37K", "likes": 675, "comments": 26, "shares": 127, "saves": 254, "follows": 35, "avg_s": 44.2,
    "completion": "10.5%", "viewed_pct": "70.1%", "views_3s": 96, "views_1m": 14, "distribucion": "+1.1",
-   "trafico": {"para_ti": "98.7%"}, "curva": [1, 0.85, 0.74]}]}
+   "trafico": {"para_ti": "81.4%", "buscar": "12.1%"}, "busquedas": [{"termino": "pollo campero", "pct": "38.2%"}],
+   "curva": [1, 0.85, 0.74]}]}
 ```
+
+Campos de los videos largos de YouTube (m221): `formato` (`short`|`largo`), `impresiones`, `ctr` (CTR de la
+miniatura), `curva_pct` (retención en puntos parejos de 0 a 100 % de la duración; `importar` la vuelve curva por
+segundo con `duracion_s`) y `capitulos` `[{"t": 141.2, "titulo": "La caída", "retencion": "61.5%"}]` (t en segundos,
+creciente, el primero en 0; `retencion` opcional). Las fuentes de `trafico` pueden ir con el nombre que muestra el
+Studio («Para ti», «Buscar», «Perfil personal», «Búsqueda de YouTube», «Videos sugeridos», «Feed de Shorts»…):
+`importar` las normaliza (`para_ti`, `buscar`, `perfil`, `busqueda_youtube`, `sugeridos`, `shorts`…) y **rechaza la
+captura** (exit 2) si trae una que no conoce (`metricas.FUENTES_TRAFICO`); «<1%» cuenta como 1 %. M17 revisa los
+rangos (ctr y tráfico en 0–1, tráfico que no pasa de 100 %, capítulos en orden y dentro de la duración).
 
 ## TikTok Studio (`https://www.tiktok.com/tiktokstudio/content?lang=es`)
 
@@ -59,12 +69,20 @@ async function grab(id){
      const avg=g(/promedio de visualización\n([^\n]+)/);
      res.avg_s=avg?(avg.includes(':')?(()=>{const q=avg.replace('s','').split(/[:hm]/).map(Number);return q.length==2?q[0]*60+q[1]:q[0];})():parseFloat(avg)):null;
      res.completion=g(/vídeo completo\n([\d.,]+%)/); res.follows=g(/Nuevos seguidores\n(\d+)/);
-     const pt=g(/Para ti\n([\d.<]+%)/); res.trafico=pt?{para_ti:pt.replace('<','')}:{}; } }catch(e){} }
+     res.trafico={}; for(const f of ['Para ti','Buscar','Perfil personal','Siguiendo','Sonido','Otros']){ const v=g(new RegExp(f+'\\n([\\d.,<]+%)')); if(v) res.trafico[f]=v; }
+     const ib=tx.indexOf('Términos de búsqueda'); res.busquedas=[];
+     if(ib>=0){ const L=tx.slice(ib).split('\n').slice(1,24); for(let i=0;i+1<L.length && res.busquedas.length<10;i++) if(/^[\d.,<]+%$/.test(L[i+1])){ res.busquedas.push({termino:L[i],pct:L[i+1]}); i++; } } } }catch(e){} }
  fr.remove(); return res; }
 window.__an={}; const DESDE='2026-10-19';   // ← el `desde` del comando
 const ids=Object.values(window.__lst).filter(x=>x.fecha_pub>=DESDE).map(x=>x.post_id);
 (async()=>{ for(const id of ids) window.__an[id]=await grab(id); window.__done=true; })(); 'started '+ids.length
 ```
+
+   **Tráfico de «Buscar»** (m221): la tarjeta «Fuentes de tráfico» de la analítica lista Para ti, Buscar, Perfil
+   personal, Siguiendo, Sonido y Otros; el fragmento las guarda todas con el nombre del Studio (`importar` las
+   normaliza). Cuando hubo búsquedas, debajo sale «Términos de búsqueda» (término y su %): van en `busquedas` (hasta 10).
+   Si el Studio cambia el rótulo o el orden, comprobar en el primer video con `d.body.innerText` y ajustar la expresión
+   aquí; un video sin búsquedas no trae la sección y `busquedas` queda vacío (no es una falla).
 
 3. **Volcar** (cuando `window.__done`): el textarea con
    `{plataforma:'tiktok', fecha, publicaciones: lista ⊕ analítica}`.
@@ -98,7 +116,57 @@ async function grab(id){ const fr=document.createElement('iframe'); fr.style.css
 (async()=>{ for(const x of window.__yl) window.__ya[x.post_id]=await grab(x.post_id); window.__ydone=true; })(); window.__yl.length
 ```
 
-Volcar: `publicaciones = __yl ⊕ __ya` en el textarea (como en TikTok), `plataforma: 'youtube'`.
+Volcar: `publicaciones = __yl ⊕ __ya` en el textarea (como en TikTok), `plataforma: 'youtube'`, con
+`formato: 'short'` en cada una.
+
+## YouTube Studio · videos largos (`https://studio.youtube.com/channel/<id>/videos/upload`)
+
+Los largos de `/youtube-long` (m221) están en la pestaña «Videos» (`/videos/upload`), no en «Shorts». Cada uno se lee en
+tres pestañas de su analítica (`/video/<id>/analytics/tab-<pestaña>/period-default`), en un iframe como los Shorts y sin
+`await` (≈ 10 s por video):
+
+| Pestaña | Lo que se lee | Campo |
+|---|---|---|
+| `tab-reach_viewers` (Alcance) | «Impresiones», «Porcentaje de clics de las impresiones» y la tarjeta «Fuentes de tráfico» | `impresiones`, `ctr`, `trafico` |
+| `tab-interest_viewers` (Participación) | «Duración media de las visualizaciones» y la gráfica «Retención de público» | `avg_s`, `curva_pct` |
+| `/video/<id>/edit` (Detalles) | las marcas de tiempo de la descripción («0:00 La pregunta») | `capitulos` |
+
+- **CTR de la miniatura**: es el de las impresiones en YouTube (no el de búsquedas externas); con < 1,000 impresiones el
+  Studio lo da pero no se compara (lo dice el reporte).
+- **Retención**: la gráfica de «Retención de público» está en el eje de la duración (0–100 %), no en segundos: se
+  guarda tal cual en `curva_pct` y `importar` la interpola a una curva por segundo con `duracion_s`. Se lee el atributo
+  `d` del trazo de la línea (`path` dentro del gráfico de retención) y se pasa de coordenadas a fracción con las marcas
+  del eje Y (0 % abajo, la marca de arriba); la retención relativa puede pasar de 100 % donde se repite (M17 admite
+  hasta 150 %). Comprobar el selector en la primera captura y fijarlo aquí.
+- **Capítulos**: las marcas de la descripción publicada (las mismas que `memoria/youtube.json → capitulos`); la
+  `retencion` de cada capítulo es opcional (si el Studio la muestra en «Momentos clave»): si falta, `metricas.py alinear`
+  la calcula sobre la curva al cortar por capítulos.
+
+```js
+window.__yv=[...document.querySelectorAll('ytcp-video-row')].map(r=>{const a=r.querySelector('a[href*="/video/"]'); const id=a.href.match(/video\/([^/]+)/)[1];
+ const t=r.innerText.split('\n').map(s=>s.trim()).filter(Boolean); const p=t[0].split(':').map(Number);
+ return {post_id:id,url:'https://youtube.com/watch?v='+id,titulo:t[1],formato:'largo',duracion_s:p.reduce((s,x)=>s*60+x,0)};});
+window.__yva={};
+async function pest(id,tab,listo){ const fr=document.createElement('iframe'); fr.style.cssText='width:1400px;height:2500px;position:fixed;left:-5000px;top:0';
+ fr.src=tab.startsWith('/')?tab:'/video/'+id+'/analytics/'+tab+'/period-default'; document.body.appendChild(fr); let out=null;
+ for(let t=0;t<30&&!out;t++){ await new Promise(r=>setTimeout(r,1000)); try{ out=listo(fr.contentDocument); }catch(e){} }
+ fr.remove(); return out||{}; }
+const g=(tx,re)=>{const m=tx.match(re); return m?m[1]:null;};
+(async()=>{ for(const x of window.__yv){ const id=x.post_id;
+  const al=await pest(id,'tab-reach_viewers',d=>{const tx=d.body.innerText; const ctr=g(tx,/clics de las impresiones\s*([\d,.]+\s*%)/); if(!ctr) return null;
+    const tr={}; for(const f of ['Búsqueda de YouTube','Videos sugeridos','Funciones de navegación','Fuentes externas','Feed de Shorts','Listas de reproducción','Páginas del canal','Acceso directo o desconocido','Otros']){const v=g(tx,new RegExp(f+'\\s*([\\d,.]+\\s*%)')); if(v) tr[f]=v.replace(',','.');}
+    return {impresiones:g(tx,/Impresiones\s*([\d.,]+\s*(?:mil|K)?)/),ctr:ctr.replace(',','.'),trafico:tr};});
+  const pa=await pest(id,'tab-interest_viewers',d=>{const tx=d.body.innerText; const a=tx.match(/Duración media de las visualizaciones\s*(\d+):(\d+)/); if(!a) return null;
+    return {avg_s:Number(a[1])*60+Number(a[2])};});   // curva_pct: del trazo de la gráfica (ver arriba)
+  const de=await pest(id,'/video/'+id+'/edit',d=>{const ta=d.querySelector('#description-textarea, [aria-label*="descripción" i]'); if(!ta) return null;
+    const caps=[...(ta.innerText||ta.value||'').matchAll(/^(?:(\d+):)?(\d+):(\d{2})\s+(.+)$/gm)].map(m=>({t:(Number(m[1]||0)*3600)+Number(m[2])*60+Number(m[3]),titulo:m[4].trim()}));
+    return {capitulos:caps};});
+  window.__yva[id]=Object.assign({},al,pa,de); } window.__yvdone=true; })(); window.__yv.length
+```
+
+Volcar como los Shorts (`publicaciones = __yv ⊕ __yva`, `plataforma: 'youtube'`): Shorts y largos pueden ir en la
+misma captura o en dos; `formato` los distingue y `vincular` casa un largo solo con un registro de `youtube.json` de su
+duración (± 12 s).
 
 ## Facebook (`https://www.facebook.com/professional_dashboard/content/content_library`)
 

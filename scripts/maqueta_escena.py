@@ -87,6 +87,18 @@ def cosas(M3, R, t):
                     "dx": dx, "dy": dy, "mueve": bool(mueve or fi.get("animado")), "gente": bool(fi.get("gente")), "nivel": fi.get("nivel") or "objeto",
                     "contiene": list(fi.get("contiene") or []), "animado": bool(fi.get("animado")), "dist": fi.get("distancia_m")})
 
+    def partes(lista, fi, base, desde=None):
+        # {clave, x, y (escena), l_m, a_m, h_m, dx, dy, nivel?, contiene?, gente?, desde?, hasta?} (cosas_pieza). m373: cada
+        # parte cuenta solo dentro de SU ventana [desde, hasta) (lo viejo que se hunde, lo nuevo que sube); sin ventana, siempre
+        # (o, si la publica un evento, desde que empieza)
+        for k in lista:
+            d0 = k.get("desde", desde)
+            if (d0 is not None and t < float(d0) - 1e-6) or (k.get("hasta") is not None and t >= float(k["hasta"]) - 1e-6):
+                continue
+            sub = dict(fi, tipo=k["clave"], nivel=k.get("nivel") or fi.get("nivel"), contiene=k.get("contiene") or [],
+                       gente=bool(k.get("gente")), animado=k.get("animado", False))
+            cosa(k["clave"], sub, k["x"], k["y"], k["l_m"] * um, k["a_m"] * um, k["h_m"] * um, k.get("dx", 1.0), k.get("dy", 0.0), base=base)
+
     for pz in R["piezas"]:
         tipo, fi = pz["tipo"], _ficha(M3, pz["tipo"], "pieza")
         if tipo == "actor":
@@ -116,11 +128,7 @@ def cosas(M3, R, t):
                 xs, ys = e[1::2], e[2::2]
                 cosa("edificios", fi, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(xs) - min(xs), max(ys) - min(ys), float(e[0]) * um)
         elif pz.get("_cosas"):       # una pieza que se arma sobre un trazo (bulevar1890, avenidareforma): sus partes con volumen
-            for k in pz["_cosas"]:   # {clave, x, y (escena), l_m, a_m, h_m, dx, dy, nivel?, contiene?, gente?} (cosas_pieza)
-                sub = dict(fi, tipo=k["clave"], nivel=k.get("nivel") or fi.get("nivel"), contiene=k.get("contiene") or [],
-                           gente=bool(k.get("gente")), animado=k.get("animado", False))
-                cosa(k["clave"], sub, k["x"], k["y"], k["l_m"] * um, k["a_m"] * um, k["h_m"] * um, k.get("dx", 1.0), k.get("dy", 0.0),
-                     base=bool(pz.get("relieve")))
+            partes(pz["_cosas"], fi, bool(pz.get("relieve")))
         elif pz.get("poligono"):     # una pieza sobre un polígono (el cafetal): su caja y la altura de su ficha
             xs, ys = pz["poligono"][0::2], pz["poligono"][1::2]
             if xs and isinstance(xs[0], (list, tuple)):
@@ -133,11 +141,17 @@ def cosas(M3, R, t):
             cosa(tipo, fi, pz["x"], pz["y"], l, a, h, math.cos(r), math.sin(r), base=bool(pz.get("relieve")))
         elif tipo in PLANAS:
             cosa(tipo, fi, 0.0, 0.0, 0.0, 0.0, 0.0)
+    # m373: un evento también puede publicar `_cosas` (lo que dibuja con volumen: la obra de transformar, los escombros de un
+    # terremoto), cada parte con su ventana; sin `desde`, cuenta desde que el evento empieza. Se miden como las de una pieza.
+    for e in R.get("eventos") or []:
+        if e.get("_cosas") and not e.get("ignorar"):
+            partes(e["_cosas"], dict(_ficha(M3, e["tipo"], "evento"), nivel=None), False, desde=e.get("t", 0.0))
     return out
 
 
 def cosas_pieza(clave, x, y, l_m, a_m, h_m, dx=1.0, dy=0.0, **extra):
-    """Una parte con volumen que publica una pieza en `_cosas` (la escribe su maqueta_tipos/<tipo>.py; la mide cosas())."""
+    """Una parte con volumen que publica una pieza (o un evento) en `_cosas` (la escribe su maqueta_tipos/<tipo>.py; la mide
+    cosas()). `desde`/`hasta` (s, en **extra) = su ventana: fuera de ella no cuenta (m373)."""
     return dict({"clave": clave, "x": round(x, 2), "y": round(y, 2), "l_m": round(l_m, 2), "a_m": round(a_m, 2), "h_m": round(h_m, 2),
                  "dx": round(dx, 4), "dy": round(dy, 4)}, **extra)
 

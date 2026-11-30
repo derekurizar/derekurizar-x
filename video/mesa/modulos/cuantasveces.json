@@ -1,0 +1,22 @@
+{
+ "id": "cuantasveces",
+ "clase": "cifra",
+ "descripcion": "Un área de borde punteado con su rótulo («Zona afectada · 780 km²») se llena, una por una y contando, con copias de una forma conocida; abajo, ×N en grande y qué es, con su medida.",
+ "cuando": "La voz da un tamaño que no se imagina (un área, una superficie) y lo cuenta en algo conocido: cuántos lagos de Atitlán, estadios o cuadras caben; el cociente y las dos medidas con respaldo.",
+ "parametros": {
+  "area_texto": {"tipo": "texto", "requerido": true, "descripcion": "El rótulo del área con su medida, ≤ 30 caracteres («Zona afectada · 780 km²»)."},
+  "forma": {"tipo": "texto", "requerido": true, "descripcion": "atitlan (silueta APROXIMADA del lago, un pictograma, no un mapa) · estadio (óvalo con su cancha) · cuadra (manzana con calles)."},
+  "veces": {"tipo": "numero", "requerido": true, "descripcion": "Cuántas copias caben, entero de 2 a 12: el cociente de las dos medidas, redondeado como lo dice la voz (con su cálculo en el respaldo)."},
+  "texto": {"tipo": "texto", "requerido": true, "descripcion": "Qué es cada copia, de 2 a 5 palabras («el lago de Atitlán»)."},
+  "sub": {"tipo": "texto", "requerido": false, "descripcion": "La medida de cada copia en chico, ≤ 30 caracteres («cada lago, unos 130 km²»)."},
+  "veces_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que empieza el conteo (las veces que cabe)."}
+ },
+ "ejemplo": {"datos": {"area_texto": "Zona afectada · 780 km²", "forma": "atitlan", "veces": 6, "texto": "el lago de Atitlán", "sub": "cada lago, unos 130 km²"}},
+ "ejemplos": [{"datos": {"area_texto": "Zona 1 · 1.2 km²", "forma": "estadio", "veces": 8, "texto": "el estadio Mateo Flores", "sub": "cada estadio, unos 0.15 km²"}}, {"datos": {"area_texto": "El basurero · 22 manzanas", "forma": "cuadra", "veces": 11, "texto": "una cuadra del centro", "sub": "cada cuadra, unos 10,000 m²"}}],
+ "tamano": [700, 620],
+ "fondo": "ninguno",
+ "sonido": "pulso",
+ "sonidos": [{"id": "tic", "en": "veces", "si_no": 0.6, "por": "veces", "reparte": 1.8, "paso_min": 0.16, "paso_max": 0.32, "max": 12}],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

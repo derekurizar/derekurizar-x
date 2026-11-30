@@ -1,0 +1,101 @@
+{
+ "tipo": "oscilar",
+ "clase": "evento",
+ "cuando": "edificiosperiodo por acciones: el peso hace crecer la flecha, sumar pisos la alarga, cada uno se mece a su ritmo, el suelo lo pone en resonancia",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "edificiosperiodo"
+   ],
+   "requerido": true,
+   "descripcion": "la edificiosperiodo que se mueve (sin vaiven_desde ni fuerza_desde propios: el vaivén y las flechas los pone este evento). Cámara de frente: azimut = rumbo + 90, elevación 8–18°, dist_m 150–190; de cerca: mira «<pieza>.bajo|medio|alto» (o «.base-…» para la flecha), dist_m 40–90"
+  },
+  "accion": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "peso",
+    "sumar",
+    "periodo",
+    "resonancia"
+   ],
+   "descripcion": "peso: las losas bajan como pesos en el acento (de la azotea a la planta baja) y en la base crece una flecha horizontal proporcional a los pisos; sumar: a UN edificio le caen `losas` pisos nuevos y su flecha se alarga; periodo: los tres se mecen en primer modo, el bajo rápido y el alto lento, con una marca en la azotea que destella en cada extremo; resonancia: el suelo vibra a trazos al ritmo de UN edificio, que crece hasta su vaivén máximo en el acento. Sin cifras en el 3D"
+  },
+  "edificio": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "bajo",
+    "medio",
+    "alto"
+   ],
+   "descripcion": "el edificio que actúa: obligatorio en sumar y resonancia (sin él, alto); en peso y periodo, sin él actúan los tres (peso: uno tras otro, bajo, medio, alto)"
+  },
+  "amplitud": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "periodo: cuánto se mece (fracción del vaivén máximo de la pieza; ilustrativo, sin cifra). Resonancia va siempre al máximo"
+  },
+  "losas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 3,
+   "descripcion": "sumar: cuántos pisos nuevos caen (uno tras otro en el 55 % de dur); la flecha crece un piso de largo por cada uno"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "si lo dibujado se queda al terminar dur (por defecto: sí en peso y sumar, las flechas y los pesos siguen; no en periodo y resonancia, que se calman en 1.5 s)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "edificiosperiodo"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "placas en el acento sobre cada losa, que bajan en cascada como pesos",
+  "una flecha horizontal en el acento al pie de cada edificio, de largo proporcional a sus pisos, que crece",
+  "pisos nuevos (losa en acento sobre seis columnas de concreto) que caen sobre la azotea de uno",
+  "una franja en el pretil de cada azotea que destella en cada extremo del vaivén",
+  "el canto de las losas del edificio en resonancia en el acento, piso por piso",
+  "trazos en la cara del corte (tres filas) y en la plaza que vibran al ritmo del edificio"
+ ],
+ "animado": "las placas bajan y se asientan; la flecha crece desde la punta; los pisos nuevos caen uno tras otro y la flecha se alarga con cada uno; el vaivén lo dibuja la pieza por su fase «vaiven» y lo agregado lo sigue piso por piso; las marcas destellan en cada extremo (rápido el bajo, lento el alto); en resonancia el suelo vibra adelantado un cuarto de vuelta y el vaivén crece de chico al máximo; periodo y resonancia se calman en 1.5 s al terminar (A1); todo función de t",
+ "gente": false,
+ "distancia_m": [
+  40,
+  190
+ ],
+ "caja_m": [
+  116,
+  31,
+  75
+ ],
+ "adelanto": {
+  "s": 1.2
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "oscilar",
+  "pieza": "torres",
+  "accion": "resonancia",
+  "edificio": "alto"
+ }
+}

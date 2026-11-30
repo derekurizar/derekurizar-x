@@ -1,0 +1,62 @@
+{
+ "tipo": "energizar",
+ "clase": "evento",
+ "cuando": "la energía que viaja por una línea o ruta: pulsos de luz corren entre dos de sus lugares, la dejan encendida y cada nodo destella",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "ruta",
+    "linea"
+   ],
+   "requerido": true,
+   "descripcion": "la pieza ruta o linea por la que corren los pulsos (siguen su trazo; sus lugares o vértices son los nodos que destellan)"
+  },
+  "desde": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "de dónde salen (id del set o de mundo.lugares, o [lon, lat]); se toma el punto más cercano de la pieza. Sin él, su primer punto"
+  },
+  "hasta": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "adónde llegan (se toma el punto más cercano de la pieza; puede ir contra el orden de la pieza). Sin él, su último punto"
+  },
+  "pulsos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos pulsos corren uno tras otro (el primero enciende la línea a su paso); es dibujo, no un dato: no se rotula"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el tramo y sus nodos quedan encendidos al terminar (respiran apenas); false: se apagan al terminar"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "animado": "una cabeza de luz sale de `desde` y recorre la pieza a velocidad constante encendiendo el tramo; los demás pulsos la siguen a intervalos iguales; cada nodo destella al paso de cada pulso y queda como brasa; al llegar la cabeza, el destino abre anillos y queda encendido",
+ "distancia_m": 300000,
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 4.0,
+  "tipo": "energizar",
+  "pieza": "ca1",
+  "desde": "quetzaltenango",
+  "hasta": "guatemala",
+  "pulsos": 3
+ }
+}

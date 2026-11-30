@@ -26,7 +26,9 @@ Pendiente en el motor: la pregunta P6 en el pago y las piezas `paso` (cronologí
 ## 1. Reglas (lo que no se negocia)
 
 1. **Dinamismo = piezas que entran.** Con cada oración cae una pieza que la voz nombra y se queda quieta. La cámara no se
-   mueve; nada se escala, desliza ni late para aparentar ritmo. Ningún gate mide píxeles ni movimiento.
+   mueve; nada se escala, desliza ni late para aparentar ritmo. Ningún gate mide píxeles ni movimiento. Lo que una pieza
+   hace AL ENTRAR (rodar, teclearse, revelarse, voltearse, un sello, un hilo, una luz) nace en una palabra de la voz y
+   termina quieto (§ 3c, usuario 2026-11-18). La única escala animada es la de la portada que baja a la mesa (§ 2).
 2. **El texto da tiempo de leerse (MV8).** Una pieza queda al frente al menos `0.5 s + 0.3 s × palabras que la voz no
    dice` (nunca menos de 1 s) antes de replegarse o barrerse. Lo que la voz dice mientras la pieza está en pantalla se oye
    a la vez que se ve y no cuenta; por eso la cita y el documento que la voz lee no tienen mínimo.
@@ -37,6 +39,11 @@ Pendiente en el motor: la pregunta P6 en el pago y las piezas `paso` (cronologí
    documento con la frase subrayada, lugar en el mapa. Una ficha de texto es el último recurso.
 5. **Personas y justicia.** La foto de alguien en un proceso solo va donde la voz lo nombra; nada de «culpable» sin
    sentencia firme; un alegato se atribuye («según la acusación»).
+   **Si se tiene su foto, se agrega** (usuario, 2026-11-17): toda persona con un retrato bajado (`retrato_de`, sin
+   `proceso`) entra al elenco aunque no sea personaje, y su ficha sale con su cara (`youtube.elenco_serie`); una foto de
+   proceso nunca es el retrato de una ficha. Si de esa persona solo hay un retrato pequeño (≥ 300 px de lado corto, por debajo de los
+   480 de H7), se baja con `historia.py foto … --retrato-de N --solo-ficha`: va solo en su ficha (≈ 210×250 px), nunca a
+   sangre ni como pieza `foto` (H7, YT16).
 6. Lo de siempre: colores por variables de la paleta, fuentes locales, sin red en el render (GSAP en
    `design/vendor/`), render con `--workers 1`.
 
@@ -51,8 +58,9 @@ Pendiente en el motor: la pregunta P6 en el pago y las piezas `paso` (cronologí
 | Subtítulos | y 1400 (1500 en el cierre), 60 px, trozos ≤ 26 caracteres; la palabra activa en caja de acento, las que faltan al 38 %; callan mientras la voz lee una cita en pantalla | y 1120 |
 | «Sígueme» a mitad (V25) | hacia el 50 %, 3.4 s, arriba a la derecha de la mesa (la mesa baja 104 px) | igual |
 | Cierre | pantalla 1: tres conclusiones (la última en acento); pantalla 2: frase final, «Sígueme en», logo y usuario de las cinco redes; el golpe de arriba anuncia la parte siguiente de una serie y, desde la parte 2, sale «Empieza por la Parte 1 · fijada en mi perfil» | redes en dos columnas |
-| Bucle | tras el cierre, el cuadro 0 del gancho vuelve 0.6 s con la barra en cero (TikTok repite el video) | igual |
-| Portada | `salida/portada.png`: el cuadro del gancho con su golpe de arriba, sin subtítulos ni barra | — |
+| Cuadro 0: la Portada A (m225, MV22; usuario, 2026-11-18) | con la foto del gancho (la del protagonista: escena 1 con `N.foto`), el cuadro 0 es esa foto a pantalla completa **en duotono** (gris con el acento), con el **número de la parte** en grande en una serie («01/05», y 860, 460 px), el **sello** que pida el plano (`"portada": {"sello", "sello_sub"}`, y 690) y su crédito abajo; el golpe de arriba, la barra y los subtítulos encima. **Del cuadro 0 a la mesa** (aprobado por el usuario): 0.62 s antes de que caiga la primera pieza con `dice`, la portada se apaga y la foto se encoge, gira y gana su borde de papel hasta su sitio en la mesa (su golpe `foto` sin `dice`), con el obturador; es la única escala animada. Trabajos desde el 2026-11-18 (`video_hf.SANGRE_DESDE`) o con `"portada"` en el plano; `"portada": false` la deja lisa | número y 548, 340 px; sello y 420 |
+| Bucle | tras el cierre, el cuadro 0 del gancho vuelve 0.6 s con la barra en cero (TikTok repite el video); con sangre, vuelve la foto a sangre | igual |
+| Portada | `salida/portada.png`: con la Portada A, ella misma (antes de bajar a la mesa); si no, el cuadro del gancho con su golpe de arriba, sin subtítulos ni barra | — |
 
 La barra va fija arriba del golpe (en las láminas iba debajo): si el golpe cambia de uno a dos renglones, la barra no
 salta.
@@ -67,7 +75,15 @@ palabra por palabra) · `lista` (un chip por `dice`, con `lazo`).
 - Letra: lectura ≥ 42 px, rótulos ≥ 28 px; créditos y fuentes en 22 px (no son lectura).
 - Una pieza con `w` usa ese ancho (p. ej. una foto chica junto a una nota).
 - Dos piezas chicas (≤ 470 px) caben lado a lado; una hoja a todo el ancho va sola en su renglón.
-- El rótulo de acto de una escena (`S.R`) abre su mesa como ficha: «Acto 2 de 3 · lugar», título y periodo.
+- **El rótulo de acto** de una escena (`S.R`) abre su mesa como **chip de acto** (tinta con filo café; título, y debajo
+  lugar · periodo), distinto de la ficha de institución. Nunca «Acto N de M». El plano lo controla por mesa:
+  `"rotulo": false` lo apaga, `"acto_dice": "<palabras de la voz>"` lo hace entrar con ellas, `"rotulo": true` lo deja
+  aunque repita algo (y al abrir la mesa). Sin eso, entra con la primera palabra de su título que dice la voz de la mesa,
+  o queda genérico al abrirla si no dice ninguna (m386, trabajos desde el 2026-11-20); el motor no lo pone si la mesa ya lo dice (el golpe de arriba o una pieza con sus mismas
+  palabras de peso) y le quita la fecha si una `fecha` de la mesa ya la muestra (m244, m283, m311, m321, m346).
+- **Documento con frase corta** (≤ 24 palabras subrayadas): la frase en grande con su marcador y, al lado, la miniatura
+  de la página real con sus renglones marcados (m179). `"vista": "pagina"` deja la página entera; `"vista": "frase"`
+  fuerza la frase.
 - Una mesa sin golpe de arriba propio conserva el de la mesa anterior.
 - **`red`: la jerarquía de personas.** Cartas por nivel (retrato, nombre corto, cargo), hilos entre ellas, quien acusa
   aparte y sin hilos, y el estado del caso si un hecho lo trae. Hilo sólido = hecho; **punteado = alegato**, con la etiqueta
@@ -89,7 +105,13 @@ palabra por palabra) · `lista` (un chip por `dice`, con `lazo`).
   acento al frente; § 5b).
 - **Tablero**: `explica`, `tarjeta`, `cuenta`, `hemiciclo`, `vias`, `deptos`, `ranking`, `mapa`, `escala`, `tiempo`,
   `lupa`, `cortina`, `adivina` se graban limpias con el motor propio (`video_hf.py tableros`) y van solas en su mesa. Si el plano
-  les pone golpes, el primero entra ≥ 1 s después del último paso y la animación le cede la mesa de un corte.
+  les pone golpes, el primero entra ≥ 1 s después del último paso y la animación le cede la mesa de un corte. Un hueco
+  (MV2) o un texto sin tiempo (MV8) dentro de un tablero sale marcado `[tablero EN: requiere retoque_guion]`: lo arregla
+  el guion, y el Workflow «plano» devuelve `plano_pendiente` con `requiere: "retoque_guion"` sin gastar reparaciones (m319).
+- **Una `tarjeta` como piezas** (m320): su clip se graba a escala de tarjeta y en el marco 950×1040 queda chico (barras-h
+  sobre todo). `"tablero": false` en su mesa la vuelve mesa de piezas: una `barra` con los valores de la tarjeta (con su
+  respaldo), más lo que la voz nombre. Solo vale en la `tarjeta` (`TABLERO_PIEZAS`).
+- **Sonidos** (catálogo fijo `design/sfx/`, 27): uno por tipo de pieza y por lo que hace al entrar (§ 3c).
 
 ## 3b. La maqueta
 
@@ -184,6 +206,73 @@ fps; una vez para los dos formatos verticales, otra para el 16:9). `MESA_RENDER=
 duración exactos sin llamar al motor (un doble nunca se reusa como render). `make video-fixture-maqueta` = la maqueta
 de /serie con una mesa de maqueta, de punta a punta.
 
+## 3c. La mesa con oficio (usuario, 2026-11-18)
+
+El usuario: «solo con hojas de papel y el mismo sonido llegando se hace monótono». Tras aprobar la propuesta «Mesa
+dinámica» (lienzo de Claude Design) pidió aplicarla toda. **Desde el 2026-11-20 vale también en el 16:9 de /youtube-long**
+(lo común en `scripts/mesa.py`; el tramo es el acto y la Portada A lleva el título del video: `referencias/flujo-youtube.md`).
+Lo que hace el motor solo (`scripts/mesa.py`, `video_hf.py` y `youtube_hf.py`):
+
+- **Un sonido por tipo de pieza** (`mesa.SONIDO`; catálogo fijo `design/sfx/`, 30 efectos; billetes, impresora y tictac desde el 2026-11-20 en rutadinero, ticket y reloj): foto → obturador, recorte y
+  documento → papel, ficha de persona → roce, fecha → teclas (+ campanilla), lugar → alfiler, cifra → impacto (o tic y
+  pulso si rueda), lista → teclas, red → cuerda en cada hilo, el escáner → escaner, la cita grabada → casete, la lupa → foco.
+- **Dos entradas iguales seguidas nunca** (`mesa.ENTRADAS`: cae, desliza, reparte, asienta; `video_hf.entrada_de`): cada
+  tipo tiene la suya (el recorte se reparte, la persona se desliza, la fecha y la cifra se asientan) y si coincide con la
+  de la pieza anterior pasa a la siguiente del ciclo. El plano la fuerza con `entrada` (casi nunca).
+- **Una superficie por tramo** (`video_hf.SUPERFICIE_ACTO`): tramo 1 noche, 2 corcho, 3 expediente, todas del tema (sin
+  colores fuera de la paleta); la mesa la cambia con `superficie`. Al cambiar de tramo (el chip de acto, salvo en la
+  primera mesa), **una carpeta** con su nombre en la pestaña barre la mesa en 0.9 s (sonido «carpeta»). Nunca el número.
+- **La cifra corta rueda como odómetro** (≤ 7 dígitos; `"cuenta": false` la deja quieta) y **la fecha simple se teclea**.
+- **El documento** (página o frase) pasa por **una luz de escáner** antes del marcador (`"escanea": false` la quita).
+- **El pin del mapa** cae con una onda.
+
+Lo que pide el plano (tabla en `referencias/roles/video-realizador.md` § «La mesa con oficio»): foto `revela` (polaroid)
+y `lupa`; persona `voltea`; `sello` (la atribución que se ve: «SEGÚN SU VIDEO»); recorte `escanea`; cita `tapa` y
+`grabada` (la onda que late mientras la voz lee: no es una toma); lista `cuenta` (contador); fecha calendario `desde` +
+`iso` (pasa hojas); `silencio` (la música calla 0.6 s antes de la revelación, efecto `_silencio` en `youtube.pista_final`,
+y entra un grave). Tipos nuevos: `regla` (años con cursor y odómetro), `hilo` y `luz` (no ocupan lugar: obran sobre
+piezas ya puestas, por su número en la mesa del plano o su foto, persona o texto; si la pieza ya se replegó, van a su
+compacta) y `modulo`. Gates: YT16/MV4 revisa las referencias del hilo y la luz, la regla, los datos del módulo y el
+calendario; un hilo o una luz no cuentan entre las ≤ 6 piezas de la mesa ni en el archivo real.
+
+### 3b · Piezas para explicar (usuario, 2026-11-18)
+
+Tras la segunda tanda del lienzo («cosas que ayuden a explicar algo»), el usuario pidió agregarlas todas. En el motor
+(`mesa.py`, `video_hf.py`): la cifra con `cada100` (cien figuras), `puntos` (la cifra en 10–2,000 unidades que se ven) y
+`equivale` (la tarjeta «es como…»); el término con `sigla` (cada letra se vuelve su palabra) y `tacha` (la idea
+equivocada tachada y la que es, escrita a mano); y los tipos `etapas` (en qué va un proceso: la etapa de hoy la dice la voz
+o un hecho; `mesa.PROCESO_PENAL` por defecto), `cambio` (lo quitado tachado y lo nuevo tecleado, `despues` literal de la nota
+leída) y `trayectoria` (los cargos de alguien con sus años, con su retrato). En la biblioteca de módulos (los escribió el
+`mesa-constructor`): `rutadinero`, `ticket`, `linea`, `medidor`, `flujo`, `versiones`, `reloj` y `cuantasveces`. Pruebas:
+`scripts/pruebas/mesa_explica.py`.
+
+### 3c · Miniaturas 3D (usuario, 2026-11-18)
+
+«Agrega lo de 3D para los videos que no son 3D, que tenga una librería pero que si puede hacer una nueva tenga la
+libertad». Una **miniatura** es un módulo de la mesa con `"motor": "three"`: una pieza 3D low poly (300–600 px) entre los
+papeles, dibujada por `video/mesa/miniatura.js` (`MESA_3D`): lienzo WebGL transparente, cámara isométrica fija, la luz y
+sus sombras, y un giro único ≤ 15° al entrar (la excepción de cámara de la maqueta, dentro de su marco); después, quieta.
+Todo es función pura del segundo de la mesa (un proxy en su timeline). three.js sale de `design/vendor/three-0.187.0/` y
+`video_hf.py proyecto` lo copia solo si el video usa una miniatura (`tres_js`). Colores por variables: los de la mesa y
+la paleta `--mini-*` (`video_hf.MINI`). ≤ 2 por video (`mesa.MINIATURAS_MAX`, YT16). La biblioteca vive en el mismo
+catálogo de módulos (`mesa_modulo.py catalogo`, clase `miniatura`) y el `mesa-constructor` puede hacer una nueva con su
+brief (`mesa_modulo.py nuevo <id> --clase miniatura`; la hoja de `check` espera a three.js). Diferencia con el bloque
+`maqueta` (§ 3b): aquella ocupa una mesa entera (mundo o mapa, cámara propia); la miniatura es una pieza más.
+
+### El constructor de la mesa (`mesa-constructor`)
+
+Usuario, 2026-11-18: «como en video 3d que pueden armar nuevos objetos dependiendo del video… los agentes tienen la
+libertad de crear nuevas animaciones o cifras u objetos o charts o lo que sea». Cuando una oración pide algo que ninguna
+pieza ni opción cuenta, el realizador deja un brief `{"motor": "mesa", tipo_sugerido, clase, que_se_ve, datos, frase}`
+(≤ 2 por video, entre mesa y maqueta) y el Workflow `plano` lo pasa al `mesa-constructor`
+(`.claude/agents/mesa-constructor.md`, guía `referencias/roles/mesa-constructor.md`). El módulo vive en
+`video/mesa/modulos/<id>.js` + su ficha `.json`: una función `MESA_MODULOS["<id>"](el, datos, A)` que arma su DOM y sus
+tweens en el timeline de la mesa (`A.tl`, pausado: seek puro), con colores solo por `var(--…)` y sus `*_dice` como
+tiempos de la voz. `scripts/mesa_modulo.py`: `catalogo`, `nuevo`, `check` (ficha, lint, `node --check`, pureza y la hoja
+en `sesiones/_modulos_mesa/<id>/hoja.png`), `registrar` (el único escritor de `video/mesa/modulos/catalogo.json`) y
+`--check` (K5 en `validate.py`: el catálogo coincide con sus archivos). El plano lo usa con `{"tipo": "modulo", "modulo":
+<id>, "datos": {...}, "dice": …}`; el motor carga su JS una vez por mesa. Semilla: `disco`.
+
 ## 4. El plano
 
 `TRABAJO/plano.json`, el mismo esquema del 16:9, sin `x` ni `y` (el motor coloca por regla):
@@ -197,7 +286,8 @@ de /serie con una mesa de maqueta, de punta a punta.
 
 - Las escenas se nombran `eN`. El cierre no va en el plano (lo arma el motor).
 - Los golpes sin `dice` al inicio de la primera mesa ya están puestos en el cuadro 0 (el gancho: la foto del
-  protagonista y su nombre).
+  protagonista y su nombre). Con la foto del gancho, esa foto va **primera** (m225, MV22): el motor abre el cuadro 0 con
+  ella a sangre y la mesa aparece de un corte cuando cae la primera pieza con `dice` (que llega ≥ 1 s después).
 - Escribir para el vertical: **una pieza por oración, texto corto** (lo que la voz ya dice no hace falta repetirlo en
   la ficha), mesas de una escena o dos.
 
@@ -205,7 +295,7 @@ de /serie con una mesa de maqueta, de punta a punta.
 
 | Gate | Pide |
 |---|---|
-| MV1 | cada cifra o año que la voz dice se ve cuando se dice |
+| MV1 | cada cifra o año que la voz dice se ve cuando se dice: la pieza que lo muestra sigue al frente o compacta en ese momento (m233; el chip de acto se va en el primer repliegue) |
 | MV2 | cada oración trae una pieza, una marca o un paso; ningún hueco de más de 4 s |
 | MV3 | una foto, una sola vez |
 | MV4 | respaldo por tipo (ficha y crédito de la foto, nota leída del recorte, página del documento…); foto de un proceso judicial solo donde la voz nombra a alguien |
@@ -221,6 +311,12 @@ de /serie con una mesa de maqueta, de punta a punta.
 | MV14 | el cuadro 0 abre con ≥ 2 piezas ya puestas (el gancho no lleva maqueta) |
 | MV15–MV19 | la maqueta 3D de una mesa: forma, concordancia con la voz, un solo estilo, carga y los gates del motor (§ 3b) |
 | MV20 | ninguna pieza escribe un nombre que la verificación descartó (`historia.nombres_vetados`; solo con `historia.json`); el pie de una foto de Commons u oficial que repite lo que muestra no cuenta (2026-11-16, Pinulito) |
+| MV22 | el cuadro 0 a sangre (m225, trabajos desde el 2026-11-18): con la foto del gancho (escena 1 con `N.foto`: /historia, /serie y el gancho con foto de /video), la primera mesa es de piezas, abre con el golpe `foto` de esa foto sin `dice` y la primera pieza con `dice` cae ≥ 1 s después (`SANGRE_MIN_S`); si no, falla. Aviso si la foto donde aterriza la portada se repliega < 1.2 s tras el corte (`PORTADA_ATERRIZA_S`, m390). /explica, /sabias y /congreso abren con texto cinético o su tablero: sin foto del gancho, no corre |
+| MV24 | la `luz` vuelve a una pieza, no tapa un hueco: aviso con más de 2 por video (`LUCES_MAX`) o dos seguidas sobre la misma pieza (m389) |
+| MV25 | un recorte fechado > 2 años después del año que dice la voz de su escena (o de su mesa) se lee como contradicción: aviso; se prefiere la nota del año del hecho (m388) |
+| MV26 | una escena `cita` con audio de archivo real (`historia.py cita-audio`, `grabada` en escenas.json) lleva su pieza `cita` con `grabada` (la tarjeta con la onda y el crédito): falla (m421) |
+| MV23 | lo que una pieza hace con la voz (encender, sumar a la lista, sellar, voltear, cada `_dice` de un módulo) pasa ≥ 1 s antes de que se repliegue (`mesa.REMATE_S`); y el motor no empieza a revelar una foto ni a marcar un texto que no alcanza a terminar (`ventana_anim`: se acelera o no se hace). Usuario, 2026-11-18 |
+| MV21 | el chip de acto no adelanta: falla si nombra algo (un trozo de su título con una palabra de peso, o un nombre propio) que la voz de su mesa dice por primera vez > 4 s después de que entra; aviso si eso pasa en otra mesa o si repite palabras del golpe de arriba. Arreglo: `acto_dice` o `"rotulo": false` (2026-11-17) |
 
 MV1–MV7 son YT13–YT19 del núcleo con las constantes del vertical (`REGLAS`), y MV15–MV19 son YT20–YT24. `hyperframes check` añade sus propios
 avisos (texto bajo 28 px, texto sin tiempo de lectura, tramos sin cambio): se leen en `video_hf.py revisar`.
@@ -255,9 +351,10 @@ La regla Noche («acento = una sola cosa»; `referencias/diseno/sistema.md`) en 
   anterior); quitar el `resalta`, el `lazo` o el `acento` que sobra; o llevarla a otra mesa.
 - El borrador ya lo trae resuelto donde lo causa él: en el gancho de texto cinético, la nota que acompaña a la `cifra` o a
   la `barra` va en crema, y la línea bajo un golpe, también.
-- Solo vertical. En el 16:9 (`youtube_hf.py`) las piezas se colocan a mano y el gate no existe (no hay código YT libre:
-  YT12 está retirado y no se reusa); `mesa.en_acento` y `mesa.acentos_a_la_vez` están en el núcleo para cuando lo tenga, y
-  su hoja de estilos aún no dibuja `crema`.
+- **En el 16:9 es YT25** (m237, 2026-11-18): los mismos dos niveles (`youtube_hf.revisar_acento` sobre
+  `mesa.acentos_a_la_vez` y `mesa.acento_compite`); allí una pieza deja el frente cuando la atenúa el velo (tres piezas
+  nuevas encima, `Mesa.cerrar`) o se barre la mesa, y su hoja de estilos dibuja `crema` en la `cifra` y la nota. MV13
+  sigue en dos niveles (decisión del usuario, m237).
 
 ## 6. Cómo se produce
 
@@ -268,7 +365,7 @@ Los comandos son los de siempre; con `realizacion: mesa` despachan a la mesa (`V
 Workflow «plano» {trabajo: T}         video-realizador escribe T/plano.json desde `<flujo>.py plano T --digesto` (tras la voz);
                                       luego el juez del plano (historia-oyente, modo plano) lee plano.md con ojos frescos y lo que
                                       bloquea vuelve al realizador una vez (T/juez_plano.json; `sin_juez: true` lo salta)
-<flujo>.py plano T --check --hoja     gates MV1–MV14 y la hoja de golpes (plano.md)
+<flujo>.py plano T --check --hoja     gates MV1–MV26 y la hoja de golpes (plano.md)
 <flujo>.py grabar T [--formato 4:5]   plano --check → tableros limpios y maquetas 3D → proyecto → hyperframes check → render (un proceso)
 <flujo>.py montar T [--formato 4:5]   una mezcla para los dos formatos (−14 LUFS), .srt, caption.md y portada.png
 <flujo>.py revisar T [--formato 4:5]  hoja de contacto del video final (revision/contacto[_4x5].png)

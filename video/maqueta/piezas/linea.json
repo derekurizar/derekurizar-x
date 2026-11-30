@@ -1,0 +1,94 @@
+{
+ "tipo": "linea",
+ "clase": "pieza",
+ "cuando": "una línea por sus puntos (un tramo de frontera, un límite, una recta) que un `trazar` dibuja con la voz; sin semántica de falla",
+ "parametros": {
+  "puntos": {
+   "tipo": "puntos",
+   "requerido": true,
+   "min": 2,
+   "descripcion": "los puntos de la línea, en orden: [lon, lat] (país y ciudad) o [x, y] en metros (esquema)"
+  },
+  "color": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "frontera",
+   "valores": [
+    "frontera",
+    "ruta",
+    "secundario",
+    "linea",
+    "acento"
+   ],
+   "descripcion": "su color, del estilo (acento solo si es la protagonista)"
+  },
+  "ancho_px": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    12
+   ],
+   "defecto": 2.4,
+   "descripcion": "medio ancho de la línea en píxeles (engorda un poco al acercarse)"
+  },
+  "raya_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    50000
+   ],
+   "defecto": 0,
+   "descripcion": "a rayas, con este periodo en metros (0 = continua; en un país, miles de metros)"
+  },
+  "lev_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    5000
+   ],
+   "defecto": 0,
+   "descripcion": "metros de más sobre el suelo (la línea ya va apenas encima del suelo que se ve)"
+  },
+  "brillo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "un halo alrededor de la línea (de noche suma luz)"
+  }
+ },
+ "escalas": [
+  "pais",
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three",
+  "blender"
+ ],
+ "ejemplo": {
+  "id": "tramo",
+  "tipo": "linea",
+  "puntos": [
+   [
+    -92.2,
+    14.55
+   ],
+   [
+    -91.75,
+    15.2
+   ],
+   [
+    -91.2,
+    15.9
+   ]
+  ],
+  "color": "frontera"
+ },
+ "nivel": "fondo",
+ "contiene": [],
+ "animado": false,
+ "gente": false
+}

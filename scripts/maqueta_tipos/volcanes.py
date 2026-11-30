@@ -84,7 +84,13 @@ def resolver(p, X, que):
             h = max([v for v in (forma(c, x, y, crater, liso) for c in cs) if v is not None] or [-1e9])
             return max(0.0, h - suelo(x, y))
         alturas.append(RL.malla([x0, y0, x1, y1], nx, ny, sube))
-    return {"cumbres": cumbres, "crater": crater, "nombres": nombres, "_alturas": alturas, "_lugares": lugares}
+    r = {"cumbres": cumbres, "crater": crater, "nombres": nombres, "_alturas": alturas, "_lugares": lugares}
+    # m296: lo que el módulo lee de la pieza (con reglas, la base solo trae id y tipo): sin esto `tono`, `forma`, `reposo`
+    # y `encendido` no llegaban al motor y el cono salía siempre en abanico, sin cima en reposo ni encendido de a uno
+    for k in ("tono", "forma", "reposo", "encendido"):
+        if p.get(k) is not None:
+            r[k] = p[k]
+    return r
 
 
 def macizos(cumbres):

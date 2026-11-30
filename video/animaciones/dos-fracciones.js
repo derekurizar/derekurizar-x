@@ -122,6 +122,7 @@ ANIM.registrar('dos-fracciones', {
         'overflow:hidden;text-overflow:ellipsis;min-width:0;transform-origin:0 50%';
       tx.textContent = txt;
       fila.appendChild(marca); fila.appendChild(tx);
+      fila.setAttribute('data-paso', i);   // A2 (m103)
       lienzo.appendChild(fila);
       return { fila, marca, tx };
     });
@@ -130,26 +131,25 @@ ANIM.registrar('dos-fracciones', {
   seek(t, T) {
     const { clamp, eo } = this.V, c = this.c, ps = T.pasos, n = ps.length;
     const st = (i) => ps[Math.min(i, n - 1)].start;
-    const du = (i) => (i + 1 < n ? ps[i + 1].start : T.fin) - st(i);
-    const en = (i, fr) => st(i) + Math.min(2.4, Math.max(0, fr * du(i)));
+    // m102 (A1, cámara quieta 2026-11-07): cada cosa entra con su paso y termina ≤ 1.5 s después; entre pasos nada se
+    // mueve (sin respiración, sin superficie viva, sin guía que late) y nada se insinúa antes de la voz (A2)
     let F;
-    if (n === 2) F = { pts: st(0), dL: en(0, 0.45), dR: en(0, 0.45), mL: st(1), mR: st(1) + 0.7 };
-    else if (n === 3) F = { pts: st(0), dL: st(1), dR: st(1) + 0.5, mL: st(2), mR: st(2) + 0.7 };
-    else if (n === 4) F = { pts: st(0), dL: st(1), dR: st(1) + 0.5, mL: st(2), mR: st(3) };
+    if (n === 2) F = { pts: st(0), dL: st(0) + 0.3, dR: st(0) + 0.5, mL: st(1), mR: st(1) + 0.4 };
+    else if (n === 3) F = { pts: st(0), dL: st(1), dR: st(1) + 0.3, mL: st(2), mR: st(2) + 0.4 };
+    else if (n === 4) F = { pts: st(0), dL: st(1), dR: st(1) + 0.3, mL: st(2), mR: st(3) };
     else F = { pts: st(0), dL: st(1), dR: st(2), mL: st(3), mR: st(4) };
-    F.cmp = n === 6 ? Math.max(st(5), F.mR + 1.2) : F.mR + 1.5;
-    const insinua = 0.14 * eo((t - T.ini) / 0.5);
+    F.cmp = n === 6 ? Math.max(st(5), F.mR + 0.7) : F.mR + 0.7;
+    const insinua = 0;
     const acPts = 1 - eo((t - F.dL) / 0.6); // los puntos llevan el acento mientras la voz los nombra
     const colPts = `color-mix(in srgb, var(--acento) ${Math.round(100 * acPts)}%, var(--ink))`;
 
     this.lados.forEach((L, s) => {
       const tD = s === 0 ? F.dL : F.dR, tM = s === 0 ? F.mL : F.mR;
-      // puntos: entran escalonados, respiran; los de la derecha se hinchan cuando sube su medidor
+      // puntos: entran escalonados; los de la derecha se hinchan cuando sube su medidor
       const pesa = s === 1 ? eo((t - F.mR) / 0.6) : 0;
       L.puntos.forEach((p) => {
-        const entra = eo((t - F.pts - s * 0.35 - (p.i / L.puntos.length) * 0.6) / 0.4);
-        const resp = 1 + 0.05 * Math.sin(t * 2.2 + p.i * 0.9 + s);
-        const esc = (0.7 + 0.3 * entra) * resp * (1 + 0.38 * pesa);
+        const entra = eo(clamp((t - F.pts - s * 0.35 - (p.i / L.puntos.length) * 0.6) / 0.4));
+        const esc = (0.7 + 0.3 * entra) * (1 + 0.38 * pesa);
         p.e.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${esc.toFixed(4)})`);
         p.e.setAttribute('fill', colPts);
         p.e.style.opacity = Math.max(insinua, entra).toFixed(3);
@@ -163,26 +163,24 @@ ANIM.registrar('dos-fracciones', {
       // figuras: la franja se desenrolla hacia abajo, fila por fila
       const atenua = 0.42 * eo((t - F.mL) / 0.6);
       L.figs.forEach((f) => {
-        const entra = eo((t - tD - f.fila * 0.2 - (f.i % 4) * 0.04) / 0.4);
-        const resp = 1 + 0.03 * Math.sin(t * 1.7 + f.i * 0.61);
-        const esc = (0.8 + 0.2 * entra) * resp;
+        const entra = eo(clamp((t - tD - f.fila * 0.08 - (f.i % 4) * 0.03) / 0.4));
+        const esc = 0.8 + 0.2 * entra;
         const dy = (1 - entra) * -0.3 * c;
         f.g.setAttribute('transform', `translate(${f.x.toFixed(1)} ${(f.y + dy).toFixed(1)}) scale(${esc.toFixed(4)})`);
         f.g.style.opacity = Math.max(insinua * 0.8, entra * (1 - atenua)).toFixed(3);
       });
       // medidor
-      const m = L.med, sube = eo((t - tM) / 1.5);
-      let nivel = (L.prop / this.ESCALA) * sube;
-      nivel += 0.006 * Math.sin(t * 2.4 + s * 1.3) * sube; // superficie viva
+      const m = L.med, sube = eo(clamp((t - tM) / 0.7));
+      const nivel = (L.prop / this.ESCALA) * sube;
       const y = m.bot - 7 - (m.h - 14) * clamp(nivel);
       L.lleno.setAttribute('y', y.toFixed(1));
       L.lleno.setAttribute('height', Math.max(0, m.bot - 7 - y).toFixed(1));
       L.lleno.style.opacity = sube > 0.001 ? '1' : '0';
     });
 
-    // guía punteada: aparece cuando ya subieron los dos y late despacio
-    const g = eo((t - F.cmp) / 0.5);
-    this.guia.style.opacity = (g * (0.75 + 0.25 * Math.sin((t - F.cmp) * 2.6))).toFixed(3);
+    // guía punteada: se tiende cuando ya subieron los dos y se queda
+    const g = eo(clamp((t - F.cmp) / 0.4));
+    this.guia.style.opacity = g.toFixed(3);
     const Li = this.lados[0], Ri = this.lados[1];
     const xa = Li.med.x + this.mw + 6, xb = Ri.med.x + this.mw + 12;
     this.guia.setAttribute('x2', (xa + (xb - xa) * g).toFixed(1));
@@ -191,9 +189,9 @@ ANIM.registrar('dos-fracciones', {
     let activo = -1;
     ps.forEach((p, i) => { if (t >= p.start) activo = i; });
     this.rotulos.forEach((ro, i) => {
-      const entra = eo((t - ps[i].start) / 0.45), fant = 0.28 * eo((t - T.ini) / 0.5);
+      const entra = eo(clamp((t - ps[i].start) / 0.45));
       const on = i === activo;
-      ro.fila.style.opacity = Math.max(fant, entra * (on ? 1 : 0.5)).toFixed(3);
+      ro.fila.style.opacity = (entra * (on ? 1 : 0.5)).toFixed(3);
       ro.tx.style.fontWeight = on ? '800' : '600';
       ro.tx.style.transform = `translateX(${((1 - entra) * -24).toFixed(1)}px)`;
       ro.marca.style.background = on ? 'var(--ink)' : 'color-mix(in srgb, var(--ink) 35%, transparent)';

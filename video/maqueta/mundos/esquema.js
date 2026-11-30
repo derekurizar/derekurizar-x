@@ -17,21 +17,31 @@
       // el suelo: una placa algo mayor que la caja (su orilla se funde con el plano exterior) y los suelos de la receta encima
       const acc = malla.nueva();
       malla.poligono(acc, [x0 - mg, y0 - mg, x1 + mg, y0 - mg, x1 + mg, y1 + mg, x0 - mg, y1 + mg], 0, tonos.suelo);
-      const suelos = ctx.M.mundo.suelos || [];
+      // m298: mundo.suelo «liso» (CFG.suelo): una mesa lisa, sin textura, sin los suelos de la receta ni horizonte (un
+      // diagrama: la pieza pone lo suyo encima, sin dibujar su propio disco)
+      const LISO = ctx.CFG.suelo === "liso";
+      const suelos = LISO ? [] : ctx.M.mundo.suelos || [];
       suelos.forEach((s, k) => malla.poligono(acc, s.puntos.flat(), 0.04 + 0.002 * k, tonos[s.clase] || tonos.pavimento));
-      const mat = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cExterior: { value: lin(COL.exterior) }, uCaja: { value: new THREE.Vector4(x0, x1, -y1, -y0) }, uBorde: { value: 0.1 * (x1 - x0) } },
+      // m405: el RECORTE DE SUELO de una pieza (`_recorte` con `suelo: true`): ahí no se ven los suelos de la receta (las
+      // parcelas de `campo`, el pavimento): se pinta encima el suelo liso, y la pieza pone su piso a ras (sin subirlo)
+      if (suelos.length) for (const z of ctx.recortes || []) {
+        if (!z.suelo) continue;
+        const pol = z.poligono || Array.from({ length: 48 }, (_, j) => [z.x + z.r * Math.cos(j / 48 * 2 * Math.PI), z.y + z.r * Math.sin(j / 48 * 2 * Math.PI)]).flat();
+        malla.poligono(acc, pol, 0.042 + 0.002 * suelos.length, tonos.suelo);
+      }
+      const mat = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cExterior: { value: lin(COL.exterior) }, uCaja: { value: new THREE.Vector4(x0, x1, -y1, -y0) }, uBorde: { value: 0.1 * (x1 - x0) }, uLiso: { value: LISO ? 1 : 0 } },
         side: THREE.DoubleSide,
         vertexShader: "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color; vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-        fragmentShader: GLSL_COMUN + `uniform vec3 cExterior; uniform vec4 uCaja; uniform float uBorde; varying vec3 vCol, vPos;
+        fragmentShader: GLSL_COMUN + `uniform vec3 cExterior; uniform vec4 uCaja; uniform float uBorde, uLiso; varying vec3 vCol, vPos;
           void main(){ float bd = min(min(vPos.x - uCaja.x, uCaja.y - vPos.x), min(vPos.z - uCaja.z, uCaja.w - vPos.z));
-            // el suelo con textura: manchas grandes y grano fino fijos en el mundo (no es un color plano)
-            float tx = (ruido2(vPos.xz * 0.045) - 0.5) * 0.16 + (ruido2(vPos.xz * 0.35 + 7.0) - 0.5) * 0.09 + (ruido(vPos.xz * 2.2) - 0.5) * 0.035;
+            // el suelo con textura: manchas grandes y grano fino fijos en el mundo (no es un color plano); liso: sin ella
+            float tx = (1.0 - uLiso) * ((ruido2(vPos.xz * 0.045) - 0.5) * 0.16 + (ruido2(vPos.xz * 0.35 + 7.0) - 0.5) * 0.09 + (ruido(vPos.xz * 2.2) - 0.5) * 0.035);
             vec3 col = mix(cExterior, vCol * (1.0 + tx), smoothstep(-0.6 * uBorde, uBorde, bd));
             gl_FragColor = vec4(salida(niebla(col, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0); }` });
       const m = new THREE.Mesh(malla.geometria(acc), mat); m.frustumCulled = false; scene.add(m);
       // EL HORIZONTE (mundo.horizonte: colinas | montanas | ciudad | mar | llano): relieve y siluetas SOLO más allá del
       // mundo (da profundidad y no mueve nada de lo que está puesto). Determinista por la semilla; se funde con la bruma.
-      const MU = ctx.M.mundo, T = x1 - x0, hz = MU.horizonte || { ciudad: "ciudad", plaza: "ciudad", costa: "colinas", campo: "colinas", carretera: "colinas" }[MU.receta] || "colinas";
+      const MU = ctx.M.mundo, T = x1 - x0, hz = LISO ? "llano" : MU.horizonte || { ciudad: "ciudad", plaza: "ciudad", costa: "colinas", campo: "colinas", carretera: "colinas" }[MU.receta] || "colinas";
       if (hz !== "llano" && hz !== "mar") {
         const h = (i, k) => ctx.hash(i + (MU.semilla || 1) * 131, k), ach = malla.nueva(), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
         const verde = tonos.verde.clone().lerp(lin(COL.fondo2), 0.25), lejos = tonos.verde.clone().lerp(lin(COL.fondo2), 0.6), muro = tonos.muro.clone().lerp(lin(COL.fondo2), 0.35);

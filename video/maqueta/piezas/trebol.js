@@ -20,6 +20,7 @@
   const TAU = 2 * Math.PI;
   MAQ.PIEZAS.trebol = {
     orden: 9,
+    epocas: true,   // m376: dibuja cada época (casas, nave, obra): un «transformar» sobre ella no repite el cuerpo (C3D18)
     armar(ctx, piezas) {
       const { THREE, malla, tonos, sombra, hash, ES, scene, lin, COL, metros, clamp } = ctx;
       const noche = !!ES.noche, dia = !!ES.dia;
@@ -42,6 +43,9 @@
       const cLadrillo = lin(COL.tierra_media).lerp(tonos.mal, 0.25).multiplyScalar(0.8);
       const cHumo = tonos.pavimento.clone().lerp(lin(COL.costa), 0.6).multiplyScalar(dia ? 1.05 : 0.7);
       const cLuz = lin(COL.luces || COL.luz), cAc = lin(COL.acento);
+      // la berma y el manto: el pasto del suelo del mundo con su luz de arriba (como lo tiñe mundos/ciudad.js), para que
+      // no se lean como bandas verde-gris sobre el pasto
+      const cBerma = (tonos.suelo || tonos.verde).clone().multiplyScalar(0.55 + 0.45 * sombra(0, 1, 0) / 1.12);
 
       return piezas.map((p, np) => {
         const M = metros(1), sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
@@ -110,9 +114,11 @@
           return { x: q[0], y: q[1], tx: (b[0] - a[0]) / L, ty: (b[1] - a[1]) / L, nx: -(b[1] - a[1]) / L, ny: (b[0] - a[0]) / L, g: alt(q[0], q[1]) };
         }));
         const sAc = V.map((c) => { const s = [0]; for (let i = 1; i < c.length; i++) s.push(s[i - 1] + Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1])); return s; });
-        const HT = 4.2, LOSA = 1.3;
+        // LEV0: el asfalto del nudo va sobre la berma (0.46 m) y ésta sobre las calles de OSM (calles.js: ≤ 0.42 m)
+        const HT = 4.2, LOSA = 1.3, LEV0 = 0.55, LEV_BERMA = 0.46;
         const vias = malla.nueva(), estr = malla.nueva(), tabl = malla.nueva(), obraA = malla.nueva(), mueble = malla.nueva();
         const focos = malla.nueva(), luzA = malla.nueva(), nave = malla.nueva(), vent = malla.nueva(), enc = malla.nueva();
+        const berma = malla.nueva(), pint = malla.nueva();
         // la cinta de una vía con su altura: de i0 a i1, desplazada `d` y de ancho `w`, a `lev` m sobre su altura
         const cintaZ = (acc, w, i0, i1, ww, lev, col, fz, tono) => {
           const F = marco[w], base = acc.pos.length / 3; let n = 0;
@@ -148,23 +154,64 @@
         };
         const esPuente = V.map(() => []);
         for (const [w, i0, i1] of p.puentes) for (let i = i0; i <= i1; i++) esPuente[w][i] = true;
+        // VÍAS SEPARADAS (1959, hoy): una muestra cuyo eje cae dentro del asfalto de otra vía a su misma altura (donde un ramal
+        // se incorpora o se abre) no lleva asfalto propio: lo dibuja la de más prioridad (la más ancha; empate, la primera), y el
+        // ramal nace en su orilla. Así no hay dos asfaltos encimados. Y donde `ceder_arterias` dice que otra pieza dibuja la
+        // calzada (p.cede, de trebol.py), a ras tampoco: ni asfalto, ni berma, ni bordillo, ni rayas, ni flechas.
+        const cede = V.map((c, w) => c.map((q, i) => !!(p.cede && p.cede[w] && p.cede[w][i])));
+        const prio = (a, b) => ancho[a] > ancho[b] + 0.01 || (Math.abs(ancho[a] - ancho[b]) <= 0.01 && a < b);
+        const cubierto = V.map((c, w) => c.map((q, i) => {
+          if (OBRA || CALLE) return false;
+          for (let w2 = 0; w2 < NV; w2++) { if (w2 === w || !usar[w2] || !prio(w2, w)) continue;
+            const c2 = V[w2]; for (let j = 0; j < c2.length; j++) if (Math.abs(Z[w2][j] - Z[w][i]) < 0.8 && Math.hypot(c2[j][0] - q[0], c2[j][1] - q[1]) < ancho[w2] / 2 - 0.3) return true; }
+          return false;
+        }));
+        const oculta = (w, i) => cede[w][i] || cubierto[w][i];
 
         const pilas = [], lamparas = [], ejesCarro = [];
+        const cBordillo = cConc.clone().lerp(tonos.pavimento, 0.3); let ligada = false;
         // ================= el nudo (obra, 1959, hoy)
         if (!CALLE) {
           for (let w = 0; w < NV; w++) {
             if (!usar[w]) continue;
             const ww = ancho[w], c = V[w], last = c.length - 1;
             if (OBRA) {
-              // la tierra removida: una franja ancha al ras, con su tono que varía
-              cintaZ(obraA, w, 0, last, ww + 16, 0.16, null, () => 0, (i) => cTierra.clone().multiplyScalar(0.86 + 0.24 * hz(w * 300 + i, 1)));
+              // la tierra removida: una franja ancha PEGADA al suelo (cada orilla a la altura del suelo en ese punto, no a la del
+              // eje: en una ladera no flota ni se entierra) y plana. Cada vía su capa, 3 cm sobre la anterior (0.08–0.14 m), para
+              // que dos franjas que se cruzan no peleen (z-fighting) ni asome una por la otra
+              const F = marco[w], base = obraA.pos.length / 3, lvT = 0.08 + 0.03 * (w % 3);
+              F.forEach((f, i) => {
+                const cc = cTierra.clone().multiplyScalar(0.86 + 0.24 * hz(w * 300 + i, 1));
+                for (const sg of [1, -1]) { const x = f.x + f.nx * (ww + 16) / 2 * sg * M, y = f.y + f.ny * (ww + 16) / 2 * sg * M;
+                  obraA.pos.push(...E(x, y, alt(x, y) + lvT * M)); obraA.col.push(cc.r, cc.g, cc.b); }
+                if (i) { const q = base + 2 * i; obraA.idx.push(q - 2, q - 1, q, q - 1, q + 1, q); }
+              });
             }
-            const lev = 0.32 + 0.01 * (w % 5);
+            const lev = LEV0 + 0.01 * (w % 5);
             // la calzada: asfalto (1959, hoy); en obra, la terracería donde aún no hay tablero
             const pu = p.puentes.find((q) => q[0] === w);
             const enObraSinTablero = (i) => OBRA && !!esPuente[w][i] && i - pu[1] > (pu[2] - pu[1]) * (0.4 + 0.3 * hz(w, 2));
-            for (const [a0, b0] of tramos(w, (i) => !enObraSinTablero(i))) cintaZ(vias, w, a0, b0, ww, lev, null, null, (i) => (OBRA ? (esPuente[w][i] ? cConcN : cTierraO.clone().multiplyScalar(1.05 + 0.15 * hz(w * 77 + i, 3)))
-              : (N59 ? cAsf.clone().lerp(tonos.pavimento, 0.12) : cAsf).clone().multiplyScalar(0.96 + 0.06 * hz(w * 77 + i, 3))));
+            // fuera de la obra, un solo tono por vía (sin manchas de muestra en muestra) y solo donde la vía es suya
+            const tonoV = (N59 ? cAsf.clone().lerp(tonos.pavimento, 0.12) : cAsf).clone().multiplyScalar(0.97 + 0.04 * hz(w, 3));
+            const suya = (i) => !enObraSinTablero(i) && !oculta(w, i);
+            for (const [a0, b0] of tramos(w, suya)) cintaZ(vias, w, a0, b0, ww, lev, null, null, (i) => (OBRA ? (esPuente[w][i] ? cConcN : cTierraO.clone().multiplyScalar(1.05 + 0.15 * hz(w * 77 + i, 3)))
+              : tonoV));
+            // la BERMA (1959, hoy): pasto bajo la vía (solo donde va a ras o en rampa baja: bajo un tablero cruzaría la vía de
+            // abajo como una banda), más ancho que las calles de OSM del nudo (≤ 20 m): las tapa sin que
+            // asomen sus orillas por fuera del asfalto; pegada al suelo en cada orilla; se angosta en la salida del radio,
+            // donde las calles de OSM siguen solas
+            if (!OBRA) {
+              const F = marco[w], RR = p.radio || 240, cx0 = p.centro ? p.centro[0] : 0, cy0 = p.centro ? p.centro[1] : 0;
+              for (const [a0, b0] of tramos(w, (i) => !cede[w][i] && Z[w][i] < 2)) {
+                const base = berma.pos.length / 3;
+                for (let i = a0; i <= b0; i++) {
+                  const f = F[i], dc = Math.hypot(f.x - cx0, f.y - cy0), kb = clamp((RR - dc) / 30, 0, 1), wb = ww + 1 + 13 * kb;
+                  for (const sg of [1, -1]) { const x = f.x + f.nx * wb / 2 * sg * M, y = f.y + f.ny * wb / 2 * sg * M;
+                    berma.pos.push(...E(x, y, alt(x, y) + LEV_BERMA * M)); berma.col.push(cBerma.r, cBerma.g, cBerma.b); }
+                  if (i > a0) { const q = base + 2 * (i - a0); berma.idx.push(q - 2, q - 1, q, q - 1, q + 1, q); }
+                }
+              }
+            }
             // los costados: rampas macizas (muro hasta el suelo) y tableros (la losa)
             for (const [a, b] of tramos(w, (i) => Z[w][i] > 0.3 && !enObraSinTablero(i))) {
               const colR = OBRA ? cTierraO : N59 ? cConcN : cConc;
@@ -237,20 +284,80 @@
               }
             }
             // las rayas (hoy): orillas continuas y, si es ancha, una raya de carril
+            // hoy: por cada tramo que es suyo, raya de orilla continua a cada lado, raya de carril si es ancha, bordillo
+            // donde va a ras y FLECHAS de sentido pintadas en su salida (al empezar su tramo) y antes de su final
             if (HOY) {
-              const F = marco[w], A0 = ctx.CFG.ruta.ancho, rayas = [];
-              const pts = (d, lv) => F.map((f, i) => ({ v: new THREE.Vector3(f.x + f.nx * d * M, f.g + (Z[w][i] + lev + lv) * M, -(f.y + f.ny * d * M)), s: sAc[w][i], salto: i === last }));
-              for (const s of [1, -1]) rayas.push(ctx.cinta(pts(s * (ww / 2 - 0.5), 0.06), cPintura, A0 * 0.45, 0.8, 6));
-              if (ww >= 8) rayas.push(ctx.cinta(pts(0, 0.06), cPintura, A0 * 0.35, 0.65, 6, { raya: 9 }));
-              if (w === 0) ctx.linea(p.id, rayas[0]);
+              const F = marco[w], A0 = ctx.CFG.ruta.ancho, DET = p.detalle_ramales !== false;
+              for (const [a0, b0] of tramos(w, suya)) {
+                const sl = F.slice(a0, b0 + 1), rayas = [];
+                const pts = (d, lv) => sl.map((f, k) => ({ v: new THREE.Vector3(f.x + f.nx * d * M, f.g + (Z[w][a0 + k] + lev + lv) * M, -(f.y + f.ny * d * M)), s: sAc[w][a0 + k], salto: k === sl.length - 1 }));
+                if (sl.length < 2) continue;
+                for (const s of [1, -1]) rayas.push(ctx.cinta(pts(s * (ww / 2 - 0.6), 0.06), cPintura, A0 * 0.45, 0.85, 6));
+                if (ww >= 8) rayas.push(ctx.cinta(pts(0, 0.06), cPintura, A0 * 0.35, 0.65, 6, { raya: 9 }));
+                if (!ligada) { ctx.linea(p.id, rayas[0]); ligada = true; }
+                // el bordillo: 0.25 m de ancho y 0.18 de alto en cada orilla del tramo a ras (en rampa y tablero, el pretil)
+                if (DET) for (const s of [1, -1]) for (let i = a0; i < b0; i++) {
+                  if (Z[w][i] > 0.3 || Z[w][i + 1] > 0.3) continue;
+                  const P = (f, dd, h) => E(f.x + f.nx * (ww / 2 + dd) * s * M, f.y + f.ny * (ww / 2 + dd) * s * M, f.g + h * M);
+                  const A = F[i], B = F[i + 1], za = Z[w][i] + lev, zb = Z[w][i + 1] + lev;
+                  cara(estr, [P(A, 0.25, za + 0.18), P(B, 0.25, zb + 0.18), P(B, 0, zb + 0.18), P(A, 0, za + 0.18)], cBordillo, [0, 1, 0]);
+                  cara(estr, [P(A, 0.25, za - 0.1), P(B, 0.25, zb - 0.1), P(B, 0.25, zb + 0.18), P(A, 0.25, za + 0.18)], cBordillo.clone().multiplyScalar(0.85), [A.nx * s, 0, -A.ny * s]);
+                  cara(estr, [P(A, 0, za), P(B, 0, zb), P(B, 0, zb + 0.18), P(A, 0, za + 0.18)], cBordillo.clone().multiplyScalar(0.9), [-A.nx * s, 0, A.ny * s]);
+                }
+                // las flechas (≈ 6 m: asta y punta, en el sentido de OSM, por carril)
+                const L0 = sAc[w][a0], L1 = sAc[w][b0];
+                // con `detalle_ramales`, cada tramo lleva su flecha en la entrada y otra antes de la salida (uno corto, una al
+                // medio) y una más cada ≈ 70 m si es largo: hacia dónde va cada ramal se lee en cualquier toma
+                const LT = L1 - L0, enS = [];
+                if (!DET) { if (LT >= 30) enS.push(L0 + 12); if (LT > 110) enS.push(L1 - 18); }
+                else if (LT >= 46) { enS.push(L0 + 10); const nm = Math.floor((LT - 20) / 70); for (let k = 1; k <= nm; k++) enS.push(L0 + 10 + (LT - 22) * k / (nm + 1)); enS.push(L1 - 12); }
+                else if (LT >= 14) enS.push(L0 + LT / 2);
+                for (const sF of enS) {
+                  let i = a0; while (i < b0 - 1 && sAc[w][i + 1] < sF) i++;
+                  const f = F[i], g = F[i + 1], u = clamp((sF - sAc[w][i]) / Math.max(1e-6, sAc[w][i + 1] - sAc[w][i]), 0, 1);
+                  const x0 = f.x + (g.x - f.x) * u, y0 = f.y + (g.y - f.y) * u, gz = f.g + (g.g - f.g) * u, zz = Z[w][i] + (Z[w][i + 1] - Z[w][i]) * u + lev + 0.07;
+                  const tx = f.tx, ty = f.ty, nx = f.nx, ny = f.ny;
+                  for (const d of (ww >= 8 ? [-ww * 0.24, ww * 0.24] : [0])) {
+                    const Q = (a, b) => E(x0 + (tx * a + nx * (b + d)) * M, y0 + (ty * a + ny * (b + d)) * M, gz + zz * M);
+                    const q0 = pint.pos.length / 3;
+                    for (const [a, b] of [[-3, -0.22], [1, -0.22], [1, 0.22], [-3, 0.22], [1, -0.85], [3.2, 0], [1, 0.85]]) { pint.pos.push(...Q(a, b)); pint.col.push(cPintura.r, cPintura.g, cPintura.b); }
+                    pint.idx.push(q0, q0 + 1, q0 + 2, q0, q0 + 2, q0 + 3, q0 + 4, q0 + 5, q0 + 6);
+                  }
+                }
+              }
             }
-            if (!OBRA && !p.lazo[w] && sAc[w][last] > 70) ejesCarro.push(w);
+            if (!OBRA && !p.lazo[w] && sAc[w][last] > 70 && cede[w].filter(Boolean).length < 0.4 * c.length) ejesCarro.push(w);
             // el resaltado del nudo: una banda en el acento sobre cada vía (apagada hasta su resaltar)
             cintaZ(enc, w, 0, last, ww + 1.2, lev + 0.25, cAc);
           }
+          // `ocultar_areas_osm` (1959, hoy): un manto de pasto en la huella del nudo (a ≤ 24 m de la orilla de cada vía y dentro
+          // del radio) a 0.44 m, entre las calles de OSM (≤ 0.42) y el asfalto: dentro del trébol no asoma ninguna banda de calle
+          // de OSM y entre dos ramales queda pasto opaco. Celdas de 4 m; una celda entra si sus cuatro esquinas caen dentro
+          if (!OBRA && p.ocultar_areas_osm !== false) {
+            const RR = p.radio || 240, cx0 = p.centro ? p.centro[0] : 0, cy0 = p.centro ? p.centro[1] : 0, CEL = 4, NG = Math.ceil(2 * RR / CEL);
+            const pts = []; for (let w = 0; w < NV; w++) if (usar[w]) for (const q of V[w]) pts.push([q[0], q[1], ancho[w] / 2 + 24]);
+            const dentro = new Uint8Array((NG + 1) * (NG + 1)), vid = new Int32Array((NG + 1) * (NG + 1)).fill(-1);
+            for (let j = 0; j <= NG; j++) for (let i = 0; i <= NG; i++) {
+              const x = cx0 - RR + i * CEL, y = cy0 - RR + j * CEL;
+              if (Math.hypot(x - cx0, y - cy0) > RR - 6) continue;
+              for (const q of pts) if (Math.abs(q[0] - x) < q[2] && Math.abs(q[1] - y) < q[2] && Math.hypot(q[0] - x, q[1] - y) < q[2]) { dentro[j * (NG + 1) + i] = 1; break; }
+            }
+            const vtx = (i, j) => { const k = j * (NG + 1) + i; if (vid[k] < 0) { const x = cx0 - RR + i * CEL, y = cy0 - RR + j * CEL;
+              vid[k] = berma.pos.length / 3; berma.pos.push(...E(x, y, alt(x, y) + (LEV_BERMA - 0.02) * M)); berma.col.push(cBerma.r, cBerma.g, cBerma.b); } return vid[k]; };
+            for (let j = 0; j < NG; j++) for (let i = 0; i < NG; i++) {
+              const k = j * (NG + 1) + i;
+              if (!(dentro[k] && dentro[k + 1] && dentro[k + NG + 1] && dentro[k + NG + 2])) continue;
+              const a = vtx(i, j), b = vtx(i + 1, j), c = vtx(i + 1, j + 1), d = vtx(i, j + 1);
+              berma.idx.push(a, b, c, a, c, d);
+            }
+          }
           // en obra: montículos de tierra y pilas de tablones junto a las pilas
           if (OBRA) pilas.forEach(([x, y, ang, w], k) => {
-            if (hz(k, 7) < 0.55) bola(obraA, x + 9 * Math.cos(ang + 1.4), y + 9 * Math.sin(ang + 1.4), alt(x, y), 3 + 2 * hz(k, 8), 1.6 + hz(k, 9), cTierra.clone().multiplyScalar(0.9 + 0.2 * hz(k, 10)), 600 + k);
+            // «la tierra se mueve»: montones CHICOS y BAJOS (≈ 2–3 m, ≤ 1 m de alto) repartidos alrededor de la pila, nunca
+            // un montículo que tape el nudo
+            if (hz(k, 7) < 0.55) for (let j = 0; j < 3; j++) { const a = ang + 1.4 + (j - 1) * 0.9 + 0.4 * hz(k * 3 + j, 11), d = 7 + 5 * hz(k * 3 + j, 12);
+              const bx = x + d * Math.cos(a), by = y + d * Math.sin(a);
+              bola(obraA, bx, by, alt(bx, by), 1.2 + 0.9 * hz(k * 3 + j, 8), 0.55 + 0.4 * hz(k * 3 + j, 9), cTierra.clone().multiplyScalar(0.9 + 0.2 * hz(k * 3 + j, 10)), 600 + k * 3 + j); }
             else for (let j = 0; j < 4; j++) caja(obraA, x - 7 * Math.cos(ang + 1.4), y - 7 * Math.sin(ang + 1.4), ang + 0.05 * j, -2.2, 2.2, -0.5, 0.5, j * 0.2, j * 0.2 + 0.18, cMadera.clone().multiplyScalar(0.9 + 0.1 * j));
           });
           // de noche, los charcos de luz (1959 y hoy) y focos de obra
@@ -282,17 +389,44 @@
         let humo = [], matNave = null;
         const conNave = p.fabrica && (CALLE || OBRA);
         if (conNave) {
-          const [fx, fy, ang] = p.nave, g = Math.min(alt(fx, fy), alt(fx + 20, fy), alt(fx - 20, fy), alt(fx, fy + 20), alt(fx, fy - 20));
-          const LL = 28, AA = 12, HH = 7, ca = Math.cos(ang), sa = Math.sin(ang);
-          const P = (u, v, h) => E(fx + (u * ca - v * sa) * M, fy + (u * sa + v * ca) * M, g + h * M);
-          caja(nave, fx, fy, ang, -LL - 6, LL + 6, -AA - 6, AA + 10, 0, 0.35, cCalle, { z0: g });                         // el patio
-          caja(nave, fx, fy, ang, -LL, LL, -AA, AA, 0, 0.8, cLadrillo.clone().multiplyScalar(0.8), { z0: g });           // zócalo
-          caja(nave, fx, fy, ang, -LL + 0.15, LL - 0.15, -AA + 0.15, AA - 0.15, 0.8, HH, cMuro, { z0: g });
-          caja(nave, fx, fy, ang, -LL - 0.2, LL + 0.2, -AA - 0.2, AA + 0.2, HH, HH + 0.4, cMuro.clone().multiplyScalar(0.85), { z0: g });   // cornisa
+          // la nave ASENTADA en el suelo (nunca sobre una plataforma): el patio es una losa delgada que sigue el relieve vértice a
+          // vértice (0.12 m, la orilla fundida hacia el pasto) y cada muro arranca del suelo de su esquina (0.4 m enterrado) hasta
+          // la cornisa, que va a HH sobre la esquina MÁS ALTA: en una ladera, el lado bajo es más alto, nunca más corto
+          const [fx, fy, ang] = p.nave, LL = 28, AA = 12, HH = 8.5, ca = Math.cos(ang), sa = Math.sin(ang);
+          const XY = (u, v) => [fx + (u * ca - v * sa) * M, fy + (u * sa + v * ca) * M], gA = (u, v) => alt(...XY(u, v));
+          const g = Math.max(gA(-LL, -AA), gA(LL, -AA), gA(LL, AA), gA(-LL, AA), gA(0, 0));
+          const P = (u, v, h) => E(...XY(u, v), g + h * M);
+          const S = (u, v, h) => E(...XY(u, v), gA(u, v) + h * M);                          // h metros sobre el suelo de (u, v)
+          const lado = (acc, u0, v0, u1, v1, h0, h1, col, n) => {                           // un muro de (u0,v0) a (u1,v1): del suelo (+h0) a la cota h1
+            const k = Math.max(1, Math.ceil(Math.hypot(u1 - u0, v1 - v0) / 4));
+            for (let i = 0; i < k; i++) { const a0 = i / k, a1 = (i + 1) / k, ua = u0 + (u1 - u0) * a0, va = v0 + (v1 - v0) * a0, ub = u0 + (u1 - u0) * a1, vb = v0 + (v1 - v0) * a1;
+              cara(acc, [S(ua, va, h0), S(ub, vb, h0), h1 === null ? S(ub, vb, 0.9) : P(ub, vb, h1), h1 === null ? S(ua, va, 0.9) : P(ua, va, h1)], col, n); }
+          };
+          // el patio: losa delgada pegada al relieve (celdas de ≈ 4 m); su orilla se funde con el pasto y baja a 0.05 m
+          { const u0 = -LL - 7, u1 = LL + 7, v0 = -AA - 6, v1 = AA + 11, nu = Math.ceil((u1 - u0) / 4), nv = Math.ceil((v1 - v0) / 4);
+            for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+              const ua = u0 + (u1 - u0) * i / nu, ub = u0 + (u1 - u0) * (i + 1) / nu, va = v0 + (v1 - v0) * j / nv, vb = v0 + (v1 - v0) * (j + 1) / nv;
+              const borde = i === 0 || j === 0 || i === nu - 1 || j === nv - 1, hb = (iu, jv) => (iu === 0 || jv === 0 || iu === nu || jv === nv ? 0.05 : 0.12);
+              const col = cCalle.clone().lerp(cPasto, borde ? 0.45 : 0.08 * hz(i * 31 + j, 15)).multiplyScalar(0.94 + 0.06 * hz(i * 37 + j, 16));
+              cara(obraA, [S(ua, va, hb(i, j)), S(ub, va, hb(i + 1, j)), S(ub, vb, hb(i + 1, j + 1)), S(ua, vb, hb(i, j + 1))], col, [0, 1, 0]);
+            } }
+          // el zócalo de ladrillo (0.9 m sobre el suelo de cada tramo, sigue la ladera) y los muros de la nave hasta la cornisa
+          const cZoc = cLadrillo.clone().multiplyScalar(0.8), C4 = [[-LL, -AA], [LL, -AA], [LL, AA], [-LL, AA]];
+          for (let k = 0; k < 4; k++) { const [ua, va] = C4[k], [ub, vb] = C4[(k + 1) % 4], um = (ua + ub) / 2, vm = (va + vb) / 2;
+            const n = [um * ca - vm * sa, 0, -(um * sa + vm * ca)];
+            lado(nave, ua, va, ub, vb, -0.4, null, cZoc, n);
+            lado(nave, ua * 0.997, va * 0.99, ub * 0.997, vb * 0.99, 0.9, HH, cMuro.clone().multiplyScalar(0.96 + 0.08 * hz(k, 17)), n); }
+          // pilastras cada 8 m en los costados largos (del suelo a la cornisa): el muro no es una caja lisa
+          for (const v of [-AA, AA]) for (let u = -LL; u <= LL + 0.1; u += 8) {
+            const q = [[u - 0.35, v * 1.0], [u + 0.35, v * 1.0], [u + 0.35, v * 1.04], [u - 0.35, v * 1.04]];
+            for (let k = 0; k < 4; k++) { const [ua, va] = q[k], [ub, vb] = q[(k + 1) % 4], um = (ua + ub) / 2 - u, vm = (va + vb) / 2 - v * 1.02;
+              lado(nave, ua, va, ub, vb, -0.4, HH, cMuro.clone().multiplyScalar(0.86), [um * ca - vm * sa, 0, -(um * sa + vm * ca)]); }
+          }
+          caja(nave, fx, fy, ang, -LL - 0.25, LL + 0.25, -AA - 0.25, AA + 0.25, HH, HH + 0.45, cMuro.clone().multiplyScalar(0.85), { z0: g });   // cornisa
           // el techo de dientes de sierra: 6 dientes a lo largo, cada uno con su cara inclinada y su vidriera vertical
           const nd = 6, dd = 2 * LL / nd;
           for (let k = 0; k < nd; k++) {
-            const u0 = -LL + k * dd, u1 = u0 + dd, h0 = HH + 0.4, h1 = HH + 3.6;
+            const u0 = -LL + k * dd, u1 = u0 + dd, h0 = HH + 0.45, h1 = HH + 4.2;
             cara(nave, [P(u0, -AA, h0), P(u0, AA, h0), P(u1, AA, h1), P(u1, -AA, h1)], cTecho.clone().multiplyScalar(0.92 + 0.12 * hz(k, 12)), [-sa * 0 - ca * 0.4, 1, sa * 0.4]);
             cara(vent, [P(u1, -AA, h0), P(u1, AA, h0), P(u1, AA, h1 - 0.3), P(u1, -AA, h1 - 0.3)], cVidrio, [ca, 0, -sa]);
             cara(nave, [P(u1, -AA, h1 - 0.3), P(u1, AA, h1 - 0.3), P(u1, AA, h1), P(u1, -AA, h1)], cTecho.clone().multiplyScalar(0.7), [ca, 0, -sa]);
@@ -301,14 +435,14 @@
           // ventanas en los costados largos y un portón al frente
           for (const v of [-AA - 0.05, AA + 0.05]) for (let u = -LL + 3; u < LL - 2; u += 4.2)
             cara(vent, [P(u, v, 2.4), P(u + 2.4, v, 2.4), P(u + 2.4, v, 5.2), P(u, v, 5.2)], cVidrio, [-sa * Math.sign(v), 0, -ca * Math.sign(v)]);
-          cara(nave, [P(LL + 0.05, -3.5, 0.4), P(LL + 0.05, 3.5, 0.4), P(LL + 0.05, 3.5, 5), P(LL + 0.05, -3.5, 5)], cMadera.clone().multiplyScalar(0.8), [ca, 0, -sa]);
+          cara(nave, [S(LL + 0.45, -3.5, 0.1), S(LL + 0.45, 3.5, 0.1), S(LL + 0.45, 3.5, 5.2), S(LL + 0.45, -3.5, 5.2)], cMadera.clone().multiplyScalar(0.8), [ca, 0, -sa]);   // el portón, desde el suelo
           // la chimenea de ladrillo y una caseta de calderas
-          const chx = fx + (-LL + 6) * ca - (AA + 5) * sa, chy = fy + (-LL + 6) * sa + (AA + 5) * ca;
-          caja(nave, chx, chy, ang, -3, 3, -3.2, 3.2, 0, 4.5, cLadrillo, { z0: g, tope: cTecho });
-          cono(nave, chx, chy, g, 4.5, 24, 1.25, 0.85, 14, cLadrillo.clone().multiplyScalar(1.05), null);
-          cono(nave, chx, chy, g, 24, 24.8, 1.05, 1.05, 14, cLadrillo.clone().multiplyScalar(0.75), cNegro);
+          const chx = fx + (-LL + 6) * ca - (AA + 5) * sa, chy = fy + (-LL + 6) * sa + (AA + 5) * ca, gch = alt(chx, chy);   // su base, en el suelo
+          caja(nave, chx, chy, ang, -3, 3, -3.2, 3.2, -0.4, 4.5, cLadrillo, { z0: gch, tope: cTecho });
+          cono(nave, chx, chy, gch, 4.5, 26, 1.3, 0.85, 14, cLadrillo.clone().multiplyScalar(1.05), null);
+          cono(nave, chx, chy, gch, 26, 26.8, 1.05, 1.05, 14, cLadrillo.clone().multiplyScalar(0.75), cNegro);
           // cajas y tambos en el patio
-          for (let k = 0; k < 6; k++) caja(nave, fx + (LL + 3) * ca - (-AA + 2 + k * 2.2) * sa, fy + (LL + 3) * sa + (-AA + 2 + k * 2.2) * ca, ang + 0.2 * hz(k, 13), -0.8, 0.8, -0.8, 0.8, 0.35, 1.5 + 0.6 * hz(k, 14), cMadera, { z0: g });
+          for (let k = 0; k < 6; k++) caja(nave, fx + (LL + 3) * ca - (-AA + 2 + k * 2.2) * sa, fy + (LL + 3) * sa + (-AA + 2 + k * 2.2) * ca, ang + 0.2 * hz(k, 13), -0.8, 0.8, -0.8, 0.8, 0.1, 1.2 + 0.6 * hz(k, 14), cMadera);   // sobre la losa del patio
           // el humo: 7 bocanadas que suben y se abren (cada una su malla; posición = función de t)
           for (let j = 0; j < 7; j++) {
             const acc = malla.nueva(); bola(acc, 0, 0, 0, 1, 1, cHumo, 900 + j);
@@ -316,7 +450,7 @@
             const m = new THREE.Mesh(malla.geometria(acc), mt); m.frustumCulled = false; m.renderOrder = 7; scene.add(m);
             humo.push({ m, mt, j });
           }
-          humo.base = [chx, chy, g + 24.8 * M];
+          humo.base = [chx, chy, gch + 26.8 * M];
         }
 
         // ================= las mallas
@@ -324,17 +458,22 @@
         const matVias = malla.material({ desfase: 2 }), matEstr = malla.material({ desfase: 1 }), matObra = malla.material({ desfase: 1 }), matMue = malla.material();
         const matFoc = malla.material(), matVent = malla.material();
         matNave = malla.material();
-        pone(obraA, matObra, 2); pone(vias, matVias, 3); pone(estr, matEstr, 4); pone(mueble, matMue, 5); pone(focos, matFoc, 5);
+        const mObraA = pone(obraA, matObra, 2), mVias = pone(vias, matVias, 3); pone(estr, matEstr, 4);
+        const matBerma = malla.material({ desfase: 1 }); pone(berma, matBerma, 2);
+        const matPint = malla.material({ desfase: 3 }); pone(pint, matPint, 4);
+        // las callecitas y sus orillas de pasto (época callecitas): con una obra encima se meten bajo su tierra (vértice a
+        // vértice, dentro del radio que ya abrió): así no asoma su terracería por la tierra ni por el jardín de después
+        const bajoObra = CALLE ? [mVias, mObraA].filter(Boolean).map((m) => ({ m, p0: Float32Array.from(m.geometry.attributes.position.array) })) : []; pone(mueble, matMue, 5); pone(focos, matFoc, 5);
         const mNave = [pone(nave, matNave, 4), pone(vent, matVent, 5)].filter(Boolean);
         matFoc.uniforms.uBrillo.value = noche ? 1.9 : 1.0; matVent.uniforms.uBrillo.value = noche ? 1.7 : 1.0;
         if (luzA.pos.length) pone(luzA, malla.material({ aditivo: true, desfase: 5 }), 4);
-        for (const m of [matVias, matEstr, matNave, matObra]) m.uniforms.cTinte.value.copy(cAc);
+        for (const m of [matVias, matEstr, matNave, matObra, matBerma]) m.uniforms.cTinte.value.copy(cAc);
         const matEnc = malla.material({ alfa: 0, desfase: 6 }); matEnc.depthWrite = false; const mEnc = pone(enc, matEnc, 8);
         // los tableros encendidos (elemento «puentes»): una banda en el acento sobre cada tablero y sus orillas
         const puentesOn = malla.nueva(), bordes = [];
         if (!CALLE) for (const [w, i0, i1] of p.puentes) {
           if (!usar[w]) continue;
-          const lev = 0.32 + 0.01 * (w % 5) + 0.3, F = marco[w];
+          const lev = LEV0 + 0.01 * (w % 5) + 0.3, F = marco[w];
           cintaZ(puentesOn, w, i0, i1, ancho[w] + 0.6, lev, cAc);
           for (const s of [1, -1]) bordes.push(ctx.cinta(F.slice(i0, i1 + 1).map((f, k) => ({ v: new THREE.Vector3(f.x + f.nx * (ancho[w] / 2 + 0.4) * s * M, f.g + (Z[w][i0 + k] + lev + 0.8) * M, -(f.y + f.ny * (ancho[w] / 2 + 0.4) * s * M)), s: sAc[w][i0 + k], salto: k === i1 - i0 })), cAc, ctx.CFG.ruta.ancho * 1.4, 0, 9));
         }
@@ -365,8 +504,8 @@
         const casas = p.casas.map(([x, y, a], i) => ({ x, y, a, k: 0.85 + 0.25 * hz(i, 33) }));
         if (flH) { casas.forEach((c, i) => flH.poner(i, c.x, c.y, Math.cos(c.a), Math.sin(c.a), c.k)); flH.listo(); }
 
-        return { id: p.id, V, Z, marco, sAc, carros, flC, gente, flP, humo, matVias, matEstr, matNave, matObra, matEnc, mEnc, matPu, mPu, bordes,
-          calles: p.callecitas, calleL, conNave, lev: (w) => 0.32 + 0.01 * (w % 5), m4: new THREE.Matrix4(), casas, flH, mNave,
+        return { id: p.id, V, Z, marco, sAc, carros, flC, gente, flP, humo, matVias, matBerma, matEstr, matNave, matObra, matEnc, mEnc, matPu, mPu, bordes,
+          calles: p.callecitas, calleL, conNave, bajoObra, rObra: -1, lev: (w) => LEV0 + 0.01 * (w % 5), m4: new THREE.Matrix4(), casas, flH, mNave,
           nave: conNave ? [p.nave[0], p.nave[1]] : null };
       });
     },
@@ -384,6 +523,19 @@
           });
           s.flH.listo();
         }
+        if (s.bajoObra.length) {
+          const kT = EP ? (() => { const u = clamp(EP.tierra || 0, 0, 1); return u * u * (3 - 2 * u); })() : 0;
+          const rT = kT > 0 ? kT * EP.radio_m * M : 0;
+          if (Math.abs(rT - s.rObra) > 1e-6) {
+            s.rObra = rT;
+            for (const b of s.bajoObra) {
+              const P = b.m.geometry.attributes.position, a = P.array, p0 = b.p0;
+              for (let i = 0; i < a.length; i += 3) { a[i] = p0[i]; a[i + 2] = p0[i + 2];
+                a[i + 1] = rT > 0 && Math.hypot(p0[i] - EP.x, -p0[i + 2] - EP.y) < rT ? p0[i + 1] - 0.8 * M : p0[i + 1]; }
+              P.needsUpdate = true;
+            }
+          }
+        }
         let kNave = 1;
         if (s.nave && hunde) {
           const h = hunde(s.nave[0], s.nave[1], 9000);
@@ -395,7 +547,7 @@
         for (const e of ctx.cuadro.elementos[s.id] || []) if (e.i >= 0 && e.i < 3) el[e.i] = Math.max(el[e.i], clamp(e.k, 0, 1));
         const kA = Math.max(kp, el[0]);                       // el nudo entero
         s.matEnc.uniforms.uAlfa.value = 0.32 * kA; if (s.mEnc) s.mEnc.visible = kA > 0.002;
-        s.matVias.uniforms.uTinte.value = 0.2 * kA; s.matObra.uniforms.uTinte.value = 0.15 * kA;
+        s.matVias.uniforms.uTinte.value = 0.2 * kA; s.matObra.uniforms.uTinte.value = 0.15 * kA; s.matBerma.uniforms.uTinte.value = 0.12 * kA;
         const kP = el[1];                                      // los tableros, sin decir cuál es cuál
         s.matPu.uniforms.uAlfa.value = 0.5 * kP; if (s.mPu) s.mPu.visible = kP > 0.002;
         for (const c of s.bordes) c.mat.uniforms.uAlfa.value = kP;
@@ -419,9 +571,10 @@
             const x = A.x + (B.x - A.x) * f, y = A.y + (B.y - A.y) * f, nx = A.nx + (B.nx - A.nx) * f, ny = A.ny + (B.ny - A.ny) * f;
             const zz = z[k] + (z[k + 1] - z[k]) * f + s.lev(c.w), kk = clamp(u / 10, 0, 1) * clamp((c.L - u) / 10, 0, 1);
             const px = x + nx * c.d, py = y + ny * c.d;
-            s.flC.poner(i, px, py, B.x - A.x, B.y - A.y, kk);
             const gA = A.g + (B.g - A.g) * f;                // la altura de la vía: el suelo de su muestra + su altura (no el suelo bajo el carro)
-            s.flC.mesh.getMatrixAt(i, s.m4); s.m4.elements[13] = gA + zz * M; s.flC.mesh.setMatrixAt(i, s.m4);
+            // m372: la altura y la pendiente van a flota.poner {z, sub} (antes se pisaba la matriz: la sombra quedaba en el suelo)
+            const Lk = Math.max(1e-6, Math.hypot(B.x - A.x, B.y - A.y)), sub = ((B.g + (z[k + 1] + s.lev(c.w)) * M) - (A.g + (z[k] + s.lev(c.w)) * M)) / Lk;
+            s.flC.poner(i, px, py, B.x - A.x, B.y - A.y, kk, 0, null, { z: gA + zz * M, sub });
           });
           s.flC.listo();
         }

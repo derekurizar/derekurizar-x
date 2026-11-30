@@ -1,0 +1,167 @@
+{
+ "tipo": "caminomonte",
+ "clase": "pieza",
+ "cuando": "camino de montaña genérico en curvas entre monte y pinos, sin decir su superficie ni cultivos: la distancia de una aldea al pueblo o al hospital",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del camino (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte montanas"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde sube el camino (grados; 0 = este, 90 = norte). El monte y el talud quedan a la izquierda de quien sube; el guardavía y el barranco, a su derecha. Para verlo entero desde el valle: mira el lugar «curva» (ya está a la altura del camino), dist_m 120–260, elevación 15–30°, azimut ≈ rumbo − 90"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: calzada de ≈ 7.4 m, 340 m de camino, pinos de 8–16 m)"
+  },
+  "curvas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "cuántas curvas hace el camino (medias ondas: 1 = una curva amplia; 2 = una S; 3 = tres curvas más cerradas, radio ≥ 50 m)"
+  },
+  "pendiente_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    80
+   ],
+   "defecto": 30,
+   "descripcion": "cuánto sube el camino de punta a punta (m; el pie va 5 m sobre el suelo). La pieza publica su relieve: los vehículos (los suyos, y un actor o un flujo en «<id>.carril-1» o «<id>.carril-2») suben y se inclinan con la pendiente"
+  },
+  "guardavia": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la baranda de lámina sobre postes del lado del barranco (de noche, sus captafaros brillan con los faros). Para no decir nada del camino, false"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "vehículos además del camión de sacos, en este orden: carro, moto, carro, camión, carro, moto; los impares bajan por el carril-2 (≈ 40 km/h) y los pares suben detrás del camión por el carril-1 (≈ 27 km/h), sin alcanzarse. Con 0 (y `camion: false`), el tráfico lo pone un `flujo` o un `actor` en sus carriles"
+  },
+  "camion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "el camión de sacos propio de la pieza (va en el acento; dice carga agrícola: úsalo solo si la historia lo sostiene). false (por defecto): sin él; el vehículo de la historia va como `actor` en «<id>.carril-1» (la cámara lo puede seguir con mira: {actor: id})"
+  },
+  "camion_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.25,
+   "descripcion": "dónde va el camión de sacos en t = 0 (0 = el pie del camino, 1 = arriba). Sube a ≈ 27 km/h (7.5 m/s · tamano): para que pase por la curva en el segundo T de la frase, camion_s ≈ 0.5 − 7.5 · T / 345 (el camino de la curva central está a la mitad). Al llegar arriba se encoge y vuelve a salir del pie"
+  },
+  "superficie": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "neutra",
+   "descripcion": "neutra: un firme de tono neutro (ni asfalto ni terracería), sin raya central ni orillas pintadas, con orillas irregulares, huellas de rodada apenas marcadas y cuneta de tierra; pintada: el asfalto con línea central doble, orillas pintadas y cuneta de concreto (como caminomontana)",
+   "valores": [
+    "neutra",
+    "pintada"
+   ]
+  },
+  "cultivo": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "ninguno",
+   "descripcion": "ninguno: monte genérico (pinos en grupos, matorral, pasto) donde caminomontana pone el cafetal; cafetal: las hileras de cafetos bajo árboles de sombra y matas de banano",
+   "valores": [
+    "ninguno",
+    "cafetal"
+   ]
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: dónde crecen pinos, matorral y rocas, la altura del corte, el tono del firme, el color de los vehículos y su separación"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "camionsacos",
+  "carro",
+  "moto",
+  "camion"
+ ],
+ "ejemplo": {
+  "id": "camino",
+  "tipo": "caminomonte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "curvas": 2,
+  "pendiente_m": 30,
+  "guardavia": false,
+  "vehiculos": 2,
+  "camion": false,
+  "superficie": "neutra",
+  "cultivo": "ninguno",
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "camino de dos carriles en curva que sube; con superficie neutra, un firme de tono neutro sin pintura, de orillas irregulares y huellas de rodada (con pintada, asfalto con línea central doble y orillas)",
+  "cuneta al pie del talud (de tierra con el firme neutro; de concreto con el pintado)",
+  "talud cortado de tierra con vetas y rocas incrustadas",
+  "guardavía de lámina sobre postes del lado del barranco (opcional)",
+  "ladera que cae al valle y monte que sube con pinos en grupos, matorral y claros de pasto",
+  "sin cultivo por defecto; con cultivo cafetal, hileras de cafetos bajo árboles de sombra y matas de banano",
+  "la sierra al fondo en tres filas (sin conos volcánicos)",
+  "vehículos genéricos que suben y bajan inclinados con la pendiente (el camión de sacos solo si se pide)",
+  "de noche: faros, pilotos y captafaros"
+ ],
+ "animado": "los vehículos suben por el carril-1 y bajan por el carril-2 inclinados con la pendiente (posición = función de t); un actor o un flujo en sus carriles sube igual",
+ "gente": false,
+ "distancia_m": [
+  40,
+  280
+ ],
+ "caja_m": [
+  340,
+  260,
+  90
+ ]
+}

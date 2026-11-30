@@ -1,0 +1,33 @@
+---
+description: El mapa de un dato — la saga de /video-3d en modo relieve (9:16 + 4:5, 45–60 s): los 22 departamentos (o los municipios de UNO) vistos desde arriba en un gradiente, con su nombre, y el peor que se levanta; sin pista busca, verifica y elige el tema solo (uso — /relieve [tema|pista] [sin-voz])
+---
+
+# /relieve $ARGUMENTS
+
+Es `/video-3d` en **modo relieve**: sigue `.claude/commands/video-3d.md` y `referencias/flujo-video3d.md` (§ «Modos
+pueblo y relieve») con estas diferencias. Usuario, 2026-11-19: **sin barras**; el mapa desde arriba, cada departamento
+con su forma y su nombre, y se tiene que entender cuál tiene el problema. **El país va siempre por departamento; por
+municipio, el mapa entra a UN departamento en grande (nunca los 340).** La escena la elige la forma del dato
+(`scripts/video3d_modos.py`): gradiente (R1), peor que el país (R2), uno por uno (R3), el peor se levanta (R4, el gancho),
+mejoró o empeoró (R5, dos años) y un departamento por dentro (R6, municipios).
+
+1. **Tema.** Con argumento, ese es el tema (o la pista; si nombra un departamento y el dato existe por municipio, es R6).
+   **Sin argumento:** lanza UN `ideas-explorador` con esta directiva: «Propón 5 indicadores de Guatemala publicados para
+   los 22 departamentos en UNA misma fuente y año (INE, ENCOVI, Censo 2018, MINEDUC, MSPAS, PNC, TSE, SESAN), ideal en
+   tasa o porcentaje y con el valor del país; marca los que tienen el mismo indicador en otra edición (R5) o por municipio
+   (R6). Confirma con ≤ 1 fetch la tabla por departamento. No repitas los de `memoria/videos3d.json` con `modo: relieve`.
+   Escribe sesiones/_ideas/<fecha>/relieve.json [{tema, indicador, fuente, url, anio, otra_edicion, por_municipio,
+   interes 1–5}]». Elige el de mayor interés, díselo al usuario en una línea y sigue.
+2. **Preparar:** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --modo relieve --musica-tema <tema> --duracion 50`.
+3. **Investigación** (agentes de /historia), con este brief añadido: «Una cifra por departamento (los 22) o por
+   municipio (todos los del departamento), de la MISMA tabla, edición y año; cada una con `serie` (id de la tabla y el
+   año), `clave` (el código GT01–GT22, el nombre del departamento, o «Municipio, Departamento») y la cita de su fila
+   guardada con `historia.py leer`; más la del país con `clave: nacional`. Tasa por habitante con su denominador INE del
+   mismo año (`calculo`); un absoluto solo si la voz lo pide. Sin las 22 no hay mapa.» Suma con `datos --sumar`.
+4. **La forma:** `python3 scripts/video3d.py forma <TRABAJO>` → `forma.json` (los mapas, el ranking, los `valores` exactos
+   que la pieza `mapadato` lleva y las escenas). Ids: `python3 scripts/video3d_modos.py ids [--departamento GTxx]`.
+5. **Workflow `video3d`** con `angulo`: «MODO relieve: lee referencias/roles/video3d-director/relieve.md y
+   <TRABAJO>/forma.json» (más lo que pida el usuario). El usuario elige gancho y cierre. `guion --check` corre además
+   los gates RL (valores verificados y crudos, la otra serie de R5, cada nombre pegado a su unidad). El pie nombra
+   «geoBoundaries».
+6. Voz, tiempos, render, montaje, entrega, memoria y costo: igual que /video-3d (la entrega guarda `modo: relieve`).

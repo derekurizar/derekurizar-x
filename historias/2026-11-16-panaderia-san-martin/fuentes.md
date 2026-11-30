@@ -61,6 +61,9 @@ Para la descripción o el primer comentario. Cada hecho que cuenta el video con 
   - Emisoras Unidas: https://emisorasunidas.com/empresas/2026/10/08/san-martin-inaugura-tercera-tienda-en-texas/
 - Hoy contamos con 12 tiendas en El Salvador y nos llena de orgullo escuchar que algunos salvadoreños creen que San Martín nació en su país. *(una fuente: Revista E&N)*
   - Revista E&N (E&N Brand Lab): https://www.revistaeyn.com/eyn-brandlab/san-martin-una-tradicion-que-conquista-generaciones-y-trasciende-fronteras-OF32376796
+- San Martín anunció su tercera tienda estadounidense, en 5500 Preston Rd., Plano, Texas, con 758 metros cuadrados, capacidad para 192 personas y unos 100 empleos directos.
+  - Revista E&N: https://www.revistaeyn.com/empresasymanagement/san-martin-afianza-su-apuesta-por-ee-uu-con-una-tercera-tienda-en-texas-BF32262146
+  - Emisoras Unidas: https://emisorasunidas.com/empresas/2026/10/08/san-martin-inaugura-tercera-tienda-en-texas/
 
 ## Fotos
 

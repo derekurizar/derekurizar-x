@@ -155,6 +155,182 @@
    "prompt_influence": 0.7,
    "generation_id": "VLITFGIZLd5W3lJ09rZx",
    "flow_id": "OQlPn6zMZDRbZHgpBSik"
+  },
+  {
+   "id": "obturador",
+   "archivo": "obturador.wav",
+   "duracion_s": 0.392,
+   "uso": "entrada de una foto",
+   "ganancia_db": -16,
+   "prompt": "Single vintage film camera shutter click with a short film advance lever, dry, close-mic, no tail",
+   "prompt_influence": 0.7,
+   "generation_id": "rZJSTTbjCrD2wZyaPplS",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "polaroid",
+   "archivo": "polaroid.wav",
+   "duracion_s": 1.071,
+   "uso": "foto que se revela (polaroid)",
+   "ganancia_db": -16,
+   "prompt": "Instant camera shutter click followed by the short motorized whir of the print ejecting, dry, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "PznXyrnjbxaYHBuYUDAc",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "teclas",
+   "archivo": "teclas.wav",
+   "duracion_s": 0.341,
+   "uso": "texto que se teclea (lugar, fecha, expediente)",
+   "ganancia_db": -18,
+   "prompt": "Quick burst of manual typewriter keystrokes, about eight crisp mechanical key strikes, dry, close-mic, no bell",
+   "prompt_influence": 0.7,
+   "generation_id": "SofGpg9go2ndVS9rWTej",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "campanilla",
+   "archivo": "campanilla.wav",
+   "duracion_s": 0.425,
+   "uso": "fin de una línea tecleada",
+   "ganancia_db": -22,
+   "prompt": "Single small typewriter carriage return bell ding, bright, short natural ring, dry",
+   "prompt_influence": 0.7,
+   "generation_id": "5lpTkJEX1I8AzoYrmmTl",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "cuerda",
+   "archivo": "cuerda.wav",
+   "duracion_s": 0.748,
+   "uso": "hilo que se tiende entre dos fotos",
+   "ganancia_db": -18,
+   "prompt": "Taut thin string pulled tight and plucked once, short low twang with a slight creak, dry, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "TzKg30YFIuGOQYnr7dVo",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "hojas",
+   "archivo": "hojas.wav",
+   "duracion_s": 0.943,
+   "uso": "calendario que pasa hojas (salto de tiempo)",
+   "ganancia_db": -18,
+   "prompt": "Quick flurry of paper calendar pages flipping rapidly, crisp dry rustles, close-mic, short",
+   "prompt_influence": 0.7,
+   "generation_id": "HBlSQjAfZQb0uVmgIB0V",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "carpeta",
+   "archivo": "carpeta.wav",
+   "duracion_s": 0.584,
+   "uso": "carpeta de tramo (cambio de acto)",
+   "ganancia_db": -14,
+   "prompt": "Thick cardboard file folder closing and sliding across a wooden desk, soft dry slap, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "UTSgmuhwIsIuGBzo63Jk",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "alfiler",
+   "archivo": "alfiler.wav",
+   "duracion_s": 0.48,
+   "uso": "alfiler que cae en el mapa",
+   "ganancia_db": -16,
+   "prompt": "Single push pin pressed into a cork board, short soft tick with a tiny thud, dry, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "1R2PRnD8sHPdvC5TPzHB",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "escaner",
+   "archivo": "escaner.wav",
+   "duracion_s": 1.36,
+   "uso": "luz de escáner sobre un documento",
+   "ganancia_db": -22,
+   "prompt": "Short flatbed scanner light sweep, soft electronic motor hum gliding once across, quiet, dry",
+   "prompt_influence": 0.6,
+   "generation_id": "GobaosLDjbku7JuRYKlV",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "casete",
+   "archivo": "casete.wav",
+   "duracion_s": 0.771,
+   "uso": "inicio de una cita grabada (video, audio, llamada)",
+   "ganancia_db": -16,
+   "prompt": "Cassette tape recorder play button pressed with a mechanical clunk and brief soft tape hiss, dry, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "LLW5OGe9AnL0dTd4uA6d",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "lampara",
+   "archivo": "lampara.wav",
+   "duracion_s": 0.107,
+   "uso": "luz sobre la pieza nombrada",
+   "ganancia_db": -18,
+   "prompt": "Single crisp desk lamp push-button switch click, clearly audible plastic click, dry, close-mic, no tail",
+   "prompt_influence": 0.8,
+   "generation_id": "dlhXcIl2iOYlNpIeBS0M",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "roce",
+   "archivo": "roce.wav",
+   "duracion_s": 0.294,
+   "uso": "foto o ficha que se voltea",
+   "ganancia_db": -20,
+   "prompt": "Single photo print flipped over on a wooden desk, quick soft paper swish and light tap, dry, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "Kn2kKoDzRllvhQaqdrZp",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "disco",
+   "archivo": "disco.wav",
+   "duracion_s": 1.091,
+   "uso": "objeto que entra (un disco)",
+   "ganancia_db": -18,
+   "prompt": "Compact disc sliding out of a paper sleeve and spinning briefly on a desk, soft plastic whirr settling to a stop, dry",
+   "prompt_influence": 0.6,
+   "generation_id": "9o8kNwn4SRmqjOx8AINh",
+   "flow_id": "jIV8jOBydDAvs37vG0s1"
+  },
+  {
+   "id": "billetes",
+   "archivo": "billetes.wav",
+   "duracion_s": 0.892,
+   "uso": "billetes que pasan de mano (ruta del dinero)",
+   "ganancia_db": -18,
+   "prompt": "Short stack of paper banknotes riffled quickly with the thumb, crisp dry paper flutter, close-mic, no tail",
+   "prompt_influence": 0.7,
+   "generation_id": "5JghMPY2oxjYnbb7Xrrp",
+   "flow_id": "yZmEHwMw1YVsn7EW81Zk"
+  },
+  {
+   "id": "impresora",
+   "archivo": "impresora.wav",
+   "duracion_s": 1.36,
+   "uso": "ticket o recibo que se imprime",
+   "ganancia_db": -18,
+   "prompt": "Small thermal receipt printer printing a short receipt, quick buzzing feed and a tiny paper tear, dry, close-mic",
+   "prompt_influence": 0.7,
+   "generation_id": "0ShheEsnQx8VRSs2TUM6",
+   "flow_id": "yZmEHwMw1YVsn7EW81Zk"
+  },
+  {
+   "id": "tictac",
+   "archivo": "tictac.wav",
+   "duracion_s": 1.496,
+   "uso": "reloj que avanza (horas que pasan)",
+   "ganancia_db": -18,
+   "prompt": "Mechanical wall clock ticking four times, steady crisp tick-tock, dry, close-mic, no chime",
+   "prompt_influence": 0.7,
+   "generation_id": "NnFz3P3YVdlR9rv4n3VO",
+   "flow_id": "yZmEHwMw1YVsn7EW81Zk"
   }
  ]
 }

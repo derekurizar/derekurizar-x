@@ -1,0 +1,77 @@
+{
+ "id": "rutadinero",
+ "clase": "grafica",
+ "descripcion": "«Siga el dinero»: de 2 a 4 fichas en zigzag (quién da y quién recibe); entre cada par se traza una flecha, billetes con «Q» viajan por ella y el monto aterriza junto a la flecha.",
+ "cuando": "La voz sigue un dinero de mano en mano (fondo público → empresa → cuenta; quién le pagó a quién y cuánto), un tramo por frase.",
+ "parametros": {
+  "nodos": {
+   "tipo": "lista",
+   "requerido": true,
+   "descripcion": "De 2 a 4 fichas en el orden del dinero: [{\"nombre\": ≤ 18 caracteres, \"rol\": ≤ 16 («Institución», «Proveedor», «En el extranjero»)}]. Solo actores con respaldo en los hechos."
+  },
+  "montos": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "Un texto por tramo, como se lee («Q12 millones», ≤ 14 caracteres), con respaldo en las cifras; \"\" deja ese tramo sin etiqueta."
+  },
+  "tramo1_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que entra la segunda ficha y se traza la primera flecha."
+  },
+  "tramo2_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que entra la tercera ficha y se traza la segunda flecha."
+  },
+  "tramo3_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que entra la cuarta ficha y se traza la tercera flecha."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "nodos": [
+    {
+     "nombre": "Fondo público",
+     "rol": "Institución"
+    },
+    {
+     "nombre": "Empresa A",
+     "rol": "Proveedor"
+    },
+    {
+     "nombre": "Cuenta B",
+     "rol": "En el extranjero"
+    }
+   ],
+   "montos": [
+    "Q12 millones",
+    "Q9 millones"
+   ]
+  }
+ },
+ "tamano": [
+  760,
+  620
+ ],
+ "fondo": "ninguno",
+ "sonido": "billetes",
+ "sonidos": [
+  {
+   "id": "tic",
+   "en": "tramo1"
+  },
+  {
+   "id": "tic",
+   "en": "tramo2"
+  },
+  {
+   "id": "tic",
+   "en": "tramo3"
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

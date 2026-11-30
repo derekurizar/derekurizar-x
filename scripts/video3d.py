@@ -12,20 +12,27 @@ escribe con cada `dice` del guion ya convertido en su segundo. La voz y Scribe s
 mismos comandos de scripts/video.py (locucion.json tiene su misma forma). Guía: referencias/flujo-video3d.md.
 
 Subcomandos (TRABAJO = sesiones/video3d-<slug>):
-  preparar SLUG --tema "…" [--desde CARPETA] [--paleta P] [--musica-tema T] [--duracion S]
+  preparar SLUG --tema "…" [--desde CARPETA] [--paleta P] [--musica-tema T] [--duracion S] [--modo pueblo|relieve]
+  forma TRABAJO                      modos pueblo y relieve: la forma del dato verificado elige la escena → forma.json
+                                     (scripts/video3d_modos.py; los gates PB y RL entran en guion --check)
         crea TRABAJO; --desde copia las cifras verificadas (base/datos.json) de un trabajo o una entrega anterior
   datos TRABAJO --sumar ARCHIVO      añade a base/datos.json las cifras verificadas de un verificacion_*.json y el año
-                                     de cada hecho fechado (anio-AAAA, si una cita lo trae: lo que la voz dirá)
+                                     de cada hecho fechado (anio-AAAA, si una cita lo trae: lo que la voz dirá); lee
+                                     también el formato del historia-verificador (estado confirmado|una_fuente y fuentes[])
+  estilo TRABAJO [--check]           qué dibuja cada estilo, cuánto se ha usado y cuál domina; --check: C3D1 sobre direccion.json
+  serie SLUG [--check]               una serie 3D (preparar --serie S --parte N --de M, 2 o 3 partes): sus partes; --check: S3D7
   digesto TRABAJO                    lo que necesita quien escribe: cifras, lugares, piezas, eventos, estilos, reglas
   ganchos TRABAJO --check [--cuadros] [--clips] | --usar ID
         ganchos.json (5 candidatos a escena 1): reglas del gancho; cuadros y clip mudo de cada candidato; copia el elegido;
         avisa si la familia repite la de los últimos 2 videos 3D (rotación)
   guion TRABAJO --check              gates C3D1–C3D11 (concordancia) + V2–V5 (un caption por plataforma) → locucion.json
                                      y maqueta.json (estimado)
-  aplicar TRABAJO --escena N --elemento CLASE:I --set CLAVE=VALOR [--quitar CLAVE] [--por "…"]
+  aplicar TRABAJO --escena N --elemento CLASE:I --set [ELEMENTO@]CLAVE=VALOR [--quitar CLAVE] [--por "…"] [--sugerir]
                                      ajusta lo que se ve en una escena (marca, cámara, cifra, evento, anotación, titular)
                                      sin tocar la voz; rastro en guion.ajustes; corre guion --check (y tiempos, con voz
-                                     real) y deshace si fallan
+                                     real: tiempos.json con real: true) y deshace si fallan; --sugerir: con una clave de
+                                     cámara que falla, el rango de azimut y elevación que pasa
+  aplicar TRABAJO --elemento portada_t --set valor=S|evento [--quitar valor]   la portada (cuadro 0) con rastro (m415)
   storyboard TRABAJO                 un cuadro por clave de cámara y por evento → storyboard/hoja.jpg (antes de la voz)
   voz | voz-falsa | descargar | partir | escuchar TRABAJO […]    → scripts/video.py (los mismos comandos de /video;
                                      escuchar = V11, la escucha independiente con whisper)
@@ -53,6 +60,7 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import numeros_es as NE  # noqa: E402
+import video3d_modos as MODOS_3D  # noqa: E402
 import verificacion as VM  # noqa: E402
 import video as VD  # noqa: E402
 import maqueta3d as M3  # noqa: E402  (el catálogo del vocabulario: maqueta3d.py catalogo)
@@ -63,6 +71,7 @@ DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los dem
 ESCENAS = (4, 9)                     # contando el gancho y el cierre; el tope crece con la duración (SEG_POR_ESCENA)
 SEG_POR_ESCENA = 7                   # un video largo lleva las escenas que necesite: ≈ una cada 7 s del objetivo
 GANCHO_VOZ_S = 6.0                   # la voz del gancho (medido con /analyze-improve: ≤ 6 s)
+SFX_AVISO_S = 60.0                   # m403, m413: un video 3D más largo que esto sin ningún `sfx` sale mudo de efectos (C3D9 aviso)
 GUATEMALA_S = 6.0                    # «Guatemala» se oye antes de este segundo
 EVENTO_GANCHO_S = 1.0                # el gancho es un evento 3D: algo pasa antes de este segundo (M3D9)
 RITMO_AVISO_S, RITMO_S = 6.0, 9.0    # C3D7: segundos sin nada nuevo en pantalla (la cámara sigue moviéndose)
@@ -70,13 +79,19 @@ CIERRE_VOZ = 160                     # F9: la voz del cierre, de 160 caracteres 
 ADELANTO = 0.25                      # marcas y cifras empiezan a entrar un poco antes de la palabra
 COLA_CORTE, COLA_CIERRE = 0.45, 2.8  # aire tras una escena que cierra secuencia; «Sígueme en» se queda en pantalla
 SEGUIR_S = 3.0                       # el botón «Sígueme» a mitad del video
+VELO_ANTES_S = 3.0                   # m371: el velo del cierre (frase final + «Sígueme en») entra ≥ 3 s antes del final
 ESTILOS = os.path.join(RAIZ, "design", "sets3d", "estilos.json")
 MAQUETA3D = os.path.join(RAIZ, "scripts", "maqueta3d.py")
 REENVIO = ("voz", "voz-falsa", "descargar", "partir", "escuchar")   # escuchar = V11 (whisper): solo usa locucion.json y audio/
+ESTILO_DESDE = "2026-11-27"          # C3D1 del estilo dominante: solo para los TRABAJOS preparados desde ese día
+ESTILO_VENTANA, ESTILO_DOMINA = 6, 3   # C3D1: un estilo global que va en ≥ 3 de los últimos 6 videos (sin sagas) se compara ante el usuario
+SERIE_MAX = 3                        # una serie 3D tiene 2 o 3 partes (S3D1); solo cuando el usuario la pide
 ROTACION_GANCHOS = 2                 # la familia del gancho de los últimos 2 videos 3D no se repite (aviso)
 REGISTRO = os.path.join(RAIZ, "memoria", "videos3d.json")
 RE_DISTANCIA = re.compile(r"\b\d[\d.,]*\s*(?:km|kil[oó]metros?|m|metros?)\b", re.I)   # C3D11: un pin que dice una distancia
 HANDLE = "@DerekUrizar"
+# m339: una fórmula de atribución en la voz («según Cornell», «de acuerdo con el INE»): la fórmula y su primera palabra
+RE_ATRIBUCION = re.compile(r"\b(?:seg[uú]n|de acuerdo con)\s+(?:(?:el|la|los|las|un|una)\s+)?[\w-]+", re.I)
 
 
 def leer(p):
@@ -108,6 +123,162 @@ def estado(trabajo):
     return leer(os.path.join(trabajo, "video3d.json"))
 
 
+# ---------- el estilo: qué puede dibujar cada uno, cuánto se ha usado y cuál domina ----------
+def capacidad_estilos():
+    """{motor: {"escalas": [...], "entradas": n, "piezas": [...]}} del catálogo del vocabulario: lo que cada motor sabe
+    dibujar. Un estilo de Blender solo dibuja lo que su motor tiene; por eso se decide POR MUNDO."""
+    cap = {}
+    try:
+        entradas = leer(os.path.join(RAIZ, "design", "sets3d", "vocabulario.json")).get("entradas") or []
+    except (OSError, ValueError):
+        return cap
+    for e in entradas:
+        for m in e.get("motores") or []:
+            c = cap.setdefault(m, {"escalas": [], "entradas": 0, "piezas": []})
+            c["entradas"] += 1
+            if e.get("clase") == "mundo" and e.get("tipo") not in c["escalas"]:
+                c["escalas"].append(e.get("tipo"))
+            if e.get("clase") in ("pieza", "evento", "anotacion"):
+                c["piezas"].append(e.get("tipo"))
+    return cap
+
+
+def uso_estilos(hechos):
+    """{estilo: {"mundos": n, "videos": n, "ultimo": slug}} de memoria/videos3d.json (por_mundo; si falta, el global)."""
+    uso = {}
+    for v in hechos:
+        pm = v.get("por_mundo") or {}
+        ids = [(x.get("estilo") if isinstance(x, dict) else x) for x in pm.values()] or [v.get("estilo")]
+        for e in ids:
+            if e:
+                uso.setdefault(e, {"mundos": 0, "videos": 0, "ultimo": None})["mundos"] += 1
+        for e in {x for x in ids if x}:
+            uso[e]["videos"] += 1
+            uso[e]["ultimo"] = v.get("slug")
+    return uso
+
+
+def estilo_dominante(st):
+    """(estilo, veces, ventana): el estilo GLOBAL que llevan ≥ ESTILO_DOMINA de los últimos ESTILO_VENTANA videos 3D (sin
+    este, sin las sagas, que tienen canon, y sin las partes 2…M de una serie, que heredan). (None, 0, n) si ninguno. No
+    prohíbe nada: quien lo repite le enseña al usuario el mismo cuadro en otro candidato (C3D1)."""
+    if st.get("fixture"):
+        return None, 0, 0
+    hechos = [v for v in hechos_3d() if v.get("slug") != st.get("slug") and not v.get("modo")
+              and not ((v.get("serie") or {}).get("parte") or 1) > 1][-ESTILO_VENTANA:]
+    cuenta = {}
+    for v in hechos:
+        if v.get("estilo"):
+            cuenta[v["estilo"]] = cuenta.get(v["estilo"], 0) + 1
+    top = max(cuenta, key=cuenta.get) if cuenta else None
+    return (top, cuenta[top], len(hechos)) if top and cuenta[top] >= ESTILO_DOMINA else (None, 0, len(hechos))
+
+
+def revisar_estilo(est, st):
+    """C3D1 sobre `estilo` (de direccion.json o de guion.json): la confianza baja la resuelve el usuario, y un estilo que
+    domina los últimos videos no se repite sin enseñarle al usuario el mismo cuadro en otro candidato. → [fallas]"""
+    f = []
+    if est.get("confianza") == "baja" and not est.get("elegido_por_usuario"):
+        f.append("C3D1 estilo.confianza es «baja»: pregunta al usuario cuál estilo va (con cuadros de los candidatos) y "
+                 "anota estilo.elegido_por_usuario: true")
+    heredado = bool(serie_de(st)) and serie_de(st)["parte"] > 1
+    dom, veces, n = estilo_dominante(st)
+    if (dom and est.get("id") == dom and not est.get("elegido_por_usuario") and not est.get("comparado_auto")
+            and not st.get("modo") and not heredado and (st.get("fecha") or "") >= ESTILO_DESDE):
+        f.append("C3D1 el estilo «%s» va en %d de los últimos %d videos 3D: no se repite por costumbre. Pon confianza «baja», "
+                 "candidatos con el mejor estilo distinto que SÍ dibuja esos mundos (digesto: «Qué estilo puede ir en cada "
+                 "mundo») y el mismo cuadro en cada uno (estilos/<id>/): el usuario elige (y se anota "
+                 "estilo.elegido_por_usuario: true; con args.auto, estilo.comparado_auto: true)" % (dom, veces, n))
+    return f
+
+
+# ---------- la serie 3D (2 o 3 partes; solo si el usuario la pide) ----------
+def serie_de(st):
+    """{slug, parte, de, titulo} si el TRABAJO es una parte de una serie 3D; si no, None."""
+    s = st.get("serie")
+    return s if isinstance(s, dict) and s.get("slug") and s.get("parte") and s.get("de") else None
+
+
+def ruta_plan_serie(slug):
+    return os.path.join(RAIZ, "sesiones", "video3d-serie-" + slug, "serie.json")
+
+
+def plan_serie(slug):
+    p = ruta_plan_serie(slug)
+    return leer(p) if os.path.exists(p) else None
+
+
+def parte_serie(plan, n):
+    return next((x for x in (plan or {}).get("partes") or [] if x.get("n") == n), None)
+
+
+def revisar_serie(g, st, loc):
+    """S3D1–S3D6 sobre el guion de una parte de una serie 3D. → (fallas, avisos)"""
+    import serie as SR  # noqa: E402  (las mismas palabras de /serie: la invitación y «Parte 1 · perfil»)
+    S = serie_de(st)
+    f, av = [], []
+    n, M = S["parte"], S["de"]
+    plan = plan_serie(S["slug"])
+    gs = g.get("serie") or {}
+    if (gs.get("slug"), gs.get("parte"), gs.get("de")) != (S["slug"], n, M):
+        f.append("S3D1 guion.serie = {\"slug\": \"%s\", \"parte\": %d, \"de\": %d, \"titulo\": …} (lo de video3d.json)" % (S["slug"], n, M))
+    escenas = escenas_de(g)
+    # S3D2 el gancho dice qué parte es (en el kicker del titular) y la parte se entiende sola
+    kick = ((escenas[0].get("titular") or {}).get("kicker") or "") if escenas else ""
+    if not re.search(r"parte\s*%d\b" % n, kick, re.I):
+        f.append("S3D2 el titular del gancho lleva el kicker «Parte %d de %d» (hoy: «%s»)" % (n, M, kick))
+    for e in escenas:
+        m = SR.NO_SOLA.search(e.get("texto") or "")
+        if m:
+            f.append("S3D2 escena %s: «%s»: cada parte se entiende sola (recuerda el hecho en una frase, no mandes a otro video)" % (e.get("n"), m.group(0)))
+    cierre = escenas[-1] if escenas and escenas[-1].get("tipo") == "cierre" else {}
+    inv = (cierre.get("invitacion") or "").strip()
+    if n < M:
+        # S3D3 el puente: la última oración de la voz invita a seguir y dice qué cuenta la parte siguiente
+        if not inv:
+            f.append("S3D3 parte %d de %d: el cierre lleva `invitacion`, la última oración de la voz (tras la frase final): "
+                     "«Sígueme: en la %s parte, <lo que cuenta>»" % (n, M, SR.ORDINAL.get(n + 1, "siguiente")))
+        else:
+            if not SR.RE_SIGUEME.search(inv):
+                f.append("S3D3 la invitación pide seguir la cuenta («Sígueme: en la %s parte…»)" % SR.ORDINAL.get(n + 1, "siguiente"))
+            if not re.search(r"\b(%s|siguiente|pr[oó]xima)\s+parte\b|\bparte\s+(%s|%d)\b" % (SR.ORDINAL.get(n + 1, "siguiente"), SR.CARDINAL.get(n + 1, "x"), n + 1), inv, re.I):
+                f.append("S3D3 la invitación nombra la parte que sigue («en la %s parte…»)" % SR.ORDINAL.get(n + 1, "siguiente"))
+            if VD.palabras(inv) > SR.INVITACION_PALABRAS:
+                f.append("S3D3 la invitación tiene %d palabras; va ≤ %d" % (VD.palabras(inv), SR.INVITACION_PALABRAS))
+    elif inv:
+        f.append("S3D3 la última parte no lleva `invitacion`: todo se paga y el cierre es el de la serie")
+    # S3D4 desde la parte 2: «Empieza por la Parte 1 · fijada en mi perfil» en pantalla (la pone el script) y en cada caption
+    cap = g.get("caption") if isinstance(g.get("caption"), dict) else {}
+    for k, _ in VD.PLATAFORMAS:
+        t = cap.get(k) or ""
+        if t and not re.search(r"parte\s*%d\s*(de|/)\s*%d" % (n, M), t, re.I):
+            f.append("S3D4 caption.%s dice «Parte %d de %d» (en Shorts, «(%d/%d)» en el título)" % (k, n, M, n, M))
+        if t and n > 1 and not SR.RE_PARTE1_PERFIL.search(t):
+            f.append("S3D4 caption.%s manda a la Parte 1: «Empieza por la Parte 1, fijada en mi perfil»" % k)
+    # S3D5 un mundo: la serie comparte estilo y paleta con su parte 1
+    p1 = parte_serie(plan, 1) if n > 1 else None
+    if n > 1 and not plan:
+        f.append("S3D5 falta %s: prepara la parte 1 primero (preparar --serie %s --parte 1 --de %d)" % (rel(ruta_plan_serie(S["slug"])), S["slug"], M))
+    elif p1:
+        g1 = os.path.join(RAIZ, p1.get("trabajo") or "", "guion.json")
+        e1 = ((leer(g1).get("estilo") or {}).get("id")) if os.path.exists(g1) else (plan.get("estilo"))
+        if e1 and (g.get("estilo") or {}).get("id") != e1:
+            f.append("S3D5 la serie comparte un mundo: el estilo global es «%s», el de la parte 1 (llegó «%s»)" % (e1, (g.get("estilo") or {}).get("id")))
+        if plan.get("paleta") and st.get("paleta") != plan["paleta"]:
+            f.append("S3D5 la serie comparte la paleta «%s» (este TRABAJO tiene «%s»)" % (plan["paleta"], st.get("paleta")))
+    # S3D6 cada parte trae lo nuevo: no repite el titular ni la frase final de otra parte
+    for x in (plan or {}).get("partes") or []:
+        gx = os.path.join(RAIZ, x.get("trabajo") or "", "guion.json")
+        if x.get("n") == n or not os.path.exists(gx):
+            continue
+        ex = escenas_de(leer(gx))
+        if ex and escenas and M3.normal(ex[0].get("texto") or "") == M3.normal(escenas[0].get("texto") or ""):
+            f.append("S3D6 el gancho es el mismo de la parte %d: cada parte abre con lo suyo" % x["n"])
+        if ex and cierre and M3.normal(ex[-1].get("final") or "") == M3.normal(cierre.get("final") or ""):
+            f.append("S3D6 la frase final es la misma de la parte %d" % x["n"])
+    return f, av
+
+
 # ---------- datos: las cifras verificadas que respaldan cada número ----------
 def cifras_ok(trabajo):
     """(valores [(número, factor)], cifras verificadas por id) de base/datos.json: lo único que respalda un número."""
@@ -133,7 +304,13 @@ NOMBRA_S = 3.0                            # C3D16: cada tramo dice dónde estamo
 def hechos_ok(trabajo):
     """Los ids que sostienen lo que se dibuja: hechos (confirmado | una_fuente) y cifras (verificada | ajustada) de los
     verificacion_*.json del TRABAJO, más las cifras de base/datos.json."""
-    ids = set(cifras_ok(trabajo)[1])
+    return set(cifras_ok(trabajo)[1]) | set(verificados(trabajo))
+
+
+def verificados(trabajo):
+    """{id: hecho o cifra} de los verificacion_*.json del TRABAJO que se pueden afirmar: hechos y cifras con estado
+    confirmado | una_fuente (el historia-verificador) y cifras verificada | ajustada."""
+    out = {}
     try:
         nombres = sorted(n for n in os.listdir(trabajo) if n.startswith("verificacion") and n.endswith(".json"))
     except OSError:
@@ -143,9 +320,10 @@ def hechos_ok(trabajo):
             d = leer(os.path.join(trabajo, n))
         except (OSError, ValueError):
             continue
-        ids.update(h["id"] for h in d.get("hechos") or [] if h.get("id") and h.get("estado") in ("confirmado", "una_fuente"))
-        ids.update(c["id"] for c in d.get("cifras") or [] if c.get("id") and c.get("veredicto") in ("verificada", "ajustada"))
-    return ids
+        for h in (d.get("hechos") or []) + (d.get("cifras") or []):
+            if isinstance(h, dict) and h.get("id") and (h.get("estado") in ("confirmado", "una_fuente") or h.get("veredicto") in ("verificada", "ajustada")):
+                out.setdefault(h["id"], h)
+    return out
 
 
 def revisar_escenas(g, MUNDOS, trabajo):
@@ -189,8 +367,11 @@ def revisar_escenas(g, MUNDOS, trabajo):
             else:
                 fp = M3.ficha(pz.get("tipo"), "pieza") or {}
                 if fp.get("gente"):
-                    dp = (fp.get("parametros") or {}).get("personas") or {}
-                    gente += int(pz.get("personas", dp.get("defecto", 1)) or 0)
+                    P = fp.get("parametros") or {}
+                    if "personas" not in P and "n" in P and pz.get("objeto", "persona") == "persona":   # el pueblo de 100: dibuja n
+                        gente += int(pz.get("n", (P["n"] or {}).get("defecto", 1)) or 0)
+                    else:
+                        gente += int(pz.get("personas", (P.get("personas") or {}).get("defecto", 1)) or 0)
         if esc["quien"].strip().lower() not in NADIE and gente < 2:
             fallas.append("C3D17 el mundo «%s»: `escena.quien` dice «%s» y en la escena hay %d persona(s): pon al menos 2 haciendo algo "
                           "(objetos con `gente` del catálogo, o piezas con `personas`)" % (mid, esc["quien"], gente))
@@ -295,7 +476,7 @@ def pie_del_set(nombre_set):
 def segmentar(texto):
     """Como video.py: (pantalla, voz en palabras, prompt de ElevenLabs, segmentos p/v/num)."""
     NE.AVISOS.clear()
-    segs = NE.segmentos(texto)
+    segs = NE.letras_sueltas(NE.segmentos(texto))   # m310: «la t» → «la te» en la voz, como video.py
     VD.mayuscula_inicial(segs)
     prompt = VD.sin_comillas(VD.con_breaks("".join(s["v"] for s in segs)))
     for s in segs:
@@ -355,7 +536,8 @@ def locucion_de(g):
     escenas = escenas_de(g)
     for k, e in enumerate(escenas):
         try:
-            pantalla, voz, prompt, segs = segmentar(e.get("texto") or "")
+            inv = (e.get("invitacion") or "").strip() if e.get("tipo") == "cierre" else ""   # S3D3: una serie 3D
+            pantalla, voz, prompt, segs = segmentar(((e.get("texto") or "") + (" " + inv if inv else "")).strip())
         except ValueError as ex:
             fallas.append("V3 escena %d: %s" % (e.get("n", k + 1), ex))
             continue
@@ -367,7 +549,7 @@ def locucion_de(g):
         cola = COLA_CIERRE if e.get("tipo") == "cierre" else (0.0 if sigue else COLA_CORTE)
         loc.append({"n": e.get("n", k + 1), "tipo": e.get("tipo") or "toma", "acto": e.get("acto"), "secuencia": sec,
                     "plantilla": "maqueta", "tuit": None, "pantalla": pantalla, "voz": voz, "prompt": prompt, "segmentos": segs,
-                    "cola": cola, "estimado_s": round(VD.segundos_voz(voz) + cola, 2)})   # el estimador de todos los flujos
+                    "cola": cola, "estimado_s": round(VD.segundos_voz(voz, pausas=True) + cola, 2)})   # el estimador de todos los flujos, con las pausas (m409)
     return loc, fallas
 
 
@@ -429,11 +611,29 @@ def secuencias_de(loc):
     return out, fallas
 
 
+def publicado(ref, piezas):
+    """m341 · C3D3: «<id de la pieza>.<lugar>» es un lugar que PUBLICA una pieza del mundo (`_lugares` de su resolver,
+    p. ej. orilla-hoy.tular); que exista de verdad lo dice M3D2 en `maqueta3d.py check`."""
+    pid, punto, lug = ref.partition(".")
+    return bool(punto and lug and pid in piezas)
+
+
+def tiene_sfx(x):
+    """¿Algún evento, marca, cifra o clave del guion lleva `sfx`? (m403, m413)"""
+    if isinstance(x, dict):
+        return bool(x.get("sfx")) or any(tiene_sfx(v) for v in x.values())
+    if isinstance(x, list):
+        return any(tiene_sfx(v) for v in x)
+    return False
+
+
 def revisar_guion(g, st, trabajo):
     """C3D1–C3D11 y V2–V4 sobre guion.json → (fallas, avisos, locución)."""
     fallas, avisos = [], []
     escenas = escenas_de(g)
     valores, por_id = cifras_ok(trabajo)
+    if st.get("modo") == "pueblo":   # el nombre de la saga («El pueblo de 100», «de cada 1,000») no es un dato: no pide respaldo (C3D5)
+        valores = sorted(set(valores) | {(100.0, VM.factor_unidad("personas")), (1000.0, VM.factor_unidad("personas"))}, key=lambda x: (x[0], str(x[1])))
     MUNDOS = mundos_de(g)
     est_id = (g.get("estilo") or {}).get("id")
     lug_m = {k: lugares_de_mundo(v or {}, est_id) for k, v in MUNDOS.items()}
@@ -499,9 +699,7 @@ def revisar_guion(g, st, trabajo):
         fallas.append("C3D1 falta estilo.id y estilo.razon (un solo estilo por video, con el porqué)")
     elif catalogo and est["id"] not in catalogo:
         fallas.append("C3D1 estilo «%s» no está en design/sets3d/estilos.json (%s)" % (est["id"], ", ".join(sorted(catalogo))))
-    if est.get("confianza") == "baja" and not est.get("elegido_por_usuario"):
-        fallas.append("C3D1 estilo.confianza es «baja»: pregunta al usuario cuál estilo va (con cuadros de los candidatos) y "
-                      "anota estilo.elegido_por_usuario: true")
+    fallas += revisar_estilo(est, st)
     if any("estilo" in x for e in escenas for _, x in elementos(e)) or any("estilo" in e for e in escenas):
         fallas.append("C3D1 un solo estilo por video: ninguna escena ni pieza lleva `estilo` propio")
     if not (g.get("idea_visual") or "").strip():
@@ -586,14 +784,16 @@ def revisar_guion(g, st, trabajo):
             textos = (M3.textos_anotacion(o, mundo.get("escala") or "pais") if clase == "anotacion"   # sus reglas dicen qué se lee
                       else [o.get(c) for c in ("texto", "sub", "kicker", "valor", "rotulo") if isinstance(o.get(c), str)])
             for texto in textos:
+                if serie_de(st):   # «Parte 2 de 3» es el nombre de la parte, no un dato (S3D2)
+                    texto = re.sub(r"\bparte\s*%d\s*(de|/)\s*%d\b" % (serie_de(st)["parte"], serie_de(st)["de"]), "", texto, flags=re.I)
                 sin = VD.sin_respaldo(texto, valores)
                 if sin:
                     fallas.append("C3D5 escena %d: «%s» lleva un número sin respaldo (%s)" % (n, texto, ", ".join(map(str, sin))))
             if clase == "camara":
                 m = o.get("mira")
-                if isinstance(m, str) and m not in lugares:
+                if isinstance(m, str) and m not in lugares and not publicado(m, piezas):
                     fallas.append("C3D3 escena %d: la cámara mira «%s», que no es un lugar del mundo «%s» (su set o receta, o mundo.lugares)" % (n, m, mid_o))
-            if clase == "marca" and isinstance(o.get("lugar"), str) and o["lugar"] not in lugares:
+            if clase == "marca" and isinstance(o.get("lugar"), str) and o["lugar"] not in lugares and not publicado(o["lugar"], piezas):
                 fallas.append("C3D3 escena %d: marca en «%s», que no es un lugar del mundo «%s» (su set o receta, o mundo.lugares)" % (n, o.get("lugar"), mid_o))
             if clase == "marca":
                 dice_distancia = RE_DISTANCIA.search("%s %s" % (o.get("texto", ""), o.get("sub", "")))
@@ -611,6 +811,17 @@ def revisar_guion(g, st, trabajo):
                     fallas.append("C3D6 escena %d: el evento %s lleva `dur` (segundos) o `hasta_dice`" % (n, o.get("tipo")))
                 if o.get("pieza") and o["pieza"] not in piezas:
                     fallas.append("C3D6 escena %d: el evento usa la pieza «%s», que no está en mundo.piezas" % (n, o["pieza"]))
+                # m355 · C3D5: los años que corre un contador se leen en pantalla: cada uno con su cifra verificada
+                if o.get("tipo") == "correranios" and o.get("contador", True) is not False:
+                    de, a_ = o.get("de"), o.get("a")
+                    if isinstance(de, int) and isinstance(a_, int) and de <= a_:
+                        pref = o.get("cifra_por_anio") or ""
+                        faltan = [y for y in range(de, a_ + 1) if not pref or "%s%d" % (pref, y) not in por_id]
+                        if faltan:
+                            fallas.append("C3D5 escena %d: el contador de «correranios» muestra %d–%d y %s: cada año con su cifra verificada "
+                                          "(`cifra_por_anio` + AAAA en base/datos.json; video3d.py datos --sumar)"
+                                          % (n, de, a_, "le falta `cifra_por_anio`" if not pref else
+                                             "faltan %s" % ", ".join("%s%d" % (pref, y) for y in faltan[:8]) + (" …" if len(faltan) > 8 else "")))
             if clase == "cifra":
                 # C3D4 la cifra entra cuando la voz la dice, con su id verificado; una sola fuente va con su fuente
                 c = por_id.get(o.get("cifra"))
@@ -655,6 +866,23 @@ def revisar_guion(g, st, trabajo):
             vivas, mundo_prev = [], cambios_e[-1][1]
         t0 += x["estimado_s"]
 
+    # m339 · atribución hablada (usuario, 2026-11-17): solo para lo que está en disputa, los alegatos y las citas; una
+    # cifra de una sola fuente lleva su fuente EN PANTALLA (C3D4), no en la voz, y la misma fórmula no se repite
+    formulas = {}
+    for e in escenas:
+        texto = e.get("texto") or ""
+        dichas = [" ".join(m.group(0).lower().split()) for m in RE_ATRIBUCION.finditer(texto)]
+        for d in dichas:
+            formulas.setdefault(d, []).append(e.get("n"))
+        unicas = [o.get("cifra") for o in e.get("cifras") or [] if (por_id.get(o.get("cifra")) or {}).get("una_fuente")]
+        if dichas and unicas:
+            avisos.append("C3D4 escena %s: la voz atribuye («%s») y la cifra %s es de una sola fuente: su fuente va en pantalla "
+                          "(`fuente`), no en la voz; la atribución hablada es para lo que está en disputa, los alegatos y las citas"
+                          % (e.get("n"), dichas[0], ", ".join(unicas)))
+    for d, ns in formulas.items():
+        if len(ns) > 1:
+            avisos.append("C3D4 la voz repite «%s» en las escenas %s: una vez basta (la fuente va en pantalla)" % (d, ", ".join(map(str, ns))))
+
     # C3D6 el gancho: un evento en el segundo cero, voz corta y «Guatemala» pronto
     if escenas and loc:
         g1, x1 = escenas[0], loc[0]
@@ -676,10 +904,26 @@ def revisar_guion(g, st, trabajo):
             fallas.append("C3D6 «Guatemala» se oye en los primeros %.0f s (hoy: %s)" % (GUATEMALA_S, "nunca" if oido is None else "≈ %.1f s" % oido))
         if not (g1.get("titular") or {}).get("texto"):
             fallas.append("C3D6 el gancho lleva titular: se entiende sin sonido")
+        # m336: la portada es el cuadro cero; un evento que CRECE (florecer, crecer, poblar…) apenas empezó ahí y la
+        # miniatura contradice su titular. `portada_t` (segundos, dentro del gancho) o "evento" (al terminar el primer
+        # evento del gancho) la dibuja en otro cuadro
+        pt = g.get("portada_t")
+        if pt is not None and pt != "evento" and not (isinstance(pt, (int, float)) and not isinstance(pt, bool) and 0 <= pt <= x1["estimado_s"]):
+            fallas.append("C3D6 `portada_t` va en segundos dentro del gancho (0–%.1f s) o \"evento\" (al terminar su primer evento)" % x1["estimado_s"])
+        ev0 = next((ev for ev in g1.get("eventos") or [] if not ev.get("dice") and isinstance(ev.get("dur"), (int, float))), None)
+        if pt is None and ev0 and ev0["dur"] > 0:
+            ad = M3.adelanto_de(ev0.get("tipo"), ev0["dur"])
+            if ad is not None and ad / ev0["dur"] < 0.5:
+                avisos.append("C3D6 la portada (el cuadro cero) muestra el evento «%s» del gancho al %d %%: si el titular habla del "
+                              "resultado, declara `portada_t` (segundos) o \"evento\" en el guion" % (ev0.get("tipo"), round(100 * ad / ev0["dur"])))
 
     # C3D7 ritmo: algo nuevo entra en pantalla cada pocos segundos
     cambios.sort()
+    # S3D3: mientras la voz dice la invitación de una serie, la pantalla ya muestra «Sígueme en»: ese rato no cuenta
+    inv_s = VD.segundos_voz((escenas[-1].get("invitacion") or "").strip()) if escenas and serie_de(st) and escenas[-1].get("invitacion") else 0.0
     for (a, qa), (b, qb) in zip(cambios, cambios[1:] + [(t0, "fin")]):
+        if qb == "fin":
+            b -= inv_s
         if b - a > RITMO_S:
             fallas.append("C3D7 ≈ %.0f s sin nada nuevo entre %s y %s (tope %.0f s): añade una clave de cámara, una marca o una cifra"
                           % (b - a, qa, qb, RITMO_S))
@@ -699,8 +943,17 @@ def revisar_guion(g, st, trabajo):
             fallas.append("C3D8 (F9) el cierre anuncia que el video se acabó («%s»)" % anuncia)
         if VD.PROHIBIDO_CIERRE.search(c.get("texto") or ""):
             fallas.append("C3D8 el cierre no nombra fuentes ni dice «sígueme»: eso va en pantalla")
-        if len(xc["voz"]) > CIERRE_VOZ:
-            fallas.append("C3D8 (F9) la voz del cierre tiene %d caracteres; va ≤ %d" % (len(xc["voz"]), CIERRE_VOZ))
+        largo_inv = len((c.get("invitacion") or "").strip())   # S3D3: la invitación de una serie va aparte del tope
+        if len(xc["voz"]) - largo_inv > CIERRE_VOZ + (1 if largo_inv else 0):
+            fallas.append("C3D8 (F9) la voz del cierre tiene %d caracteres; va ≤ %d" % (len(xc["voz"]) - largo_inv, CIERRE_VOZ))
+        if c.get("invitacion") and not serie_de(st):
+            fallas.append("C3D8 `invitacion` es de una serie 3D (preparar --serie): fuera de una serie el cierre no pide seguir con la voz")
+        # m371: cuándo entra el velo (opcional): una frase que la voz del cierre dice o segundos desde que empieza
+        if c.get("velo_dice") and not buscar(estimadas(xc["voz"]), c["velo_dice"], c.get("velo_vez", 1)):
+            fallas.append("C3D2 el cierre: `velo_dice` «%s» no es una frase que su voz dice" % c["velo_dice"])
+        vd = c.get("velo_desde_s")
+        if vd is not None and not (isinstance(vd, (int, float)) and not isinstance(vd, bool) and vd >= 0):
+            fallas.append("C3D8 `velo_desde_s` va en segundos (≥ 0) desde que empieza el cierre")
         # C3D10 el bucle: el cierre vuelve a mirar lo que abrió el gancho
         m0 = ((escenas[0].get("camara") or [{}])[0]).get("mira")
         mf = ((c.get("camara") or [{}])[-1]).get("mira")
@@ -712,8 +965,26 @@ def revisar_guion(g, st, trabajo):
         elif m0 != mf:
             avisos.append("C3D10 el gancho mira «%s» y el cierre «%s»: si el último cuadro se parece al primero, el bucle no se nota" % (m0, mf))
 
+    # m248: `hechos_voz` (opcional) = los ids verificados de lo que la voz afirma sin número; entregar los lleva a fuentes.md
+    hv = g.get("hechos_voz")
+    if hv is not None:
+        if not isinstance(hv, list):
+            fallas.append("V2 `hechos_voz` es una lista de ids de los verificacion_*.json (lo que la voz afirma sin número)")
+        else:
+            ok_ids = hechos_ok(trabajo)
+            sueltos = [i for i in hv if i not in ok_ids]
+            if sueltos:
+                fallas.append("V2 `hechos_voz`: %s no es un hecho confirmado o de una_fuente de los verificacion_*.json del TRABAJO" % ", ".join(map(str, sueltos)))
+    if serie_de(st):   # S3D1–S3D6: una parte de una serie 3D (solo si el usuario la pidió)
+        f_se, a_se = revisar_serie(g, st, loc)
+        fallas += f_se
+        avisos += a_se
     # V5 el texto para publicar: un caption por plataforma (sin él, entregar no escribe caption.md)
     fallas += revisar_caption(g)
+    # V19 obligatoria (m218): `palabra_clave` declarada y en los primeros 100 caracteres de caption.tiktok (desde el 2026-11-18)
+    f_clave, av_clave = VD.revisar_clave_obligatoria(g.get("palabra_clave"), g.get("caption") or {}, st.get("fecha"))
+    fallas += f_clave
+    avisos += av_clave
     # rotación: la familia del gancho elegido no repite la de los últimos videos 3D (aviso, como R9 en /video)
     fam = (g.get("gancho") or {}).get("familia") if isinstance(g.get("gancho"), dict) else None
     if fam and fam in familias_recientes(st):
@@ -727,6 +998,15 @@ def revisar_guion(g, st, trabajo):
         fallas.append("C3D9 duración estimada %.0f s; el objetivo es %d s (±%d %%)" % (estimado, objetivo, TOL * 100))
     if estimado > DURACION_MAX_S:
         fallas.append("C3D9 duración estimada %.0f s: un video 3D dura a lo más %d s (3 min)" % (estimado, DURACION_MAX_S))
+    if estimado > SFX_AVISO_S and not tiene_sfx(escenas):
+        avisos.append("C3D9 ≈ %.0f s sin ningún efecto de sonido: pon `sfx` (design/sfx/catalogo.json) al menos en el evento del gancho "
+                      "y en los cambios de mundo (m403, m413)" % estimado)
+    # PB / RL (m-2026-11-20): en una saga (modo pueblo o relieve) cada número que el pueblo o el mapa muestra sale de una
+    # cifra verificada, con la escena que eligió la forma del dato (scripts/video3d_modos.py)
+    if st.get("modo") in MODOS_3D.MODOS:
+        f2, a2 = MODOS_3D.gates(g, trabajo, st["modo"])
+        fallas += f2
+        avisos += a2
     return fallas, avisos, {"voz": VD.VOZ, "caracteres": sum(len(x["voz"]) for x in loc), "estimado_s": round(estimado, 1),
                             "objetivo_s": objetivo, "n_escenas": len(loc), "voz_continua": bool(secuencias),
                             "secuencias": secuencias, "escenas": loc}
@@ -916,8 +1196,17 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
         capa["aviso"] = "Esquema · no es un lugar real"
     if cierre_x:
         ce = next(e for e in escenas_de(g) if e.get("tipo") == "cierre")
-        capa["cierre"] = {"t": cuadro(cierre_x["off"] + min(cierre_x["fin_voz"] * 0.35, 1.2)), "frase": ce.get("final", ""),
+        t_velo = cierre_x["off"] + min(cierre_x["fin_voz"] * 0.35, 1.2)
+        # m371: el velo del cierre puede entrar más tarde (`velo_dice`: una frase de su voz; `velo_desde_s`: segundos desde
+        # que empieza la escena) para que lo que el cierre construye se vea limpio; siempre ≥ VELO_ANTES_S antes del final
+        if ce.get("velo_dice") or isinstance(ce.get("velo_desde_s"), (int, float)):
+            t_velo = (momento(cierre_x, {"dice": ce["velo_dice"], "vez": ce.get("velo_vez", 1)}) if ce.get("velo_dice")
+                      else cierre_x["off"] + float(ce["velo_desde_s"]))
+            t_velo = max(cierre_x["off"], min(t_velo, total - VELO_ANTES_S))
+        capa["cierre"] = {"t": cuadro(t_velo), "frase": ce.get("final", ""),
                           "redes": [{"nombre": r["nombre"], "handle": r["handle"]} for r in VD.REDES]}
+        if serie_de(st) and serie_de(st)["parte"] > 1:   # S3D4 (como SE9 de /serie)
+            capa["cierre"]["nota"] = "Empieza por la Parte 1 · fijada en mi perfil"
     maqueta = {"version": 1, "video": True, "estilo": (g.get("estilo") or {}).get("id"), "paleta": st.get("paleta"), "fps": FPS,
                "duracion_s": total, "protagonista": g.get("protagonista"), "mundo": mundo, "camara": camara,
                "eventos": sorted(eventos, key=lambda v: v["t"]), "marcas": marcas, "capa": capa}
@@ -942,31 +1231,157 @@ def cmd_preparar(a):
     if not DURACION_MIN_S <= a.duracion <= DURACION_MAX_S:
         print("ERROR: --duracion %d: un video 3D dura de %d a %d s (3 min)" % (a.duracion, DURACION_MIN_S, DURACION_MAX_S), file=sys.stderr)
         return 2
-    trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "video3d-" + a.slug))
-    os.makedirs(os.path.join(trabajo, "base"), exist_ok=True)
-    os.makedirs(os.path.join(trabajo, "audio"), exist_ok=True)
-    datos = os.path.join(trabajo, "base", "datos.json")
-    if a.desde:
-        origen = next((p for p in (os.path.join(a.desde, "base", "datos.json"), os.path.join(a.desde, "datos.json")) if os.path.exists(p)), None)
-        if not origen:
-            return falla("«%s» no tiene base/datos.json ni datos.json" % a.desde)
-        shutil.copyfile(origen, datos)
-    elif not os.path.exists(datos):
-        escribir(datos, {"slug": a.slug, "fecha": datetime.date.today().isoformat(), "cifras": []})
+    # una serie 3D (solo si el usuario la pidió): 2 o 3 partes que comparten investigación, paleta, música y estilo
+    serie = plan = None
+    for k in ("serie", "parte", "de", "titulo", "modo"):   # quien llama desde Python puede no traerlos
+        if not hasattr(a, k):
+            setattr(a, k, None)
+    if a.serie or a.parte or a.de:
+        if not (a.serie and a.parte and a.de):
+            print("ERROR: una serie 3D lleva --serie SLUG --parte N --de M (los tres)", file=sys.stderr)
+            return 2
+        if not (2 <= a.de <= SERIE_MAX and 1 <= a.parte <= a.de):
+            print("ERROR: una serie 3D tiene de 2 a %d partes (--de) y --parte va de 1 a --de; un tema de más partes es de /serie" % SERIE_MAX, file=sys.stderr)
+            return 2
+        if a.modo:
+            print("ERROR: --serie no va con --modo: las sagas (pueblo, relieve) ya son su propia serie", file=sys.stderr)
+            return 2
+        plan = plan_serie(a.serie)
+        if a.parte > 1 and not (plan and parte_serie(plan, 1)):
+            return falla("S3D5 la serie «%s» no tiene parte 1: prepárala primero (--serie %s --parte 1 --de %d)" % (a.serie, a.serie, a.de))
+        if plan and plan.get("de") != a.de:
+            return falla("la serie «%s» se planeó en %d partes (%s); --de %d no coincide" % (a.serie, plan.get("de"), rel(ruta_plan_serie(a.serie)), a.de))
+        if plan and a.parte > 1:   # hereda lo que la parte 1 fijó: la paleta, el tema de la música y los datos verificados
+            p1 = parte_serie(plan, 1)
+            a.paleta = plan.get("paleta") or a.paleta
+            a.musica_tema = a.musica_tema or plan.get("musica_tema")
+            if not a.desde and p1.get("trabajo"):
+                a.desde = os.path.join(RAIZ, p1["trabajo"])
+        serie = {"slug": a.serie, "parte": a.parte, "de": a.de, "titulo": a.titulo or a.tema}
+    # m246: la música, la paleta y el origen se validan ANTES de crear nada (antes quedaban audio/ y base/ a medias)
     pista = VD.elegir_musica_tema(a.musica_tema, a.slug) if a.musica_tema else None
     if a.musica_tema and not pista:
         return falla("no hay música del tema «%s» (%s)" % (a.musica_tema, ", ".join(VD.MUSICA_TEMAS)))
     paletas = leer(os.path.join(RAIZ, "design", "tokens.json"))["noche"]["paletas"]
     paleta = a.paleta or (pista or {}).get("paleta")
+    if paleta is None:
+        return falla("falta la paleta: --paleta P (la del tinte del tema, H8p: %s) o --musica-tema T, que trae la suya" % ", ".join(paletas))
     if paleta not in paletas:
         return falla("paleta «%s» no existe (%s)" % (paleta, ", ".join(paletas)))
+    origen = None
+    if a.desde:
+        origen = next((p for p in (os.path.join(a.desde, "base", "datos.json"), os.path.join(a.desde, "datos.json")) if os.path.exists(p)), None)
+        if not origen:
+            return falla("«%s» no tiene base/datos.json ni datos.json" % a.desde)
+    trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "video3d-" + a.slug))
+    os.makedirs(os.path.join(trabajo, "base"), exist_ok=True)
+    os.makedirs(os.path.join(trabajo, "audio"), exist_ok=True)
+    datos = os.path.join(trabajo, "base", "datos.json")
+    if origen:
+        shutil.copyfile(origen, datos)
+    elif not os.path.exists(datos):
+        escribir(datos, {"slug": a.slug, "fecha": datetime.date.today().isoformat(), "cifras": []})
     escribir(os.path.join(trabajo, "video3d.json"), {
         "tipo": "video3d", "slug": a.slug, "tema": a.tema, "fecha": datetime.date.today().isoformat(), "paleta": paleta,
         "musica": (pista or VD.elegir_musica(paleta, None))["id"], "musica_tema": a.musica_tema, "duracion_s": a.duracion,
-        "desde": rel(os.path.abspath(a.desde)) if a.desde else None, "estado": "preparado"})
+        "desde": rel(os.path.abspath(a.desde)) if a.desde else None, "estado": "preparado", "modo": a.modo,
+        **({"serie": serie} if serie else {})})
+    if serie:   # el plan de la serie: sesiones/video3d-serie-<slug>/serie.json (qué parte es cada TRABAJO)
+        plan = plan or {"version": 1, "slug": a.serie, "de": a.de, "paleta": paleta, "musica_tema": a.musica_tema,
+                        "fecha": datetime.date.today().isoformat(), "partes": []}
+        plan["partes"] = sorted([x for x in plan["partes"] if x.get("n") != a.parte] +
+                                [{"n": a.parte, "slug": a.slug, "titulo": serie["titulo"], "tema": a.tema, "trabajo": rel(trabajo)}],
+                                key=lambda x: x["n"])
+        escribir(ruta_plan_serie(a.serie), plan)
+        print("SERIE %s · parte %d de %d · plan %s" % (a.serie, a.parte, a.de, rel(ruta_plan_serie(a.serie))))
     print("TRABAJO %s · paleta %s · música %s · objetivo %d s" % (rel(trabajo), paleta, estado(trabajo)["musica"], a.duracion))
     print(rel(trabajo))
     return 0
+
+
+def cmd_estilo(a):
+    """estilo TRABAJO [--check]: lo que el director necesita para elegir (qué dibuja cada estilo, cuánto se ha usado, cuál
+    domina) y, con --check, C3D1 sobre direccion.json ANTES de escribir los ganchos."""
+    trabajo = os.path.abspath(a.trabajo)
+    st = estado(trabajo)
+    imprimir_estilos(st)
+    if not a.check:
+        return 0
+    d = os.path.join(trabajo, "direccion.json")
+    if not os.path.exists(d):
+        return falla("falta %s" % rel(d))
+    fallas = revisar_estilo((leer(d).get("estilo") or {}), st)
+    for f in fallas:
+        print("FALLA", f)
+    if not fallas:
+        print("C3D1 estilo OK")
+    return 1 if fallas else 0
+
+
+def cmd_serie(a):
+    """serie SLUG [--check]: el estado de una serie 3D. Con --check, S3D7: la serie entera se revisa antes de la voz
+    (todas las partes preparadas y con su guion pasando `guion --check`). → 0 ok · 1 falta algo."""
+    plan = plan_serie(a.slug)
+    if not plan:
+        return falla("no hay serie «%s» (%s): se crea con preparar --serie" % (a.slug, rel(ruta_plan_serie(a.slug))))
+    faltan = []
+    print("SERIE %s · %d partes · paleta %s" % (plan["slug"], plan["de"], plan.get("paleta")))
+    for n in range(1, plan["de"] + 1):
+        x = parte_serie(plan, n)
+        if not x:
+            print("parte %d · sin preparar" % n)
+            faltan.append("S3D7 la parte %d no está preparada" % n)
+            continue
+        t = os.path.join(RAIZ, x["trabajo"])
+        gp = os.path.join(t, "guion.json")
+        if not os.path.exists(gp):
+            print("parte %d · %s · sin guion" % (n, x["trabajo"]))
+            faltan.append("S3D7 la parte %d (%s) no tiene guion" % (n, x["trabajo"]))
+            continue
+        g = leer(gp)
+        f = revisar_guion(g, estado(t), t)[0] if a.check else []
+        esc = escenas_de(g)
+        print("parte %d · %s · estilo %s · gancho «%s» · cierre «%s»%s" % (
+            n, x["trabajo"], (g.get("estilo") or {}).get("id"), (esc[0].get("texto") or "")[:60] if esc else "",
+            (esc[-1].get("final") or "") if esc else "", " · %d falla(s)" % len(f) if f else ""))
+        if esc and esc[-1].get("invitacion"):
+            print("         puente: %s" % esc[-1]["invitacion"])
+        faltan += ["S3D7 parte %d: %s" % (n, y) for y in f[:6]]
+    if a.check:
+        for y in faltan:
+            print("FALLA", y)
+        if not faltan:
+            print("S3D7 OK: la serie completa tiene guion y pasa sus gates; ya se puede grabar la voz")
+        return 1 if faltan else 0
+    return 0
+
+
+def imprimir_estilos(st):
+    """La sección de estilos del digesto: qué dibuja cada uno (por mundo), cuánto se ha usado y cuál domina."""
+    if not os.path.exists(ESTILOS):
+        return
+    cap, hechos = capacidad_estilos(), [v for v in hechos_3d() if v.get("slug") != st.get("slug")]
+    uso = uso_estilos(hechos)
+    print("\n## Estilos (se decide POR MUNDO: uno global y cada mundo el suyo si hace sentido)\n")
+    for e in leer(ESTILOS)["estilos"]:
+        c, u = cap.get(e.get("motor")) or {}, uso.get(e["id"]) or {}
+        print("- `%s` (%s): %s\n    dibuja mundos %s · %d entradas del catálogo · usado en %d mundo(s) de %d video(s)%s" % (
+            e["id"], e.get("motor"), e.get("cuando", ""), "/".join(c.get("escalas") or ["?"]), c.get("entradas", 0),
+            u.get("mundos", 0), u.get("videos", 0), "" if u else " · NUNCA USADO"))
+    bl = cap.get("blender") or {}
+    print("\n## Qué estilo puede ir en cada mundo\n")
+    print("- mundo `esquema` o `ciudad` (la escena de cerca): solo estilos de three.js. `dia` no es obligatorio: `contorno` "
+          "(un tiempo que ya no existe, ilustración), `voxel` (cosas que se apilan o se cuentan) y `plano` (un mecanismo en corte) también dibujan de cerca.")
+    print("- mundo `pais` (el mapa): cualquier estilo de three.js; y uno de Blender (`arquitecto`, `diorama`, `papel`) SI ese "
+          "mundo solo usa: %s. Dibuja la geografía del set (ríos, lagos, carreteras, volcanes) y las anotaciones sobre lugares "
+          "fijos; lo demás (objetos, lo que se mueve, las piezas y los eventos hechos a medida) no: ese mundo va en three.js o lo que falta se pide en un brief." % ", ".join("`%s`" % x for x in sorted(bl.get("piezas") or [])))
+    print("- Un video puede llevar un mundo `pais` en Blender (la portada, el mapa de época) y sus escenas de cerca en three.js: "
+          "cada tramo se graba con su motor. Blender tarda 12–16× más: úsalo en el mundo donde la forma o la luz lo valen.")
+    dom, veces, n = estilo_dominante(st)
+    if dom and not st.get("modo") and not (serie_de(st) and serie_de(st)["parte"] > 1) and (st.get("fecha") or "") >= ESTILO_DESDE:
+        print("\n**ESTILO DOMINANTE: `%s` es el global de %d de los últimos %d videos.** No está prohibido; si la idea visual lo "
+              "pide otra vez, va con confianza «baja», el mejor candidato distinto y el mismo cuadro en los dos: el usuario "
+              "elige (C3D1; `video3d.py estilo <TRABAJO> --check`)." % (dom, veces, n))
 
 
 RE_ANIO_HECHO = re.compile(r"^(1[0-9]{3}|20[0-9]{2})")
@@ -1000,6 +1415,32 @@ def anios_de_hechos(verif):
     return list(out.values())
 
 
+def no_cuenta(f):
+    """Una fuente que el verificador marcó «NO CUENTA» (historia.py leer: no es oficial, medio de la lista, academia ni
+    archivo) sirve de mapa, no de respaldo."""
+    return f.get("cuenta") is False or "NO CUENTA" in "%s %s" % (f.get("medio") or "", f.get("nota") or "")
+
+
+def cifra_de_historia(c):
+    """m325/m337/m350/m356/m361/m367: una cifra de verificacion_<eje>.json del historia-verificador (`estado` y `fuentes[]`,
+    sin veredicto) → la forma de base/datos.json: confirmado | una_fuente → verificada (una_fuente: true si lo es),
+    valor_final = valor, url/cita/archivo de la primera fuente que cuente; `texto` hace de `concepto` si falta.
+    → (cifra, None) o (None, por qué no entra)."""
+    est = c.get("estado")
+    if est not in ("confirmado", "una_fuente"):
+        return None, "estado «%s»" % est
+    fuentes = [f for f in c.get("fuentes") or c.get("evidencia") or []
+               if isinstance(f, dict) and f.get("url") and f.get("cita") and not no_cuenta(f)]
+    if not fuentes:
+        return None, "sin una fuente que cuente con url y cita"
+    f0 = fuentes[0]
+    out = dict(c, veredicto="verificada", valor_final=c.get("valor_final", c.get("valor")), url=f0["url"], cita=f0["cita"],
+               archivo=f0.get("archivo"), evidencia=fuentes, una_fuente=bool(c.get("una_fuente")) or est == "una_fuente")
+    if not out.get("concepto"):
+        out["concepto"] = c.get("texto") or c["id"]
+    return out, None
+
+
 def cmd_datos(a):
     trabajo = os.path.abspath(a.trabajo)
     ruta = os.path.join(trabajo, "base", "datos.json")
@@ -1007,12 +1448,21 @@ def cmd_datos(a):
     ids, n = {c["id"] for c in datos["cifras"]}, 0
     anios = [c for c in anios_de_hechos(nuevo) if c["id"] not in ids]
     for c in (nuevo.get("cifras") or []) + anios:
-        if c.get("veredicto") not in ("verificada", "ajustada") or c["id"] in ids:
+        if not c.get("id") or c["id"] in ids:
+            continue
+        if not c.get("veredicto") and c.get("estado"):   # el formato del historia-verificador (m325…m367)
+            cid = c["id"]
+            c, por = cifra_de_historia(c)
+            if not c:   # en_disputa, no_confirmado o sin fuente que cuente: fuera, con aviso
+                print("AVISO: %s no entra (%s)" % (cid, por))
+                continue
+        if c.get("veredicto") not in ("verificada", "ajustada"):
             continue
         if not (c.get("url") and c.get("cita")):
             print("AVISO: %s sin url o cita: no entra" % c["id"])
             continue
         datos["cifras"].append(c)
+        ids.add(c["id"])
         n += 1
     escribir(ruta, datos)
     print("%d cifra(s) añadidas a %s (%d en total)%s" % (n, rel(ruta), len(datos["cifras"]),
@@ -1030,15 +1480,36 @@ def cmd_digesto(a):
     for c in por_id.values():
         print("- `%s` · %s %s · %s%s" % (c["id"], c.get("valor_final", c.get("valor")), c.get("unidad", ""), c.get("concepto", ""),
                                        " · UNA FUENTE: lleva la fuente en pantalla" if c.get("una_fuente") else ""))
-    if os.path.exists(ESTILOS):
-        print("\n## Estilos (uno solo por video)\n")
-        for e in leer(ESTILOS)["estilos"]:
-            print("- `%s` (%s): %s" % (e["id"], e.get("motor"), e.get("cuando", "")))
+    imprimir_estilos(st)
+    if serie_de(st):
+        S = serie_de(st)
+        plan = plan_serie(S["slug"]) or {}
+        print("\n## SERIE 3D «%s»: esta es la parte %d de %d (S3D1–S3D7; referencias/flujo-video3d.md § Serie)\n" % (S["slug"], S["parte"], S["de"]))
+        for x in plan.get("partes") or []:
+            gx = os.path.join(RAIZ, x.get("trabajo") or "", "guion.json")
+            ex = escenas_de(leer(gx)) if os.path.exists(gx) else []
+            print("- parte %d · %s%s" % (x["n"], x.get("titulo"), " (ESTA)" if x["n"] == S["parte"] else ""))
+            if ex and x["n"] != S["parte"]:
+                print("    ya contó: gancho «%s» · final «%s»%s" % (ex[0].get("texto") or "", ex[-1].get("final") or "",
+                                                              " · puente: «%s»" % ex[-1]["invitacion"] if ex[-1].get("invitacion") else ""))
+                print("    estilo `%s` · mundos: %s" % ((leer(gx).get("estilo") or {}).get("id"), ", ".join(mundos_de(leer(gx)))))
+        print("\nReglas: el kicker del gancho dice «Parte %d de %d»; se entiende sola (sin «como vimos»); comparte el estilo global, "
+              "la paleta y, si puede, el mundo `pais` de la parte 1; trae lo nuevo (≤ 2 hechos ya contados, en una frase)%s" % (
+                  S["parte"], S["de"], "; el cierre lleva `invitacion` («Sígueme: en la … parte, …»): la última oración de la voz."
+                  if S["parte"] < S["de"] else "; es la última: sin `invitacion`, todo lo que las partes abrieron se paga aquí."))
     sets = os.path.join(RAIZ, "design", "sets3d")
     for s in sorted(d for d in os.listdir(sets) if os.path.isdir(os.path.join(sets, d))) if os.path.isdir(sets) else []:
         lug = lugares_del_set(s)
         print("\n## Set `%s`: %d lugares\n\n%s" % (s, len(lug), ", ".join("`%s` (%s)" % (k, v.get("nombre")) for k, v in sorted(lug.items()))))
     hechos = [v for v in hechos_3d() if v.get("slug") != st["slug"]]
+    if st.get("modo") in MODOS_3D.MODOS:   # una saga: el número de episodio (kicker) y la escena que eligió la forma del dato
+        saga = [v for v in hechos if v.get("modo") == st["modo"]]
+        print("\n## Saga «%s»: este es el episodio %d\n" % ({"pueblo": "El pueblo de 100", "relieve": "El mapa de"}[st["modo"]], len(saga) + 1))
+        for v in saga[-8:]:
+            print("- %s · %s · %s" % (v["fecha"], v["slug"], v.get("tema", "")))
+        F, A = MODOS_3D.forma(trabajo, st["modo"])
+        print("\n## La forma del dato (scripts/video3d_modos.py; guía del director: referencias/roles/video3d-director/%s.md)\n" % st["modo"])
+        print(MODOS_3D.resumen(F) if F else "FALTA: " + "; ".join(A))
     bloqueadas = familias_recientes(st)
     if hechos:
         print("\n## Videos 3D ya hechos (rota la familia del gancho; el estilo se elige por la idea visual, no por costumbre)\n")
@@ -1171,9 +1642,14 @@ def cmd_ganchos(a):
             mid = c["escena"].get("mundo") or next(iter(G["mundos"]))
             g = dict(g, mundos={mid: G["mundos"].get(mid) or {}}, mundo=None)
             g["escenas"][1]["mundo"] = mid
+            # el cierre de prueba mira donde abre el candidato (no la cámara de g1, que puede ser de otro mundo) y el
+            # estilo es el del mundo del candidato (apagón total, 2026-11-18)
+            g["escenas"][1]["camara"] = [dict((c["escena"].get("camara") or [{}])[0])]
+            if isinstance(G.get("mundos", {}).get(mid), dict) and G["mundos"][mid].get("estilo"):
+                g["estilo"] = dict(G.get("estilo") or {}, id=G["mundos"][mid]["estilo"])
             g.pop("mundo")
         f, _, loc = revisar_guion(g, dict(st, duracion_s=0), trabajo)
-        f = [x for x in f if not x.startswith(("C3D1 %d escenas" % 2, "C3D9", "C3D7", "V5 "))]   # el caption es del guion entero
+        f = [x for x in f if not x.startswith(("C3D1 %d escenas" % 2, "C3D9", "C3D7", "V5 ", "V19"))]   # el caption y la palabra clave son del guion entero
         for x in f:
             fallas.append("%s · %s" % (c["id"], x))
         if (a.cuadros or a.clips) and not f and isinstance(loc, dict):
@@ -1279,6 +1755,19 @@ def efectos_de(trabajo, maqueta):
     return [(t, i) for t, i in (leer(fe) if os.path.exists(fe) else M3.efectos_de(maqueta))]
 
 
+def portada_t(trabajo, maqueta):
+    """m336: el segundo de la portada. Por contrato es el cuadro cero; `guion.portada_t` la mueve (segundos) o, con
+    "evento", la pone al terminar el primer evento del gancho (el lago ya verde bajo «Atitlán se puso verde")."""
+    ruta = os.path.join(trabajo, "guion.json")
+    pt = leer(ruta).get("portada_t") if os.path.exists(ruta) else None
+    if pt == "evento":
+        evs = [e for tr in (maqueta.get("tramos") or [maqueta])[:1] for e in tr.get("eventos") or [] if e["t"] <= EVENTO_GANCHO_S]
+        pt = min(evs, key=lambda e: e["t"])["t"] + min(evs, key=lambda e: e["t"])["dur"] if evs else 0.0
+    if not isinstance(pt, (int, float)) or isinstance(pt, bool):
+        return 0.0
+    return round(min(max(0.0, float(pt)), float(maqueta.get("duracion_s") or 0) - 0.05), 2)
+
+
 def portada(trabajo):
     """salida/portada.png: el cuadro cero del video en 9:16 (por contrato ya trae el titular y el evento del gancho,
     M3D9), sin subtítulos, dibujado por el motor (`maqueta3d.py cuadro`): el mismo archivo que entregan los demás flujos
@@ -1288,9 +1777,10 @@ def portada(trabajo):
     maqueta["capa"] = dict(maqueta["capa"], palabras=[])   # la portada va limpia: sin el subtítulo de la primera palabra
     rm = os.path.join(carpeta, "maqueta.json")
     escribir(rm, maqueta)
-    if cuadros(rm, [0.0], carpeta, "9:16", hoja=False):
-        return falla("la portada no se dibujó (maqueta3d.py cuadro --t 0)")
-    png = os.path.join(carpeta, "%s_t%07.3f.png" % (FORMATOS["9:16"][0], 0.0))
+    t = portada_t(trabajo, maqueta)
+    if cuadros(rm, [t], carpeta, "9:16", hoja=False):
+        return falla("la portada no se dibujó (maqueta3d.py cuadro --t %.2f)" % t)
+    png = os.path.join(carpeta, "%s_t%07.3f.png" % (FORMATOS["9:16"][0], t))
     if not os.path.exists(png):
         return falla("la portada no se dibujó: falta %s" % rel(png))
     dst = os.path.join(trabajo, "salida", "portada.png")
@@ -1337,14 +1827,26 @@ def cmd_montar(a):
             maestro, _, n_efectos = YT.pista_final(voz, fondo, efectos_de(trabajo, maqueta), D, segs)
             print("audio: %d voces · música %s · %d efectos" % (len(T["escenas"]), st["musica"], n_efectos))
         video = os.path.join(sal, nombre)
-        VD.ff("-i", mudo, "-i", maestro, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-              "-shortest", "-movflags", "+faststart", video)
+
+        def muxear():
+            VD.ff("-i", mudo, "-i", maestro, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                  "-shortest", "-movflags", "+faststart", video)
+        muxear()
         pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height", "-of", "json", video],
                                        capture_output=True, text=True).stdout)["streams"]
         v = next((s for s in pr if s["codec_type"] == "video"), {})
         if (v.get("width"), v.get("height")) != lados:
             fallas.append("V8 %s mide %sx%s (se espera %d×%d)" % (f, v.get("width"), v.get("height"), *lados))
         mf = VD.medir(video)
+        if mf["input_tp"] > VD.TP_MAX:
+            # m294: la mezcla queda en −1.5 dBTP en WAV, pero el AAC puede pasar el pico (volcanes-en-fila: +1.44 dBTP).
+            # Como video.py: la pista se rehace con limitador (≈ −2 dBFS de muestra) y se vuelve a muxear; el 4:5 la reusa
+            print("AVISO V8 %s pico %.1f dBTP tras el AAC: se rehace la mezcla con limitador" % (f, mf["input_tp"]))
+            lim = os.path.join(segs, "mezcla_final_lim.wav")
+            VD.ff("-i", maestro, "-af", "alimiter=limit=0.79:level=false", "-ar", "48000", lim)
+            os.replace(lim, maestro)
+            muxear()
+            mf = VD.medir(video)
         if abs(mf["input_i"] - VD.LUFS) > VD.LUFS_TOL or mf["input_tp"] > VD.TP_MAX:
             fallas.append("V8 %s sonoridad %.1f LUFS / %.1f dBTP (se espera %.0f ±%.1f, ≤ %.0f)" % (f, mf["input_i"], mf["input_tp"], VD.LUFS, VD.LUFS_TOL, VD.TP_MAX))
         print("video %s %.1f s · %.1f LUFS · %.1f dBTP → %s" % (f, VD.ffprobe_dur(video), mf["input_i"], mf["input_tp"], rel(video)))
@@ -1395,7 +1897,8 @@ def cmd_entregar(a):
     estilos = {e["id"]: e for e in leer(ESTILOS)["estilos"]} if os.path.exists(ESTILOS) else {}
     escribir(os.path.join(destino, "guion.json"), dict(g, **{
         "tipo": "video3d", "id": "video3d-" + st["slug"], "slug": st["slug"], "tema": st["tema"], "fecha": fecha_entrega,
-        "paleta": st["paleta"], "musica": st["musica"], "desde": st.get("desde"),
+        "paleta": st["paleta"], "musica": st["musica"], "desde": st.get("desde"), "modo": st.get("modo"),
+        **({"serie": serie_de(st)} if serie_de(st) else {}),
         "motor": (estilos.get((g.get("estilo") or {}).get("id")) or {}).get("motor"),
         "duracion_s": round(leer(os.path.join(trabajo, "tiempos.json"))["total_s"], 1),
         "creditos_voz": leer(cred)["total"] if os.path.exists(cred) else None}))
@@ -1406,6 +1909,18 @@ def cmd_entregar(a):
         c = por_id[i]
         lineas += ["- **%s %s** · %s · %s%s" % (c.get("valor_final", c.get("valor")), c.get("unidad", ""), c.get("concepto", ""), c.get("url", ""),
                                             "\n  > %s" % c["cita"] if c.get("cita") else "")]
+    # m248: los hechos sin número que la voz afirma (una opinión atribuida, lo que hace una institución, un lugar): los
+    # ids de `guion.hechos_voz`, con su fuente y su cita, como las cifras
+    hv = verificados(trabajo)
+    hechos = [hv[i] for i in dict.fromkeys(g.get("hechos_voz") or []) if i in hv]
+    if hechos:
+        lineas += ["", "## Hechos que dice la voz", ""]
+        for h in hechos:
+            fs = [f for f in h.get("fuentes") or h.get("evidencia") or [] if isinstance(f, dict) and f.get("url") and not no_cuenta(f)] or \
+                 ([{"url": h["url"], "cita": h.get("cita")}] if h.get("url") else [])
+            f0 = fs[0] if fs else {}
+            lineas += ["- **%s** · %s%s" % (h.get("texto") or h.get("concepto") or h["id"], f0.get("url", ""),
+                                            "\n  > %s" % f0["cita"] if f0.get("cita") else "")]
     pie = leer(os.path.join(trabajo, "maqueta.json"))["capa"].get("pie")
     lineas += ["", "Geodatos: %s" % pie] if pie else []
     with open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8") as fh:
@@ -1433,6 +1948,57 @@ def valor_de(texto):
         return texto
 
 
+def gates_aplicar(pasos, con_voz):
+    """Los gates de `aplicar`: cada paso (guion --check y, con voz real, tiempos) → (el paso que falla o None, sus líneas
+    FALLA/ERROR). Con voz real, los gates M3D que valen son los de `tiempos` (los segundos reales); los de `guion --check`
+    miden con los estimados y pueden rechazar un ajuste que con la voz real pasa (avenida-reforma, 2026-11-17)."""
+    for paso in pasos:
+        r = subprocess.run([sys.executable, os.path.abspath(__file__)] + paso, cwd=RAIZ, capture_output=True, text=True)
+        fallas = [l.strip() for l in (r.stdout + r.stderr).splitlines() if re.search(r"\b(FALLA|ERROR)\b", l)]
+        if r.returncode and con_voz and paso[0] == "guion" and fallas and all(re.search(r"FALLA M3D\d+|maqueta\.json: \d+ falla", l) for l in fallas):
+            continue
+        if r.returncode:
+            return paso, fallas
+    return None, []
+
+
+SUGERIR = (("azimut", 0, range(-60, 61, 10), (-180, 180)), ("elevacion", 45, range(-25, 26, 5), (5, 89)))
+
+
+def rangos(vals, paso):
+    """[10, 20, 30, 50] → «10…30, 50»."""
+    out, ini = [], None
+    for i, v in enumerate(vals):
+        ini = v if ini is None else ini
+        if i + 1 == len(vals) or vals[i + 1] - v > paso:
+            out.append("%g" % v if ini == v else "%g…%g" % (ini, v))
+            ini = None
+    return ", ".join(out)
+
+
+def sugerir_camara(ruta, original, escena, idx, pasos, con_voz):
+    """m381: una clave de cámara con varias marcas casi siempre choca con M3D4–M3D6. Prueba la clave con otros azimuts
+    (±60° de 10 en 10) y otras elevaciones (±25° de 5 en 5), una a la vez y sin el ajuste que falló, y dice qué valores
+    pasan los gates; deja guion.json como estaba."""
+    print("sugerir: probando la clave camara:%d de la escena %d (≈ %d corridas de los gates)…" % (idx, escena, sum(len(d) for _, _, d, _ in SUGERIR)))
+    for clave, defecto, deltas, (lo, hi) in SUGERIR:
+        g = json.loads(original)
+        cam = next(e for e in g["escenas"] if e.get("n") == escena)["camara"][idx]
+        base = cam.get(clave, defecto)
+        pasan = []
+        for d in deltas:
+            v = base + d
+            if not lo <= v <= hi:
+                continue
+            cam[clave] = v
+            escribir(ruta, g)
+            if not gates_aplicar(pasos, con_voz)[0]:
+                pasan.append(v)
+        print("sugerir · %s (hoy %g): %s" % (clave, base, rangos(pasan, deltas.step) if pasan else "ningún valor de %g a %g pasa solo: prueba mover también la ventana de las marcas" % (base + deltas[0], base + deltas[-1])))
+    with open(ruta, "w", encoding="utf-8") as f:
+        f.write(original)
+
+
 def cmd_aplicar(a):
     """m303: un ajuste de lo que se VE en un guion que ya tiene voz (la ventana de una marca, una clave de cámara, la
     duración de un titular) sin editar guion.json a mano ni lanzar un retoque del Workflow por un campo. Solo toca los
@@ -1442,78 +2008,118 @@ def cmd_aplicar(a):
     ruta = os.path.join(trabajo, "guion.json")
     original = open(ruta, encoding="utf-8").read()
     g = json.loads(original)
-    esc = next((e for e in g.get("escenas") or [] if e.get("n") == a.escena), None)
-    if not esc:
-        return falla("el guion no tiene la escena %s" % a.escena)
-    clase, _, idx = a.elemento.partition(":")
-    if clase not in CLASES_APLICAR:
-        return falla("--elemento va CLASE:I con CLASE en %s (titular, sin índice)" % ", ".join(CLASES_APLICAR))
-    if clase == "titular":
-        obj = esc.get("titular")
-    else:
-        lista = esc.get(clase) or []
-        try:
-            obj = lista[int(idx)]
-        except (ValueError, IndexError):
-            return falla("la escena %d no tiene %s:%s (hay %d)" % (a.escena, clase, idx, len(lista)))
-    if not isinstance(obj, dict):
-        return falla("la escena %d no tiene %s" % (a.escena, a.elemento))
-    def elemento_de(nombre):
-        c, _, i = nombre.partition(":")
-        if c not in CLASES_APLICAR:
-            return None
-        if c == "titular":
-            o = esc.get("titular")
-        else:
-            try:
-                o = (esc.get(c) or [])[int(i)]
-            except (ValueError, IndexError):
-                return None
-        return o if isinstance(o, dict) else None
-
-    # --set CLAVE=VALOR va al --elemento; ELEMENTO@CLAVE=VALOR, a otro de la misma escena en el mismo ajuste (dos claves
-    # de cámara que solo pasan juntas: cada una sola rompe el paneo con su vecina)
-    por_elemento = {a.elemento: {}}
-    for par in a.set or []:
-        clave, igual, val = par.partition("=")
-        if not igual or not clave.strip():
-            return falla("--set va CLAVE=VALOR o ELEMENTO@CLAVE=VALOR («%s»)" % par)
-        el, arroba, clave = clave.strip().rpartition("@") if "@" in clave else ("", "", clave.strip())
-        el = el if arroba else a.elemento
-        if elemento_de(el) is None:
-            return falla("la escena %d no tiene %s" % (a.escena, el))
-        por_elemento.setdefault(el, {})[clave] = valor_de(val)
-    cambios = por_elemento[a.elemento]
-    if not any(por_elemento.values()) and not a.quitar:
-        return falla("nada que aplicar: --set CLAVE=VALOR o --quitar CLAVE")
-    for el, cam in por_elemento.items():
-        o = elemento_de(el)
-        quita = list(a.quitar or []) if el == a.elemento else []
+    if a.elemento == "portada_t":
+        # m415: la portada (cuadro 0) es del guion, no de una escena: --set valor=S (segundos dentro del gancho) o
+        # valor="evento"; --quitar valor la devuelve al cuadro 0. El rastro va en guion.ajustes como los demás
+        a.escena, clase, idx = 1, "portada_t", ""
+        cam = {}
+        for par in a.set or []:
+            k, igual, val = par.partition("=")
+            if not igual or k.strip() not in ("valor", "portada_t"):
+                return falla("--elemento portada_t va con --set valor=S (segundos dentro del gancho) o valor=evento («%s»)" % par)
+            cam["portada_t"] = valor_de(val)
+        quita = ["portada_t"] if a.quitar else []
         if not cam and not quita:
-            continue
-        antes = {k: o.get(k) for k in list(cam) + quita}
-        o.update(cam)
+            return falla("nada que aplicar: --set valor=S o --quitar valor")
+        antes = {"portada_t": g.get("portada_t")}
+        g.update(cam)
         for k in quita:
-            o.pop(k, None)
-        g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": a.escena, "elemento": el,
+            g.pop(k, None)
+        g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": 1, "elemento": "portada_t",
                                             "antes": antes, "cambios": cam, "quita": quita, "por": a.por or ""})
+        por_elemento = {"portada_t": cam}
+        a.quitar = ["portada_t"] if quita else None
+    else:
+        if a.escena is None:
+            return falla("--escena N va con todo --elemento salvo portada_t")
+        esc = next((e for e in g.get("escenas") or [] if e.get("n") == a.escena), None)
+        if not esc:
+            return falla("el guion no tiene la escena %s" % a.escena)
+        clase, _, idx = a.elemento.partition(":")
+        if clase not in CLASES_APLICAR:
+            return falla("--elemento va CLASE:I con CLASE en %s (titular, sin índice)" % ", ".join(CLASES_APLICAR))
+        if clase == "titular":
+            obj = esc.get("titular")
+        else:
+            lista = esc.get(clase) or []
+            try:
+                obj = lista[int(idx)]
+            except (ValueError, IndexError):
+                return falla("la escena %d no tiene %s:%s (hay %d)" % (a.escena, clase, idx, len(lista)))
+        if not isinstance(obj, dict):
+            return falla("la escena %d no tiene %s" % (a.escena, a.elemento))
+        def elemento_de(nombre):
+            c, _, i = nombre.partition(":")
+            if c not in CLASES_APLICAR:
+                return None
+            if c == "titular":
+                o = esc.get("titular")
+            else:
+                try:
+                    o = (esc.get(c) or [])[int(i)]
+                except (ValueError, IndexError):
+                    return None
+            return o if isinstance(o, dict) else None
+
+        # --set CLAVE=VALOR va al --elemento; ELEMENTO@CLAVE=VALOR, a otro de la misma escena en el mismo ajuste (dos claves
+        # de cámara que solo pasan juntas: cada una sola rompe el paneo con su vecina)
+        por_elemento = {a.elemento: {}}
+        for par in a.set or []:
+            clave, igual, val = par.partition("=")
+            if not igual or not clave.strip():
+                return falla("--set va CLAVE=VALOR o ELEMENTO@CLAVE=VALOR («%s»)" % par)
+            el, arroba, clave = clave.strip().rpartition("@") if "@" in clave else ("", "", clave.strip())
+            el = el if arroba else a.elemento
+            if elemento_de(el) is None:
+                return falla("la escena %d no tiene %s" % (a.escena, el))
+            por_elemento.setdefault(el, {})[clave] = valor_de(val)
+        cambios = por_elemento[a.elemento]
+        if not any(por_elemento.values()) and not a.quitar:
+            return falla("nada que aplicar: --set CLAVE=VALOR o --quitar CLAVE")
+        for el, cam in por_elemento.items():
+            o = elemento_de(el)
+            quita = list(a.quitar or []) if el == a.elemento else []
+            if not cam and not quita:
+                continue
+            antes = {k: o.get(k) for k in list(cam) + quita}
+            o.update(cam)
+            for k in quita:
+                o.pop(k, None)
+            g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": a.escena, "elemento": el,
+                                                "antes": antes, "cambios": cam, "quita": quita, "por": a.por or ""})
     escribir(ruta, g)
-    con_voz = os.path.exists(os.path.join(trabajo, "tiempos.json"))
+    # m326: «con voz» = tiempos.json con la voz real; el estimado que deja `guion --check` no cuenta (antes de la voz,
+    # `tiempos` falla por falta de palabras_1.json y deshacía todo ajuste)
+    ruta_t = os.path.join(trabajo, "tiempos.json")
+    con_voz = os.path.exists(ruta_t) and bool(leer(ruta_t).get("real"))
     pasos = [["guion", trabajo, "--check"]] + ([["tiempos", trabajo]] if con_voz else [])
-    for paso in pasos:
-        r = subprocess.run([sys.executable, os.path.abspath(__file__)] + paso, cwd=RAIZ, capture_output=True, text=True)
-        fallas = [l for l in (r.stdout + r.stderr).splitlines() if re.search(r"\b(FALLA|ERROR)\b", l)]
-        # con voz real, los gates M3D que valen son los de `tiempos` (los segundos reales); los de `guion --check` miden
-        # con los estimados y pueden rechazar un ajuste que con la voz real pasa (avenida-reforma, 2026-11-17)
-        if r.returncode and con_voz and paso[0] == "guion" and fallas and all(re.search(r"FALLA M3D\d+|maqueta\.json: \d+ falla", l) for l in fallas):
-            continue
-        if r.returncode:
-            print("\n".join(l.strip() for l in (r.stdout + r.stderr).splitlines() if re.search(r"\b(FALLA|ERROR)\b", l))[:3000])
+    paso, fallas = gates_aplicar(pasos, con_voz)
+    if paso and con_voz and paso[0] == "tiempos":
+        # (migrante-san-marcos, 2026-11-18) dos fallas M3D en escenas distintas: cada ajuste arreglaba la suya y se
+        # deshacía porque la otra seguía. Con voz real, el ajuste se queda si solo quedan fallas que YA había antes
+        # (y al menos una menos); se deshace si deja una nueva
+        nuevo = open(ruta, encoding="utf-8").read()
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        _, previas = gates_aplicar(pasos, con_voz)
+        if set(fallas) < set(previas):
             with open(ruta, "w", encoding="utf-8") as f:
-                f.write(original)
-            for p_ in pasos:   # deja locucion.json y maqueta.json como estaban
-                subprocess.run([sys.executable, os.path.abspath(__file__)] + p_, cwd=RAIZ, capture_output=True)
-            return falla("`%s` falla con el ajuste: deshecho (guion.json como estaba)" % " ".join(paso[:1] + paso[2:] or paso[:1]))
+                f.write(nuevo)
+            gates_aplicar(pasos, con_voz)   # deja locucion.json, tiempos.json y maqueta.json con el ajuste
+            print("ajuste aplicado · escena %d · %s · arregla %d falla(s); quedan %d que ya estaban:\n%s"
+                  % (a.escena, a.elemento, len(set(previas) - set(fallas)), len(fallas), "\n".join(fallas)[:2000]))
+            return 0
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        if clase == "camara" and getattr(a, "sugerir", False):
+            sugerir_camara(ruta, original, a.escena, int(idx), pasos, con_voz)
+        for p_ in pasos:   # deja locucion.json y maqueta.json como estaban
+            subprocess.run([sys.executable, os.path.abspath(__file__)] + p_, cwd=RAIZ, capture_output=True)
+        if clase == "camara" and not getattr(a, "sugerir", False) and any(re.search(r"M3D[456]\b", l) for l in fallas):
+            print("PISTA: con --sugerir, aplicar prueba el azimut y la elevación de esa clave y dice qué rango pasa M3D4–M3D6 (m381)")
+        return falla("`%s` falla con el ajuste: deshecho (guion.json como estaba)" % " ".join(paso[:1] + paso[2:] or paso[:1]))
     print("ajuste aplicado · escena %d · %s · %s%s · %s ok" % (a.escena, a.elemento, json.dumps({k: v for k, v in por_elemento.items() if v}, ensure_ascii=False),
                                                          " · quita %s" % ", ".join(a.quitar) if a.quitar else "",
                                                          " + ".join(p_[0] for p_ in pasos)))
@@ -1535,6 +2141,19 @@ def main():
     s.add_argument("--musica-tema", dest="musica_tema")
     s.add_argument("--duracion", type=int, default=OBJETIVO_S)
     s.add_argument("--trabajo")
+    s.add_argument("--modo", choices=MODOS_3D.MODOS, help="una saga: pueblo (/pueblo-100) o relieve (/relieve); la escena la elige `forma`")
+    s.add_argument("--serie", metavar="SLUG", help="una serie 3D de 2 o 3 partes (solo si el usuario la pide): el slug de la serie; con --parte y --de")
+    s.add_argument("--parte", type=int, help="qué parte es este TRABAJO (1…--de)")
+    s.add_argument("--de", type=int, help="cuántas partes tiene la serie (2 o 3)")
+    s.add_argument("--titulo", help="el título de esta parte (por defecto, el tema)")
+    s = sub.add_parser("estilo", help="qué dibuja cada estilo, cuánto se ha usado y cuál domina; --check: C3D1 sobre direccion.json")
+    s.add_argument("trabajo")
+    s.add_argument("--check", action="store_true")
+    s = sub.add_parser("serie", help="una serie 3D: sus partes; --check: S3D7, la serie entera antes de la voz")
+    s.add_argument("slug")
+    s.add_argument("--check", action="store_true")
+    s = sub.add_parser("forma", help="modos pueblo y relieve: la forma del dato verificado elige la escena (TRABAJO/forma.json)")
+    s.add_argument("trabajo")
     s = sub.add_parser("datos")
     s.add_argument("trabajo")
     s.add_argument("--sumar", required=True)
@@ -1558,11 +2177,12 @@ def main():
     s.add_argument("--formato", default="9:16")
     s = sub.add_parser("aplicar", help="ajusta un elemento visual de una escena (no la voz) y vuelve a correr los gates")
     s.add_argument("trabajo")
-    s.add_argument("--escena", type=int, required=True)
-    s.add_argument("--elemento", required=True, help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0) o titular")
+    s.add_argument("--escena", type=int, help="la escena del elemento (no va con portada_t)")
+    s.add_argument("--elemento", required=True, help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular o portada_t (m415: --set valor=S)")
     s.add_argument("--set", action="append", help="CLAVE=VALOR (VALOR en JSON si se puede); se repite; ELEMENTO@CLAVE=VALOR toca otro elemento de la escena en el mismo ajuste (dos claves de cámara que solo pasan juntas)")
     s.add_argument("--quitar", action="append", help="CLAVE que se quita del elemento; se repite")
     s.add_argument("--por", help="por qué (la falla del gate que lo pide: «M3D4 marca Ladera alta 76 %%»)")
+    s.add_argument("--sugerir", action="store_true", help="si el ajuste de una clave de cámara falla, prueba otros azimuts y elevaciones y dice qué rango pasa M3D4–M3D6 (m381)")
     s = sub.add_parser("storyboard")
     s.add_argument("--sin-escenas", action="store_true", help="solo la hoja del storyboard, sin la hoja ni la medida de cada mundo")
     s.add_argument("trabajo")
@@ -1581,7 +2201,9 @@ def main():
         return 2
     return {"preparar": cmd_preparar, "datos": cmd_datos, "digesto": cmd_digesto, "guion": cmd_guion, "ganchos": cmd_ganchos,
             "storyboard": cmd_storyboard, "tiempos": cmd_tiempos, "render": cmd_render, "montar": cmd_montar,
-            "portada": cmd_portada, "entregar": cmd_entregar, "aplicar": cmd_aplicar}[a.cmd](a)
+            "portada": cmd_portada, "entregar": cmd_entregar, "aplicar": cmd_aplicar,
+            "estilo": cmd_estilo, "serie": cmd_serie,
+            "forma": lambda a: MODOS_3D.cmd_forma(argparse.Namespace(trabajo=a.trabajo, modo=None))}[a.cmd](a)
 
 
 if __name__ == "__main__":

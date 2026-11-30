@@ -1,0 +1,22 @@
+{
+ "id": "miniplaza",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: la plaza de un pueblo que se arma (casas de teja una a una, iglesia con cúpulas, municipalidad con portales, fuente, kiosco y árboles); la parte que la voz nombra pasa al acento con su etiqueta.",
+ "cuando": "La voz sitúa lo que pasó en la plaza de un pueblo o nombra uno de sus edificios (la iglesia, la fuente, el kiosco, la municipalidad, una casa); es una ilustración genérica, nunca la réplica de un lugar real.",
+ "parametros": {
+  "enciende": {"tipo": "texto", "requerido": false, "descripcion": "Qué se pinta en el acento: iglesia | fuente | casa | kiosco | municipalidad (vacío: nada)."},
+  "enciende_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que se enciende esa parte (si no viene, a los 3 s de entrar)."},
+  "etiqueta": {"tipo": "texto", "requerido": false, "descripcion": "La etiqueta junto a lo encendido, ≤ 18 caracteres (por defecto «La iglesia», «La fuente»…)."},
+  "rotulo": {"tipo": "texto", "requerido": false, "descripcion": "El nombre del lugar, chico, arriba a la izquierda (≤ 24 caracteres); la marca «Ilustración» va siempre."}
+ },
+ "ejemplo": {"datos": {"enciende": "iglesia", "rotulo": "San Juan Comalapa"}},
+ "tamano": [560, 520],
+ "fondo": "ninguno",
+ "sonido": "alfiler",
+ "sonidos": [
+  {"id": "lampara", "en": "enciende", "si_no": 3.0}
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

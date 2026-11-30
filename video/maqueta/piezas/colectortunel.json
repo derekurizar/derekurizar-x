@@ -1,0 +1,233 @@
+{
+ "tipo": "colectortunel",
+ "clase": "pieza",
+ "cuando": "colector de concreto por dentro (en corte o a la altura del agua): chorro de tragante y de casa, basura atorada y robot de inspección",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del colector (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema con suelo liso, sin ambiente, en 60 m × tamano a la redonda. Publica los lugares colector, tragante, chorro, descarga-1…n, basura, robot (donde termina), robot-inicio, grietas, calle y casas (con su lev), y los caminos <id>.fondo (el del robot, en el sentido del agua, con su altura) y <id>.acera"
+  },
+  "vista": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "corte",
+    "dentro"
+   ],
+   "defecto": "corte",
+   "descripcion": "«corte»: el bloque de tierra cortado de frente con la calle y las casas arriba; «dentro»: el colector cerrado (perfil entero, sin calle, casas, gente ni carros) para una cámara DENTRO, a la altura del agua: mira = el lugar, mira_lev_m ≈ 2.2 × tamano, azimut = rumbo + 270 (el ojo aguas arriba), elevación 3–8°, dist_m 6–16; arriba solo se ve el cielo por la reja del tragante"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el agua (grados; 0 = este, 90 = norte). El corte queda del lado derecho de ese sentido y se ve de frente con azimut = rumbo; elevación 8–20° para ver el fondo por el corte"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = metros de maqueta: colector de 5 m de ancho por dentro, calle a 8 m sobre el fondo; sin forma, material ni medidas reales). Para ver el tramo entero en 9:16: dist_m ≈ 1.0 × largo_m × tamano con mira_lev_m ≈ 5 × tamano; de cerca al robot: 12–25 m"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    120
+   ],
+   "defecto": 60,
+   "descripcion": "largo del tramo de colector que se ve (metros de maqueta)"
+  },
+  "descargas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "bocas de tubo en la pared del fondo que traen las aguas negras de las casas (chorro pardo); en vista dentro van altas, más gruesas y con el chorro más denso; 0 = solo lluvia"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "lluvia que cae por el tragante al colector como chorro azul (en vista corte también sobre la calle y por la cuneta); sube un poco el agua (ilustrativo; 0 = sin chorro)"
+  },
+  "basura": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánta basura atorada (bolsas, ropa, zapatos, cartón, una llanta) más adelante, y cuánto represa el agua tras ella (0 = cauce libre; ilustrativo)"
+  },
+  "represa": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: la basura cruza el cauce y el agua sube tras ella (ilustrativo); false: la basura se arrima contra el recodo de una boca lateral en la pared del fondo (dos zapatos, bolsas anudadas, una prenda que cuelga de una varilla, cartón y una llanta) y el agua pasa libre al lado"
+  },
+  "robot": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el robot de inspección genérico: orugas, cuerpo, mástil, cabeza con cámara que mira a un lado y otro, dos faros con su haz y el cable que arrastra (el aspecto es convención del dibujo)"
+  },
+  "robot_aspecto": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "inspeccion",
+    "generico"
+   ],
+   "defecto": "inspeccion",
+   "descripcion": "«inspeccion»: orugas, mástil, cabeza con cámara y dos faros con su haz y cable; «generico»: cuerpo cerrado con faldón hasta el agua, franja de acento y una cámara al frente que mira a un lado y otro, sin orugas, ruedas, faros, haz ni cable (cuando la fuente solo dice que lleva cámara)"
+  },
+  "robot_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el robot arranca desde aguas arriba hacia la basura; sin él, ya está quieto donde termina"
+  },
+  "robot_hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "hasta dónde llega, de su inicio (0) a frente a la basura (1) o al final del tramo si no hay basura"
+  },
+  "robot_vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    5
+   ],
+   "defecto": 1.5,
+   "descripcion": "velocidad del robot (m de maqueta por segundo; el recorrido dura largo / vel + 1.2 s, con arranque y frenado suaves)"
+  },
+  "grietas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "cuántas grietas en zigzag con borde descascarado (pared del fondo y bóveda; en vista dentro también la pared de este lado y hasta la clave; una gotea)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "peatones genéricos que caminan por la acera de arriba (solo en vista corte)"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "carros que pasan por la calle de arriba (solo en vista corte)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, basura, grietas, gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "colector",
+  "tipo": "colectortunel",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "vista": "dentro",
+  "largo_m": 40,
+  "descargas": 1,
+  "lluvia": 0.8,
+  "basura": 0.8,
+  "represa": false,
+  "robot": true,
+  "robot_aspecto": "generico",
+  "robot_desde": 0.5,
+  "robot_hasta": 1,
+  "robot_vel": 4,
+  "grietas": 0.7,
+  "personas": 0,
+  "carros": 0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "en vista corte, un bloque de tierra cortado de frente: capas de asfalto, base y relleno, el aro de concreto del colector en el corte y en los cabos, donde el colector sigue a oscuras",
+  "dentro: fondo, paredes y bóveda de concreto genérico con juntas en anillo (en vista dentro, por todo el arco), musgo y mancha de humedad sobre el nivel del agua, chorreras bajo las descargas y grietas en zigzag con el borde descascarado",
+  "el agua turbia que corre, con espuma y (vista dentro) chispas de brillo que avanzan con la corriente; el tubo se pierde en lo oscuro hacia los cabos",
+  "el pozo del tragante con sus peldaños y su brocal en la bóveda, la reja contra el cielo, la luz que baja en cono y, con lluvia, el chorro azul que cae al cauce",
+  "las descargas de las casas: bocas de tubo con collarín en la pared del fondo y su chorro pardo al mismo cauce",
+  "la basura: cruzada y represando, o arrimada contra el recodo de una boca lateral: dos zapatos con suela y talón, bolsas anudadas, ropa, cartón, una llanta y una prenda que cuelga de una varilla",
+  "el robot: de inspección (orugas, mástil, cabeza con cámara, faros, haz y cable) o genérico (cuerpo con faldón, franja de acento y cámara al frente)",
+  "en vista corte, arriba: la calle con raya, bordillo, acera, un poste de luz y casas genéricas de block con zócalo, puertas, ventanas con marco, pretil y tinaco; peatones, carros y lluvia"
+ ],
+ "animado": "el robot avanza desde robot_desde y su cámara mira a un lado y otro (el de inspección, además, con su luz que recorre el agua y su cable); el agua, la espuma y el brillo corren, los bultos se mecen, la prenda colgada se balancea, cae el chorro del tragante y el de las descargas, gotea una grieta; en vista corte, lluvia, peatones y carros arriba (todo función de t); de noche, la reja deja ver la luz de la calle y, en corte, ventanas y luminaria con su charco",
+ "gente": true,
+ "poses": [
+  "caminar"
+ ],
+ "distancia_m": [
+  6,
+  90
+ ],
+ "caja_m": [
+  60,
+  17,
+  10
+ ]
+}

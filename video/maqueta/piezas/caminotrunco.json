@@ -1,0 +1,173 @@
+{
+ "tipo": "caminotrunco",
+ "clase": "pieza",
+ "cuando": "camino de tierra para carretas (s. XIX) que baja de una loma con pinos y se acaba contra la selva; la carreta con mulas llega y se detiene",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "dónde pasa la escena: 40 m antes del fin del camino (un lugar del mundo o [x, y] en metros en un esquema); el camino viene de atrás (largo_m) y la selva sigue delante"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el camino y se acaba (grados; 0 = este, 90 = norte). Para verlo entero de lado: mira el lugar «fin» o el centro, azimut ≈ rumbo (el ojo al costado derecho), dist_m 220–420, elevación 18–30°; para ver de frente cómo se cierra: mira «fin», azimut ≈ rumbo − 90 (el ojo detrás, por el camino), dist_m 40–90"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: lecho de 4.8 m, carreta de 4.7 m, pinos de 9–17 m, árboles de selva de 16–36 m)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    150,
+    600
+   ],
+   "defecto": 320,
+   "descripcion": "largo del camino de punta a punta (m × tamano); la selva sigue 50 + 50·selva m detrás de su fin"
+  },
+  "curvas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "medias ondas del trazo (0 = recto; amplitud ≤ 14 m). Es un trazo genérico: no es el de ningún camino real"
+  },
+  "arrieros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "arrieros a pie junto a la recua (muñecos sin rostro ni ropa de un pueblo); al detenerse, el primero se adelanta unos pasos hasta la maleza y se queda mirando. Ilustra: no cuenta a nadie"
+  },
+  "mulas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "mulas: con carreta, las dos primeras la tiran (una sola si es 1) y las demás van cargadas detrás; sin carreta, todas cargadas en fila. Ilustra: no cuenta"
+  },
+  "carreta": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la carreta de dos ruedas con carga en sacos y fardos (con mulas: 0, queda quieta al final)"
+  },
+  "llegada_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 8,
+   "descripcion": "el segundo en que la recua se detiene al final del camino (frena en los últimos 2.5 s); pon el segundo de la frase que dice que el camino se acaba"
+  },
+  "desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "dónde va la cabeza de la recua en t = 0 (0 = el inicio, 1 = el fin). La velocidad sale de desde y llegada_s, entre 0.4 y 2.6 m/s (paso de mula); si no alcanza, empieza más cerca del fin"
+  },
+  "selva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuán cerrada y honda es la selva del final (0 = una orilla rala, 1 = monte espeso de 100 m). Selva genérica: no es la de ningún lugar"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: lomas, pinos, matas, árboles, el borde de la selva y el pelo de las mulas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "camino",
+  "tipo": "caminotrunco",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "largo_m": 320,
+  "curvas": 2,
+  "arrieros": 2,
+  "mulas": 4,
+  "carreta": true,
+  "llegada_s": 8,
+  "desde": 0.75,
+  "selva": 0.8,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "camino de tierra apisonada para carretas con dos roderas y el lomo de pasto al centro (sin asfalto, estacas, postes ni puentes)",
+  "una loma con pinos en grupos y matas que el camino pasa antes de bajar",
+  "tierra baja de potrero con matas y árboles sueltos",
+  "el fin del camino: el lecho se borra, las roderas se pierden y la maleza crece en las orillas hasta cerrarlo",
+  "la selva genérica del final: árboles altos de copa ancha, emergentes, palmas y sotobosque, con borde irregular",
+  "carreta de dos ruedas con carga en sacos y fardos, tirada por una pareja de mulas con collera",
+  "mulas cargadas con aparejo, bultos y soga",
+  "arrieros a pie sin rostro",
+  "de día, zopilotes que planean sobre la selva; de noche, el farol de la carreta y luciérnagas en la orilla del monte"
+ ],
+ "animado": "la recua avanza por el camino (patas que andan, ruedas que giran, inclinada con la loma) y se detiene al final en llegada_s; los arrieros caminan a su lado y el primero se adelanta hasta la maleza; los zopilotes planean en círculos; de noche, el farol titila y las luciérnagas se encienden y apagan (todo función de t)",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  40,
+  420
+ ],
+ "caja_m": [
+  490,
+  200,
+  36
+ ]
+}

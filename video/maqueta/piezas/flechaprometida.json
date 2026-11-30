@@ -1,0 +1,154 @@
+{
+ "tipo": "flechaprometida",
+ "clase": "pieza",
+ "cuando": "lo prometido que nunca llegó (un camino de un tratado): flecha punteada que se traza hacia un rumbo, no toca el destino y su punta se apaga",
+ "parametros": {
+  "desde": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "de dónde sale la flecha (id o [lon, lat])"
+  },
+  "rumbo_grados": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -360,
+    360
+   ],
+   "descripcion": "hacia dónde apunta (0 = este, 90 = norte); o `hacia`"
+  },
+  "hacia": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "solo da la DIRECCIÓN y el largo del trayecto (la flecha nunca llega ni lo marca); o `rumbo_grados`"
+  },
+  "largo_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    2000
+   ],
+   "defecto": 150,
+   "descripcion": "con `rumbo_grados`: el largo del trayecto entero, del que se traza `avance` (no se rotula)"
+  },
+  "avance": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.05,
+    0.9
+   ],
+   "defecto": 0.4,
+   "descripcion": "la fracción del trayecto que se traza (nunca 1: no toca el destino)"
+  },
+  "raya_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 0,
+   "descripcion": "periodo de las rayas en metros (0 = automático, ≈ 14 rayas en lo trazado)"
+  },
+  "grosor": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 3.0,
+   "descripcion": "medio ancho de la línea en píxeles (la punta escala con él)"
+  },
+  "lev_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    5000
+   ],
+   "defecto": 0,
+   "descripcion": "metros de más sobre el suelo"
+  },
+  "traza_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0.4,
+   "descripcion": "segundo en que empieza a trazarse (antes no se ve: con la frase)"
+  },
+  "traza_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    20
+   ],
+   "defecto": 2.4,
+   "descripcion": "cuánto tarda en trazarse (frena al llegar a su fracción)"
+  },
+  "periodo_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.4,
+    3
+   ],
+   "defecto": 0.9,
+   "descripcion": "el parpadeo de la punta, ya detenida"
+  },
+  "desvanece_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que la punta se apaga y el último tramo se deshace (el estado «nunca»); sin él, la punta sigue parpadeando"
+  },
+  "desvanece_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    10
+   ],
+   "defecto": 1.6,
+   "descripcion": "cuánto tarda en desvanecerse"
+  }
+ },
+ "escalas": [
+  "pais",
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "camino1859",
+  "tipo": "flechaprometida",
+  "desde": "guatemala",
+  "hacia": [
+   -88.75,
+   15.85
+  ],
+  "avance": 0.42,
+  "traza_desde": 0.5,
+  "traza_dur": 2.4,
+  "desvanece_desde": 5.2
+ },
+ "nivel": "fondo",
+ "contiene": [
+  "flecha punteada en el acento",
+  "punta en chevrón",
+  "núcleo de luz que parpadea"
+ ],
+ "animado": "la flecha se traza sola; su punta parpadea y luego se desvanece",
+ "gente": false
+}

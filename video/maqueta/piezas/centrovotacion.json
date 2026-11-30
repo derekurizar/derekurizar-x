@@ -1,0 +1,159 @@
+{
+ "tipo": "centrovotacion",
+ "clase": "pieza",
+ "cuando": "centro de votación genérico en el patio de una escuela: mesas con urna, mamparas, miembros de mesa y una fila corta que avanza a votar",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del patio (un lugar del mundo, o [x, y] en metros en un esquema): huella ≈ 33 × 32 m por `tamano` (el edificio al fondo, la reja y la banqueta al frente)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la reja de la calle desde el edificio (grados; 0 = este, 90 = norte): las mesas miran hacia allá y la fila sale hacia allá. De frente a las mesas: azimut ≈ rumbo + 90, elevación 12–30°, dist_m 14–30; el patio entero: dist_m 40–60"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo el patio, sus muebles y su gente (1 = medidas reales; la gente va ×1.12 para leerse)"
+  },
+  "votantes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 10,
+   "descripcion": "cuántos esperan en la fila, repartidos entre las mesas (≤ 14 por mesa). Ilustrativa: no cuenta votantes. Además, por mesa, uno se identifica, uno marca en la mampara, uno deposita en la urna y dos o tres entran o salen por el portón"
+  },
+  "mesas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "cuántas mesas de votación, en fila frente al corredor; cada una con su urna, tres miembros sentados, dos mamparas y cajas de papeletas"
+  },
+  "urna": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "opaca",
+    "transparente"
+   ],
+   "defecto": "opaca",
+   "descripcion": "la urna genérica: opaca (de cartón; no afirma cómo era) o transparente (se ve cómo se llena con `llenado`; úsala solo si la fuente lo respalda o si el pie dice que es un esquema)"
+  },
+  "llenado": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "hasta qué altura se llena la urna transparente (0–1 de su alto): ilustra que se vota, no es una cifra"
+  },
+  "llenado_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "el segundo en que la urna empieza a llenarse (antes está casi vacía)"
+  },
+  "llenado_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 8,
+   "descripcion": "en cuántos segundos llega a `llenado`"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tonos de losas, muros y cajas, la forma de las copas, la ropa de la gente y el desfase de cada fila"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "centro",
+  "tipo": "centrovotacion",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "votantes": 10,
+  "mesas": 2,
+  "urna": "transparente",
+  "llenado": 0.7,
+  "llenado_desde": 0.5,
+  "llenado_dur": 6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "patio de cemento con juntas y las líneas despintadas de una cancha",
+  "edificio de aulas de una planta: corredor de columnas, zócalo, puertas, ventanas con barrotes y techo de lámina con costillas",
+  "muros de block con pilastras y remate; reja al frente con el portón abierto, faroles y banqueta",
+  "mesas plegables con el padrón abierto, la pila de papeletas, lapiceros y la urna (opaca o transparente) encima",
+  "tres miembros de mesa sentados por mesa",
+  "dos mamparas por mesa: mesita con biombo de cartón de tres hojas, lisas",
+  "cajas de cartón con papeletas junto a cada mesa",
+  "una fila corta de votantes que avanza; quien se identifica, quien marca y quien deposita",
+  "dos árboles de sombra en arriates y una banca con dos personas que esperan"
+ ],
+ "animado": "la fila avanza un puesto cada 4.4 s: el de adelante recibe la papeleta del miembro de mesa, marca en la mampara (manos sobre la mesita), la papeleta entra por la ranura de la urna y sale por el portón mientras otro entra a cerrar la fila; la urna transparente se llena; las copas se mecen; de noche, focos del corredor, ventanas y faroles encendidos",
+ "gente": true,
+ "distancia_m": [
+  12,
+  60
+ ],
+ "caja_m": [
+  33,
+  32,
+  6
+ ],
+ "poses": [
+  "sentado",
+  "caminar",
+  "de_pie",
+  "atender",
+  "clasificar"
+ ]
+}

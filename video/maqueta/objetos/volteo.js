@@ -1,5 +1,5 @@
 // Objeto «volteo» (ficha: volteo.json): un camión de volteo genérico de dos ejes atrás (8.6 × 2.5 m, 3.3 m al visor) con la
-// palangana (tolva) abierta llena de basura mezclada: bolsas de varios tonos, botellas tiradas y restos orgánicos sobre un
+// palangana (tolva) abierta llena de basura mezclada (el material `basura` de la pila: bolsas negras y blancas, botellas, cartón) sobre un
 // relleno oscuro que asoma sobre las barandas. Sin logo, sin marca, sin rótulo: la cabina toma el color de la instancia
 // (`tinte`, una de `variantes`; el protagonista, en el acento) y la palangana el segundo (`tinte2`: tonos de metal gastado).
 // En METROS (x adelante, y arriba, z a su derecha; el origen en el suelo, al centro). Lo dibujan actor y flujo con ctx.flota.
@@ -22,9 +22,32 @@
   const XE = 1.6, YE = 3.5, ZE = 0.98;                     // la boca del escape
   const RUEDA = (T, x, z, ancho) => new T.CylinderGeometry(0.52, 0.52, ancho, 16).rotateX(Math.PI / 2).translate(x, 0.52, z);
   const RIN = (T, x, z) => new T.CylinderGeometry(0.25, 0.25, 0.04, 12).rotateX(Math.PI / 2).translate(x, 0.52, z);
-  // una bolsa de basura: esfera aplastada, con su nudo (un cono chico) si toca
-  const BOLSA = (T, r, x, y, z, a, b) => new T.SphereGeometry(r, 9, 6).scale(1 + 0.25 * a, 0.62 + 0.2 * b, 1 - 0.15 * a).rotateY(a * 3).translate(x, y + r * 0.55, z);
-  const NUDO = (T, r, x, y, z) => new T.ConeGeometry(r * 0.28, r * 0.5, 6).translate(x, y + r * 1.1 + r * 0.2, z);
+  // una bolsa de basura (como en la pieza pila): un icosaedro facetado y aplastado —arrugado, no una esfera lisa que se
+  // lea fruta—, con su nudo (un octaedro chico) arriba
+  const BOLSA = (T, r, x, y, z, a, b) => new T.IcosahedronGeometry(r, 0).scale(1.15 + 0.25 * a, 0.6 + 0.15 * b, 0.95 - 0.15 * a).rotateY(a * 3).rotateZ(0.25 * (b - 0.5)).translate(x, y + r * 0.5, z);
+  const NUDO = (T, r, x, y, z) => new T.OctahedronGeometry(r * 0.24, 0).scale(1, 1.3, 1).translate(x, y + r * 0.95 + r * 0.2, z);
+  // un cartón: caja aplastada a medias o lámina tendida, ladeada
+  const CARTON = (T, r, x, y, z, a, b) => (b < 0.45
+    ? new T.BoxGeometry(r * 1.5, r * 0.7, r * 1.1).rotateY(a * 3).rotateX(0.3 * (b - 0.2)).translate(x, y + r * 0.35, z)
+    : new T.BoxGeometry(r * 2.0, 0.035, r * 1.4).rotateY(a * 3).rotateZ(0.35 * (b - 0.7)).translate(x, y + 0.05, z));
+  // la basura mezclada del material `basura` de la pieza pila: sobre todo bolsas negras y blancas, botellas y cartón; poco
+  // color y nada de esferas de color (que la carga no se lea como fruta o verdura). Todo de ctx.tonos / ctx.COL.
+  function BASURA(ctx) {
+    const { tonos, lin, COL, ES } = ctx, modoN = ES.modo === 1;
+    const sube = (c, k) => (modoN ? c.clone().lerp(tonos.muro, 0.25).multiplyScalar(k) : c.clone());
+    const luz = lin(COL.luz || COL.luces);
+    const negra = sube(tonos.asfalto.clone().lerp(tonos.linea, 0.1).multiplyScalar(0.7), 1.2);
+    const blanca = tonos.arena.clone().lerp(luz, 0.45).multiplyScalar(modoN ? 0.8 : 1);
+    return {
+      masa: sube(tonos.calle.clone().lerp(tonos.techo, 0.35).multiplyScalar(0.78), 1.5),
+      // [color, peso]: negras y blancas mandan; una gris y muy poco color
+      bolsas: [[negra, 6], [blanca, 4.2], [sube(tonos.pavimento.clone().lerp(tonos.asfalto, 0.3), 1.4), 0.8],
+        [blanca.clone().lerp(tonos.arena, 0.3), 1.0], [sube(tonos.secundario.clone().lerp(tonos.medio, 0.3).multiplyScalar(0.85), 1.1), 0.35]],
+      botella: tonos.agua.clone().lerp(luz, 0.5), botellaV: tonos.verde.clone().lerp(luz, 0.4),
+      carton: sube(tonos.arena.clone().lerp(tonos.techo, 0.45), 1.15),
+    };
+  }
+  const ELEGIR = (lista, u) => { let tot = 0; for (const e of lista) tot += e[1]; let a = u * tot; for (const e of lista) { a -= e[1]; if (a <= 0) return e[0]; } return lista[lista.length - 1][0]; };
   // una botella tendida: cuerpo y cuello, girada en el plano del suelo
   const BOTELLA = (T, x, y, z, giro, tumbo) => [
     new T.CylinderGeometry(0.055, 0.055, 0.24, 8).rotateZ(Math.PI / 2 + tumbo).rotateY(giro).translate(x, y + 0.06, z),
@@ -143,18 +166,11 @@
       pon(B(T, 0.08, 1.3, 2.42, -4.15, 1.22, 0), blanco, cp);
       for (const y of [1.55, 2.05]) pon(B(T, 0.05, 0.08, 2.42, -4.21, y, 0), blanco, cp);
       for (const z of [-1.15, 1.15]) pon(B(T, 0.12, 0.12, 0.08, -4.15, 2.45, z), metal, cp);
-      // ── LA CARGA (grupo): relleno oscuro de basura mezclada que asoma sobre las barandas, con bolsas, botellas y restos
-      const sucio = noche ? tonos.linea.clone().lerp(tonos.muro, 0.45) : tonos.linea.clone().lerp(tonos.arena, 0.25);
-      const bolsas = [
-        tonos.linea.clone().multiplyScalar(0.7),                                   // negra
-        tonos.linea.clone().lerp(tonos.muro, 0.3),                                 // negra gastada
-        tonos.secundario.clone().lerp(tonos.techo, 0.2),                           // de color
-        tonos.agua.clone().lerp(tonos.techo, 0.45),                                // celeste
-        tonos.techo.clone().lerp(tonos.arena, 0.2),                                // blanca
-        tonos.verde.clone().lerp(tonos.linea, 0.25),                               // verde
-      ];
-      const organico = [tonos.verde.clone().lerp(tonos.arena, 0.35), tonos.arena.clone().lerp(tonos.mal, 0.25), tonos.muro.clone().lerp(tonos.arena, 0.4)];
-      const botella = tonos.agua.clone().lerp(tonos.techo, noche ? 0.3 : 0.6);
+      // ── LA CARGA (grupo): la masa de basura mezclada que asoma sobre las barandas (el material `basura` de la pila), con
+      // bolsas negras y blancas, botellas tendidas y cartón encima
+      const BZ = BASURA(ctx), sucio = BZ.masa;
+      const bolsaC = (u) => ELEGIR(BZ.bolsas, u);
+      const botellaC = (u) => (u < 0.72 ? BZ.botella : BZ.botellaV);
       const cg = { grupo: "carga" };
       pon(B(T, 4.85, 0.95, 2.28, -1.6, 1.3, 0), sucio, cg);
       // el lomo: dos cajas giradas que suben al centro (no una caja lisa)
@@ -165,19 +181,19 @@
         const x = -3.85 + i * 0.64 + (a - 0.5) * 0.25, z = -0.85 + j * 0.57 + (b - 0.5) * 0.2;
         const lomo = 0.28 * (1 - Math.abs(z) / 1.2) * (1 - Math.pow(Math.abs(x + 1.55) / 2.6, 2));
         const y = 2.22 + lomo + (d - 0.5) * 0.08;
-        if (hash(n, 25) < 0.78) {
-          const c = bolsas[Math.floor(hash(n, 26) * bolsas.length)];
+        if (hash(n, 25) < 0.76) {
+          const c = bolsaC(hash(n, 26)).clone().multiplyScalar(0.86 + 0.26 * hash(n, 29));
           pon(BOLSA(T, r, x, y, z, a - 0.5, b), c, cg);
-          if (hash(n, 27) < 0.45) pon(NUDO(T, r, x, y, z), c, cg);
+          if (hash(n, 27) < 0.5) pon(NUDO(T, r, x, y, z), c.clone().multiplyScalar(0.85), cg);
         } else {
-          pon(new T.DodecahedronGeometry(r * 0.75, 0).scale(1.2, 0.55, 1).rotateY(a * 3).translate(x, y + 0.1, z), organico[Math.floor(hash(n, 28) * 3)], cg);
+          pon(CARTON(T, r, x, y, z, a, hash(n, 28)), BZ.carton.clone().multiplyScalar(0.85 + 0.25 * hash(n, 29)), cg);
         }
         n++;
       }
       for (let k = 0; k < 14; k++) {
         const x = -3.8 + 4.5 * hash(k, 31), z = -1.0 + 2.0 * hash(k, 32);
         const lomo = 0.28 * (1 - Math.abs(z) / 1.2) * (1 - Math.pow(Math.abs(x + 1.55) / 2.6, 2));
-        for (const g of BOTELLA(T, x, 2.3 + lomo + 0.1 * hash(k, 33), z, hash(k, 34) * TAU, (hash(k, 35) - 0.5) * 0.6)) pon(g, botella, { ...cg, luz: noche ? 0.12 : 0 });
+        for (const g of BOTELLA(T, x, 2.3 + lomo + 0.1 * hash(k, 33), z, hash(k, 34) * TAU, (hash(k, 35) - 0.5) * 0.6)) pon(g, botellaC(hash(k, 36)), { ...cg, luz: noche ? 0.12 : 0 });
       }
       // ── EL PISTÓN telescópico (cuatro etapas, cada una más delgada, apiladas sobre el pie)
       for (let k = 0; k < NP; k++) {
@@ -189,8 +205,8 @@
       // ── LO QUE CAE (grupos cae0…cae5): una bolsa y a veces una botella, en el labio de la tolva; la pose las deja caer
       for (let k = 0; k < NC; k++) {
         const g = { grupo: "cae" + k }, z = -0.8 + 0.32 * k, r = 0.18 + 0.08 * hash(k, 41);
-        pon(BOLSA(T, r, -5.0, 1.45 - r * 0.55, z, hash(k, 42) - 0.5, hash(k, 43)), bolsas[k % bolsas.length], g);
-        if (hash(k, 44) < 0.6) for (const geo of BOTELLA(T, -5.0 + 0.25, 1.4, z + 0.15, hash(k, 45) * TAU, 0.3)) pon(geo, botella, g);
+        pon(BOLSA(T, r, -5.0, 1.45 - r * 0.55, z, hash(k, 42) - 0.5, hash(k, 43)), bolsaC(hash(k, 46)), g);
+        if (hash(k, 44) < 0.6) for (const geo of BOTELLA(T, -5.0 + 0.25, 1.4, z + 0.15, hash(k, 45) * TAU, 0.3)) pon(geo, botellaC(hash(k, 47)), g);
       }
       // ── EL MONTÓN del suelo detrás (grupo): un lomo de relleno con bolsas y botellas encima; la pose lo hace crecer
       const mg = { grupo: "monton" };
@@ -198,11 +214,13 @@
       for (let k = 0; k < 16; k++) {
         const ang = hash(k, 51) * TAU, rr = 1.25 * Math.sqrt(hash(k, 52)), x = -6.2 + Math.cos(ang) * rr * 1.3, z = Math.sin(ang) * rr * 1.1;
         const y = 0.55 * Math.max(0, 1 - (rr / 1.4) * (rr / 1.4)) - 0.05, r = 0.16 + 0.1 * hash(k, 53);
-        pon(BOLSA(T, r, x, y, z, hash(k, 54) - 0.5, hash(k, 55)), hash(k, 56) < 0.8 ? bolsas[k % bolsas.length] : organico[k % 3], mg);
+        if (hash(k, 56) < 0.8) pon(BOLSA(T, r, x, y, z, hash(k, 54) - 0.5, hash(k, 55)), bolsaC(hash(k, 57)), mg);
+        else pon(CARTON(T, r, x, y, z, hash(k, 54), hash(k, 55)), BZ.carton, mg);
       }
-      for (let k = 0; k < 8; k++) for (const geo of BOTELLA(T, -6.2 + 2.6 * (hash(k, 61) - 0.5), 0.05 + 0.25 * hash(k, 62), 2.2 * (hash(k, 63) - 0.5), hash(k, 64) * TAU, 0.2)) pon(geo, botella, mg);
+      for (let k = 0; k < 8; k++) for (const geo of BOTELLA(T, -6.2 + 2.6 * (hash(k, 61) - 0.5), 0.05 + 0.25 * hash(k, 62), 2.2 * (hash(k, 63) - 0.5), hash(k, 64) * TAU, 0.2)) pon(geo, botellaC(hash(k, 65)), mg);
       // ── EL HUMO del escape (grupos humo0…humo4): bocanadas que suben, se abren y se apagan
-      const humo = noche ? tonos.muro.clone().lerp(tonos.techo, 0.35) : tonos.techo.clone().lerp(tonos.linea, 0.3);
+      // gris neutro (nunca la teja ni el acento: unas bolas de color sobre la tolva se leen como fruta)
+      const humo = noche ? tonos.muro.clone().lerp(lin(COL.luz || COL.luces), 0.25) : lin(COL.luz || COL.luces).lerp(tonos.linea, 0.45);
       for (let k = 0; k < NH; k++) pon(new T.IcosahedronGeometry(0.16, 1).translate(XE, YE + 0.08, ZE), humo, { grupo: "humo" + k });
       return P;
     },

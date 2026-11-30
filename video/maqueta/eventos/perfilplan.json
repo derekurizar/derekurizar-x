@@ -1,0 +1,80 @@
+{
+ "tipo": "perfilplan",
+ "clase": "evento",
+ "cuando": "el plan anunciado sobre un taludcorte, no la obra: línea discontinua del ángulo nuevo, pie a cima, y la cuña tenue de tierra que habría que sacar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "taludcorte"
+   ],
+   "requerido": true,
+   "descripcion": "el taludcorte sobre el que se dibuja el plan (déjalo en epoca corte: el plan es un anuncio, no la obra). Cámara de perfil para ver el corte lateral: mira = «<pieza>.cara», azimut = rumbo + 90 ± 60 (o rumbo ± 10 de lado puro), elevación 8–20°, dist_m 250–420"
+  },
+  "angulo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    15,
+    85
+   ],
+   "descripcion": "el ángulo anunciado de la pared, en grados (por defecto el angulo_final de la pieza): la línea es recta del pie a la altura de la cresta, sin bermas (no afirma cuántas). La cifra va en la capa 2D con su respaldo"
+  },
+  "cuna": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la cuña tenue y rayada entre la pared de hoy y la línea del plan en el corte lateral, y su banda sobre la meseta hasta la nueva cresta: la tierra que habría que sacar (ilustrativo, sin volumen medido); false: solo las líneas"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de la respiración de la línea (la pared y la meseta son las de la pieza)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "taludcorte"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "una línea discontinua en el acento, con halo, que crece del pie a la cima en cada corte lateral con el ángulo anunciado",
+  "una cuña tenue rayada entre la pared de hoy y la línea del plan: la tierra que habría que sacar",
+  "una banda tenue sobre la meseta entre la cresta de hoy y la nueva",
+  "la nueva cresta como línea discontinua a lo largo del cerro",
+  "el cerro, la vía y el tránsito de la pieza intactos: es un plan, sin máquinas ni obreros"
+ ],
+ "animado": "la línea del plan se dibuja del pie a la cima, luego aparece la cuña y la nueva cresta corre a lo largo del cerro; el plan se queda dibujado y la línea respira apenas (función de t); en el cerro no se mueve nada",
+ "gente": false,
+ "distancia_m": [
+  200,
+  500
+ ],
+ "caja_m": [
+  230,
+  240,
+  85
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 4.0,
+  "tipo": "perfilplan",
+  "pieza": "talud",
+  "angulo": 40,
+  "cuna": true,
+  "semilla": 1
+ }
+}

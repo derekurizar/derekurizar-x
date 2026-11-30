@@ -1,0 +1,2450 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 98.1667,
+  "protagonista": "rutas-ca",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CA-1 · LA MESILLA → SAN CRISTÓBAL",
+        "texto": "De frontera a frontera… por la capital",
+        "hasta": 5.0
+      },
+      {
+        "t": 29.0,
+        "kicker": "1773",
+        "texto": "La vieja capital del Reino",
+        "hasta": 37.2667
+      },
+      {
+        "t": 44.3333,
+        "kicker": "FINALES DEL SIGLO XVIII",
+        "texto": "Rumbo a los puertos",
+        "hasta": 51.1
+      },
+      {
+        "t": 51.1,
+        "kicker": "CIUDAD DE GUATEMALA · HOY",
+        "texto": "El kilómetro cero",
+        "hasta": 58.2333
+      },
+      {
+        "t": 66.3333,
+        "kicker": "ESQUEMA",
+        "texto": "Un acceso a la ciudad",
+        "hasta": 72.2333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "1959",
+        "rotulo": "se abre la carretera al Atlántico",
+        "fuente": "Prensa Libre",
+        "t": 13.1333,
+        "hasta": 16.3333
+      },
+      {
+        "valor": "1773",
+        "rotulo": "terremotos de Santa Marta",
+        "t": 30.9333,
+        "hasta": 37.2667
+      },
+      {
+        "valor": "1776",
+        "rotulo": "primer cabildo en la Ermita",
+        "t": 39.3,
+        "hasta": 44.3333
+      },
+      {
+        "valor": "43.6 %",
+        "rotulo": "del PIB del país sale del departamento de Guatemala",
+        "fuente": "Banguat",
+        "t": 62.1333,
+        "hasta": 66.3333
+      },
+      {
+        "valor": "308,214",
+        "rotulo": "vehículos al día por la CA-1 Oriente, 2025",
+        "fuente": "Prensa Libre",
+        "t": 68.1667,
+        "hasta": 72.2333
+      },
+      {
+        "valor": "1,300",
+        "rotulo": "horas al año perdidas en el tráfico",
+        "fuente": "BID vía Fundesa",
+        "t": 74.1,
+        "hasta": 77.5667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.116
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.158,
+        "end": 0.686
+      },
+      {
+        "text": "la",
+        "start": 0.728,
+        "end": 0.802
+      },
+      {
+        "text": "carretera",
+        "start": 0.855,
+        "end": 1.287
+      },
+      {
+        "text": "de",
+        "start": 1.33,
+        "end": 1.394
+      },
+      {
+        "text": "México",
+        "start": 1.456,
+        "end": 1.921
+      },
+      {
+        "text": "a",
+        "start": 1.963,
+        "end": 1.985
+      },
+      {
+        "text": "El",
+        "start": 2.037,
+        "end": 2.09
+      },
+      {
+        "text": "Salvador",
+        "start": 2.164,
+        "end": 2.649
+      },
+      {
+        "text": "pasa",
+        "start": 2.755,
+        "end": 3.04
+      },
+      {
+        "text": "por",
+        "start": 3.082,
+        "end": 3.198
+      },
+      {
+        "text": "la",
+        "start": 3.23,
+        "end": 3.283
+      },
+      {
+        "text": "capital.",
+        "start": 3.325,
+        "end": 3.937
+      },
+      {
+        "text": "La",
+        "start": 4.274,
+        "end": 4.421
+      },
+      {
+        "text": "CA-9",
+        "start": 4.464,
+        "end": 5.224
+      },
+      {
+        "text": "sube",
+        "start": 5.276,
+        "end": 5.508
+      },
+      {
+        "text": "del",
+        "start": 5.55,
+        "end": 5.656
+      },
+      {
+        "text": "Pacífico,",
+        "start": 5.709,
+        "end": 6.374
+      },
+      {
+        "text": "en",
+        "start": 6.415,
+        "end": 6.511
+      },
+      {
+        "text": "Iztapa,",
+        "start": 6.595,
+        "end": 7.175
+      },
+      {
+        "text": "cruza",
+        "start": 7.365,
+        "end": 7.683
+      },
+      {
+        "text": "la",
+        "start": 7.725,
+        "end": 7.777
+      },
+      {
+        "text": "capital",
+        "start": 7.82,
+        "end": 8.315
+      },
+      {
+        "text": "y",
+        "start": 8.505,
+        "end": 8.611
+      },
+      {
+        "text": "sigue",
+        "start": 8.685,
+        "end": 8.938
+      },
+      {
+        "text": "hasta",
+        "start": 8.991,
+        "end": 9.224
+      },
+      {
+        "text": "el",
+        "start": 9.255,
+        "end": 9.308
+      },
+      {
+        "text": "Atlántico,",
+        "start": 9.371,
+        "end": 10.025
+      },
+      {
+        "text": "en",
+        "start": 10.057,
+        "end": 10.152
+      },
+      {
+        "text": "Puerto",
+        "start": 10.205,
+        "end": 10.479
+      },
+      {
+        "text": "Barrios.",
+        "start": 10.522,
+        "end": 11.049
+      },
+      {
+        "text": "Su",
+        "start": 11.45,
+        "end": 11.598
+      },
+      {
+        "text": "tramo",
+        "start": 11.64,
+        "end": 11.905
+      },
+      {
+        "text": "al",
+        "start": 11.946,
+        "end": 11.999
+      },
+      {
+        "text": "Atlántico",
+        "start": 12.063,
+        "end": 12.622
+      },
+      {
+        "text": "se",
+        "start": 12.685,
+        "end": 12.77
+      },
+      {
+        "text": "abrió",
+        "start": 12.823,
+        "end": 13.097
+      },
+      {
+        "text": "en",
+        "start": 13.171,
+        "end": 13.297
+      },
+      {
+        "text": "1959.",
+        "start": 13.382,
+        "end": 15.408
+      },
+      {
+        "text": "Por",
+        "start": 15.774,
+        "end": 15.922
+      },
+      {
+        "text": "definición,",
+        "start": 15.975,
+        "end": 16.639
+      },
+      {
+        "text": "las",
+        "start": 16.671,
+        "end": 16.787
+      },
+      {
+        "text": "rutas",
+        "start": 16.861,
+        "end": 17.22
+      },
+      {
+        "text": "CA",
+        "start": 17.252,
+        "end": 17.716
+      },
+      {
+        "text": "comunican",
+        "start": 17.832,
+        "end": 18.392
+      },
+      {
+        "text": "la",
+        "start": 18.455,
+        "end": 18.529
+      },
+      {
+        "text": "Ciudad",
+        "start": 18.571,
+        "end": 18.983
+      },
+      {
+        "text": "de",
+        "start": 19.015,
+        "end": 19.088
+      },
+      {
+        "text": "Guatemala",
+        "start": 19.13,
+        "end": 19.626
+      },
+      {
+        "text": "con",
+        "start": 19.668,
+        "end": 19.785
+      },
+      {
+        "text": "fronteras",
+        "start": 19.837,
+        "end": 20.386
+      },
+      {
+        "text": "y",
+        "start": 20.45,
+        "end": 20.471
+      },
+      {
+        "text": "puertos.",
+        "start": 20.524,
+        "end": 21.146
+      },
+      {
+        "text": "Pero",
+        "start": 21.547,
+        "end": 21.758
+      },
+      {
+        "text": "no",
+        "start": 21.811,
+        "end": 21.895
+      },
+      {
+        "text": "todas:",
+        "start": 21.959,
+        "end": 22.529
+      },
+      {
+        "text": "la",
+        "start": 22.994,
+        "end": 23.12
+      },
+      {
+        "text": "CA-2",
+        "start": 23.173,
+        "end": 23.965
+      },
+      {
+        "text": "corre",
+        "start": 24.08,
+        "end": 24.429
+      },
+      {
+        "text": "junto",
+        "start": 24.471,
+        "end": 24.714
+      },
+      {
+        "text": "a",
+        "start": 24.735,
+        "end": 24.755
+      },
+      {
+        "text": "la",
+        "start": 24.777,
+        "end": 24.84
+      },
+      {
+        "text": "costa",
+        "start": 24.904,
+        "end": 25.199
+      },
+      {
+        "text": "del",
+        "start": 25.231,
+        "end": 25.325
+      },
+      {
+        "text": "Pacífico,",
+        "start": 25.378,
+        "end": 26.17
+      },
+      {
+        "text": "de",
+        "start": 26.307,
+        "end": 26.403
+      },
+      {
+        "text": "México",
+        "start": 26.465,
+        "end": 27.004
+      },
+      {
+        "text": "a",
+        "start": 27.088,
+        "end": 27.194
+      },
+      {
+        "text": "El",
+        "start": 27.246,
+        "end": 27.31
+      },
+      {
+        "text": "Salvador.",
+        "start": 27.395,
+        "end": 28.545
+      },
+      {
+        "text": "¿Y",
+        "start": 29.0,
+        "end": 29.095
+      },
+      {
+        "text": "por",
+        "start": 29.179,
+        "end": 29.306
+      },
+      {
+        "text": "qué",
+        "start": 29.391,
+        "end": 29.506
+      },
+      {
+        "text": "la",
+        "start": 29.57,
+        "end": 29.644
+      },
+      {
+        "text": "capital?",
+        "start": 29.686,
+        "end": 30.415
+      },
+      {
+        "text": "En",
+        "start": 30.963,
+        "end": 31.132
+      },
+      {
+        "text": "1773,",
+        "start": 31.185,
+        "end": 32.937
+      },
+      {
+        "text": "los",
+        "start": 33.074,
+        "end": 33.211
+      },
+      {
+        "text": "terremotos",
+        "start": 33.243,
+        "end": 33.696
+      },
+      {
+        "text": "de",
+        "start": 33.718,
+        "end": 33.771
+      },
+      {
+        "text": "Santa",
+        "start": 33.813,
+        "end": 34.066
+      },
+      {
+        "text": "Marta",
+        "start": 34.119,
+        "end": 34.383
+      },
+      {
+        "text": "dejaron",
+        "start": 34.425,
+        "end": 34.826
+      },
+      {
+        "text": "en",
+        "start": 34.889,
+        "end": 34.942
+      },
+      {
+        "text": "ruinas",
+        "start": 35.026,
+        "end": 35.365
+      },
+      {
+        "text": "la",
+        "start": 35.438,
+        "end": 35.512
+      },
+      {
+        "text": "vieja",
+        "start": 35.565,
+        "end": 35.86
+      },
+      {
+        "text": "capital",
+        "start": 35.903,
+        "end": 36.335
+      },
+      {
+        "text": "del",
+        "start": 36.388,
+        "end": 36.505
+      },
+      {
+        "text": "Reino.",
+        "start": 36.589,
+        "end": 37.075
+      },
+      {
+        "text": "Se",
+        "start": 37.441,
+        "end": 37.557
+      },
+      {
+        "text": "buscó",
+        "start": 37.589,
+        "end": 37.842
+      },
+      {
+        "text": "sitio",
+        "start": 37.906,
+        "end": 38.211
+      },
+      {
+        "text": "entre",
+        "start": 38.233,
+        "end": 38.433
+      },
+      {
+        "text": "tres",
+        "start": 38.476,
+        "end": 38.676
+      },
+      {
+        "text": "llanos,",
+        "start": 38.697,
+        "end": 39.214
+      },
+      {
+        "text": "y",
+        "start": 39.33,
+        "end": 39.404
+      },
+      {
+        "text": "en",
+        "start": 39.468,
+        "end": 39.52
+      },
+      {
+        "text": "1776",
+        "start": 39.562,
+        "end": 41.336
+      },
+      {
+        "text": "el",
+        "start": 41.526,
+        "end": 41.663
+      },
+      {
+        "text": "cabildo",
+        "start": 41.716,
+        "end": 42.032
+      },
+      {
+        "text": "se",
+        "start": 42.075,
+        "end": 42.138
+      },
+      {
+        "text": "reunió",
+        "start": 42.201,
+        "end": 42.591
+      },
+      {
+        "text": "en",
+        "start": 42.644,
+        "end": 42.698
+      },
+      {
+        "text": "el",
+        "start": 42.75,
+        "end": 42.824
+      },
+      {
+        "text": "Valle",
+        "start": 42.909,
+        "end": 43.183
+      },
+      {
+        "text": "de",
+        "start": 43.236,
+        "end": 43.299
+      },
+      {
+        "text": "la",
+        "start": 43.341,
+        "end": 43.405
+      },
+      {
+        "text": "Ermita.",
+        "start": 43.447,
+        "end": 44.049
+      },
+      {
+        "text": "Desde",
+        "start": 44.608,
+        "end": 44.882
+      },
+      {
+        "text": "ahí",
+        "start": 44.924,
+        "end": 45.146
+      },
+      {
+        "text": "se",
+        "start": 45.251,
+        "end": 45.325
+      },
+      {
+        "text": "buscó",
+        "start": 45.368,
+        "end": 45.631
+      },
+      {
+        "text": "salida",
+        "start": 45.684,
+        "end": 46.085
+      },
+      {
+        "text": "a",
+        "start": 46.128,
+        "end": 46.149
+      },
+      {
+        "text": "los",
+        "start": 46.191,
+        "end": 46.328
+      },
+      {
+        "text": "puertos",
+        "start": 46.412,
+        "end": 46.792
+      },
+      {
+        "text": "del",
+        "start": 46.813,
+        "end": 46.909
+      },
+      {
+        "text": "Caribe.",
+        "start": 46.961,
+        "end": 47.531
+      },
+      {
+        "text": "Mientras",
+        "start": 47.88,
+        "end": 48.239
+      },
+      {
+        "text": "tanto,",
+        "start": 48.291,
+        "end": 48.64
+      },
+      {
+        "text": "la",
+        "start": 48.692,
+        "end": 48.766
+      },
+      {
+        "text": "carga",
+        "start": 48.819,
+        "end": 49.082
+      },
+      {
+        "text": "iba",
+        "start": 49.157,
+        "end": 49.357
+      },
+      {
+        "text": "a",
+        "start": 49.421,
+        "end": 49.441
+      },
+      {
+        "text": "lomo",
+        "start": 49.505,
+        "end": 49.811
+      },
+      {
+        "text": "de",
+        "start": 49.853,
+        "end": 49.917
+      },
+      {
+        "text": "mula.",
+        "start": 49.97,
+        "end": 50.645
+      },
+      {
+        "text": "Hoy",
+        "start": 51.1,
+        "end": 51.375
+      },
+      {
+        "text": "el",
+        "start": 51.48,
+        "end": 51.585
+      },
+      {
+        "text": "kilómetro",
+        "start": 51.638,
+        "end": 52.092
+      },
+      {
+        "text": "cero",
+        "start": 52.135,
+        "end": 52.387
+      },
+      {
+        "text": "está",
+        "start": 52.43,
+        "end": 52.588
+      },
+      {
+        "text": "en",
+        "start": 52.63,
+        "end": 52.683
+      },
+      {
+        "text": "la",
+        "start": 52.736,
+        "end": 52.778
+      },
+      {
+        "text": "entrada",
+        "start": 52.81,
+        "end": 53.2
+      },
+      {
+        "text": "del",
+        "start": 53.243,
+        "end": 53.348
+      },
+      {
+        "text": "Palacio",
+        "start": 53.412,
+        "end": 53.823
+      },
+      {
+        "text": "Nacional,",
+        "start": 53.855,
+        "end": 54.52
+      },
+      {
+        "text": "y",
+        "start": 54.773,
+        "end": 54.847
+      },
+      {
+        "text": "de",
+        "start": 54.921,
+        "end": 54.984
+      },
+      {
+        "text": "ahí",
+        "start": 55.026,
+        "end": 55.205
+      },
+      {
+        "text": "parten",
+        "start": 55.29,
+        "end": 55.585
+      },
+      {
+        "text": "los",
+        "start": 55.617,
+        "end": 55.723
+      },
+      {
+        "text": "caminos",
+        "start": 55.765,
+        "end": 56.155
+      },
+      {
+        "text": "a",
+        "start": 56.219,
+        "end": 56.24
+      },
+      {
+        "text": "los",
+        "start": 56.272,
+        "end": 56.388
+      },
+      {
+        "text": "cuatro",
+        "start": 56.462,
+        "end": 56.789
+      },
+      {
+        "text": "puntos",
+        "start": 56.842,
+        "end": 57.201
+      },
+      {
+        "text": "cardinales.",
+        "start": 57.254,
+        "end": 57.95
+      },
+      {
+        "text": "Y",
+        "start": 58.508,
+        "end": 58.581
+      },
+      {
+        "text": "esa",
+        "start": 58.687,
+        "end": 58.866
+      },
+      {
+        "text": "ciudad",
+        "start": 58.898,
+        "end": 59.383
+      },
+      {
+        "text": "pesa:",
+        "start": 59.468,
+        "end": 59.985
+      },
+      {
+        "text": "el",
+        "start": 60.45,
+        "end": 60.555
+      },
+      {
+        "text": "departamento",
+        "start": 60.608,
+        "end": 61.146
+      },
+      {
+        "text": "de",
+        "start": 61.189,
+        "end": 61.251
+      },
+      {
+        "text": "Guatemala",
+        "start": 61.283,
+        "end": 61.842
+      },
+      {
+        "text": "aporta",
+        "start": 61.895,
+        "end": 62.254
+      },
+      {
+        "text": "el",
+        "start": 62.275,
+        "end": 62.328
+      },
+      {
+        "text": "43.6 %",
+        "start": 62.391,
+        "end": 64.491
+      },
+      {
+        "text": "del",
+        "start": 64.544,
+        "end": 64.671
+      },
+      {
+        "text": "PIB",
+        "start": 64.745,
+        "end": 65.178
+      },
+      {
+        "text": "del",
+        "start": 65.336,
+        "end": 65.452
+      },
+      {
+        "text": "país.",
+        "start": 65.516,
+        "end": 66.043
+      },
+      {
+        "text": "Por",
+        "start": 66.608,
+        "end": 66.755
+      },
+      {
+        "text": "uno",
+        "start": 66.819,
+        "end": 66.945
+      },
+      {
+        "text": "solo",
+        "start": 67.009,
+        "end": 67.251
+      },
+      {
+        "text": "de",
+        "start": 67.304,
+        "end": 67.357
+      },
+      {
+        "text": "sus",
+        "start": 67.4,
+        "end": 67.526
+      },
+      {
+        "text": "accesos",
+        "start": 67.579,
+        "end": 68.032
+      },
+      {
+        "text": "pasan",
+        "start": 68.096,
+        "end": 68.36
+      },
+      {
+        "text": "308,214",
+        "start": 68.402,
+        "end": 70.942
+      },
+      {
+        "text": "vehículos",
+        "start": 70.984,
+        "end": 71.449
+      },
+      {
+        "text": "al",
+        "start": 71.512,
+        "end": 71.576
+      },
+      {
+        "text": "día.",
+        "start": 71.629,
+        "end": 72.071
+      },
+      {
+        "text": "En",
+        "start": 72.381,
+        "end": 72.497
+      },
+      {
+        "text": "el",
+        "start": 72.54,
+        "end": 72.592
+      },
+      {
+        "text": "tráfico",
+        "start": 72.634,
+        "end": 72.993
+      },
+      {
+        "text": "de",
+        "start": 73.035,
+        "end": 73.078
+      },
+      {
+        "text": "la",
+        "start": 73.12,
+        "end": 73.172
+      },
+      {
+        "text": "capital",
+        "start": 73.215,
+        "end": 73.658
+      },
+      {
+        "text": "se",
+        "start": 73.731,
+        "end": 73.816
+      },
+      {
+        "text": "pierden",
+        "start": 73.869,
+        "end": 74.239
+      },
+      {
+        "text": "1,300",
+        "start": 74.344,
+        "end": 75.294
+      },
+      {
+        "text": "horas",
+        "start": 75.379,
+        "end": 75.631
+      },
+      {
+        "text": "al",
+        "start": 75.706,
+        "end": 75.78
+      },
+      {
+        "text": "año,",
+        "start": 75.811,
+        "end": 76.265
+      },
+      {
+        "text": "y",
+        "start": 76.402,
+        "end": 76.455
+      },
+      {
+        "text": "la",
+        "start": 76.529,
+        "end": 76.581
+      },
+      {
+        "text": "congestión",
+        "start": 76.624,
+        "end": 77.183
+      },
+      {
+        "text": "cuesta",
+        "start": 77.257,
+        "end": 77.531
+      },
+      {
+        "text": "más",
+        "start": 77.584,
+        "end": 77.742
+      },
+      {
+        "text": "de",
+        "start": 77.774,
+        "end": 77.838
+      },
+      {
+        "text": "25",
+        "start": 77.901,
+        "end": 78.651
+      },
+      {
+        "text": "mil",
+        "start": 78.724,
+        "end": 78.914
+      },
+      {
+        "text": "millones",
+        "start": 78.978,
+        "end": 79.421
+      },
+      {
+        "text": "de",
+        "start": 79.463,
+        "end": 79.516
+      },
+      {
+        "text": "quetzales.",
+        "start": 79.558,
+        "end": 80.265
+      },
+      {
+        "text": "El",
+        "start": 80.607,
+        "end": 80.734
+      },
+      {
+        "text": "camión",
+        "start": 80.787,
+        "end": 81.019
+      },
+      {
+        "text": "pesado",
+        "start": 81.061,
+        "end": 81.462
+      },
+      {
+        "text": "espera",
+        "start": 81.525,
+        "end": 81.863
+      },
+      {
+        "text": "a",
+        "start": 81.895,
+        "end": 81.916
+      },
+      {
+        "text": "la",
+        "start": 81.969,
+        "end": 82.032
+      },
+      {
+        "text": "orilla:",
+        "start": 82.074,
+        "end": 82.581
+      },
+      {
+        "text": "entre",
+        "start": 82.834,
+        "end": 83.161
+      },
+      {
+        "text": "semana,",
+        "start": 83.214,
+        "end": 83.805
+      },
+      {
+        "text": "de",
+        "start": 83.995,
+        "end": 84.091
+      },
+      {
+        "text": "mañana",
+        "start": 84.132,
+        "end": 84.618
+      },
+      {
+        "text": "y",
+        "start": 84.808,
+        "end": 84.892
+      },
+      {
+        "text": "de",
+        "start": 84.998,
+        "end": 85.071
+      },
+      {
+        "text": "tarde,",
+        "start": 85.135,
+        "end": 85.652
+      },
+      {
+        "text": "la",
+        "start": 85.842,
+        "end": 85.937
+      },
+      {
+        "text": "ciudad",
+        "start": 85.969,
+        "end": 86.349
+      },
+      {
+        "text": "le",
+        "start": 86.433,
+        "end": 86.507
+      },
+      {
+        "text": "está",
+        "start": 86.528,
+        "end": 86.771
+      },
+      {
+        "text": "cerrada.",
+        "start": 86.824,
+        "end": 87.647
+      },
+      {
+        "text": "Las",
+        "start": 88.1,
+        "end": 88.279
+      },
+      {
+        "text": "fronteras",
+        "start": 88.332,
+        "end": 88.924
+      },
+      {
+        "text": "y",
+        "start": 89.007,
+        "end": 89.039
+      },
+      {
+        "text": "los",
+        "start": 89.103,
+        "end": 89.219
+      },
+      {
+        "text": "puertos",
+        "start": 89.304,
+        "end": 89.778
+      },
+      {
+        "text": "se",
+        "start": 89.936,
+        "end": 90.085
+      },
+      {
+        "text": "unen",
+        "start": 90.169,
+        "end": 90.39
+      },
+      {
+        "text": "en",
+        "start": 90.465,
+        "end": 90.527
+      },
+      {
+        "text": "un",
+        "start": 90.633,
+        "end": 90.728
+      },
+      {
+        "text": "solo",
+        "start": 90.834,
+        "end": 91.129
+      },
+      {
+        "text": "punto.",
+        "start": 91.182,
+        "end": 91.741
+      },
+      {
+        "text": "Y",
+        "start": 92.037,
+        "end": 92.111
+      },
+      {
+        "text": "quien",
+        "start": 92.195,
+        "end": 92.333
+      },
+      {
+        "text": "maneja",
+        "start": 92.385,
+        "end": 92.786
+      },
+      {
+        "text": "a",
+        "start": 92.828,
+        "end": 92.849
+      },
+      {
+        "text": "la",
+        "start": 92.903,
+        "end": 92.976
+      },
+      {
+        "text": "capital",
+        "start": 93.018,
+        "end": 93.599
+      },
+      {
+        "text": "deja",
+        "start": 93.789,
+        "end": 94.148
+      },
+      {
+        "text": "ahí",
+        "start": 94.222,
+        "end": 94.454
+      },
+      {
+        "text": "sus",
+        "start": 94.538,
+        "end": 94.707
+      },
+      {
+        "text": "horas.",
+        "start": 94.76,
+        "end": 95.362
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.1,
+        29.0,
+        51.1
+      ]
+    },
+    "seguir": {
+      "t": 41.2333,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen · Frontera: Natural Earth · Carreteras y lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 92.0333,
+      "frase": "Y quien maneja a la capital deja ahí sus horas.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "red": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "noche",
+      "protagonista": "rutas-ca",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "red-troncal",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 0.6
+        },
+        {
+          "id": "rutas-ca",
+          "tipo": "carreteras",
+          "nombres": [
+            "CA-1",
+            "CA-9"
+          ],
+          "grosor": 1.8
+        },
+        {
+          "id": "ca2",
+          "tipo": "carreteras",
+          "nombres": [
+            "CA-2"
+          ],
+          "grosor": 1.0
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "la-mesilla",
+            "san-cristobal-frontera",
+            "iztapa",
+            "puerto-san-jose",
+            "puerto-barrios",
+            "santo-tomas-de-castilla",
+            "escuintla",
+            "ciudad-tecun-uman",
+            "ciudad-pedro-de-alvarado"
+          ],
+          "encendidas": false
+        }
+      ]
+    },
+    "terremoto": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "ciudad",
+      "lugares": {
+        "plaza": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Plaza"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "ciudadcolonial",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "manzanas": 12,
+          "personas": 14,
+          "volcan_fondo": true,
+          "semilla": 1773
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un terremoto sacude de día una capital colonial: tiembla, caen muros, techos y torres de buena parte de la ciudad, sube el polvo y la gente sale a la plaza.",
+        "quien": "vecinos que salen corriendo a la plaza",
+        "con_que": "nada: la ciudad en damero, sus casas bajas de muro grueso y sus templos",
+        "se_mueve": "todo tiembla, caen muros y torres por partes, sube el polvo y la gente corre a la plaza",
+        "sostiene": [
+          {
+            "que": "la capital del Reino en ruinas por los terremotos de Santa Marta",
+            "hecho": "hist-h01"
+          },
+          {
+            "que": "la escena de día (la sacudida fue por la tarde)",
+            "hecho": "visual-terremoto-h01"
+          },
+          {
+            "que": "gran parte de la ciudad destruida, no toda plana",
+            "hecho": "visual-terremoto-h02"
+          },
+          {
+            "que": "calles en damero",
+            "hecho": "visual-terremoto-h03"
+          },
+          {
+            "que": "edificios bajos de muro grueso",
+            "hecho": "visual-terremoto-h04"
+          },
+          {
+            "que": "gente que huye a la plaza",
+            "generico": true
+          },
+          {
+            "que": "volcán al fondo, sin nombre",
+            "generico": true
+          },
+          {
+            "que": "el plano de la ciudad (catedral, palacio, fuente)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de una ciudad colonial cualquiera: no es el plano de Santiago de los Caballeros; el hecho es el terremoto que dejó en ruinas la capital."
+      },
+      "aviso": "Esquema",
+      "ambiente": false
+    },
+    "traslado": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "protagonista": "sitios",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "sitios",
+          "tipo": "luces",
+          "lugares": [
+            "antigua-guatemala",
+            "chimaltenango",
+            "jalapa",
+            "guatemala"
+          ]
+        }
+      ]
+    },
+    "caminos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "recua",
+      "lugares": {
+        "camino": {
+          "x": -143,
+          "y": -20,
+          "nombre": "Camino"
+        }
+      },
+      "piezas": [
+        {
+          "id": "recua",
+          "tipo": "caminotrunco",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 20,
+          "tamano": 1,
+          "largo_m": 360,
+          "curvas": 2,
+          "arrieros": 3,
+          "mulas": 6,
+          "carreta": false,
+          "llegada_s": 120,
+          "desde": 0.5,
+          "selva": 0.3,
+          "semilla": 1776
+        },
+        {
+          "id": "arriero",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "caminar",
+          "puntos": [
+            [
+              -156,
+              -24
+            ],
+            [
+              -120,
+              -18
+            ]
+          ],
+          "claves": [
+            {
+              "t": 43,
+              "s": "0%",
+              "vel_kmh": 5.2
+            }
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 600,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una recua de mulas cargadas baja por un camino de tierra rumbo a la costa, con sus arrieros a pie: así iba la carga entre la capital y los puertos del Caribe.",
+        "quien": "arrieros que guían la recua a pie",
+        "con_que": "mulas cargadas en fila, a lomo",
+        "se_mueve": "la recua y los arrieros avanzan camino abajo",
+        "sostiene": [
+          {
+            "que": "la nueva capital que busca caminos a los puertos",
+            "hecho": "hist-h04"
+          },
+          {
+            "que": "recuas de mulas con arrieros que llevan carga hacia los puertos del Caribe",
+            "hecho": "visual-caminos-h01"
+          },
+          {
+            "que": "la carga a lomo de bestia",
+            "hecho": "visual-caminos-h02"
+          },
+          {
+            "que": "el trazo del camino, los pinos y la cantidad de mulas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un camino cualquiera: no es el trazo de ningún camino real ni sale de una puerta de la ciudad; ilustra cómo viajaba la carga."
+      },
+      "aviso": "Esquema"
+    },
+    "kmcero": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "kmcero",
+      "lugares": {
+        "palacio": {
+          "lon": -90.5130674,
+          "lat": 14.642919,
+          "nombre": "Palacio Nacional de la Cultura",
+          "hecho": "red-h06",
+          "precision": "aproximada: el edificio; el km 0 está en su ingreso principal"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "kmcero",
+          "tipo": "palaciokmcero",
+          "lugar": [
+            -90.513002,
+            14.64282
+          ],
+          "rumbo": 261,
+          "tamano": 1,
+          "plaza_m": 70,
+          "plaza_ancho_m": 116,
+          "plaza_desvio_m": -24,
+          "personas": 24,
+          "gente_tamano": 2,
+          "placa_km0": true,
+          "estrella": false,
+          "salidas_desde": 5.0,
+          "salidas_dur": 3.5,
+          "salidas_largo_m": 700,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un día cualquiera de hoy en el centro de la capital: gente que cruza la plaza frente a la entrada del Palacio Nacional, donde está la placa del kilómetro cero; de ahí salen las calles de la ciudad.",
+        "quien": "peatones que cruzan la plaza",
+        "con_que": "el Palacio Nacional, la plaza central, la placa del km 0 en el ingreso, las calles y los edificios de la ciudad",
+        "se_mueve": "la gente cruza la plaza y va y viene de la entrada; la placa destella y las calles se encienden desde ella hacia fuera, en círculo; la cámara sube hasta ver la ciudad",
+        "sostiene": [
+          {
+            "que": "el kilómetro cero en la entrada del Palacio Nacional",
+            "hecho": "red-h06"
+          },
+          {
+            "que": "la placa del km 0 en la entrada, frente a la plaza, sin texto",
+            "hecho": "visual-kmcero-h01"
+          },
+          {
+            "que": "la fachada y la entrada frente a la plaza central",
+            "hecho": "visual-kmcero-h03"
+          },
+          {
+            "que": "el volumen del Palacio, simétrico, de unos 127 por 70 m",
+            "hecho": "visual-kmcero-h04"
+          },
+          {
+            "que": "los muros verdes",
+            "hecho": "visual-kmcero-h06"
+          },
+          {
+            "que": "escena de hoy",
+            "hecho": "visual-kmcero-h07"
+          },
+          {
+            "que": "el Palacio rodeado de la ciudad y la gente genérica en la plaza",
+            "hecho": "visual-kmcero-h08"
+          },
+          {
+            "que": "las calles que se encienden desde la placa, en círculo, sin ruta ni lado cardinal",
+            "generico": true
+          },
+          {
+            "que": "el lado hacia el que mira la fachada y la forma de la plaza (del plano de OSM)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "acceso": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "carriles": 4,
+      "tamano_m": 1600,
+      "horizonte": "ciudad",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "trafico",
+      "piezas": [
+        {
+          "id": "autopista",
+          "tipo": "carretera",
+          "camino": "eje",
+          "carriles": 4,
+          "bordillo": true,
+          "flechas": true
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "carril-1",
+            "carril-2"
+          ],
+          "tipos": {
+            "carro": 0.55,
+            "moto": 0.2,
+            "bus": 0.1,
+            "furgon": 0.15
+          },
+          "densidad": 58,
+          "vel_kmh": 8,
+          "luces": true,
+          "semilla": 3,
+          "tamano": 1.4
+        },
+        {
+          "id": "contrario",
+          "tipo": "flujo",
+          "carriles": [
+            "carril-3",
+            "carril-4"
+          ],
+          "tipos": {
+            "carro": 0.6,
+            "moto": 0.15,
+            "bus": 0.1,
+            "furgon": 0.15
+          },
+          "densidad": 40,
+          "vel_kmh": 45,
+          "luces": true,
+          "semilla": 9,
+          "tamano": 1.4
+        },
+        {
+          "id": "pesado-1",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "orilla-1",
+          "rumbo": 0,
+          "tamano": 1.0
+        },
+        {
+          "id": "pesado-2",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "orilla-2",
+          "rumbo": 0,
+          "tamano": 1.0,
+          "variante": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.8,
+          "radio_m": 900,
+          "semilla": 5
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un acceso a la capital en hora pico de la tarde: carros y motos en una cola que casi no avanza; los camiones pesados esperan a la orilla a que termine la restricción.",
+        "quien": "nadie",
+        "con_que": "carros, motos, buses y camiones pesados en una autopista",
+        "se_mueve": "el tráfico entra, frena y forma la cola hacia atrás; los camiones quedan quietos a la orilla",
+        "sostiene": [
+          {
+            "que": "cientos de miles de vehículos al día en un acceso a la capital",
+            "hecho": "cons-h15"
+          },
+          {
+            "que": "las horas y el dinero que se pierden en el tráfico",
+            "hecho": "cons-h13"
+          },
+          {
+            "que": "el transporte pesado con horario restringido de mañana y de tarde",
+            "hecho": "cons-h20"
+          },
+          {
+            "que": "la cola casi detenida con motos entre los carros",
+            "hecho": "visual-acceso-h03"
+          },
+          {
+            "que": "camiones pesados a la orilla esperando que termine la restricción",
+            "hecho": "visual-acceso-h01"
+          },
+          {
+            "que": "camión de carga pesado genérico",
+            "generico": true
+          },
+          {
+            "que": "los carriles, la proporción de vehículos y el largo de la cola",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de un acceso cualquiera: no es la CA-1 Oriente ni la CA-9 Sur; la cola ilustra y los números van en la capa con su cifra."
+      },
+      "aviso": "Esquema",
+      "lugares": {
+        "orilla-1": {
+          "x": -40,
+          "y": -13,
+          "nombre": "Orilla"
+        },
+        "orilla-2": {
+          "x": -15,
+          "y": -13,
+          "nombre": "Orilla"
+        },
+        "cola": {
+          "x": -70,
+          "y": -3,
+          "nombre": "Cola"
+        }
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "red-1",
+      "mundo": "red",
+      "desde": 0.0,
+      "hasta": 29.0,
+      "camara": [
+        {
+          "mira": [
+            -91.35,
+            15.1
+          ],
+          "dist_km": 430,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -91.0,
+            15.35
+          ],
+          "dist_km": 470,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 3.9333
+        },
+        {
+          "mira": [
+            -90.85,
+            14.15
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 5.2667
+        },
+        {
+          "mira": [
+            -89.5,
+            15.05
+          ],
+          "dist_km": 470,
+          "azimut": 8,
+          "elevacion": 55,
+          "t": 10.0667
+        },
+        {
+          "mira": [
+            -89.2,
+            15.3
+          ],
+          "dist_km": 360,
+          "azimut": 12,
+          "elevacion": 50,
+          "t": 15.4
+        },
+        {
+          "mira": [
+            -90.3,
+            15.1
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 64,
+          "t": 17.8333
+        },
+        {
+          "mira": [
+            -91.1,
+            14.3
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 21.5333
+        },
+        {
+          "mira": [
+            -91.1,
+            14.25
+          ],
+          "dist_km": 540,
+          "azimut": 4,
+          "elevacion": 52,
+          "t": 28.5333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.5,
+          "tipo": "confluir",
+          "pieza": "rutas-ca",
+          "rutas": [
+            "CA-1"
+          ],
+          "hacia": "guatemala",
+          "sentido": "hacia",
+          "pulsos": 4,
+          "periodo_s": 1.2,
+          "queda": true,
+          "apaga_resto": true,
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 4.5,
+          "tipo": "confluir",
+          "pieza": "rutas-ca",
+          "rutas": [
+            "CA-9"
+          ],
+          "hacia": "guatemala",
+          "sentido": "hacia",
+          "pulsos": 4,
+          "periodo_s": 1.2,
+          "queda": true,
+          "apaga_resto": false,
+          "t": 4.2667
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "puerto-barrios",
+          "t": 11.4667
+        },
+        {
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "la-mesilla",
+            "san-cristobal-frontera",
+            "iztapa",
+            "puerto-san-jose",
+            "puerto-barrios",
+            "santo-tomas-de-castilla",
+            "ciudad-tecun-uman",
+            "ciudad-pedro-de-alvarado",
+            "guatemala"
+          ],
+          "t": 19.8333
+        },
+        {
+          "dur": 4.0,
+          "tipo": "resaltar",
+          "pieza": "ca2",
+          "t": 23.0
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "la-mesilla",
+          "texto": "La Mesilla",
+          "sub": "Frontera con México",
+          "t": 1.2,
+          "hasta": 4.1
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "t": 2.9667,
+          "hasta": 5.1667
+        },
+        {
+          "lugar": "iztapa",
+          "texto": "Iztapa",
+          "sub": "Pacífico",
+          "t": 6.3333,
+          "hasta": 8.0667
+        },
+        {
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "sub": "Atlántico",
+          "t": 9.9667,
+          "hasta": 15.6
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "t": 18.2,
+          "hasta": 22.9333
+        },
+        {
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Tecún Umán",
+          "sub": "Frontera con México",
+          "t": 23.8333,
+          "hasta": 29.0
+        },
+        {
+          "lugar": "ciudad-pedro-de-alvarado",
+          "texto": "Ciudad Pedro de Alvarado",
+          "sub": "Frontera con El Salvador",
+          "t": 23.8333,
+          "hasta": 29.0
+        }
+      ]
+    },
+    {
+      "id": "terremoto-2",
+      "mundo": "terremoto",
+      "desde": 29.0,
+      "hasta": 37.2667,
+      "camara": [
+        {
+          "mira": "plaza",
+          "dist_m": 420,
+          "azimut": 20,
+          "elevacion": 34,
+          "t": 29.0
+        },
+        {
+          "mira": "plaza",
+          "dist_m": 300,
+          "azimut": 34,
+          "elevacion": 28,
+          "t": 33.0667
+        },
+        {
+          "mira": "plaza",
+          "dist_m": 210,
+          "azimut": 48,
+          "elevacion": 24,
+          "mira_lev_m": 5,
+          "t": 37.0667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.2,
+          "tipo": "terremoto",
+          "pieza": "ciudad",
+          "intensidad": 0.85,
+          "danos": 0.6,
+          "polvo": true,
+          "personas": 14,
+          "sfx": "impacto",
+          "t": 33.0667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "traslado-3",
+      "mundo": "traslado",
+      "desde": 37.2667,
+      "hasta": 44.3333,
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            14.65
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 37.2667
+        },
+        {
+          "mira": [
+            -90.4,
+            14.65
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 38.4667
+        },
+        {
+          "mira": [
+            -90.5,
+            14.64
+          ],
+          "dist_km": 240,
+          "azimut": 6,
+          "elevacion": 55,
+          "t": 44.0333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "chimaltenango",
+          "sfx": "whoosh",
+          "t": 38.4667
+        },
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "jalapa",
+          "t": 38.4667
+        },
+        {
+          "dur": 2.6,
+          "tipo": "mudar",
+          "desde": "antigua-guatemala",
+          "hacia": "guatemala",
+          "pieza": "sitios",
+          "altura_km": 12,
+          "t": 41.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "chimaltenango",
+          "texto": "Chimaltenango",
+          "sub": "Llano candidato",
+          "t": 38.2333,
+          "hasta": 41.7333
+        },
+        {
+          "lugar": "jalapa",
+          "texto": "Jalapa",
+          "sub": "Llano candidato",
+          "t": 38.2333,
+          "hasta": 41.7333
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Valle de la Ermita",
+          "t": 41.8333,
+          "hasta": 44.3333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "caminos-4",
+      "mundo": "caminos",
+      "desde": 44.3333,
+      "hasta": 51.1,
+      "camara": [
+        {
+          "mira": [
+            -150,
+            -21
+          ],
+          "dist_m": 60,
+          "azimut": 0,
+          "elevacion": 18,
+          "mira_lev_m": 1.5,
+          "t": 44.3333
+        },
+        {
+          "mira": [
+            -143,
+            -20
+          ],
+          "dist_m": 46,
+          "azimut": 8,
+          "elevacion": 17,
+          "mira_lev_m": 1.5,
+          "t": 50.6333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "arriero",
+          "sfx": "whoosh",
+          "t": 44.6
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "kmcero-5",
+      "mundo": "kmcero",
+      "desde": 51.1,
+      "hasta": 66.3333,
+      "camara": [
+        {
+          "mira": "kmcero.plaza",
+          "dist_m": 190,
+          "azimut": 5,
+          "elevacion": 16,
+          "t": 51.1
+        },
+        {
+          "mira": "kmcero.km0",
+          "dist_m": 160,
+          "azimut": 10,
+          "elevacion": 22,
+          "mira_lev_m": 4,
+          "t": 53.4
+        },
+        {
+          "mira": "kmcero.km0",
+          "dist_m": 300,
+          "azimut": 8,
+          "elevacion": 24,
+          "t": 55.3
+        },
+        {
+          "mira": "kmcero.km0",
+          "dist_m": 380,
+          "azimut": 5,
+          "elevacion": 25,
+          "t": 57.9333
+        },
+        {
+          "mira": "kmcero.km0",
+          "dist_m": 370,
+          "azimut": 14,
+          "elevacion": 24,
+          "t": 61.9
+        },
+        {
+          "mira": "kmcero.km0",
+          "dist_m": 360,
+          "azimut": 24,
+          "elevacion": 22,
+          "t": 66.0333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "kmcero",
+          "sfx": "whoosh",
+          "t": 53.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "kmcero.km0",
+          "texto": "Palacio Nacional",
+          "sub": "Kilómetro cero en su entrada",
+          "t": 53.1667,
+          "hasta": 56.5667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "kmcero.km0"
+          ],
+          "radio_m": 20,
+          "t": 51.2333,
+          "hasta": 58.2333
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "acceso-6",
+      "mundo": "acceso",
+      "desde": 66.3333,
+      "hasta": 88.1,
+      "camara": [
+        {
+          "mira": [
+            -110,
+            -3
+          ],
+          "dist_m": 23,
+          "azimut": -80,
+          "elevacion": 18,
+          "mira_lev_m": 1.5,
+          "t": 66.3333
+        },
+        {
+          "mira": [
+            -100,
+            -3
+          ],
+          "dist_m": 19,
+          "azimut": -75,
+          "elevacion": 18,
+          "mira_lev_m": 1.5,
+          "t": 72.0667
+        },
+        {
+          "mira": [
+            -95,
+            -3
+          ],
+          "dist_m": 22,
+          "azimut": -78,
+          "elevacion": 18,
+          "mira_lev_m": 1.5,
+          "t": 73.7333
+        },
+        {
+          "mira": [
+            -52,
+            -9
+          ],
+          "dist_m": 27,
+          "azimut": -72,
+          "elevacion": 18,
+          "mira_lev_m": 1.8,
+          "t": 80.2667
+        },
+        {
+          "mira": [
+            -45,
+            -11
+          ],
+          "dist_m": 29,
+          "azimut": -70,
+          "elevacion": 18,
+          "mira_lev_m": 2,
+          "t": 81.5333
+        },
+        {
+          "mira": [
+            -35,
+            -12
+          ],
+          "dist_m": 24,
+          "azimut": -65,
+          "elevacion": 18,
+          "mira_lev_m": 2,
+          "t": 87.6333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "cola",
+          "sfx": "whoosh",
+          "t": 68.1
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pesado-1",
+          "t": 80.6
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pesado-2",
+          "t": 85.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "orilla-1",
+          "texto": "Transporte pesado",
+          "sub": "Horario restringido",
+          "t": 80.4333,
+          "hasta": 88.1
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            [
+              -90,
+              -3
+            ]
+          ],
+          "radio_m": 30,
+          "t": 73.4667,
+          "hasta": 75.4667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "red-7",
+      "mundo": "red",
+      "desde": 88.1,
+      "hasta": 98.1667,
+      "camara": [
+        {
+          "mira": [
+            -90.5,
+            14.7
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 88.1
+        },
+        {
+          "mira": [
+            -90.95,
+            14.85
+          ],
+          "dist_km": 430,
+          "azimut": -8,
+          "elevacion": 55,
+          "t": 95.3667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 4.0,
+          "tipo": "confluir",
+          "pieza": "rutas-ca",
+          "hacia": "guatemala",
+          "sentido": "hacia",
+          "pulsos": 4,
+          "periodo_s": 1.2,
+          "queda": true,
+          "apaga_resto": false,
+          "sfx": "grave",
+          "t": 89.9333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala"
+          ],
+          "radio_m": 9000,
+          "anillos": 3,
+          "t": 93.5333,
+          "hasta": 98.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

@@ -1,11 +1,12 @@
 export const meta = {
   name: 'youtube',
   description: 'Montaje de /youtube-long: youtube-editor (quita lo repetido, une los capítulos) → oyente → crítico en modo largo (≤ 2 pasadas) → se detiene para que el usuario apruebe el montaje; con desde: plano, un youtube-realizador por capítulo. 0 créditos.',
-  whenToUse: 'Tras `youtube.py preparar`. args: {trabajo, desde: retoque|plano, notas, capitulos, permitir_fallback}. Devuelve aprobar_montaje, corregir + faltas_pendientes, o plano_listo | plano_pendiente. Detalle: .claude/commands/youtube-long.md.',
+  whenToUse: 'Tras `youtube.py preparar`. args: {trabajo, desde: retoque|plano, notas, capitulos, sin_constructor, permitir_fallback}. Devuelve aprobar_montaje, corregir + faltas_pendientes, o plano_listo | plano_pendiente. Detalle: .claude/commands/youtube-long.md.',
   phases: [
     { title: 'Montaje', detail: 'youtube-editor: montaje.json desde el borrador (las marcas del formato corto ya quitadas): quitar, recortar (frases e incisos literales, en silencios ≥ 80 ms, sin partir nombres), puentes (1–2 oraciones con hechos, foto y titular, sin anunciar), promesa global, títulos de capítulo, título y descripción de YouTube; gate youtube.py montaje --check (YT1–YT8, YT11) y su RETORNO' },
     { title: 'Oyente', detail: 'historia-oyente en modo largo: el video entero de corrido (youtube.py digesto --para oyente); repeticiones, saltos y confusiones; vuelve a oír tras cada corrección' },
-    { title: 'Plano', detail: 'solo con desde: "plano" (tras youtube.py armar): un youtube-realizador por capítulo en paralelo escribe plano_<N>.json, el guion visual de la mesa de archivo del 16:9 (con cada oración entra una pieza que la voz nombra: foto, recorte, documento, persona, institución, lugar, fecha, cifra), y baja los recursos que falten (historia.py leer, foto, pagina); gate youtube.py plano --check (YT13–YT19, sobre los datos: nunca sobre píxeles ni cámara); un cierre resuelve lo que quede entre capítulos' },
+    { title: 'Plano', detail: 'solo con desde: "plano" (tras youtube.py armar): un youtube-realizador por capítulo en paralelo escribe plano_<N>.json, el guion visual de la mesa de archivo del 16:9 (con cada oración entra una pieza que la voz nombra: foto, recorte, documento, persona, institución, lugar, fecha, cifra), y baja los recursos que falten (historia.py leer, foto, pagina); gate youtube.py plano --check (YT13–YT25, sobre los datos: nunca sobre píxeles ni cámara); un cierre resuelve lo que quede entre capítulos' },
+    { title: 'Constructor', detail: 'solo con desde: "plano", OPCIONAL y acotado (como el paso «Plano» del vertical): si los realizadores dejaron briefs (≤ 2 en todo el video) —la mesa necesita una pieza que su catálogo no tiene (motor «mesa»: un objeto, una animación, una cifra, una gráfica, una miniatura 3D) o la maqueta 3D algo de su vocabulario—, un mesa-constructor o un maqueta-constructor lo escribe UNA vez y el realizador de ese capítulo lo usa (una vuelta). args.sin_constructor lo salta' },
     { title: 'Crítica', detail: 'video-critico en modo largo: repeticion, continuidad, uniones, ritmo, promesa, claridad (Y-C1–Y-C6); cada confusión y salto del oyente se resuelve o se justifica; arreglos probados con youtube.py probar que el editor aplica tal cual con youtube.py aplicar; ≤ 2 vueltas (1 en retoque), desde la 2 acotadas; con «pasa», las mejoras ya probadas se aplican solas y el gate se repite' },
   ],
 }
@@ -19,6 +20,7 @@ const REGLA_DE = { repeticion: 'Y-C1', continuidad: 'Y-C2', uniones: 'Y-C3', rit
 const PUENTE_ORACIONES = 2, PUENTE_CARACTERES = 160, REPRISE_MAX = 3, REVOZAR_MAX = 3   // W14: youtube.py
 const DURACION_MIN = 480, DURACION_MAX = 1200                                       // W14: DURACION_S de youtube.py
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3
+const BRIEFS_MAX = 2   // el paso Constructor: a lo más dos briefs por video (mesa o maqueta), una sola vez cada uno (como plano.js)
 
 // ── Argumentos ───────────────────────────────────────────────────────────────
 const A = typeof args === 'string' ? { trabajo: args } : (args || {})
@@ -157,7 +159,15 @@ S.plano = {
   type: 'object', required: ['archivo', 'gate', 'fallas', 'piezas', 'recursos'],
   properties: { archivo: { type: 'string', pattern: 'plano\\.json$' }, gate: { type: 'string', enum: ['ok', 'falla'] },
     fallas: { type: 'array', items: { type: 'string' } }, piezas: { type: 'integer' }, archivo_real: { type: 'integer' },
-    recursos: { type: 'array', items: { type: 'string' } }, nota: { type: 'string' } },
+    recursos: { type: 'array', items: { type: 'string' } }, nota: { type: 'string' },
+    // lo que la mesa o la maqueta 3D no saben dibujar: {motor: "mesa"|"maqueta", tipo_sugerido, clase, que_se_ve, datos|parametros, frase (, escala)}
+    briefs: { type: 'array', items: { type: 'object' } } },
+}
+S.modulo = {
+  type: 'object', required: ['tipo', 'clase', 'check', 'registrado', 'reutilizado'],
+  properties: { tipo: { type: 'string' }, clase: { type: 'string' }, modulo: { type: 'string' }, check: { type: 'string', enum: ['ok', 'falla'] },
+    registrado: { type: 'boolean' }, reutilizado: { type: 'boolean' }, fallas: { type: 'array', items: { type: 'string' } },
+    ejemplo: { type: 'object' }, nucleo: { type: 'array', items: { type: 'string' } } },
 }
 const rel = (p) => String(p || '').replace(/^\.\//, '').replace(/^.*?\/(?=sesiones\/)/, '')
 const fallasDe = (r) => (r.fallas && r.fallas.length) ? r.fallas : ['el gate `youtube.py montaje --check` falló sin detalle: córrelo y copia sus líneas FALLA']
@@ -170,12 +180,48 @@ if (PLANO) {
     `Tu capítulo: ${cap} de ${CAPITULOS}; tu prefijo de recursos: ${PREFIJOS[cap - 1]}-fNN (fotos) y ${PREFIJOS[cap - 1]}-pNN (páginas). ` +
     `Insumo: python3 scripts/youtube.py digesto ${trabajo} --para realizador --capitulo ${cap}. Escribe ${trabajo}/plano_${cap}.json (si ya existe, conserva sus mesas y ` +
     `sigue desde la primera escena sin mesa) y corre python3 scripts/youtube.py plano ${trabajo} --check --capitulo ${cap} hasta que no quede falla de tu capítulo ` +
-    `(las de otros capítulos no son tuyas: corren en paralelo). No edites código. Devuelve el RETORNO del gate, recursos (los ids que bajaste) y nota.`
+    `(las de otros capítulos no son tuyas: corren en paralelo). No edites código. Devuelve el RETORNO del gate, recursos (los ids que bajaste), nota y briefs ` +
+    `(≤ ${BRIEFS_MAX}: {motor: "mesa"} una pieza que la mesa no sabe dibujar y su catálogo no tiene —está en tu digesto, «La mesa con oficio»—, o {motor: "maqueta"} lo que una maqueta 3D necesitaría; vacío si nada).`
   const caps = await parallel(Array.from({ length: CAPITULOS }, (_, i) => () => agentRol(directivaPlano(i + 1),
     { agentType: 'youtube-realizador', schema: S.plano, phase: 'Plano', label: `plano-${i + 1}` })
     .catch((e) => { avisar(`AVISO: el plano del capítulo ${i + 1} no terminó (${String(e.message).split('\n')[0]})`); return null })))
   const recursos = caps.filter(Boolean).flatMap((r) => r.recursos || [])
   log(`Plano: ${caps.filter(Boolean).length}/${CAPITULOS} capítulos · ${recursos.length} recursos nuevos`)
+  // ── Constructor (opcional, acotado; el mismo del paso «Plano» del vertical): cada brief (≤ BRIEFS_MAX en todo el video) → un
+  // módulo de la mesa (mesa-constructor) o del vocabulario de la maqueta 3D (maqueta-constructor), UNA vez; luego el realizador
+  // del capítulo que lo pidió lo usa en una sola vuelta ──
+  const pedidos = caps.flatMap((r, i) => (r && r.briefs ? r.briefs : []).map((b) => ({ b, cap: i + 1 })))
+  if (pedidos.length && !A.sin_constructor) {
+    phase('Constructor')
+    if (pedidos.length > BRIEFS_MAX) avisar(`AVISO: ${pedidos.length} briefs de los realizadores; se construyen solo los ${BRIEFS_MAX} primeros.`)
+    const hechos = await parallel(pedidos.slice(0, BRIEFS_MAX).map(({ b, cap }, j) => () => {
+      const mesa = String(b.motor || '').toLowerCase() !== 'maqueta' && !b.escala
+      const prompt = mesa
+        ? `Eres el CONSTRUCTOR de la mesa de archivo (lee referencias/roles/mesa-constructor.md). BRIEF del realizador del capítulo ${cap} de ${trabajo} (el video largo 16:9): ${JSON.stringify(b)}. ` +
+          'Mira primero si el catálogo ya lo tiene (python3 scripts/mesa_modulo.py catalogo) o si el motor ya lo hace con una opción de las piezas de siempre (referencias/flujo-mesa.md § 3c); si no, escribe el módulo y su ficha en video/mesa/modulos/, deja python3 scripts/mesa_modulo.py check <id> en 0, mira UNA vez su hoja y regístralo con mesa_modulo.py registrar <id>. ' +
+          'Retorno: {tipo (el id), clase, modulo, check, registrado, reutilizado, fallas[], ejemplo (el golpe listo: {tipo: "modulo", modulo, datos}), nucleo[]}.'
+        : `Eres el CONSTRUCTOR de la maqueta 3D (lee referencias/roles/maqueta-constructor.md). BRIEF del realizador del capítulo ${cap} de ${trabajo} (el video largo 16:9): ${JSON.stringify(b)}. ` +
+          'Mira primero si el catálogo ya lo tiene (python3 scripts/maqueta3d.py catalogo --para realizador --escala <escala>); si no, escribe el módulo y su ficha, deja python3 scripts/maqueta_modulo.py check <clase>/<tipo> en 0, mira UNA vez su hoja y regístralo con maqueta_modulo.py registrar. ' +
+          'Retorno: {tipo, clase, modulo, check, registrado, reutilizado, fallas[], ejemplo, nucleo[]}.'
+      return agentRol(prompt, { agentType: mesa ? 'mesa-constructor' : 'maqueta-constructor', schema: S.modulo, phase: 'Constructor', label: `constructor-${j + 1}` })
+        .then((x) => (x ? { ...x, brief: b, cap } : null))
+        .catch((e) => { avisar(`AVISO: el constructor ${j + 1} no terminó (${String(e.message).split('\n')[0]}); el plano queda sin esa pieza.`); return null })
+    }))
+    const construidos = []
+    for (const c of hechos.filter(Boolean)) {
+      if ((c.nucleo || []).length) avisar(`NÚCLEO (${c.tipo}): ${c.nucleo.join(' · ')}`)
+      if (c.check === 'ok' && (c.registrado || c.reutilizado)) construidos.push(c)
+      else avisar(`AVISO: el constructor no dejó un tipo usable para «${(c.brief || {}).frase || c.tipo}» (${(c.fallas || []).join('; ') || c.check}).`)
+    }
+    const porCap = [...new Set(construidos.map((c) => c.cap))]
+    await parallel(porCap.map((cap) => () => {
+      const lista = construidos.filter((c) => c.cap === cap).map((c) => `«${c.tipo}» (${c.clase}; ejemplo ${JSON.stringify(c.ejemplo || {})}) para la frase «${(c.brief || {}).frase || ''}»`).join('; ')
+      return agentRol(directivaPlano(cap) + ` CONSTRUCTOR: tus briefs ya existen en el catálogo: ${lista}. Úsalos en las mesas de esas frases de ${trabajo}/plano_${cap}.json si de verdad las cuentan mejor; cambia solo esas mesas y deja el gate de tu capítulo en 0. No pidas más briefs.`,
+        { agentType: 'youtube-realizador', schema: S.plano, phase: 'Constructor', label: `plano-construido-${cap}` })
+        .catch((e) => { avisar(`AVISO: el realizador del capítulo ${cap} no usó lo construido (${String(e.message).split('\n')[0]}); queda su plano anterior.`); return null })
+    }))
+    log(`Constructor: ${construidos.length} pieza(s) nueva(s) en el catálogo (${construidos.map((c) => c.tipo).join(', ') || 'ninguna'})`)
+  }
   const cierre = await conReparacion('plano (cierre)', (fallos) => agentRol(
     `Eres el REALIZADOR del video largo, en el CIERRE (lee referencias/roles/youtube-realizador.md, «Cierre»). TRABAJO = ${trabajo}. ` +
       `Los ${CAPITULOS} capítulos ya escribieron plano_<N>.json. Corre python3 scripts/youtube.py plano ${trabajo} --check y resuelve TODAS sus fallas editando los ` +

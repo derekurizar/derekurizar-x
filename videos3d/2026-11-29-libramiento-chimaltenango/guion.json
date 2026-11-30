@@ -1,0 +1,1203 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "talud",
+      "secuencia": 1,
+      "texto": "En Guatemala, a un cerro cortado del Libramiento le brotó agua por la cara.",
+      "titular": {
+        "kicker": "LIBRAMIENTO DE CHIMALTENANGO · ESQUEMA",
+        "texto": "La lluvia entra arriba y sale por el corte",
+        "dura": 5.0
+      },
+      "camara": [
+        {
+          "mira": "talud.cima",
+          "azimut": 55,
+          "elevacion": 20,
+          "dist_m": 420
+        },
+        {
+          "al": "fin",
+          "mira": "talud.pie",
+          "azimut": 55,
+          "elevacion": 16,
+          "dist_m": 200
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "saturar",
+          "pieza": "talud",
+          "lluvia": 0.8,
+          "nivel_final": 0.85,
+          "brota": true,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "roce"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "le brotó agua",
+          "lugar": "talud.berma-1",
+          "texto": "Brota agua",
+          "sub": "por la pared del corte",
+          "hasta": 2
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "talud",
+      "texto": "Esa cara es la pared que dejó la obra al partir el cerro: cortes de hasta 70 metros de alto y, en un tramo, a 75 grados.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "talud.cara",
+          "azimut": 80,
+          "elevacion": 12,
+          "dist_m": 320
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Esa cara es la pared",
+          "tipo": "resaltar",
+          "lugar": "talud.cara",
+          "dur": 2.6
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "hasta 70 metros",
+          "tipo": "medida",
+          "en": "talud.cara",
+          "radio_m": 35,
+          "forma": "regla",
+          "rotulo": "Hasta 70 m"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "70 metros",
+          "valor": "70",
+          "rotulo": "m de alto",
+          "cifra": "hundimiento-c21",
+          "fuente": "CIV vía Prensa Libre",
+          "dura": 1.8
+        },
+        {
+          "dice": "75 grados",
+          "valor": "75",
+          "rotulo": "grados",
+          "cifra": "hundimiento-c18",
+          "fuente": "CIV vía Prensa Libre"
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 2
+    },
+    {
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "talud",
+      "texto": "La carretera se abrió en abril de 2019 sobre una zona de recarga hídrica: ahí la lluvia se mete en la tierra.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "talud.cima",
+          "azimut": 50,
+          "elevacion": 36,
+          "dist_m": 380
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "zona de recarga hídrica",
+          "tipo": "resaltar",
+          "lugar": "talud.cima",
+          "dur": 3.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "zona de recarga hídrica",
+          "tipo": "etiqueta",
+          "sigue": "talud.cima",
+          "texto": "Zona de recarga hídrica",
+          "sub": "Insivumeh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2019",
+          "valor": "2019",
+          "rotulo": "abril: se habilita al tránsito",
+          "cifra": "anio-2019",
+          "fuente": "Prensa Libre",
+          "dura": 3.0
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 3
+    },
+    {
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "talud",
+      "texto": "El 13 de septiembre cayeron 60 milímetros de lluvia, y otros 30 el fin de semana del derrumbe.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "talud.cara",
+          "azimut": 50,
+          "elevacion": 18,
+          "dist_m": 420
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cayeron 60 milímetros",
+          "tipo": "saturar",
+          "pieza": "talud",
+          "lluvia": 0.9,
+          "nivel_final": 0.95,
+          "brota": true,
+          "queda": true,
+          "semilla": 2,
+          "dur": 6.0,
+          "sfx": "roce"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "cayeron 60",
+          "valor": "60",
+          "rotulo": "mm en un día",
+          "cifra": "hundimiento-c16",
+          "fuente": "Insivumeh vía La Hora",
+          "dura": 2.0
+        },
+        {
+          "dice": "otros 30",
+          "valor": "30",
+          "rotulo": "mm el fin de semana del derrumbe",
+          "cifra": "hundimiento-c17",
+          "fuente": "Insivumeh vía La Hora"
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 4
+    },
+    {
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "talud",
+      "texto": "El sábado 28 de septiembre, a menos de seis meses de abrirse, en el kilómetro {61:m}, el cerro se vino abajo sobre los carriles.",
+      "titular": {
+        "kicker": "28 DE SEPTIEMBRE DE 2019 · KM 61",
+        "texto": "El cerro cae sobre la vía",
+        "dice": "El sábado",
+        "dura": 5.2
+      },
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "talud.carriles",
+          "azimut": 75,
+          "elevacion": 52,
+          "dist_m": 130
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el cerro se vino abajo",
+          "tipo": "deslave",
+          "pieza": "talud",
+          "desde": "berma-2",
+          "pie": "pie",
+          "cubre_carriles": 2,
+          "ancho_m": 40,
+          "flujo": "trafico",
+          "frena": "cubiertos",
+          "semilla": 1,
+          "dur": 4.0,
+          "sfx": "impacto"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "kilómetro {61:m}",
+          "valor": "km 61",
+          "rotulo": "Libramiento de Chimaltenango",
+          "cifra": "hundimiento-c01"
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 5
+    },
+    {
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "talud",
+      "texto": "Después, con drones, Conred vio agua salir por la pared desde el suelo saturado. Las bermas estaban fisuradas: en 500 metros había 4 movimientos de masa activos.",
+      "camara": [
+        {
+          "dice": "Las bermas estaban fisuradas",
+          "mira": "talud.berma-2",
+          "azimut": 95,
+          "elevacion": 15,
+          "dist_m": 220
+        },
+        {
+          "al": "fin",
+          "mira": "talud.cara",
+          "azimut": 90,
+          "elevacion": 16,
+          "dist_m": 300
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Las bermas estaban fisuradas",
+          "tipo": "resaltar",
+          "lugar": "talud.berma-2",
+          "dur": 2.4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "vio agua salir",
+          "lugar": "talud.berma-1",
+          "texto": "Agua del suelo saturado",
+          "sub": "Conred, con drones",
+          "hasta_dice": "Las bermas"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "4 movimientos",
+          "tipo": "pulso",
+          "sobre": [
+            "talud.berma-1",
+            "talud.berma-2",
+            "talud.berma-3",
+            "talud.cara"
+          ],
+          "radio_m": 14,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "4 movimientos",
+          "valor": "4",
+          "rotulo": "movimientos de masa activos",
+          "cifra": "hundimiento-c03",
+          "dura": 3.0
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 6
+    },
+    {
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "talud",
+      "texto": "Conred e Insivumeh lo asociaron a la geología y el agua de la zona, alteradas por la excavación, y a la lluvia.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "talud.cara",
+          "azimut": 130,
+          "elevacion": 24,
+          "dist_m": 450
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "alteradas por la excavación",
+          "tipo": "resaltar",
+          "pieza": "talud",
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la geología y el agua",
+          "lugar": "talud.cara",
+          "texto": "Agua dentro del cerro",
+          "sub": "Conred e Insivumeh"
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 7
+    },
+    {
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "talud",
+      "texto": "El arreglo que anunció el ministro: acostar el talud de 75 a 40 grados y sacar 80,000 metros cúbicos de tierra.",
+      "camara": [
+        {
+          "dice": "acostar el talud",
+          "mira": "talud.cara",
+          "azimut": 150,
+          "elevacion": 12,
+          "dist_m": 340
+        },
+        {
+          "al": "fin",
+          "mira": "talud.cara",
+          "azimut": 145,
+          "elevacion": 10,
+          "dist_m": 320
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "acostar el talud",
+          "tipo": "perfilplan",
+          "pieza": "talud",
+          "angulo": 40,
+          "cuna": true,
+          "semilla": 1,
+          "dur": 4.0,
+          "sfx": "grave"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de 75 a 40 grados",
+          "valor": "40",
+          "rotulo": "grados",
+          "cifra": "hundimiento-c19",
+          "fuente": "CIV vía Prensa Libre",
+          "dura": 2.6
+        },
+        {
+          "dice": "80,000 metros cúbicos",
+          "valor": "80,000",
+          "rotulo": "m³ de tierra",
+          "cifra": "hundimiento-c20",
+          "fuente": "CIV vía Prensa Libre"
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 8
+    },
+    {
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "chimal",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Ese cerro está en el Libramiento de Chimaltenango, que construyó Conasa: 14.5 kilómetros de 4 carriles desde el kilómetro 48, en El Tejar.",
+      "titular": {
+        "kicker": "CHIMALTENANGO",
+        "texto": "El Libramiento",
+        "dura": 3.0
+      },
+      "camara": [
+        {
+          "mira": "chimaltenango",
+          "dist_km": 90,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "dice": "14.5 kilómetros",
+          "mira": "chimaltenango",
+          "dist_km": 40,
+          "azimut": -10,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": "el-tejar",
+          "dist_km": 28,
+          "azimut": -15,
+          "elevacion": 46
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "resaltar",
+          "lugar": "chimaltenango",
+          "dur": 2.5,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "kilómetro 48",
+          "tipo": "resaltar",
+          "lugar": "el-tejar",
+          "dur": 2.5
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "desde el kilómetro 48",
+          "lugar": "el-tejar",
+          "texto": "El Tejar",
+          "sub": "Inicio de la obra"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "14.5 kilómetros",
+          "valor": "14.5 km",
+          "rotulo": "de libramiento",
+          "cifra": "geo-c01",
+          "dura": 2.6
+        },
+        {
+          "dice": "kilómetro 48",
+          "valor": "km 48",
+          "rotulo": "de la CA-1, donde empieza",
+          "cifra": "geo-c02"
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 9
+    },
+    {
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "asfalto",
+      "transicion": "corte",
+      "texto": "Y no fue la única falla: en el kilómetro {51:m}, el asfalto se agrietó en los 4 carriles.",
+      "titular": {
+        "kicker": "KM 51 · ESQUEMA",
+        "texto": "Grietas de lado a lado",
+        "dura": 3.6
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 30,
+          "elevacion": 24,
+          "dist_m": 44
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 20,
+          "elevacion": 26,
+          "dist_m": 46
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el asfalto se agrietó",
+          "tipo": "agrietarvia",
+          "pieza": "via",
+          "en": 0.5,
+          "carriles": "todos",
+          "largo_m": 25,
+          "fisuras": 4,
+          "grada": false,
+          "semilla": 1,
+          "dur": 2.2,
+          "sfx": "roce"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "kilómetro {51:m}",
+          "valor": "km 51",
+          "rotulo": "del Libramiento",
+          "cifra": "geo-c14",
+          "dura": 1.8
+        },
+        {
+          "dice": "4 carriles",
+          "valor": "4",
+          "rotulo": "carriles agrietados",
+          "cifra": "hundimiento-c05",
+          "dura": 1.8
+        }
+      ],
+      "tipo": "desarrollo",
+      "n": 10
+    },
+    {
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "talud",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Un cerro partido casi en vertical deja salir el agua por la pared, y la pared cede. Cada lluvia vuelve a meter agua en ese cerro.",
+      "final": "Cada lluvia vuelve a meter agua en ese cerro.",
+      "velo_dice": "ese cerro",
+      "camara": [
+        {
+          "mira": "talud.cara",
+          "azimut": 70,
+          "elevacion": 16,
+          "dist_m": 300
+        },
+        {
+          "al": "fin",
+          "mira": "talud.carriles",
+          "azimut": 70,
+          "elevacion": 50,
+          "dist_m": 150
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "saturar",
+          "pieza": "talud",
+          "lluvia": 0.7,
+          "nivel_final": 0.85,
+          "brota": true,
+          "queda": true,
+          "semilla": 3,
+          "dur": 5.0,
+          "sfx": "grave"
+        },
+        {
+          "dice": "deja salir el agua",
+          "tipo": "resaltar",
+          "lugar": "talud.cara",
+          "dur": 2.4
+        },
+        {
+          "dice": "y la pared cede",
+          "tipo": "deslave",
+          "pieza": "talud",
+          "desde": "berma-2",
+          "pie": "pie",
+          "cubre_carriles": 2,
+          "ancho_m": 40,
+          "flujo": "trafico",
+          "frena": "cubiertos",
+          "semilla": 2,
+          "dur": 3.5
+        }
+      ],
+      "n": 11,
+      "marcas": [
+        {
+          "dice": "deja salir el agua",
+          "lugar": "talud.pie",
+          "texto": "Brota agua",
+          "sub": "por la pared del corte",
+          "hasta_dice": "y la pared cede"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "plano",
+    "razon": "La idea visual es un corte de obra visto por dentro (la pared cortada, el agua que corre bajo la ladera y brota por la cara): eso es lo que `plano` dibuja, línea técnica de infraestructura y el corte de un mecanismo, y se lee como esquema de ingeniería, no como foto del lugar (el mundo es genérico). El segundo mejor es `dia`: daría lluvia y sombra creíbles, pero dibuja la superficie, no lo que pasa dentro del cerro, y es el estilo de 42 mundos ya hechos. `noche` (dominante en 5 de 6) no tiene nada que encender aquí: el derrumbe fue de mañana. Por mundo: chimal en `color` (el mapa de día que ubica la obra en el relieve del altiplano; no `diorama` porque el tramo es corto, con caída de cámara, y Blender cuesta 12–16× para unos 12 s; no `plano` porque de lejos sus curvas ensucian la sierra); asfalto en `plano` (la misma lámina de obra, para que las grietas se lean como un registro técnico y no como una causa).",
+    "confianza": "alta",
+    "candidatos": [
+      "plano",
+      "dia"
+    ],
+    "propuesta_por_mundo": {
+      "chimal": "color",
+      "talud": "plano",
+      "asfalto": "plano"
+    },
+    "por_mundo": {
+      "chimal": "color",
+      "talud": "plano",
+      "asfalto": "plano"
+    }
+  },
+  "idea_visual": "Una pared de cerro cortada casi vertical junto a cuatro carriles nuevos: la lluvia entra por arriba, el agua brota por la cara del corte y la pared se viene encima de la carretera.",
+  "protagonista": "talud",
+  "mundos": {
+    "chimal": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal"
+        },
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        }
+      ],
+      "protagonista": "carreteras"
+    },
+    "talud": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "carriles": 4,
+      "horizonte": "montanas",
+      "tamano_m": 1600,
+      "semilla": 7,
+      "estilo": "plano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "talud",
+          "tipo": "taludcorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alto_m": 70,
+          "angulo": 75,
+          "angulo_final": 40,
+          "epoca": "corte",
+          "bermas": 3,
+          "carriles": 4,
+          "mediana_m": 2,
+          "concreto": true,
+          "muros": true,
+          "nivel": 0.35,
+          "corte_lateral": true,
+          "vehiculos": 0,
+          "lluvia": 0,
+          "semilla": 1
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "talud.carril-1",
+            "talud.carril-2",
+            "talud.carril-3",
+            "talud.carril-4"
+          ],
+          "tipos": {
+            "carro": 0.8,
+            "camion": 0.2
+          },
+          "densidad": 14,
+          "vel_kmh": 55,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 500,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "talud",
+      "escena": {
+        "que_pasa": "Una carretera de cuatro carriles pasa al pie de un cerro cortado en pared (hasta 70 m, a 75°) con bermas; llueve, el agua entra por arriba, el cerro se satura, brota por la pared y las bermas se fisuran; una masa de tierra y concreto cae sobre los carriles y el tráfico de esos carriles se detiene. El arreglo (acostar el corte a 40°) solo se anunció: se cuenta con la cámara de perfil, no se dibuja hecho.",
+        "quien": "nadie",
+        "con_que": "carros y camiones en los carriles",
+        "se_mueve": "el tráfico que pasa y se detiene ante el derrumbe; la lluvia; el nivel del agua que sube dentro del cerro y los hilos que brotan; la masa que cae",
+        "sostiene": [
+          {
+            "que": "cortes de hasta 70 m de alto a 75 grados",
+            "hecho": "hundimiento-h24"
+          },
+          {
+            "que": "talud casi vertical, 75 grados",
+            "hecho": "visual-talud-h05"
+          },
+          {
+            "que": "un corte hecho rompiendo el cerro desde cero",
+            "hecho": "visual-talud-h11"
+          },
+          {
+            "que": "revestimiento de concreto en las bermas y la parte baja, húmedo",
+            "hecho": "visual-talud-h01"
+          },
+          {
+            "que": "campo agrícola arriba del corte, sin cultivo preciso",
+            "hecho": "visual-talud-h03"
+          },
+          {
+            "que": "un solo material de suelo arenoso, sin estratos",
+            "hecho": "visual-talud-h04"
+          },
+          {
+            "que": "mañana de lluvia",
+            "hecho": "visual-talud-h08"
+          },
+          {
+            "que": "cuatro carriles, dos por calzada",
+            "hecho": "geo-h28"
+          },
+          {
+            "que": "la zona de recarga donde entra la lluvia",
+            "hecho": "hundimiento-h23"
+          },
+          {
+            "que": "lluvia de 60 mm y 30 mm antes del derrumbe",
+            "hecho": "hundimiento-h21"
+          },
+          {
+            "que": "agua que brota del suelo saturado en las bermas",
+            "hecho": "hundimiento-h05"
+          },
+          {
+            "que": "bermas con fisuras; cuatro movimientos de masa",
+            "hecho": "hundimiento-h04"
+          },
+          {
+            "que": "el cerro cae sobre los carriles y se cierra el paso",
+            "hecho": "hundimiento-h02"
+          },
+          {
+            "que": "número y ancho de las bermas, carriles cubiertos por la masa, colores y número de carros, árboles",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico del corte: no reproduce la geometría del km 61; solo el alto, el ángulo y el orden de los hechos verificados."
+      }
+    },
+    "asfalto": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "carriles": 4,
+      "horizonte": "colinas",
+      "tamano_m": 600,
+      "semilla": 11,
+      "estilo": "plano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "via",
+          "tipo": "carretera",
+          "camino": "eje",
+          "carriles": 4,
+          "mediana_m": 2,
+          "flechas": true
+        },
+        {
+          "id": "trafico51",
+          "tipo": "flujo",
+          "carriles": [
+            "via.carril-1",
+            "via.carril-2",
+            "via.carril-3",
+            "via.carril-4"
+          ],
+          "densidad": 36,
+          "vel_kmh": 50,
+          "semilla": 5,
+          "tipos": {
+            "carro": 0.6,
+            "camion": 0.2,
+            "bus": 0.1,
+            "moto": 0.1
+          }
+        },
+        {
+          "id": "ambiente51",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1,
+          "radio_m": 140,
+          "semilla": 4
+        },
+        {
+          "id": "conred-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            6,
+            -12
+          ],
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "conred-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            8,
+            -13
+          ],
+          "rumbo": 30,
+          "pose": "gesticular",
+          "tamano": 1.3
+        },
+        {
+          "id": "conred-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -7,
+            -12.5
+          ],
+          "rumbo": 160,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -58.549278064435626,
+            21.2
+          ],
+          "rumbo": 353,
+          "tamano": 1.6,
+          "variante": 8
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -51.20626407373137,
+            15.3
+          ],
+          "rumbo": 127,
+          "tamano": 1.4,
+          "variante": 2
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -42.18558571330702,
+            16.1
+          ],
+          "rumbo": 126,
+          "tamano": 1.3,
+          "variante": 1
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -35.92131486246659,
+            20.7
+          ],
+          "rumbo": 110,
+          "tamano": 1.3,
+          "variante": 2
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -22.40564729022515,
+            24.2
+          ],
+          "rumbo": 81,
+          "tamano": 1.5,
+          "variante": 1
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -14.2952848772033,
+            16.4
+          ],
+          "rumbo": 64,
+          "tamano": 1.1,
+          "variante": 0
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -7.707112984651607,
+            17.1
+          ],
+          "rumbo": 84,
+          "tamano": 1.6,
+          "variante": 4
+        },
+        {
+          "id": "arbol-8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            1.1933359595786093,
+            18.1
+          ],
+          "rumbo": 347,
+          "tamano": 1.4,
+          "variante": 2
+        },
+        {
+          "id": "arbol-9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            13.14385164664145,
+            24.4
+          ],
+          "rumbo": 196,
+          "tamano": 1.2,
+          "variante": 5
+        },
+        {
+          "id": "arbol-10",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            23.61475593502977,
+            19.1
+          ],
+          "rumbo": 135,
+          "tamano": 1.1,
+          "variante": 4
+        },
+        {
+          "id": "arbol-11",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            30.516847551020227,
+            23.2
+          ],
+          "rumbo": 305,
+          "tamano": 1.4,
+          "variante": 5
+        },
+        {
+          "id": "arbol-12",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            38.13210814379981,
+            15.7
+          ],
+          "rumbo": 156,
+          "tamano": 1.4,
+          "variante": 5
+        },
+        {
+          "id": "arbol-13",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            47.83523009887349,
+            16.8
+          ],
+          "rumbo": 90,
+          "tamano": 1.1,
+          "variante": 0
+        },
+        {
+          "id": "arbol-14",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            56.145864390353005,
+            24.5
+          ],
+          "rumbo": 206,
+          "tamano": 1.1,
+          "variante": 6
+        }
+      ],
+      "protagonista": "via",
+      "escena": {
+        "que_pasa": "El asfalto de un tramo de cuatro carriles aparece agrietado de borde a borde en ambos sentidos; los carros siguen pasando.",
+        "quien": "personal de Conred y de las autoridades que llegaron al sitio, mirando las grietas desde el borde",
+        "con_que": "carros que siguen pasando",
+        "se_mueve": "las fisuras que corren de borde a borde y el tráfico que sigue circulando",
+        "sostiene": [
+          {
+            "que": "grietas en los cuatro carriles, en ambos sentidos",
+            "hecho": "visual-asfalto-h01"
+          },
+          {
+            "que": "fisuras de distintos tamaños, sin grada ni hundimiento",
+            "hecho": "visual-asfalto-h02"
+          },
+          {
+            "que": "de día",
+            "hecho": "visual-asfalto-h03"
+          },
+          {
+            "que": "bosque genérico cerca de la vía",
+            "hecho": "visual-asfalto-h09"
+          },
+          {
+            "que": "Conred, bomberos y policías en el sitio, a la orilla",
+            "hecho": "visual-asfalto-h06"
+          },
+          {
+            "que": "cuatro carriles, dos por calzada",
+            "hecho": "geo-h28"
+          },
+          {
+            "que": "el tráfico, sus colores y cuántos carros; la forma y el largo de las fisuras",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Solo el hecho de las grietas del km 51; ninguna causa se dibuja (ni caverna, ni relleno, ni cajas taponadas)."
+      }
+    }
+  },
+  "gancho": {
+    "id": "g5",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, a un cerro cortado del Libramiento le brotó agua por la cara. Esa cara es la pared que dejó la obra al partir el cerro: cortes de hasta 70 metros de alto y, en un tramo, a 75 grados. La carretera se abrió en abril de 2019 sobre una zona de recarga hídrica: ahí la lluvia se mete en la tierra. El 13 de septiembre cayeron 60 milímetros de lluvia, y otros 30 el fin de semana del derrumbe. El sábado 28 de septiembre, a menos de seis meses de abrirse, en el kilómetro {61:m}, el cerro se vino abajo sobre los carriles. Después, con drones, Conred vio agua salir por la pared desde el suelo saturado. Las bermas estaban fisuradas: en 500 metros había 4 movimientos de masa activos. Conred e Insivumeh lo asociaron a la geología y el agua de la zona, alteradas por la excavación, y a la lluvia. El arreglo que anunció el ministro: acostar el talud de 75 a 40 grados y sacar 80,000 metros cúbicos de tierra. Ese cerro está en el Libramiento de Chimaltenango, que construyó Conasa: 14.5 kilómetros de 4 carriles desde el kilómetro 48, en El Tejar. Y no fue la única falla: en el kilómetro {51:m}, el asfalto se agrietó en los 4 carriles. Un cerro partido casi en vertical deja salir el agua por la pared, y la pared cede. Cada lluvia vuelve a meter agua en ese cerro.",
+  "no_afirmar": [
+    "Ningún socavón ni tubería rota ni agua bajo la carpeta: ninguna fuente lo documenta; no se dice, no se insinúa, no se dibuja.",
+    "El trazo del libramiento sobre el mapa (OSM y Nominatim no confirmados): no se traza; solo marcas en Chimaltenango y El Tejar.",
+    "La causa de las grietas del km 51 (corte y relleno, cajas taponadas, arcillas, cavernas): no se dice ni se dibuja.",
+    "Las versiones de Conasa y las cavernas de los diputados: fuera del video.",
+    "Que el de septiembre de 2019 fuera el primer derrumbe (hundimiento-h01 en disputa).",
+    "Cuántos carriles cubrió el derrumbe de 2019 (tres o al menos dos, en disputa): la voz dice «los carriles».",
+    "El lado de la vía del corte de 2019, el decimal del km (61, 61+300, 61.5; 51.2 o 51.4).",
+    "Número y ancho de las bermas, concreto lanzado, suelo enclavado, drenes o contracunetas como hecho; estratos o arcilla con fidelidad.",
+    "Máquinas con nombre (excavadora, volteo): solo maquinaria y camiones de carga genéricos.",
+    "Que los 30 mm cayeran antes de la mañana del derrumbe.",
+    "Que el tráfico frene ante las grietas del km 51, obreros, conos o pasarela en el sitio.",
+    "225 mil y 20 mil vehículos diarios (en disputa).",
+    "El abatimiento a 40 grados como obra hecha: el ministro lo anunció; no se dibuja la tierra retirada ni el talud acostado.",
+    "«Cinco meses» exactos (del 12 de abril al 28 de septiembre van cinco meses y medio): la voz dice «a menos de seis meses»; la fecha del km 51 (2 de octubre de 2022) no se dice.",
+    "Los hallazgos de la Contraloría (muros, electromalla, drenajes) y las condenas: fuera de este video; no están atados al corte del km 61."
+  ],
+  "hechos_voz": [
+    "hundimiento-h02",
+    "hundimiento-h04",
+    "hundimiento-h05",
+    "hundimiento-h06",
+    "hundimiento-h21",
+    "hundimiento-h23",
+    "hundimiento-h24",
+    "geo-h25",
+    "geo-h28",
+    "geo-h29",
+    "geo-h04",
+    "obra-h01",
+    "obra-h03",
+    "visual-talud-h08",
+    "visual-talud-h11"
+  ],
+  "palabra_clave": "Libramiento de Chimaltenango",
+  "aviso": "Esquema · no a escala",
+  "caption": {
+    "tiktok": "Libramiento de Chimaltenango: por qué se vino abajo el cerro en el km 61.\nLa obra cortó cerros de hasta 70 metros de alto, a 75 grados, sobre una zona de recarga hídrica (Insivumeh). El 13 de septiembre de 2019 cayeron 60 mm de lluvia y otros 30 mm el fin de semana del derrumbe; el agua brotó por la pared y en 500 metros había 4 movimientos de masa activos (Conred). El 28 de septiembre el cerro cayó sobre los carriles. El arreglo anunciado: bajar el talud a 40 grados y mover 80,000 m³ de tierra.\n#Guatemala #Chimaltenango #Libramiento #Infraestructura",
+    "instagram": "¿Por qué se vino abajo el cerro del Libramiento de Chimaltenango?\n\nLa obra de Conasa, 14.5 km de 4 carriles desde el km 48 en El Tejar, se habilitó en abril de 2019. Para pasar entre los cerros los cortó en paredes de hasta 70 metros de alto, a 75 grados, sobre una zona de recarga hídrica, donde la lluvia se mete en la tierra (Insivumeh).\n\nEl 13 de septiembre de 2019 cayeron 60 mm de lluvia y 30 mm más el fin de semana del derrumbe. Con drones, Conred vio agua brotando del suelo saturado y bermas fisuradas: 4 movimientos de masa activos en 500 metros. El sábado 28 de septiembre, a menos de seis meses de abrirse, el cerro del km 61 cayó sobre los carriles. Conred e Insivumeh lo asociaron a la geología y el agua de la zona, alteradas por la excavación, y a la lluvia.\n\nEl ministro anunció bajar el talud de 75 a 40 grados y mover 80,000 m³ de tierra. Más tarde, en el km 51, el asfalto se agrietó en los 4 carriles.\n\nEl corte y la carretera del video son un esquema genérico.\n\nFuentes: Conred, Insivumeh y CIV vía Prensa Libre, La Hora y Emisoras Unidas.\n\n#Guatemala #Chimaltenango #Libramiento #Infraestructura #Conred",
+    "facebook": "El Libramiento de Chimaltenango se habilitó en abril de 2019. Para pasar entre los cerros, la obra los cortó en paredes de hasta 70 metros de alto, casi verticales, a 75 grados, sobre una zona de recarga hídrica: ahí la lluvia se mete en la tierra. El 13 de septiembre cayeron 60 mm de lluvia y 30 mm más el fin de semana del derrumbe; el agua llenó el cerro, brotó por la pared y, en 500 metros, Conred contó 4 movimientos de masa activos. El sábado 28 de septiembre, en el km 61, el cerro cayó sobre los carriles. El arreglo anunciado: acostar el talud de 75 a 40 grados y sacar 80,000 m³ de tierra. El agua que entra arriba sale por el corte, y el corte cede.",
+    "shorts": "Libramiento de Chimaltenango: por qué se vino abajo el cerro\nCortes de hasta 70 m a 75 grados sobre una zona de recarga hídrica: con la lluvia de septiembre de 2019, el agua brotó por la pared y el cerro cayó sobre la vía en el km 61. #Shorts #Guatemala #Chimaltenango"
+  },
+  "portada_t": 3.5,
+  "ajustes": [
+    {
+      "fecha": "2026-11-28",
+      "escena": 5,
+      "elemento": "camara:0",
+      "antes": {
+        "azimut": 60,
+        "elevacion": 40,
+        "dist_m": 200
+      },
+      "cambios": {
+        "azimut": 75,
+        "elevacion": 52,
+        "dist_m": 130
+      },
+      "quita": [],
+      "por": "3C2 aprobada: masa del deslave sobre los carriles"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 11,
+      "elemento": "camara:1",
+      "antes": {
+        "azimut": 55,
+        "elevacion": 36,
+        "dist_m": 240
+      },
+      "cambios": {
+        "azimut": 70,
+        "elevacion": 50,
+        "dist_m": 150
+      },
+      "quita": [],
+      "por": "3C2 aprobada: masa del deslave sobre los carriles"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 5.0
+      },
+      "quita": [],
+      "por": "M3D5 titular dura 4.5 s y se lee en 4.7 s"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "de 4 carriles"
+      },
+      "cambios": {
+        "dura": 2.6
+      },
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "M3D5 14.5 km y km 48 a la vez"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 1,
+      "elemento": "marcas:0",
+      "antes": {
+        "lugar": "talud.pie"
+      },
+      "cambios": {
+        "lugar": "talud.berma-1"
+      },
+      "quita": [],
+      "por": "M3D4 marca Brota agua 78 %: el pie cae en la banda de subtítulos; la berma de abajo, donde nacen los hilos, queda encima"
+    }
+  ],
+  "id": "video3d-libramiento-chimaltenango",
+  "slug": "libramiento-chimaltenango",
+  "tema": "Debajo del Libramiento de Chimaltenango: por qué se hundió",
+  "fecha": "2026-11-29",
+  "paleta": "atitlan",
+  "musica": "atitlan-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 95.4,
+  "creditos_voz": 1414
+}

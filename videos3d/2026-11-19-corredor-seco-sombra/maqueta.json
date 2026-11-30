@@ -1,0 +1,2092 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 87.7667,
+  "protagonista": "alisios",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "ORIENTE DE GUATEMALA",
+        "texto": "Llueve en la sierra. Al lado, casi nada",
+        "hasta": 4.7333
+      },
+      {
+        "t": 50.7333,
+        "kicker": "ESQUEMA",
+        "texto": "Una sierra, cortada de lado",
+        "hasta": 58.7667
+      },
+      {
+        "t": 67.8667,
+        "kicker": "ESQUEMA",
+        "texto": "Una milpa del valle seco, en la canícula",
+        "hasta": 80.7
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "3,015",
+        "rotulo": "metros de altura",
+        "fuente": "CONAP",
+        "t": 18.2333,
+        "hasta": 20.0333
+      },
+      {
+        "valor": "130",
+        "rotulo": "kilómetros de largo",
+        "fuente": "CONAP",
+        "t": 20.1,
+        "hasta": 23.1
+      },
+      {
+        "valor": "3,000",
+        "rotulo": "milímetros al año, como máximo",
+        "fuente": "CONAP",
+        "t": 23.5667,
+        "hasta": 27.0333
+      },
+      {
+        "valor": "menos de 500",
+        "rotulo": "mm al año en el valle",
+        "fuente": "CONAP",
+        "t": 28.7667,
+        "hasta": 34.4333
+      },
+      {
+        "valor": "730",
+        "rotulo": "milímetros al año en Estanzuela",
+        "fuente": "USAC, con datos de INSIVUMEH y MAGA",
+        "t": 38.6,
+        "hasta": 41.4
+      },
+      {
+        "valor": "820",
+        "rotulo": "en Morazán",
+        "fuente": "USAC, con datos de INSIVUMEH y MAGA",
+        "t": 42.0667,
+        "hasta": 43.8667
+      },
+      {
+        "valor": "1,275",
+        "rotulo": "en la capital",
+        "fuente": "USAC, con datos de INSIVUMEH y MAGA",
+        "t": 44.4667,
+        "hasta": 47.4667
+      },
+      {
+        "valor": "7",
+        "rotulo": "semanas de sequía",
+        "fuente": "USAC",
+        "t": 75.0667,
+        "hasta": 77.4667
+      },
+      {
+        "valor": "más del 80 %",
+        "rotulo": "de su cosecha",
+        "fuente": "USAC",
+        "t": 77.4667,
+        "hasta": 80.4667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.169,
+        "end": 0.665
+      },
+      {
+        "text": "hay",
+        "start": 0.728,
+        "end": 0.845
+      },
+      {
+        "text": "un",
+        "start": 0.918,
+        "end": 0.992
+      },
+      {
+        "text": "valle",
+        "start": 1.035,
+        "end": 1.287
+      },
+      {
+        "text": "donde",
+        "start": 1.34,
+        "end": 1.583
+      },
+      {
+        "text": "casi",
+        "start": 1.657,
+        "end": 1.985
+      },
+      {
+        "text": "no",
+        "start": 2.047,
+        "end": 2.143
+      },
+      {
+        "text": "llueve,",
+        "start": 2.175,
+        "end": 2.755
+      },
+      {
+        "text": "junto",
+        "start": 2.892,
+        "end": 3.166
+      },
+      {
+        "text": "a",
+        "start": 3.219,
+        "end": 3.24
+      },
+      {
+        "text": "montañas",
+        "start": 3.283,
+        "end": 3.81
+      },
+      {
+        "text": "empapadas.",
+        "start": 3.863,
+        "end": 4.591
+      },
+      {
+        "text": "¿Por",
+        "start": 4.861,
+        "end": 5.082
+      },
+      {
+        "text": "qué",
+        "start": 5.156,
+        "end": 5.282
+      },
+      {
+        "text": "tan",
+        "start": 5.367,
+        "end": 5.547
+      },
+      {
+        "text": "seco,",
+        "start": 5.631,
+        "end": 6.191
+      },
+      {
+        "text": "tan",
+        "start": 6.296,
+        "end": 6.475
+      },
+      {
+        "text": "cerca?",
+        "start": 6.539,
+        "end": 7.161
+      },
+      {
+        "text": "La",
+        "start": 7.711,
+        "end": 7.805
+      },
+      {
+        "text": "humedad",
+        "start": 7.826,
+        "end": 8.27
+      },
+      {
+        "text": "llega",
+        "start": 8.291,
+        "end": 8.586
+      },
+      {
+        "text": "del",
+        "start": 8.629,
+        "end": 8.734
+      },
+      {
+        "text": "Caribe",
+        "start": 8.787,
+        "end": 9.135
+      },
+      {
+        "text": "con",
+        "start": 9.188,
+        "end": 9.293
+      },
+      {
+        "text": "los",
+        "start": 9.336,
+        "end": 9.441
+      },
+      {
+        "text": "vientos",
+        "start": 9.526,
+        "end": 9.959
+      },
+      {
+        "text": "alisios",
+        "start": 10.032,
+        "end": 10.539
+      },
+      {
+        "text": "del",
+        "start": 10.581,
+        "end": 10.697
+      },
+      {
+        "text": "nordeste.",
+        "start": 10.75,
+        "end": 11.489
+      },
+      {
+        "text": "Choca",
+        "start": 11.841,
+        "end": 12.2
+      },
+      {
+        "text": "con",
+        "start": 12.264,
+        "end": 12.379
+      },
+      {
+        "text": "una",
+        "start": 12.443,
+        "end": 12.549
+      },
+      {
+        "text": "muralla:",
+        "start": 12.59,
+        "end": 13.245
+      },
+      {
+        "text": "las",
+        "start": 13.646,
+        "end": 13.794
+      },
+      {
+        "text": "sierras",
+        "start": 13.815,
+        "end": 14.153
+      },
+      {
+        "text": "de",
+        "start": 14.195,
+        "end": 14.248
+      },
+      {
+        "text": "Chuacús,",
+        "start": 14.3,
+        "end": 14.998
+      },
+      {
+        "text": "de",
+        "start": 15.134,
+        "end": 15.219
+      },
+      {
+        "text": "las",
+        "start": 15.261,
+        "end": 15.367
+      },
+      {
+        "text": "Minas",
+        "start": 15.44,
+        "end": 15.82
+      },
+      {
+        "text": "y",
+        "start": 15.927,
+        "end": 15.958
+      },
+      {
+        "text": "del",
+        "start": 16.032,
+        "end": 16.148
+      },
+      {
+        "text": "Mico.",
+        "start": 16.2,
+        "end": 16.729
+      },
+      {
+        "text": "La",
+        "start": 17.129,
+        "end": 17.225
+      },
+      {
+        "text": "de",
+        "start": 17.267,
+        "end": 17.319
+      },
+      {
+        "text": "las",
+        "start": 17.351,
+        "end": 17.457
+      },
+      {
+        "text": "Minas",
+        "start": 17.509,
+        "end": 17.858
+      },
+      {
+        "text": "sube",
+        "start": 17.942,
+        "end": 18.238
+      },
+      {
+        "text": "hasta",
+        "start": 18.269,
+        "end": 18.439
+      },
+      {
+        "text": "3,015",
+        "start": 18.48,
+        "end": 19.251
+      },
+      {
+        "text": "metros",
+        "start": 19.314,
+        "end": 19.716
+      },
+      {
+        "text": "y",
+        "start": 19.821,
+        "end": 19.863
+      },
+      {
+        "text": "corre",
+        "start": 19.969,
+        "end": 20.317
+      },
+      {
+        "text": "130",
+        "start": 20.349,
+        "end": 21.267
+      },
+      {
+        "text": "kilómetros.",
+        "start": 21.309,
+        "end": 22.069
+      },
+      {
+        "text": "En",
+        "start": 22.501,
+        "end": 22.616
+      },
+      {
+        "text": "sus",
+        "start": 22.648,
+        "end": 22.775
+      },
+      {
+        "text": "alturas",
+        "start": 22.828,
+        "end": 23.239
+      },
+      {
+        "text": "caen",
+        "start": 23.324,
+        "end": 23.556
+      },
+      {
+        "text": "hasta",
+        "start": 23.598,
+        "end": 23.778
+      },
+      {
+        "text": "3,000",
+        "start": 23.831,
+        "end": 24.337
+      },
+      {
+        "text": "milímetros",
+        "start": 24.401,
+        "end": 25.002
+      },
+      {
+        "text": "al",
+        "start": 25.076,
+        "end": 25.15
+      },
+      {
+        "text": "año.",
+        "start": 25.171,
+        "end": 25.635
+      },
+      {
+        "text": "Del",
+        "start": 25.931,
+        "end": 26.068
+      },
+      {
+        "text": "otro",
+        "start": 26.121,
+        "end": 26.29
+      },
+      {
+        "text": "lado,",
+        "start": 26.332,
+        "end": 26.627
+      },
+      {
+        "text": "en",
+        "start": 26.659,
+        "end": 26.744
+      },
+      {
+        "text": "el",
+        "start": 26.796,
+        "end": 26.849
+      },
+      {
+        "text": "valle",
+        "start": 26.902,
+        "end": 27.197
+      },
+      {
+        "text": "medio",
+        "start": 27.282,
+        "end": 27.577
+      },
+      {
+        "text": "del",
+        "start": 27.62,
+        "end": 27.725
+      },
+      {
+        "text": "Motagua,",
+        "start": 27.778,
+        "end": 28.369
+      },
+      {
+        "text": "menos",
+        "start": 28.527,
+        "end": 28.855
+      },
+      {
+        "text": "de",
+        "start": 28.907,
+        "end": 28.96
+      },
+      {
+        "text": "500.",
+        "start": 29.013,
+        "end": 29.752
+      },
+      {
+        "text": "El",
+        "start": 30.3,
+        "end": 30.448
+      },
+      {
+        "text": "CONAP",
+        "start": 30.501,
+        "end": 30.849
+      },
+      {
+        "text": "lo",
+        "start": 30.955,
+        "end": 31.082
+      },
+      {
+        "text": "llama",
+        "start": 31.103,
+        "end": 31.325
+      },
+      {
+        "text": "el",
+        "start": 31.355,
+        "end": 31.419
+      },
+      {
+        "text": "valle",
+        "start": 31.483,
+        "end": 31.746
+      },
+      {
+        "text": "más",
+        "start": 31.831,
+        "end": 32.063
+      },
+      {
+        "text": "árido",
+        "start": 32.2,
+        "end": 32.57
+      },
+      {
+        "text": "y",
+        "start": 32.623,
+        "end": 32.654
+      },
+      {
+        "text": "seco",
+        "start": 32.76,
+        "end": 33.076
+      },
+      {
+        "text": "de",
+        "start": 33.118,
+        "end": 33.193
+      },
+      {
+        "text": "Centro",
+        "start": 33.245,
+        "end": 33.583
+      },
+      {
+        "text": "América.",
+        "start": 33.604,
+        "end": 34.226
+      },
+      {
+        "text": "Las",
+        "start": 34.608,
+        "end": 34.744
+      },
+      {
+        "text": "estaciones,",
+        "start": 34.808,
+        "end": 35.483
+      },
+      {
+        "text": "cada",
+        "start": 35.547,
+        "end": 35.79
+      },
+      {
+        "text": "una",
+        "start": 35.863,
+        "end": 36.053
+      },
+      {
+        "text": "con",
+        "start": 36.106,
+        "end": 36.222
+      },
+      {
+        "text": "su",
+        "start": 36.264,
+        "end": 36.36
+      },
+      {
+        "text": "periodo,",
+        "start": 36.401,
+        "end": 36.824
+      },
+      {
+        "text": "lo",
+        "start": 36.845,
+        "end": 36.93
+      },
+      {
+        "text": "miden:",
+        "start": 36.982,
+        "end": 37.468
+      },
+      {
+        "text": "Estanzuela,",
+        "start": 37.816,
+        "end": 38.702
+      },
+      {
+        "text": "730",
+        "start": 38.861,
+        "end": 39.991
+      },
+      {
+        "text": "milímetros",
+        "start": 40.032,
+        "end": 40.561
+      },
+      {
+        "text": "al",
+        "start": 40.623,
+        "end": 40.687
+      },
+      {
+        "text": "año;",
+        "start": 40.719,
+        "end": 41.183
+      },
+      {
+        "text": "Morazán,",
+        "start": 41.584,
+        "end": 42.249
+      },
+      {
+        "text": "820;",
+        "start": 42.322,
+        "end": 43.558
+      },
+      {
+        "text": "la",
+        "start": 43.959,
+        "end": 44.032
+      },
+      {
+        "text": "capital,",
+        "start": 44.075,
+        "end": 44.623
+      },
+      {
+        "text": "1,275.",
+        "start": 44.729,
+        "end": 46.671
+      },
+      {
+        "text": "Ese",
+        "start": 47.24,
+        "end": 47.483
+      },
+      {
+        "text": "valle",
+        "start": 47.526,
+        "end": 47.832
+      },
+      {
+        "text": "está",
+        "start": 47.938,
+        "end": 48.233
+      },
+      {
+        "text": "en",
+        "start": 48.339,
+        "end": 48.391
+      },
+      {
+        "text": "el",
+        "start": 48.444,
+        "end": 48.508
+      },
+      {
+        "text": "núcleo",
+        "start": 48.581,
+        "end": 48.94
+      },
+      {
+        "text": "del",
+        "start": 48.982,
+        "end": 49.099
+      },
+      {
+        "text": "Corredor",
+        "start": 49.151,
+        "end": 49.552
+      },
+      {
+        "text": "Seco.",
+        "start": 49.626,
+        "end": 50.301
+      },
+      {
+        "text": "La",
+        "start": 50.733,
+        "end": 50.871
+      },
+      {
+        "text": "clave",
+        "start": 50.912,
+        "end": 51.251
+      },
+      {
+        "text": "es",
+        "start": 51.324,
+        "end": 51.472
+      },
+      {
+        "text": "el",
+        "start": 51.546,
+        "end": 51.62
+      },
+      {
+        "text": "aire.",
+        "start": 51.683,
+        "end": 52.18
+      },
+      {
+        "text": "Húmedo,",
+        "start": 52.475,
+        "end": 53.055
+      },
+      {
+        "text": "sube",
+        "start": 53.119,
+        "end": 53.435
+      },
+      {
+        "text": "por",
+        "start": 53.478,
+        "end": 53.593
+      },
+      {
+        "text": "la",
+        "start": 53.646,
+        "end": 53.71
+      },
+      {
+        "text": "ladera",
+        "start": 53.751,
+        "end": 54.079
+      },
+      {
+        "text": "y",
+        "start": 54.121,
+        "end": 54.142
+      },
+      {
+        "text": "se",
+        "start": 54.206,
+        "end": 54.301
+      },
+      {
+        "text": "enfría.",
+        "start": 54.321,
+        "end": 55.008
+      },
+      {
+        "text": "Frío,",
+        "start": 55.409,
+        "end": 55.852
+      },
+      {
+        "text": "ya",
+        "start": 55.884,
+        "end": 56.0
+      },
+      {
+        "text": "no",
+        "start": 56.042,
+        "end": 56.116
+      },
+      {
+        "text": "carga",
+        "start": 56.159,
+        "end": 56.401
+      },
+      {
+        "text": "tanta",
+        "start": 56.454,
+        "end": 56.844
+      },
+      {
+        "text": "agua",
+        "start": 56.918,
+        "end": 57.203
+      },
+      {
+        "text": "y",
+        "start": 57.245,
+        "end": 57.277
+      },
+      {
+        "text": "la",
+        "start": 57.351,
+        "end": 57.425
+      },
+      {
+        "text": "suelta",
+        "start": 57.478,
+        "end": 57.837
+      },
+      {
+        "text": "como",
+        "start": 57.879,
+        "end": 58.048
+      },
+      {
+        "text": "lluvia.",
+        "start": 58.069,
+        "end": 58.628
+      },
+      {
+        "text": "Cruza",
+        "start": 58.894,
+        "end": 59.253
+      },
+      {
+        "text": "la",
+        "start": 59.295,
+        "end": 59.359
+      },
+      {
+        "text": "cumbre,",
+        "start": 59.411,
+        "end": 59.96
+      },
+      {
+        "text": "baja,",
+        "start": 60.097,
+        "end": 60.625
+      },
+      {
+        "text": "se",
+        "start": 60.762,
+        "end": 60.889
+      },
+      {
+        "text": "calienta",
+        "start": 60.931,
+        "end": 61.459
+      },
+      {
+        "text": "y",
+        "start": 61.501,
+        "end": 61.522
+      },
+      {
+        "text": "guarda",
+        "start": 61.575,
+        "end": 61.923
+      },
+      {
+        "text": "la",
+        "start": 61.955,
+        "end": 62.018
+      },
+      {
+        "text": "poca",
+        "start": 62.071,
+        "end": 62.335
+      },
+      {
+        "text": "humedad",
+        "start": 62.356,
+        "end": 62.778
+      },
+      {
+        "text": "que",
+        "start": 62.83,
+        "end": 62.905
+      },
+      {
+        "text": "le",
+        "start": 62.947,
+        "end": 63.02
+      },
+      {
+        "text": "queda.",
+        "start": 63.073,
+        "end": 63.58
+      },
+      {
+        "text": "Al",
+        "start": 64.129,
+        "end": 64.277
+      },
+      {
+        "text": "valle",
+        "start": 64.319,
+        "end": 64.572
+      },
+      {
+        "text": "llega",
+        "start": 64.593,
+        "end": 64.847
+      },
+      {
+        "text": "seco:",
+        "start": 64.899,
+        "end": 65.438
+      },
+      {
+        "text": "es",
+        "start": 65.659,
+        "end": 65.849
+      },
+      {
+        "text": "la",
+        "start": 65.955,
+        "end": 66.049
+      },
+      {
+        "text": "sombra",
+        "start": 66.134,
+        "end": 66.567
+      },
+      {
+        "text": "de",
+        "start": 66.619,
+        "end": 66.694
+      },
+      {
+        "text": "lluvia.",
+        "start": 66.715,
+        "end": 67.422
+      },
+      {
+        "text": "Entre",
+        "start": 67.867,
+        "end": 68.268
+      },
+      {
+        "text": "julio",
+        "start": 68.31,
+        "end": 68.7
+      },
+      {
+        "text": "y",
+        "start": 68.764,
+        "end": 68.796
+      },
+      {
+        "text": "agosto",
+        "start": 68.838,
+        "end": 69.26
+      },
+      {
+        "text": "se",
+        "start": 69.313,
+        "end": 69.397
+      },
+      {
+        "text": "suma",
+        "start": 69.449,
+        "end": 69.682
+      },
+      {
+        "text": "la",
+        "start": 69.724,
+        "end": 69.788
+      },
+      {
+        "text": "canícula;",
+        "start": 69.829,
+        "end": 70.452
+      },
+      {
+        "text": "con",
+        "start": 70.917,
+        "end": 71.065
+      },
+      {
+        "text": "El",
+        "start": 71.118,
+        "end": 71.17
+      },
+      {
+        "text": "Niño,",
+        "start": 71.234,
+        "end": 71.624
+      },
+      {
+        "text": "llueve",
+        "start": 71.656,
+        "end": 71.983
+      },
+      {
+        "text": "aún",
+        "start": 72.025,
+        "end": 72.258
+      },
+      {
+        "text": "menos.",
+        "start": 72.31,
+        "end": 72.806
+      },
+      {
+        "text": "Si",
+        "start": 73.27,
+        "end": 73.419
+      },
+      {
+        "text": "es",
+        "start": 73.471,
+        "end": 73.545
+      },
+      {
+        "text": "severa,",
+        "start": 73.566,
+        "end": 73.925
+      },
+      {
+        "text": "la",
+        "start": 73.946,
+        "end": 74.02
+      },
+      {
+        "text": "sequía",
+        "start": 74.073,
+        "end": 74.453
+      },
+      {
+        "text": "puede",
+        "start": 74.506,
+        "end": 74.749
+      },
+      {
+        "text": "durar",
+        "start": 74.79,
+        "end": 75.044
+      },
+      {
+        "text": "hasta",
+        "start": 75.076,
+        "end": 75.276
+      },
+      {
+        "text": "7",
+        "start": 75.329,
+        "end": 75.667
+      },
+      {
+        "text": "semanas",
+        "start": 75.709,
+        "end": 76.205
+      },
+      {
+        "text": "y",
+        "start": 76.427,
+        "end": 76.511
+      },
+      {
+        "text": "hay",
+        "start": 76.585,
+        "end": 76.679
+      },
+      {
+        "text": "quien",
+        "start": 76.732,
+        "end": 76.869
+      },
+      {
+        "text": "pierde",
+        "start": 76.922,
+        "end": 77.218
+      },
+      {
+        "text": "más",
+        "start": 77.292,
+        "end": 77.514
+      },
+      {
+        "text": "del",
+        "start": 77.545,
+        "end": 77.64
+      },
+      {
+        "text": "80 %",
+        "start": 77.703,
+        "end": 78.769
+      },
+      {
+        "text": "de",
+        "start": 78.822,
+        "end": 78.875
+      },
+      {
+        "text": "su",
+        "start": 78.918,
+        "end": 79.002
+      },
+      {
+        "text": "cosecha.",
+        "start": 79.055,
+        "end": 80.237
+      },
+      {
+        "text": "Las",
+        "start": 80.7,
+        "end": 80.89
+      },
+      {
+        "text": "mismas",
+        "start": 80.943,
+        "end": 81.217
+      },
+      {
+        "text": "montañas",
+        "start": 81.281,
+        "end": 81.808
+      },
+      {
+        "text": "que",
+        "start": 81.85,
+        "end": 81.925
+      },
+      {
+        "text": "se",
+        "start": 81.966,
+        "end": 82.051
+      },
+      {
+        "text": "quedan",
+        "start": 82.104,
+        "end": 82.357
+      },
+      {
+        "text": "con",
+        "start": 82.41,
+        "end": 82.526
+      },
+      {
+        "text": "la",
+        "start": 82.568,
+        "end": 82.632
+      },
+      {
+        "text": "lluvia",
+        "start": 82.653,
+        "end": 83.001
+      },
+      {
+        "text": "le",
+        "start": 83.075,
+        "end": 83.159
+      },
+      {
+        "text": "dejan",
+        "start": 83.202,
+        "end": 83.434
+      },
+      {
+        "text": "al",
+        "start": 83.486,
+        "end": 83.55
+      },
+      {
+        "text": "valle",
+        "start": 83.603,
+        "end": 83.887
+      },
+      {
+        "text": "el",
+        "start": 83.93,
+        "end": 84.004
+      },
+      {
+        "text": "aire",
+        "start": 84.067,
+        "end": 84.257
+      },
+      {
+        "text": "seco.",
+        "start": 84.299,
+        "end": 84.964
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.7333,
+        11.6667,
+        50.7333
+      ]
+    },
+    "seguir": {
+      "t": 43.9,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares, ríos y lagos: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 81.9,
+      "frase": "Las montañas se quedan con la lluvia; el valle, con el aire seco.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 8,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Lago de Izabal"
+          ]
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "motagua",
+            "polochic"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "estanzuela",
+            "morazan",
+            "guatemala",
+            "zacapa",
+            "guastatoya",
+            "chiquimula",
+            "jalapa"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "alisios",
+          "tipo": "sombralluvia",
+          "entrada": [
+            -88.45,
+            15.98
+          ],
+          "rumbo_grados": 45,
+          "cresta_1": [
+            [
+              -90.85,
+              15.06
+            ],
+            [
+              -90.7,
+              15.05
+            ],
+            [
+              -90.55,
+              15.02
+            ],
+            [
+              -90.4,
+              14.99
+            ],
+            [
+              -90.25,
+              15.01
+            ]
+          ],
+          "cresta_2": [
+            [
+              -90.12,
+              15.04
+            ],
+            [
+              -90.0,
+              15.07
+            ],
+            [
+              -89.85,
+              15.16
+            ],
+            [
+              -89.7,
+              15.135
+            ],
+            [
+              -89.55,
+              15.17
+            ],
+            [
+              -89.4,
+              15.19
+            ],
+            [
+              -89.27,
+              15.26
+            ]
+          ],
+          "cresta_3": [
+            [
+              -88.97,
+              15.47
+            ],
+            [
+              -88.88,
+              15.55
+            ],
+            [
+              -88.8,
+              15.64
+            ],
+            [
+              -88.7,
+              15.67
+            ]
+          ],
+          "nombres": [
+            "Sierra de Chuacús",
+            "Sierra de las Minas",
+            "Montañas del Mico"
+          ],
+          "valle": [
+            [
+              -90.15,
+              14.89
+            ],
+            [
+              -89.95,
+              14.89
+            ],
+            [
+              -89.75,
+              14.92
+            ],
+            [
+              -89.6,
+              14.95
+            ],
+            [
+              -89.5,
+              14.98
+            ],
+            [
+              -89.4,
+              15.05
+            ],
+            [
+              -89.36,
+              15.11
+            ],
+            [
+              -89.45,
+              15.1
+            ],
+            [
+              -89.55,
+              15.05
+            ],
+            [
+              -89.65,
+              15.03
+            ],
+            [
+              -89.78,
+              14.98
+            ],
+            [
+              -89.95,
+              14.95
+            ],
+            [
+              -90.15,
+              14.94
+            ]
+          ],
+          "ancho_km": 160,
+          "densidad": 0.6,
+          "nubes": 0.85,
+          "lluvia": 0.7,
+          "tono_valle": "pardo",
+          "estado_inicial": "vacio",
+          "semilla": 3
+        }
+      ],
+      "protagonista": "alisios"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "bloque",
+          "tipo": "cortesombra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "alto_cumbre": 0.75,
+          "bosque": 0.8,
+          "casas_valle": 0,
+          "rio": true,
+          "lluvia": 0,
+          "nubes": false,
+          "aire": false,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "bloque",
+      "escena": {
+        "que_pasa": "El aire húmedo que viene del mar sube por la ladera de una sierra, se enfría y suelta la lluvia de ese lado; cruza la cumbre, baja por el otro lado, se calienta y llega seco al valle: la sombra de lluvia.",
+        "quien": "nadie",
+        "con_que": "aire, nubes, lluvia y el relieve: una ladera húmeda con bosque y una ladera seca con monte bajo y un valle pardo",
+        "se_mueve": "paquetes de aire que suben azules por la ladera, la nube que se forma sobre la cumbre, la lluvia que cae solo de ese lado, el aire que baja naranja y el valle que se queda sin nube",
+        "sostiene": [
+          {
+            "que": "ladera de barlovento con bosque verde y nubes, donde cae la lluvia",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "las alturas con bosque; la condensación alimenta los ríos",
+            "hecho": "visual-corte-h02"
+          },
+          {
+            "que": "el aire azul sube por la ladera, se enfría y suelta lluvia, en orden",
+            "hecho": "visual-corte-h03"
+          },
+          {
+            "que": "el aire naranja baja por sotavento, se calienta y no llueve",
+            "hecho": "visual-corte-h04"
+          },
+          {
+            "que": "valle seco pardo con monte bajo genérico, sin especies",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "sin personas, máquinas ni vehículos: solo aire, nubes, lluvia y relieve",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "de día, sin mes ni estación",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "el aire húmedo que sube, se enfría y suelta la lluvia",
+            "hecho": "mecanismo-h04"
+          },
+          {
+            "que": "el aire que baja, se calienta y guarda su poca humedad",
+            "hecho": "mecanismo-h05"
+          },
+          {
+            "que": "la forma de la montaña y el río del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo: el bloque es genérico, sin nombres reales ni medidas; el mapa ya mostró el lugar."
+      },
+      "suelo": "liso",
+      "semilla": 7,
+      "tamano_m": 4000
+    },
+    "milpa": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "parcela",
+          "tipo": "milpaseca",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "surcos": 16,
+          "personas": 3,
+          "verdor_inicial": 0.9,
+          "rancho": true,
+          "tonel": true,
+          "semilla": 1,
+          "verdor_final": 0.15,
+          "marchita_s": 1.5,
+          "marchita_dur": 10
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4
+        }
+      ],
+      "protagonista": "parcela",
+      "escena": {
+        "que_pasa": "En la canícula (de mediados de julio a agosto) la lluvia se corta sobre una parcela de un valle seco del oriente; con El Niño llueve menos y, si se alarga, la milpa se marchita y se pierde.",
+        "quien": "agricultores: tres que no labran, solo revisan las matas y miran el cielo",
+        "con_que": "la parcela de maíz y frijol; un rancho y un tonel genéricos, sin rótulo",
+        "se_mueve": "las matas que pasan de verde a amarillo y se doblan, el suelo que se agrieta (ilustrativo), la gente que revisa y nubes que pasan sin llover",
+        "sostiene": [
+          {
+            "que": "parcela de subsistencia con maíz y frijol y agricultores que la revisan",
+            "hecho": "visual-milpa-h01"
+          },
+          {
+            "que": "la milpa que se marchita y se pierde, sin cifra de matas",
+            "hecho": "visual-milpa-h03"
+          },
+          {
+            "que": "agricultores que no labran en la canícula, solo revisan y miran el cielo",
+            "hecho": "visual-milpa-h04"
+          },
+          {
+            "que": "la canícula de mediados de julio a agosto como agravante",
+            "hecho": "mecanismo-h07"
+          },
+          {
+            "que": "con El Niño, los valles de oriente reciben menos lluvia",
+            "hecho": "mecanismo-h10"
+          },
+          {
+            "que": "la sequía severa que se alarga y las pérdidas de cosecha",
+            "hecho": "mecanismo-h09"
+          },
+          {
+            "que": "el rancho, el tonel, la ropa y el suelo agrietado",
+            "generico": true
+          }
+        ]
+      },
+      "semilla": 5,
+      "tamano_m": 1600
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 50.7333,
+      "camara": [
+        {
+          "mira": [
+            -89.2,
+            15.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 0.0
+        },
+        {
+          "mira": "alisios.valle",
+          "dist_km": 150,
+          "azimut": 10,
+          "elevacion": 42,
+          "t": 4.6
+        },
+        {
+          "mira": "alisios.mar",
+          "dist_km": 250,
+          "azimut": 60,
+          "elevacion": 48,
+          "t": 7.7
+        },
+        {
+          "mira": [
+            -88.15,
+            16.15
+          ],
+          "dist_km": 260,
+          "azimut": 95,
+          "elevacion": 48,
+          "t": 10.5333
+        },
+        {
+          "mira": [
+            -89.45,
+            15.35
+          ],
+          "dist_km": 480,
+          "azimut": 110,
+          "elevacion": 66,
+          "t": 13.6333
+        },
+        {
+          "mira": [
+            -89.45,
+            15.35
+          ],
+          "dist_km": 470,
+          "azimut": 105,
+          "elevacion": 66,
+          "t": 16.0333
+        },
+        {
+          "mira": "alisios.cumbre-2",
+          "dist_km": 170,
+          "azimut": 50,
+          "elevacion": 38,
+          "t": 19.8333
+        },
+        {
+          "mira": "alisios.cumbre-2",
+          "dist_km": 120,
+          "azimut": 40,
+          "elevacion": 36,
+          "t": 22.5
+        },
+        {
+          "mira": "alisios.valle",
+          "dist_km": 130,
+          "azimut": 60,
+          "elevacion": 40,
+          "t": 25.9333
+        },
+        {
+          "mira": "alisios.valle",
+          "dist_km": 105,
+          "azimut": 80,
+          "elevacion": 38,
+          "t": 30.3
+        },
+        {
+          "mira": [
+            -89.42,
+            15.03
+          ],
+          "dist_km": 250,
+          "azimut": 105,
+          "elevacion": 62,
+          "t": 34.6
+        },
+        {
+          "mira": [
+            -89.42,
+            15.03
+          ],
+          "dist_km": 250,
+          "azimut": 105,
+          "elevacion": 62,
+          "t": 41.6
+        },
+        {
+          "mira": [
+            -90.05,
+            14.82
+          ],
+          "dist_km": 260,
+          "azimut": 110,
+          "elevacion": 62,
+          "t": 44.6333
+        },
+        {
+          "mira": [
+            -89.75,
+            14.85
+          ],
+          "dist_km": 280,
+          "azimut": 85,
+          "elevacion": 55,
+          "t": 47.2333
+        },
+        {
+          "mira": [
+            -89.75,
+            14.85
+          ],
+          "dist_km": 320,
+          "azimut": 70,
+          "elevacion": 58,
+          "t": 50.3
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "llover",
+          "dur": 3.0,
+          "intensidad": 0.85,
+          "queda": true,
+          "t": 0.0
+        },
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "entrar",
+          "dur": 4.0,
+          "intensidad": 0.85,
+          "queda": true,
+          "t": 7.7
+        },
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "subir",
+          "dur": 3.0,
+          "intensidad": 0.85,
+          "queda": true,
+          "t": 11.8333
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-1",
+          "dur": 1.0,
+          "t": 14.3
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-2",
+          "dur": 1.0,
+          "t": 15.1333
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-3",
+          "dur": 1.0,
+          "t": 16.0333
+        },
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "llover",
+          "dur": 3.0,
+          "intensidad": 1.0,
+          "queda": true,
+          "t": 22.5
+        },
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "bajar",
+          "dur": 3.0,
+          "intensidad": 0.85,
+          "queda": true,
+          "t": 25.9333
+        },
+        {
+          "tipo": "sombrear",
+          "pieza": "alisios",
+          "fase": "secar",
+          "dur": 3.0,
+          "intensidad": 0.9,
+          "queda": true,
+          "t": 30.3
+        },
+        {
+          "tipo": "encender",
+          "lugares": [
+            "estanzuela"
+          ],
+          "dur": 1.0,
+          "t": 37.8
+        },
+        {
+          "tipo": "encender",
+          "lugares": [
+            "morazan"
+          ],
+          "dur": 1.0,
+          "t": 41.6
+        },
+        {
+          "tipo": "encender",
+          "lugares": [
+            "guatemala"
+          ],
+          "dur": 1.0,
+          "t": 43.9667
+        },
+        {
+          "tipo": "encender",
+          "lugares": [
+            "zacapa",
+            "guastatoya",
+            "chiquimula",
+            "jalapa"
+          ],
+          "dur": 1.6,
+          "t": 47.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "alisios.valle",
+          "texto": "Valle del Motagua",
+          "t": 0.6667,
+          "hasta": 4.7333
+        },
+        {
+          "lugar": "alisios.mar",
+          "texto": "Mar Caribe",
+          "sub": "Alisios del nordeste",
+          "t": 8.9333,
+          "hasta": 11.6667
+        },
+        {
+          "lugar": "alisios.cumbre-1",
+          "texto": "Sierra de Chuacús",
+          "alto": 30,
+          "t": 14.0667,
+          "hasta": 16.2667
+        },
+        {
+          "lugar": "alisios.cumbre-2",
+          "texto": "Sierra de las Minas",
+          "t": 14.9,
+          "hasta": 22.3
+        },
+        {
+          "lugar": "alisios.cumbre-3",
+          "texto": "Montañas del Mico",
+          "alto": 190,
+          "t": 15.7667,
+          "hasta": 17.9667
+        },
+        {
+          "lugar": "alisios.valle",
+          "texto": "Valle medio del Motagua",
+          "t": 26.6667,
+          "hasta": 31.7333
+        },
+        {
+          "lugar": "alisios.valle",
+          "texto": "«El valle más árido y seco de Centro América»",
+          "sub": "CONAP",
+          "alto": 190,
+          "t": 30.0667,
+          "hasta": 34.4333
+        },
+        {
+          "lugar": "estanzuela",
+          "texto": "Estanzuela, Zacapa",
+          "t": 37.5667,
+          "hasta": 42.6333
+        },
+        {
+          "lugar": "morazan",
+          "texto": "Morazán, El Progreso",
+          "alto": 30,
+          "t": 41.3333,
+          "hasta": 45.0333
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "alto": 30,
+          "t": 43.7,
+          "hasta": 46.9667
+        },
+        {
+          "lugar": "zacapa",
+          "texto": "Núcleo del Corredor Seco",
+          "sub": "Zacapa, El Progreso, Chiquimula, Jalapa",
+          "t": 47.0,
+          "hasta": 50.7333
+        }
+      ]
+    },
+    {
+      "id": "corte-2",
+      "mundo": "corte",
+      "desde": 50.7333,
+      "hasta": 67.8667,
+      "camara": [
+        {
+          "mira": "centro",
+          "mira_lev_m": 80,
+          "dist_m": 2000,
+          "azimut": 0,
+          "elevacion": 36,
+          "t": 50.7333
+        },
+        {
+          "mira": "bloque.ladera-humeda",
+          "mira_lev_m": 80,
+          "dist_m": 2000,
+          "azimut": -10,
+          "elevacion": 36,
+          "t": 55.4
+        },
+        {
+          "mira": "bloque.cumbre",
+          "mira_lev_m": 80,
+          "dist_m": 2100,
+          "azimut": 0,
+          "elevacion": 36,
+          "t": 58.7667
+        },
+        {
+          "mira": "bloque.valle",
+          "mira_lev_m": 80,
+          "dist_m": 2700,
+          "azimut": 0,
+          "elevacion": 34,
+          "t": 64.1333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "subir",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 5.0,
+          "queda": true,
+          "t": 52.4667
+        },
+        {
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "llover",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 4.5,
+          "queda": true,
+          "t": 55.4
+        },
+        {
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "bajar",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 5.0,
+          "queda": true,
+          "t": 58.9
+        },
+        {
+          "tipo": "cicloaire",
+          "pieza": "bloque",
+          "fase": "secar",
+          "paquetes": 12,
+          "vel": 1,
+          "dur": 2.2,
+          "queda": true,
+          "t": 64.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "bloque.ladera-humeda",
+          "texto": "Ladera húmeda",
+          "t": 52.2333,
+          "hasta": 58.7667
+        },
+        {
+          "lugar": "bloque.cumbre",
+          "texto": "Cumbre",
+          "t": 58.7667,
+          "hasta": 61.8667
+        },
+        {
+          "lugar": "bloque.valle",
+          "texto": "Sombra de lluvia",
+          "t": 65.4,
+          "hasta": 67.8667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "milpa-3",
+      "mundo": "milpa",
+      "desde": 67.8667,
+      "hasta": 80.7,
+      "camara": [
+        {
+          "mira": "centro",
+          "mira_lev_m": 1.4,
+          "dist_m": 20,
+          "azimut": 20,
+          "elevacion": 16,
+          "t": 67.8667
+        },
+        {
+          "mira": "centro",
+          "mira_lev_m": 1.2,
+          "dist_m": 14,
+          "azimut": -10,
+          "elevacion": 14,
+          "t": 73.2667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "marchitar",
+          "pieza": "parcela",
+          "de": 0,
+          "a": 0.5,
+          "grietas": 0.3,
+          "nubes_sin_lluvia": true,
+          "gente": 2,
+          "matas": false,
+          "queda": true,
+          "semilla": 1,
+          "dur": 3.2,
+          "t": 69.3
+        },
+        {
+          "tipo": "marchitar",
+          "pieza": "parcela",
+          "de": 0.5,
+          "a": 0.95,
+          "grietas": 0.6,
+          "nubes_sin_lluvia": true,
+          "gente": 2,
+          "matas": false,
+          "queda": true,
+          "semilla": 1,
+          "dur": 5.0,
+          "t": 73.2667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "mapa-4",
+      "mundo": "mapa",
+      "desde": 80.7,
+      "hasta": 87.7667,
+      "camara": [
+        {
+          "mira": "alisios.valle",
+          "dist_km": 150,
+          "azimut": -15,
+          "elevacion": 42,
+          "t": 80.7
+        },
+        {
+          "mira": [
+            -89.2,
+            15.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 84.9667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.cumbre-2",
+          "dur": 1.5,
+          "t": 80.7
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "alisios",
+          "elemento": "alisios.valle",
+          "dur": 1.5,
+          "t": 83.0667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

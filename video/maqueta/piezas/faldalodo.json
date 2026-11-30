@@ -1,0 +1,167 @@
+{
+ "tipo": "faldalodo",
+ "clase": "pieza",
+ "cuando": "falda de volcán junto a un lago días después de un flujo de lodo: depósito seco sobre el cantón hasta el agua, techos que asoman, ladera con cicatriz, nadie",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del cantón (un lugar del mundo o [x, y] en metros en un esquema); el lago queda a la espalda del volcán. Va mejor en la receta campo con horizonte llano y sin otras piezas en 900 m"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el volcán desde el cantón (grados; 0 = este, 90 = norte); el lago queda del lado contrario. El depósito con el volcán detrás: mira «deposito», azimut ≈ rumbo − 90 (desde el lago), elevación 10–25°, dist_m 250–500; la ladera con su cicatriz: mira «cicatriz», dist_m 1200–1800"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = casas de 6–9 m, cono de 430 m de alto a 880 m del cantón: una maqueta, no a escala)"
+  },
+  "cubre": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "qué tan ancho se abre el depósito sobre el cantón (0 = una lengua angosta por el cauce; 1 = un abanico que tapa casi todo el llano); ilustra, no es una medida"
+  },
+  "cicatriz": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "qué tan pelada queda la ladera a lo largo del cauce (0 = nada; 1 = una franja ancha de tierra cruda y roca con su corona arriba)"
+  },
+  "vegetacion": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto bosque hay en la falda y cuántos árboles en el llano (nunca sobre el depósito)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    60
+   ],
+   "defecto": 26,
+   "descripcion": "cuántas casas genéricas tiene el cantón (las que caben sin encimarse); las que caen dentro del depósito quedan medio enterradas o solo con el techo sobre el lodo. No es un conteo"
+  },
+  "cauce": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la línea del cauce, de la ladera alta al agua, en el acento (0 = no se dibuja; 0.3 = tenue; 1 = plena); `resaltar` la pieza la aviva. Ilustra un cauce genérico, no el real"
+  },
+  "herramientas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "mangos de herramientas a mano clavados en el borde del depósito (el pasado inmediato de una búsqueda); 0 = ninguna"
+  },
+  "aves": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "aves genéricas que planean en círculos sobre el lago"
+  },
+  "ventanas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "de noche, ventanas encendidas en las casas que quedaron en pie (puntos de luz genéricos, no un dato); por defecto apagadas"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el trazo de los barrancos, la orilla, dónde caen las casas, árboles, rocas y troncos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "falda",
+  "tipo": "faldalodo",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "cubre": 0.6,
+  "cicatriz": 0.7,
+  "vegetacion": 0.8,
+  "casas": 26,
+  "cauce": 0.3,
+  "herramientas": 0,
+  "aves": 3,
+  "ventanas": false,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el cono del volcán con su cráter, costillas y nueve barrancos radiales (el cauce baja hacia el cantón)",
+  "la cicatriz de la ladera a lo largo del cauce: tierra cruda y roca, con su corona arriba",
+  "roca y ceniza arriba, zacatal, bosque de pinos y latifoliadas en la falda media, pasto abajo",
+  "el llano con solares de tierra, un camino de tierra paralelo a la orilla y árboles sueltos",
+  "el cantón de casas genéricas (zócalo, muros, puerta, ventana, techo de una o dos aguas)",
+  "el depósito seco: lengua en el barranco que se abre en abanico sobre el cantón y entra al lago, con bordos, grietas y su frente mojado",
+  "casas medio enterradas: muros quebrados que asoman, techos corridos y ladeados, techos solos sobre el lodo",
+  "rocas, troncos con su raíz y ramas, tablas y láminas tiradas sobre el depósito",
+  "el lago con su playa angosta, el agua turbia frente al depósito y destellos",
+  "nubes bajas en la ladera y aves sobre el agua"
+ ],
+ "animado": "un hilo de agua baja brillando por el eje del depósito hasta el lago (posición = función de t), las nubes bajas se arrastran por la ladera, las aves planean en círculos batiendo las alas y el lago titila; sin gente",
+ "gente": false,
+ "distancia_m": [
+  120,
+  2200
+ ],
+ "caja_m": [
+  1800,
+  1500,
+  430
+ ]
+}

@@ -97,6 +97,7 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 #cierre .sigue .h { font: 800 var(--red-txt)/1 Archivo, sans-serif; letter-spacing: -.005em; }
 #cierre .sigue.enfila { display: flex; flex-wrap: wrap; align-items: center; column-gap: 40px; }
 #cierre .sigue.enfila .fila { width: 100%; }
+#cierre .sigue .nota { width: 100%; margin-top: 34px; font: 600 28px/1.2 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 /* ANOTACIONES atadas al 3D (video/maqueta/anotaciones/*.js): una capa SVG para lo que se dibuja en el suelo (anillos que
    pulsan, el círculo o la regla de una medida) y una de texto (etiquetas que siguen a un móvil, el reloj). En crema: el
    acento es del 3D */

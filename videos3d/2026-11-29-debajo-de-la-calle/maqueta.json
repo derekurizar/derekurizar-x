@@ -1,0 +1,1800 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 78.3,
+  "protagonista": "calle",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "ESQUEMA DE UNA CALLE",
+        "texto": "El agua que se va antes de llegar a casa",
+        "hasta": 13.7667
+      },
+      {
+        "t": 35.8667,
+        "kicker": "ESQUEMA",
+        "texto": "Dentro de un colector",
+        "hasta": 48.1
+      },
+      {
+        "t": 48.1,
+        "kicker": "ESQUEMA",
+        "texto": "Cuando un colector falla",
+        "hasta": 53.1333
+      },
+      {
+        "t": 53.1333,
+        "kicker": "FINES DE MAYO DE 2010",
+        "texto": "La calle se hundió",
+        "hasta": 61.7
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "35 %",
+        "rotulo": "del agua entubada se perdía",
+        "fuente": "Vocero de Empagua · Prensa Libre",
+        "t": 7.3333,
+        "hasta": 13.7667
+      },
+      {
+        "valor": "84.82 %",
+        "rotulo": "de las conexiones nuevas, aéreas",
+        "fuente": "EEGSA",
+        "t": 17.3333,
+        "hasta": 23.6
+      },
+      {
+        "valor": "350 km",
+        "rotulo": "de cables en desuso retirados al año",
+        "fuente": "Municipalidad de Guatemala",
+        "t": 25.1667,
+        "hasta": 29.2333
+      },
+      {
+        "valor": "50",
+        "rotulo": "años tienen los colectores, según expertos",
+        "fuente": "Expertos en Prensa Libre",
+        "t": 38.0,
+        "hasta": 41.0
+      },
+      {
+        "valor": "3",
+        "rotulo": "robots con cámara de Empagua",
+        "fuente": "Prensa Libre",
+        "t": 45.6333,
+        "hasta": 48.0333
+      },
+      {
+        "valor": "30",
+        "rotulo": "metros de hondo",
+        "fuente": "Autoridades, vía AFP",
+        "t": 57.5333,
+        "hasta": 59.8333
+      },
+      {
+        "valor": "20",
+        "rotulo": "metros de ancho",
+        "fuente": "Autoridades, vía AFP",
+        "t": 59.9667,
+        "hasta": 61.9667
+      },
+      {
+        "valor": "3",
+        "rotulo": "muertos en 2007, en otro hundimiento",
+        "fuente": "Prensa Libre",
+        "t": 68.4,
+        "hasta": 71.0
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.211
+      },
+      {
+        "text": "la",
+        "start": 0.254,
+        "end": 0.295
+      },
+      {
+        "text": "capital",
+        "start": 0.338,
+        "end": 0.686
+      },
+      {
+        "text": "de",
+        "start": 0.739,
+        "end": 0.792
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.824,
+        "end": 1.351
+      },
+      {
+        "text": "parte",
+        "start": 1.394,
+        "end": 1.678
+      },
+      {
+        "text": "del",
+        "start": 1.72,
+        "end": 1.836
+      },
+      {
+        "text": "agua",
+        "start": 1.9,
+        "end": 2.069
+      },
+      {
+        "text": "potable",
+        "start": 2.111,
+        "end": 2.565
+      },
+      {
+        "text": "se",
+        "start": 2.607,
+        "end": 2.692
+      },
+      {
+        "text": "escapa",
+        "start": 2.713,
+        "end": 3.103
+      },
+      {
+        "text": "bajo",
+        "start": 3.135,
+        "end": 3.335
+      },
+      {
+        "text": "la",
+        "start": 3.377,
+        "end": 3.441
+      },
+      {
+        "text": "calle.",
+        "start": 3.494,
+        "end": 3.968
+      },
+      {
+        "text": "En",
+        "start": 4.433,
+        "end": 4.57
+      },
+      {
+        "text": "2019,",
+        "start": 4.613,
+        "end": 5.605
+      },
+      {
+        "text": "Empagua",
+        "start": 5.636,
+        "end": 6.101
+      },
+      {
+        "text": "calculaba",
+        "start": 6.143,
+        "end": 6.66
+      },
+      {
+        "text": "que",
+        "start": 6.734,
+        "end": 6.829
+      },
+      {
+        "text": "se",
+        "start": 6.882,
+        "end": 6.955
+      },
+      {
+        "text": "perdía",
+        "start": 6.997,
+        "end": 7.409
+      },
+      {
+        "text": "el",
+        "start": 7.452,
+        "end": 7.515
+      },
+      {
+        "text": "35 %:",
+        "start": 7.567,
+        "end": 9.087
+      },
+      {
+        "text": "la",
+        "start": 9.309,
+        "end": 9.383
+      },
+      {
+        "text": "mayor",
+        "start": 9.425,
+        "end": 9.668
+      },
+      {
+        "text": "parte,",
+        "start": 9.731,
+        "end": 10.122
+      },
+      {
+        "text": "por",
+        "start": 10.154,
+        "end": 10.27
+      },
+      {
+        "text": "conexiones",
+        "start": 10.312,
+        "end": 10.914
+      },
+      {
+        "text": "ilegales;",
+        "start": 10.976,
+        "end": 11.621
+      },
+      {
+        "text": "el",
+        "start": 11.842,
+        "end": 11.947
+      },
+      {
+        "text": "resto,",
+        "start": 12.022,
+        "end": 12.549
+      },
+      {
+        "text": "por",
+        "start": 12.686,
+        "end": 12.845
+      },
+      {
+        "text": "fugas.",
+        "start": 12.919,
+        "end": 13.499
+      },
+      {
+        "text": "Arriba",
+        "start": 14.041,
+        "end": 14.474
+      },
+      {
+        "text": "cuelga",
+        "start": 14.548,
+        "end": 14.843
+      },
+      {
+        "text": "la",
+        "start": 14.875,
+        "end": 14.928
+      },
+      {
+        "text": "maraña:",
+        "start": 14.98,
+        "end": 15.592
+      },
+      {
+        "text": "en",
+        "start": 15.993,
+        "end": 16.109
+      },
+      {
+        "text": "2024,",
+        "start": 16.162,
+        "end": 17.408
+      },
+      {
+        "text": "el",
+        "start": 17.45,
+        "end": 17.545
+      },
+      {
+        "text": "84.82 %",
+        "start": 17.598,
+        "end": 20.057
+      },
+      {
+        "text": "de",
+        "start": 20.109,
+        "end": 20.152
+      },
+      {
+        "text": "las",
+        "start": 20.194,
+        "end": 20.279
+      },
+      {
+        "text": "conexiones",
+        "start": 20.321,
+        "end": 20.828
+      },
+      {
+        "text": "nuevas",
+        "start": 20.88,
+        "end": 21.165
+      },
+      {
+        "text": "de",
+        "start": 21.218,
+        "end": 21.292
+      },
+      {
+        "text": "EEGSA",
+        "start": 21.377,
+        "end": 22.41
+      },
+      {
+        "text": "fue",
+        "start": 22.516,
+        "end": 22.738
+      },
+      {
+        "text": "aérea.",
+        "start": 22.769,
+        "end": 23.329
+      },
+      {
+        "text": "La",
+        "start": 23.875,
+        "end": 23.97
+      },
+      {
+        "text": "Municipalidad",
+        "start": 24.012,
+        "end": 24.751
+      },
+      {
+        "text": "retira",
+        "start": 24.835,
+        "end": 25.141
+      },
+      {
+        "text": "unos",
+        "start": 25.194,
+        "end": 25.374
+      },
+      {
+        "text": "350",
+        "start": 25.415,
+        "end": 26.555
+      },
+      {
+        "text": "kilómetros",
+        "start": 26.598,
+        "end": 27.146
+      },
+      {
+        "text": "de",
+        "start": 27.189,
+        "end": 27.252
+      },
+      {
+        "text": "cables",
+        "start": 27.305,
+        "end": 27.675
+      },
+      {
+        "text": "en",
+        "start": 27.737,
+        "end": 27.79
+      },
+      {
+        "text": "desuso",
+        "start": 27.843,
+        "end": 28.286
+      },
+      {
+        "text": "al",
+        "start": 28.339,
+        "end": 28.413
+      },
+      {
+        "text": "año.",
+        "start": 28.445,
+        "end": 28.951
+      },
+      {
+        "text": "Más",
+        "start": 29.508,
+        "end": 29.719
+      },
+      {
+        "text": "hondo,",
+        "start": 29.771,
+        "end": 30.099
+      },
+      {
+        "text": "bajo",
+        "start": 30.131,
+        "end": 30.362
+      },
+      {
+        "text": "las",
+        "start": 30.405,
+        "end": 30.531
+      },
+      {
+        "text": "zonas",
+        "start": 30.574,
+        "end": 30.922
+      },
+      {
+        "text": "2",
+        "start": 31.007,
+        "end": 31.26
+      },
+      {
+        "text": "y",
+        "start": 31.344,
+        "end": 31.365
+      },
+      {
+        "text": "6,",
+        "start": 31.45,
+        "end": 31.872
+      },
+      {
+        "text": "colectores",
+        "start": 32.01,
+        "end": 32.484
+      },
+      {
+        "text": "gigantes",
+        "start": 32.526,
+        "end": 32.991
+      },
+      {
+        "text": "llevan",
+        "start": 33.012,
+        "end": 33.255
+      },
+      {
+        "text": "juntas",
+        "start": 33.297,
+        "end": 33.613
+      },
+      {
+        "text": "la",
+        "start": 33.666,
+        "end": 33.741
+      },
+      {
+        "text": "lluvia",
+        "start": 33.761,
+        "end": 34.099
+      },
+      {
+        "text": "y",
+        "start": 34.131,
+        "end": 34.151
+      },
+      {
+        "text": "las",
+        "start": 34.204,
+        "end": 34.331
+      },
+      {
+        "text": "aguas",
+        "start": 34.405,
+        "end": 34.659
+      },
+      {
+        "text": "negras.",
+        "start": 34.721,
+        "end": 35.419
+      },
+      {
+        "text": "Según",
+        "start": 35.867,
+        "end": 36.289
+      },
+      {
+        "text": "expertos,",
+        "start": 36.331,
+        "end": 36.933
+      },
+      {
+        "text": "los",
+        "start": 37.039,
+        "end": 37.165
+      },
+      {
+        "text": "colectores",
+        "start": 37.197,
+        "end": 37.629
+      },
+      {
+        "text": "tienen",
+        "start": 37.671,
+        "end": 37.893
+      },
+      {
+        "text": "más",
+        "start": 37.957,
+        "end": 38.126
+      },
+      {
+        "text": "de",
+        "start": 38.157,
+        "end": 38.209
+      },
+      {
+        "text": "50",
+        "start": 38.241,
+        "end": 38.896
+      },
+      {
+        "text": "años",
+        "start": 38.928,
+        "end": 39.265
+      },
+      {
+        "text": "y",
+        "start": 39.329,
+        "end": 39.349
+      },
+      {
+        "text": "se",
+        "start": 39.392,
+        "end": 39.487
+      },
+      {
+        "text": "tapan:",
+        "start": 39.539,
+        "end": 40.025
+      },
+      {
+        "text": "en",
+        "start": 40.32,
+        "end": 40.405
+      },
+      {
+        "text": "una",
+        "start": 40.469,
+        "end": 40.585
+      },
+      {
+        "text": "tubería",
+        "start": 40.627,
+        "end": 41.144
+      },
+      {
+        "text": "aparecieron",
+        "start": 41.165,
+        "end": 41.693
+      },
+      {
+        "text": "zapatos",
+        "start": 41.746,
+        "end": 42.241
+      },
+      {
+        "text": "y",
+        "start": 42.305,
+        "end": 42.326
+      },
+      {
+        "text": "ropa.",
+        "start": 42.41,
+        "end": 42.875
+      },
+      {
+        "text": "Para",
+        "start": 43.339,
+        "end": 43.519
+      },
+      {
+        "text": "revisar",
+        "start": 43.582,
+        "end": 43.994
+      },
+      {
+        "text": "los",
+        "start": 44.047,
+        "end": 44.162
+      },
+      {
+        "text": "drenajes,",
+        "start": 44.194,
+        "end": 44.838
+      },
+      {
+        "text": "Empagua",
+        "start": 44.954,
+        "end": 45.45
+      },
+      {
+        "text": "usaba",
+        "start": 45.524,
+        "end": 45.83
+      },
+      {
+        "text": "3",
+        "start": 45.883,
+        "end": 46.083
+      },
+      {
+        "text": "robots",
+        "start": 46.189,
+        "end": 46.516
+      },
+      {
+        "text": "con",
+        "start": 46.548,
+        "end": 46.675
+      },
+      {
+        "text": "cámara.",
+        "start": 46.738,
+        "end": 47.646
+      },
+      {
+        "text": "Si",
+        "start": 48.1,
+        "end": 48.248
+      },
+      {
+        "text": "un",
+        "start": 48.301,
+        "end": 48.354
+      },
+      {
+        "text": "colector",
+        "start": 48.395,
+        "end": 48.849
+      },
+      {
+        "text": "se",
+        "start": 48.913,
+        "end": 48.986
+      },
+      {
+        "text": "agrieta,",
+        "start": 49.029,
+        "end": 49.535
+      },
+      {
+        "text": "el",
+        "start": 49.577,
+        "end": 49.673
+      },
+      {
+        "text": "agua",
+        "start": 49.725,
+        "end": 49.884
+      },
+      {
+        "text": "puede",
+        "start": 49.915,
+        "end": 50.126
+      },
+      {
+        "text": "llevarse",
+        "start": 50.147,
+        "end": 50.538
+      },
+      {
+        "text": "la",
+        "start": 50.58,
+        "end": 50.655
+      },
+      {
+        "text": "tierra",
+        "start": 50.707,
+        "end": 51.055
+      },
+      {
+        "text": "y",
+        "start": 51.129,
+        "end": 51.161
+      },
+      {
+        "text": "abrir",
+        "start": 51.203,
+        "end": 51.435
+      },
+      {
+        "text": "un",
+        "start": 51.498,
+        "end": 51.562
+      },
+      {
+        "text": "hueco",
+        "start": 51.625,
+        "end": 51.9
+      },
+      {
+        "text": "bajo",
+        "start": 51.942,
+        "end": 52.143
+      },
+      {
+        "text": "la",
+        "start": 52.185,
+        "end": 52.258
+      },
+      {
+        "text": "calle.",
+        "start": 52.301,
+        "end": 52.818
+      },
+      {
+        "text": "A",
+        "start": 53.45,
+        "end": 53.502
+      },
+      {
+        "text": "fines",
+        "start": 53.587,
+        "end": 53.841
+      },
+      {
+        "text": "de",
+        "start": 53.882,
+        "end": 53.935
+      },
+      {
+        "text": "mayo",
+        "start": 54.01,
+        "end": 54.273
+      },
+      {
+        "text": "de",
+        "start": 54.315,
+        "end": 54.379
+      },
+      {
+        "text": "2010,",
+        "start": 54.431,
+        "end": 55.35
+      },
+      {
+        "text": "en",
+        "start": 55.508,
+        "end": 55.613
+      },
+      {
+        "text": "la",
+        "start": 55.677,
+        "end": 55.751
+      },
+      {
+        "text": "zona",
+        "start": 55.803,
+        "end": 56.089
+      },
+      {
+        "text": "2,",
+        "start": 56.162,
+        "end": 56.627
+      },
+      {
+        "text": "la",
+        "start": 56.785,
+        "end": 56.859
+      },
+      {
+        "text": "calle",
+        "start": 56.911,
+        "end": 57.112
+      },
+      {
+        "text": "se",
+        "start": 57.165,
+        "end": 57.25
+      },
+      {
+        "text": "hundió",
+        "start": 57.271,
+        "end": 57.619
+      },
+      {
+        "text": "en",
+        "start": 57.661,
+        "end": 57.703
+      },
+      {
+        "text": "un",
+        "start": 57.788,
+        "end": 57.851
+      },
+      {
+        "text": "cráter",
+        "start": 57.904,
+        "end": 58.284
+      },
+      {
+        "text": "de",
+        "start": 58.347,
+        "end": 58.421
+      },
+      {
+        "text": "30",
+        "start": 58.495,
+        "end": 58.885
+      },
+      {
+        "text": "metros",
+        "start": 58.949,
+        "end": 59.308
+      },
+      {
+        "text": "de",
+        "start": 59.35,
+        "end": 59.413
+      },
+      {
+        "text": "hondo",
+        "start": 59.455,
+        "end": 59.793
+      },
+      {
+        "text": "y",
+        "start": 60.015,
+        "end": 60.1
+      },
+      {
+        "text": "20",
+        "start": 60.205,
+        "end": 60.585
+      },
+      {
+        "text": "de",
+        "start": 60.638,
+        "end": 60.711
+      },
+      {
+        "text": "ancho.",
+        "start": 60.775,
+        "end": 61.376
+      },
+      {
+        "text": "La",
+        "start": 62.016,
+        "end": 62.111
+      },
+      {
+        "text": "Sociedad",
+        "start": 62.154,
+        "end": 62.555
+      },
+      {
+        "text": "de",
+        "start": 62.586,
+        "end": 62.65
+      },
+      {
+        "text": "Geólogos",
+        "start": 62.703,
+        "end": 63.241
+      },
+      {
+        "text": "lo",
+        "start": 63.294,
+        "end": 63.378
+      },
+      {
+        "text": "atribuyó",
+        "start": 63.399,
+        "end": 63.832
+      },
+      {
+        "text": "a",
+        "start": 63.885,
+        "end": 63.905
+      },
+      {
+        "text": "la",
+        "start": 63.937,
+        "end": 64.011
+      },
+      {
+        "text": "falla",
+        "start": 64.095,
+        "end": 64.37
+      },
+      {
+        "text": "de",
+        "start": 64.423,
+        "end": 64.465
+      },
+      {
+        "text": "los",
+        "start": 64.507,
+        "end": 64.602
+      },
+      {
+        "text": "colectores.",
+        "start": 64.645,
+        "end": 65.352
+      },
+      {
+        "text": "En",
+        "start": 65.753,
+        "end": 65.879
+      },
+      {
+        "text": "2007,",
+        "start": 65.922,
+        "end": 66.703
+      },
+      {
+        "text": "otro",
+        "start": 66.755,
+        "end": 67.051
+      },
+      {
+        "text": "hundimiento",
+        "start": 67.072,
+        "end": 67.621
+      },
+      {
+        "text": "en",
+        "start": 67.663,
+        "end": 67.715
+      },
+      {
+        "text": "la",
+        "start": 67.758,
+        "end": 67.832
+      },
+      {
+        "text": "zona",
+        "start": 67.885,
+        "end": 68.148
+      },
+      {
+        "text": "6",
+        "start": 68.212,
+        "end": 68.56
+      },
+      {
+        "text": "se",
+        "start": 68.634,
+        "end": 68.771
+      },
+      {
+        "text": "tragó",
+        "start": 68.814,
+        "end": 69.162
+      },
+      {
+        "text": "a",
+        "start": 69.235,
+        "end": 69.288
+      },
+      {
+        "text": "3",
+        "start": 69.373,
+        "end": 69.595
+      },
+      {
+        "text": "personas.",
+        "start": 69.658,
+        "end": 70.524
+      },
+      {
+        "text": "Lo",
+        "start": 71.0,
+        "end": 71.148
+      },
+      {
+        "text": "que",
+        "start": 71.179,
+        "end": 71.243
+      },
+      {
+        "text": "sostiene",
+        "start": 71.285,
+        "end": 71.634
+      },
+      {
+        "text": "la",
+        "start": 71.675,
+        "end": 71.739
+      },
+      {
+        "text": "calle",
+        "start": 71.792,
+        "end": 72.108
+      },
+      {
+        "text": "no",
+        "start": 72.266,
+        "end": 72.404
+      },
+      {
+        "text": "se",
+        "start": 72.456,
+        "end": 72.541
+      },
+      {
+        "text": "ve,",
+        "start": 72.605,
+        "end": 72.91
+      },
+      {
+        "text": "hasta",
+        "start": 73.1,
+        "end": 73.333
+      },
+      {
+        "text": "el",
+        "start": 73.365,
+        "end": 73.417
+      },
+      {
+        "text": "día",
+        "start": 73.491,
+        "end": 73.692
+      },
+      {
+        "text": "en",
+        "start": 73.713,
+        "end": 73.765
+      },
+      {
+        "text": "que",
+        "start": 73.871,
+        "end": 74.04
+      },
+      {
+        "text": "deja",
+        "start": 74.125,
+        "end": 74.441
+      },
+      {
+        "text": "de",
+        "start": 74.483,
+        "end": 74.546
+      },
+      {
+        "text": "sostenerla.",
+        "start": 74.588,
+        "end": 75.517
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        23.6,
+        48.1
+      ]
+    },
+    "seguir": {
+      "t": 32.1,
+      "dur": 3.0
+    },
+    "pie": "Fuentes: Empagua, EEGSA, Municipalidad de Guatemala, Prensa Libre, AFP",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 72.2,
+      "frase": "Lo que sostiene la calle no se ve hasta que deja de sostenerla.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "corte": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 21,
+      "tamano_m": 600,
+      "horizonte": "montanas",
+      "suelo": "liso",
+      "estilo": "plano",
+      "lugares": {},
+      "protagonista": "calle",
+      "escena": {
+        "que_pasa": "Una calle cualquiera de la capital con su tráfico y su gente; arriba, postes con una maraña de cables y una cuadrilla en canasta que retira cables en desuso; debajo (el corte), el tubo de agua potable con acometidas a las casas, una toma clandestina y una fuga, y más hondo el colector donde caen los tragantes y los drenajes de las casas.",
+        "quien": "peatones, conductores y una cuadrilla genérica (sin rótulo) que baja un cable en desuso",
+        "con_que": "postes, cables, un camión con canasta genérico, carros, tubo de agua potable con acometidas, colector de concreto genérico, tragantes",
+        "se_mueve": "el corte que se abre capa por capa, el tráfico, la cuadrilla que baja un tramo de cable, el agua que corre por el tubo y se escapa por la toma y la fuga, la lluvia y las aguas negras que caen al colector",
+        "ilustrativa": "Esquema de una calle típica, no una calle real: no afirma profundidades, diámetros ni el orden de las capas bajo una calle concreta de la capital.",
+        "sostiene": [
+          {
+            "que": "cables aéreos en postes en la ciudad",
+            "hecho": "cables-h03"
+          },
+          {
+            "que": "el retiro municipal de cables aéreos en desuso",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "las conexiones nuevas casi todas en poste y muy pocas bajo tierra",
+            "hecho": "cables-h14"
+          },
+          {
+            "que": "toma ilícita, tubo roto y fuga (vocero de Empagua)",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "agua entubada que se pierde, sobre todo por conexiones ilegales y el resto por fugas",
+            "hecho": "agua-h02"
+          },
+          {
+            "que": "colector que recibe aguas servidas y pluviales juntas (zonas 2 y 6)",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "tragantes en las calles",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "camión con canasta, trabajadores y postes de concreto (sin rótulo)",
+            "generico": true
+          },
+          {
+            "que": "orden de las capas, profundidades y forma del colector y del tubo",
+            "generico": true
+          },
+          {
+            "que": "cantidad de cables por poste",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "calle",
+          "tipo": "callecorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 90,
+          "cables": 0.8,
+          "postes": 4,
+          "cuadrilla": true,
+          "retiro_desde": 27.6,
+          "personas": 8,
+          "casas": 8,
+          "acometida_subterranea": true,
+          "abierto": 0,
+          "colector_agua": "ambas",
+          "lluvia": 0,
+          "semilla": 1
+        }
+      ]
+    },
+    "colector": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 22,
+      "tamano_m": 600,
+      "horizonte": "ciudad",
+      "suelo": "liso",
+      "estilo": "noche",
+      "lugares": {},
+      "protagonista": "tunel",
+      "escena": {
+        "que_pasa": "Dentro de un colector corre agua turbia; por arriba caen el chorro de un tragante (lluvia) y el tubo de una casa (aguas negras) al mismo cauce; contra un recodo hay basura atorada (zapatos, ropa, bolsas) y el agua pasa; un robot con cámara avanza y revisa.",
+        "quien": "nadie",
+        "con_que": "colector de concreto genérico, tragante, tubo de descarga, basura, robot genérico con cámara",
+        "se_mueve": "el agua que corre, los chorros que caen, la prenda que se mece en la basura, el robot que avanza y gira su cámara",
+        "ilustrativa": "Interior genérico de un colector: no dibuja un colector concreto ni su tamaño real.",
+        "sostiene": [
+          {
+            "que": "lluvia y aguas negras en el mismo colector (zonas 2 y 6)",
+            "hecho": "dren-h11"
+          },
+          {
+            "que": "zapatos y ropa en una tubería; drenajes colapsados por usarse como basureros",
+            "hecho": "dren-h15"
+          },
+          {
+            "que": "basura que bloquea la salida del colector",
+            "hecho": "visual-colector-h06"
+          },
+          {
+            "que": "robot con cámara que recorre alcantarillas y tuberías",
+            "hecho": "visual-colector-h01"
+          },
+          {
+            "que": "colectores de más de 50 años no diseñados para la carga de hoy (expertos)",
+            "hecho": "dren-h19"
+          },
+          {
+            "que": "forma, material y tamaño del colector; aspecto del robot (sin orugas, luz ni cable); bolsas, cartón y llanta junto a los zapatos y la ropa",
+            "generico": true
+          },
+          {
+            "que": "el robot como cámara móvil que revisa la condición y la basura de las tuberías",
+            "hecho": "visual-colector-h02"
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "tunel",
+          "tipo": "colectortunel",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "vista": "dentro",
+          "largo_m": 40,
+          "descargas": 1,
+          "lluvia": 0.8,
+          "basura": 0.8,
+          "represa": false,
+          "robot": true,
+          "robot_aspecto": "generico",
+          "robot_desde": 5.0,
+          "robot_hasta": 1,
+          "robot_vel": 4,
+          "grietas": 0.7,
+          "personas": 0,
+          "carros": 0,
+          "semilla": 1
+        }
+      ]
+    },
+    "socavon": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 23,
+      "tamano_m": 600,
+      "horizonte": "montanas",
+      "suelo": "liso",
+      "estilo": "plano",
+      "lugares": {},
+      "protagonista": "hundimiento",
+      "escena": {
+        "que_pasa": "Una cuadra sobre un colector: el colector se agrieta, el agua se lleva la tierra y la calzada cae en un cráter; los vecinos se alejan.",
+        "quien": "vecinos que se alejan del borde",
+        "con_que": "colector agrietado, tierra, asfalto, casas",
+        "se_mueve": "el agua que sale por la grieta, la tierra que se va, la caverna que crece, la calle que cae, la gente que se aleja",
+        "ilustrativa": "Mecanismo del hundimiento por un colector dañado; las medidas del cráter son las de zona 2 (2010) y se dicen en la capa, no a escala en el dibujo.",
+        "sostiene": [
+          {
+            "que": "el colector agrietado, la infiltración y el hueco bajo la calle (esquema atribuido)",
+            "hecho": "visual-socavon-h04"
+          },
+          {
+            "que": "un drenaje con grietas que forma una caverna que cede (mecanismo municipal de 2007)",
+            "hecho": "dren-h03"
+          },
+          {
+            "que": "el cráter de 30 m de hondo y 20 de ancho (autoridades)",
+            "hecho": "dren-h09"
+          },
+          {
+            "que": "la causa atribuida a los colectores por la Sociedad de Geólogos; el de 2007 a unos 2,000 m",
+            "hecho": "dren-h10"
+          },
+          {
+            "que": "vecinos que se alejan del borde, sin cifra",
+            "hecho": "dren-h06"
+          },
+          {
+            "que": "forma de las casas, de la calle y del cráter; paredes y fondo",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "hundimiento",
+          "tipo": "socavon",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 8,
+          "personas": 8,
+          "proporcion_hondo_ancho": 1.5,
+          "casas_caen": false,
+          "etapa": "intacta",
+          "hasta": "crater",
+          "semilla": 1
+        }
+      ]
+    },
+    "otrohueco": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 24,
+      "tamano_m": 600,
+      "horizonte": "ciudad",
+      "suelo": "liso",
+      "estilo": "plano",
+      "lugares": {},
+      "protagonista": "otro",
+      "escena": {
+        "que_pasa": "Otra cuadra de la ciudad, en otra calle, con un hueco ya abierto en la calzada y los vecinos alrededor: el hundimiento de 2007, dibujado como un hueco genérico.",
+        "quien": "vecinos que miran desde la acera, lejos del borde",
+        "con_que": "casas, calle, carros, el hueco en la calzada",
+        "se_mueve": "la cámara que llega en corte a la otra calle, vista desde arriba; el borde del hueco que pulsa; un carro que frena antes del hueco; dos vecinos que caminan por la acera y se detienen lejos del borde",
+        "ilustrativa": "El hueco de 2007 es genérico: su profundidad y su diámetro están en disputa y no se dibujan medidos ni se comparan con el de 2010; otra calle para que no se lea como el mismo cráter (los separan unos 2,000 m).",
+        "sostiene": [
+          {
+            "que": "un hundimiento en 2007 en un barrio de la zona 6 que se tragó casas y a tres personas",
+            "hecho": "dren-h01"
+          },
+          {
+            "que": "el de 2007 en otro lugar, a unos 2,000 m del de 2010",
+            "hecho": "dren-h10"
+          },
+          {
+            "que": "vecinos del sector (evacuados al día siguiente), sin cifra",
+            "hecho": "dren-h06"
+          },
+          {
+            "que": "forma y tamaño del hueco, casas, calle y carros",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "otro",
+          "tipo": "socavon",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 10,
+          "personas": 10,
+          "casas_caen": false,
+          "etapa": "boca",
+          "hasta": "boca",
+          "semilla": 31
+        },
+        {
+          "id": "carro-2007",
+          "tipo": "actor",
+          "objeto": "carro",
+          "camino": "otro.carril-2",
+          "claves": [
+            {
+              "t": 0,
+              "s": "66%"
+            }
+          ]
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "otro.acera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "36%"
+            }
+          ],
+          "tamano": 1.5
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "camino": "otro.acera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "64%"
+            }
+          ],
+          "tamano": 1.5
+        }
+      ]
+    }
+  },
+  "tramos": [
+    {
+      "id": "corte-1",
+      "mundo": "corte",
+      "desde": 0.0,
+      "hasta": 35.8667,
+      "camara": [
+        {
+          "mira": "calle.tubo-agua",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 55,
+          "mira_lev_m": 0,
+          "t": 0.0
+        },
+        {
+          "mira": "calle.fuga",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 42,
+          "mira_lev_m": 0,
+          "t": 3.9667
+        },
+        {
+          "mira": "calle.toma",
+          "azimut": 0,
+          "elevacion": 9,
+          "dist_m": 40,
+          "mira_lev_m": 0,
+          "t": 5.6333
+        },
+        {
+          "mira": "calle.fuga",
+          "azimut": 6,
+          "elevacion": 9,
+          "dist_m": 40,
+          "mira_lev_m": 0,
+          "t": 11.8333
+        },
+        {
+          "mira": "calle.cables",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 0,
+          "t": 13.7667
+        },
+        {
+          "mira": "calle.cuadrilla",
+          "azimut": -6,
+          "elevacion": 10,
+          "dist_m": 42,
+          "mira_lev_m": 0,
+          "t": 23.6
+        },
+        {
+          "mira": "calle.colector",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 0,
+          "t": 30.1333
+        },
+        {
+          "mira": "calle.colector",
+          "azimut": 6,
+          "elevacion": 8,
+          "dist_m": 44,
+          "mira_lev_m": 0,
+          "t": 35.4333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 1.2,
+          "tipo": "abrircapa",
+          "pieza": "calle",
+          "capa": "agua",
+          "modo": "abrir",
+          "acento": true,
+          "queda": true,
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0.0,
+          "dur": 5.5,
+          "tipo": "fugar",
+          "pieza": "calle",
+          "donde": "ambas",
+          "intensidad": 0.7,
+          "vel": 1,
+          "queda": true
+        },
+        {
+          "dur": 1.6,
+          "tipo": "fugar",
+          "pieza": "calle",
+          "donde": "clandestina",
+          "intensidad": 1,
+          "vel": 1.2,
+          "queda": true,
+          "t": 10.3
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "calle",
+          "elemento": "calle.toma",
+          "t": 10.3
+        },
+        {
+          "dur": 2.5,
+          "tipo": "abrircapa",
+          "pieza": "calle",
+          "capa": "colector",
+          "modo": "abrir",
+          "acento": true,
+          "queda": true,
+          "sfx": "whoosh",
+          "t": 29.5
+        },
+        {
+          "dur": 3,
+          "tipo": "resaltar",
+          "pieza": "calle",
+          "elemento": "calle.colector",
+          "t": 32.0
+        }
+      ]
+    },
+    {
+      "id": "colector-2",
+      "mundo": "colector",
+      "desde": 35.8667,
+      "hasta": 48.1,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 270,
+          "elevacion": 8,
+          "dist_m": 10,
+          "mira_lev_m": 1.5,
+          "t": 35.8667
+        },
+        {
+          "mira": "tunel.basura",
+          "azimut": 270,
+          "elevacion": 8,
+          "dist_m": 8,
+          "mira_lev_m": 0.8,
+          "t": 41.7333
+        },
+        {
+          "mira": "tunel.robot",
+          "azimut": 270,
+          "elevacion": 8,
+          "dist_m": 13,
+          "mira_lev_m": 1,
+          "t": 43.3333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "tunel.basura",
+          "sfx": "grave",
+          "t": 41.7333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "socavon-3",
+      "mundo": "socavon",
+      "desde": 48.1,
+      "hasta": 65.7667,
+      "camara": [
+        {
+          "mira": "hundimiento.grieta",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 50,
+          "mira_lev_m": 0,
+          "t": 48.1
+        },
+        {
+          "mira": "hundimiento.caverna",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 40,
+          "mira_lev_m": 0,
+          "t": 52.8333
+        },
+        {
+          "mira": "hundimiento.crater",
+          "azimut": 0,
+          "elevacion": 20.0,
+          "dist_m": 62.0,
+          "mira_lev_m": 0,
+          "t": 55.5
+        },
+        {
+          "mira": "hundimiento.crater",
+          "azimut": -10,
+          "elevacion": 22,
+          "dist_m": 52,
+          "mira_lev_m": 0,
+          "t": 60.2
+        },
+        {
+          "mira": "hundimiento.crater",
+          "azimut": -15,
+          "elevacion": 24,
+          "dist_m": 50,
+          "mira_lev_m": 0,
+          "t": 61.7
+        },
+        {
+          "mira": "hundimiento.crater",
+          "azimut": -15,
+          "elevacion": 24,
+          "dist_m": 50,
+          "mira_lev_m": 0,
+          "t": 64.6333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2,
+          "tipo": "socavar",
+          "pieza": "hundimiento",
+          "fase": "grieta",
+          "sfx": "grave",
+          "t": 48.9
+        },
+        {
+          "tipo": "socavar",
+          "pieza": "hundimiento",
+          "fase": "caverna",
+          "t": 50.1333,
+          "dur": 2.671
+        },
+        {
+          "tipo": "socavar",
+          "pieza": "hundimiento",
+          "fase": "colapso",
+          "polvo": true,
+          "gente_huye": true,
+          "gente": 6,
+          "sfx": "impacto",
+          "casa_cae": false,
+          "t": 57.1667,
+          "dur": 4.211
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "hundimiento",
+          "elemento": "hundimiento.grieta",
+          "t": 62.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "otrohueco-4",
+      "mundo": "otrohueco",
+      "desde": 65.7667,
+      "hasta": 71.0,
+      "camara": [
+        {
+          "mira": "otro.crater",
+          "azimut": 110,
+          "elevacion": 40,
+          "dist_m": 42,
+          "mira_lev_m": 0,
+          "t": 65.7667
+        },
+        {
+          "mira": "otro.crater",
+          "azimut": 110,
+          "elevacion": 40,
+          "dist_m": 37,
+          "mira_lev_m": 0,
+          "t": 69.3667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.6,
+          "tipo": "mover",
+          "actor": "carro-2007",
+          "a": "otro.crater-borde-der",
+          "t": 65.7667
+        },
+        {
+          "dur": 2.4,
+          "tipo": "contornear",
+          "pieza": "otro",
+          "sfx": "grave",
+          "t": 66.7667
+        },
+        {
+          "dur": 1.8,
+          "tipo": "mover",
+          "actor": "vecino-1",
+          "a": "otro.crater-borde-der",
+          "t": 68.6333
+        },
+        {
+          "dur": 1.8,
+          "tipo": "mover",
+          "actor": "vecina-1",
+          "a": "otro.acera",
+          "t": 68.6333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "otro.crater",
+          "texto": "Otro hundimiento",
+          "sub": "Otra calle",
+          "t": 65.7667,
+          "hasta": 69.5667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "corte-5",
+      "mundo": "corte",
+      "desde": 71.0,
+      "hasta": 78.3,
+      "camara": [
+        {
+          "mira": "calle.colector",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 70,
+          "mira_lev_m": 0,
+          "t": 71.0
+        },
+        {
+          "mira": "calle.tubo-agua",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 55,
+          "mira_lev_m": 0,
+          "t": 75.5333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "abrircapa",
+          "pieza": "calle",
+          "capa": "todo",
+          "modo": "abrir",
+          "acento": true,
+          "queda": true,
+          "sfx": "resolucion",
+          "t": 71.0
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "calle",
+          "elemento": "calle.tubo-agua",
+          "t": 73.1
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

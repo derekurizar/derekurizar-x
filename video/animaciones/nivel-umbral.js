@@ -1,8 +1,9 @@
 // Animación «nivel-umbral» de la escena explica (mecanismo umbral): un recipiente con una línea límite punteada.
 // El nivel empieza sobre la línea, cae por debajo con el primer paso (cambia a gris), la distancia que falta se marca
-// con una flecha doble que respira; en el paso de cruce entran granos desde arriba, el nivel sube, cruza la línea y
+// con una flecha doble; en el paso de cruce entran granos desde arriba, el nivel sube, cruza la línea y
 // cambia de color; el último paso marca que quedó cerca de donde estaba al principio. Los pasos se leen en una lista
-// debajo del recipiente. Siempre se mueve la superficie (ola) y suben burbujas. seek puro: todo es función de t.
+// debajo del recipiente. Cámara quieta (m102): cada cosa se mueve al entrar su paso (≤ 1.5 s) y luego todo queda quieto
+// (A1; sin ola continua, burbujas, latidos ni punteado que corre); ningún paso antes de la voz (A2). seek puro.
 // Estilo Noche: recipiente, línea y granos en crema; bajo la línea el líquido es crema tenue y lo único en acento es el
 // líquido cuando vuelve a cruzarla (el cambio de estado).
 ANIM.registrar('nivel-umbral', {
@@ -14,6 +15,7 @@ ANIM.registrar('nivel-umbral', {
     ejemplo: {
       titulo: '¿Por qué se seca el pozo?',
       pasos: ['Baja el agua del pozo', 'Ya no alcanza la bomba', 'Llegan las lluvias', 'El pozo vuelve a dar agua'],
+      rotulos: { limite: 'La bomba' },
     },
   },
   pintar(lienzo, P, ctx) {
@@ -30,6 +32,7 @@ ANIM.registrar('nivel-umbral', {
       el.innerHTML = `<span style="position:absolute;left:0;top:calc(.56em - 26px);width:52px;height:52px;border-radius:50%;box-sizing:border-box;` +
         `border:5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:600 36px/1 'JetBrains Mono',monospace">${i + 1}</span>`;
       el.appendChild(document.createTextNode(txt));
+      el.setAttribute('data-paso', i);   // A2 (m103)
       lista.appendChild(el);
       return { el, dot: el.firstChild };
     });
@@ -75,7 +78,7 @@ ANIM.registrar('nivel-umbral', {
     [['x1', tx - 26], ['x2', tx + tw + 26], ['y1', this.yLinea], ['y2', this.yLinea], ['stroke', 'var(--bg)'], ['stroke-width', 7], ['stroke-dasharray', '24 14'], ['stroke-linecap', 'round']].forEach(([k, v]) => this.lineaIn.setAttribute(k, v));
     g2.appendChild(this.lineaIn);
     const rot = mk('text', { x: tx + tw + 34, y: this.yLinea + 12, fill: 'var(--ink)' });
-    rot.style.font = "600 36px 'JetBrains Mono',monospace"; rot.textContent = 'LÍMITE';
+    rot.style.font = "600 36px 'JetBrains Mono',monospace"; rot.textContent = (P.rotulos && P.rotulos.limite) || 'Límite';   // dice de qué es la línea (P.rotulos.limite)
     this.rot = rot;
     // granos que entran desde arriba en el paso de cruce
     this.granos = Array.from({ length: 16 }, (_, i) => {
@@ -84,7 +87,7 @@ ANIM.registrar('nivel-umbral', {
       e.setAttribute('r', 8 + (i % 3) * 3); e.setAttribute('fill', ['var(--ink)', 'var(--a2)'][i % 2]);
       e.setAttribute('cx', ix + 50 + (((i * 37) % 11) / 10) * (iw - 100));
       svg.appendChild(e);
-      return { e, d: ((i * 7) % 16) / 16 * 1.3 };
+      return { e, d: ((i * 7) % 16) / 16 * 0.75 };
     });
     lienzo.appendChild(svg);
     // el rótulo no puede salirse del lienzo
@@ -96,30 +99,26 @@ ANIM.registrar('nivel-umbral', {
     let activo = -1;
     ps.forEach((p, i) => { if (t >= p.start) activo = i; });
     const s0 = ps[0].start, sc = ps[c].start, sf = ps[n - 1].start;
-    const baja = eo(clamp((t - s0) / 1.3)), sube = eo(clamp((t - sc) / 1.8));
+    const baja = eo(clamp((t - s0) / 1.2)), sube = eo(clamp((t - sc) / 1.2));
     const L = this.L0 + (this.Lb - this.L0) * baja + (this.La - this.Lb) * sube;
     const y = this.yDe(L), ix = this.ix, iw = this.iw, fondo = this.iy + this.ih + 4;
-    // superficie con ola continua
+    // superficie con una ola fija (no corre con el reloj)
     let d = `M${ix - 2} ${fondo}`;
     for (let k = 0; k <= 16; k++) {
       const x = ix + (iw * k) / 16;
-      d += ` L${x.toFixed(1)} ${(y + 7 * Math.sin(x / 55 + t * 2.3)).toFixed(1)}`;
+      d += ` L${x.toFixed(1)} ${(y + 7 * Math.sin(x / 55)).toFixed(1)}`;
     }
     d += ` L${ix + iw + 2} ${fondo} Z`;
     this.bajo.setAttribute('d', d); this.alto.setAttribute('d', d);
     const arriba = clamp((L - this.LINE) / 0.06 + 0.5);
     this.alto.style.opacity = arriba.toFixed(3);
-    // burbujas: suben del fondo a la superficie, siempre
-    this.burbujas.forEach(({ b, per, fase }) => {
-      const u = ((((t / per) + fase) % 1) + 1) % 1;
-      b.setAttribute('cy', (fondo - 20 - (fondo - 20 - (y + 16)) * u).toFixed(1));
-      b.style.opacity = (0.55 * Math.sin(Math.PI * u)).toFixed(3);
-    });
+    // burbujas: ya no suben por reloj (A1); quedan ocultas
+    this.burbujas.forEach(({ b }) => { b.style.opacity = 0; });
     // marca del nivel inicial: aparece cuando el nivel se va y se afirma en el último paso
     const ym = this.yDe(this.L0);
     this.marca.setAttribute('y1', ym); this.marca.setAttribute('y2', ym);
     const fin = n > c + 1 ? eo(clamp((t - sf) / 0.5)) : sube;
-    this.marca.style.opacity = (0.3 * baja + 0.6 * fin * (0.85 + 0.15 * Math.sin(2 * Math.PI * t / 1.6))).toFixed(3);
+    this.marca.style.opacity = (0.3 * baja + 0.6 * fin).toFixed(3);
     // flecha doble: la distancia que falta hasta la línea
     const yl = this.yLinea, gap = y - yl, xa = ix + iw / 2;
     const vis = clamp((t - (s0 + 0.9)) / 0.5) * (1 - clamp((L - (this.LINE - 0.04)) / 0.03));
@@ -128,9 +127,8 @@ ANIM.registrar('nivel-umbral', {
       const a = yl + 14, b = y - 18;
       this.flecha.setAttribute('d', `M${xa} ${a} L${xa} ${b} M${xa - 18} ${a + 20} L${xa} ${a} L${xa + 18} ${a + 20} M${xa - 18} ${b - 20} L${xa} ${b} L${xa + 18} ${b - 20}`);
     } else this.flecha.setAttribute('d', '');
-    this.flecha.style.opacity = (vis * fuerte * (0.8 + 0.2 * Math.sin(2 * Math.PI * t / 1.4))).toFixed(3);
+    this.flecha.style.opacity = (vis * fuerte).toFixed(3);
     // línea límite: se marca más cuando el nivel la cruza de nuevo
-    this.linea.style.strokeDashoffset = (-t * 18).toFixed(1);
     this.linea.style.opacity = (0.35 + 0.65 * eo(clamp((t - T.ini) / 0.5))).toFixed(3);
     this.rot.style.opacity = this.linea.style.opacity;
     this.lineaIn.style.strokeDashoffset = this.linea.style.strokeDashoffset;
@@ -145,10 +143,9 @@ ANIM.registrar('nivel-umbral', {
     });
     // lista de pasos
     this.items.forEach(({ el, dot }, i) => {
-      const s = ps[i].start, entra = eo(clamp((t - s) / 0.45)), fantasma = 0.28 * eo(clamp((t - T.ini) / 0.5));
-      const respira = i === activo ? 1 + 0.012 * Math.sin(2 * Math.PI * (t - s) / 1.6) : 1;
-      el.style.opacity = Math.max(fantasma, entra * (i < activo ? 0.5 : 1)).toFixed(3);
-      el.style.transform = `translateX(${((1 - entra) * -30).toFixed(1)}px) scale(${respira.toFixed(4)})`;
+      const s = ps[i].start, entra = eo(clamp((t - s) / 0.45));
+      el.style.opacity = (entra * (i < activo ? 0.5 : 1)).toFixed(3);
+      el.style.transform = `translateX(${((1 - entra) * -30).toFixed(1)}px)`;
       const lleno = i === activo && entra > 0.5;
       dot.style.background = lleno ? 'var(--ink)' : 'transparent';
       dot.style.color = lleno ? 'var(--bg)' : 'var(--ink)';

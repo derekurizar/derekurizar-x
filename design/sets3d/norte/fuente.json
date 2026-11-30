@@ -1,0 +1,46 @@
+{
+ "set": "norte",
+ "nombre": "Guatemala, México y el sur de Estados Unidos",
+ "caja": {
+  "lon_min": -118.5,
+  "lon_max": -86.0,
+  "lat_min": 12.5,
+  "lat_max": 34.0
+ },
+ "capas": {
+  "relieve": {
+   "fuente": "Mapzen Terrain Tiles (AWS Open Data), formato terrarium, zoom 6",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "licencia": "Datos abiertos; atribución según la fuente de cada mosaico (SRTM, GMTED2010, ETOPO1 y otros)",
+   "atribucion": "Relieve: Mapzen Terrain Tiles",
+   "descarga": "2026-11-20"
+  },
+  "fallas": {
+   "fuente": "GEM Global Active Faults Database (Styron y Pagani, 2020), capa armonizada",
+   "url": "https://raw.githubusercontent.com/GEMScienceTools/gem-global-active-faults/master/geojson/gem_active_faults_harmonized.geojson",
+   "licencia": "CC BY-SA 4.0",
+   "atribucion": "Fallas: GEM (CC BY-SA 4.0)",
+   "descarga": "2026-11-20"
+  },
+  "frontera": {
+   "fuente": "Natural Earth 1:50m (design/mapas/paises-50m.json)",
+   "url": "https://www.naturalearthdata.com/",
+   "licencia": "Dominio público",
+   "atribucion": "Frontera: Natural Earth",
+   "descarga": "2026-11-20"
+  },
+  "lugares": {
+   "fuente": "OpenStreetMap (Overpass API): nodos place=city|town del país y los pueblos del piloto",
+   "url": "https://www.openstreetmap.org/copyright",
+   "licencia": "ODbL 1.0",
+   "atribucion": "Lugares: © OpenStreetMap",
+   "descarga": "2026-11-20"
+  }
+ },
+ "pie": "Relieve: Mapzen Terrain Tiles · Fallas: GEM (CC BY-SA 4.0) · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+ "pie_claves": {
+  "relieve": "Mapzen",
+  "fallas": "GEM",
+  "lugares": "OpenStreetMap"
+ }
+}

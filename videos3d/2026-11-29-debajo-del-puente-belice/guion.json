@@ -1,0 +1,1090 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "barranco",
+      "secuencia": 1,
+      "texto": "Arriba pasan los carros de la capital de Guatemala; abajo vive un barrio.",
+      "titular": {
+        "kicker": "PUENTE BELICE · CIUDAD DE GUATEMALA",
+        "texto": "Arriba, el tráfico. Abajo, un barrio"
+      },
+      "camara": [
+        {
+          "mira": "barranco.puente",
+          "azimut": 150,
+          "elevacion": 22,
+          "dist_m": 440
+        },
+        {
+          "al": "fin",
+          "mira": "barranco.ladera",
+          "azimut": 130,
+          "elevacion": 18,
+          "dist_m": 260
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "barranco.tablero"
+        },
+        {
+          "dice": "abajo vive un barrio",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "barranco"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "barranco",
+      "texto": "Es el puente Belice, inaugurado en 1958. En 2017 lo cruzaban unos 70,000 vehículos al día.",
+      "camara": [
+        {
+          "dice": "inaugurado",
+          "mira": "barranco.puente",
+          "azimut": 155,
+          "elevacion": 22,
+          "dist_m": 360
+        },
+        {
+          "al": "fin",
+          "mira": "barranco.puente",
+          "azimut": 175,
+          "elevacion": 22,
+          "dist_m": 330
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "vehículos al día",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "barranco.tablero"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el puente Belice",
+          "lugar": "barranco.puente",
+          "texto": "Puente Belice",
+          "sub": "inaugurado en 1958",
+          "dura": 3,
+          "alto": 20
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1958",
+          "valor": "1958",
+          "rotulo": "inaugurado",
+          "cifra": "puente-c01",
+          "fuente": "Prensa Libre",
+          "dura": 2.6
+        },
+        {
+          "dice": "70,000",
+          "valor": "70,000",
+          "rotulo": "vehículos al día (2017)",
+          "cifra": "puente-c07",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "barranco",
+      "texto": "Debajo, en la ladera del barranco del río Las Vacas, está el asentamiento Jesús de la Buena Esperanza. En 2017 se contaban 350 casas.",
+      "camara": [
+        {
+          "dice": "del río Las Vacas",
+          "mira": "barranco.rio",
+          "azimut": 165,
+          "elevacion": 28,
+          "dist_m": 240
+        },
+        {
+          "dice": "está el asentamiento",
+          "mira": "barranco.sector-2",
+          "azimut": 140,
+          "elevacion": 34,
+          "dist_m": 160
+        },
+        {
+          "dice": "se contaban",
+          "mira": "barranco.sector-3",
+          "azimut": 130,
+          "elevacion": 40,
+          "dist_m": 190
+        },
+        {
+          "al": "fin",
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 140,
+          "elevacion": 20,
+          "dist_m": 90
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el asentamiento Jesús",
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "barranco.sector-2"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el asentamiento Jesús",
+          "lugar": "barranco.sector-2",
+          "texto": "Jesús de la Buena Esperanza",
+          "sub": "en la ladera",
+          "alto": 25
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "se contaban 350 casas",
+          "valor": "350",
+          "rotulo": "casas (2017)",
+          "cifra": "puente-c10",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "barranco",
+      "texto": "Las vigas de acero pasaban a 3 metros de un techo de lámina; cuando cruzaban los carros, el piso temblaba.",
+      "camara": [
+        {
+          "dice": "un techo de lámina",
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 150,
+          "elevacion": 12,
+          "dist_m": 45
+        },
+        {
+          "al": "fin",
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 120,
+          "elevacion": 10,
+          "dist_m": 32
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un techo de lámina",
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "barranco.techo-bajo-viga"
+        },
+        {
+          "dice": "cuando cruzaban",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barranco.techo-bajo-viga",
+          "sfx": "grave"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el piso temblaba",
+          "tipo": "pulso",
+          "sobre": [
+            "barranco.techo-bajo-viga"
+          ],
+          "radio_m": 5,
+          "periodo_s": 0.8,
+          "anillos": 2
+        },
+        {
+          "dice": "3 metros",
+          "tipo": "medida",
+          "en": "barranco.techo-bajo-viga",
+          "radio_m": 3,
+          "forma": "regla",
+          "rotulo": "3 m"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3 metros",
+          "valor": "3",
+          "rotulo": "metros de la viga al techo",
+          "cifra": "puente-c11",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "barranco",
+      "texto": "Desde 2003, la Conred recomendó buscarle al barrio un lugar más seguro; en 2016 lo volvió a pedir. ¿Qué más le podía caer encima?",
+      "camara": [
+        {
+          "dice": "buscarle al barrio",
+          "mira": "barranco.ladera",
+          "azimut": 110,
+          "elevacion": 24,
+          "dist_m": 110
+        },
+        {
+          "al": "fin",
+          "mira": "barranco.ladera",
+          "azimut": 90,
+          "elevacion": 40,
+          "dist_m": 260
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Desde 2003",
+          "tipo": "pulso",
+          "sobre": [
+            "barranco.ladera"
+          ],
+          "radio_m": 60,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "¿Qué más",
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "barranco.sector-4"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2003",
+          "valor": "2003",
+          "rotulo": "la Conred pide mudar el barrio",
+          "cifra": "anio-2003",
+          "fuente": "Prensa Libre",
+          "dura": 2.8
+        },
+        {
+          "dice": "en 2016",
+          "valor": "2016",
+          "rotulo": "lo vuelve a pedir",
+          "cifra": "anio-2016",
+          "fuente": "Prensa Libre",
+          "dura": 2.5
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "grieta",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En septiembre de 2016, una fuga de tubería abrió una grieta de 50 metros en el sector 3. La Conred declaró inhabitables 30 viviendas, pero la mayoría de las familias no salió.",
+      "titular": {
+        "kicker": "SEPTIEMBRE DE 2016 · SECTOR 3",
+        "texto": "El suelo se abre bajo las casas"
+      },
+      "camara": [
+        {
+          "mira": "ladera.encuadre",
+          "azimut": 100,
+          "elevacion": 26,
+          "dist_m": 130
+        },
+        {
+          "dice": "una grieta",
+          "mira": "ladera.encuadre",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 85
+        },
+        {
+          "dice": "La Conred declaró",
+          "mira": "ladera.encuadre",
+          "azimut": 80,
+          "elevacion": 26,
+          "dist_m": 95
+        },
+        {
+          "dice": "la mayoría",
+          "al": "fin",
+          "mira": "ladera.encuadre",
+          "azimut": 95,
+          "elevacion": 20,
+          "dist_m": 90
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "una fuga de tubería",
+          "dur": 10,
+          "tipo": "agrietar",
+          "pieza": "ladera",
+          "largo_m": 50,
+          "ancho_cm": 30,
+          "fuga": true,
+          "marcadas": 0,
+          "vacias": 5,
+          "salen": 2,
+          "muro": true,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "grave",
+          "sector": 3
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "50 metros",
+          "valor": "50",
+          "rotulo": "metros de grieta",
+          "cifra": "asentamiento-c09",
+          "fuente": "Prensa Libre",
+          "dura": 3
+        },
+        {
+          "dice": "30 viviendas",
+          "valor": "30",
+          "rotulo": "viviendas inhabitables",
+          "cifra": "asentamiento-c08",
+          "fuente": "Prensa Libre",
+          "dura": 1.8
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "deslave",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El 3 de octubre de 2023, por la mañana, la tierra se deslizó sobre casas del barrio. La Conred contó 3 viviendas con daño moderado y 7 personas afectadas.",
+      "titular": {
+        "kicker": "3 DE OCTUBRE DE 2023",
+        "texto": "La ladera se viene abajo"
+      },
+      "camara": [
+        {
+          "mira": "talud.sector-4",
+          "azimut": 30,
+          "elevacion": 22,
+          "dist_m": 90
+        },
+        {
+          "dice": "La Conred contó",
+          "al": "fin",
+          "mira": "talud.sector-4",
+          "azimut": 55,
+          "elevacion": 20,
+          "dist_m": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la tierra se deslizó",
+          "dur": 5,
+          "tipo": "deslavebarrio",
+          "pieza": "talud",
+          "desde": "ladera",
+          "hacia": "sector-4",
+          "alto_m": 12,
+          "ancho_m": 25,
+          "casas": 3,
+          "polvo": true,
+          "salen": 6,
+          "cuadrilla": 3,
+          "cuadrilla_desde": 6,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "impacto"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3 viviendas",
+          "valor": "3",
+          "rotulo": "viviendas con daño moderado",
+          "cifra": "asentamiento-c23",
+          "fuente": "Conred",
+          "dura": 2.0
+        },
+        {
+          "dice": "7 personas",
+          "valor": "7",
+          "rotulo": "personas afectadas",
+          "cifra": "asentamiento-c15",
+          "fuente": "Conred"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "bus",
+      "transicion": "corte",
+      "salto_hora": "En la madrugada",
+      "texto": "En la madrugada del 10 de febrero de 2025, un bus perdió el control en la Calzada La Paz. Golpeó a 2 vehículos y cayó al barranco, junto al puente y no desde él. Murieron 54 personas.",
+      "titular": {
+        "kicker": "10 DE FEBRERO DE 2025 · MADRUGADA",
+        "texto": "Un bus cae al barranco"
+      },
+      "camara": [
+        {
+          "mira": "borde.bus-baranda",
+          "azimut": 150,
+          "elevacion": 26,
+          "dist_m": 150
+        },
+        {
+          "dice": "Golpeó a 2 vehículos",
+          "mira": "borde.bus-baranda",
+          "azimut": 140,
+          "elevacion": 26,
+          "dist_m": 115
+        },
+        {
+          "dice": "junto al puente",
+          "mira": "borde.bus-final",
+          "azimut": 110,
+          "elevacion": 46,
+          "dist_m": 100
+        },
+        {
+          "dice": "Murieron",
+          "al": "fin",
+          "mira": "borde.bus-final",
+          "azimut": 100,
+          "elevacion": 82,
+          "dist_m": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un bus perdió",
+          "dur": 9,
+          "tipo": "caidabus",
+          "pieza": "borde",
+          "camino": "calzada",
+          "golpea": 2,
+          "baranda": true,
+          "queda": "boca_abajo",
+          "sumergido": 0.5,
+          "polvo": true,
+          "vel": 1,
+          "semilla": 1,
+          "sfx": "impacto",
+          "faro": true
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la Calzada La Paz",
+          "lugar": "borde.bus-baranda",
+          "texto": "La calzada",
+          "sub": "junto al puente",
+          "dura": 3.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2 vehículos",
+          "valor": "2",
+          "rotulo": "vehículos golpeados",
+          "cifra": "bus-c08",
+          "fuente": "La Hora",
+          "dura": 2.6
+        },
+        {
+          "dice": "54 personas",
+          "valor": "54",
+          "rotulo": "personas murieron",
+          "cifra": "bus-c01",
+          "fuente": "Inacif"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "morgue",
+      "transicion": "oscuro",
+      "texto": "Para llegar, los bomberos cruzaron a pie el asentamiento. Los vecinos ayudaron a subir los cuerpos y cedieron un salón para la morgue.",
+      "titular": {
+        "kicker": "ESA MISMA MAÑANA",
+        "texto": "El barrio abre su salón"
+      },
+      "camara": [
+        {
+          "mira": "morgue.vereda",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 52
+        },
+        {
+          "dice": "Los vecinos",
+          "mira": "morgue.vereda",
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 42
+        },
+        {
+          "dice": "cedieron un salón",
+          "al": "fin",
+          "mira": "morgue.puerta",
+          "azimut": 10,
+          "elevacion": 13,
+          "dist_m": 22
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "cedieron un salón",
+          "lugar": "morgue.puerta",
+          "texto": "El salón comunal",
+          "sub": "morgue provisional",
+          "alto": 6
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "barranco",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Todo lo que cae a ese barranco les cae a ellos. Y esa madrugada, fueron ellos los que abrieron la puerta.",
+      "final": "Todo lo que cae al barranco les cae a ellos.",
+      "camara": [
+        {
+          "mira": "barranco.ladera",
+          "azimut": 130,
+          "elevacion": 18,
+          "dist_m": 260
+        },
+        {
+          "dice": "Y esa madrugada",
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 140,
+          "elevacion": 14,
+          "dist_m": 60
+        },
+        {
+          "al": "fin",
+          "mira": "barranco.puente",
+          "azimut": 150,
+          "elevacion": 22,
+          "dist_m": 440
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barranco.ladera",
+          "sfx": "grave"
+        },
+        {
+          "dice": "fueron ellos",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barranco.sector-2"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "La idea visual es un lugar habitado visto de cerca: casas, gente y una viga a 3 m de un techo, con su sombra encima. `dia` (cielo, sol, cosas asentadas con su sombra) hace que se lea como un barrio donde vive gente y que la viga del puente pese sobre el techo; es el estilo del mundo que lleva la idea (barranco) y del deslave (pasó a las 7:30 de la mañana). El segundo mejor era `plano`, que dibuja «lo que hay debajo» en corte: lo descarté para el mundo principal porque vuelve las casas y la gente un diagrama técnico y pide además la pregunta de las capas; en `grieta` lo probé y la grieta salía como línea clara sobre suelo azul; en `dia` se lee como lo que es, una línea oscura en el relleno de tierra entre las casas (retoque del usuario), así que `grieta` también va en `dia`. `noche` no va como global (domina 5 de los últimos 6 videos): solo en `bus`, porque el accidente pasó de madrugada y el bus debe ser lo único en el acento. `morgue` va en `contorno`: es una reconstrucción de un momento sin fotos y de muertos; la tinta y los colores planos quitan el realismo y dicen que es un dibujo, con respeto.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "plano"
+    ],
+    "propuesta_por_mundo": {
+      "barranco": "dia",
+      "grieta": "dia",
+      "deslave": "dia",
+      "bus": "noche",
+      "morgue": "contorno"
+    },
+    "por_mundo": {
+      "barranco": "dia",
+      "grieta": "dia",
+      "deslave": "dia",
+      "bus": "noche",
+      "morgue": "contorno"
+    }
+  },
+  "idea_visual": "El barranco en corte: arriba el tablero de acero del puente Belice con su tráfico, debajo las casas apiñadas en la ladera con un techo a 3 m de las vigas y el río Las Vacas al fondo; todo lo que la historia cuenta le cae a ese barrio desde arriba.",
+  "protagonista": "barranco",
+  "mundos": {
+    "barranco": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 1958,
+      "tamano_m": 900,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "barranco",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "barranco",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 70,
+          "personas": 12,
+          "vehiculos": 0,
+          "sectores": 4,
+          "calzada": true,
+          "baranda": true,
+          "tiembla": true,
+          "encuadre": "corte",
+          "despejar": true,
+          "semilla": 1
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "barranco.tablero-este",
+            "barranco.tablero-oeste"
+          ],
+          "tipos": {
+            "carro": 6,
+            "bus": 1,
+            "camion": 2,
+            "moto": 2
+          },
+          "densidad": 14,
+          "vel_kmh": 40
+        },
+        {
+          "id": "camion-guia",
+          "tipo": "actor",
+          "objeto": "camion",
+          "camino": "barranco.tablero-oeste",
+          "claves": [
+            {
+              "t": 0,
+              "s": "30%",
+              "vel_kmh": 35
+            }
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Vida diaria de un asentamiento en la ladera de un barranco urbano, bajo un puente de vigas de acero por el que pasa el tráfico de la capital; el río corre al fondo.",
+        "quien": "vecinos del barrio (muñecos sin rostro) que caminan por las veredas, cargan y están en sus patios; arriba, conductores (los vehículos)",
+        "con_que": "el puente de vigas de acero, casas de block, madera y lámina apiñadas, el relleno de tierra y basura de la ladera, el río que sirve de drenaje; carros, buses y camiones arriba",
+        "se_mueve": "el tráfico en el tablero en los dos sentidos; la casa bajo la viga tiembla cuando pasa un camión; la gente camina y carga entre las casas; la cámara baja de la baranda a los techos y al río",
+        "sostiene": [
+          {
+            "que": "casas de lámina bajo las vigas, techo a unos 3 m",
+            "hecho": "visual_barranco-h01"
+          },
+          {
+            "que": "ladera de relleno de tierra y basura con el río al fondo",
+            "hecho": "visual_barranco-h08"
+          },
+          {
+            "que": "vida de día en la calle, casas de lámina",
+            "hecho": "visual_barranco-h05"
+          },
+          {
+            "que": "casas pequeñas con gente en patios",
+            "hecho": "visual_barranco-h10"
+          },
+          {
+            "que": "puente de acero de unos 240 m; apoyos genéricos",
+            "hecho": "visual_barranco-h12"
+          },
+          {
+            "que": "mezcla y cantidad de vehículos en el tablero, color del acero",
+            "generico": true
+          },
+          {
+            "que": "la casa bajo la viga que cruje cuando pasan camiones (ejemplo)",
+            "hecho": "visual_barranco-h03"
+          },
+          {
+            "que": "inaugurado en 1958",
+            "hecho": "puente-h01"
+          },
+          {
+            "que": "cantidad de casas, trazo de veredas y gradas, apoyos del puente",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "grieta": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2016,
+      "tamano_m": 800,
+      "estilo": "dia",
+      "protagonista": "ladera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 120,
+          "personas": 12,
+          "vehiculos": 0,
+          "sectores": 4,
+          "encuadre": "sector",
+          "calzada": false,
+          "baranda": false,
+          "tiembla": false,
+          "despejar": false,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "En el sector 3, una tubería de agua con fuga lava el relleno y se abre una grieta larga entre las casas; la Conred marca viviendas inhabitables y unas pocas familias salen, la mayoría se queda.",
+        "quien": "familias del sector 3 (unas salen con bultos, la mayoría sigue en sus casas y patios)",
+        "con_que": "la tubería bajo la ladera, la grieta en el suelo y en los muros, las casas marcadas",
+        "se_mueve": "el agua de la fuga, la grieta que corre como una línea oscura por el relleno entre las casas y parte un muro, algunas casas vacías y dos figuras que salen con bultos; sin casas marcadas que se puedan contar",
+        "sostiene": [
+          {
+            "que": "ladera de tierra y basura con el río al fondo",
+            "hecho": "visual-grieta-h01"
+          },
+          {
+            "que": "casas de block, madera y lámina apiñadas",
+            "hecho": "visual-grieta-h02"
+          },
+          {
+            "que": "fuga de tubería y grieta de unos 50 m en el sector 3; 30 inhabitables",
+            "hecho": "visual-grieta-h03"
+          },
+          {
+            "que": "pocas casas vacías y pocos salen con bultos; la mayoría se queda",
+            "hecho": "visual-grieta-h04"
+          },
+          {
+            "que": "luz de día genérica, septiembre de 2016",
+            "hecho": "visual-grieta-h09"
+          },
+          {
+            "que": "el trazo de la grieta entre las casas y qué casas son",
+            "generico": true
+          }
+        ]
+      },
+      "hora": "dia"
+    },
+    "deslave": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2023,
+      "tamano_m": 800,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "talud",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "talud",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "casas": 50,
+          "personas": 8,
+          "vehiculos": 4,
+          "encuadre": "talud",
+          "calzada": false,
+          "semilla": 7
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una mañana, una parte del talud de la ladera se desliza con tierra y escombro sobre unas casas; la gente sale a ver y luego llegan cuadrillas a quitar escombro y estabilizar.",
+        "quien": "vecinos que salen de sus casas y miran; cuadrilla municipal con palas",
+        "con_que": "tierra, escombro y polvo; herramientas de mano genéricas de la cuadrilla municipal",
+        "se_mueve": "el talud que se desprende y baja, el polvo, la gente que sale; después, palas que descombran",
+        "sostiene": [
+          {
+            "que": "de día, mañana del 3 de octubre de 2023, bajo el puente",
+            "hecho": "visual-deslave-h01"
+          },
+          {
+            "que": "un talud que baja con tierra sobre casas (forma ilustrativa)",
+            "hecho": "visual-deslave-h04"
+          },
+          {
+            "que": "material sobre casas de la parte baja, sin heridos",
+            "hecho": "visual-deslave-h05"
+          },
+          {
+            "que": "3 casas con daño moderado y 7 personas (Conred)",
+            "hecho": "visual-deslave-c01"
+          },
+          {
+            "que": "cuadrilla municipal descombrando con herramientas genéricas",
+            "hecho": "visual-deslave-h07"
+          },
+          {
+            "que": "tamaño del deslave, color de la tierra, aspecto de las casas",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "bus": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2025,
+      "tamano_m": 800,
+      "estilo": "noche",
+      "protagonista": "borde",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "borde",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "casas": 60,
+          "personas": 0,
+          "vehiculos": 3,
+          "calzada": true,
+          "baranda": true,
+          "encuadre": "calzada",
+          "semilla": 11
+        }
+      ],
+      "escena": {
+        "que_pasa": "De madrugada, un bus extraurbano baja por la calzada que corre por el borde del barranco, pierde el control, golpea a dos vehículos, atraviesa la baranda y cae ladera abajo hasta el río, junto al puente y no desde él.",
+        "quien": "nadie",
+        "con_que": "bus extraurbano, dos vehículos, la baranda metálica, la calzada con faroles, el puente al fondo",
+        "se_mueve": "el bus que baja y se va de lado, los dos vehículos golpeados, la baranda que cede, el bus que rueda por la ladera y queda en el río",
+        "sostiene": [
+          {
+            "que": "el bus cae junto al puente, no desde él, por la Calzada La Paz; golpea dos vehículos",
+            "hecho": "bus-h05"
+          },
+          {
+            "que": "baranda atravesada; el bus queda boca abajo, medio sumergido",
+            "hecho": "visual-bus-h05"
+          },
+          {
+            "que": "el bus termina en el río bajo el puente",
+            "hecho": "visual-bus-h04"
+          },
+          {
+            "que": "ambiente oscuro de madrugada",
+            "hecho": "visual-bus-h06"
+          },
+          {
+            "que": "bus genérico, sin empresa ni rótulo",
+            "hecho": "visual-bus-h01"
+          },
+          {
+            "que": "lado del barranco, trazo de la caída, baranda y vehículos golpeados",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "morgue": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 210,
+      "tamano_m": 500,
+      "estilo": "contorno",
+      "protagonista": "morgue",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "morgue",
+          "tipo": "salonmorgue",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "bomberos": 4,
+          "vecinos": 8,
+          "camillas": 3,
+          "bajan_s": 0.3,
+          "suben_s": 3.0,
+          "puerta_s": 4.5,
+          "semilla": 1
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "morgue.explanada",
+          "rumbo": 90,
+          "pose": "hablar"
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "morgue.explanada",
+          "rumbo": 270,
+          "pose": "hablar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "Tras la caída, los bomberos cruzan a pie el asentamiento para llegar al río; los vecinos ayudan a subir los cuerpos por la ladera hasta un salón comunal que ceden como morgue provisional.",
+        "quien": "bomberos y vecinos del asentamiento (muñecos sin rostro)",
+        "con_que": "camillas cubiertas, la vereda entre las casas, el salón comunal con la puerta abierta",
+        "se_mueve": "bomberos que bajan por la vereda; vecinos y bomberos que suben camillas; la puerta del salón que se abre",
+        "sostiene": [
+          {
+            "que": "un salón comunal como morgue temporal, puerta abierta (galera genérica)",
+            "hecho": "visual-morgue-h01"
+          },
+          {
+            "que": "bomberos que cruzan a pie el asentamiento",
+            "hecho": "visual-morgue-h02"
+          },
+          {
+            "que": "camillas cubiertas que suben con ayuda de vecinos (solo bultos)",
+            "hecho": "visual-morgue-h03"
+          },
+          {
+            "que": "veredas angostas entre casas",
+            "hecho": "visual-morgue-h05"
+          },
+          {
+            "que": "tamaño y material del salón, cuántos bomberos, vecinos y camillas",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g3",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Arriba pasan los carros de la capital de Guatemala; abajo vive un barrio. Es el puente Belice, inaugurado en 1958. En 2017 lo cruzaban unos 70,000 vehículos al día. Debajo, en la ladera del barranco del río Las Vacas, está el asentamiento Jesús de la Buena Esperanza. En 2017 se contaban 350 casas. Las vigas de acero pasaban a 3 metros de un techo de lámina; cuando cruzaban los carros, el piso temblaba. Desde 2003, la Conred recomendó buscarle al barrio un lugar más seguro; en 2016 lo volvió a pedir. ¿Qué más le podía caer encima? En septiembre de 2016, una fuga de tubería abrió una grieta de 50 metros en el sector 3. La Conred declaró inhabitables 30 viviendas, pero la mayoría de las familias no salió. El 3 de octubre de 2023, por la mañana, la tierra se deslizó sobre casas del barrio. La Conred contó 3 viviendas con daño moderado y 7 personas afectadas. En la madrugada del 10 de febrero de 2025, un bus perdió el control en la Calzada La Paz. Golpeó a 2 vehículos y cayó al barranco, junto al puente y no desde él. Murieron 54 personas. Para llegar, los bomberos cruzaron a pie el asentamiento. Los vecinos ayudaron a subir los cuerpos y cedieron un salón para la morgue. Todo lo que cae a ese barranco les cae a ellos. Y esa madrugada, fueron ellos los que abrieron la puerta.",
+  "promesa": {
+    "forma": "pregunta",
+    "texto": "¿Qué más le podía caer encima?",
+    "en": 5,
+    "pago": 8,
+    "pregunta": "¿Qué más le podía caer encima?"
+  },
+  "no_afirmar": [
+    "La altura de la caída del bus (20 m, 115 pies o 50 m: en disputa, bus-h26); el dibujo no es a escala y no lleva metros",
+    "El lado del barranco donde quedó el bus (no consta)",
+    "La población: 450 familias (CIV) y 700 familias / 5,000 personas (Alboan) no entran; solo las 350 casas de 2017",
+    "El estado actual del barrio y de sus familias (no hay fuente posterior a 2017 sobre ellas; el talud de 2023 tampoco)",
+    "Si se hizo o no el traslado a la antigua Academia de la PNC",
+    "El origen y el año de formación del asentamiento",
+    "La hora exacta de la caída (4:17 o 4:19) y el lugar de salida del bus (en disputa); la causa (testimonios y opiniones)",
+    "Los muertos provisionales del día (51, 56): solo 54 (Inacif)",
+    "El estado del bus y sus papeles (DGT en disputa)",
+    "Los 5 viviendas afectadas de 2023 (puente-h17) frente a las 3 con daño moderado de Conred: se usa la Conred",
+    "Que el puente esté por fallar (estudio UMG en disputa); la relación de Belice II con el asentamiento",
+    "Una declaratoria formal de «alto riesgo» (sin documento de Conred)",
+    "Cantidad de casas, de gente y de vehículos dibujados: ilustran, no cuentan",
+    "El trazado real del barranco y del río: es un esquema, sin nombres reales en sus lugares",
+    "La hora exacta del deslave (7:30, del reporte de la Conred) no se dice ni se lee: no tiene cifra",
+    "Número, lugar y tamaño de pilas y estribos; color actual de las vigas; trazo real de calles y gradas del barrio",
+    "Que el puente esté a punto de fallar o su estado actual",
+    "Cómo era el salón comunal; cuántos bomberos, vecinos o camillas: ilustran"
+  ],
+  "hechos_voz": [
+    "puente-h26",
+    "asentamiento-h02",
+    "asentamiento-h03",
+    "asentamiento-h04",
+    "asentamiento-h05",
+    "asentamiento-h15",
+    "asentamiento-h16",
+    "bus-h01",
+    "bus-h05",
+    "puente-h21",
+    "bus-h07",
+    "bus-h08",
+    "bus-h25",
+    "asentamiento-h08",
+    "puente-h10"
+  ],
+  "palabra_clave": "Puente Belice",
+  "caption": {
+    "tiktok": "Puente Belice, zona 6 de Guatemala: arriba el tráfico, abajo el asentamiento Jesús de la Buena Esperanza. Inaugurado en 1958, en 2017 lo cruzaban unos 70,000 vehículos al día y en la ladera se contaban 350 casas. La Conred recomendó mudar el barrio desde 2003; en 2016, una grieta de 50 m dejó 30 viviendas inhabitables. El 3 de octubre de 2023, un deslizamiento: 3 viviendas con daño moderado y 7 personas afectadas. El 10 de febrero de 2025 un bus cayó al barranco desde la Calzada La Paz: 54 muertos. Los vecinos cedieron su salón para la morgue.\n\nFuentes: Prensa Libre, La Hora, Conred, Inacif.\n\n#Guatemala #PuenteBelice #Zona6",
+    "instagram": "Arriba pasan los carros; abajo vive un barrio.\n\nEl puente Belice, en la zona 6 de la capital, se inauguró en 1958. En 2017 lo cruzaban unos 70,000 vehículos al día. Debajo, en la ladera del barranco del río Las Vacas, el asentamiento Jesús de la Buena Esperanza tenía 350 casas, y las vigas pasaban a 3 metros de un techo de lámina.\n\nLa Conred recomendó mudar el barrio desde 2003. En septiembre de 2016, la fuga de una tubería abrió una grieta de 50 metros en el sector 3: 30 viviendas inhabitables, y la mayoría de las familias se quedó. El 3 de octubre de 2023, un deslizamiento dejó 3 viviendas con daño moderado y 7 personas afectadas (Conred).\n\nEl 10 de febrero de 2025, de madrugada, un bus perdió el control en la Calzada La Paz, golpeó a 2 vehículos y cayó al barranco junto al puente: 54 personas murieron (Inacif). Los bomberos cruzaron el asentamiento a pie y los vecinos cedieron un salón para la morgue.\n\nEl barranco, las casas y el bus del video son un esquema, no un plano del lugar.\n\nFuentes: Prensa Libre, La Hora, Conred, Inacif.\n\n#Guatemala #PuenteBelice #Zona6 #CiudadDeGuatemala",
+    "facebook": "Debajo del puente Belice, en la zona 6, vive el asentamiento Jesús de la Buena Esperanza. En 2017 había 350 casas en la ladera del barranco del río Las Vacas, y unos 70,000 vehículos al día cruzaban por encima.\n\nLa Conred recomendó mudar el barrio desde 2003. En 2016, una grieta de 50 metros dejó 30 viviendas inhabitables; en 2023, un deslizamiento dañó 3 viviendas y afectó a 7 personas. Y el 10 de febrero de 2025, un bus cayó al barranco desde la Calzada La Paz: murieron 54 personas. Los vecinos cedieron su salón para la morgue.\n\nFuentes: Prensa Libre, La Hora, Conred, Inacif.\n\n#Guatemala #PuenteBelice",
+    "shorts": "Puente Belice: arriba el tráfico, abajo un barrio de Guatemala\n\nEn 2017, 350 casas en la ladera y unos 70,000 vehículos al día encima. Una grieta en 2016, un deslizamiento en 2023 y, el 10 de febrero de 2025, un bus que cayó al barranco desde la Calzada La Paz: 54 muertos.\n\nFuentes: Prensa Libre, La Hora, Conred, Inacif.\n\n#Shorts #Guatemala #PuenteBelice"
+  },
+  "pie": "Ilustración: esquema genérico, no un plano del lugar · Datos: Prensa Libre, La Hora, Conred, Inacif",
+  "id": "video3d-debajo-del-puente-belice",
+  "slug": "debajo-del-puente-belice",
+  "tema": "Debajo del Puente Belice: el asentamiento Jesús de la Buena Esperanza, en el barranco bajo el puente de la zona 6, y lo que le cae encima",
+  "fecha": "2026-11-29",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 99.8,
+  "creditos_voz": 1476
+}

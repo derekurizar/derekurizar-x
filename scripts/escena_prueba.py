@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Banco de pruebas de las escenas propias de /historia que se dibujan con archivos reales (vias, …).
+"""Banco de pruebas de las escenas propias de /historia que se dibujan con archivos reales (vias, …), y de la escena
+`foto` y el gancho con foto (video/noticia.html; m235: sin /noticias se habían quedado sin prueba automática).
 
 Toma un caso de sesiones/_fixture_escenas/<tipo>.json (una escena de guion con su voz), le pasa el gate del tipo,
 la arma con su constructor REAL de scripts/historia.py sobre una voz falsa (0.32 s por palabra, una pausa en cada
@@ -47,7 +48,32 @@ TIPOS = {
     "bandos": {"gate": lambda g: H.revisar_bandos(g), "constructor": H.t_bandos,
                "entradas": lambda S: [(p["start"], p["nombre"]) for p in S["B"]["personas"]] + ([(S["B"]["umbral"]["start"], "umbral")] if S["B"]["umbral"] else []),
                "caja": (85, 380, 791, 900)},
+    # m235 (2026-11-15): la escena foto y el gancho con foto (video/noticia.html, motor propio). La foto lleva su empuje
+    # lento (Ken Burns): A1 no se mide (caja None). Un caso de foto.json con "tipo": "gancho" usa la entrada gancho.
+    "foto": {"gate": lambda g: gate_foto(g), "constructor": H.t_foto,
+             "entradas": lambda S: [(S["T"]["tit"], "titular")] + ([(S["N"]["cifra"]["start"], "cifra")] if S["N"].get("cifra") else [])
+                                   + ([(S["N"]["fuente"]["start"], "fuente")] if S["N"].get("fuente") else []), "caja": None},
+    "gancho": {"gate": lambda g: gate_foto(g), "constructor": H.t_gancho, "solo_caso": "foto",
+               "entradas": lambda S: [(0.0, "titular")], "caja": None,
+               "escena": lambda esc, F: {"visual": {"tipo": "foto", "foto": F["fotos"][esc["foto"]]["archivo"],
+                                                    "credito": F["fotos"][esc["foto"]]["credito"], "etiqueta": ""},
+                                         "cinetico": {"pantalla": esc.get("pantalla") or "", "linea": esc.get("linea") or ""}}},
 }
+
+
+def gate_foto(g):
+    """Lo mínimo de H7 y los topes de voz para la escena foto o el gancho con foto: una foto del caso, la voz en su
+    rango y el titular (o la línea del gancho) corto. El gate completo vive en `historia.py guion --check`."""
+    f = []
+    for esc in g.get("escenas") or []:
+        if not (H.fotos_h().get(esc.get("foto")) or {}).get("archivo"):
+            f.append("H7 la escena %s va sin foto del caso («%s»)" % (esc.get("tipo"), esc.get("foto")))
+        lo, hi = H.CARACTERES["foto"]
+        if not lo <= len(esc.get("texto") or "") <= hi:
+            f.append("voz de %d caracteres (rango %d–%d)" % (len(esc.get("texto") or ""), lo, hi))
+        if len((esc.get("titular") or esc.get("linea") or "").split()) > 9:
+            f.append("titular de más de 9 palabras")
+    return f
 
 
 def leer_casos(tipo):
@@ -66,20 +92,23 @@ def voz_falsa(texto):
     return pal
 
 
-def armar(tipo, escena, paleta):
+def armar(tipo, escena, paleta, F=None):
     pal = voz_falsa(escena["texto"])
     fin = pal[-1]["end"]
     dur = round(fin + COLA_S, 3)
     S = {"n": 1, "tipo": tipo, "tuit": None, "plantilla": None, "enlace": None, "icono": None, "dur": dur, "fin_voz": fin,
          "palabras": pal, "acto": escena.get("acto", 1), "transicion": None, "quieta": True}
     g = {"escenas": [escena]}
-    ev, sfx = TIPOS[tipo]["constructor"](S, {"voz": escena["texto"]}, pal, pal, fin, dur, g)
+    e = dict({"voz": escena["texto"]}, **(TIPOS[tipo]["escena"](escena, F) if TIPOS[tipo].get("escena") else {}))
+    ev, sfx = TIPOS[tipo]["constructor"](S, e, pal, pal, fin, dur, g)
     S["eventos"] = [{"t": round(t, 3), "tipo": k} for t, k in ev]
     S["sfx"] = []
     return {"version": 2, "colores": VD.colores(paleta), "contexto_superior": "Escenas · prueba", "redes": [], "escenas": [S]}, S
 
 
 def probar(tipo, nombre, escena, paleta, salida=None, F=None):
+    if escena.get("tipo") in TIPOS and TIPOS[escena["tipo"]].get("solo_caso") == tipo:
+        tipo = escena["tipo"]   # m235: el gancho con foto vive en foto.json
     T = TIPOS[tipo]
     F = F or {}
     # lo que el constructor y el gate leen de la sesión: las fotos verificadas y, si hace falta, el encuadre
@@ -102,7 +131,7 @@ def probar(tipo, nombre, escena, paleta, salida=None, F=None):
     for rec in list((F.get("fotos") or {}).values()) + list((F.get("paginas") or {}).values()):   # las fotos del caso, donde la grabadora las sirve (TRABAJO/fotos/)
         os.makedirs(os.path.join(sal, "fotos"), exist_ok=True)
         shutil.copyfile(os.path.join(FIXTURES, rec["archivo"]), os.path.join(sal, rec["archivo"]))
-    todo, S = armar(tipo, escena, paleta)
+    todo, S = armar(tipo, escena, paleta, F)
     json.dump(todo, open(os.path.join(sal, "escenas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     clip = os.path.join(sal, "clips", "e1.mp4")
     err = AN.grabar(sal, "9:16")
@@ -127,7 +156,7 @@ def probar(tipo, nombre, escena, paleta, salida=None, F=None):
         fallas.append("el formato 4:5 no grabó: %s" % err)
     # A1: entre una entrada y la siguiente, pasado ASENTAR_S, el lienzo no se mueve
     entradas = T["entradas"](S)
-    vals = VD.movimiento_de(clip, VD.QUIETUD_FPS, recorte=T["caja"])
+    vals = VD.movimiento_de(clip, VD.QUIETUD_FPS, recorte=T["caja"]) if T["caja"] else []
     for k, (t0, que) in enumerate(entradas):
         a, b = t0 + AN.ASENTAR_S, (entradas[k + 1][0] if k + 1 < len(entradas) else S["dur"]) - 0.4
         mov = [(j / VD.QUIETUD_FPS, v) for j, v in enumerate(vals) if a <= j / VD.QUIETUD_FPS <= b and v >= AN.ADORNO_UMBRAL]
@@ -154,7 +183,7 @@ def main():
     ap.add_argument("--todas", action="store_true", help="todos los tipos y casos")
     ap.add_argument("--lista", action="store_true", help="los tipos y sus casos")
     a = ap.parse_args()
-    tipos = list(TIPOS) if (a.todas or a.lista) else [a.tipo] if a.tipo else []
+    tipos = [t for t in TIPOS if not TIPOS[t].get("solo_caso")] if (a.todas or a.lista) else [a.tipo] if a.tipo else []
     if not tipos or any(t not in TIPOS for t in tipos):
         ap.print_usage(sys.stderr)
         return 2

@@ -1,0 +1,100 @@
+{
+ "tipo": "saturar",
+ "clase": "evento",
+ "cuando": "lluvia sobre la cima de un taludcorte: el agua entra, su nivel sube dentro del cerro, la cara se moja y brotan hilos de agua",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "taludcorte"
+   ],
+   "requerido": true,
+   "descripcion": "el taludcorte sobre el que llueve (dale lluvia: 0 a la pieza para que llueva solo con el evento; su `nivel` es de dónde sube el agua). Cámara: mira = «<pieza>.cara», azimut = rumbo + 90 ± 35 para ver la cara y el corte lateral, elevación 12–25°, dist_m 300–450; de cerca a los hilos: mira «<pieza>.pie», dist_m 120–200"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto llueve: rayas, salpicaduras y gotas que entran por el corte (ilustrativo, no una medida de lluvia)"
+  },
+  "nivel_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.85,
+   "descripcion": "hasta dónde sube el agua subterránea (0 = al pie, 1 = cerca de la cresta; parte del `nivel` de la pieza): la cara queda mojada por debajo y los hilos brotan de donde la corta. Ilustrativo, sin medida"
+  },
+  "brota": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "hilos de agua que salen por la cara desde la línea del nivel nuevo y bajan por las bermas hasta el pie; false: solo se moja"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "al escampar, el nivel alto, la humedad y los hilos se quedan; false: vuelven al estado de la pieza en ≈ 2 s"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de la lluvia, las gotas y dónde brotan los hilos (la pared y el nivel inicial son los de la pieza)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "taludcorte"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "lluvia en rayas sobre el bloque, más tupida en la cima, con salpicaduras en la meseta y las bermas",
+  "en el corte lateral, un frente mojado con dedos que baja desde la superficie y gotas que entran",
+  "el agua subterránea que sube dentro del cerro, con su tinte y una línea viva que la marca",
+  "bermas y revestimiento que se oscurecen de humedad; la cara mojada bajo la línea, con chorreaduras",
+  "hilos de agua que brotan por la cara desde la línea del nivel nuevo y bajan por las bermas hasta el pie",
+  "el cerro que se queda mojado al escampar"
+ ],
+ "animado": "la lluvia cae y salpica (función de t); el frente mojado baja por el corte lateral, el nivel sube de la pieza a nivel_final, las bermas y la cara se oscurecen y, cuando el nivel corta la cara, los hilos brotan y corren hasta el pie; con queda, todo se queda al escampar",
+ "gente": false,
+ "distancia_m": [
+  120,
+  600
+ ],
+ "caja_m": [
+  230,
+  240,
+  85
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "saturar",
+  "pieza": "talud",
+  "lluvia": 0.8,
+  "nivel_final": 0.85,
+  "brota": true,
+  "queda": true,
+  "semilla": 1
+ }
+}

@@ -87,7 +87,7 @@ Los otros remates, a veces:
 | forma | Qué hace | Ejemplo (cárceles) |
 |---|---|---|
 | `legado` | **solo `/historia`, y ahí es lo normal**: lo que la gente hace hoy con lo que la historia dejó; `consecuencia {quien, verbo en presente}`, sin `mecanismo` | «Hoy, sus hijos y sus nietos siguen tomando Incaparina.» · «Y los niños la siguen abriendo.» |
-| `pendiente` | deja lo que no se sabe o lo que sigue sin resolver (del hilo, nunca inventado) | «Y nadie sabe cuántos metros mide un espacio.» |
+| `pendiente` | deja lo que sigue sin resolver en el mundo (un juicio, una obra, un plazo verificados), nunca un hueco de la investigación (H37) | «Y el juicio sigue sin fecha.» |
 | `quien_decide` | dice en quién está la decisión, con lo que el hilo afirma | «Los Q226 millones son para remozar, no para abrir espacios.» |
 
 **Retirados** (2026-10-24, son datos y no remates): `bucle` (volver a la cifra del gancho), `cuenta` y `escala`. Su

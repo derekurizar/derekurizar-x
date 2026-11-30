@@ -1,0 +1,1868 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 55.6333,
+  "protagonista": "pueblo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL PUEBLO DE 100 · DOS",
+        "texto": "De cada 100 hogares de Guatemala, 54 cocinan con leña",
+        "hasta": 5.8
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "54",
+        "rotulo": "de cada 100 hogares cocinan con leña",
+        "t": 9.6,
+        "hasta": 13.1
+      },
+      {
+        "valor": "44",
+        "rotulo": "de cada 100 hogares cocinan con gas propano",
+        "t": 18.5,
+        "hasta": 21.8333
+      },
+      {
+        "valor": "1",
+        "rotulo": "de cada 100 con electricidad",
+        "t": 23.5,
+        "hasta": 26.3
+      },
+      {
+        "valor": "1",
+        "rotulo": "de cada 100 con lo demás",
+        "t": 26.9333,
+        "hasta": 29.6333
+      },
+      {
+        "valor": "84",
+        "rotulo": "hogares del campo: leña y carbón",
+        "fuente": "CEPAL, con datos del Censo 2018",
+        "t": 29.7,
+        "hasta": 33.7667
+      },
+      {
+        "valor": "33",
+        "rotulo": "de cada 100 hogares de la ciudad: leña y carbón",
+        "fuente": "CEPAL, con datos del Censo 2018",
+        "t": 34.6667,
+        "hasta": 39.3333
+      },
+      {
+        "valor": "15",
+        "rotulo": "campo: gas o electricidad",
+        "fuente": "CEPAL, con datos del Censo 2018",
+        "t": 39.6667,
+        "hasta": 41.8667
+      },
+      {
+        "valor": "66",
+        "rotulo": "ciudad: gas o electricidad",
+        "fuente": "CEPAL, con datos del Censo 2018",
+        "t": 42.0667,
+        "hasta": 45.3667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Si",
+        "start": 0.0,
+        "end": 0.158
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.19,
+        "end": 0.655
+      },
+      {
+        "text": "fuera",
+        "start": 0.728,
+        "end": 0.95
+      },
+      {
+        "text": "un",
+        "start": 0.992,
+        "end": 1.035
+      },
+      {
+        "text": "pueblo",
+        "start": 1.097,
+        "end": 1.394
+      },
+      {
+        "text": "de",
+        "start": 1.435,
+        "end": 1.509
+      },
+      {
+        "text": "cien",
+        "start": 1.552,
+        "end": 1.784
+      },
+      {
+        "text": "casas,",
+        "start": 1.847,
+        "end": 2.354
+      },
+      {
+        "text": "más",
+        "start": 2.491,
+        "end": 2.66
+      },
+      {
+        "text": "de",
+        "start": 2.692,
+        "end": 2.734
+      },
+      {
+        "text": "la",
+        "start": 2.775,
+        "end": 2.828
+      },
+      {
+        "text": "mitad",
+        "start": 2.871,
+        "end": 3.198
+      },
+      {
+        "text": "cocinaría",
+        "start": 3.261,
+        "end": 3.81
+      },
+      {
+        "text": "con",
+        "start": 3.853,
+        "end": 3.979
+      },
+      {
+        "text": "leña.",
+        "start": 4.021,
+        "end": 4.506
+      },
+      {
+        "text": "Cada",
+        "start": 4.999,
+        "end": 5.284
+      },
+      {
+        "text": "casa",
+        "start": 5.337,
+        "end": 5.653
+      },
+      {
+        "text": "a",
+        "start": 5.685,
+        "end": 5.706
+      },
+      {
+        "text": "su",
+        "start": 5.759,
+        "end": 5.875
+      },
+      {
+        "text": "calle,",
+        "start": 5.928,
+        "end": 6.402
+      },
+      {
+        "text": "según",
+        "start": 6.477,
+        "end": 6.909
+      },
+      {
+        "text": "con",
+        "start": 6.994,
+        "end": 7.152
+      },
+      {
+        "text": "qué",
+        "start": 7.258,
+        "end": 7.374
+      },
+      {
+        "text": "cocina.",
+        "start": 7.437,
+        "end": 8.08
+      },
+      {
+        "text": "Leña:",
+        "start": 8.629,
+        "end": 9.189
+      },
+      {
+        "text": "el",
+        "start": 9.653,
+        "end": 9.801
+      },
+      {
+        "text": "54.4 %",
+        "start": 9.843,
+        "end": 12.007
+      },
+      {
+        "text": "de",
+        "start": 12.059,
+        "end": 12.112
+      },
+      {
+        "text": "los",
+        "start": 12.155,
+        "end": 12.271
+      },
+      {
+        "text": "hogares.",
+        "start": 12.324,
+        "end": 12.894
+      },
+      {
+        "text": "En",
+        "start": 13.301,
+        "end": 13.427
+      },
+      {
+        "text": "invierno,",
+        "start": 13.48,
+        "end": 13.945
+      },
+      {
+        "text": "el",
+        "start": 13.997,
+        "end": 14.114
+      },
+      {
+        "text": "humo",
+        "start": 14.187,
+        "end": 14.366
+      },
+      {
+        "text": "del",
+        "start": 14.409,
+        "end": 14.525
+      },
+      {
+        "text": "fogón",
+        "start": 14.588,
+        "end": 14.936
+      },
+      {
+        "text": "se",
+        "start": 15.0,
+        "end": 15.074
+      },
+      {
+        "text": "encierra",
+        "start": 15.095,
+        "end": 15.634
+      },
+      {
+        "text": "en",
+        "start": 15.665,
+        "end": 15.707
+      },
+      {
+        "text": "la",
+        "start": 15.76,
+        "end": 15.824
+      },
+      {
+        "text": "casa.",
+        "start": 15.876,
+        "end": 16.404
+      },
+      {
+        "text": "Gas",
+        "start": 17.051,
+        "end": 17.314
+      },
+      {
+        "text": "propano:",
+        "start": 17.378,
+        "end": 18.053
+      },
+      {
+        "text": "el",
+        "start": 18.602,
+        "end": 18.718
+      },
+      {
+        "text": "43.7 %,",
+        "start": 18.761,
+        "end": 20.671
+      },
+      {
+        "text": "con",
+        "start": 20.702,
+        "end": 20.819
+      },
+      {
+        "text": "su",
+        "start": 20.871,
+        "end": 20.977
+      },
+      {
+        "text": "cilindro.",
+        "start": 21.019,
+        "end": 21.662
+      },
+      {
+        "text": "Electricidad,",
+        "start": 22.008,
+        "end": 23.0
+      },
+      {
+        "text": "apenas",
+        "start": 23.137,
+        "end": 23.538
+      },
+      {
+        "text": "el",
+        "start": 23.622,
+        "end": 23.675
+      },
+      {
+        "text": "1.1 %;",
+        "start": 23.76,
+        "end": 25.532
+      },
+      {
+        "text": "y",
+        "start": 25.881,
+        "end": 25.944
+      },
+      {
+        "text": "todo",
+        "start": 26.061,
+        "end": 26.324
+      },
+      {
+        "text": "lo",
+        "start": 26.388,
+        "end": 26.451
+      },
+      {
+        "text": "demás,",
+        "start": 26.493,
+        "end": 26.894
+      },
+      {
+        "text": "el",
+        "start": 26.936,
+        "end": 27.095
+      },
+      {
+        "text": "0.8 %.",
+        "start": 27.179,
+        "end": 29.036
+      },
+      {
+        "text": "Pero",
+        "start": 29.532,
+        "end": 29.732
+      },
+      {
+        "text": "en",
+        "start": 29.754,
+        "end": 29.795
+      },
+      {
+        "text": "el",
+        "start": 29.837,
+        "end": 29.901
+      },
+      {
+        "text": "campo,",
+        "start": 29.954,
+        "end": 30.355
+      },
+      {
+        "text": "el",
+        "start": 30.407,
+        "end": 30.482
+      },
+      {
+        "text": "84 %",
+        "start": 30.535,
+        "end": 31.833
+      },
+      {
+        "text": "cocina",
+        "start": 31.916,
+        "end": 32.244
+      },
+      {
+        "text": "con",
+        "start": 32.296,
+        "end": 32.424
+      },
+      {
+        "text": "leña",
+        "start": 32.497,
+        "end": 32.814
+      },
+      {
+        "text": "y",
+        "start": 32.856,
+        "end": 32.888
+      },
+      {
+        "text": "carbón.",
+        "start": 32.941,
+        "end": 33.553
+      },
+      {
+        "text": "En",
+        "start": 33.968,
+        "end": 34.084
+      },
+      {
+        "text": "la",
+        "start": 34.126,
+        "end": 34.179
+      },
+      {
+        "text": "ciudad,",
+        "start": 34.21,
+        "end": 34.686
+      },
+      {
+        "text": "el",
+        "start": 34.739,
+        "end": 34.876
+      },
+      {
+        "text": "32.7 %.",
+        "start": 34.929,
+        "end": 37.07
+      },
+      {
+        "text": "Con",
+        "start": 37.472,
+        "end": 37.63
+      },
+      {
+        "text": "gas",
+        "start": 37.704,
+        "end": 37.958
+      },
+      {
+        "text": "y",
+        "start": 38.031,
+        "end": 38.063
+      },
+      {
+        "text": "electricidad,",
+        "start": 38.095,
+        "end": 38.918
+      },
+      {
+        "text": "al",
+        "start": 38.97,
+        "end": 39.108
+      },
+      {
+        "text": "revés:",
+        "start": 39.181,
+        "end": 39.741
+      },
+      {
+        "text": "15.4 %",
+        "start": 39.931,
+        "end": 41.314
+      },
+      {
+        "text": "en",
+        "start": 41.346,
+        "end": 41.399
+      },
+      {
+        "text": "el",
+        "start": 41.44,
+        "end": 41.504
+      },
+      {
+        "text": "campo",
+        "start": 41.557,
+        "end": 41.958
+      },
+      {
+        "text": "y",
+        "start": 42.179,
+        "end": 42.253
+      },
+      {
+        "text": "66.4 %",
+        "start": 42.317,
+        "end": 44.311
+      },
+      {
+        "text": "en",
+        "start": 44.353,
+        "end": 44.406
+      },
+      {
+        "text": "la",
+        "start": 44.449,
+        "end": 44.512
+      },
+      {
+        "text": "ciudad.",
+        "start": 44.554,
+        "end": 45.145
+      },
+      {
+        "text": "En",
+        "start": 45.568,
+        "end": 45.673
+      },
+      {
+        "text": "la",
+        "start": 45.715,
+        "end": 45.768
+      },
+      {
+        "text": "ciudad",
+        "start": 45.799,
+        "end": 46.243
+      },
+      {
+        "text": "manda",
+        "start": 46.349,
+        "end": 46.707
+      },
+      {
+        "text": "el",
+        "start": 46.729,
+        "end": 46.791
+      },
+      {
+        "text": "gas;",
+        "start": 46.866,
+        "end": 47.329
+      },
+      {
+        "text": "en",
+        "start": 47.489,
+        "end": 47.594
+      },
+      {
+        "text": "el",
+        "start": 47.647,
+        "end": 47.709
+      },
+      {
+        "text": "campo,",
+        "start": 47.784,
+        "end": 48.217
+      },
+      {
+        "text": "el",
+        "start": 48.269,
+        "end": 48.354
+      },
+      {
+        "text": "fogón.",
+        "start": 48.417,
+        "end": 48.945
+      },
+      {
+        "text": "Guatemala",
+        "start": 49.494,
+        "end": 50.063
+      },
+      {
+        "text": "todavía",
+        "start": 50.138,
+        "end": 50.591
+      },
+      {
+        "text": "cocina,",
+        "start": 50.644,
+        "end": 51.14
+      },
+      {
+        "text": "sobre",
+        "start": 51.182,
+        "end": 51.478
+      },
+      {
+        "text": "todo,",
+        "start": 51.52,
+        "end": 51.816
+      },
+      {
+        "text": "con",
+        "start": 51.848,
+        "end": 51.984
+      },
+      {
+        "text": "leña.",
+        "start": 52.048,
+        "end": 52.829
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        16.7333,
+        33.7667
+      ]
+    },
+    "seguir": {
+      "t": 27.8,
+      "dur": 3.0
+    },
+    "pie": "INE, Censo 2018 · CEPAL, con datos del Censo 2018",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema",
+    "cierre": {
+      "t": 46.5667,
+      "frase": "Guatemala todavía cocina, sobre todo, con leña.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 1,
+      "horizonte": "colinas",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            0
+          ],
+          "n": 100,
+          "objeto": "casa",
+          "separacion_m": 10
+        },
+        {
+          "id": "campo",
+          "tipo": "pueblo",
+          "lugar": [
+            233,
+            0
+          ],
+          "n": 100,
+          "objeto": "casa",
+          "separacion_m": 10
+        },
+        {
+          "id": "ciudad",
+          "tipo": "pueblo",
+          "lugar": [
+            347,
+            0
+          ],
+          "n": 100,
+          "objeto": "casa",
+          "separacion_m": 10
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 520,
+          "centro": "centro",
+          "semilla": 4,
+          "evitar": [
+            [
+              0,
+              0,
+              135
+            ],
+            [
+              290,
+              0,
+              135
+            ]
+          ]
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -170,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -155,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -140,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -125,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -110,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -95,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -80,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -65,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -50,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-10",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -35,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-11",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -20,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-12",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -5,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-13",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            10,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-14",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            25,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-15",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            40,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-16",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            55,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-17",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            70,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-18",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            85,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-19",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            100,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-20",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            115,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-21",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            130,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-22",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            145,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-23",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            160,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-24",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            175,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-25",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            190,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-26",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            205,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-27",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            220,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-28",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            235,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-29",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            250,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-30",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            265,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-31",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            280,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-32",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            295,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-33",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            310,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-34",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            325,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-35",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            340,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-36",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            355,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-37",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            370,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-38",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            385,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-39",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            400,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-40",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            415,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-41",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            430,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-42",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            445,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-43",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            460,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-44",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -120,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-45",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -60,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-46",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            0,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-47",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            60,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-48",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            120,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-49",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            200,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-50",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            260,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-51",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            320,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-52",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            380,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-53",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            440,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-54",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            -60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-55",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            -60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-56",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            -36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-57",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            -36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-58",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            -12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-59",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            -12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-60",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-61",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-62",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-63",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-64",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-65",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -30,
+            -62
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            12,
+            -66
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            48,
+            -60
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            255,
+            -62
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-5",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            330,
+            -64
+          ],
+          "tamano": 3.0
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "El país dibujado como un pueblo de 100 casas, una por hogar: se encienden las 54 que cocinan con leña; cada casa pasa a la calle de lo que usa para cocinar (leña, gas propano, electricidad, lo demás); al lado, dos pueblos de 100 casas, uno del campo y uno de la ciudad, encienden las que cocinan con leña y carbón y luego las de gas y electricidad; al final la cámara vuelve a la calle de la leña.",
+        "quien": "nadie: cien casas genéricas que representan hogares (la pieza pueblo con objeto casa); ninguna persona",
+        "con_que": "las casas de la plaza; el humo tenue de las de leña (señal genérica: el fogón abierto deja el humo dentro) y el cilindro de gas genérico junto a las de gas propano; la losa, hileras de árboles alrededor y el ambiente de plaza (faroles, bancas, fuente)",
+        "se_mueve": "los techos cambian de tono en ola, las casas pasan a su calle; sube un humo tenue de las de leña y brota un cilindro junto a las de gas; anillos que pulsan sobre las dos casas sueltas y sobre cada pueblo; la cámara se arrima a cada calle y se aleja lo justo para ver los dos pueblos",
+        "sostiene": [
+          {
+            "que": "54, 44, 1 y 1 de cada 100 casas según la fuente principal para cocinar",
+            "hecho": "coc-h01"
+          },
+          {
+            "que": "campo 84 y ciudad 33 con leña y carbón; 15 y 66 con gas propano, electricidad y gas corriente",
+            "hecho": "coc-h02"
+          },
+          {
+            "que": "cada casa es un hogar del censo",
+            "hecho": "coc-h03"
+          },
+          {
+            "que": "la casa de leña con fogón abierto y el humo que se queda dentro (fuera, solo un humo tenue y genérico, sin cantidad)",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "el cilindro de gas propano genérico de 25 libras, sin marca ni color, junto a la casa de gas y sin humo",
+            "hecho": "visual-plaza-h04"
+          },
+          {
+            "que": "la forma de las casas, sus techos y la plaza de losas con fuente, faroles y bancas",
+            "generico": true
+          },
+          {
+            "que": "las calles del reparto y los dos pueblos lado a lado (agrupaciones del dato, no barrios ni pueblos reales)",
+            "generico": true
+          },
+          {
+            "que": "los árboles alrededor de las plazas (decorado del esquema, no un lugar)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El pueblo es una metáfora estadística (los hogares del país en 100 casas): la plaza no es un lugar real, las casas no representan la vivienda de nadie y lo único que afirman son los números de cada grupo."
+      },
+      "hora": "dia"
+    }
+  },
+  "tramos": [
+    {
+      "id": "plaza-1",
+      "mundo": "plaza",
+      "desde": 0.0,
+      "hasta": 55.6333,
+      "camara": [
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 200,
+          "azimut": 0,
+          "elevacion": 42,
+          "t": 0.0
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 180,
+          "azimut": 8,
+          "elevacion": 38,
+          "t": 4.5
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 240,
+          "azimut": 0,
+          "elevacion": 40,
+          "t": 6.4667
+        },
+        {
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 150,
+          "azimut": -6,
+          "elevacion": 32,
+          "t": 8.6333
+        },
+        {
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 120,
+          "azimut": -12,
+          "elevacion": 25,
+          "t": 13.1
+        },
+        {
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 95,
+          "azimut": -6,
+          "elevacion": 22,
+          "t": 15.0
+        },
+        {
+          "mira": "pueblo.1.barrio-2",
+          "dist_m": 115,
+          "azimut": 0,
+          "elevacion": 28,
+          "t": 16.7333
+        },
+        {
+          "mira": "pueblo.1.barrio-2",
+          "dist_m": 105,
+          "azimut": 4,
+          "elevacion": 27,
+          "t": 21.6667
+        },
+        {
+          "mira": "pueblo.1.barrio-3",
+          "dist_m": 190,
+          "azimut": -12,
+          "elevacion": 34,
+          "t": 23.7667
+        },
+        {
+          "mira": "pueblo.1.barrio-4",
+          "dist_m": 185,
+          "azimut": -8,
+          "elevacion": 34,
+          "t": 29.0333
+        },
+        {
+          "mira": [
+            276,
+            0
+          ],
+          "dist_m": 385,
+          "azimut": -2,
+          "elevacion": 37,
+          "t": 30.5333
+        },
+        {
+          "mira": [
+            284,
+            0
+          ],
+          "dist_m": 370,
+          "azimut": -2,
+          "elevacion": 37,
+          "t": 33.5667
+        },
+        {
+          "mira": [
+            296,
+            0
+          ],
+          "dist_m": 375,
+          "azimut": 2,
+          "elevacion": 37,
+          "t": 34.9333
+        },
+        {
+          "mira": [
+            290,
+            0
+          ],
+          "dist_m": 390,
+          "azimut": 0,
+          "elevacion": 38,
+          "t": 37.4667
+        },
+        {
+          "mira": [
+            298,
+            0
+          ],
+          "dist_m": 385,
+          "azimut": 0,
+          "elevacion": 38,
+          "t": 45.3667
+        },
+        {
+          "mira": [
+            290,
+            0
+          ],
+          "dist_m": 380,
+          "azimut": 0,
+          "elevacion": 38,
+          "t": 47.5
+        },
+        {
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 220,
+          "azimut": 0,
+          "elevacion": 40,
+          "t": 50.6
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 54,
+          "tono": "acento",
+          "dur": 2.4,
+          "sfx": "pulso",
+          "t": 0.0
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "acento",
+          "senal": "humo",
+          "intensidad": 0.9,
+          "tamano": 3.2,
+          "dur": 4.7,
+          "t": 0.0
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "repartir",
+          "grupos": [
+            "54:acento",
+            "44:crema",
+            "1:gris",
+            "1:tenue"
+          ],
+          "dur": 1.9,
+          "sfx": "whoosh",
+          "t": 5.0
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-1",
+          "senal": "humo",
+          "intensidad": 0.8,
+          "tamano": 3.0,
+          "dur": 8.0,
+          "t": 6.4
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": [
+            -64,
+            -1
+          ],
+          "dur": 1.8,
+          "sfx": "pulso",
+          "t": 14.4
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-2",
+          "senal": "cilindro",
+          "tamano": 4.0,
+          "dur": 3.0,
+          "sfx": "tic",
+          "t": 17.0667
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-3",
+          "senal": "nada",
+          "dur": 2.0,
+          "t": 22.0
+        },
+        {
+          "tipo": "gente",
+          "pieza": "campo",
+          "accion": "marcar",
+          "cuantos": 84,
+          "tono": "acento",
+          "dur": 2.0,
+          "sfx": "pulso",
+          "t": 30.5333
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "campo",
+          "grupo": "acento",
+          "senal": "humo",
+          "intensidad": 0.8,
+          "tamano": 3.0,
+          "dur": 3.0,
+          "t": 32.5
+        },
+        {
+          "tipo": "gente",
+          "pieza": "ciudad",
+          "accion": "marcar",
+          "cuantos": 33,
+          "tono": "acento",
+          "dur": 1.6,
+          "sfx": "pulso",
+          "t": 34.9333
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "ciudad",
+          "grupo": "acento",
+          "senal": "humo",
+          "intensidad": 0.8,
+          "tamano": 3.0,
+          "dur": 2.6,
+          "t": 37.0667
+        },
+        {
+          "tipo": "gente",
+          "pieza": "campo",
+          "accion": "marcar",
+          "cuantos": 15,
+          "tono": "crema",
+          "dur": 1.3,
+          "sfx": "pulso",
+          "t": 39.9333
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "campo",
+          "grupo": "crema",
+          "senal": "cilindro",
+          "tamano": 3.6,
+          "dur": 1.6,
+          "t": 41.3
+        },
+        {
+          "tipo": "gente",
+          "pieza": "ciudad",
+          "accion": "marcar",
+          "cuantos": 66,
+          "tono": "crema",
+          "dur": 1.5,
+          "sfx": "tic",
+          "t": 42.3333
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "ciudad",
+          "grupo": "crema",
+          "senal": "cilindro",
+          "tamano": 3.6,
+          "dur": 2.0,
+          "t": 44.3
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-1",
+          "senal": "humo",
+          "intensidad": 0.9,
+          "tamano": 3.2,
+          "dur": 3.0,
+          "t": 51.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pueblo.1.barrio-1",
+          "texto": "Leña",
+          "t": 8.3667,
+          "hasta": 13.1
+        },
+        {
+          "lugar": "pueblo.1.barrio-1",
+          "texto": "Fogón abierto",
+          "sub": "el humo se queda dentro",
+          "t": 13.1,
+          "hasta": 15.7
+        },
+        {
+          "lugar": "pueblo.1.barrio-2",
+          "texto": "Gas propano",
+          "t": 16.8,
+          "hasta": 21.8333
+        },
+        {
+          "lugar": "pueblo.1.barrio-3",
+          "texto": "Electricidad",
+          "t": 21.8333,
+          "hasta": 27.3
+        },
+        {
+          "lugar": "pueblo.1.barrio-4",
+          "texto": "Gas corriente, carbón y otros",
+          "alto": 190,
+          "t": 25.6333,
+          "hasta": 29.3
+        },
+        {
+          "lugar": "campo.centro",
+          "texto": "Campo",
+          "alto": 190,
+          "t": 30.3,
+          "hasta": 33.7667
+        },
+        {
+          "lugar": "ciudad.centro",
+          "texto": "Ciudad",
+          "alto": 190,
+          "t": 30.3,
+          "hasta": 33.7667
+        },
+        {
+          "lugar": "ciudad.centro",
+          "texto": "Ciudad",
+          "alto": 190,
+          "t": 33.7667,
+          "hasta": 45.3667
+        },
+        {
+          "lugar": "campo.centro",
+          "texto": "Campo",
+          "alto": 190,
+          "t": 33.7667,
+          "hasta": 45.3667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo.1.barrio-3"
+          ],
+          "radio_m": 14,
+          "t": 21.8333,
+          "hasta": 27.3
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo.1.barrio-4"
+          ],
+          "radio_m": 14,
+          "t": 25.6333,
+          "hasta": 27.6333
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "ciudad.centro"
+          ],
+          "radio_m": 38,
+          "t": 45.3667,
+          "hasta": 46.7667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "campo.centro"
+          ],
+          "radio_m": 45,
+          "t": 47.2333,
+          "hasta": 48.2333
+        }
+      ]
+    }
+  ]
+}

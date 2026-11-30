@@ -1,0 +1,163 @@
+{
+ "tipo": "deslavebarrio",
+ "clase": "evento",
+ "cuando": "la ladera de un barranco poblado se desliza y su lodo toca unas pocas casas del pie (media pared, techos torcidos); los vecinos salen a mirar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "barrancopuente"
+   ],
+   "requerido": false,
+   "descripcion": "el barranco por cuya ladera baja (sus lugares `desde` y `hacia`, y su relieve); sin él, `desde` y `hacia` van como [x, y] y el evento dibuja su propia ladera de relleno con casas vecinas y una calle abajo"
+  },
+  "desde": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "ladera",
+   "descripcion": "de dónde se desprende el talud: un lugar de la pieza (por defecto «ladera») o [x, y]"
+  },
+  "hacia": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "sector-4",
+   "descripcion": "el pie del talud, donde empiezan las casas que toca (por defecto «sector-4» de la pieza, la parte baja) o [x, y]; a más de 60 m o menos de 3 m de `desde`, solo da el rumbo y la cara mide alto / tan 38°"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    3,
+    40
+   ],
+   "defecto": 12,
+   "descripcion": "cuánto cae (metros de la maqueta, ilustrativo: ninguna fuente lo mide); con una pieza cuyo relieve trae la caída manda el suelo"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    80
+   ],
+   "defecto": 25,
+   "descripcion": "ancho del trozo que se desliza al llegar al pie (metros de la maqueta, ilustrativo); arriba va a 0.6 de eso"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 3,
+   "descripcion": "casas del pie que el lodo toca (block abajo, lámina arriba; filas de las que caben en el ancho): el conteo ilustra y va atribuido en la voz o la capa 2D"
+  },
+  "polvo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "bocanadas de polvo donde pasa el frente y al chocar con las casas"
+  },
+  "salen": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "vecinos de las casas de al lado que salen a mirar tras el golpe: caminan al borde del lodo o a la calle y se quedan de pie (genérico: ninguna fuente dice quién salió)"
+  },
+  "cuadrilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "personas que llegan desde la calle a descombrar el frente del lodo con herramienta de mano genérica (sin maquinaria ni vehículos)"
+  },
+  "cuadrilla_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo del video en que llega la cuadrilla (por defecto 1 s después de que el deslave termina; nunca antes de que el frente se detenga)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el lodo se queda como cayó; false (con cuadrilla): el lodo del pie baja poco a poco mientras descombran (a 0.55 en 12 s)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo del borde, los trozos, las casas y la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "usa": [
+  "persona"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "la masa de tierra húmeda que cae por la cara con la cabeza revuelta y más clara, la cuña contra el pie y el lóbulo que se mete entre las casas",
+  "las casas tocadas: block con zócalo e hiladas, puerta, ventana y techo de lámina (alguna oxidada) con maderas, piedras y a veces una silla quebrada encima; una de dos plantas (madera arriba) como ejemplo",
+  "el lodo hasta media pared y los techos que se tuercen y bajan al llegar el frente, sin derrumbarse",
+  "terrones, piedras y basura del relleno (tablas, láminas, bolsas) que bajan dando tumbos y quedan medio enterrados",
+  "la cicatriz de tierra fresca en la ladera, con surcos de lo que escurrió",
+  "bocanadas de polvo",
+  "vecinos que salen de las casas de al lado y se quedan mirando; la cuadrilla con herramienta de mano, si se pide",
+  "sin pieza: la ladera de relleno con basura y matas ralas, dos casas arriba, vecinas al pie, la calle pavimentada y un puesto con toldo"
+ ],
+ "animado": "el talud se suelta, cae acelerando por la cara, choca al pie y se extiende frenando entre las casas con ondas en la superficie; los trozos ruedan y se quedan; el polvo sube y se va; los techos se tuercen cuando el frente llega a la pared de atrás; los vecinos salen caminando por su puerta y se paran a mirar (algunos gesticulan); la cuadrilla llega caminando y rastrilla el frente",
+ "gente": "los vecinos que salen a mirar y, opcional, la cuadrilla (muñecos genéricos sin rostro ni uniforme); nadie atrapado ni herido",
+ "distancia_m": [
+  35,
+  160
+ ],
+ "caja_m": [
+  45,
+  30,
+  14
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "deslavebarrio",
+  "desde": [
+   0,
+   20
+  ],
+  "hacia": [
+   0,
+   4
+  ],
+  "alto_m": 12,
+  "ancho_m": 25,
+  "casas": 3,
+  "polvo": true,
+  "salen": 6,
+  "cuadrilla": 0,
+  "queda": true,
+  "semilla": 1
+ }
+}

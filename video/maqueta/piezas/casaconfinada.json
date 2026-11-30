@@ -1,0 +1,148 @@
+{
+ "tipo": "casaconfinada",
+ "clase": "pieza",
+ "cuando": "lote del altiplano: casa de block confinado (mochetas y soleras, en obra con varillas a la vista) junto a una de adobe con techo pesado de teja",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el medio entre las dos casas, sobre la línea de sus frentes (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su suelo propio en 42 m × tamano a la redonda (lote, calle de tierra, pasto): sin `ambiente` alrededor. Publica los lugares confinada, adobe, mochetas (la esquina del frente), soleras (la intermedia del frente), solera-remate (sobre la ventana del frente) y calle, con su lev"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "de la confinada hacia la de adobe (grados; 0 = este, 90 = norte). Los frentes miran a la calle, a la derecha de ese rumbo: se ven de frente con azimut = rumbo; elevación 10–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = confinada de 9 × 7 m con muros de 2.6 m; adobe de 8 × 6 m, muros de 2.3 m y cumbrera a 3.7 m; personas de ≈ 1.9 m; una maqueta, no a escala). Las dos casas en 9:16: dist_m ≈ 30 × tamano mirando «<id>.confinada»; el refuerzo de cerca: mira «<id>.soleras» a 8–14 m"
+  },
+  "obra": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "en_obra",
+    "terminada"
+   ],
+   "defecto": "en_obra",
+   "descripcion": "en_obra: la confinada sin techo, con una mocheta en formaleta, otra armada a la vista, el remate del frente colado en su formaleta, el de la izquierda en formaleta sin colar y los demás con varillas y estribos; burros con tablón, block apilado, arena, sacos, tonel, cubetas, varillas, mesa de armado y carretilla. terminada: todo colado, techo de lámina a un agua, puerta y ventanas; sin albañiles ni material"
+  },
+  "refuerzo_visible": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "en obra, la mocheta de atrás a la derecha armada (4 varillas con estribos) y el remate de atrás, de la derecha y del muro interior con su armado a la vista; false = todo en formaleta. Terminada: las varillas dibujadas sobre la cara de afuera de mochetas y soleras (un rayo X de maqueta, no una obra real)"
+  },
+  "casas_alrededor": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "casas genéricas alrededor, primero a los lados y atrás, luego enfrente al otro lado de la calle (desde la 9; las de justo enfrente, desde la 13): unas de adobe con teja a dos aguas, otras de block con lámina a un agua (el reparto lo pone la semilla: no es un conteo ni dice cuántas hay de cada una en un pueblo)"
+  },
+  "albaniles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "albañiles sin rostro (solo en obra y de día), en este orden: 1 en el tablón trabajando la formaleta del remate del frente, 2 empuja la carretilla con block, 3 carga block hacia atrás, 4 en la mesa de armado, 5 en la arena, 6 habla junto a la esquina. Ilustrativo: no es un conteo"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 4,
+   "descripcion": "vecinos sin rostro (hombres y mujeres genéricos, sin ropa de ningún pueblo): 1 y 2 caminan por la calle, 3 y 4 conversan frente a la de adobe, 5 de pie enfrente, 6 y 7 caminan (la 7 carga), 8 de pie, 9 y 10 conversan a la izquierda. De noche quedan solo 3 y 4"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada block, adobe, teja y tabla, las casas de alrededor (adobe o block, ventanas encendidas), los árboles, las matas y las piedras de la calle"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "ejemplo": {
+  "id": "lote",
+  "tipo": "casaconfinada",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "obra": "en_obra",
+  "refuerzo_visible": true,
+  "casas_alrededor": 8,
+  "albaniles": 4,
+  "vecinos": 4,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la casa de block confinado: paños de block de 40 × 20 cm en traba corrida con su junta, entre mochetas en esquinas, intersecciones y bordes de vanos (cada ≤ 2.5 m)",
+  "las soleras de concreto al pie, a media altura y en el remate, con dinteles sobre la puerta y las ventanas; un muro interior con su puerta",
+  "en obra: una mocheta en formaleta con sus amarres, otra con su armado (4 varillas y estribos) a la vista, el remate del frente colado dentro de la formaleta (tablas, barrotes y separadores), el de la izquierda en formaleta y los demás con varillas y estribos",
+  "la casa de adobe: muros gruesos en hiladas de bloques sin cocer en tono tierra, más gastados al pie, sin mochetas ni soleras de concreto; puerta entreabierta y ventana con marco de madera",
+  "el techo pesado de la de adobe: soleras de madera sobre los muros, cumbrera, rollizos que asoman por los aleros, tejas de canal y cobija montadas una sobre otra y la cumbrera de tejas; hastiales de adobe",
+  "la obra: burros con tablón, block apilado en tarimas, montón de arena y de grava, sacos en tarima, tonel, cubetas, varillas sobre durmientes, mesa de armado y carretilla con block",
+  "la calle de tierra con rodadas y piedras sueltas, el pasto alrededor, árboles y matas",
+  "casas genéricas alrededor (adobe con teja a dos aguas o block con lámina a un agua) con puerta, ventanas y zócalo",
+  "albañiles sin rostro que trabajan la formaleta, empujan la carretilla, cargan block, arman varilla y rastrillan; vecinos que caminan y conversan",
+  "de noche: ventanas y puertas encendidas en la de adobe y en las de alrededor (y en la confinada si está terminada); la obra queda quieta"
+ ],
+ "animado": "el albañil 2 empuja la carretilla con block de ida y vuelta por el frente, el 3 carga block hacia atrás, los demás trabajan en su sitio (formaleta, mesa de armado, arena); los vecinos caminan por la calle y conversan con gestos (todo puro de t); «resaltar» enciende en el acento todo el refuerzo (la pieza o «calle»), o con `elemento` las mochetas, las soleras, la solera de remate, la confinada entera o la de adobe con su techo; de noche, luces en ventanas y puertas y solo dos vecinos conversando",
+ "gente": true,
+ "poses": [
+  "atender",
+  "empujar",
+  "cargar",
+  "rastrillar",
+  "hablar",
+  "gesticular",
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  8,
+  70
+ ],
+ "caja_m": [
+  84,
+  84,
+  6
+ ]
+}

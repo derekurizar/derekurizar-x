@@ -1,0 +1,26 @@
+{
+ "id": "miniplanta",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: una planta industrial genérica (patio, chimenea, alambiques y columnas de cobre, tanques) donde caen 1 a 3 naves de techo a dos aguas; la nave que la voz nombra pasa al acento con su etiqueta de papel.",
+ "cuando": "La voz dice dónde se hace algo (una destilería, una fábrica, un ingenio) y nombra lo que se produce en cada nave o lo que se hace «junto a…»; ilustración sin marcas, nunca la réplica de la planta real.",
+ "parametros": {
+  "naves": {"tipo": "lista", "requerido": true, "descripcion": "1 a 3 naves en el orden en que la voz las nombra: {texto} con la etiqueta (≤ 14 caracteres); la primera es la principal y entra con la pieza."},
+  "nave1_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras con que se enciende la primera nave (si no viene, a los 1.2 s de entrar)."},
+  "nave2_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras con que cae y se enciende la segunda nave (si no viene, a los 2.6 s)."},
+  "nave3_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras con que cae y se enciende la tercera nave (si no viene, a los 3.8 s)."},
+  "rotulo": {"tipo": "texto", "requerido": false, "descripcion": "El nombre del lugar, abajo a la izquierda (≤ 28 caracteres); la marca «Ilustración» va siempre."},
+  "respaldo": {"tipo": "texto", "requerido": false, "descripcion": "El hecho y la fuente que respaldan lo que se nombra (no se dibuja)."}
+ },
+ "ejemplo": {"datos": {"rotulo": "Centro de Producción Mixco", "naves": [{"texto": "Quezalteca"}, {"texto": "Zacapaneca"}, {"texto": "Guatemalteca"}]}},
+ "tamano": [700, 600],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {"id": "lampara", "en": "nave1", "si_no": 1.2},
+  {"id": "lampara", "en": "nave2", "si_no": 2.6},
+  {"id": "lampara", "en": "nave3", "si_no": 3.8}
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

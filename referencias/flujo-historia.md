@@ -88,7 +88,7 @@ gates de texto, verdad y voz: H1–H25 (salvo lo dicho), V1–V6, V8, V9, V11, V
 Una historia se cuenta en **tres actos**, no en capítulos por año. El **planteamiento** presenta el mundo y al
 protagonista y termina en el **detonante** (lo que lo cambia todo). El **nudo** sube la apuesta: el **punto medio**
 cambia lo que el espectador creía saber y el **giro** (`giro: true`) va aquí. El **desenlace** trae el **clímax** y la
-**resolución**: qué quedó, y qué nunca se supo. Los actos 2 y 3 se marcan con un **rótulo** (año y ≤ 4 palabras)
+**resolución**: qué quedó (lo que no se verificó no se dice: H37). Los actos 2 y 3 se marcan con un **rótulo** (año y ≤ 4 palabras)
 dibujado sobre la primera escena del acto mientras la voz sigue (en la mesa, el rótulo abre la mesa de esa escena como
 ficha: «Acto 2 de 3 · lugar», título y periodo); una tarjeta de capítulo que detiene la voz es la excepción. El editor
 escribe la espina (detonante, punto medio, clímax, resolución) con los ejes que la sostienen; el guionista cuelga las
@@ -97,7 +97,7 @@ palabras por minuto): las escenas la reparten sin cambiar una palabra (H15).
 
 | Bloque | Qué | Gate |
 |---|---|---|
-| E1 gancho (≤ 7.5 s) | **siempre una foto a sangre del protagonista** que cubre toda la pantalla (visual `foto`, como la Cajita Feliz; H12); el momento más fuerte de la historia (el problema que la hizo nacer, la persona, la decisión), **nombra al protagonista** (la marca, la persona: `protagonista` del encuadre), en medias res, **nunca una revelación** del encuadre (lo que el video paga: de qué está hecho, cómo terminó; H13 veta sus números, el crítico puntúa `reserva`); se lee en silencio; «Guatemala» en ≤ 6 s; sin «Esta es la historia de…». **En la mesa** el cuadro 0 no es a sangre: la foto del protagonista sobre papel con su pie y su crédito, su nombre en una nota y el golpe de arriba (≤ 6 palabras), ya puestos antes de que suene nada (MV14) | `ganchos --check` (R1–R9, R11–R12; sin R10; H7 visual foto; H10, H12, H13) |
+| E1 gancho (≤ 7.5 s) | **siempre una foto a sangre del protagonista** que cubre toda la pantalla (visual `foto`, como la Cajita Feliz; H12); el momento más fuerte de la historia (el problema que la hizo nacer, la persona, la decisión), **nombra al protagonista** (la marca, la persona: `protagonista` del encuadre), en medias res, **nunca una revelación** del encuadre (lo que el video paga: de qué está hecho, cómo terminó; H13 veta sus números, el crítico puntúa `reserva`); se lee en silencio; «Guatemala» en ≤ 6 s; sin «Esta es la historia de…». **En la mesa** el cuadro 0 también es a sangre (m225, MV22, desde el 2026-11-18): la foto del protagonista a pantalla completa con su crédito y el golpe de arriba (≤ 6 palabras); con la primera pieza que la voz nombra, un corte deja la mesa con esa foto sobre papel y su nombre en una nota, ya puestos (MV14) | `ganchos --check` (R1–R9, R11–R12; sin R10; H7 visual foto; H10, H12, H13) |
 | promesa | una oración propia en la escena 2 que abre una pregunta concreta de la historia sin anunciar el video (forma del catálogo de `referencias/promesas.md`, que rota); `revela` dice qué revelación paga y la escena `pago` (último tercio) la cuenta con sus palabras | V9 · H14 · P1–P3 |
 | bisagra | el segundo enganche justo antes del giro, con otra forma, literal en la narración; lo paga el giro o una escena posterior | P4 |
 | narración | `narracion[3]` `{acto, texto}`: el texto corrido por acto, 320–400 palabras; cada voz de escena es un tramo literal; ≥ 2 conectores causales o temporales por acto; ≤ 1 escena que abra con atribución; ≤ 6.5 cortes por minuto | H15 · H16 |
@@ -110,7 +110,7 @@ palabras por minuto): las escenas la reparten sin cambiar una palabra (H15).
 
 **Escenas**: `foto` (la foto de archivo a sangre con Ken Burns, chip con fecha y lugar, titular, cifra opcional,
 fuente y «Foto: autor · licencia»), `cita` (la frase literal de una persona, o de un documento con su membrete y un
-resaltador; una cita en otro idioma lleva `traduccion`, en pantalla bajo la frase y dicha por la voz), `capitulo`
+resaltador; una cita en otro idioma lleva `traduccion`, en pantalla bajo la frase y dicha por la voz; o la voz dice solo la traducción y la pantalla la muestra en español, H4), `capitulo`
 (solo como excepción), `tarjeta`/`mapa`/`ranking`/`tiempo` (un gráfico de las 26 plantillas de `templates/graficos/`
 con su `DATA`; `foco: false` deja la tarjeta sin zoom a la cifra), `golpe`, `definicion`, `escala`, `explica` (una
 animación de la biblioteca `video/animaciones/`: `cadena`, `cronologia`, y las que el animador vaya creando), `red` (el
@@ -158,6 +158,21 @@ mientras la voz la lee. La barra de progreso lleva un tramo por acto y otro para
 El tipo `toma` (un clip de video de una nota, con o sin su audio) **ya no existe**: el gate TM0 rechaza una escena
 `toma` y el código que bajaba y cortaba los clips se borró el 2026-11-14. Una declaración que importa va como
 **`cita`**: su frase literal en pantalla, leída por la voz, con quién la dijo y dónde.
+
+**Excepción: la cita con audio de archivo (m421).** Solo cuando el usuario lo pide (la renuncia de Árbenz por radio,
+serie Árbenz 1954), una `cita` lleva `audio: {archivo, desde, hasta, credito}` (segundos del archivo; crédito «Audio:
+Radio TGW, 27 de junio de 1954»): la frase la dice el audio real y el narrador no la lee. El texto de la escena sigue
+terminando con la cita literal (es la transcripción que se enciende en pantalla y lo que alinea las palabras), pero
+`guion --check` deja en `locucion.json → prompt` solo la entrada del narrador («Y entonces, Árbenz anunció:»), saca la
+cita del cotejo de whisper (`escucha_omitir`) y la escena va sola, fuera de toda secuencia de voz (gate TM0: campos,
+archivo, la cita al final del texto, entrada no vacía). Tras `descargar`, `historia.py cita-audio <TRABAJO> --escena N
+[--palabras whisper.json]` guarda la toma del narrador aparte (`voz_N.narrador.mp3`), recorta el tramo, lo normaliza a
+−18 LUFS en dos pasadas, arma `voz_N.mp3` = entrada + 0.4 s + tramo, suma las palabras de la cita a `palabras_N.json`
+y escribe la marca `audio/archivo_N.json` con el formato de m427 (`{"tramos": [[inicio_s, fin_s]]}` en segundos de
+`voz_N.mp3` antes de `tiempos`, más `detalle` con el crédito y la transcripción; `flujo-video.md` § V16): dentro del
+tramo `tiempos` no acelera ni aprieta. Con un `video.py` sin `tramos_archivo`, el tramo se grabaría a 1/1.1
+(`precompensado`) para sonar a su velocidad. `tiempos` marca la escena con `grabada: <crédito>` en `escenas.json`, y el realizador la pone en la pieza
+`cita` de la mesa (`grabada`). Revisa los derechos del archivo; no es un regreso de las tomas de video.
 
 ## Personas, red y dinamismo (decisión del usuario, 2026-11-06)
 
@@ -215,12 +230,14 @@ respaldo de esas piezas.)
 - Cada fuente con su texto guardado (`historia.py leer`: HTML, PDF o Wayback) y la cita literal dentro; la cita de un
   hecho trae su **año** y cada número del texto. **Wikipedia no cuenta**: es el mapa para llegar a sus referencias.
 - **Qué fuentes cuentan** (`clasificar`, lista cerrada; `leer` avisa «NO CUENTA» al guardar):
-  - oficial: gob.gt, MP, CICIG, organismos;
+  - oficial: gob.gt, MP, CICIG, organismos (OEA, CIJ `icj-cij.org`), el Hansard del Parlamento británico
+    (`api.parliament.uk`) y la oficina de prensa de Belice (`pressoffice.gov.bz`: gobierno de la parte, respalda solo la
+    postura de Belice; m414);
   - medio: la lista de `scripts/fuentes_web.py` (`MEDIOS`) más prensa internacional y de negocios (Forbes, E&N, Bloomberg y Bloomberg Línea,
     NYT, El País, Axios, Chicago Tribune…), un grupo por casa editorial;
   - **agencia**: una nota firmada por AP, EFE, Reuters o AFP («(AP)», «Por/By Associated Press» en el texto guardado)
     cuenta como la agencia aunque la publique otro diario. Dos diarios con el mismo cable no son independientes;
-  - académica: `.edu`, SciELO, JSTOR, Britannica…;
+  - académica: `.edu`, SciELO, JSTOR, Britannica, ASIL (`asil.org`)…;
   - archivo y museos: archive.org, hemerotecas, Library of Congress, The Henry Ford, Smithsonian;
   - empresa: los `dominios_propios` del encuadre, solo para su propia historia.
   
@@ -254,33 +271,33 @@ respaldo de esas piezas.)
 
 | Gate | Dónde | Qué exige |
 |---|---|---|
-| H1 forma | `hechos --check` | ids `<eje>-hNN/cNN/qNN`, fecha `YYYY[-MM[-DD]]` y precisión, texto ≤ 240, estado; ≥ 6 hechos publicables al consolidar |
-| H2 evidencia | `hechos --check` | cita ≥ 20 caracteres en el texto guardado; año en la cita; números del texto en las citas; la frase literal de cada cita en su fuente; cuatro estados: `confirmado` = 2 grupos que coinciden; `una_fuente` = 1 fuente válida sin contradicción (FALLA si tiene 2 grupos); `en_disputa` = ≥ 1 válida + nota con la diferencia (AVISO si un solo grupo y la nota no describe discrepancia: «¿es una_fuente?»); `tipo_hecho` válido |
+| H1 forma | `hechos --check` | ids `<eje>-hNN/cNN/qNN`, fecha `YYYY[-MM[-DD]]` y precisión, texto ≤ 240, estado; ≥ 6 hechos publicables al consolidar; un id de `hallazgos_<eje>` que `verificacion_<eje>` usa para otra cosa falla (m150; el digesto imprime los ids libres); AVISO si una revelación o un punto de la espina no tiene hecho publicable (m068); `alcance` de una cifra de PIB, población o vehículos: `nacional`·`departamental`·`municipal`·`metropolitano`·`sin_dato` (aviso si falta, m152); `--sin-fotos` sin H7 ni H12 (m247, m295) |
+| H2 evidencia | `hechos --check` | cita ≥ 20 caracteres en el texto guardado; año en la cita; números del texto en las citas; la frase literal de cada cita en su fuente; cuatro estados: `confirmado` = 2 grupos que coinciden; `una_fuente` = 1 fuente válida sin contradicción (FALLA si tiene 2 grupos); `en_disputa` = ≥ 1 válida + nota con la diferencia (AVISO si un solo grupo y la nota no describe discrepancia: «¿es una_fuente?»); `tipo_hecho` válido; el cotejo lee números en palabras o mixtos («dos mil 300», m069) y separadores mezclados («Q5.294,911.44», m368); una cifra puede traer `transcripcion` (el número como lo escribe la fuente) |
 | H3 justicia | `hechos --check` · `guion --check` | `casos[]` con estado actual, fecha de consulta y fuente si el encuadre es de justicia; vetadas sin sentencia firme |
-| H4 respaldo y atribución | `guion --check` | años y números de voz, pantalla, pasos, resumen y captions en la cronología; los `hechos` citados existen; la voz atribuye o matiza solo si la escena cita un hecho `en_disputa` o con `tipo_hecho` `alegato`, `estimacion` u `opinion`; un hecho `una_fuente` pide `fuente` en pantalla (o `grafico.fuente`) salvo que esa fuente ya se mostró o se nombró en el mismo acto; en una `cita`, la voz dice el autor antes de la frase |
+| H4 respaldo y atribución | `guion --check` | años y números de voz, pantalla, pasos, resumen y captions en la cronología; los `hechos` citados existen; la voz atribuye o matiza solo si la escena cita un hecho `en_disputa` o con `tipo_hecho` `alegato`, `estimacion` u `opinion`; un hecho `una_fuente` pide `fuente` en pantalla (o `grafico.fuente`) salvo que esa fuente ya se mostró o se nombró en el mismo acto; en una `cita`, la voz dice el autor antes de la frase; un hecho `una_fuente` no se atribuye en voz a la prensa («según la prensa», «cuenta la revista», «según Prensa Libre»: va llano, m317); AVISO si la escena dice «el país» o «nacional» con una cifra de `alcance` no nacional (m152) |
 | H4n lo descartado no se dice | `guion --check` | los nombres propios de los descartados de la verificación (no los de `no_afirma`: veta afirmaciones, no nombres) que ningún hecho, cifra o cita publicable nombra no van en voz, pantalla, titular, rótulo, chip ni cierre (insinuar con «suena a…» cuenta); el chip que repite el pie de una foto de Commons u oficial no cuenta; una foto que muestra un nombre vetado da AVISO (2026-11-16, Pinulito) |
 | H35 hashtags | `guion --check` | TikTok e Instagram con 3–5 (#Guatemala, el sujeto, #historia); Shorts con #Shorts y #Guatemala; Facebook 0–2 (2026-11-17) |
 | H34 premisas caídas | `consolidar`, `premisas --check` | el encuadre (revelaciones, espina, hilos, actos, personajes, pregunta, fotos clave) no nombra lo que la verificación descartó; paso «Premisas» del Workflow tras verificar (2026-11-16) |
 | H5 duración | `guion --check` (V4 ±20 % de 150 s) · `tiempos` | apunta a 150 s (135–165): aviso entre 165 y 170 s estimados, **FALLA por encima de 170 s** (también en `aplicar` y en los retoques: un lote de arreglos que alarga el video no pasa; m052) y aviso si la real pasa de 180 s; 320–400 palabras orientan (AVISO fuera; FALLA fuera de 280–410) |
 | H6 pantalla | `guion --check` | titular ≤ 9 palabras, chip ≤ 14, lugar ≤ 24, fuente ≤ 44, cifra ≤ 18 con etiqueta ≤ 30, `grafico` con plantilla y `datos`; tarjetas por `materializar.py` (R1–R6); cita en otro idioma con `traduccion` ≤ 140 que la voz dice |
-| H7 fotos | `foto` · `hechos --check` · `guion --check` · `ganchos --check` | archivo, crédito «Foto: …» (o «Foto de referencia: …»), origen, licencia libre de Commons, lado ≥ 480 px; ≥ 2 fotos por eje; el gancho con visual `foto`; cada escena foto con una foto verificada (nunca icono ni mapa); retrato con `retrato_de` = autor de la cita; una imagen en ≤ 2 escenas y **nunca en dos escenas seguidas** (H7b, el gancho y la escena 2 incluidos; decisión del usuario 2026-11-09); chip sin un año anterior a la foto; una foto bajada después de consolidar entra sola a `historia.json` (y a la investigación compartida si es una parte de serie; m120) |
+| H7 fotos | `foto` · `hechos --check` · `guion --check` · `ganchos --check` | archivo, crédito «Foto: …» (o «Foto de referencia: …»), origen, licencia libre de Commons, lado ≥ 480 px; ≥ 2 fotos por eje; el gancho con visual `foto`; cada escena foto con una foto verificada (nunca icono ni mapa); retrato con `retrato_de` = autor de la cita; una imagen en ≤ 2 escenas y **nunca en dos escenas seguidas** (H7b, el gancho y la escena 2 incluidos; decisión del usuario 2026-11-09); chip sin un año anterior a la foto; una foto bajada después de consolidar entra sola a `historia.json` (y a la investigación compartida si es una parte de serie; m120); `guion --check` falla si una foto citada (escena, retrato, gancho, archivo, cortina) no tiene su imagen en `fotos/` (m342) |
 | H7c foto de un proceso | `foto --proceso "<nombre>"` · `guion --check` | una foto con alguien detenido, esposado o en audiencia va solo en la escena cuya voz nombra a esa persona; sin marcar, su descripción («esposado», «audiencia», «tribunal»…) da un aviso para marcarla (m122, 2026-11-09) |
 | H24 pantalla = voz | `guion --check` | una cifra en pantalla (`cifra.texto`; en titular o golpe la que lleva moneda, % o «mil/millones»; años fuera) que la voz de la escena no dice falla; un alegato, estimación u opinión con número en pantalla lleva «según…/dice/cuenta» en el titular o la etiqueta (solo con `fuente` en pantalla, aviso) (m124, 2026-11-09) |
 | H10 protagonista | `ganchos --check` · `guion --check` | el encuadre trae `protagonista` y el gancho lo nombra (pantalla, línea o voz) |
-| H12 foto del protagonista | `foto` · `hechos --check` · `consolidar` · `ganchos --check` · `guion --check` | una foto verificada con `muestra: protagonista` (o `retrato_de` del protagonista); la del gancho lo es |
+| H12 foto del protagonista | `foto` · `hechos --check` · `consolidar` · `ganchos --check` · `guion --check` | una foto verificada con `muestra: protagonista` (o `retrato_de` del protagonista); la del gancho lo es; si el protagonista es una persona y la foto del gancho no es su retrato (`retrato_de`), la `etiqueta` dice lo que es («Anuncio de la marca · 2017»): si no, falla (m291) |
 | H13 reserva | `ganchos --check` · `guion --check` | ningún número escrito en una revelación del encuadre aparece en la pantalla, la línea ni la voz del gancho (sin números, lo juzga el crítico con `reserva`) |
 | H14 pago | `guion --check` | `promesa.revela` (1–n) y la escena `promesa.pago` dice esa revelación (una raíz de 5 letras, en voz o pantalla) |
 | P1–P4 promesa y bisagra | `guion --check` (de `video.py`) | forma del catálogo, sin anunciar el video, rotación entre piezas, bisagra antes del giro (`referencias/promesas.md`) |
 | H11 hilo | `guion --check` · crítico (H-C3) | cada demostrativo con cifra o sustantivo («esos 40 niños», «ese alimento») tiene su antecedente en una escena anterior; `ganchos --usar` sobre un guion ya escrito avisa que se relea el hilo y se vuelva a pedir la crítica |
 | H9 cierre | `guion --check` | el `final` del cierre sin «según»: lo último que se oye se apoya en un hecho confirmado |
 | H8p paleta | `encuadre --check` (historia, serie, explica) | la paleta sale del tinte del tema (marca, partido, institución, material o lugar) y lo dice `paleta_por_que`; no repite la de las últimas 2 piezas de video de ningún flujo (`paletas_recientes`); `preparar` ya propone una que no repite (decisión del usuario 2026-11-09) |
-| H8m música | `encuadre --check` (historia, serie, explica) | `musica_tema` de `video.MUSICA_TEMAS`; `consolidar` elige la pista del tema (catálogo `temas`) usada hace más tiempo en cualquier flujo; la paleta ya no decide la música (decisión del usuario 2026-11-09) |
+| H8m música | `encuadre --check` (historia, serie, explica) | `musica_tema` de `video.MUSICA_TEMAS`; `consolidar` elige la pista del tema (catálogo `temas`) usada hace más tiempo en cualquier flujo; la paleta ya no decide la música (decisión del usuario 2026-11-09); `consolidar` la reelige también si la pista de ahora no es del tema, y `guion --check` avisa si sigue la provisional de `preparar` (m316) |
 | H8 estructura | `guion --check` | `acto` 1–3 en cada escena, no decreciente y los tres presentes; `rotulo` válido en la primera escena de los actos 2 y 3 (o `capitulo` con AVISO «prefiere rotulo»); `rotulo` en otra escena o en un tipo vetado → FALLA; `capitulo` 0–2; giro en el acto 2 entre el 40 y el 75 %; ≤ 3 escenas seguidas del mismo tipo; al menos una foto o cita; ≤ 19 escenas; aviso si una escena cuenta un año anterior al del rótulo de su acto (flashback) |
-| H15 narración | `guion --check` | `narracion` con 3 entradas `{acto, texto}`; por acto, el texto sin tildes ni signos es igual a las voces de sus escenas (el acto 3 incluye el cierre); imprime el primer punto de divergencia; palabras en rango |
+| H15 narración | `guion --check` | `narracion` con 3 entradas `{acto, texto}`; por acto, el texto sin tildes ni signos es igual a las voces de sus escenas (el acto 3 incluye el cierre); imprime el primer punto de divergencia; palabras en rango; más de 400 palabras falla (m242, desde 2026-11-18; antes 410) |
 | H16 flujo | `narracion --check` · `guion --check` | ≥ 2 conectores causales o temporales por acto; ≤ 1 escena desde la 2 que abra con atribución («Según…»); dos escenas seguidas no abren con las mismas dos palabras; ≤ 6.5 cortes por minuto |
-| H17 hilos | `narracion --check` · `guion --check` | cada `encuadre.hilos[].id` está en `guion.hilos` con `escena` (≥ 3, cuyo `paga` lo incluye) o con `sin_respuesta` (una raíz de 5 letras en la narración del acto 3 o en el cierre) |
+| H17 hilos | `narracion --check` · `guion --check` | cada `encuadre.hilos[].id` está en `guion.hilos` con `escena` (≥ 3, cuyo `paga` lo incluye) o con `fuera` (el hilo sin pagar queda fuera del video, sin mencionarlo; `sin_respuesta` falla desde 2026-11-21); un hilo cuyos hechos descartó la verificación (un descarte que lo nombra, «(h4, h5)», o `hilo`) no se exige: AVISO, y dice si la espina pierde su clímax (m307) |
 | H18 primera mención | `narracion --check` · `guion --check` | cada personaje del encuadre (no el protagonista) lleva ≥ 1 raíz de su `presentacion` en la voz de su primera mención o en la escena anterior |
-| H19 «según» | `narracion --check` · `guion --check` | ≤ 4 «según» por video, ≤ 2 por acto, nunca en dos escenas seguidas, nunca la misma fuente dos veces en voz |
+| H19 «según» | `narracion --check` · `guion --check` | ≤ 4 «según» por video, ≤ 2 por acto, nunca en dos escenas seguidas, nunca la misma fuente dos veces en voz; además, toda atribución hablada («según», «cuenta», «afirmaba», «dijo», «la prensa», «la revista»…) cuenta: ≤ 1 por cada 3 escenas seguidas, sin contar las `cita` (m317); «cuenta» como sustantivo no cuenta («la cuenta», «se dio cuenta», «cuenta bancaria», «cuenta de ahorro»; m434) |
 | TM1 toma | `guion --check` | la toma existe en `historia.json → tomas`; origen medio, oficial o empresa; crédito «Video: …»; sus hechos son publicables y al menos uno es de la escena (la toma tiene que ver con lo que se narra) |
 | TM2 derechos y ritmo | `guion --check` · `toma` | sin audio ≤ 6 s y la voz encima ≤ su duración / 0.7; con audio ≤ 10 s; todas ≤ 25 % de la duración objetivo; ≤ 2 con audio; cada toma una vez; nunca dos con audio seguidas |
 | TM3 toma con audio | `guion --check` · `toma` | cita ≥ 4 palabras que casa ≥ 80 % con la transcripción del tramo (o `ambiente`); la voz de entrada nombra a quien habla (un personaje del encuadre o el `--retrato-de` del video) |
@@ -288,8 +305,15 @@ respaldo de esas piezas.)
 | TM5 secuencia | `guion --check` | una toma con audio cierra su secuencia de voz (las secuencias por defecto se cortan tras ella) |
 | TM6 archivos | `tiempos` | los cuadros (`tomas/<id>/00001.jpg…`) y el audio (`tomas/<id>.wav`, −18 LUFS) existen |
 | H20 secuencias | `guion --check` | `secuencias` de 2–5 escenas consecutivas, disjuntas, sin la escena 1 ni el cierre, del mismo acto, giro o rótulo solo al inicio; `voz_continua` exige `secuencias`; prompt de cada secuencia ≤ 1,200 caracteres; AVISO si una escena queda fuera de toda secuencia entre dos del mismo acto |
+| H36 tablero sin huecos | `guion --check` (historia, serie, explica; con `realizacion: mesa`) | con la voz estimada (15.5 car/s, cifras en palabras), entre dos pasos de un tablero (`pasos` de `explica`, `capas` con `dice` de `vias`/`deptos`/`lupa`/`cortina`, las cifras dichas de una `tarjeta`) y hasta el fin de la voz: AVISO por encima de 4 s, FALLA por encima del tope de la mesa (`video_hf.REGLAS["HUECO_TABLERO_S"]`, 6 s; la tarjeta solo avisa): el paso intermedio se pone ANTES de la voz (m289, m314, m318, m332, m344); AVISO si un paso de `explica` no empieza con una palabra que diga la voz y, repartido entre sus vecinos como en el render (`video.inicios_pasos`), entraría > 1 s antes de su oración, o si la voz no dice ninguna palabra suya (m439) |
+| H37 lo no verificado no se dice | `guion --check` (historia y serie) | usuario, 2026-11-21: ninguna escena (salvo `cita`), ni el cierre, la promesa, la bisagra o los captions declaran lo que la investigación no encontró («nunca se ha publicado», «tampoco se sabe si», «ninguna fuente», «nadie lo explica», «tiene huecos», «no se pudo verificar»…): FALLA; el hilo sin pagar va `{id, fuera}` |
+| R15 gancho de parte | `ganchos --check` | un candidato no cuenta llano (sin «dicen», «según»…) un hecho `en_disputa` o de parte: ≥ 2 raíces en común con él (m287) |
 
-Además corren los de `/video`: V1–V5 y V9 (sin «la escena 2 es T1»; en historia tampoco exige que la voz empiece con
+Los gates nacidos el 2026-11-17 (H36, m242, m291, m317, m342) en un TRABAJO con fecha anterior al 2026-11-18 solo
+avisan: lo ya entregado no se tumba.
+
+Además corren los de `/video`: V1–V5, V19 (palabra clave obligatoria desde el 2026-11-18, m218: declarada y en los
+primeros 100 caracteres de `caption.tiktok`) y V9 (sin «la escena 2 es T1»; en historia tampoco exige que la voz empiece con
 el conector ni que haya `enlace`), F1–F8, V6 (por secuencia: las palabras de Scribe se reparten entre sus escenas; si
 no casan, FALLA «rehaz la secuencia (o `voz --sueltas`)»), V7, V8, V10, V11, V12, V13, V15 y V16 (la voz se aprieta
 donde ElevenLabs la cortó dentro de un nombre o una cifra). En la mesa de archivo, de esa lista corren V1–V6, V8, V9,
@@ -428,6 +452,10 @@ crédito por carácter: **≈ 1,800–2,600** en una historia de 2–3 min (`loc
 - Dentro de una secuencia la cola entre escenas es 0.3 s (0.7 en la frontera), la transición es `fade`, los
   subtítulos siguen y los efectos van solo en la frontera, el giro y los golpes (≈ 17 por video, no 45). (Motor
   propio: en la mesa no hay transiciones entre escenas y los efectos salen del plano.)
+- **El gancho primero** (m385): `historia.py voz` pone el nodo del gancho en un lote propio, el primero (el JSON lo dice
+  con `gancho_primero`): se graba, se descarga y se mide antes que el resto. `tiempos` **falla** (V9, no aviso) si la
+  voz real del gancho pasa de 6 s: recorta su texto (`probar`/`aplicar` con `{"escena": 1, "texto": …}`) y graba solo esa
+  escena (`voz --solo 1`) antes de gastar los créditos de las demás.
 - Retomas: `voz --pendientes` marca la **secuencia entera** si cambió una de sus escenas (e imprime sus créditos);
   `voz --sueltas` emite solo las escenas cambiadas como nodos propios (el retroceso si V6 no casa en la frontera).
   Mismos créditos por carácter.
@@ -467,6 +495,10 @@ Otros dos puntos de entrada: `desde: "encuadre"` vuelve a contar por actos una c
 re-encuadra con `digesto --para editor`: conserva tema, slug, protagonista, revelaciones, fotos_clave, ejes,
 periodos, paleta, sensibles y no_afirma, y añade actos, espina, hilos y personajes; luego salta a Guion) y
 `desde: "guion"` salta directo a Guion. Los dos exigen `historia.json`, `ganchos.json` y `seleccion.json`.
+`aplicar` y `probar` cambian también los captions sin un retoque del Workflow, con el mismo gate (H35, V19):
+`{"caption": {"tiktok": "…"}}` (null borra la clave; m345) o `{"caption": "tiktok", "texto": "…"}` (m383). Su `--help`
+lista todas las formas de cambio y los campos de escena que se pueden tocar (m434). `historia.py leer <url> --contexto "término"` imprime las oraciones del texto guardado que lo contienen
+(m174). `pagina` recorta a la media hoja un pliego apaisado de dos páginas (`pliego` en `paginas.json`, m333).
 `hechos --reclasificar [--aplicar]` propone pasar a `una_fuente` cada `en_disputa` de un solo grupo cuya nota no
 describe discrepancia (para rehacer una historia vieja sin créditos).
 
@@ -476,7 +508,7 @@ describe discrepancia (para rehacer una historia vieja sin créditos).
   - `video.mp4` (TikTok, Reels, Shorts), `video_4x5.mp4` (feed), `caption.md`, `subtitulos.srt`, portadas y hojas de
     contacto;
   - `fuentes.md`: por acto, cada hecho con sus urls (etiquetas *(una fuente: X)* y *(en disputa)*), más las fotos con
-    crédito y licencia;
+    crédito y licencia, y una línea «Geodatos: …» con la atribución de cada maqueta 3D del plano (m191);
   - `cronologia.md`: la línea de tiempo de lo que cuenta el video, con su estado;
   - el `guion.json` de entrega.
   

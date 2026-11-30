@@ -1,0 +1,57 @@
+{
+ "id": "miniedificio",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: un edificio público genérico sube piso por piso sobre su zócalo (vestíbulo de vidrio, marquesina, azotea con tanque); el piso que la voz nombra enciende sus ventanas en el acento con su etiqueta.",
+ "cuando": "La voz dice adónde llegó algo dentro de una institución (una denuncia al tercer piso, una oficina, un despacho) o qué tan grande es su sede en pisos; edificio de ilustración, nunca la réplica de la sede real.",
+ "parametros": {
+  "pisos": {
+   "tipo": "numero",
+   "requerido": true,
+   "descripcion": "Cuántos pisos tiene, de 2 a 8 (el primero es la planta baja)."
+  },
+  "piso": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "El piso que se enciende (1 = planta baja); vacío: ninguno."
+  },
+  "piso_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que se enciende ese piso (si no viene, al terminar de armarse)."
+  },
+  "piso_texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La etiqueta del piso, ≤ 14 caracteres (por defecto «Piso N»; p. ej. «3.er piso»)."
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Lo que es, arriba (≤ 30 caracteres, p. ej. «Ministerio Público»); la marca «Ilustración» va siempre."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "pisos": 5,
+   "piso": 3,
+   "piso_texto": "3.er piso",
+   "rotulo": "Ministerio Público"
+  }
+ },
+ "tamano": [
+  700,
+  760
+ ],
+ "fondo": "ninguno",
+ "sonido": "carpeta",
+ "sonidos": [
+  {
+   "id": "lampara",
+   "en": "piso",
+   "si_no": 2.4
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

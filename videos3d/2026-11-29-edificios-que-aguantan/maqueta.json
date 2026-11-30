@@ -1,0 +1,2545 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 104.2333,
+  "protagonista": "edificios",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "ADOBE FRENTE A BLOCK",
+        "texto": "El mismo temblor, dos casas",
+        "hasta": 4.9667
+      },
+      {
+        "t": 4.9667,
+        "kicker": "NSE 2 · AGIES",
+        "texto": "Donde más tiembla",
+        "hasta": 13.0667
+      },
+      {
+        "t": 37.0333,
+        "kicker": "ESQUEMA · NSE 2.1",
+        "texto": "Primero, el suelo",
+        "hasta": 40.9333
+      },
+      {
+        "t": 49.3667,
+        "kicker": "ESQUEMA · NSE 3",
+        "texto": "Fuerza = coeficiente × peso",
+        "hasta": 55.5333
+      },
+      {
+        "t": 73.5667,
+        "kicker": "ESQUEMA · NSE 3",
+        "texto": "El empuje baja al cimiento",
+        "hasta": 82.6333
+      },
+      {
+        "t": 82.6333,
+        "kicker": "ESQUEMA · AISLADOR DE BASE",
+        "texto": "Separar el edificio del suelo",
+        "hasta": 93.1667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "4",
+        "rotulo": "lo más alto de la escala de amenaza (de 2 a 4)",
+        "fuente": "AGIES, NSE 2",
+        "t": 8.1,
+        "hasta": 13.0667
+      },
+      {
+        "valor": "1976",
+        "rotulo": "sin código sísmico",
+        "fuente": "USGS",
+        "t": 13.1,
+        "hasta": 15.1
+      },
+      {
+        "valor": "+22,000",
+        "rotulo": "muertos",
+        "t": 18.3333,
+        "hasta": 20.9333
+      },
+      {
+        "valor": "+250,000",
+        "rotulo": "viviendas destruidas",
+        "t": 21.6333,
+        "hasta": 25.1
+      },
+      {
+        "valor": "15.3 %",
+        "rotulo": "de las viviendas, de adobe (censo 2018)",
+        "fuente": "INE",
+        "t": 26.9667,
+        "hasta": 37.0333
+      },
+      {
+        "valor": "1985",
+        "rotulo": "México: el lodo de un antiguo lago",
+        "fuente": "Berkeley · Caltech",
+        "t": 43.9,
+        "hasta": 49.3667
+      },
+      {
+        "valor": "0.32 s",
+        "rotulo": "ida y vuelta · 12 metros (estimado)",
+        "fuente": "AGIES, NSE 3 (fórmula)",
+        "t": 59.2333,
+        "hasta": 63.2333
+      },
+      {
+        "valor": "1.06 s",
+        "rotulo": "ida y vuelta · 60 metros (estimado)",
+        "fuente": "AGIES, NSE 3 (fórmula)",
+        "t": 63.5,
+        "hasta": 66.9
+      },
+      {
+        "valor": "100 %",
+        "rotulo": "de la fuerza horizontal en los muros",
+        "t": 78.3,
+        "hasta": 82.6333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.76
+      },
+      {
+        "text": "el",
+        "start": 0.813,
+        "end": 0.907
+      },
+      {
+        "text": "mismo",
+        "start": 0.982,
+        "end": 1.277
+      },
+      {
+        "text": "temblor",
+        "start": 1.319,
+        "end": 1.773
+      },
+      {
+        "text": "tumba",
+        "start": 1.879,
+        "end": 2.195
+      },
+      {
+        "text": "una",
+        "start": 2.248,
+        "end": 2.395
+      },
+      {
+        "text": "casa",
+        "start": 2.449,
+        "end": 2.818
+      },
+      {
+        "text": "y",
+        "start": 3.008,
+        "end": 3.114
+      },
+      {
+        "text": "deja",
+        "start": 3.219,
+        "end": 3.494
+      },
+      {
+        "text": "de",
+        "start": 3.546,
+        "end": 3.62
+      },
+      {
+        "text": "pie",
+        "start": 3.684,
+        "end": 3.895
+      },
+      {
+        "text": "la",
+        "start": 3.937,
+        "end": 4.011
+      },
+      {
+        "text": "de",
+        "start": 4.053,
+        "end": 4.116
+      },
+      {
+        "text": "al",
+        "start": 4.158,
+        "end": 4.222
+      },
+      {
+        "text": "lado.",
+        "start": 4.264,
+        "end": 4.728
+      },
+      {
+        "text": "No",
+        "start": 5.199,
+        "end": 5.368
+      },
+      {
+        "text": "es",
+        "start": 5.409,
+        "end": 5.473
+      },
+      {
+        "text": "suerte.",
+        "start": 5.494,
+        "end": 6.064
+      },
+      {
+        "text": "La",
+        "start": 6.465,
+        "end": 6.56
+      },
+      {
+        "text": "norma",
+        "start": 6.613,
+        "end": 6.877
+      },
+      {
+        "text": "mide",
+        "start": 6.94,
+        "end": 7.193
+      },
+      {
+        "text": "la",
+        "start": 7.236,
+        "end": 7.299
+      },
+      {
+        "text": "amenaza",
+        "start": 7.32,
+        "end": 7.742
+      },
+      {
+        "text": "sísmica",
+        "start": 7.806,
+        "end": 8.301
+      },
+      {
+        "text": "de",
+        "start": 8.354,
+        "end": 8.449
+      },
+      {
+        "text": "2",
+        "start": 8.555,
+        "end": 8.829
+      },
+      {
+        "text": "a",
+        "start": 8.914,
+        "end": 8.935
+      },
+      {
+        "text": "4,",
+        "start": 8.999,
+        "end": 9.558
+      },
+      {
+        "text": "y",
+        "start": 9.716,
+        "end": 9.779
+      },
+      {
+        "text": "la",
+        "start": 9.853,
+        "end": 9.906
+      },
+      {
+        "text": "capital",
+        "start": 9.949,
+        "end": 10.434
+      },
+      {
+        "text": "y",
+        "start": 10.487,
+        "end": 10.508
+      },
+      {
+        "text": "la",
+        "start": 10.549,
+        "end": 10.613
+      },
+      {
+        "text": "costa",
+        "start": 10.666,
+        "end": 10.929
+      },
+      {
+        "text": "sur",
+        "start": 10.982,
+        "end": 11.247
+      },
+      {
+        "text": "están",
+        "start": 11.405,
+        "end": 11.785
+      },
+      {
+        "text": "en",
+        "start": 11.827,
+        "end": 11.869
+      },
+      {
+        "text": "lo",
+        "start": 11.932,
+        "end": 12.007
+      },
+      {
+        "text": "más",
+        "start": 12.059,
+        "end": 12.228
+      },
+      {
+        "text": "alto.",
+        "start": 12.291,
+        "end": 12.788
+      },
+      {
+        "text": "En",
+        "start": 13.341,
+        "end": 13.479
+      },
+      {
+        "text": "1976",
+        "start": 13.521,
+        "end": 15.231
+      },
+      {
+        "text": "no",
+        "start": 15.452,
+        "end": 15.632
+      },
+      {
+        "text": "había",
+        "start": 15.674,
+        "end": 16.001
+      },
+      {
+        "text": "código",
+        "start": 16.054,
+        "end": 16.434
+      },
+      {
+        "text": "sísmico:",
+        "start": 16.487,
+        "end": 17.173
+      },
+      {
+        "text": "el",
+        "start": 17.521,
+        "end": 17.627
+      },
+      {
+        "text": "terremoto",
+        "start": 17.679,
+        "end": 18.229
+      },
+      {
+        "text": "dejó",
+        "start": 18.302,
+        "end": 18.545
+      },
+      {
+        "text": "más",
+        "start": 18.598,
+        "end": 18.778
+      },
+      {
+        "text": "de",
+        "start": 18.809,
+        "end": 18.851
+      },
+      {
+        "text": "22",
+        "start": 18.893,
+        "end": 19.369
+      },
+      {
+        "text": "mil",
+        "start": 19.474,
+        "end": 19.653
+      },
+      {
+        "text": "muertos",
+        "start": 19.717,
+        "end": 20.192
+      },
+      {
+        "text": "y",
+        "start": 20.381,
+        "end": 20.456
+      },
+      {
+        "text": "más",
+        "start": 20.519,
+        "end": 20.656
+      },
+      {
+        "text": "de",
+        "start": 20.678,
+        "end": 20.73
+      },
+      {
+        "text": "250",
+        "start": 20.772,
+        "end": 21.807
+      },
+      {
+        "text": "mil",
+        "start": 21.88,
+        "end": 22.07
+      },
+      {
+        "text": "viviendas",
+        "start": 22.123,
+        "end": 22.619
+      },
+      {
+        "text": "destruidas,",
+        "start": 22.661,
+        "end": 23.421
+      },
+      {
+        "text": "sobre",
+        "start": 23.559,
+        "end": 23.854
+      },
+      {
+        "text": "todo",
+        "start": 23.907,
+        "end": 24.202
+      },
+      {
+        "text": "de",
+        "start": 24.266,
+        "end": 24.329
+      },
+      {
+        "text": "adobe.",
+        "start": 24.382,
+        "end": 24.92
+      },
+      {
+        "text": "En",
+        "start": 25.275,
+        "end": 25.391
+      },
+      {
+        "text": "el",
+        "start": 25.444,
+        "end": 25.506
+      },
+      {
+        "text": "censo",
+        "start": 25.581,
+        "end": 25.929
+      },
+      {
+        "text": "de",
+        "start": 25.971,
+        "end": 26.024
+      },
+      {
+        "text": "2018,",
+        "start": 26.076,
+        "end": 27.037
+      },
+      {
+        "text": "el",
+        "start": 27.079,
+        "end": 27.164
+      },
+      {
+        "text": "15.3 %",
+        "start": 27.227,
+        "end": 28.78
+      },
+      {
+        "text": "de",
+        "start": 28.834,
+        "end": 28.886
+      },
+      {
+        "text": "las",
+        "start": 28.917,
+        "end": 29.013
+      },
+      {
+        "text": "viviendas",
+        "start": 29.065,
+        "end": 29.583
+      },
+      {
+        "text": "seguía",
+        "start": 29.741,
+        "end": 30.121
+      },
+      {
+        "text": "siendo",
+        "start": 30.174,
+        "end": 30.544
+      },
+      {
+        "text": "de",
+        "start": 30.596,
+        "end": 30.659
+      },
+      {
+        "text": "adobe.",
+        "start": 30.702,
+        "end": 31.24
+      },
+      {
+        "text": "Hoy,",
+        "start": 31.789,
+        "end": 32.158
+      },
+      {
+        "text": "CONRED",
+        "start": 32.222,
+        "end": 32.612
+      },
+      {
+        "text": "hace",
+        "start": 32.686,
+        "end": 32.897
+      },
+      {
+        "text": "obligatorias",
+        "start": 32.95,
+        "end": 33.731
+      },
+      {
+        "text": "las",
+        "start": 33.784,
+        "end": 33.9
+      },
+      {
+        "text": "normas",
+        "start": 33.953,
+        "end": 34.248
+      },
+      {
+        "text": "de",
+        "start": 34.301,
+        "end": 34.375
+      },
+      {
+        "text": "AGIES,",
+        "start": 34.459,
+        "end": 35.061
+      },
+      {
+        "text": "y",
+        "start": 35.219,
+        "end": 35.283
+      },
+      {
+        "text": "empiezan",
+        "start": 35.325,
+        "end": 35.715
+      },
+      {
+        "text": "por",
+        "start": 35.768,
+        "end": 35.884
+      },
+      {
+        "text": "abajo.",
+        "start": 35.926,
+        "end": 36.57
+      },
+      {
+        "text": "Primero,",
+        "start": 37.033,
+        "end": 37.53
+      },
+      {
+        "text": "el",
+        "start": 37.571,
+        "end": 37.688
+      },
+      {
+        "text": "suelo:",
+        "start": 37.772,
+        "end": 38.321
+      },
+      {
+        "text": "hay",
+        "start": 38.67,
+        "end": 38.796
+      },
+      {
+        "text": "que",
+        "start": 38.86,
+        "end": 38.943
+      },
+      {
+        "text": "estudiarlo",
+        "start": 38.986,
+        "end": 39.641
+      },
+      {
+        "text": "antes",
+        "start": 39.693,
+        "end": 39.957
+      },
+      {
+        "text": "de",
+        "start": 39.978,
+        "end": 40.021
+      },
+      {
+        "text": "diseñar.",
+        "start": 40.073,
+        "end": 40.781
+      },
+      {
+        "text": "Un",
+        "start": 41.06,
+        "end": 41.218
+      },
+      {
+        "text": "suelo",
+        "start": 41.261,
+        "end": 41.492
+      },
+      {
+        "text": "blando",
+        "start": 41.524,
+        "end": 41.841
+      },
+      {
+        "text": "amplifica",
+        "start": 41.872,
+        "end": 42.379
+      },
+      {
+        "text": "la",
+        "start": 42.411,
+        "end": 42.474
+      },
+      {
+        "text": "sacudida:",
+        "start": 42.516,
+        "end": 43.244
+      },
+      {
+        "text": "en",
+        "start": 43.541,
+        "end": 43.646
+      },
+      {
+        "text": "México,",
+        "start": 43.688,
+        "end": 44.11
+      },
+      {
+        "text": "en",
+        "start": 44.152,
+        "end": 44.247
+      },
+      {
+        "text": "1985,",
+        "start": 44.311,
+        "end": 46.158
+      },
+      {
+        "text": "el",
+        "start": 46.274,
+        "end": 46.39
+      },
+      {
+        "text": "lodo",
+        "start": 46.432,
+        "end": 46.632
+      },
+      {
+        "text": "de",
+        "start": 46.685,
+        "end": 46.749
+      },
+      {
+        "text": "un",
+        "start": 46.822,
+        "end": 46.918
+      },
+      {
+        "text": "antiguo",
+        "start": 46.96,
+        "end": 47.445
+      },
+      {
+        "text": "lago",
+        "start": 47.519,
+        "end": 47.846
+      },
+      {
+        "text": "la",
+        "start": 47.91,
+        "end": 48.005
+      },
+      {
+        "text": "hizo",
+        "start": 48.058,
+        "end": 48.374
+      },
+      {
+        "text": "más",
+        "start": 48.427,
+        "end": 48.574
+      },
+      {
+        "text": "fuerte.",
+        "start": 48.638,
+        "end": 49.176
+      },
+      {
+        "text": "Luego,",
+        "start": 49.54,
+        "end": 49.931
+      },
+      {
+        "text": "la",
+        "start": 49.984,
+        "end": 50.058
+      },
+      {
+        "text": "fuerza:",
+        "start": 50.121,
+        "end": 50.733
+      },
+      {
+        "text": "un",
+        "start": 50.891,
+        "end": 51.008
+      },
+      {
+        "text": "coeficiente",
+        "start": 51.071,
+        "end": 51.726
+      },
+      {
+        "text": "por",
+        "start": 51.779,
+        "end": 51.894
+      },
+      {
+        "text": "el",
+        "start": 51.926,
+        "end": 51.968
+      },
+      {
+        "text": "peso",
+        "start": 52.042,
+        "end": 52.317
+      },
+      {
+        "text": "del",
+        "start": 52.359,
+        "end": 52.464
+      },
+      {
+        "text": "edificio.",
+        "start": 52.496,
+        "end": 53.245
+      },
+      {
+        "text": "Más",
+        "start": 53.54,
+        "end": 53.73
+      },
+      {
+        "text": "peso,",
+        "start": 53.794,
+        "end": 54.279
+      },
+      {
+        "text": "más",
+        "start": 54.469,
+        "end": 54.659
+      },
+      {
+        "text": "empuje.",
+        "start": 54.712,
+        "end": 55.356
+      },
+      {
+        "text": "Cada",
+        "start": 55.707,
+        "end": 55.981
+      },
+      {
+        "text": "edificio",
+        "start": 56.024,
+        "end": 56.604
+      },
+      {
+        "text": "se",
+        "start": 56.668,
+        "end": 56.762
+      },
+      {
+        "text": "mece",
+        "start": 56.868,
+        "end": 57.174
+      },
+      {
+        "text": "a",
+        "start": 57.227,
+        "end": 57.248
+      },
+      {
+        "text": "su",
+        "start": 57.301,
+        "end": 57.385
+      },
+      {
+        "text": "ritmo:",
+        "start": 57.491,
+        "end": 57.977
+      },
+      {
+        "text": "con",
+        "start": 58.23,
+        "end": 58.356
+      },
+      {
+        "text": "la",
+        "start": 58.388,
+        "end": 58.431
+      },
+      {
+        "text": "fórmula",
+        "start": 58.483,
+        "end": 58.789
+      },
+      {
+        "text": "de",
+        "start": 58.831,
+        "end": 58.884
+      },
+      {
+        "text": "la",
+        "start": 58.926,
+        "end": 58.99
+      },
+      {
+        "text": "norma,",
+        "start": 59.042,
+        "end": 59.401
+      },
+      {
+        "text": "uno",
+        "start": 59.475,
+        "end": 59.665
+      },
+      {
+        "text": "de",
+        "start": 59.708,
+        "end": 59.771
+      },
+      {
+        "text": "12",
+        "start": 59.813,
+        "end": 60.034
+      },
+      {
+        "text": "metros",
+        "start": 60.077,
+        "end": 60.393
+      },
+      {
+        "text": "va",
+        "start": 60.51,
+        "end": 60.647
+      },
+      {
+        "text": "y",
+        "start": 60.7,
+        "end": 60.721
+      },
+      {
+        "text": "vuelve",
+        "start": 60.784,
+        "end": 61.164
+      },
+      {
+        "text": "en",
+        "start": 61.217,
+        "end": 61.28
+      },
+      {
+        "text": "0.32",
+        "start": 61.332,
+        "end": 62.611
+      },
+      {
+        "text": "segundos;",
+        "start": 62.642,
+        "end": 63.35
+      },
+      {
+        "text": "uno",
+        "start": 63.751,
+        "end": 64.099
+      },
+      {
+        "text": "de",
+        "start": 64.172,
+        "end": 64.257
+      },
+      {
+        "text": "60,",
+        "start": 64.3,
+        "end": 64.932
+      },
+      {
+        "text": "en",
+        "start": 65.091,
+        "end": 65.196
+      },
+      {
+        "text": "1.06.",
+        "start": 65.26,
+        "end": 66.727
+      },
+      {
+        "text": "Si",
+        "start": 67.134,
+        "end": 67.251
+      },
+      {
+        "text": "el",
+        "start": 67.292,
+        "end": 67.345
+      },
+      {
+        "text": "suelo",
+        "start": 67.398,
+        "end": 67.62
+      },
+      {
+        "text": "vibra",
+        "start": 67.662,
+        "end": 67.958
+      },
+      {
+        "text": "a",
+        "start": 67.979,
+        "end": 68.0
+      },
+      {
+        "text": "ese",
+        "start": 68.074,
+        "end": 68.242
+      },
+      {
+        "text": "mismo",
+        "start": 68.295,
+        "end": 68.549
+      },
+      {
+        "text": "ritmo,",
+        "start": 68.622,
+        "end": 68.971
+      },
+      {
+        "text": "el",
+        "start": 69.013,
+        "end": 69.108
+      },
+      {
+        "text": "edificio",
+        "start": 69.151,
+        "end": 69.678
+      },
+      {
+        "text": "entra",
+        "start": 69.752,
+        "end": 70.09
+      },
+      {
+        "text": "en",
+        "start": 70.111,
+        "end": 70.153
+      },
+      {
+        "text": "resonancia",
+        "start": 70.227,
+        "end": 70.955
+      },
+      {
+        "text": "y",
+        "start": 71.145,
+        "end": 71.219
+      },
+      {
+        "text": "sufre",
+        "start": 71.325,
+        "end": 71.747
+      },
+      {
+        "text": "el",
+        "start": 71.768,
+        "end": 71.863
+      },
+      {
+        "text": "mayor",
+        "start": 71.937,
+        "end": 72.317
+      },
+      {
+        "text": "daño.",
+        "start": 72.391,
+        "end": 73.098
+      },
+      {
+        "text": "Para",
+        "start": 73.567,
+        "end": 73.905
+      },
+      {
+        "text": "aguantar,",
+        "start": 73.926,
+        "end": 74.633
+      },
+      {
+        "text": "ese",
+        "start": 74.77,
+        "end": 75.034
+      },
+      {
+        "text": "empuje",
+        "start": 75.055,
+        "end": 75.636
+      },
+      {
+        "text": "baja",
+        "start": 75.719,
+        "end": 76.058
+      },
+      {
+        "text": "hasta",
+        "start": 76.079,
+        "end": 76.289
+      },
+      {
+        "text": "el",
+        "start": 76.321,
+        "end": 76.385
+      },
+      {
+        "text": "cimiento:",
+        "start": 76.427,
+        "end": 77.187
+      },
+      {
+        "text": "por",
+        "start": 77.482,
+        "end": 77.63
+      },
+      {
+        "text": "muros",
+        "start": 77.694,
+        "end": 77.968
+      },
+      {
+        "text": "que",
+        "start": 78.01,
+        "end": 78.073
+      },
+      {
+        "text": "toman",
+        "start": 78.116,
+        "end": 78.338
+      },
+      {
+        "text": "el",
+        "start": 78.39,
+        "end": 78.464
+      },
+      {
+        "text": "100 %",
+        "start": 78.538,
+        "end": 79.456
+      },
+      {
+        "text": "de",
+        "start": 79.509,
+        "end": 79.551
+      },
+      {
+        "text": "la",
+        "start": 79.593,
+        "end": 79.657
+      },
+      {
+        "text": "fuerza,",
+        "start": 79.709,
+        "end": 80.311
+      },
+      {
+        "text": "o",
+        "start": 80.449,
+        "end": 80.607
+      },
+      {
+        "text": "por",
+        "start": 80.67,
+        "end": 80.807
+      },
+      {
+        "text": "marcos",
+        "start": 80.859,
+        "end": 81.156
+      },
+      {
+        "text": "de",
+        "start": 81.177,
+        "end": 81.229
+      },
+      {
+        "text": "columnas",
+        "start": 81.261,
+        "end": 81.757
+      },
+      {
+        "text": "y",
+        "start": 81.82,
+        "end": 81.841
+      },
+      {
+        "text": "vigas.",
+        "start": 81.894,
+        "end": 82.422
+      },
+      {
+        "text": "Otra",
+        "start": 82.833,
+        "end": 83.118
+      },
+      {
+        "text": "salida",
+        "start": 83.15,
+        "end": 83.509
+      },
+      {
+        "text": "es",
+        "start": 83.561,
+        "end": 83.625
+      },
+      {
+        "text": "separar",
+        "start": 83.646,
+        "end": 83.994
+      },
+      {
+        "text": "el",
+        "start": 84.036,
+        "end": 84.079
+      },
+      {
+        "text": "edificio",
+        "start": 84.131,
+        "end": 84.628
+      },
+      {
+        "text": "del",
+        "start": 84.67,
+        "end": 84.775
+      },
+      {
+        "text": "suelo:",
+        "start": 84.839,
+        "end": 85.335
+      },
+      {
+        "text": "aisladores",
+        "start": 85.556,
+        "end": 86.116
+      },
+      {
+        "text": "de",
+        "start": 86.158,
+        "end": 86.211
+      },
+      {
+        "text": "acero",
+        "start": 86.253,
+        "end": 86.58
+      },
+      {
+        "text": "y",
+        "start": 86.622,
+        "end": 86.643
+      },
+      {
+        "text": "caucho",
+        "start": 86.717,
+        "end": 87.108
+      },
+      {
+        "text": "dejan",
+        "start": 87.181,
+        "end": 87.477
+      },
+      {
+        "text": "que",
+        "start": 87.53,
+        "end": 87.593
+      },
+      {
+        "text": "la",
+        "start": 87.635,
+        "end": 87.699
+      },
+      {
+        "text": "tierra",
+        "start": 87.751,
+        "end": 88.09
+      },
+      {
+        "text": "se",
+        "start": 88.142,
+        "end": 88.227
+      },
+      {
+        "text": "mueva",
+        "start": 88.301,
+        "end": 88.596
+      },
+      {
+        "text": "debajo,",
+        "start": 88.638,
+        "end": 89.23
+      },
+      {
+        "text": "y",
+        "start": 89.42,
+        "end": 89.472
+      },
+      {
+        "text": "el",
+        "start": 89.525,
+        "end": 89.578
+      },
+      {
+        "text": "edificio",
+        "start": 89.62,
+        "end": 90.169
+      },
+      {
+        "text": "responde",
+        "start": 90.242,
+        "end": 90.675
+      },
+      {
+        "text": "lento,",
+        "start": 90.781,
+        "end": 91.234
+      },
+      {
+        "text": "como",
+        "start": 91.266,
+        "end": 91.478
+      },
+      {
+        "text": "un",
+        "start": 91.531,
+        "end": 91.593
+      },
+      {
+        "text": "bloque.",
+        "start": 91.657,
+        "end": 92.701
+      },
+      {
+        "text": "En",
+        "start": 93.167,
+        "end": 93.293
+      },
+      {
+        "text": "una",
+        "start": 93.346,
+        "end": 93.473
+      },
+      {
+        "text": "casa,",
+        "start": 93.515,
+        "end": 93.842
+      },
+      {
+        "text": "el",
+        "start": 93.863,
+        "end": 93.938
+      },
+      {
+        "text": "amarre",
+        "start": 94.0,
+        "end": 94.328
+      },
+      {
+        "text": "son",
+        "start": 94.38,
+        "end": 94.57
+      },
+      {
+        "text": "mochetas",
+        "start": 94.634,
+        "end": 95.267
+      },
+      {
+        "text": "y",
+        "start": 95.341,
+        "end": 95.372
+      },
+      {
+        "text": "soleras",
+        "start": 95.426,
+        "end": 95.889
+      },
+      {
+        "text": "de",
+        "start": 95.932,
+        "end": 95.985
+      },
+      {
+        "text": "concreto",
+        "start": 96.027,
+        "end": 96.597
+      },
+      {
+        "text": "y",
+        "start": 96.66,
+        "end": 96.734
+      },
+      {
+        "text": "hierro.",
+        "start": 96.819,
+        "end": 97.368
+      },
+      {
+        "text": "La",
+        "start": 97.716,
+        "end": 97.81
+      },
+      {
+        "text": "que",
+        "start": 97.853,
+        "end": 97.916
+      },
+      {
+        "text": "queda",
+        "start": 97.969,
+        "end": 98.159
+      },
+      {
+        "text": "en",
+        "start": 98.19,
+        "end": 98.243
+      },
+      {
+        "text": "pie",
+        "start": 98.307,
+        "end": 98.518
+      },
+      {
+        "text": "no",
+        "start": 98.623,
+        "end": 98.729
+      },
+      {
+        "text": "tiene",
+        "start": 98.792,
+        "end": 99.035
+      },
+      {
+        "text": "suerte:",
+        "start": 99.078,
+        "end": 99.637
+      },
+      {
+        "text": "las",
+        "start": 99.859,
+        "end": 99.996
+      },
+      {
+        "text": "tiene",
+        "start": 100.049,
+        "end": 100.333
+      },
+      {
+        "text": "bien",
+        "start": 100.418,
+        "end": 100.703
+      },
+      {
+        "text": "hechas.",
+        "start": 100.745,
+        "end": 101.441
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        37.0333,
+        73.5667
+      ]
+    },
+    "seguir": {
+      "t": 56.3,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen · Frontera: Natural Earth · Lugares: © OpenStreetMap · Fuente: AGIES (NSE 2024), CONRED, INE, USGS",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 99.8667,
+      "frase": "La que queda en pie no tiene suerte: tiene mochetas y soleras bien hechas.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "amenaza": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "escuintla",
+            "champerico",
+            "huehuetenango",
+            "santa-cruz-del-quiche",
+            "san-marcos",
+            "totonicapan"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "pueblos"
+    },
+    "suelo": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 400,
+      "altura_max_m": 30,
+      "horizonte": "montanas",
+      "semilla": 11,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "suelocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pisos": 6,
+          "espesor_blando": 0.5,
+          "perforadora": true,
+          "personas": 4,
+          "cimiento": "zapatas",
+          "semilla": 1,
+          "obra": 2.2
+        }
+      ],
+      "protagonista": "suelo",
+      "escena": {
+        "que_pasa": "Antes de diseñar se estudia el suelo del terreno: se perfora y se sacan muestras para ensayarlas; luego la misma sacudida llega desde abajo: bajo el gemelo sobre roca vibra poco, bajo el gemelo sobre suelo blando las capas se ondulan y el edificio se mece más.",
+        "quien": "cuatro técnicos del estudio de suelo: dos en la torre de perforación y dos en la mesa de muestras",
+        "con_que": "perforadora genérica sobre camión chico, muestras de suelo; dos edificios gemelos genéricos",
+        "se_mueve": "el martillo golpea, la varilla con su muestreador baja por el sondeo, la muestra sube y un técnico la lleva a la mesa; luego los frentes de la sacudida: chicos en la roca, crecientes en el blando, y el gemelo sobre blando que se mece mientras el de roca casi no se mueve",
+        "sostiene": [
+          {
+            "que": "perforación del terreno y toma de muestras antes de diseñar",
+            "hecho": "visual-suelo-h01"
+          },
+          {
+            "que": "muestras llevadas a ensayos de campo y laboratorio",
+            "hecho": "visual-suelo-h02"
+          },
+          {
+            "que": "investigar el suelo es obligatorio antes de diseñar (NSE 2.1)",
+            "hecho": "norma-h14"
+          },
+          {
+            "que": "capas rotuladas como roca y suelo blando",
+            "hecho": "tecnica-h10"
+          },
+          {
+            "que": "la roca vibra a frecuencias más altas que el sedimento blando",
+            "hecho": "tecnica-h18"
+          },
+          {
+            "que": "la misma sacudida: el lecho blando la amplifica (México 1985)",
+            "hecho": "visual-suelo-h05"
+          },
+          {
+            "que": "dos gemelos: lo que se siente depende del suelo bajo cada uno",
+            "hecho": "visual-suelo-h08"
+          },
+          {
+            "que": "escena de día",
+            "hecho": "visual-suelo-h07"
+          },
+          {
+            "que": "la perforadora, su camión y su color",
+            "generico": true
+          },
+          {
+            "que": "espesor de las capas y altura de los gemelos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico: no es Ciudad de México ni un terreno de Guatemala; dos edificios iguales para que solo cambie el suelo."
+      },
+      "lugares": {}
+    },
+    "fuerza": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 500,
+      "altura_max_m": 70,
+      "horizonte": "ciudad",
+      "semilla": 23,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "edificios",
+          "tipo": "edificiosperiodo",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alturas_m": {
+            "bajo": 12,
+            "medio": 30,
+            "alto": 60
+          },
+          "fachadas": "transparente",
+          "personas": 6,
+          "resuena": "alto",
+          "semilla": 1
+        }
+      ],
+      "protagonista": "edificios",
+      "escena": {
+        "que_pasa": "Tres edificios genéricos de muros de concreto (12, 30 y 60 m) sobre el mismo suelo: las losas pesan y en la base crece la flecha de la fuerza; cada uno se mece a su ritmo, el bajo rápido y el alto lento; cuando el suelo vibra al ritmo del alto, ese oscila al máximo.",
+        "quien": "nadie (gente en la acera para dar escala)",
+        "con_que": "edificios con losas visibles; flechas de fuerza; el suelo que vibra",
+        "se_mueve": "las losas como pesos, la flecha que crece, pisos que se suman, el vaivén de cada edificio y el alto en resonancia",
+        "sostiene": [
+          {
+            "que": "losas como pesos y flecha en la base: fuerza = coeficiente × peso",
+            "hecho": "tecnica-h15"
+          },
+          {
+            "que": "flechas de fuerza mayores arriba",
+            "hecho": "visual-fuerza-h01"
+          },
+          {
+            "que": "el bajo oscila rápido y el alto lento",
+            "hecho": "tecnica-h16"
+          },
+          {
+            "que": "12 m: 0.32 s, estimado",
+            "hecho": "tecnica-c13"
+          },
+          {
+            "que": "60 m: 1.06 s, estimado",
+            "hecho": "tecnica-c14"
+          },
+          {
+            "que": "el de 60 m en resonancia con el suelo",
+            "hecho": "tecnica-h17"
+          },
+          {
+            "que": "edificios de muros (no marcos), donde vale la fórmula",
+            "hecho": "visual-fuerza-h04"
+          },
+          {
+            "que": "un edificio de 60 m es posible con la NSE 3",
+            "hecho": "visual-fuerza-h05"
+          },
+          {
+            "que": "gente en la acera, número de pisos, colores y ventanas",
+            "generico": true
+          },
+          {
+            "que": "amplitud del vaivén",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico; la amplitud no es una medida y los edificios no son reales."
+      },
+      "lugares": {}
+    },
+    "sistemas": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 400,
+      "altura_max_m": 40,
+      "horizonte": "ciudad",
+      "semilla": 31,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "obra",
+          "tipo": "estructuraobra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pisos": 6,
+          "sistemas": [
+            "marcos",
+            "muros"
+          ],
+          "obreros": 6,
+          "grua": false,
+          "semilla": 1
+        },
+        {
+          "id": "obrero-a",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -30,
+            -22
+          ],
+          "rumbo": 30,
+          "pose": "cargar"
+        },
+        {
+          "id": "obrero-b",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            26,
+            -24
+          ],
+          "rumbo": 330,
+          "pose": "cargar"
+        }
+      ],
+      "protagonista": "obra",
+      "escena": {
+        "que_pasa": "Una obra con dos estructuras sin fachada, una de marcos (columnas y vigas unidas por losas) y una de muros (cajón de concreto), con obreros armando acero y colando concreto; el empuje del sismo entra por las losas y baja, por columnas en una y por muros en la otra, hasta el cimiento.",
+        "quien": "obreros de construcción armando acero, cargando formaleta y colando concreto",
+        "con_que": "varillas, formaleta, concreto, columnas, vigas, losas, muros; grúa y mezcladora genéricas",
+        "se_mueve": "los obreros, la grúa y la mezcladora; las flechas en cada losa y los pulsos que bajan hasta el cimiento, que se enciende",
+        "sostiene": [
+          {
+            "que": "obreros armando acero de refuerzo",
+            "hecho": "visual-sistemas-h02"
+          },
+          {
+            "que": "encofrado donde se cuela el concreto",
+            "hecho": "visual-sistemas-h01"
+          },
+          {
+            "que": "orden: armado, encofrado, vaciado",
+            "hecho": "visual-sistemas-h03"
+          },
+          {
+            "que": "marcos de columnas y vigas unidos por losas",
+            "hecho": "tecnica-h01"
+          },
+          {
+            "que": "cajón de muros que toma el 100 % de la fuerza horizontal",
+            "hecho": "tecnica-h03"
+          },
+          {
+            "que": "muros de concreto reforzado",
+            "hecho": "tecnica-h05"
+          },
+          {
+            "que": "la fuerza baja por una trayectoria clara hasta la cimentación",
+            "hecho": "tecnica-h07"
+          },
+          {
+            "que": "zapatas y placa como cimiento",
+            "hecho": "tecnica-h08"
+          },
+          {
+            "que": "grúa torre, mezcladora, material de la formaleta, número de obreros y de pisos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de dos sistemas de la NSE 3; no es un edificio real ni el cronograma de una obra."
+      },
+      "lugares": {}
+    },
+    "casas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "tamano_m": 300,
+      "horizonte": "montanas",
+      "semilla": 5,
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "casas",
+          "tipo": "casaconfinada",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "obra": "en_obra",
+          "refuerzo_visible": true,
+          "casas_alrededor": 8,
+          "albaniles": 2,
+          "vecinos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 250,
+          "semilla": 5
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            7,
+            -11
+          ],
+          "rumbo": 200,
+          "pose": "cargar"
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": [
+            -5,
+            -12
+          ],
+          "rumbo": 160,
+          "pose": "atender"
+        }
+      ],
+      "protagonista": "casas",
+      "escena": {
+        "que_pasa": "En un lote de pueblo, albañiles levantan una casa de block confinado (mochetas y soleras de concreto con su refuerzo) junto a la casa vecina de adobe con techo de teja; llega la sacudida: el adobe se agrieta, sus muros vuelcan y el techo cae; la confinada se mece y queda en pie.",
+        "quien": "albañiles (uno empuja la carretilla con block, otros cargan y arman la formaleta) y vecinos en la calle",
+        "con_que": "block, varillas y estribos, formaleta de la solera, carretilla; techo de teja sobre vigas de madera en el adobe",
+        "se_mueve": "los albañiles y la carretilla; la sacudida, las grietas y el techo del adobe que cae entre polvo; la confinada que se mece; el refuerzo que se enciende",
+        "sostiene": [
+          {
+            "que": "adobe de bloques de suelo moldeado sin cocer, tono tierra",
+            "hecho": "visual-casas-h01"
+          },
+          {
+            "que": "techo de teja sobre vigas de madera que carga sobre el adobe",
+            "hecho": "visual-casas-h02"
+          },
+          {
+            "que": "grietas en las esquinas, el techo que se separa y muros que vuelcan",
+            "hecho": "visual-casas-h03"
+          },
+          {
+            "que": "adobe sin elementos de borde; techos pesados que se desploman",
+            "hecho": "visual-casas-h04"
+          },
+          {
+            "que": "casa de block confinada: mochetas y soleras rellenas de block",
+            "hecho": "visual-casas-h05"
+          },
+          {
+            "que": "mochetas cada ≤ 2.5 m",
+            "hecho": "visual-casas-h06"
+          },
+          {
+            "que": "block de unos 40 × 20 cm",
+            "hecho": "visual-casas-h07"
+          },
+          {
+            "que": "solera colada con refuerzo y estribos dentro de formaleta, carretilla",
+            "hecho": "visual-casas-h08"
+          },
+          {
+            "que": "tamaño de las casas, colores, puertas, vecinos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de una casa de pueblo; no reproduce un lugar ni una casa de 1976."
+      },
+      "lugares": {}
+    },
+    "aislador": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 400,
+      "altura_max_m": 40,
+      "horizonte": "ciudad",
+      "semilla": 41,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "aislado",
+          "tipo": "aisladorbase",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pisos": 6,
+          "aisladores": 6,
+          "corte": true,
+          "plomo": true,
+          "personas": 2,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "aislado",
+      "escena": {
+        "que_pasa": "Un edificio genérico apoyado sobre una fila de aisladores de acero y caucho entre la cimentación y la superestructura, con un foso alrededor del sótano: el suelo va y viene, los aisladores se deforman de lado y el edificio de arriba se mueve lento, como un bloque.",
+        "quien": "dos técnicos en el sótano junto a los aisladores (figuras de escala, sin oficio afirmado)",
+        "con_que": "aisladores de caucho laminado con placas de acero, cimentación, foso perimetral",
+        "se_mueve": "el suelo y la cimentación; los aisladores en cortante; el edificio lento como bloque; las flechas de ida y vuelta",
+        "sostiene": [
+          {
+            "que": "aislador en corte: capas finas de acero y caucho, placas arriba y abajo",
+            "hecho": "visual-aislador-h01"
+          },
+          {
+            "que": "pila que aguanta el peso y deja mover la cimentación",
+            "hecho": "tecnica-h20"
+          },
+          {
+            "que": "aisladores en fila en el sótano, entre zapata y superestructura",
+            "hecho": "visual-aislador-h02"
+          },
+          {
+            "que": "foso perimetral para moverse de lado sin chocar",
+            "hecho": "visual-aislador-h03"
+          },
+          {
+            "que": "aisladores en cortante y el edificio que casi no se desplaza",
+            "hecho": "visual-aislador-h04"
+          },
+          {
+            "que": "núcleo de plomo al centro",
+            "hecho": "visual-aislador-h05"
+          },
+          {
+            "que": "el edificio responde como bloque, periodo más largo",
+            "hecho": "tecnica-h35"
+          },
+          {
+            "que": "los dos técnicos, número de aisladores, tamaño del edificio y del foso, amplitud",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Mecanismo genérico; no es un edificio de Guatemala (no se afirma que existan aquí)."
+      },
+      "lugares": {}
+    }
+  },
+  "tramos": [
+    {
+      "id": "casas-1",
+      "mundo": "casas",
+      "desde": 0.0,
+      "hasta": 4.9667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 10,
+          "elevacion": 16,
+          "dist_m": 36,
+          "mira_lev_m": 2,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": -5,
+          "elevacion": 13,
+          "dist_m": 32,
+          "mira_lev_m": 2,
+          "t": 4.7333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.4,
+          "tipo": "sacudircasas",
+          "pieza": "casas",
+          "intensidad": 0.8,
+          "danos": 0.7,
+          "polvo": true,
+          "personas": 6,
+          "semilla": 1,
+          "sfx": "grave"
+        }
+      ]
+    },
+    {
+      "id": "amenaza-2",
+      "mundo": "amenaza",
+      "desde": 4.9667,
+      "hasta": 37.0333,
+      "camara": [
+        {
+          "mira": "guatemala",
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 68,
+          "t": 4.9667
+        },
+        {
+          "mira": [
+            -90.75,
+            14.35
+          ],
+          "dist_km": 210,
+          "azimut": -10,
+          "elevacion": 50,
+          "t": 9.8667
+        },
+        {
+          "mira": [
+            -90.8,
+            14.3
+          ],
+          "dist_km": 190,
+          "azimut": -15,
+          "elevacion": 46,
+          "t": 12.8
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 90,
+          "azimut": 5,
+          "elevacion": 48,
+          "t": 24.9333
+        },
+        {
+          "mira": "totonicapan",
+          "dist_km": 230,
+          "azimut": -10,
+          "elevacion": 55,
+          "t": 29.7333
+        },
+        {
+          "mira": "totonicapan",
+          "dist_km": 260,
+          "azimut": -5,
+          "elevacion": 58,
+          "t": 36.5667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "sfx": "whoosh",
+          "t": 5.2
+        },
+        {
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "guatemala",
+            "escuintla",
+            "champerico"
+          ],
+          "t": 9.8667
+        },
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "sfx": "grave",
+          "t": 13.3333
+        },
+        {
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "huehuetenango",
+            "santa-cruz-del-quiche",
+            "san-marcos",
+            "totonicapan"
+          ],
+          "t": 29.7333
+        },
+        {
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "pieza": "frontera",
+          "t": 31.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "guatemala",
+          "texto": "Capital",
+          "t": 9.6,
+          "hasta": 25.1
+        },
+        {
+          "lugar": "escuintla",
+          "texto": "Escuintla",
+          "sub": "Costa sur",
+          "t": 10.3,
+          "hasta": 13.0667
+        },
+        {
+          "lugar": "totonicapan",
+          "texto": "Altiplano y noroccidente",
+          "sub": "Donde está la mayoría del adobe",
+          "t": 29.5,
+          "hasta": 37.0333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "suelo-3",
+      "mundo": "suelo",
+      "desde": 37.0333,
+      "hasta": 49.3667,
+      "camara": [
+        {
+          "mira": [
+            8,
+            -30
+          ],
+          "dist_m": 230,
+          "azimut": 0,
+          "elevacion": 18,
+          "mira_lev_m": 26,
+          "t": 37.0333
+        },
+        {
+          "mira": "suelo.perforadora",
+          "dist_m": 180,
+          "azimut": 4,
+          "elevacion": 16,
+          "t": 38.6667
+        },
+        {
+          "mira": "suelo.perforadora",
+          "dist_m": 170,
+          "azimut": 8,
+          "elevacion": 15,
+          "t": 40.7667
+        },
+        {
+          "mira": [
+            8,
+            -30
+          ],
+          "dist_m": 195,
+          "azimut": 2,
+          "elevacion": 16,
+          "mira_lev_m": 6,
+          "t": 41.8667
+        },
+        {
+          "mira": [
+            12,
+            -30
+          ],
+          "dist_m": 195,
+          "azimut": 6,
+          "elevacion": 15,
+          "mira_lev_m": 6,
+          "t": 49.1667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "pieza": "suelo",
+          "sfx": "foco",
+          "t": 37.0333
+        },
+        {
+          "dur": 3.2,
+          "tipo": "amplificar",
+          "pieza": "suelo",
+          "fase": "estudio",
+          "t": 38.6667
+        },
+        {
+          "dur": 6.5,
+          "tipo": "amplificar",
+          "pieza": "suelo",
+          "fase": "sacudida",
+          "intensidad": 0.8,
+          "contraste": 2.5,
+          "sfx": "grave",
+          "t": 41.8667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "suelo.perforadora",
+          "texto": "Estudio de suelo",
+          "sub": "Perforación y muestras",
+          "alto": 70,
+          "t": 37.0333,
+          "hasta": 40.9333
+        },
+        {
+          "lugar": "suelo.blando",
+          "texto": "Suelo blando",
+          "alto": 70,
+          "t": 40.9333,
+          "hasta": 49.3667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "fuerza-4",
+      "mundo": "fuerza",
+      "desde": 49.3667,
+      "hasta": 73.5667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 140,
+          "azimut": 90,
+          "elevacion": 8,
+          "mira_lev_m": 28,
+          "t": 49.3667
+        },
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 135,
+          "azimut": 84,
+          "elevacion": 9,
+          "mira_lev_m": 28,
+          "t": 55.3667
+        },
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 150,
+          "azimut": 94,
+          "elevacion": 8,
+          "mira_lev_m": 30,
+          "t": 57.2333
+        },
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 145,
+          "azimut": 100,
+          "elevacion": 8,
+          "mira_lev_m": 30,
+          "t": 66.7333
+        },
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 140,
+          "azimut": 104,
+          "elevacion": 8,
+          "mira_lev_m": 32,
+          "t": 69.7667
+        },
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 135,
+          "azimut": 110,
+          "elevacion": 9,
+          "mira_lev_m": 32,
+          "t": 73.1
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.6,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "peso",
+          "sfx": "impacto",
+          "t": 49.5333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "sumar",
+          "edificio": "medio",
+          "losas": 3,
+          "t": 53.5333
+        },
+        {
+          "dur": 7.5,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "periodo",
+          "amplitud": 0.6,
+          "t": 55.7
+        },
+        {
+          "dur": 6.0,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "resonancia",
+          "edificio": "alto",
+          "sfx": "riser",
+          "t": 67.1333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "edificios.base-alto",
+          "texto": "Resonancia",
+          "t": 69.5,
+          "hasta": 73.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "sistemas-5",
+      "mundo": "sistemas",
+      "desde": 73.5667,
+      "hasta": 82.6333,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 165,
+          "azimut": 0,
+          "elevacion": 16,
+          "mira_lev_m": 20,
+          "t": 73.5667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 150,
+          "azimut": 10,
+          "elevacion": 14,
+          "mira_lev_m": 18,
+          "t": 80.4333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 140,
+          "azimut": 16,
+          "elevacion": 13,
+          "mira_lev_m": 17,
+          "t": 82.4333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "pieza": "obra",
+          "sfx": "whoosh",
+          "t": 73.5667
+        },
+        {
+          "dur": 4.0,
+          "tipo": "cargar",
+          "pieza": "obra",
+          "sistema": "muros",
+          "intensidad": 0.6,
+          "t": 75.7333
+        },
+        {
+          "dur": 2.2,
+          "tipo": "cargar",
+          "pieza": "obra",
+          "sistema": "marcos",
+          "intensidad": 0.6,
+          "t": 80.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "obra.muros",
+          "texto": "Muros",
+          "t": 77.2333,
+          "hasta": 80.0333
+        },
+        {
+          "lugar": "obra.marcos",
+          "texto": "Marcos",
+          "sub": "Columnas y vigas",
+          "t": 80.2,
+          "hasta": 82.6333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "aislador-6",
+      "mundo": "aislador",
+      "desde": 82.6333,
+      "hasta": 93.1667,
+      "camara": [
+        {
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 9,
+          "dist_m": 88,
+          "azimut": 90,
+          "elevacion": 8,
+          "t": 82.6333
+        },
+        {
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 3,
+          "dist_m": 40,
+          "azimut": 96,
+          "elevacion": 8,
+          "t": 85.5667
+        },
+        {
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 9,
+          "dist_m": 70,
+          "azimut": 86,
+          "elevacion": 8,
+          "t": 89.4333
+        },
+        {
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 9,
+          "dist_m": 74,
+          "azimut": 84,
+          "elevacion": 8,
+          "t": 92.7
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "pieza": "aislado",
+          "t": 82.8333
+        },
+        {
+          "dur": 6.0,
+          "tipo": "aislar",
+          "pieza": "aislado",
+          "intensidad": 0.8,
+          "comparar": false,
+          "flechas": true,
+          "sfx": "grave",
+          "t": 87.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "aislado.aisladores",
+          "texto": "Aisladores",
+          "sub": "Acero y caucho",
+          "t": 85.3,
+          "hasta": 93.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "casas-7",
+      "mundo": "casas",
+      "desde": 93.1667,
+      "hasta": 104.2333,
+      "camara": [
+        {
+          "mira": "casas.mochetas",
+          "dist_m": 22,
+          "azimut": 20,
+          "elevacion": 16,
+          "mira_lev_m": 1.4,
+          "t": 93.1667
+        },
+        {
+          "mira": "casas.mochetas",
+          "dist_m": 21,
+          "azimut": 14,
+          "elevacion": 16,
+          "mira_lev_m": 1.4,
+          "t": 95.3333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 8,
+          "elevacion": 15,
+          "dist_m": 34,
+          "mira_lev_m": 2,
+          "t": 97.7
+        },
+        {
+          "mira": "casas.mochetas",
+          "dist_m": 26,
+          "azimut": 2,
+          "elevacion": 14,
+          "mira_lev_m": 1.6,
+          "t": 98.6333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": -5,
+          "elevacion": 13,
+          "dist_m": 32,
+          "mira_lev_m": 2,
+          "t": 101.4333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "pieza": "casas",
+          "elemento": "casas.mochetas",
+          "sfx": "foco",
+          "t": 94.6333
+        },
+        {
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "pieza": "casas",
+          "elemento": "casas.soleras",
+          "t": 95.3333
+        },
+        {
+          "dur": 4.0,
+          "tipo": "sacudircasas",
+          "pieza": "casas",
+          "intensidad": 0.8,
+          "danos": 0.7,
+          "polvo": true,
+          "personas": 6,
+          "semilla": 1,
+          "sfx": "grave",
+          "t": 97.7
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "casas.mochetas",
+          "texto": "Mocheta",
+          "t": 94.4,
+          "hasta": 96.3
+        },
+        {
+          "lugar": "casas.soleras",
+          "texto": "Solera",
+          "alto": 190,
+          "t": 95.1,
+          "hasta": 98.9333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

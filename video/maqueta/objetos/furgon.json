@@ -1,0 +1,47 @@
+{
+ "tipo": "furgon",
+ "clase": "objeto",
+ "cuando": "un furgón o microbús de pasajeros que se lee de cerca: la ruta corta, el que lleva gente a la frontera, la agencia de viaje",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 5.4,
+  "ancho_m": 2.0,
+  "alto_m": 2.5
+ },
+ "ejemplo": {
+  "objeto": "furgon"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "trompa corta con capó inclinado y parabrisas",
+  "hilera de ventanas con sus parales y la ventana de la cabina",
+  "puerta corrediza a la derecha con su junta, riel y manija",
+  "cuatro llantas con rin y tuercas bajo sus guardafangos",
+  "parrilla, faros, direccionales, defensas y espejos",
+  "puerta trasera de dos hojas con ventana y pilotos",
+  "parrilla de carga en el techo con dos bultos"
+ ],
+ "animado": "las llantas giran según la marcha (recorrido / radio) y la carrocería se mece apenas; quieto (≤ 0.3 m/s), todo en reposo",
+ "gente": false,
+ "distancia_m": [
+  5,
+  150
+ ],
+ "caja_m": [
+  5.6,
+  2.3,
+  2.7
+ ],
+ "poses": [
+  "marcha",
+  "quieto"
+ ],
+ "notas": "Genérico: ninguna empresa, ruta, librea ni texto. La `variante` elige el color de la carrocería; el protagonista va en el acento. No afirma que sea el medio de todos los que viajan (m405)."
+}

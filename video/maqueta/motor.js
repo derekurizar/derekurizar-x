@@ -20,6 +20,8 @@ const W = M.W, H = M.H, EXAG = M.exageracion, MU = M.mundo;
 const COL = M.col, CFG = M.estilo_cfg;
 const lin = (hex) => new THREE.Color(hex);                       // sRGB → lineal (ColorManagement)
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+// suave(a, b, x): smoothstep de x entre los BORDES a y b (0 antes de a, 1 después de b). Ojo con el orden: el valor va
+// TERCERO (suave(x) o suave(x, a, b) dan NaN o una rampa al revés sin aviso; m418)
 const suave = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
 const hash = (i, k = 0) => { let h = Math.imul((i | 0) + 0x9e3779b9, 0x85ebca6b) ^ Math.imul((k | 0) + 0x7f4a7c15, 0xc2b2ae35); h ^= h >>> 15; h = Math.imul(h, 0x2c1b3c6d); h ^= h >>> 12; return (h >>> 0) / 4294967296; };
 
@@ -155,12 +157,24 @@ function distCadena(cad, x, y) {                                 // distancia (u
     m = Math.min(m, Math.hypot(x - a[0] - dx * h, y - a[1] - dy * h)); }
   return m;
 }
-function enCadena(cad, s) {                                      // {x, y, dx, dy}: punto a s y su dirección (unitaria); null sin cadena
+// LA ALTURA POR PUNTO DE UN CAMINO (m372/m378): una cadena puede traer un quinto valor por punto, [x, y, s, salto, z]: la
+// altura del camino SOBRE EL SUELO DEL MUNDO (ctx.suelo, sin relieve de pieza), en unidades de la escena (un tablero, una
+// rampa). El cuarto sigue siendo el salto. La leen flujo y actor (vía flota.poner {z}), pegar (las cintas) y la cámara
+// que sigue a un móvil. Sin él (null), lo de siempre: la altura del suelo con el relieve de pieza.
+function zEnS(cad, s) {
+  if (!cad || cad.length < 2 || !cad.some((q) => q[4] !== undefined && q[4] !== null)) return null;
+  const z = (q) => +q[4] || 0;
+  if (s <= cad[0][2]) return z(cad[0]);
+  for (let i = 0; i < cad.length - 1; i++) { const a = cad[i], b = cad[i + 1];
+    if (s <= b[2]) { const u = (s - a[2]) / Math.max(1e-6, b[2] - a[2]); return z(a) + (z(b) - z(a)) * u; } }
+  return z(cad[cad.length - 1]);
+}
+function enCadena(cad, s) {                                      // {x, y, dx, dy, z}: punto a s, su dirección (unitaria) y su altura propia (null: sin ella); null sin cadena
   if (!cad || cad.length < 2) return null;
   const L = cad[cad.length - 1][2], sc = clamp(s, 0, L);
   let i = 0; while (i < cad.length - 2 && sc > cad[i + 1][2]) i++;
   const a = cad[i], b = cad[i + 1], d = Math.max(1e-9, Math.hypot(b[0] - a[0], b[1] - a[1])), [x, y] = puntoEnS(cad, sc);
-  return { x, y, dx: (b[0] - a[0]) / d, dy: (b[1] - a[1]) / d };
+  return { x, y, dx: (b[0] - a[0]) / d, dy: (b[1] - a[1]) / d, z: zEnS(cad, sc) };
 }
 
 // ---------- cintas: líneas con ancho en píxeles, pegadas al relieve (las usan falla, frontera, ruta…) ----------
@@ -190,17 +204,20 @@ function geoCinta(pts) {   // pts: [{v: Vector3, s, salto}] (salto: después de 
   g.setAttribute("aLado", F(lado, 1)); g.setAttribute("aS", F(ss, 1)); g.setIndex(idx);
   return g;
 }
-// densifica una polilínea [[x, y, s?, salto?]] a pasos de ≤ `paso` (unidades de la escena) y la pega al suelo
+// densifica una polilínea [[x, y, s?, salto?, z?]] a pasos de ≤ `paso` (unidades de la escena) y la pega al suelo; con
+// `z` (el quinto valor, m372) va a esa altura sobre el suelo del mundo (ctx.suelo) en vez de sobre el relieve
 function pegar(cad, paso, lev) {
   const out = []; let s = 0;
+  const conZ = cad.some((q) => q[4] !== undefined && q[4] !== null);
+  const P = (x, y, z) => conZ ? new THREE.Vector3(x, (ctx.suelo || altura)(x, y) + z + lev, -y) : V3(x, y, lev);
   for (let i = 0; i < cad.length; i++) {
-    const a = cad[i], b = cad[i + 1];
-    out.push({ v: V3(a[0], a[1], lev), s: a[2] !== undefined ? a[2] : s, salto: !!a[3] || !b });
+    const a = cad[i], b = cad[i + 1], za = +a[4] || 0;
+    out.push({ v: P(a[0], a[1], za), s: a[2] !== undefined ? a[2] : s, salto: !!a[3] || !b });
     if (!b) break;
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), zb = +b[4] || 0;
     if (!a[3]) { const k = Math.ceil(L / paso);
       for (let j = 1; j < k; j++) { const u = j / k, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u;
-        out.push({ v: V3(x, y, lev), s: a[2] !== undefined ? a[2] + (b[2] - a[2]) * u : s + L * u, salto: false }); } }
+        out.push({ v: P(x, y, za + (zb - za) * u), s: a[2] !== undefined ? a[2] + (b[2] - a[2]) * u : s + L * u, salto: false }); } }
     s += L;
   }
   return out;
@@ -221,31 +238,80 @@ function cintaSimple(pts, color, ancho, alfa, orden, extra = {}) {
 // ajusta el ancho a la distancia como a las suyas, sin que el módulo copie la fórmula
 function registrarCinta(mat, base, alfa = 1) { const c = { mat, base, alfa }; cintas.push(c); return c; }
 
+// LAS ARISTAS (m352): segmentos sueltos [x0, y0, z0, x1, y1, z1, …] (ya en three: y arriba, z = −norte) como líneas de
+// ANCHO EN PÍXELES (una LineSegments de WebGL siempre mide 1 px: de lejos el grabado de `contorno` no se nota). El núcleo
+// les ajusta el ancho a la distancia como a las cintas; se tapan con lo que tienen delante y no proyectan sombra. Con
+// px ≤ 0 devuelve la LineSegments de 1 px de siempre (lo de antes no cambia).
+function aristas(pos, { color, px = 0, alfa = 1, orden = 3 } = {}) {
+  if (!(px > 0)) {
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3));
+    const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: lin(color), transparent: true, opacity: alfa }));
+    l.frustumCulled = false; l.renderOrder = orden; scene.add(l); return l;
+  }
+  const pts = [];
+  for (let i = 0; i + 5 < pos.length; i += 6) {
+    pts.push({ v: new THREE.Vector3(pos[i], pos[i + 1], pos[i + 2]), s: 0, salto: false });
+    pts.push({ v: new THREE.Vector3(pos[i + 3], pos[i + 4], pos[i + 5]), s: 0, salto: true });
+  }
+  const c = cintaSimple(pts, color, px, alfa, orden);
+  c.mat.polygonOffset = true; c.mat.polygonOffsetFactor = -1; c.mat.polygonOffsetUnits = -4;
+  return c;
+}
+
 const LINEAS = {};    // id de pieza → cinta: «resaltar» la pieza sube su alfa (ctx.linea(id, cinta))
 
+// [estilo:voxel] el LADO del bloque depende de qué tan cerca pasa la cámara (m390). El relieve se parte en bloques de
+// VOXEL_B × VOXEL_B celdas (≈ 4.3 km en el set de Guatemala: el país entero se lee en cubos); donde la cámara baja, cada
+// bloque se subdivide en columnas de 3, 2 o 1 celdas, para que un lago o un cauce chico no queden partidos por dos
+// escalones del tamaño del cuadro. voxelLado(bi, bj, rejilla) → 6 | 3 | 2 | 1 para el bloque (bi, bj): el más fino que pide
+// algún instante de la cámara (muestreada cada 0.5 s) que mira a menos de 2.5 distancias de él. Lo usan mundos/pais.js (las
+// columnas) y superficieVista (donde se posan las piezas): la misma función, la misma superficie. Puro: sale de la cámara.
+const VOXEL_B = 6;
+let VOXEL_CAM = null;
+function voxelLado(bi, bj, G) {
+  if (!VOXEL_CAM) { VOXEL_CAM = [];
+    for (let t = 0; t <= M.dur + 0.01; t += 0.5) { const c = camaraEn(Math.min(t, M.dur)), d = c.dist * MU.km;
+      const b = d < 30 ? 1 : d < 60 ? 2 : d < 120 ? 3 : 6; if (b < VOXEL_B) VOXEL_CAM.push([c.x, c.y, 2.5 * c.dist, b]); } }
+  if (!VOXEL_CAM.length) return VOXEL_B;
+  const x = G.X0 + (bi + 0.5) * VOXEL_B * G.CX, y = G.Y1 - (bj + 0.5) * VOXEL_B * G.CY; let b = VOXEL_B;
+  for (const q of VOXEL_CAM) if (q[3] < b && Math.hypot(x - q[0], y - q[1]) <= q[2]) b = q[3];
+  return b;
+}
+// [/estilo:voxel]
 // ---------- el suelo que se VE (m305) ----------
 // mundos/pais.js arma la malla del relieve con una celda de cada dos (en voxel, columnas de 6 × 6 celdas): un punto entre
 // dos vértices queda debajo o encima de lo que se ve si se posa con ctx.altura. superficieVista(base) da esa misma
 // superficie (exacta en los centros de celda) sobre `base`; ctx.sueloVisto(x, y) es la del suelo del mundo SIN el relieve de
 // pieza (lo que necesitan los conos y los lagos). Solo en un mundo con relieve (pais); en los demás, la altura misma.
+// m353: un mundo cuya malla de suelo es otra rejilla (ciudad: una celda por vértice) la publica en ctx.rejillaSuelo
+// {X0, Y1, CX, CY, ancho, alto, paso} y sueloVisto la sigue igual (triángulo a triángulo).
 function superficieVista(base) {
-  const R = M.relieve;
-  if (!R || !R.proyeccion || !R.caja) return base;
-  const P = R.proyeccion, C = R.caja;
-  const X0 = (C.lon_min - P.lon0) * P.km_lon, X1 = (C.lon_max - P.lon0) * P.km_lon, Y1 = (C.lat_max - P.lat0) * P.km_lat, Y0 = (C.lat_min - P.lat0) * P.km_lat;
-  const CX = (X1 - X0) / R.ancho, CY = (Y1 - Y0) / R.alto;
+  const G = ctx.rejillaSuelo, R = M.relieve;
+  let X0, Y1, CX, CY, ANCHO, ALTO, PASO = 2, cubos = ES.cubos;
+  if (G) { ({ X0, Y1, CX, CY } = G); ANCHO = G.ancho; ALTO = G.alto; PASO = G.paso || 1; cubos = false; }
+  else {
+    if (!R || !R.proyeccion || !R.caja) return base;
+    const P = R.proyeccion, C = R.caja;
+    X0 = (C.lon_min - P.lon0) * P.km_lon; const X1 = (C.lon_max - P.lon0) * P.km_lon; Y1 = (C.lat_max - P.lat0) * P.km_lat; const Y0 = (C.lat_min - P.lat0) * P.km_lat;
+    CX = (X1 - X0) / R.ancho; CY = (Y1 - Y0) / R.alto; ANCHO = R.ancho; ALTO = R.alto;
+  }
   const celda = (ci, cj) => base(X0 + (ci + 0.5) * CX, Y1 - (cj + 0.5) * CY);
-  if (ES.cubos) {   // voxel: el tope de la columna (la media del bloque en escalones de 300 m)
-    const B = 6, paso = 0.3 * EXAG, memo = new Map(), nbx = Math.floor(R.ancho / B), nby = Math.floor(R.alto / B);
+  const R2 = { ancho: ANCHO, alto: ALTO };
+  if (cubos) {   // voxel: el tope de la columna (la media del bloque en escalones de 300 m); el lado del bloque, voxelLado
+    const R = R2;
+    const B = VOXEL_B, paso = 0.3 * EXAG, memo = new Map(), nbx = Math.floor(R.ancho / B), nby = Math.floor(R.alto / B);
     return (x, y) => {
-      const bi = clamp(Math.floor((x - X0) / CX / B), 0, nbx - 1), bj = clamp(Math.floor((Y1 - y) / CY / B), 0, nby - 1), k = bj * nbx + bi;
+      const fx = (x - X0) / CX, fy = (Y1 - y) / CY;
+      const bi = clamp(Math.floor(fx / B), 0, nbx - 1), bj = clamp(Math.floor(fy / B), 0, nby - 1), b = voxelLado(bi, bj, { X0, Y1, CX, CY });
+      const si = clamp(Math.floor((fx - bi * B) / b), 0, B / b - 1), sj = clamp(Math.floor((fy - bj * B) / b), 0, B / b - 1);
+      const k = (bj * nbx + bi) * 36 + sj * 6 + si;
       if (!memo.has(k)) { let s = 0, n = 0;
-        for (let b = 0; b < B; b++) for (let a = 0; a < B; a++) { const h = celda(bi * B + a, bj * B + b); s += h; if (h > 0) n++; }
-        memo.set(k, n > B * B / 2 ? Math.max(1, Math.round(s / (B * B) / paso)) * paso : paso * 0.35); }
+        for (let q = 0; q < b; q++) for (let a = 0; a < b; a++) { const h = celda(bi * B + si * b + a, bj * B + sj * b + q); s += h; if (h > 0) n++; }
+        memo.set(k, n > b * b / 2 ? Math.max(1, Math.round(s / (b * b) / paso)) * paso : paso * 0.35); }
       return memo.get(k);
     };
   }
-  const PASO = 2, nx = Math.floor((R.ancho - 1) / PASO) + 1, ny = Math.floor((R.alto - 1) / PASO) + 1;
+  const nx = Math.floor((ANCHO - 1) / PASO) + 1, ny = Math.floor((ALTO - 1) / PASO) + 1;
   return (x, y) => {   // el triángulo de la malla que pisa (x, y): a–b arriba, c–d abajo, diagonal b–c
     const fi = clamp(((x - X0) / CX - 0.5) / PASO, 0, nx - 1.0001), fj = clamp(((Y1 - y) / CY - 0.5) / PASO, 0, ny - 1.0001);
     const i = Math.floor(fi), j = Math.floor(fj), u = fi - i, v = fj - j;
@@ -335,23 +401,116 @@ const malla = {
     for (const p of pts) { acc.pos.push(p.x, ctx.suelo(p.x, p.y) + lev, -p.y); acc.col.push(color.r, color.g, color.b); }
     for (const t of THREE.ShapeUtils.triangulateShape(pts, [])) acc.idx.push(base + t[0], base + t[1], base + t[2]);
   },
+  // m377: una PARED vertical a lo largo de pts [[x, y, z?], …] (bordillos, separadores, barandas, muros): de lev0 a lev1
+  // (unidades) sobre el suelo del mundo + el z del punto (si lo trae: un tablero), sombreada por la luz del estilo. Con
+  // `grosor` (unidades) es un muro con sus dos caras, su canto arriba y sus dos cabos; sin él, una cara (la de la
+  // izquierda del sentido de pts; `lado: -1`, la otra). `paso`: densifica (la base sigue el suelo).
+  pared(acc, pts, lev0, lev1, color, { grosor = 0, lado = 1, paso = 0 } = {}) {
+    let d = pts;
+    if (paso > 0) { d = [];
+      for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.max(1, Math.ceil(L / paso)), za = +a[2] || 0, zb = +b[2] || 0;
+        for (let j = 0; j < k; j++) d.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k, za + (zb - za) * j / k]); }
+      d.push(pts[pts.length - 1]); }
+    if (d.length < 2) return;
+    const n = d.length, h = grosor / 2;
+    const nor = (i) => { const a = d[Math.max(0, i - 1)], b = d[Math.min(n - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; };
+    const cara = (P, nx, ny, nz) => { const k = sombra(nx, ny, nz), q = acc.pos.length / 3;
+      for (const p of P) { acc.pos.push(p[0], p[1], p[2]); acc.col.push(color.r * k, color.g * k, color.b * k); }
+      acc.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); };
+    const pie = (x, y, z, lev) => [x, ctx.suelo(x, y) + z + lev, -y];
+    // un costado: corrido o (lado ±1) a la mitad del grosor
+    const costado = (s) => {
+      for (let i = 0; i < n - 1; i++) {
+        const a = d[i], b = d[i + 1], na = nor(i), nb = nor(i + 1), ax = a[0] + na[0] * h * s, ay = a[1] + na[1] * h * s, bx = b[0] + nb[0] * h * s, by = b[1] + nb[1] * h * s;
+        const za = +a[2] || 0, zb = +b[2] || 0, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+        const P = [pie(ax, ay, za, lev0), pie(bx, by, zb, lev0), pie(bx, by, zb, lev1), pie(ax, ay, za, lev1)];
+        if (s < 0) P.reverse();
+        cara(P, -dy / L * s, 0, -dx / L * s);                      // normal hacia ese lado (en three: x, y arriba, z = −norte)
+      }
+    };
+    if (!(grosor > 0)) { costado(lado); return; }
+    costado(1); costado(-1);
+    for (let i = 0; i < n - 1; i++) {                               // el canto de arriba
+      const a = d[i], b = d[i + 1], na = nor(i), nb = nor(i + 1), za = +a[2] || 0, zb = +b[2] || 0;
+      cara([pie(a[0] + na[0] * h, a[1] + na[1] * h, za, lev1), pie(a[0] - na[0] * h, a[1] - na[1] * h, za, lev1), pie(b[0] - nb[0] * h, b[1] - nb[1] * h, zb, lev1), pie(b[0] + nb[0] * h, b[1] + nb[1] * h, zb, lev1)], 0, 1, 0);
+    }
+    for (const i of [0, n - 1]) {                                   // los dos cabos
+      const p = d[i], q = d[i === 0 ? 1 : n - 2], L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, nn = nor(i), z = +p[2] || 0;
+      cara([pie(p[0] + nn[0] * h, p[1] + nn[1] * h, z, lev0), pie(p[0] - nn[0] * h, p[1] - nn[1] * h, z, lev0), pie(p[0] - nn[0] * h, p[1] - nn[1] * h, z, lev1), pie(p[0] + nn[0] * h, p[1] + nn[1] * h, z, lev1)],
+        (p[0] - q[0]) / L, 0, -(p[1] - q[1]) / L);
+    }
+  },
+  // m377: una CAJA (un bloque, un pilar, una caseta) centrada en (x, y), `largo` a lo largo de `rumbo` (radianes; 0 = este),
+  // `ancho` a lo ancho, de lev0 a lev1 (unidades) sobre el suelo del mundo en su centro (+ `z`: sobre un tablero); cinco caras
+  // sombreadas (sin fondo). `colorTapa`: otro color para la de arriba.
+  caja(acc, x, y, largo, ancho, lev0, lev1, rumbo, color, { z = 0, colorTapa = null } = {}) {
+    const ux = Math.cos(rumbo), uy = Math.sin(rumbo), vx = -uy, vy = ux, l = largo / 2, w = ancho / 2, g = ctx.suelo(x, y) + z;
+    const P = (s, t, lev) => [x + ux * s + vx * t, g + lev, -(y + uy * s + vy * t)];
+    const cara = (Q, nx, ny, nz, col) => { const k = sombra(nx, ny, nz), q = acc.pos.length / 3;
+      for (const p of Q) { acc.pos.push(p[0], p[1], p[2]); acc.col.push(col.r * k, col.g * k, col.b * k); }
+      acc.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); };
+    cara([P(l, -w, lev0), P(l, w, lev0), P(l, w, lev1), P(l, -w, lev1)], ux, 0, -uy, color);
+    cara([P(-l, w, lev0), P(-l, -w, lev0), P(-l, -w, lev1), P(-l, w, lev1)], -ux, 0, uy, color);
+    cara([P(l, w, lev0), P(-l, w, lev0), P(-l, w, lev1), P(l, w, lev1)], vx, 0, -vy, color);
+    cara([P(-l, -w, lev0), P(l, -w, lev0), P(l, -w, lev1), P(-l, -w, lev1)], -vx, 0, vy, color);
+    cara([P(-l, -w, lev1), P(l, -w, lev1), P(l, w, lev1), P(-l, w, lev1)], 0, 1, 0, colorTapa || color);
+  },
+  // m306: GRUPOS por vértice (una casa, un vehículo armado a mano): lo que se añade al acumulador desde `desde` (un índice
+  // de vértice, acc.pos.length / 3 tomado antes) es del grupo g (1, 2, …; 0 = ninguno). Un material con `grupos: N` lo
+  // hunde (`hundir(mat, g, unidades)`) y apaga lo que emite luz (`apagar(mat, g, 0–1)`) por grupo, sin rehacer la malla.
+  marcarGrupo(acc, desde, g) {
+    acc.grp = acc.grp || [];
+    const n = acc.pos.length / 3;
+    while (acc.grp.length < desde) acc.grp.push(0);
+    while (acc.grp.length < n) acc.grp.push(g);
+  },
   geometria(acc) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(acc.pos), 3));
     g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(acc.col), 3));
+    if (acc.grp) { const n = acc.pos.length / 3, a = new Float32Array(n); a.set(acc.grp.slice(0, n)); g.setAttribute("aGrupo", new THREE.BufferAttribute(a, 1)); }
     g.setIndex(acc.pos.length / 3 > 65535 ? new THREE.BufferAttribute(new Uint32Array(acc.idx), 1) : new THREE.BufferAttribute(new Uint16Array(acc.idx), 1));
     return g;
   },
   // material de superficie: color por vértice × uBrillo, con niebla y el grano del estilo; alfa < 1 = transparente.
-  // desfase: polygonOffset (lo de encima del suelo gana sin subirlo de más)
-  material({ alfa = 1, orden = 0, desfase = 0, aditivo = false } = {}) {
-    return new THREE.ShaderMaterial({ uniforms: { ...uComun(), uBrillo: { value: 1 }, uAlfa: { value: alfa }, cTinte: { value: new THREE.Color(0, 0, 0) }, uTinte: { value: 0 } },
+  // desfase: polygonOffset (lo de encima del suelo gana sin subirlo de más). Opcionales (lo de antes no cambia sin ellos):
+  //   sombra:  cuánto oscurece la sombra real lo que cae sobre esta superficie (0–1; m379: los tableros sobre su asfalto);
+  //            solo donde el estilo trae sombras reales
+  //   textura: manchas y grano fijos en el mundo (0–1; m265: el asfalto y las aceras de día no son un color plano)
+  //   juntas:  cada cuántas unidades una junta (losas de acera, plazas); 0 = sin juntas
+  //   lejos:   más contraste a lo lejos (0–1; m265: los muros del fondo no se lavan con la bruma)
+  //   grupos:  N grupos por vértice (malla.marcarGrupo): hundir / apagar por grupo
+  material({ alfa = 1, orden = 0, desfase = 0, aditivo = false, sombra: kSombra, textura = 0, juntas = 0, lejos = 0, grupos = 0 } = {}) {
+    const U = { ...uComun(), uBrillo: { value: 1 }, uAlfa: { value: alfa }, cTinte: { value: new THREE.Color(0, 0, 0) }, uTinte: { value: 0 },
+      uTex: { value: textura }, uJuntas: { value: juntas }, uLejos: { value: lejos } };
+    if (kSombra !== undefined && kSombra !== null && U_SOMBRA.uSombraK.value > 0) U.uSombraK = { value: clamp(kSombra) };
+    const NG = Math.max(0, Math.min(128, grupos | 0));
+    if (NG) { U.uHund = { value: new Array(NG + 1).fill(0) }; U.uApaga = { value: new Array(NG + 1).fill(0) }; }
+    const vs = NG
+      ? `attribute vec3 color; attribute float aGrupo; uniform float uHund[${NG + 1}]; uniform float uApaga[${NG + 1}]; varying vec3 vCol, vPos;
+         void main(){ int g = int(aGrupo + 0.5); float h = 0.0, ap = 0.0;
+           for (int i = 1; i <= ${NG}; i++) if (i == g) { h = uHund[i]; ap = uApaga[i]; }
+           vec3 p = position - vec3(0.0, h, 0.0);
+           float lum = max(color.r, max(color.g, color.b)); vCol = color * mix(1.0, 0.35, ap * smoothstep(0.55, 0.9, lum));
+           vPos = (modelMatrix * vec4(p, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`
+      : "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color; vPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
+    return new THREE.ShaderMaterial({ uniforms: U,
       transparent: alfa < 1 || aditivo, depthWrite: alfa >= 1 && !aditivo, side: THREE.DoubleSide, blending: aditivo ? THREE.AdditiveBlending : THREE.NormalBlending,
       polygonOffset: desfase !== 0, polygonOffsetFactor: -desfase, polygonOffsetUnits: -desfase * 2,
-      vertexShader: "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color; vPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-      fragmentShader: GLSL_COMUN + "uniform float uBrillo, uAlfa, uTinte; uniform vec3 cTinte; varying vec3 vCol, vPos;" +
-        "void main(){ vec3 c = mix(vCol, cTinte, uTinte) * uBrillo; gl_FragColor = vec4(salida(niebla(c, vPos, gl_FragCoord.xy), gl_FragCoord.xy), uAlfa); }" });
+      vertexShader: vs,
+      fragmentShader: GLSL_COMUN + "uniform float uBrillo, uAlfa, uTinte, uTex, uJuntas, uLejos; uniform vec3 cTinte; varying vec3 vCol, vPos;" +
+        "void main(){ vec3 c = mix(vCol, cTinte, uTinte) * uBrillo;" +
+        // la textura: manchas grandes, manchas chicas y grano fino, fijos en el mundo (un metro de la escena = 1 unidad en ciudad y esquema)
+        " if (uTex > 0.0) { vec2 q = vPos.xz; float tx = (ruido2(q * 0.06) - 0.5) * 0.22 + (ruido2(q * 0.45 + 7.0) - 0.5) * 0.12 + (ruido(q * 3.0) - 0.5) * 0.07; c *= 1.0 + tx * uTex; }" +
+        " if (uJuntas > 0.0) { vec2 g = vPos.xz / uJuntas; vec2 f = abs(fract(g - 0.5) - 0.5) / max(fwidth(g), vec2(1e-5)); c *= 1.0 - 0.22 * (1.0 - smoothstep(0.4, 1.4, min(f.x, f.y))); }" +
+        // a lo lejos: un poco más oscuro y menos bruma (la bruma de la cámara lava los muros del fondo)
+        " if (uLejos > 0.0) { float f = smoothstep(uNiebla.x * 0.25, uNiebla.y * 0.7, distance(vPos, cameraPosition)); c *= 1.0 - 0.3 * uLejos * f; }" +
+        " vec3 n = niebla(c, vPos, gl_FragCoord.xy); if (uLejos > 0.0) { float f2 = smoothstep(uNiebla.x, uNiebla.y, distance(vPos, cameraPosition)); n = mix(n, c * uHora, 0.4 * uLejos * f2 * (1.0 - f2)); }" +
+        " gl_FragColor = vec4(salida(n, gl_FragCoord.xy), uAlfa); }" });
   },
+  // un grupo de un material con `grupos`: hundirlo (unidades de la escena) o apagar lo que emite (0–1)
+  hundir(mat, g, v) { if (mat.uniforms.uHund && g > 0 && g < mat.uniforms.uHund.value.length) mat.uniforms.uHund.value[g] = v; },
+  apagar(mat, g, v) { if (mat.uniforms.uApaga && g > 0 && g < mat.uniforms.uApaga.value.length) mat.uniforms.uApaga.value[g] = v; },
   // una malla lista en la escena
   poner(acc, mat, orden = 0) { const m = new THREE.Mesh(malla.geometria(acc), mat); m.frustumCulled = false; m.renderOrder = orden; scene.add(m); return m; },
 };
@@ -379,7 +538,41 @@ function campoEn(c, x, y) {                                       // la altura d
     return mejor <= c.ancho ? zm : null; }
   return null;
 }
-function relieve(x, y) { let h = null; for (const c of CAMPOS) { const v = campoEn(c, x, y); if (v !== null && (h === null || v > h)) h = v; } return h || 0; }
+// m365: dos marcas opcionales por campo (el mismo cálculo que _relieve.en):
+//   hundir: true        el campo RESTA (una barranca, una fosa): manda el más hondo de ellos y se suma al más alto de los
+//                       demás; la malla del mundo pais lo dibuja (mundos/pais.js: ctx.hundido)
+//   solo_caminos: [n…]  el campo solo vale para lo que sigue esos caminos (un tablero: el flujo de abajo no salta a él);
+//                       ctx.altura no lo cuenta
+function relieve(x, y, camino = null) {
+  let h = null, b = null;
+  for (const c of CAMPOS) {
+    if (c.solo_caminos && (camino === null || c.solo_caminos.indexOf(camino) < 0)) continue;
+    const v = campoEn(c, x, y); if (v === null) continue;
+    if (c.hundir) { if (b === null || v < b) b = v; } else if (h === null || v > h) h = v;
+  }
+  return (h || 0) + (b || 0);
+}
+const HAY_HUNDIR = CAMPOS.some((c) => c.hundir), HAY_SOLO = CAMPOS.some((c) => c.solo_caminos);
+function hundido(x, y) {   // solo lo que restan los campos `hundir` (sin solo_caminos): lo que la malla del mundo baja
+  if (!HAY_HUNDIR) return 0;
+  let b = 0; for (const c of CAMPOS) if (c.hundir && !c.solo_caminos) { const v = campoEn(c, x, y); if (v !== null && v < b) b = v; }
+  return b;
+}
+// la altura de lo que va por un camino en s: su z propia (sobre el suelo del mundo) o, con campos solo_caminos, el suelo
+// más el relieve que vale para ese camino; null = la altura del suelo de siempre (ctx.altura)
+function alturaEnCamino(nombre, s) {
+  const cad = ctx.camino(nombre); if (!cad) return null;
+  const q = enCadena(cad, s); if (!q) return null;
+  if (q.z !== null) return ctx.suelo(q.x, q.y) + q.z;
+  if (HAY_SOLO) return ctx.suelo(q.x, q.y) + relieve(q.x, q.y, nombre);
+  return null;
+}
+// {z, sub} para flota.poner: la altura en s y la pendiente (lo que sube por unidad hacia adelante), o null
+function posarEnCamino(nombre, s, h) {
+  const z = alturaEnCamino(nombre, s); if (z === null) return null;
+  const za = alturaEnCamino(nombre, s + h), zb = alturaEnCamino(nombre, s - h);
+  return { z, sub: (za - zb) / (2 * h) };
+}
 
 // ---------- lo que se mueve (piezas actor y flujo): trayectorias, móviles y la flota de objetos ----------
 // Una trayectoria es s(t) lineal por tramos (T, S: la calcula scripts/maqueta_tipos/_movimiento.py, que también la usan
@@ -405,11 +598,34 @@ const tray = {
 // sigue y las anotaciones). Un ancla resuelta es {x, y} (fija) o {movil, n, desfase: [adelante, izquierda], lev}
 const MOVILES = {};
 function anclaEn(A, t) {
-  if (A.movil === undefined) return { x: A.x, y: A.y, dx: 1, dy: 0, v: 0, vis: true, lev: 0 };
+  if (A.movil === undefined) return { x: A.x, y: A.y, dx: 1, dy: 0, v: 0, vis: true, lev: A.lev || 0 };   // lev: un lugar publicado a una altura (m298)
   const m = MOVILES[A.movil]; if (!m) throw new Error("ancla sin móvil: " + A.movil);
-  const q = m(t, A.n || 0), d = A.desfase || [0, 0];
-  return { x: q.x + q.dx * d[0] - q.dy * d[1], y: q.y + q.dy * d[0] + q.dx * d[1], dx: q.dx, dy: q.dy, v: q.v, vis: q.vis, lev: A.lev || 0 };
+  const q = m(t, A.n || 0), d = A.desfase || [0, 0], x = q.x + q.dx * d[0] - q.dy * d[1], y = q.y + q.dy * d[0] + q.dx * d[1];
+  // un móvil sobre un camino con altura propia (q.z, m372): el ancla sube con él (lev ya cuenta lo que sube sobre el suelo)
+  const sobre = q.z !== undefined && q.z !== null ? q.z - altura(x, y) : 0;
+  return { x, y, dx: q.dx, dy: q.dy, v: q.v, vis: q.vis, lev: (A.lev || 0) + sobre };
 }
+
+// ---------- ZONAS (m331, m365, m379): un círculo {x, y, r} o un polígono {poligono: [x0, y0, x1, y1, …]} en unidades de la
+// escena (o una lista de ellos). Las usan los recortes de calles, ctx.ocultar y quien las necesite (ctx.enZona).
+function enZona(z, x, y) {
+  if (!z) return false;
+  if (Array.isArray(z)) return z.some((q) => enZona(q, x, y));
+  if (z.poligono) return dentroPol(z.poligono, x, y);
+  if (z.r !== undefined) return Math.hypot(x - z.x, y - z.y) <= z.r;
+  return false;
+}
+// LO QUE UN EVENTO RETIRA (m365): ctx.ocultar(pieza, zona, k) en su aplicar (k 0–1: cuánto se encoge); la flota de esa pieza
+// (op.pieza: actor, flujo y las piezas que lo pasen) encoge lo que cae en la zona. Se rehace en cada cuadro (seek puro).
+function ocultoEn(pieza, x, y) {
+  const L = ctx.cuadro && ctx.cuadro.ocultos && ctx.cuadro.ocultos[pieza]; if (!L) return 0;
+  let k = 0; for (const o of L) if (o.zona === null || enZona(o.zona, x, y)) k = Math.max(k, o.k);
+  return clamp(k);
+}
+// LOS RECORTES (m379): la huella que una pieza publica (`_recorte` en su resolver: zona o lista de zonas): calles no dibuja
+// dentro. Se juntan de todas las piezas al cargar (el orden de armado no importa).
+const RECORTES = [];
+for (const p of M.piezas) if (p._recorte) for (const z of [].concat(p._recorte)) RECORTES.push(Object.assign({ pieza: p.id }, z));
 
 // la FLOTA: n objetos de un tipo (video/maqueta/objetos/<tipo>.js) en una InstancedMesh (una malla para todos), con la luz
 // del estilo calculada en el shader (el objeto gira), su color por instancia (las partes con `tinte`) y, de noche, sus luces:
@@ -457,7 +673,9 @@ function flota(tipo, n, op = {}) {
   // (radianes alrededor de su pivote y metros), función pura de t: cada grupo es otra InstancedMesh con la misma instancia.
   // `op.adjuntos`: partes de más que la pieza le pone al objeto, atadas a uno de sus grupos (la herramienta en la mano: un
   // rastrillo en `brazo_d`): [{geo, color, grupo, luz?}] en metros, en los ejes del objeto. `op.pose`: el nombre de la pose
-  // que la pieza pide (o i → nombre): el objeto la recibe en pose(t, i, ctx, {vel, pose}).
+  // que la pieza pide, un objeto con sus parámetros ({nombre, periodo, fase, mochila…}: el actor lo arma con `pose_param`)
+  // o una función (i, t) → nombre u objeto (m404: t = el segundo del cuadro; la pose de una instancia puede cambiar con
+  // el tiempo: camina, se detiene y habla): el objeto la recibe en pose(t, i, ctx, {vel, pose}).
   const todas = O.partes(ctx).concat(op.adjuntos || []), GR = O.grupos || {};
   const mallas = [["", todas.filter((p) => !p.grupo || !GR[p.grupo])]].concat(Object.keys(GR).map((g) => [g, todas.filter((p) => p.grupo === g)]))
     .filter(([, ps]) => ps.length).map(([g, ps]) => {
@@ -520,15 +738,25 @@ function flota(tipo, n, op = {}) {
   return {
     n: N1, mesh: im,
     // el objeto i en (x, y) mirando hacia (dx, dy), con escala k (0 = no se ve) y freno 0–1 (aviva los pilotos)
-    poner(i, x, y, dx, dy, k = 1, freno = 0, vel = null) {   // vel: m/s de quien la lleva (la pose de un objeto articulado la puede usar)
-      let z = altura(x, y) + (op.lev || 0) * um, sub = 0;         // sub: lo que sube por metro hacia adelante (la pendiente)
+    // o (opcional, m372): {z: la altura (unidades de la escena) donde va en vez de la del suelo, sub: su pendiente (lo que
+    // sube por unidad hacia adelante), lev: metros de más para ESTE objeto}. Lo usan flujo y actor sobre un camino con z.
+    poner(i, x, y, dx, dy, k = 1, freno = 0, vel = null, o = null) {   // vel: m/s de quien la lleva (la pose de un objeto articulado la puede usar)
+      const lev = ((op.lev || 0) + ((o && o.lev) || 0)) * um;
+      if (op.pieza !== undefined && k > 0) k *= 1 - ocultoEn(op.pieza, x, y);   // m365: lo que un evento retira (ctx.ocultar)
+      let z = altura(x, y) + lev, sub = 0;                        // sub: lo que sube por metro hacia adelante (la pendiente)
       q.setFromAxisAngle(Y, Math.atan2(dy, dx));
-      if (cabecea && k > 0) { const h = ejes * k, za = altura(x + dx * h, y + dy * h), zb = altura(x - dx * h, y - dy * h);
-        z = (za + zb) / 2 + (op.lev || 0) * um; sub = (za - zb) / (2 * h); q.multiply(qC.setFromAxisAngle(Zd, Math.atan(sub))); }
+      if (o && o.z !== undefined && o.z !== null) {
+        z = o.z + lev; sub = o.sub || 0;
+        if (O.cabecea === true && op.cabeceo !== false && k > 0 && sub) q.multiply(qC.setFromAxisAngle(Zd, Math.atan(sub)));
+      } else if (cabecea && k > 0) { const h = ejes * k, za = altura(x + dx * h, y + dy * h), zb = altura(x - dx * h, y - dy * h);
+        z = (za + zb) / 2 + lev; sub = (za - zb) / (2 * h); q.multiply(qC.setFromAxisAngle(Zd, Math.atan(sub))); }
       e.set(x, z, -y); sc.setScalar(k0 * k);
       m4.compose(e, q, sc);
       // `op.semilla` (el actor la pasa desde su id): cada instancia de cada pieza con su propio desfase en la pose
-      const pose = mallas.length > 1 && O.pose ? (O.pose((ctx.cuadro || {}).t || 0, i + (op.semilla || 0), ctx, { vel, pose: typeof op.pose === "function" ? op.pose(i) : op.pose || null }) || {}) : {};
+      // `op.pose_desde` (m331): la pose pedida empieza en ese segundo (su reloj corre desde ahí); antes, la pose de reposo
+      const tc = (ctx.cuadro || {}).t || 0, pd = op.pose_desde, antes = pd !== undefined && pd !== null && tc < pd;
+      const pose = mallas.length > 1 && O.pose ? (O.pose(antes || pd === undefined || pd === null ? tc : tc - pd, i + (op.semilla || 0), ctx,
+        { vel, pose: antes ? null : typeof op.pose === "function" ? op.pose(i, tc) : op.pose || null }) || {}) : {};
       // cada grupo gira en su pivote; con `padre`, encima del giro de su padre (el brazo sigue al torso, el codo al brazo)
       const loc = {};
       const local = (g) => {
@@ -580,7 +808,7 @@ const CL = M.camara;
 // maqueta3d.camara_en con la `_pos` de la clave); las demás, su punto fijo
 function miraDe(k, t) {
   if (!k.sigue) return [k.x, k.y, k.alt];
-  const q = anclaEn(k.sigue, t); return [q.x, q.y, altura(q.x, q.y) + (k.lev || 0)];   // lev: `mira_lev_m` de la clave
+  const q = anclaEn(k.sigue, t); return [q.x, q.y, altura(q.x, q.y) + (q.lev - (k.sigue.lev || 0)) + (k.lev || 0)];   // lev: `mira_lev_m` de la clave (q.lev: lo que sube un camino con z)
 }
 function camaraEn(t) {
   let i = 0; while (i < CL.length - 2 && t > CL[i + 1].t) i++;
@@ -635,21 +863,37 @@ const ctx = {
   escala: MU.escala, unidad_m: MU.unidad_m, metros: (v) => v / MU.unidad_m,   // metros reales → unidades de la escena
   caja: MU.caja, caminos: MU.caminos || {}, lugares: MU.lugares || {},
   camino: (nombre) => (MU.caminos || {})[nombre] || null,
-  enCamino: (nombre, s) => enCadena(ctx.camino(nombre), s),      // {x, y, dx, dy}: el punto a s de su inicio y hacia dónde va
-  puntoEnS, distCadena,
+  enCamino: (nombre, s) => enCadena(ctx.camino(nombre), s),      // {x, y, dx, dy, z}: el punto a s de su inicio, hacia dónde va y su altura propia (null: sin ella)
+  puntoEnS, distCadena, zEnS,                                    // zEnS(cad, s): la altura propia de una cadena [x, y, s, salto, z] (m372)
+  alturaEnCamino, posarEnCamino,                                 // la altura (y la pendiente) de lo que va por un camino con z o con campos solo_caminos; null = la del suelo
+  enZona, recortes: RECORTES,                                    // enZona(zona, x, y): círculo {x, y, r} o {poligono}; recortes: las huellas `_recorte` de las piezas (m379)
+  ocultar: (pieza, zona, k = 1) => { const O = ctx.cuadro.ocultos; (O[pieza] = O[pieza] || []).push({ zona: zona || null, k }); },   // m365: un evento retira lo que se mueve de una pieza (su flota con op.pieza)
+  firme: (o) => { o.userData.firme = true; return o; },          // m353: una malla que el terremoto no rompe (una pieza la marca)
+  sombraK: (mat, k) => { if (U_SOMBRA.uSombraK.value > 0 && mat.uniforms) mat.uniforms.uSombraK = { value: clamp(k) }; return mat; },   // m379: cuánto oscurece la sombra real sobre ese material
+  aristas,                                                       // aristas(pos, {color, px, alfa, orden}): segmentos con ancho en px (m352)
+  hundido,                                                       // hundido(x, y): lo que restan los campos `hundir` (m365; la malla pais lo dibuja)
   GLSL_COMUN, VERT_CINTA, uComun,                                // (el mundo pais añade NR, NC, NO, GLSL_RUPTURA, uRuptura, superficie)
   geoCinta, pegar, cinta: cintaSimple, registrarCinta,           // registrarCinta(mat, base): una cinta con shader propio que el núcleo ensancha con la distancia
   superficieVista,                                               // superficieVista(base) → (x, y): la superficie de la malla sobre `base` (pais)
-  sueloVisto: (x, y) => (SUELO_VISTO || (SUELO_VISTO = superficieVista(ctx.suelo || ctx.altura)))(x, y),   // el suelo que se ve, sin relieve de pieza
+  // el suelo que se ve, sin relieve de pieza (con lo que hunden los campos `hundir`: la malla pais lo dibuja)
+  sueloVisto: (x, y) => (SUELO_VISTO || (SUELO_VISTO = superficieVista(HAY_HUNDIR && MU.escala === "pais" ? (a, b) => (ctx.suelo || ctx.altura)(a, b) + hundido(a, b) : ctx.suelo || ctx.altura)))(x, y),
   tonos: TONOS, sombra, malla,                                   // superficies de mundo (ciudad, esquema): colores, luz y geometría
   // lo que se mueve: tray (evaluar una trayectoria T/S suavizada), moviles (id → (t, n) → {x, y, dx, dy, v, vis}: lo registran
   // actor y flujo; lo siguen la cámara y las anotaciones), ancla(A, t) y flota(tipo, n, {tamano, lev, luces, color, orden, cabeceo})
   tray, moviles: MOVILES, ancla: (A, t) => anclaEn(A, t), flota,
+  voxelLado, VOXEL_B,                                           // [estilo:voxel] el lado del bloque (bi, bj) según la cámara (m390)
   linea: (id, cn) => { LINEAS[id] = cn; },                       // una cinta que «resaltar» sube por el id de su pieza
   fallas: [], idxFalla: () => -1,                                // los pone piezas/falla.js (la superficie y voxel los leen)
   luces: [],                                                     // los pone piezas/luces.js: [{x, y, peso, id, pieza (índice), pieza_id, on, ac, v}]
   proyectar: null,                                               // (x, y, z) → [px, py] | null (la misma que recibe la capa 2D)
-  cuadro: null,                                                  // {t, k, pxKm, dist, dist_km, brillo, elementos, ondas, rupturas}: se rehace en cada cuadro
+  // {t, k, pxKm, dist, dist_km, brillo, elementos, ondas, rupturas, ocultos, fases}: se rehace en cada cuadro. pxKm = píxeles
+  // que mide UNA unidad de la escena vista a UNA unidad de distancia (H / (2·tan(fov/2))): algo de tamaño s a distancia d
+  // mide s·pxKm/d px (en un mundo pais la unidad es el km; en ciudad y esquema, el metro). fases: ctx.fase (m412)
+  cuadro: null,
+  // m412: fase(pieza, nombre, avance) la escribe un evento (guarda el mayor avance de ese cuadro); fase(pieza, nombre) la lee
+  // la pieza (0 si nadie la escribió). Todo en ctx.cuadro.fases[pieza][nombre] (0–1)
+  fase: (pieza, nombre, v) => { const F = ctx.cuadro.fases, f = F[pieza] || (F[pieza] = {});
+    if (v === undefined) return f[nombre] || 0; f[nombre] = Math.max(f[nombre] || 0, clamp(v)); return f[nombre]; },
 };
 let MUNDO_EST = null;
 function armarVocabulario() {
@@ -666,7 +910,9 @@ function mundoEn(t) {
   const k = clamp(1 + 70 / dk, 1, 2.4);                              // las líneas engordan al acercarse
   // brillo: id de pieza → factor (resaltar) · elementos: id de pieza → [{x, y, k}] (resaltar con `elemento`: un edificio,
   // una calle) · ondas: [{x, y, pieza, r, k}] · rupturas: las que ya empezaron (voxel)
-  ctx.cuadro = { t, k, pxKm, dist: c.dist, dist_km: dk, brillo: {}, elementos: {}, ondas: [], rupturas: [] };
+  // fases (m412): pieza → {fase: avance 0–1}; el canal oficial por el que un evento le dice a SU pieza en qué fase va (lo
+  // escribe el evento en `aplicar` o en su `en`; la pieza lo lee en su `en`, que corre después si su `orden` es mayor)
+  ctx.cuadro = { t, k, pxKm, dist: c.dist, dist_km: dk, brillo: {}, elementos: {}, ondas: [], rupturas: [], ocultos: {}, fases: {} };
   for (const m of MODS) if (m.def.inicio) m.def.inicio(t, m.estado, ctx);
   for (const e of EV) MAQ.EVENTOS[e.tipo].aplicar(t, e, ctx, ESTADO_EV[e.tipo]);
   for (const m of MODS) if (m.def.en) m.def.en(t, m.estado, ctx);
@@ -762,6 +1008,44 @@ function pasarResplandor() {
   renderer.autoClear = ac;
 }
 
+// ---------- tinta (CFG.tinta, estilo contorno en mundos de cerca; m391): la línea de la ilustración ----------
+// Sobre la imagen ya pintada se dibuja, en el color de `linea`, la silueta y las aristas de TODO lo que hay en la escena
+// (edificios, objetos, vehículos, árboles, puentes), sin que cada pieza traiga sus líneas: la escena se pinta otra vez solo
+// a un mapa de profundidad y un filtro busca dónde se quiebra. En una cara plana 1/z es lineal en pantalla (su segunda
+// diferencia es cero): lo que queda son los saltos (siluetas) y los quiebres (aristas). Lo que no escribe profundidad
+// (sombras de contacto, halos, humo) no lleva línea. Función pura del cuadro. cfg.tinta: {px: grosor, fuerza, arista: umbral}.
+const TINTA = (() => {
+  const o = MU.escala !== "pais" ? CFG.tinta : null;
+  if (!o || !(o.fuerza > 0)) return null;
+  const rt = new THREE.WebGLRenderTarget(W, H, { depthBuffer: true }); rt.depthTexture = new THREE.DepthTexture(W, H);
+  const mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true,
+    uniforms: { tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2((o.px || 1.3) / W, (o.px || 1.3) / H) }, uNF: { value: new THREE.Vector2(1, 1000) },
+      cTinta: { value: lin(COL.linea).clone().convertLinearToSRGB() }, uK: { value: o.fuerza }, uUmbral: { value: o.arista || 0.004 }, uDist: { value: 1 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `uniform sampler2D tD; uniform vec2 uPx, uNF; uniform vec3 cTinta; uniform float uK, uUmbral, uDist; varying vec2 vUv;
+      float w(vec2 uv) { float d = texture2D(tD, uv).x * 2.0 - 1.0; return (uNF.y + uNF.x - d * (uNF.y - uNF.x)) / (2.0 * uNF.x * uNF.y); }   // 1/z
+      void main(){
+        float c = w(vUv), l = w(vUv - vec2(uPx.x, 0.0)), r = w(vUv + vec2(uPx.x, 0.0)), u = w(vUv + vec2(0.0, uPx.y)), d = w(vUv - vec2(0.0, uPx.y));
+        float m = max(c, max(max(l, r), max(u, d)));
+        float e = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / m;
+        float a = smoothstep(uUmbral, uUmbral * 3.0, e) * uK * (1.0 - smoothstep(1.3, 3.0, 1.0 / (m * uDist)));   // lejos (más de ~2 distancias de lo que mira la cámara) la línea se apaga: allá todo es quiebre
+        if (a < 0.004) discard;
+        gl_FragColor = vec4(cTinta, a); }` });
+  const escena = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false; escena.add(quad);
+  return { rt, mat, escena, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), cielo: scene.children.find((x) => x.userData.cielo) };
+})();
+function pasarTinta() {
+  if (!TINTA) return;
+  const T = TINTA;
+  if (T.cielo) T.cielo.visible = false;
+  renderer.setRenderTarget(T.rt); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null);
+  if (T.cielo) T.cielo.visible = true;
+  T.mat.uniforms.uNF.value.set(camera.near, camera.far); T.mat.uniforms.uDist.value = CAM.dist;
+  const ac = renderer.autoClear; renderer.autoClear = false;
+  renderer.render(T.escena, T.cam);
+  renderer.autoClear = ac;
+}
+
 function renderAt(t) {
   UT.value = t;
   ponerCamara(t);
@@ -769,6 +1053,7 @@ function renderAt(t) {
   pasarSombras();
   renderer.render(scene, camera);
   pasarResplandor();
+  pasarTinta();
   if (window.__capa) window.__capa(t, proyectar, CAPA_MUNDO);
 }
 

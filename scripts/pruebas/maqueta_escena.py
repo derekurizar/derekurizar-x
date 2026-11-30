@@ -8,6 +8,8 @@
   M3D17     nada se mueve (sin gente, sin eventos, un objeto quieto) falla «vida»
   M3D18     la cámara lejísimos de lo que mira falla «a su distancia»
   M3D19     un actor levantado sin nada debajo falla «nada flota»
+  _cosas    m347: una pieza sobre un trazo sin `_cosas` mide 0 y maqueta_modulo.sin_cosas la avisa; m373: cada parte
+            cuenta solo en su ventana desde/hasta, y un evento puede publicar las suyas
   video     sin `video: true` (una pieza, un caso de prueba de un mundo) los gates no corren
   vara      la regla que fija los umbrales desde un video aprobado (nunca bajan) y, si hay vara, su referencia la pasa
   guion     video3d.py: C3D14 (ficha de escena), C3D15 (sostiene con hecho verificado o genérico), C3D17 (gente),
@@ -104,6 +106,21 @@ partes = M3.TR.partir(copy.deepcopy(BASE))
 R = M3.resolver(partes[0][1], "9:16")
 r = ESC.medir(M3, partes[0][1], R)
 ok(r["lleno"] >= 0.9 and r["vida"] >= 0.9 and r["gente_max"] >= 2 and r["variedad"] >= 5, "medida de la finca: llena, viva, con gente y variada: %s" % {k: v for k, v in r.items() if k != "muestras"})
+
+# ---------- m347 / m373: lo que publica una pieza armada sobre un trazo (`_cosas`), con su ventana; y el de un evento ----------
+import maqueta_modulo as MM  # noqa: E402
+_parte = lambda **kw: ESC.cosas_pieza("caseta", 0, 0, 6, 4, 3, **kw)
+_R = lambda piezas, eventos=(): {"mundo": {"unidad_m": 1.0}, "piezas": piezas, "eventos": list(eventos), "_moviles": {}}
+_vol = lambda R, t: [c for c in ESC.cosas(M3, R, t) if c["h"] > 0]
+traza = {"id": "av", "tipo": "avenidareforma"}                       # sin x/y, sin polígono y sin `_cosas`
+ok(not _vol(_R([traza]), 1.0), "m347: una pieza sobre un trazo sin `_cosas` no debía medir volumen (es el caso que el check avisa)")
+ok(MM.sin_cosas(_R([traza]), "avenidareforma") == ["av"], "m347: maqueta_modulo.sin_cosas debía avisar la pieza sin x/y, polígono ni `_cosas`")
+con = dict(traza, _cosas=[_parte()])
+ok(len(_vol(_R([con]), 1.0)) == 1 and not MM.sin_cosas(_R([con]), "avenidareforma"), "m347: con `_cosas` la pieza se mide y el check no avisa")
+ven = dict(traza, _cosas=[_parte(desde=2.0, hasta=4.0)])
+ok([len(_vol(_R([ven]), t)) for t in (1.0, 2.0, 3.9, 4.0)] == [0, 1, 1, 0], "m373: una parte de `_cosas` cuenta solo dentro de su ventana [desde, hasta)")
+ev = {"tipo": "transformar", "t": 5.0, "dur": 4.0, "_cosas": [_parte(), _parte(hasta=7.0)]}
+ok([len(_vol(_R([], [ev]), t)) for t in (4.0, 5.5, 8.0)] == [0, 2, 1], "m373: las `_cosas` de un evento cuentan desde que empieza y respetan su `hasta`")
 
 # ---------- guion (video3d.py): la ficha de escena ----------
 MUNDOS = {"finca": copy.deepcopy(BASE["mundos"]["finca"])}

@@ -50,8 +50,15 @@ búsquedas y ≤ 12 `leer`.**
    - No propongas la misma imagen que ya trae otro eje.
 7. **Hilos y personajes del digesto**: busca la respuesta a cada hilo de tu eje (la pregunta que la historia abre y
    el guion tiene que pagar); si no existe en ninguna fuente que cuente, dilo en `huecos` para que el guionista lo
-   declare «nunca se supo». Para cada personaje que te toca, trae un hecho con su cargo y su relación con el
+   deje fuera (la voz nunca declara lo que no se verificó, H37). Para cada personaje que te toca, trae un hecho con su cargo y su relación con el
    protagonista (lo que permite presentarlo en ≤ 8 palabras).
+8. **Obligatorios** (m068): el digesto lista los puntos de la espina de tu eje y las revelaciones del encuadre; cada uno
+   que toque tu eje sale con al menos un hecho con su cita. Si no hay fuente que lo diga, va en `huecos`: `hechos --check`
+   avisa de la revelación o el punto de la espina que quedó sin hecho publicable.
+9. **Ids** (m150): empieza en los «Ids libres desde…» del digesto (cuentan hallazgos y verificación); al relanzar un eje
+   no reuses un id que el verificador ya usó.
+10. **Extracto** (m174): `historia.py leer <url> --contexto "término"` imprime las oraciones completas del texto guardado
+    que lo contienen; la cita sale de ahí, sin abrir la nota a mano.
 
 ## Salida
 
@@ -63,7 +70,7 @@ documentar, para que el guionista no lo cuente).
 
 ## Relaciones y retratos (2026-11-06)
 - **Relaciones.** En un hecho que dice cómo se conectan dos personajes («Monzón operaba la red bajo las órdenes de…», «el MP acusó a…»), anota `relaciones: [{de, a, rel}]`. `de` y `a` llevan el nombre del personaje y `rel` es un verbo de ≤ 3 palabras («dirigía», «cobraba para», «acusó»). Solo lo que dice la cita guardada.
-- **Retratos.** Anota también una foto candidata (og:image o Commons) para cada persona que aparece en tu eje.
+- **Retratos.** Anota también una foto candidata (og:image o Commons) para cada persona que aparece en tu eje. Vale para toda persona que la voz pueda nombrar, no solo los personajes del encuadre (el amigo que repartió los discos, el periodista que grabó el video): si se tiene su foto, su ficha la lleva (2026-11-17). Si solo hay un retrato pequeño (≥ 300 px), bájalo con `--solo-ficha`.
 
 
 ## Archivos para las escenas de archivo (2026-11-12)

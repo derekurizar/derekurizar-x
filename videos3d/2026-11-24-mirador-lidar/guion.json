@@ -1,0 +1,965 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "selva",
+      "secuencia": 1,
+      "texto": "Así se ve la selva de Petén, en Guatemala, sin sus árboles.",
+      "titular": {
+        "kicker": "PETÉN, GUATEMALA · LIDAR",
+        "texto": "La misma selva: con árboles y sin ellos",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 700,
+          "azimut": 180,
+          "elevacion": 34
+        },
+        {
+          "al": "fin",
+          "mira": "ciudad-oculta.piramide",
+          "dist_m": 560,
+          "azimut": 200,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "lidar",
+          "pieza": "ciudad-oculta",
+          "modo": "quitar",
+          "rumbo_vuelo": 90,
+          "altura_m": 180,
+          "franjas": 2,
+          "avion": true,
+          "retornos": 0.15,
+          "semilla": 1,
+          "dur": 1.6,
+          "desde": 0,
+          "hasta": 0.5,
+          "sfx": "escaner"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "selva",
+      "texto": "Lo que asoma debajo llevaba ahí más tiempo del que se creía. Un avión cruzó disparando láser: casi todo rebota en las hojas y poco llega al suelo.",
+      "camara": [
+        {
+          "dice": "Un avión cruzó",
+          "mira": [
+            0,
+            120
+          ],
+          "dist_m": 520,
+          "azimut": 180,
+          "elevacion": 24
+        },
+        {
+          "dice": "casi todo rebota",
+          "mira": [
+            0,
+            160
+          ],
+          "dist_m": 400,
+          "azimut": 178,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            20
+          ],
+          "dist_m": 1040,
+          "azimut": 106,
+          "elevacion": 54
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "lidar",
+          "pieza": "ciudad-oculta",
+          "rumbo_vuelo": 90,
+          "altura_m": 180,
+          "franjas": 2,
+          "avion": true,
+          "retornos": 0.15,
+          "semilla": 1,
+          "dice": "Un avión cruzó",
+          "modo": "quitar",
+          "desde": 0.5,
+          "hasta": 1,
+          "dur": 6.0
+        }
+      ],
+      "n": 2
+    },
+    {
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "selva",
+      "texto": "Con eso se borran los árboles, y en la tierra desnuda aparecen pirámides, plazas y calzadas que bajo la selva casi no se ven.",
+      "camara": [
+        {
+          "dice": "se borran los árboles",
+          "mira": [
+            0,
+            20
+          ],
+          "dist_m": 1050,
+          "azimut": 104,
+          "elevacion": 55
+        },
+        {
+          "dice": "pirámides",
+          "mira": [
+            0,
+            20
+          ],
+          "dist_m": 1000,
+          "azimut": 94,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            20
+          ],
+          "dist_m": 960,
+          "azimut": 88,
+          "elevacion": 46
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "pirámides",
+          "tipo": "resaltar",
+          "lugar": "pie-piramide",
+          "dur": 1.4
+        },
+        {
+          "dice": "plazas",
+          "tipo": "resaltar",
+          "lugar": "ciudad-oculta.plaza",
+          "dur": 1.2
+        },
+        {
+          "dice": "calzadas",
+          "tipo": "resaltar",
+          "lugar": "arranque-calzada",
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "pirámides",
+          "lugar": "pie-piramide",
+          "texto": "Pirámide"
+        },
+        {
+          "dice": "plazas",
+          "lugar": "ciudad-oculta.plaza",
+          "texto": "Plaza"
+        },
+        {
+          "dice": "calzadas",
+          "lugar": "arranque-calzada",
+          "texto": "Calzada elevada"
+        }
+      ],
+      "n": 3
+    },
+    {
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "peten",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Es El Mirador, al norte de Petén, a unos 68 kilómetros de Tikal.",
+      "camara": [
+        {
+          "mira": [
+            -89.9,
+            17.45
+          ],
+          "dist_km": 230,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "al norte de Petén",
+          "mira": "el-mirador",
+          "dist_km": 120,
+          "azimut": 10,
+          "elevacion": 50
+        },
+        {
+          "dice": "unos 68 kilómetros de Tikal",
+          "al": "fin",
+          "mira": [
+            -89.77,
+            17.48
+          ],
+          "dist_km": 190,
+          "azimut": -40,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Es El Mirador",
+          "tipo": "resaltar",
+          "lugar": "el-mirador",
+          "dur": 2.0,
+          "sfx": "alfiler"
+        },
+        {
+          "dice": "unos 68 kilómetros de Tikal",
+          "tipo": "trazar",
+          "trazo": "mirador-tikal",
+          "dur": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Es El Mirador",
+          "lugar": "el-mirador",
+          "texto": "El Mirador",
+          "hasta": 5
+        },
+        {
+          "dice": "Tikal",
+          "lugar": "tikal",
+          "texto": "Tikal",
+          "hasta": 5
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "68 kilómetros",
+          "valor": "68 km",
+          "rotulo": "en línea recta",
+          "cifra": "geodatos-c08",
+          "fuente": "Cálculo propio"
+        }
+      ],
+      "n": 4
+    },
+    {
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "peten",
+      "texto": "Ocupa 132 kilómetros cuadrados: del tamaño de Tikal, al que se le calculaban de 120 a 165.",
+      "camara": [
+        {
+          "dice": "del tamaño de Tikal",
+          "al": "fin",
+          "mira": [
+            -89.77,
+            17.46
+          ],
+          "dist_km": 185,
+          "azimut": -45,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ocupa",
+          "tipo": "resaltar",
+          "lugar": "el-mirador",
+          "dur": 2.0
+        },
+        {
+          "dice": "del tamaño de Tikal",
+          "tipo": "resaltar",
+          "lugar": "tikal",
+          "dur": 2.4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "132 kilómetros cuadrados",
+          "valor": "132 km²",
+          "rotulo": "El Mirador, centro y suburbios",
+          "cifra": "lidar-c26",
+          "fuente": "Hansen et al., 2022",
+          "hasta_dice": "del tamaño de Tikal"
+        },
+        {
+          "dice": "120",
+          "valor": "120–165 km²",
+          "rotulo": "Tikal, estimaciones previas al lidar",
+          "cifra": "lidar-c27",
+          "fuente": "Hansen et al., 2022"
+        }
+      ],
+      "n": 5
+    },
+    {
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "peten",
+      "texto": "Y no estaba sola: en 1,703 kilómetros cuadrados, el lidar encontró 964 asentamientos. Los unían más de 177 kilómetros de calzadas; la de El Tintal mide 24.",
+      "camara": [
+        {
+          "dice": "964 asentamientos",
+          "mira": [
+            -89.95,
+            17.45
+          ],
+          "dist_km": 140,
+          "azimut": -10,
+          "elevacion": 56
+        },
+        {
+          "dice": "la de El Tintal",
+          "al": "fin",
+          "mira": [
+            -89.96,
+            17.5
+          ],
+          "dist_km": 90,
+          "azimut": -20,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la de El Tintal",
+          "tipo": "trazar",
+          "trazo": "calzada-tintal",
+          "dur": 2.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "964 asentamientos",
+          "tipo": "pulso",
+          "sobre": [
+            "el-mirador",
+            "el-tintal",
+            "xulnal"
+          ],
+          "radio_m": 3000,
+          "hasta_dice": "la de El Tintal"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "El Tintal",
+          "lugar": "el-tintal",
+          "texto": "El Tintal"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1,703 kilómetros cuadrados",
+          "valor": "1,703 km²",
+          "rotulo": "con lidar en la cuenca",
+          "cifra": "geodatos-c03",
+          "hasta_dice": "1,703 kilómetros cuadrados"
+        },
+        {
+          "dice": "964 asentamientos",
+          "valor": "964",
+          "rotulo": "asentamientos en la cuenca Mirador-Calakmul",
+          "cifra": "lidar-c23",
+          "dura": 2.6
+        },
+        {
+          "dice": "177 kilómetros",
+          "valor": "177 km",
+          "rotulo": "de calzadas en la cuenca",
+          "cifra": "mirador-c06",
+          "hasta_dice": "177 kilómetros"
+        },
+        {
+          "dice": "la de El Tintal",
+          "valor": "24 km",
+          "rotulo": "a El Tintal",
+          "cifra": "geodatos-c02"
+        }
+      ],
+      "n": 6
+    },
+    {
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "danta",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Su gran pirámide, La Danta, mide 72 metros, y se sube por una escalera de madera casi vertical.",
+      "camara": [
+        {
+          "mira": "danta.plataforma",
+          "dist_m": 620,
+          "azimut": 100,
+          "elevacion": 14,
+          "mira_lev_m": 28
+        },
+        {
+          "dice": "mide 72 metros",
+          "mira": "danta.plataforma",
+          "dist_m": 480,
+          "azimut": 110,
+          "elevacion": 12,
+          "mira_lev_m": 36
+        },
+        {
+          "dice": "escalera de madera",
+          "al": "fin",
+          "mira": "danta.cima",
+          "dist_m": 150,
+          "azimut": 120,
+          "elevacion": 14
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La Danta",
+          "tipo": "resaltar",
+          "pieza": "danta",
+          "dur": 2.0,
+          "sfx": "lampara"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "danta.cima",
+          "texto": "La Danta",
+          "sub": "El Mirador · esquema",
+          "hasta_dice": "escalera de madera"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "72 metros",
+          "valor": "72",
+          "rotulo": "metros de alto",
+          "cifra": "mirador-c03",
+          "fuente": "Hansen y Suyuc"
+        }
+      ],
+      "n": 7
+    },
+    {
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "danta",
+      "texto": "Richard Hansen, que dirige el proyecto, le calcula 2.8 millones de metros cúbicos de relleno. Desde arriba asoman otras pirámides.",
+      "camara": [
+        {
+          "dice": "Desde arriba",
+          "mira": [
+            -400,
+            0
+          ],
+          "dist_m": 420,
+          "azimut": 90,
+          "elevacion": 12,
+          "mira_lev_m": 4
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -450,
+            0
+          ],
+          "dist_m": 470,
+          "azimut": 95,
+          "elevacion": 11,
+          "mira_lev_m": 4
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2.8 millones",
+          "valor": "2.8 millones",
+          "rotulo": "de m³ de relleno (estimación)",
+          "cifra": "mirador-c04",
+          "fuente": "Estimación de Richard Hansen"
+        }
+      ],
+      "n": 8
+    },
+    {
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "danta",
+      "texto": "Se creía que pirámides así eran más recientes. Pero El Mirador floreció siglos antes del apogeo de Tikal.",
+      "titular": {
+        "kicker": "PRECLÁSICO",
+        "texto": "Siglos antes del apogeo de Tikal"
+      },
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "danta.plataforma",
+          "dist_m": 640,
+          "azimut": 85,
+          "elevacion": 28,
+          "mira_lev_m": 28
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Pero El Mirador floreció",
+          "tipo": "resaltar",
+          "pieza": "danta",
+          "dur": 2.6,
+          "sfx": "grave"
+        }
+      ],
+      "n": 9
+    },
+    {
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "selva",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "La selva volvió a cerrarse encima: la ciudad sigue ahí, aunque desde el suelo no se vea.",
+      "final": "Bajo la selva: una ciudad del tamaño de Tikal, siglos antes de su apogeo.",
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 620,
+          "azimut": 210,
+          "elevacion": 30
+        },
+        {
+          "dice": "la ciudad sigue ahí",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 660,
+          "azimut": 195,
+          "elevacion": 32
+        },
+        {
+          "dice": "aunque desde el suelo",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 680,
+          "azimut": 188,
+          "elevacion": 33
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 700,
+          "azimut": 180,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "lidar",
+          "pieza": "ciudad-oculta",
+          "rumbo_vuelo": 90,
+          "altura_m": 180,
+          "franjas": 2,
+          "avion": false,
+          "retornos": 0.15,
+          "semilla": 1,
+          "modo": "volver",
+          "dur": 4.5,
+          "sfx": "whoosh"
+        }
+      ],
+      "n": 10
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "Lo eligió el usuario por mundo: la selva y La Danta de cerca en «dia» (sombras reales que dan volumen a la pirámide y al terreno desnudo; el verde de la selva se lee como selva y su desaparición es la noticia) y el mapa de Petén en «color» (de día, el relieve verde de la selva). El gancho abre en «dia».",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "color"
+    ]
+  },
+  "idea_visual": "La selva de Petén se vuelve transparente bajo el barrido del lidar y debajo aparece, en acento, una ciudad entera: pirámides, plazas y calzadas que nadie veía desde el suelo.",
+  "protagonista": "ciudad-oculta",
+  "mundos": {
+    "selva": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "semilla": 11,
+      "tamano_m": 1600,
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "ciudad-oculta",
+          "tipo": "selvaruinas",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano_m": 1200,
+          "estado": "cubierta",
+          "barrido_s": 3,
+          "densidad_dosel": 0.95,
+          "emergentes": 0.15,
+          "calzada": true,
+          "aguada": true,
+          "viviendas": 30,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "ciudad-oculta",
+      "escena": {
+        "que_pasa": "Un avión cruza a baja altura sobre la selva y dispara pulsos de láser; la mayoría rebota en las hojas y unos pocos llegan al suelo. Con los del suelo se arma el terreno desnudo y aparecen los montículos de pirámides, plataformas, calzadas elevadas y aguadas que la selva tapa.",
+        "quien": "nadie",
+        "con_que": "una avioneta de levantamiento con sensor lidar; pulsos de láser; el modelo de terreno desnudo",
+        "se_mueve": "la avioneta que cruza, la cortina de pulsos que barre, los árboles que se vuelven puntos y se desvanecen, las estructuras que se encienden en acento; en el cierre, la selva que vuelve a crecer encima",
+        "sostiene": [
+          {
+            "que": "una avioneta cruza y dispara pulsos láser que rebotan y vuelven al sensor",
+            "hecho": "visual-selva-h01"
+          },
+          {
+            "que": "selva densa y cerrada sobre terreno kárstico",
+            "hecho": "visual-selva-h02"
+          },
+          {
+            "que": "pocos pulsos llegan al suelo; con ellos se arma el terreno desnudo",
+            "hecho": "lidar-h08"
+          },
+          {
+            "que": "pirámides y plataformas más altas que lo demás",
+            "hecho": "visual-selva-h03"
+          },
+          {
+            "que": "calzadas elevadas rectas que unen sitios",
+            "hecho": "visual-selva-h04"
+          },
+          {
+            "que": "bajo la selva las calzadas pasan inadvertidas y el lidar las revela",
+            "hecho": "visual-selva-h08"
+          },
+          {
+            "que": "aguadas o reservorios artificiales",
+            "hecho": "visual-selva-h06"
+          },
+          {
+            "que": "la forma, el número y la disposición de los montículos del parche",
+            "generico": true
+          },
+          {
+            "que": "el modelo, color y altura de la avioneta",
+            "generico": true
+          },
+          {
+            "que": "la forma redonda de la aguada y el gris del terreno desnudo",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Mecanismo: un parche de selva cualquiera, no el plano de El Mirador (su polígono y su trazado no se publican)."
+      },
+      "ambiente": false,
+      "lugares": {
+        "pie-piramide": {
+          "nombre": "Pirámide",
+          "x": -150,
+          "y": 45
+        },
+        "arranque-calzada": {
+          "nombre": "Calzada",
+          "x": 150,
+          "y": 0
+        }
+      }
+    },
+    "peten": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3.0,
+      "estilo": "color",
+      "lugares": {
+        "el-mirador": {
+          "lon": -89.92043,
+          "lat": 17.75505,
+          "nombre": "El Mirador",
+          "_fuente": "Wikidata Q504904 y GeoNames (coinciden a ~50 m; geodatos-h16: sin coordenada oficial); la misma que respalda geodatos-c08"
+        },
+        "tikal": {
+          "lon": -89.61667,
+          "lat": 17.21667,
+          "nombre": "Tikal",
+          "_fuente": "UNESCO N17 13 0 W89 37 0 (geodatos-h14)"
+        },
+        "el-tintal": {
+          "lon": -90.00089,
+          "lat": 17.59171,
+          "nombre": "El Tintal",
+          "_fuente": "OpenStreetMap nodo 1696180833 (archaeological_site)"
+        },
+        "xulnal": {
+          "lon": -90.07157,
+          "lat": 17.57855,
+          "nombre": "Xulnal",
+          "_fuente": "OpenStreetMap nodo 1699971351 (archaeological_site)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "mirador-punto",
+          "tipo": "luces",
+          "lugares": [
+            "el-mirador"
+          ],
+          "encendidas": true
+        },
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Petén Itzá"
+          ]
+        },
+        {
+          "id": "calzada-tintal",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -89.92043,
+              17.75505
+            ],
+            [
+              -90.00089,
+              17.59171
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 4,
+          "raya_m": 800,
+          "brillo": true
+        },
+        {
+          "id": "mirador-tikal",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -89.92043,
+              17.75505
+            ],
+            [
+              -89.61667,
+              17.21667
+            ]
+          ],
+          "color": "secundario",
+          "ancho_px": 2.4,
+          "raya_m": 1500
+        }
+      ],
+      "protagonista": "mirador-punto"
+    },
+    "danta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "semilla": 23,
+      "tamano_m": 1600,
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "danta",
+          "tipo": "danta",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alto_m": 72,
+          "largo_base_m": 600,
+          "ancho_base_m": 320,
+          "limpia": 0.3,
+          "personas": 5,
+          "templos_cima": true,
+          "horizonte_lomas": 2,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "danta",
+      "escena": {
+        "que_pasa": "Hoy La Danta es una montaña de piedra cubierta de selva sobre tres plataformas, con tres pirámides arriba; los visitantes llegan a pie por la calzada y suben la cima por una escalera de madera en zigzag, casi vertical; desde arriba asoman otras lomas-pirámide del dosel.",
+        "quien": "visitantes con mochila y un guarda",
+        "con_que": "mochilas, la escalera de madera en zigzag, la calzada elevada, la cerca de la cima",
+        "se_mueve": "un visitante sube por la escalera de madera, otro llega por la calzada, el guarda habla al pie, uno mira desde la cima; aves sobre la cumbre; la cámara sube de la base a la cima y gira hacia el oeste",
+        "sostiene": [
+          {
+            "que": "tres plataformas escalonadas con tres pirámides arriba",
+            "hecho": "visual_danta-h01"
+          },
+          {
+            "que": "primera plataforma ancha, boscosa, de piedra cortada",
+            "hecho": "visual_danta-h02"
+          },
+          {
+            "que": "escalera de madera en zigzag por la cara este, casi vertical",
+            "hecho": "visual_danta-h03"
+          },
+          {
+            "que": "cima pequeña con mojón y cerca contra el precipicio",
+            "hecho": "visual_danta-h04"
+          },
+          {
+            "que": "desde la cima asoman lomas boscosas de otras pirámides",
+            "hecho": "visual_danta-h05"
+          },
+          {
+            "que": "la cumbre sobresale del dosel, sobre una colina natural",
+            "hecho": "visual_danta-h06"
+          },
+          {
+            "que": "vegetación sobre los templos con piedra a la vista solo en partes",
+            "hecho": "visual_danta-h07"
+          },
+          {
+            "que": "piedra caliza en bloques",
+            "hecho": "visual_danta-h08"
+          },
+          {
+            "que": "la calzada elevada que llega a La Danta",
+            "hecho": "visual_danta-h09"
+          },
+          {
+            "que": "visitantes a pie con mochila",
+            "hecho": "visual_danta-h10"
+          },
+          {
+            "que": "grupos pequeños",
+            "hecho": "visual_danta-h11"
+          },
+          {
+            "que": "selva subtropical con palmas alrededor",
+            "hecho": "visual_danta-h12"
+          },
+          {
+            "que": "un guarda entre los visitantes",
+            "hecho": "visual_danta-h13"
+          },
+          {
+            "que": "cuántas personas, su ropa y sus mochilas; qué lado está limpio",
+            "generico": true
+          },
+          {
+            "que": "altura y especie de los árboles",
+            "generico": true
+          }
+        ]
+      },
+      "ambiente": false,
+      "lugares": {}
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap, Wikidata, UNESCO",
+  "gancho": {
+    "id": "g4",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Así se ve la selva de Petén, en Guatemala, sin sus árboles. Lo que asoma debajo llevaba ahí más tiempo del que se creía. Un avión cruzó disparando láser: casi todo rebota en las hojas y poco llega al suelo. Con eso se borran los árboles, y en la tierra desnuda aparecen pirámides, plazas y calzadas que bajo la selva casi no se ven. Es El Mirador, al norte de Petén, a unos 68 kilómetros de Tikal. Ocupa 132 kilómetros cuadrados: del tamaño de Tikal, al que se le calculaban de 120 a 165. Y no estaba sola: en 1,703 kilómetros cuadrados, el lidar encontró 964 asentamientos. Los unían más de 177 kilómetros de calzadas; la de El Tintal mide 24. Su gran pirámide, La Danta, mide 72 metros, y se sube por una escalera de madera casi vertical. Richard Hansen, que dirige el proyecto, le calcula 2.8 millones de metros cúbicos de relleno. Desde arriba asoman otras pirámides. Se creía que pirámides así eran más recientes. Pero El Mirador floreció siglos antes del apogeo de Tikal. La selva volvió a cerrarse encima: la ciudad sigue ahí, aunque desde el suelo no se vea.",
+  "no_afirmar": [
+    "Que El Mirador es «más grande que Tikal»: se dice «del tamaño de Tikal» o «comparable».",
+    "«Antes de que existiera Tikal» (en disputa, mirador-h02): se dice «siglos antes del apogeo de Tikal».",
+    "Que El Mirador estuvo en el vuelo PACUNAM 2016 (61,480 estructuras en 2,144 km²): si se usa, solo como contexto de Petén.",
+    "El polígono exacto del lidar de la cuenca (no se publica): ni zona ni círculo del área de 1,703 km².",
+    "El trazo real de las calzadas: solo origen, destino y largo; la línea Tintal–Mirador es recta y punteada con aviso de trazo esquemático.",
+    "Los km de la calzada El Mirador–Nakbé (12 vs 13 km, en disputa).",
+    "La altura del Templo IV de Tikal y los km de acceso desde Carmelita.",
+    "La ubicación de los 964 asentamientos: no se dibujan puntos inventados; solo pulsos en sitios con punto propio.",
+    "Los 200,000 habitantes, el colapso por la cal y los 6–10 millones de jornadas (estimaciones o en disputa) no se dicen.",
+    "El límite del parque nacional: no se dibuja; el hecho mirador-h20 va atribuido a Hansen en pantalla.",
+    "Que el esquema de la selva o de la pirámide es el plano real de El Mirador o La Danta (llevan «Esquema»).",
+    "Los años 300 a.C.–150 d.C. y 600–800 d.C. en pantalla o en la voz mientras no tengan cifra verificada.",
+    "Escalinata de piedra restaurada continua, cuarto en la cima, estucos o mascarones a la vista en La Danta.",
+    "Altura del dosel, modelo y altura real de la avioneta, hora o estación del vuelo lidar.",
+    "Que el parche del gancho sea el plano de El Mirador o el número de sus montículos.",
+    "Que las pirámides se vean hoy sin vegetación: siguen cubiertas por la selva.",
+    "Que la calzada se vea blanca en el lidar."
+  ],
+  "hechos_voz": [
+    "mirador-h01",
+    "mirador-h14",
+    "lidar-h34",
+    "lidar-h08",
+    "lidar-h09",
+    "visual-selva-h08",
+    "geodatos-h02",
+    "geodatos-h03",
+    "visual_danta-h03",
+    "visual_danta-h05",
+    "mirador-h07"
+  ],
+  "promesa": {
+    "forma": "presagio",
+    "texto": "Lo que asoma debajo llevaba ahí mucho más tiempo del que se creía.",
+    "en": 2,
+    "pago": 9,
+    "pregunta": "¿Desde cuándo está ahí El Mirador?"
+  },
+  "palabra_clave": "El Mirador",
+  "caption": {
+    "tiktok": "El Mirador, Petén: el lidar quitó la selva y apareció una ciudad maya de 132 km², del tamaño de Tikal, que floreció siglos antes del apogeo de Tikal. #Guatemala #ElMirador #lidar #mayas",
+    "instagram": "El Mirador: la ciudad que la selva de Petén tapaba.\n\nUn avión con lidar dispara pulsos de láser; casi todos rebotan en las hojas y unos pocos llegan al suelo. Con esos pocos se arma la tierra desnuda, y aparecen pirámides, plazas y calzadas.\n\nEl Mirador ocupa 132 km² (Hansen et al., 2022): del tamaño de Tikal, al que se le calculaban de 120 a 165 km² antes del lidar. Floreció en el Preclásico, siglos antes del apogeo de Tikal. En 1,703 km² de la cuenca el lidar encontró 964 asentamientos, unidos por más de 177 km de calzadas elevadas; la de El Tintal mide 24 km.\n\nLa Danta mide 72 m de alto y Richard Hansen le calcula 2.8 millones de m³ de relleno.\n\n#Guatemala #ElMirador #Peten #lidar #mayas #arqueologia",
+    "facebook": "El Mirador, en el norte de Petén, está a 68 km en línea recta de Tikal. El lidar quitó la selva y dejó ver una ciudad de 132 km², del tamaño de Tikal, que floreció siglos antes del apogeo de Tikal.\n\nEn 1,703 km² de selva aparecieron 964 asentamientos y más de 177 km de calzadas elevadas. La Danta, su gran pirámide, mide 72 m de alto.\n\nFuentes: Hansen et al. (Ancient Mesoamerica, 2022), Prensa Libre, Smithsonian, Britannica.",
+    "shorts": "El Mirador: la ciudad maya que el lidar sacó de la selva de Petén\nDel tamaño de Tikal, floreció siglos antes del apogeo de Tikal: 132 km², 964 asentamientos y más de 177 km de calzadas. #Shorts #Guatemala #ElMirador"
+  },
+  "portada_t": "evento",
+  "aviso": "Esquema · calzadas en trazo esquemático",
+  "id": "video3d-mirador-lidar",
+  "slug": "mirador-lidar",
+  "tema": "Debajo de la selva de Petén hay ciudades más grandes que Tikal: El Mirador y lo que reveló el lidar",
+  "fecha": "2026-11-24",
+  "paleta": "jacaranda",
+  "musica": "jacaranda-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 85.7,
+  "creditos_voz": 1214
+}

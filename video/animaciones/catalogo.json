@@ -29,8 +29,7 @@
           "Llegan a otra ciudad",
           "Su comida los sigue"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "aro-renovacion",
@@ -91,8 +90,7 @@
           "Se corrió de casa en casa",
           "La fábrica lo adoptó"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "bola-nieve",
@@ -212,8 +210,7 @@
           "Trabajo informal",
           "Hijos con poco ingreso"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "concentracion-caja",
@@ -273,7 +270,7 @@
         "pasos": [
           "1952 · Abre el horno",
           "1976 · El terremoto",
-          "1990 · 25 sucursales",
+          "Década · 25 sucursales",
           "2010 · Cierra la última"
         ]
       },
@@ -310,6 +307,39 @@
       }
     },
     {
+      "id": "dos-emisoras",
+      "origen": "parte-4",
+      "usos": [
+        "parte-4"
+      ],
+      "descripcion": "dos emisoras se reparten el aire; un cable sella a una, la otra se apaga por obras y las ondas de la primera lo llenan casi todo",
+      "mecanismo": "balance",
+      "temas": [
+        "radio",
+        "emisora",
+        "propaganda",
+        "aire",
+        "antena",
+        "censura",
+        "guerra psicológica",
+        "medios"
+      ],
+      "pasos": [
+        5,
+        5
+      ],
+      "ejemplo": {
+        "titulo": "Una sola radio al aire",
+        "pasos": [
+          "5 de mayo · el cable",
+          "Dentro de Guatemala",
+          "La TGW · antena nueva",
+          "Fuera del aire",
+          "La rebelde, casi sola"
+        ]
+      }
+    },
+    {
       "id": "dos-fracciones",
       "origen": "madres-ninas-adolescentes-2026",
       "usos": [
@@ -338,8 +368,7 @@
           "Abajo, la población",
           "Cada caso pesa más"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "embudo-filtro",
@@ -400,8 +429,7 @@
           "Una persona la escribe",
           "La página queda digital"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "faltante-seguro",
@@ -491,8 +519,7 @@
           "Salgan algunos presos",
           "La ocupación apenas baja"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "margen-banco",
@@ -559,9 +586,11 @@
           "Ya no alcanza la bomba",
           "Llegan las lluvias",
           "El pozo vuelve a dar agua"
-        ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+        ],
+        "rotulos": {
+          "limite": "La bomba"
+        }
+      }
     },
     {
       "id": "oleadas-cauce",
@@ -594,8 +623,7 @@
           "Encajonado en el cauce",
           "Ceniza fina: resbala"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "onda-frenado",
@@ -625,6 +653,38 @@
         ]
       },
       "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+    },
+    {
+      "id": "parcelas-concentradas",
+      "origen": "parte-1",
+      "usos": [
+        "parte-1"
+      ],
+      "descripcion": "tierra concentrada: de 100 parcelas iguales, la parte de unos pocos dueños se junta en un bloque y una finca grande se marca dentro",
+      "mecanismo": "proporcion",
+      "temas": [
+        "tierra",
+        "desigualdad",
+        "concentracion",
+        "reforma agraria",
+        "propiedad",
+        "latifundio",
+        "censo"
+      ],
+      "pasos": [
+        3,
+        6
+      ],
+      "ejemplo": {
+        "titulo": "¿De quién era la tierra?",
+        "pasos": [
+          "Un país desigual",
+          "Censo de 1950",
+          "2 % con el 70 % de la tierra",
+          "United Fruit Company",
+          "Enormes extensiones"
+        ]
+      }
     },
     {
       "id": "paso-reten",
@@ -686,8 +746,7 @@
           "Nadie la entregó a tiempo",
           "Se quedó en la bodega"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
     },
     {
       "id": "presion-limite",
@@ -695,7 +754,7 @@
       "usos": [
         "parte-4"
       ],
-      "descripcion": "medidor que ya parte a media altura: cada paso apila un tramo de presión y lo acerca a la línea límite, que late sin cruzarse",
+      "descripcion": "medidor: la presión que ya había y un tramo por paso que lo acerca a la línea del desenlace, sin cruzarla",
       "mecanismo": "umbral",
       "temas": [
         "presión",
@@ -719,8 +778,13 @@
           "La prensa",
           "Los diputados",
           "Su propio partido"
-        ]
-      }
+        ],
+        "rotulos": {
+          "limite": "Renuncia",
+          "base": "La plaza"
+        }
+      },
+      "continua": true
     },
     {
       "id": "proceso-transforma",
@@ -750,8 +814,38 @@
           "Secado al vacío",
           "Escamas molidas"
         ]
-      },
-      "pendiente": "no pasa A1/A2 (2026-11-07: adorno continuo o pasos visibles antes de la voz): rehazla y corre --check"
+      }
+    },
+    {
+      "id": "riel-anios",
+      "origen": "parte-5",
+      "usos": [
+        "parte-5"
+      ],
+      "descripcion": "línea de tiempo a escala: el cursor baja de año en año, los eventos del mismo año se apilan y un salto largo deja un tramo vacío",
+      "mecanismo": "cronologia",
+      "temas": [
+        "historia",
+        "cronología",
+        "caso",
+        "resumen",
+        "años",
+        "proceso judicial",
+        "línea de tiempo"
+      ],
+      "pasos": [
+        2,
+        6
+      ],
+      "ejemplo": {
+        "titulo": "El caso",
+        "pasos": [
+          "2009 · El crimen",
+          "2009 · Las protestas",
+          "2010 · La condena",
+          "2017 · El cierre"
+        ]
+      }
     },
     {
       "id": "riel-productos",

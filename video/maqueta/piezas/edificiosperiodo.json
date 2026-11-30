@@ -1,0 +1,183 @@
+{
+ "tipo": "edificiosperiodo",
+ "clase": "pieza",
+ "cuando": "franja de suelo en corte con tres edificios de concreto (bajo, medio, alto): la fuerza crece con el peso y cada uno oscila a su ritmo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la franja, al pie de la fachada del edificio medio (un lugar del mundo, o [x, y] en metros en un esquema): huella ≈ 116 × 31 m por `tamano`; la acera y la cara del corte quedan hacia `rumbo`, la franja se levanta 9 m sobre el suelo del mundo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde miran las fachadas y la cara del corte (grados, 0 = este, 90 = norte). De frente, con el bajo a la izquierda y el alto a la derecha: azimut = rumbo + 90, elevación 8–18°, dist_m 150–190, mira en «<id>.medio» bajado o en el centro; un edificio de cerca: mira en «<id>.bajo|medio|alto», dist_m 40–90"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo: franja, edificios y gente (1 = medidas reales en metros; la gente va ×1.15 para leerse)"
+  },
+  "alturas_m": {
+   "tipo": "mezcla",
+   "requerido": false,
+   "valores": [
+    "bajo",
+    "medio",
+    "alto"
+   ],
+   "defecto": {
+    "bajo": 12,
+    "medio": 30,
+    "alto": 60
+   },
+   "descripcion": "la altura de cada edificio en metros ({\"bajo\": 12, \"medio\": 30, \"alto\": 60}; cada una de 6 a 120): pisos de 3 m (4, 10 y 20 con los de defecto). Edificios genéricos, no reales; el número va en la capa 2D si se dice"
+  },
+  "fachadas": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "transparente",
+    "ninguna"
+   ],
+   "defecto": "transparente",
+   "descripcion": "transparente: vidrio de frente y atrás con su perfilería, para ver losas, núcleo y columnas; ninguna: solo el esqueleto (losas, muros de los costados, núcleo y columnas)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "gente chica en la acera para dar la escala (la mayoría camina; con 4 o más, dos platican). Ilustrativo: no cuenta a nadie"
+  },
+  "vaiven_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que los tres oscilan, cada uno a su ritmo: el bajo rápido, el alto lento (el ritmo sigue h^0.75, la forma de la NSE 3 para muros, desacelerado ×4 para leerse; la amplitud es ilustrativa, sin cifra). Sin él quedan quietos; un evento puede encenderlo con la fase «vaiven» (ctx.fase(id, \"vaiven\"))"
+  },
+  "vaiven_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto dura el vaivén antes de calmarse en ≈ 1.5 s (0 = sigue hasta el final)"
+  },
+  "resuena": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "ninguno",
+    "bajo",
+    "medio",
+    "alto"
+   ],
+   "defecto": "ninguno",
+   "descripcion": "el edificio en resonancia con el suelo: su vaivén se agranda y sus losas se tiñen del acento mientras oscila (mecanismo genérico: sin periodo del suelo ni cifra)"
+  },
+  "fuerza_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que se cuenta la fuerza: las losas de cada edificio se avivan como pesos (bajo, medio, alto, 0.7 s entre uno y otro) y en su base crece una flecha horizontal en el acento, de largo proporcional a los pisos (fuerza = coeficiente × peso; sin número dentro del 3D). Sin él no hay flechas"
+  },
+  "flechas": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "base",
+    "pisos",
+    "ambas"
+   ],
+   "defecto": "base",
+   "descripcion": "base: una flecha al pie de cada edificio; pisos: una por losa, mayores arriba (reparto lineal con la altura, pisos de igual peso), que oscilan con su losa; ambas: las dos, las de piso 2.4 s después de fuerza_desde"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: qué ventanas se encienden de noche, el grano y las vetas del corte, las copas, la ropa y el paso de la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "edificios",
+  "tipo": "edificiosperiodo",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "alturas_m": {
+   "bajo": 12,
+   "medio": 30,
+   "alto": 60
+  },
+  "fachadas": "transparente",
+  "personas": 6,
+  "fuerza_desde": 0.6,
+  "flechas": "ambas",
+  "vaiven_desde": 4.5,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque de suelo en corte con tres capas genéricas de borde ondulado, grano y piedras en la más honda (sin espesores reales)",
+  "plaza de concreto con juntas, acera con bordillo y jardinera con pasto al borde del corte",
+  "tres edificios de concreto de 12, 30 y 60 m (pisos de 3 m): losas gruesas que sobresalen como placas, muros de concreto en los costados, núcleo central y columnas",
+  "fachada de vidrio transparente de frente y atrás con perfilería y pasamanos; marquesina y puerta en planta baja",
+  "azotea con pretil, cuarto de máquinas y tinaco",
+  "árboles, postes de luz y bancas en la acera; gente chica que camina y platica",
+  "flechas de la fuerza en el acento: una en la base de cada edificio y una por losa"
+ ],
+ "animado": "la gente camina por la acera y dos platican; las copas se mecen; con fuerza_desde las losas se avivan como pesos y crecen las flechas; con vaiven_desde (o la fase «vaiven») cada edificio oscila a su ritmo, el bajo rápido y el alto lento, piso por piso; el que resuena se agranda y se tiñe del acento; de noche ventanas encendidas al azar, vestíbulos y postes",
+ "gente": true,
+ "distancia_m": [
+  40,
+  190
+ ],
+ "caja_m": [
+  116,
+  31,
+  69
+ ],
+ "poses": [
+  "caminar",
+  "hablar",
+  "de_pie"
+ ]
+}

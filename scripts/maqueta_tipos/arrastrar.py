@@ -131,6 +131,8 @@ def resolver(e, X, que):
         else:
             X.avisos.append("%s: el lago no queda a menos de abanico_km de la boca: el abanico se abre en el sentido del río" % que)
     barda = bool(e.get("barda", False))
+    dibujo = e.get("dibujo") or "mancha"
+    mancha_fina = dibujo != "piezas"
     rnd = random.Random("arrastrar|%.3f|%.3f|%.3f|%.3f" % (bx, by, I, R))
     N = int(round(260 + 640 * I))
     medio = math.radians(38 + 30 * I)          # medio ángulo del abanico
@@ -139,7 +141,10 @@ def resolver(e, X, que):
     for _ in range(N):
         for intento in range(40):
             u, v = rnd.random(), rnd.random()
-            r = R * ((0.6 + 0.36 * u ** 0.45) if barda else (0.1 + 0.9 * u ** 0.7))
+            if barda and mancha_fina:   # la mancha fina se pega a la barda: una franja angosta del lado del río
+                r = R * (0.86 + 0.115 * u ** 0.6)
+            else:
+                r = R * ((0.6 + 0.36 * u ** 0.45) if barda else (0.1 + 0.9 * u ** 0.7))
             a = (2 * v - 1) * medio * (0.55 + 0.45 * (r / R))
             x, y = bx + r * (dx * math.cos(a) + px * math.sin(a)), by + r * (dy * math.cos(a) + py * math.sin(a))
             if an is None or _dentro(x, y, an):
@@ -158,7 +163,7 @@ def resolver(e, X, que):
                 boyas += [round(x, 3), round(y, 3)]
     return {"pieza": e.get("pieza") or "", "cauce": [round(v, 3) for q in cad for v in q], "largo_km": round(L, 3),
             "boca": [round(bx, 3), round(by, 3)], "mancha": mancha, "barda": boyas, "intensidad": I, "abanico_km": R,
-            "queda": e.get("queda", True) is not False, "prota": bool(pz and pz.get("protagonista"))}
+            "queda": e.get("queda", True) is not False, "dibujo": dibujo, "prota": bool(pz and pz.get("protagonista"))}
 
 
 def _en_s(e, s):

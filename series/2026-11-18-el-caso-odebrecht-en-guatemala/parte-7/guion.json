@@ -1,0 +1,463 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-7",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-7",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2025",
+   "titulo": "Las apelaciones",
+   "escena": 7
+  },
+  {
+   "numero": 3,
+   "anio": "2026",
+   "titulo": "El último recurso",
+   "escena": 11
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Odebrecht admitió sobornos en Guatemala. ¿Quién respondió por ellos? Hubo una confesión firmada, pero aquí los juicios se fueron cerrando. Primero le tocó al exministro Sinibaldi: en julio de 2023, un juzgado de mayor riesgo decidió que no iría a juicio. Luego, el 26 de julio de 2024, la jueza del caso libró de juicio al excandidato Baldizón por lavado de dinero y asociación ilícita. Ese día, Baldizón lo celebró así: por fin se hizo justicia. Después, la misma jueza cerró el caso del señalado intermediario de los sobornos y ordenó devolverle Q4 millones embargados, aunque la Corte de Constitucionalidad, la más alta, había confirmado que iría a juicio."
+  },
+  {
+   "acto": 2,
+   "texto": "El Ministerio Público y la Procuraduría apelaron. Pero en junio de 2025, una sala de apelaciones confirmó el cierre de Baldizón. Ese mes, según La Hora, la FECI perseguía los acuerdos de colaboración, no los sobornos. Pero en 2026, el que se jugaba el puesto era el propio jefe de la FECI. En mayo, el nuevo fiscal general, Gabriel García Luna, anunció que liquidaría la FECI y destituyó a su jefe. El 25 de junio, la Corte de Constitucionalidad confirmó el cierre: el exministro Sinibaldi no irá a juicio."
+  },
+  {
+   "acto": 3,
+   "texto": "Con Baldizón, la fiscalía insistió en reabrir el caso, pero en septiembre su recurso cayó por defectos de forma, y en octubre y en noviembre, la Corte de Constitucionalidad le negó un amparo provisional. Así, Sinibaldi no irá a juicio, y Baldizón, por ahora, tampoco. Los condenados fueron abogados y operadores. El abogado Diego Chacón Yurrita, operador de Baldizón, recibió 9 años de prisión por falsedad ideológica y asociación ilícita. En 2026, Judith Vargas, cuñada de Baldizón, recibió 6 años de prisión por asociación ilícita. Mientras tanto, la carretera que Odebrecht debía ampliar desde Cocales sigue sin terminar: de un contrato de Q3 mil millones, ya se pagaron al menos mil seiscientos millones. Todo empezó en 2012: 108 diputados aprobaron el préstamo de esa carretera. En 2016, Odebrecht confesó unos 18 millones de dólares en sobornos. En 2018, la comisión Cicig señaló a Sinibaldi y a Baldizón. Odebrecht prometió pagar 17.9 millones de dólares. En 2021, se ordenó capturar al fiscal que firmó esos acuerdos. Y en 2026, los dos seguían sin juicio. Cuánto recuperó el Estado de todo esto, nadie lo ha dicho. Y los guatemaltecos ya pagaron una obra que todavía no pueden recorrer completa."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p7h1",
+   "escena": 12
+  },
+  {
+   "id": "p7h2",
+   "sin_respuesta": "Cuánto recuperó el Estado de todo esto, nadie lo ha dicho."
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12,
+   13
+  ],
+  [
+   14,
+   15,
+   16
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2588,
+ "duracion_s": 173.5,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 3,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "Sobornos de Odebrecht",
+  "linea": "¿Quién respondió por ellos en Guatemala?",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "Hubo una confesión firmada, pero aquí los juicios se fueron cerrando.",
+  "forma": "contradiccion",
+  "en": 2,
+  "pago": 12,
+  "revela": 1,
+  "pregunta": "¿Quién pagó por los sobornos de Odebrecht?"
+ },
+ "bisagra": {
+  "texto": "Pero en 2026, el que se jugaba el puesto era el propio jefe de la FECI.",
+  "forma": "apuesta",
+  "en": 9,
+  "pago": 9
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Odebrecht admitió sobornos en Guatemala. ¿Quién respondió por ellos?",
+   "voz": "Odebrecht admitió sobornos en Guatemala. ¿Quién respondió por ellos?",
+   "dur": 5.437,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "Hubo una confesión firmada, pero aquí los juicios se fueron cerrando.",
+   "voz": "Hubo una confesión firmada, pero aquí los juicios se fueron cerrando.",
+   "dur": 4.779,
+   "hechos": [
+    "act-h10",
+    "jus-h11",
+    "jus-h12"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Primero le tocó al exministro Sinibaldi: en julio de 2023, un juzgado de mayor riesgo decidió que no iría a juicio.",
+   "voz": "Primero le tocó al exministro Sinibaldi: en julio de dos mil veintitrés, un juzgado de mayor riesgo decidió que no iría a juicio.",
+   "dur": 9.002,
+   "hechos": [
+    "odb-h26"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Alejandro Jorge Sinibaldi Aparicio · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Luego, el 26 de julio de 2024, la jueza del caso libró de juicio al excandidato Baldizón por lavado de dinero y asociación ilícita.",
+   "voz": "Luego, el veintiséis de julio de dos mil veinticuatro, la jueza del caso libró de juicio al excandidato Baldizón por lavado de dinero y asociación ilícita.",
+   "dur": 10.473,
+   "hechos": [
+    "car-h25",
+    "fis-h12",
+    "jus-h03",
+    "odb-h17",
+    "pol-h17",
+    "act-h10"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "cita",
+   "pantalla": "Ese día, Baldizón lo celebró así: por fin se hizo justicia.",
+   "voz": "Ese día, Baldizón lo celebró así: por fin se hizo justicia.",
+   "dur": 5.106,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Después, la misma jueza cerró el caso del señalado intermediario de los sobornos y ordenó devolverle Q4 millones embargados, aunque la Corte de Constitucionalidad, la más alta, había confirmado que iría a juicio.",
+   "voz": "Después, la misma jueza cerró el caso del señalado intermediario de los sobornos y ordenó devolverle cuatro millones de quetzales embargados, aunque la Corte de Constitucionalidad, la más alta, había confirmado que iría a juicio.",
+   "dur": 14.525,
+   "hechos": [
+    "jus-h11",
+    "fis-h20",
+    "odb-h22",
+    "car-h20",
+    "act-h11"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "El Ministerio Público y la Procuraduría apelaron. Pero en junio de 2025, una sala de apelaciones confirmó el cierre de Baldizón.",
+   "voz": "El Ministerio Público y la Procuraduría apelaron. Pero en junio de dos mil veinticinco, una sala de apelaciones confirmó el cierre de Baldizón.",
+   "dur": 9.05,
+   "hechos": [
+    "fis-h25",
+    "fis-h19"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Nerdoguate · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "Ese mes, según La Hora, la FECI perseguía los acuerdos de colaboración, no los sobornos.",
+   "voz": "Ese mes, según La Hora, la Feci perseguía los acuerdos de colaboración, no los sobornos.",
+   "dur": 6.731,
+   "hechos": [
+    "jus-h06"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Pero en 2026, el que se jugaba el puesto era el propio jefe de la FECI. En mayo, el nuevo fiscal general, Gabriel García Luna, anunció que liquidaría la FECI y destituyó a su jefe.",
+   "voz": "Pero en dos mil veintiséis, el que se jugaba el puesto era el propio jefe de la Feci. En mayo, el nuevo fiscal general, Gabriel García Luna, anunció que liquidaría la Feci y destituyó a su jefe.",
+   "dur": 12.709,
+   "hechos": [
+    "act-h28",
+    "act-h01",
+    "act-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "El 25 de junio, la Corte de Constitucionalidad confirmó el cierre: el exministro Sinibaldi no irá a juicio.",
+   "voz": "El veinticinco de junio, la Corte de Constitucionalidad confirmó el cierre: el exministro Sinibaldi no irá a juicio.",
+   "dur": 8.287,
+   "hechos": [
+    "act-h23",
+    "car-h18",
+    "jus-h01",
+    "odb-h20",
+    "pol-h18",
+    "fis-h19"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "explica",
+   "pantalla": "Con Baldizón, la fiscalía insistió en reabrir el caso, pero en septiembre su recurso cayó por defectos de forma, y en octubre y en noviembre, la Corte de Constitucionalidad le negó un amparo provisional.",
+   "voz": "Con Baldizón, la fiscalía insistió en reabrir el caso, pero en septiembre su recurso cayó por defectos de forma, y en octubre y en noviembre, la Corte de Constitucionalidad le negó un amparo provisional.",
+   "dur": 12.001,
+   "hechos": [
+    "act-h06",
+    "act-h08",
+    "act-h09",
+    "act-h24"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 12,
+   "tipo": "golpe",
+   "pantalla": "Así, Sinibaldi no irá a juicio, y Baldizón, por ahora, tampoco. Los condenados fueron abogados y operadores.",
+   "voz": "Así, Sinibaldi no irá a juicio, y Baldizón, por ahora, tampoco. Los condenados fueron abogados y operadores.",
+   "dur": 8.56,
+   "hechos": [
+    "fis-h23",
+    "act-h14",
+    "act-h26"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "foto",
+   "pantalla": "El abogado Diego Chacón Yurrita, operador de Baldizón, recibió 9 años de prisión por falsedad ideológica y asociación ilícita.",
+   "voz": "El abogado Diego Chacón Yurrita, operador de Baldizón, recibió nueve años de prisión por falsedad ideológica y asociación ilícita.",
+   "dur": 9.108,
+   "hechos": [
+    "jus-h22",
+    "fis-h26",
+    "odb-h21"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "foto",
+   "pantalla": "En 2026, Judith Vargas, cuñada de Baldizón, recibió 6 años de prisión por asociación ilícita.",
+   "voz": "En dos mil veintiséis, Judith Vargas, cuñada de Baldizón, recibió seis años de prisión por asociación ilícita.",
+   "dur": 7.381,
+   "hechos": [
+    "jus-h26",
+    "fis-h27"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 15,
+   "tipo": "foto",
+   "pantalla": "Mientras tanto, la carretera que Odebrecht debía ampliar desde Cocales sigue sin terminar: de un contrato de Q3 mil millones, ya se pagaron al menos mil seiscientos millones.",
+   "voz": "Mientras tanto, la carretera que Odebrecht debía ampliar desde Cocales sigue sin terminar: de un contrato de tres mil millones de quetzales, ya se pagaron al menos mil seiscientos millones.",
+   "dur": 12.213,
+   "hechos": [
+    "car-h21",
+    "act-h17",
+    "act-h18"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 16,
+   "tipo": "explica",
+   "pantalla": "Todo empezó en 2012: 108 diputados aprobaron el préstamo de esa carretera. En 2016, Odebrecht confesó unos 18 millones de dólares en sobornos. En 2018, la comisión Cicig señaló a Sinibaldi y a Baldizón. Odebrecht prometió pagar 17.9 millones de dólares. En 2021, se ordenó capturar al fiscal que firmó esos acuerdos. Y en 2026, los dos seguían sin juicio.",
+   "voz": "Todo empezó en dos mil doce: ciento ocho diputados aprobaron el préstamo de esa carretera. En dos mil dieciséis, Odebrecht confesó unos dieciocho millones de dólares en sobornos. En dos mil dieciocho, la comisión Cicig señaló a Sinibaldi y a Baldizón. Odebrecht prometió pagar diecisiete millones novecientos mil dólares. En dos mil veintiuno, se ordenó capturar al fiscal que firmó esos acuerdos. Y en dos mil veintiséis, los dos seguían sin juicio.",
+   "dur": 30.746,
+   "hechos": [
+    "car-h24",
+    "car-h02",
+    "fis-h01",
+    "car-h09",
+    "odb-h09",
+    "odb-h14",
+    "odb-h19",
+    "fis-h23"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 17,
+   "tipo": "cierre",
+   "pantalla": "Cuánto recuperó el Estado de todo esto, nadie lo ha dicho. Y los guatemaltecos ya pagaron una obra que todavía no pueden recorrer completa.",
+   "voz": "Cuánto recuperó el Estado de todo esto, nadie lo ha dicho. Y los guatemaltecos ya pagaron una obra que todavía no pueden recorrer completa.",
+   "dur": 11.588,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó",
+  "resumen": [
+   "2024: la jueza cierra el de Baldizón",
+   "2026: la CC confirma el de Sinibaldi",
+   "Condenados: abogados y operadores"
+  ],
+  "texto": "Cuánto recuperó el Estado de todo esto, nadie lo ha dicho. Y los guatemaltecos ya pagaron una obra que todavía no pueden recorrer completa.",
+  "tipo": "remate",
+  "forma": "consecuencia",
+  "final": "Y los guatemaltecos ya pagaron una obra que todavía no pueden recorrer completa.",
+  "consecuencia": {
+   "mecanismo": "perdida",
+   "quien": "los guatemaltecos",
+   "verbo": "pagaron"
+  },
+  "id": "c2",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 7 de 7: Lo que quedó · Odebrecht en Guatemala\nOdebrecht en Guatemala: Sinibaldi y Baldizón quedaron libres de juicio; los condenados fueron abogados y operadores, y la carretera sigue sin terminar.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 7 de 7: Lo que quedó · Odebrecht en Guatemala\nOdebrecht confesó sobornos en Guatemala. De 2024 a 2026, los juicios de Sinibaldi y Baldizón se cerraron y la carretera CA-2 Occidente quedó a medias.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 7 de 7: Lo que quedó · Odebrecht en Guatemala\nOdebrecht en Guatemala: quién respondió por los sobornos, cómo se cerraron los casos de Sinibaldi y Baldizón, y qué quedó de la carretera.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "Odebrecht en Guatemala: lo que quedó del caso (7/7) #Shorts\nSerie · Parte 7 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

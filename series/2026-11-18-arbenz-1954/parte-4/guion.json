@@ -1,0 +1,321 @@
+{
+ "id": "2026-11-18-arbenz-1954-parte-4",
+ "tipo": "historia",
+ "slug": "arbenz-1954-parte-4",
+ "tema": "Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Cómo se gana una guerra con un ejército tan pequeño?",
+ "arco": "caída: el mecanismo de un derrocamiento, del motivo a la renuncia y a los archivos que lo confesaron",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "Junio 1954",
+   "titulo": "Llegan los aviones",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "Junio 1954",
+   "titulo": "La invasión",
+   "escena": 7
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Una radio rebelde decía hablar desde la selva de Guatemala. Su blanco: Árbenz. ¿Desde dónde hablaba de verdad la radio contra Árbenz? Se llamaba la Voz de la Liberación. Empezó a oírse en onda corta el 1 de mayo de 1954. Detrás estaba la CIA, la agencia de espionaje del presidente Eisenhower, y su guerra psicológica se llamaba Operación Sherwood. Entonces, el 5 de mayo, un cable de la CIA pidió sostener que la emisora estaba dentro de Guatemala. Mientras tanto, la TGW, la radio del gobierno, iba a quedar fuera del aire 3 semanas: le ponían una antena nueva. Así, la rebelde hablaría casi sola."
+  },
+  {
+   "acto": 2,
+   "texto": "Pero la CIA no apostó solo a la radio. E. Howard Hunt, agente de la CIA en la operación, lo dijo así: Lo que queríamos era una campaña de terror, para aterrorizar sobre todo a Árbenz y a sus tropas. Si la radio no bastaba, el miedo tendría que caer del cielo. El 17 de junio, aviones sin bandera cruzaron la capital. Sus bombas panfleteras dañaban poco, pero asustaban mucho."
+  },
+  {
+   "acto": 3,
+   "texto": "Al día siguiente, el 18 de junio, llegó la fecha: el coronel Castillo Armas cruzó la frontera desde Honduras al mando del llamado Ejército de Liberación Nacional. Un memorándum de la CIA calculó su fuerza en unos 300 hombres. Esa misma noche, la CIA preparó el texto para la radio sobre el ataque y lo presentó como un levantamiento, no como una intervención extranjera. Al otro día, los aviones ya no tiraron solo panfletos: dispararon en la capital y hirieron a civiles. Ese día, Árbenz culpó a la frutera United Fruit: describió a Castillo Armas como quien comanda en realidad una heterogénea fuerza expedicionaria de la misma Frutera. Y en todo eso, la Voz de la Liberación seguía diciendo que hablaba desde la selva. Pero sus voces se grababan en Miami. Así, en la radio, una invasión pequeña sonaba a un levantamiento. ¿Y de qué lado se pondría el ejército de Guatemala?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p4h1",
+   "escena": 11
+  },
+  {
+   "id": "p4h2",
+   "escena": 7
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "maiz",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2096,
+ "duracion_s": 135.4,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 3,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "La radio contra Árbenz",
+  "linea": "decía hablar desde la selva",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "¿Desde dónde hablaba de verdad la radio contra Árbenz?",
+  "pregunta": "¿Desde dónde hablaba la radio contra Árbenz?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 11,
+  "revela": 1
+ },
+ "bisagra": {
+  "texto": "Si la radio no bastaba, el miedo tendría que caer del cielo.",
+  "forma": "apuesta",
+  "en": 5,
+  "pago": 6
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Una radio rebelde decía hablar desde la selva de Guatemala. Su blanco: Árbenz.",
+   "voz": "Una radio rebelde decía hablar desde la selva de Guatemala. Su blanco: Árbenz.",
+   "dur": 6.412,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "¿Desde dónde hablaba de verdad la radio contra Árbenz? Se llamaba la Voz de la Liberación.",
+   "voz": "¿Desde dónde hablaba de verdad la radio contra Árbenz? Se llamaba la Voz de la Liberación.",
+   "dur": 6.293,
+   "hechos": [
+    "leg-h14",
+    "tie-h33"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Empezó a oírse en onda corta el 1 de mayo de 1954. Detrás estaba la CIA, la agencia de espionaje del presidente Eisenhower, y su guerra psicológica se llamaba Operación Sherwood.",
+   "voz": "Empezó a oírse en onda corta el primero de mayo de mil novecientos cincuenta y cuatro. Detrás estaba la CIA, la agencia de espionaje del presidente Eisenhower, y su guerra psicológica se llamaba Operación Sherwood.",
+   "dur": 13.991,
+   "hechos": [
+    "tie-h33",
+    "ope-h07",
+    "ope-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: White House · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "explica",
+   "pantalla": "Entonces, el 5 de mayo, un cable de la CIA pidió sostener que la emisora estaba dentro de Guatemala. Mientras tanto, la TGW, la radio del gobierno, iba a quedar fuera del aire 3 semanas: le ponían una antena nueva. Así, la rebelde hablaría casi sola.",
+   "voz": "Entonces, el cinco de mayo, un cable de la CIA pidió sostener que la emisora estaba dentro de Guatemala. Mientras tanto, la TGW, la radio del gobierno, iba a quedar fuera del aire tres semanas: le ponían una antena nueva. Así, la rebelde hablaría casi sola.",
+   "dur": 17.551,
+   "hechos": [
+    "ope-h24",
+    "leg-h16"
+   ],
+   "fotos": [],
+   "animacion": "dos-emisoras",
+   "mecanismo": "balance"
+  },
+  {
+   "n": 5,
+   "tipo": "cita",
+   "pantalla": "Pero la CIA no apostó solo a la radio. E. Howard Hunt, agente de la CIA en la operación, lo dijo así: Lo que queríamos era una campaña de terror, para aterrorizar sobre todo a Árbenz y a sus tropas. Si la radio no bastaba, el miedo tendría que caer del cielo.",
+   "voz": "Pero la CIA no apostó solo a la radio. E. Howard Hunt, agente de la CIA en la operación, lo dijo así: Lo que queríamos era una campaña de terror, para aterrorizar sobre todo a Árbenz y a sus tropas. Si la radio no bastaba, el miedo tendría que caer del cielo.",
+   "dur": 18.939,
+   "hechos": [
+    "tie-h13",
+    "was-h16"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "El 17 de junio, aviones sin bandera cruzaron la capital. Sus bombas panfleteras dañaban poco, pero asustaban mucho.",
+   "voz": "El diecisiete de junio, aviones sin bandera cruzaron la capital. Sus bombas panfleteras dañaban poco, pero asustaban mucho.",
+   "dur": 8.513,
+   "hechos": [
+    "ope-h08",
+    "tie-h14",
+    "leg-h18",
+    "was-h19"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Al día siguiente, el 18 de junio, llegó la fecha: el coronel Castillo Armas cruzó la frontera desde Honduras al mando del llamado Ejército de Liberación Nacional. Un memorándum de la CIA calculó su fuerza en unos 300 hombres.",
+   "voz": "Al día siguiente, el dieciocho de junio, llegó la fecha: el coronel Castillo Armas cruzó la frontera desde Honduras al mando del llamado Ejército de Liberación Nacional. Un memorándum de la CIA calculó su fuerza en unos trescientos hombres.",
+   "dur": 15.032,
+   "hechos": [
+    "cai-h08",
+    "leg-h19",
+    "ope-h09",
+    "ope-h10",
+    "tie-h15",
+    "was-h20"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Esa misma noche, la CIA preparó el texto para la radio sobre el ataque y lo presentó como un levantamiento, no como una intervención extranjera.",
+   "voz": "Esa misma noche, la CIA preparó el texto para la radio sobre el ataque y lo presentó como un levantamiento, no como una intervención extranjera.",
+   "dur": 9.537,
+   "hechos": [
+    "cai-h24"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: CIA, colorized by User:BorysMapping · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "golpe",
+   "pantalla": "Al otro día, los aviones ya no tiraron solo panfletos: dispararon en la capital y hirieron a civiles.",
+   "voz": "Al otro día, los aviones ya no tiraron solo panfletos: dispararon en la capital y hirieron a civiles.",
+   "dur": 6.986,
+   "hechos": [
+    "leg-h20"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "cita",
+   "pantalla": "Ese día, Árbenz culpó a la frutera United Fruit: describió a Castillo Armas como quien comanda en realidad una heterogénea fuerza expedicionaria de la misma Frutera.",
+   "voz": "Ese día, Árbenz culpó a la frutera United Fruit: describió a Castillo Armas como quien comanda en realidad una heterogénea fuerza expedicionaria de la misma Frutera.",
+   "dur": 10.693,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "Y en todo eso, la Voz de la Liberación seguía diciendo que hablaba desde la selva. Pero sus voces se grababan en Miami.",
+   "voz": "Y en todo eso, la Voz de la Liberación seguía diciendo que hablaba desde la selva. Pero sus voces se grababan en Miami.",
+   "dur": 8.07,
+   "hechos": [
+    "leg-h15",
+    "tie-h37"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "Así, en la radio, una invasión pequeña sonaba a un levantamiento. ¿Y de qué lado se pondría el ejército de Guatemala? Sígueme: en la quinta parte te cuento qué hizo el ejército de Árbenz frente a la invasión.",
+   "voz": "Así, en la radio, una invasión pequeña sonaba a un levantamiento. ¿Y de qué lado se pondría el ejército de Guatemala? Sígueme: en la quinta parte te cuento qué hizo el ejército de Árbenz frente a la invasión.",
+   "dur": 16.071,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Una radio grabada en Miami",
+   "Aviones sin bandera en la capital",
+   "Unos 300 hombres desde Honduras"
+  ],
+  "texto": "Así, en la radio, una invasión pequeña sonaba a un levantamiento. ¿Y de qué lado se pondría el ejército de Guatemala?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Y de qué lado se pondría el ejército de Guatemala?",
+  "invitacion": "Sígueme: en la quinta parte te cuento qué hizo el ejército de Árbenz frente a la invasión.",
+  "id": "c2",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 4 de 6: La radio que mentía · Una radio contra Árbenz\nUna radio rebelde decía hablar desde la selva de Guatemala. ¿Desde dónde hablaba de verdad?\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #VozDeLaLiberacion #historia",
+  "instagram": "Serie · Parte 4 de 6: La radio que mentía · Una radio contra Árbenz\nLa Voz de la Liberación, los aviones sin bandera sobre la capital y una invasión pequeña que en la radio sonaba a levantamiento.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #VozDeLaLiberacion #historia",
+  "facebook": "Serie · Parte 4 de 6: La radio que mentía · Una radio contra Árbenz\nLa Voz de la Liberación decía hablar desde la selva de Guatemala. Así funcionó la guerra psicológica de la CIA en 1954. Fuentes en el primer comentario.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.",
+  "shorts": "La radio rebelde que mintió contra Árbenz (4/6) #Shorts\nSerie · Parte 4 de 6: La radio que mentía. La guerra psicológica de la CIA en 1954. #Guatemala"
+ }
+}

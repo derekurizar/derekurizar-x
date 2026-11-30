@@ -107,7 +107,7 @@ def resolver(e, X, que):
             "camino": [[round(u, 2), round(v, 2), round(s, 2)] for (u, v), s in zip(pts, S)],
             "s_pie": round(s_pie, 2), "s_hacia": round(s_hacia, 2), "s_fin": round(s_fin, 2), "s_tope": round(s_tope, 2),
             "hw0": round(ancho_l / 2, 2), "lobulo": round(lob, 2), "lr": round(lr, 2),
-            "arboles": int(e.get("arboles", 12))}
+            "arboles": int(e.get("arboles", 12)), "casas": e.get("casas") is True}
 
 
 def _mundo(e, u, v):

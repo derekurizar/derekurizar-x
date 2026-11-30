@@ -1,0 +1,346 @@
+{
+ "id": "2026-11-16-el-caso-rosenberg-parte-3",
+ "tipo": "historia",
+ "slug": "el-caso-rosenberg-parte-3",
+ "tema": "el caso Rosenberg",
+ "fecha": "2026-11-16",
+ "pregunta": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?",
+ "arco": "caso: un muerto que acusa, la crisis que desata, la investigación que da la vuelta a todo y los tribunales que nunca la cerraron del todo",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "Mayo 2009",
+   "titulo": "Dos plazas",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "2009",
+   "titulo": "La CICIG entra",
+   "escena": 11
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "El video de Rosenberg acorraló a Colom. El presidente de Guatemala tuvo que responder. ¿Quién se atrevía a investigar al presidente de Guatemala? Porque el lunes 11 de mayo de 2009, un día después de que mataran a tiros al abogado Rodrigo Rosenberg, su video póstumo ya corría: en él, Rosenberg dijo que Álvaro Colom lo había mandado matar. Al día siguiente, el martes, el presidente dijo: «todo lo que dice Rosenberg allí está totalmente fuera de sentido». Pero ese mismo martes, frente a la Casa Presidencial, hubo protestas que pedían su renuncia. Cuántos eran, nadie lo contó igual: según Reuters, varios cientos; para la revista TIME, miles cada día."
+  },
+  {
+   "acto": 2,
+   "texto": "Mientras tanto, el país se partía. Otto Pérez, del opositor Partido Patriota, dijo que Colom debía separarse del cargo. Helen Mack, directora de la Fundación Myrna Mack, advirtió: «una acusación como esta pone al país al borde de una crisis institucional». Pero unos 250 alcaldes salieron a respaldar al presidente, según la agencia AP, junto con los gobernadores que él nombró. Aun así, mientras nadie investigara, la acusación del video seguía en pie. Colom, en cambio, ya había movido ficha: la noche del lunes, antes de las protestas, pidió en televisión a la CICIG, comisión contra la impunidad, que lo ayudara a esclarecer el crimen. Y el martes dijo que le pidió al embajador de Estados Unidos que el FBI participara."
+  },
+  {
+   "acto": 3,
+   "texto": "Dos días después, el 14 de mayo, el caso pasó a una fiscalía especial que trabajaba con la CICIG y empezó a reunir pruebas. El reto era enorme: en 2009, Guatemala tenía 96.5 % de impunidad; casi ningún crimen terminaba en castigo. Aun así, casi cuatro meses después, el 11 de septiembre, la policía, el Ejército, el Ministerio Público y la CICIG capturaron a los autores materiales: los que dispararon contra Rosenberg. El de Rosenberg fue el primer caso que la CICIG llevó a los tribunales. Pero los detenidos eran solo la mano que disparó. ¿De quién había salido la orden?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p3h1",
+   "escena": 6
+  },
+  {
+   "id": "p3h2",
+   "escena": 12
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "corrupcion-judicial",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2117,
+ "duracion_s": 146.2,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 3,
+   "tension": 4,
+   "claridad": 4,
+   "flujo": 4,
+   "precision": 5,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "personaje",
+  "visual": "foto",
+  "pantalla": "Rosenberg contra Colom",
+  "linea": "el presidente tuvo que responder",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "¿Quién se atrevía a investigar al presidente de Guatemala?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 12,
+  "revela": 1,
+  "pregunta": "¿Quién investigaría el crimen de Rosenberg?"
+ },
+ "bisagra": {
+  "texto": "mientras nadie investigara, la acusación del video seguía en pie.",
+  "forma": "apuesta",
+  "en": 8,
+  "pago": 9
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "El video de Rosenberg acorraló a Colom. El presidente de Guatemala tuvo que responder.",
+   "voz": "El video de Rosenberg acorraló a Colom. El presidente de Guatemala tuvo que responder.",
+   "dur": 6.249,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "¿Quién se atrevía a investigar al presidente de Guatemala?",
+   "voz": "¿Quién se atrevía a investigar al presidente de Guatemala?",
+   "dur": 3.873,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Porque el lunes 11 de mayo de 2009, un día después de que mataran a tiros al abogado Rodrigo Rosenberg, su video póstumo ya corría: en él, Rosenberg dijo que Álvaro Colom lo había mandado matar.",
+   "voz": "Porque el lunes once de mayo de dos mil nueve, un día después de que mataran a tiros al abogado Rodrigo Rosenberg, su video póstumo ya corría: en él, Rosenberg dijo que Álvaro Colom lo había mandado matar.",
+   "dur": 14.502,
+   "hechos": [
+    "vid-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Rene Hernandez2 · CC BY-SA 2.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 2.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "golpe",
+   "pantalla": "Al día siguiente, el martes, el presidente dijo: «todo lo que dice Rosenberg allí está totalmente fuera de sentido».",
+   "voz": "Al día siguiente, el martes, el presidente dijo: «todo lo que dice Rosenberg allí está totalmente fuera de sentido».",
+   "dur": 8.534,
+   "hechos": [
+    "vid-h11",
+    "mus-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Pero ese mismo martes, frente a la Casa Presidencial, hubo protestas que pedían su renuncia. Cuántos eran, nadie lo contó igual: según Reuters, varios cientos; para la revista TIME, miles cada día.",
+   "voz": "Pero ese mismo martes, frente a la Casa Presidencial, hubo protestas que pedían su renuncia. Cuántos eran, nadie lo contó igual: según Reuters, varios cientos; para la revista TIME, miles cada día.",
+   "dur": 14.836,
+   "hechos": [
+    "vid-h12",
+    "vid-h21"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Garin Fons · CC BY 2.0",
+     "origen": "commons",
+     "licencia": "CC BY 2.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Mientras tanto, el país se partía. Otto Pérez, del opositor Partido Patriota, dijo que Colom debía separarse del cargo.",
+   "voz": "Mientras tanto, el país se partía. Otto Pérez, del opositor Partido Patriota, dijo que Colom debía separarse del cargo.",
+   "dur": 8.75,
+   "hechos": [
+    "vid-h13"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "cita",
+   "pantalla": "Helen Mack, directora de la Fundación Myrna Mack, advirtió: «una acusación como esta pone al país al borde de una crisis institucional».",
+   "voz": "Helen Mack, directora de la Fundación Myrna Mack, advirtió: «una acusación como esta pone al país al borde de una crisis institucional».",
+   "dur": 9.233,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Pero unos 250 alcaldes salieron a respaldar al presidente, según la agencia AP, junto con los gobernadores que él nombró. Aun así, mientras nadie investigara, la acusación del video seguía en pie.",
+   "voz": "Pero unos doscientos cincuenta alcaldes salieron a respaldar al presidente, según la agencia AP, junto con los gobernadores que él nombró. Aun así, mientras nadie investigara, la acusación del video seguía en pie.",
+   "dur": 15.115,
+   "hechos": [
+    "vid-h18"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Garin Fons · CC BY 2.0",
+     "origen": "commons",
+     "licencia": "CC BY 2.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Colom, en cambio, ya había movido ficha: la noche del lunes, antes de las protestas, pidió en televisión a la CICIG, comisión contra la impunidad, que lo ayudara a esclarecer el crimen.",
+   "voz": "Colom, en cambio, ya había movido ficha: la noche del lunes, antes de las protestas, pidió en televisión a la Cicig, comisión contra la impunidad, que lo ayudara a esclarecer el crimen.",
+   "dur": 11.736,
+   "hechos": [
+    "vid-h09"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: mardoqueo sagastume · CC BY 3.0",
+     "origen": "commons",
+     "licencia": "CC BY 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "Y el martes dijo que le pidió al embajador de Estados Unidos que el FBI participara.",
+   "voz": "Y el martes dijo que le pidió al embajador de Estados Unidos que el efe be i participara.",
+   "dur": 6.584,
+   "hechos": [
+    "vid-h10"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "Dos días después, el 14 de mayo, el caso pasó a una fiscalía especial que trabajaba con la CICIG y empezó a reunir pruebas. El reto era enorme: en 2009, Guatemala tenía 96.5 % de impunidad; casi ningún crimen terminaba en castigo.",
+   "voz": "Dos días después, el catorce de mayo, el caso pasó a una fiscalía especial que trabajaba con la Cicig y empezó a reunir pruebas. El reto era enorme: en dos mil nueve, Guatemala tenía noventa y seis punto cinco por ciento de impunidad; casi ningún crimen terminaba en castigo.",
+   "dur": 18.532,
+   "hechos": [
+    "inv-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Rene Hernandez2 · CC BY-SA 2.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 2.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "foto",
+   "pantalla": "Aun así, casi cuatro meses después, el 11 de septiembre, la policía, el Ejército, el Ministerio Público y la CICIG capturaron a los autores materiales: los que dispararon contra Rosenberg. El de Rosenberg fue el primer caso que la CICIG llevó a los tribunales.",
+   "voz": "Aun así, casi cuatro meses después, el once de septiembre, la policía, el Ejército, el Ministerio Público y la Cicig capturaron a los autores materiales: los que dispararon contra Rosenberg. El de Rosenberg fue el primer caso que la Cicig llevó a los tribunales.",
+   "dur": 17.264,
+   "hechos": [
+    "inv-h09",
+    "jui-h16"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: mardoqueo sagastume · CC BY 3.0",
+     "origen": "commons",
+     "licencia": "CC BY 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "cierre",
+   "pantalla": "Pero los detenidos eran solo la mano que disparó. ¿De quién había salido la orden? Sígueme: en la cuarta parte te cuento qué concluyó la CICIG sobre quién encargó el crimen.",
+   "voz": "Pero los detenidos eran solo la mano que disparó. ¿De quién había salido la orden? Sígueme: en la cuarta parte te cuento qué concluyó la Cicig sobre quién encargó el crimen.",
+   "dur": 14.006,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Colom negó el video",
+   "El país se partió en dos",
+   "La CICIG tomó el caso"
+  ],
+  "texto": "Pero los detenidos eran solo la mano que disparó. ¿De quién había salido la orden?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿De quién había salido la orden?",
+  "invitacion": "Sígueme: en la cuarta parte te cuento qué concluyó la CICIG sobre quién encargó el crimen.",
+  "id": "c3",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 3 de 5: Un gobierno contra las cuerdas\nUn muerto acusaba al presidente Álvaro Colom. Hubo protestas, alcaldes que lo respaldaron y una investigación que pasó a la CICIG.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #CasoRosenberg #Historia",
+  "instagram": "Serie · Parte 3 de 5: Un gobierno contra las cuerdas\nMayo de 2009: el video de Rosenberg partió a Guatemala en dos y el gobierno de Colom pidió que investigara la CICIG.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #CasoRosenberg #Historia",
+  "facebook": "Serie · Parte 3 de 5: Un gobierno contra las cuerdas\nCómo respondió el gobierno de Álvaro Colom al video de Rosenberg, quién pidió que se separara del cargo y cómo la CICIG tomó el caso.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "El caso Rosenberg (3/5): Un gobierno contra las cuerdas #Shorts\nEl video de Rosenberg acorraló al presidente de Guatemala y la CICIG tomó el caso. #Guatemala #CasoRosenberg"
+ }
+}

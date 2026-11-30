@@ -1,0 +1,1323 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "obra",
+      "secuencia": 1,
+      "texto": "Así era El Trébol de Guatemala antes de ser El Trébol.",
+      "titular": {
+        "kicker": "CIUDAD DE GUATEMALA · ANTES DE 1959",
+        "texto": "Así era El Trébol",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "trebol.centro",
+          "dist_m": 380,
+          "azimut": 30,
+          "elevacion": 34
+        },
+        {
+          "al": "fin",
+          "mira": "trebol.centro",
+          "dist_m": 340,
+          "azimut": 40,
+          "elevacion": 32
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 17,
+          "tipo": "transformar",
+          "pieza": "trebol",
+          "lugar": "trebol.centro",
+          "de": "1950",
+          "a": "1959",
+          "orden": "azar",
+          "hundir_desde_s": 10.4,
+          "ultimo": [
+            "fabrica"
+          ],
+          "autos": 4,
+          "obreros": 10,
+          "volteos": 3,
+          "volteos_tamano": 1.8,
+          "gente_tamano": 2.4,
+          "semilla": 2
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "El Trébol",
+          "lugar": "trebol.centro",
+          "texto": "El Trébol",
+          "hasta_dice": "antes de ser"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "obra",
+      "texto": "Un montón de callecitas y una fábrica de tejidos: así lo recordaba Carlos Haeussler, que dice haberlo diseñado.",
+      "camara": [
+        {
+          "dice": "callecitas",
+          "mira": "trebol.fabrica",
+          "dist_m": 220,
+          "azimut": 20,
+          "elevacion": 30
+        },
+        {
+          "dice": "así lo recordaba",
+          "mira": "trebol.fabrica",
+          "dist_m": 230,
+          "azimut": 5,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": "trebol.centro",
+          "dist_m": 240,
+          "azimut": -5,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "que dice haberlo diseñado",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "trebol"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "así lo recordaba",
+          "lugar": "trebol.fabrica",
+          "texto": "Así lo recordaba Carlos Haeussler",
+          "sub": "Testimonio, 1954–1955",
+          "alto": 40
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "obra",
+      "texto": "El 8 de marzo de 1959 se inauguró con tres puentes.",
+      "titular": {
+        "kicker": "8 DE MARZO DE 1959",
+        "texto": "Se inaugura El Trébol"
+      },
+      "camara": [
+        {
+          "dice": "se inauguró",
+          "mira": "trebol.puentes",
+          "dist_m": 280,
+          "azimut": 40,
+          "elevacion": 26
+        },
+        {
+          "al": "fin",
+          "mira": "trebol.centro",
+          "dist_m": 330,
+          "azimut": 70,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "tres puentes",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "trebol",
+          "elemento": "trebol.puentes"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "tres puentes",
+          "valor": "3",
+          "rotulo": "puentes: Pamplona, Bolívar y Roosevelt",
+          "cifra": "antes-c02",
+          "fuente": "Prensa Libre",
+          "dura": 2.8
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "obra",
+      "texto": "No era un cruce cualquiera: ahí se juntaban los caminos del sur y del occidente, y la calle real seguía hasta la garita del Guarda Viejo.",
+      "cambios": [
+        {
+          "dice": "y la calle real seguía",
+          "mundo": "garita",
+          "transicion": "fundido"
+        }
+      ],
+      "camara": [
+        {
+          "dice": "ahí se juntaban",
+          "mira": "trebol.centro",
+          "dist_m": 360,
+          "azimut": 90,
+          "elevacion": 44
+        },
+        {
+          "dice": "y la calle real seguía",
+          "mira": "garita.cruce",
+          "dist_m": 260,
+          "azimut": 0,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": "garita.tranca",
+          "dist_m": 160,
+          "azimut": 0,
+          "elevacion": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "y la calle real seguía",
+          "dur": 3.0,
+          "tipo": "trazar",
+          "trazo": "ruta"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la garita del Guarda Viejo",
+          "lugar": "garita.garita",
+          "texto": "Garita del Guarda Viejo",
+          "sub": "Entrada sur de la ciudad",
+          "alto": 30,
+          "dura": 3.6
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "garita",
+      "texto": "Era una puerta en pleno descampado, donde paraban mulas y carretas. En 1875, en un potrero cercano, se trazó el cantón La Paz: la ciudad crecía hacia el sur.",
+      "camara": [
+        {
+          "dice": "donde paraban",
+          "mira": "garita.tranca",
+          "dist_m": 50,
+          "azimut": -20,
+          "elevacion": 10,
+          "mira_lev_m": 2
+        },
+        {
+          "dice": "En 1875",
+          "mira": [
+            -90.5266,
+            14.62088
+          ],
+          "dist_m": 150,
+          "azimut": 0,
+          "elevacion": 28
+        },
+        {
+          "al": "fin",
+          "mira": "garita.canton",
+          "dist_m": 120,
+          "azimut": 20,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el cantón La Paz",
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "garita.canton"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el cantón La Paz",
+          "lugar": "garita.canton",
+          "texto": "Cantón La Paz",
+          "sub": "Se traza en 1875",
+          "alto": 60
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1875",
+          "valor": "1875",
+          "rotulo": "se traza el cantón La Paz",
+          "cifra": "anio-1875",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "nudo",
+      "transicion": "fundido",
+      "texto": "Hoy por ese nudo pasa el Transmetro, que funciona desde 2007; su Línea 12 para ahí.",
+      "titular": {
+        "kicker": "HOY",
+        "texto": "El Trébol",
+        "hasta_dice": "que funciona"
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.535411,
+            14.612761
+          ],
+          "dist_m": 235,
+          "azimut": -20,
+          "elevacion": 48
+        },
+        {
+          "dice": "2007",
+          "mira": [
+            -90.535411,
+            14.612761
+          ],
+          "dist_m": 228,
+          "azimut": -18,
+          "elevacion": 46
+        },
+        {
+          "dice": "su Línea 12",
+          "mira": [
+            -90.5349,
+            14.6132
+          ],
+          "dist_m": 222,
+          "azimut": -16,
+          "elevacion": 39
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5349,
+            14.6132
+          ],
+          "dist_m": 215,
+          "azimut": -15,
+          "elevacion": 39
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el Transmetro",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "transmetro"
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "sigue": {
+            "actor": "transmetro"
+          },
+          "texto": "Transmetro",
+          "sub": "Bus de vía exclusiva",
+          "dice": "su Línea 12",
+          "hasta_dice": "para ahí"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2007",
+          "valor": "2007",
+          "rotulo": "el Transmetro funciona desde",
+          "cifra": "anio-2007",
+          "dura": 2.2
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "calz-aguilar",
+          "texto": "Calzada Raúl Aguilar Batres",
+          "sub": "Antigua carretera a Amatitlán",
+          "alto": 14,
+          "dura": 3.0
+        },
+        {
+          "dice": "su Línea 12",
+          "lugar": "calz-bolivar",
+          "texto": "Avenida Bolívar",
+          "sub": "Hacia el Centro Cívico",
+          "alto": 8,
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "nudo",
+      "texto": "Y para mediados de 2027 se prevé el AeroMetro: junto al nudo ya se excava su estación.",
+      "camara": [
+        {
+          "dice": "2027",
+          "mira": [
+            -90.535066,
+            14.613101
+          ],
+          "dist_m": 232,
+          "azimut": -32,
+          "elevacion": 56
+        },
+        {
+          "dice": "junto al nudo",
+          "mira": "aerometro.estacion",
+          "dist_m": 170,
+          "azimut": 8,
+          "elevacion": 33
+        },
+        {
+          "dice": "ya se excava",
+          "mira": "aerometro.estacion",
+          "dist_m": 150,
+          "azimut": 10,
+          "elevacion": 32
+        },
+        {
+          "al": "fin",
+          "mira": "aerometro.estacion",
+          "dist_m": 120,
+          "azimut": 15,
+          "elevacion": 32
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "ya se excava",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "pieza": "aerometro"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "junto al nudo",
+          "lugar": "calz-roosevelt",
+          "texto": "Calzada Roosevelt",
+          "sub": "Viene de Mixco",
+          "alto": 14
+        },
+        {
+          "dice": "ya se excava",
+          "lugar": "aerometro.estacion",
+          "texto": "AeroMetro",
+          "sub": "Estación en obra",
+          "alto": 30
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2027",
+          "valor": "2027",
+          "rotulo": "apertura prevista de la Línea 1",
+          "cifra": "anio-2027",
+          "dura": 2.8
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "desnivel",
+      "transicion": "fundido",
+      "texto": "En agosto se abrió un paso a desnivel en la Roosevelt, y el primer día, según la PMT, mucha gente lo usó para esquivar El Trébol.",
+      "camara": [
+        {
+          "mira": "desnivel.centro",
+          "dist_m": 150,
+          "azimut": 145,
+          "elevacion": 22
+        },
+        {
+          "dice": "un paso a desnivel",
+          "al": "fin",
+          "mira": "desnivel.centro",
+          "dist_m": 145,
+          "azimut": 140,
+          "elevacion": 22
+        },
+        {
+          "dice": "según la PMT",
+          "mira": "desnivel.centro",
+          "dist_m": 140,
+          "azimut": 125,
+          "elevacion": 22
+        },
+        {
+          "al": "fin",
+          "mira": "desnivel.centro",
+          "dist_m": 150,
+          "azimut": 110,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un paso a desnivel",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "desnivel"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un paso a desnivel",
+          "lugar": "desnivel.centro",
+          "texto": "Paso a desnivel",
+          "sub": "Calzada Roosevelt y 9a. avenida",
+          "alto": 12,
+          "hasta_dice": "y el primer día"
+        },
+        {
+          "dice": "según la PMT",
+          "lugar": "desnivel.centro",
+          "texto": "Mucha gente evitó El Trébol",
+          "sub": "Según la PMT, primer día",
+          "alto": 170
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "obra",
+      "transicion": "corte",
+      "texto": "Donde antes se juntaban los caminos para entrar a la ciudad, hoy se abren otros para rodearlo.",
+      "final": "De la puerta sur de la ciudad al nudo que hoy se esquiva.",
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.5,
+          "tipo": "transformar",
+          "pieza": "trebol",
+          "lugar": "trebol.centro",
+          "de": "1950",
+          "a": "1959",
+          "orden": "centro-afuera",
+          "hundir_desde_s": 0.8,
+          "autos": 6,
+          "obreros": 6,
+          "volteos": 2,
+          "semilla": 2,
+          "volteos_tamano": 1.8,
+          "gente_tamano": 2.4,
+          "ultimo": [
+            "fabrica"
+          ]
+        },
+        {
+          "dice": "hoy se abren otros",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "trebol"
+        }
+      ],
+      "camara": [
+        {
+          "mira": "trebol.centro",
+          "dist_m": 380,
+          "azimut": 30,
+          "elevacion": 34
+        },
+        {
+          "dice": "hoy se abren otros",
+          "mira": "trebol.centro",
+          "dist_m": 330,
+          "azimut": 45,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": "trebol.centro",
+          "dist_m": 360,
+          "azimut": 55,
+          "elevacion": 42
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "confianza": "alta",
+    "candidatos": [
+      "dia",
+      "contorno"
+    ],
+    "razon": "Elegido por el usuario: el antes en `contorno` (la garita y el cruce de callecitas como ilustración de un tiempo que ya no existe, con línea de tinta) y el ahora en `dia` (el nudo y el desnivel de hoy, asentados con sol y sombra). El salto de estilo cuenta el salto de época: cambia solo con el mundo."
+  },
+  "idea_visual": "El mismo cruce al sur de la capital en sus épocas: las callecitas que se hunden y se vuelven tres puentes en 1959, la garita del Guarda Viejo por donde entraban mulas y carretas, el nudo de hoy con el Transmetro y la obra del AeroMetro, y el desnivel nuevo por donde la gente lo esquiva.",
+  "protagonista": "trebol",
+  "mundos": {
+    "garita": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "lugares": {
+        "guarda-viejo": {
+          "lon": -90.5262459,
+          "lat": 14.620583,
+          "nombre": "Guarda Viejo",
+          "hecho": "antes-lugar-bolivar",
+          "precision": "aproximada: el cantón, no el punto exacto de la garita"
+        },
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "garita.garita": {
+          "lon": -90.526246,
+          "lat": 14.620583,
+          "nombre": "Garita",
+          "precision": "lugar que publica la pieza (coordenada del resolver); punto exacto no afirmado"
+        },
+        "garita.tranca": {
+          "lon": -90.526246,
+          "lat": 14.620511,
+          "nombre": "Tranca",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "garita.cruce": {
+          "lon": -90.526246,
+          "lat": 14.619588,
+          "nombre": "Cruce de caminos",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "garita.canton": {
+          "lon": -90.526979,
+          "lat": 14.621243,
+          "nombre": "Cantón",
+          "precision": "lugar que publica la pieza (coordenada del resolver); ilustrativo"
+        }
+      },
+      "piezas": [
+        {
+          "id": "garita",
+          "tipo": "garitasur",
+          "lugar": "guarda-viejo",
+          "rumbo": 90,
+          "tamano": 1,
+          "carretas": 3,
+          "mulas": 4,
+          "arrieros": 4,
+          "guardas": 2,
+          "canton": 0,
+          "tranca_s": 5,
+          "semilla": 1
+        },
+        {
+          "id": "ruta",
+          "tipo": "trazo",
+          "camino": "garita.camino-real",
+          "color": "texto"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "centro": "guarda-viejo",
+          "semilla": 1
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5272,
+            14.6212
+          ],
+          "rumbo": 200,
+          "pose": "cargar",
+          "tamano": 2
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5267,
+            14.6214
+          ],
+          "rumbo": 20,
+          "pose": "rastrillar",
+          "tamano": 2
+        }
+      ],
+      "protagonista": "garita",
+      "escena": {
+        "que_pasa": "Por el Guarda Viejo se entra a la ciudad desde el sur y el occidente: mulas y carretas con mercancía llegan por la calle real y se detienen en la puerta; en un potrero cercano se trazan en 1875 las manzanas del cantón La Paz.",
+        "quien": "arrieros que llegan con sus mulas y carretas, y guardas en la puerta",
+        "con_que": "una puerta de madera con su tranca en el descampado, mulas de carga, carretas de dos ruedas, estacas y cordeles del cantón",
+        "se_mueve": "la fila de mulas y carretas avanza y se detiene en la puerta, la tranca sube y pasan una por vez; el trazo de la calle real se dibuja; el cantón se resalta",
+        "sostiene": [
+          {
+            "que": "la puerta en el camino (de madera y su tranca, forma genérica)",
+            "generico": true
+          },
+          {
+            "que": "terreno abierto a los lados, sin muro",
+            "hecho": "visual-garita-h03"
+          },
+          {
+            "que": "mulas y carretas que llegan con mercancía y se detienen en la puerta",
+            "hecho": "visual-garita-h01"
+          },
+          {
+            "que": "la entrada desde el sur y el occidente por la calle real del Guarda Viejo",
+            "hecho": "visual-garita-h05"
+          },
+          {
+            "que": "los caminos que convergían en el Trébol, sin rótulos de destino",
+            "hecho": "visual-garita-h04"
+          },
+          {
+            "que": "el cantón La Paz sobre un potrero, manzanas que se trazan en 1875",
+            "hecho": "visual-garita-h07"
+          },
+          {
+            "que": "forma de la puerta y la ramada, el punto exacto de la garita",
+            "generico": true
+          },
+          {
+            "que": "los animales de tiro de las carretas y la ropa de arrieros y guardas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La garita se dibuja genérica: no hay foto ni grabado en fuente aceptada; el lugar es aproximado."
+      },
+      "estilo": "contorno"
+    },
+    "obra": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1,
+      "lugares": {
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "trebol.centro": {
+          "lon": -90.535066,
+          "lat": 14.613101,
+          "nombre": "El Trébol",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "trebol.puentes": {
+          "lon": -90.535482,
+          "lat": 14.613646,
+          "nombre": "Puentes",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "trebol.fabrica": {
+          "lon": -90.534898,
+          "lat": 14.614082,
+          "nombre": "Fábrica",
+          "precision": "lugar que publica la pieza (coordenada del resolver); forma y lugar ilustrativos"
+        }
+      },
+      "piezas": [
+        {
+          "id": "trebol",
+          "tipo": "trebol",
+          "lugar": [
+            -90.535066,
+            14.613101
+          ],
+          "epoca": "callecitas",
+          "fabrica": true,
+          "obreros": 8,
+          "carros": 8,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 900,
+          "centro": "trebol.centro",
+          "semilla": 1
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5347,
+            14.6137
+          ],
+          "rumbo": 90,
+          "pose": "caminar",
+          "tamano": 1.25
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5354,
+            14.6127
+          ],
+          "rumbo": 270,
+          "pose": "descargar",
+          "tamano": 1.25
+        }
+      ],
+      "protagonista": "trebol",
+      "escena": {
+        "que_pasa": "Donde convergen las calzadas se levanta el distribuidor vial; el 8 de marzo de 1959 se inaugura con tres puentes. Antes, según el recuerdo de Carlos Haeussler (alegato de un testigo), había un montón de callecitas y una fábrica de tejidos.",
+        "quien": "vecinos que caminan por las callecitas, obreros genéricos en la obra y los primeros carros",
+        "con_que": "volteos y tierra removida, pilas y tableros de concreto con asfalto, carros genéricos",
+        "se_mueve": "lo viejo se hunde, la tierra se abre, los volteos dan vueltas, suben las pilas, se tienden los tableros y entran los carros (transformar); la nave se resalta cuando la voz la recuerda y los tableros cuando se inauguran",
+        "sostiene": [
+          {
+            "que": "callecitas y una fábrica de tejidos genérica antes de la obra, rotuladas como recuerdo de Haeussler",
+            "hecho": "visual-obra-h03"
+          },
+          {
+            "que": "tres tableros de puente con superficie de asfalto sobre el nudo",
+            "hecho": "visual-obra-h01"
+          },
+          {
+            "que": "tres puentes (Pamplona, Bolívar y Roosevelt) sin decir cuál es cuál",
+            "hecho": "visual-obra-h02"
+          },
+          {
+            "que": "inauguración del 8 de marzo de 1959",
+            "hecho": "antes-h11"
+          },
+          {
+            "que": "en 1959 sin los lazos de las cuatro hojas",
+            "hecho": "visual-obra-h06"
+          },
+          {
+            "que": "el nudo como cruce de la ciudad sobre la traza OSM, sin contar ni rotular vías",
+            "hecho": "visual-obra-h09"
+          },
+          {
+            "que": "obreros, volteos y maquinaria de la obra (ninguna fuente los describe)",
+            "generico": true
+          },
+          {
+            "que": "forma, tamaño y lugar de la fábrica y de las casas",
+            "generico": true
+          },
+          {
+            "que": "los carros: cuántos, modelo y color",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La obra es genérica (ninguna fuente la describe) y la geometría del nudo sale de la traza OSM de hoy; la fábrica ilustra un recuerdo atribuido."
+      },
+      "estilo": "contorno"
+    },
+    "nudo": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "hora": "dia",
+      "lugares": {
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "complejo": {
+          "lon": -90.5371,
+          "lat": 14.6148,
+          "nombre": "Complejo El Trébol",
+          "hecho": "hoy-h08",
+          "precision": "ilustrativa: el punto exacto de la estación dentro del complejo no se afirma"
+        },
+        "trebol.centro": {
+          "lon": -90.535066,
+          "lat": 14.613101,
+          "nombre": "El Trébol",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "trebol.puentes": {
+          "lon": -90.535482,
+          "lat": 14.613646,
+          "nombre": "Puentes",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "aerometro.estacion": {
+          "lon": -90.5371,
+          "lat": 14.6148,
+          "nombre": "Estación del AeroMetro",
+          "precision": "lugar que publica la pieza (coordenada del resolver); punto exacto dentro del complejo no afirmado"
+        },
+        "calz-roosevelt": {
+          "lon": -90.537147,
+          "lat": 14.61542,
+          "nombre": "Calzada Roosevelt",
+          "precision": "punto sobre la traza OSM de la calzada (set capital, arterias)"
+        },
+        "calz-bolivar": {
+          "lon": -90.534074,
+          "lat": 14.61389,
+          "nombre": "Avenida Bolívar",
+          "precision": "punto sobre la traza OSM de la avenida, a ≈ 140 m del centro del trébol, donde empieza su carril exclusivo (set capital, arterias)"
+        },
+        "calz-aguilar": {
+          "lon": -90.535606,
+          "lat": 14.612372,
+          "nombre": "Calzada Raúl Aguilar Batres",
+          "precision": "punto sobre la traza OSM de la calzada (set capital, arterias)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "via-roosevelt",
+          "tipo": "carretera",
+          "camino": "roosevelt",
+          "carriles": 6,
+          "mediana_m": 4,
+          "bordillo": true,
+          "flechas": true,
+          "flechas_m": 9,
+          "flechas_cada_m": 60
+        },
+        {
+          "id": "via-bolivar",
+          "tipo": "carretera",
+          "camino": "bolivar",
+          "carriles": 4,
+          "mediana_m": 3,
+          "bordillo": true,
+          "flechas": true,
+          "flechas_m": 9,
+          "flechas_cada_m": 60,
+          "carril_exclusivo": "izq",
+          "tono_exclusivo": "secundario",
+          "libre": [
+            "trebol.centro"
+          ],
+          "libre_m": 140,
+          "exclusivo_en_libre": true
+        },
+        {
+          "id": "via-aguilar",
+          "tipo": "carretera",
+          "camino": "aguilar-batres",
+          "carriles": 6,
+          "mediana_m": 4,
+          "bordillo": true,
+          "flechas": true,
+          "flechas_m": 9,
+          "flechas_cada_m": 60,
+          "libre": [
+            "trebol.centro"
+          ],
+          "libre_m": 140
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "fachadas": true
+        },
+        {
+          "id": "trebol",
+          "tipo": "trebol",
+          "lugar": [
+            -90.535066,
+            14.613101
+          ],
+          "epoca": "hoy",
+          "carros": 12,
+          "semilla": 1,
+          "ceder_arterias": [
+            "roosevelt"
+          ],
+          "detalle_ramales": true,
+          "ocultar_areas_osm": true
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "via-roosevelt.carril-1",
+            "via-roosevelt.carril-2",
+            "via-roosevelt.carril-3",
+            "via-roosevelt.carril-4",
+            "via-roosevelt.carril-5",
+            "via-roosevelt.carril-6",
+            "via-bolivar.carril-2",
+            "via-bolivar.carril-3",
+            "via-bolivar.carril-4",
+            "via-aguilar.carril-1",
+            "via-aguilar.carril-2",
+            "via-aguilar.carril-3",
+            "via-aguilar.carril-4",
+            "via-aguilar.carril-5",
+            "via-aguilar.carril-6",
+            "trebol.a-aguilar-batres",
+            "trebol.a-bolivar",
+            "trebol.a-roosevelt",
+            "trebol.a-roosevelt-2",
+            "trebol.a-petapa"
+          ],
+          "tipos": {
+            "carro": 0.75,
+            "moto": 0.15,
+            "camion": 0.1
+          },
+          "densidad": 16,
+          "vel_kmh": 25
+        },
+        {
+          "id": "transmetro",
+          "tipo": "actor",
+          "objeto": "bus",
+          "camino": "via-bolivar.exclusivo-2",
+          "claves": [
+            {
+              "t": 0,
+              "s": 2450,
+              "vel_kmh": 25
+            }
+          ],
+          "tamano": 1.3
+        },
+        {
+          "id": "aerometro",
+          "tipo": "estacioncable",
+          "lugar": "complejo",
+          "rumbo": 0,
+          "tamano": 1,
+          "estado": "obra",
+          "gruas": 1,
+          "obreros": 4,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "trebol",
+      "escena": {
+        "que_pasa": "El nudo hoy: tráfico lento por las obras, el Transmetro de vía exclusiva cuya Línea 12 para en El Trébol, y la obra de la estación del AeroMetro: excavaciones y bases, sin cable ni cabinas.",
+        "quien": "conductores, el bus del Transmetro y obreros en la excavación de la estación",
+        "con_que": "carros y motos, un bus articulado sin marca, grúa y excavadora genéricas, vallas",
+        "se_mueve": "el tráfico corre en sus dos sentidos por cada calzada (carriles, línea central y mediana) y por las rampas del trébol; el bus del Transmetro baja por su carril exclusivo de la Bolívar hacia el nudo; los obreros trabajan en la excavación de la estación",
+        "sostiene": [
+          {
+            "que": "Transmetro como bus articulado de vía exclusiva, sin marca ni color",
+            "hecho": "visual-nudo-h05"
+          },
+          {
+            "que": "la estación del AeroMetro en El Trébol en obra: excavación y bases, sin cable ni cabinas",
+            "hecho": "visual-nudo-h01"
+          },
+          {
+            "que": "excavaciones profundas y bases de torres en El Trébol",
+            "hecho": "visual-nudo-h02"
+          },
+          {
+            "que": "tráfico lento por las obras",
+            "hecho": "visual-nudo-h04"
+          },
+          {
+            "que": "la grúa y los obreros de la obra",
+            "generico": true
+          },
+          {
+            "que": "cuántos carros, buses y motos, y sus colores",
+            "generico": true
+          },
+          {
+            "que": "la forma del nudo (tableros, lazos) y dónde para el bus",
+            "generico": true
+          },
+          {
+            "que": "el nombre de cada calzada (OSM) y su destino solo donde hay hecho: Roosevelt viene de Mixco, Aguilar Batres antigua carretera a Amatitlán, Bolívar hacia el Centro Cívico",
+            "hecho": "antes-h17"
+          },
+          {
+            "que": "la Línea 12 recorre la Bolívar y la Aguilar Batres (el bus va por ese eje)",
+            "hecho": "cambio-h13"
+          },
+          {
+            "que": "la Aguilar Batres es la antigua carretera a Amatitlán",
+            "hecho": "antes-h16"
+          },
+          {
+            "que": "qué carril de la Bolívar es el exclusivo y su color en pantalla",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El tráfico ilustra; ningún número de vehículos del Trébol se dice ni se ve."
+      },
+      "estilo": "dia"
+    },
+    "desnivel": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "hora": "dia",
+      "lugares": {
+        "desnivel": {
+          "lon": -90.541909,
+          "lat": 14.617636,
+          "nombre": "Roosevelt y 9a. avenida",
+          "hecho": "hoy-h01",
+          "precision": "aproximada (eje OSM del paso a desnivel)"
+        },
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "roosevelt": {
+          "lon": -90.541307,
+          "lat": 14.61755,
+          "nombre": "Calzada Roosevelt",
+          "precision": "el cruce del paso a desnivel con la Roosevelt (OSM)",
+          "hecho": "hoy-h01"
+        },
+        "desnivel.centro": {
+          "lon": -90.541729,
+          "lat": 14.617436,
+          "nombre": "Paso a desnivel",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "desnivel.entrada": {
+          "lon": -90.54294,
+          "lat": 14.616786,
+          "nombre": "Entrada",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "desnivel.salida": {
+          "lon": -90.540684,
+          "lat": 14.61854,
+          "nombre": "Salida",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles"
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "desnivel",
+          "tipo": "pasodesnivel",
+          "lugar": [
+            -90.541909,
+            14.617636
+          ],
+          "forma": "sobre",
+          "carros": 10,
+          "personas": 4,
+          "semilla": 1
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "desnivel.arriba-1",
+            "desnivel.arriba-2",
+            "desnivel.abajo-1",
+            "desnivel.abajo-2"
+          ],
+          "tipos": {
+            "carro": 0.85,
+            "moto": 0.15
+          },
+          "densidad": 22,
+          "vel_kmh": 40
+        }
+      ],
+      "protagonista": "desnivel",
+      "escena": {
+        "que_pasa": "En agosto de 2026 se abre el paso a desnivel de la Calzada Roosevelt: un puente elevado sobre las calzadas Roosevelt y San Juan; el primer día, según la PMT, mucha gente lo usó para evitar El Trébol.",
+        "quien": "conductores y peatones en las aceras",
+        "con_que": "carros, el puente elevado sobre pilas con viga cabezal, rampas de concreto",
+        "se_mueve": "los carros suben por la rampa, cruzan el puente sin detenerse y bajan del otro lado; abajo la Roosevelt sigue en sus dos sentidos",
+        "sostiene": [
+          {
+            "que": "puente ELEVADO sobre las calzadas San Juan y Roosevelt",
+            "hecho": "visual-desnivel-h01"
+          },
+          {
+            "que": "pilas con vigas cabezal que sostienen las losas",
+            "hecho": "visual-desnivel-h02"
+          },
+          {
+            "que": "rampas de entrada y salida de concreto",
+            "hecho": "visual-desnivel-h03"
+          },
+          {
+            "que": "la Roosevelt con dos sentidos y arriate central",
+            "hecho": "visual-desnivel-h06"
+          },
+          {
+            "que": "el primer día mucha gente evitó El Trébol, dicho por la PMT",
+            "hecho": "visual-desnivel-h09"
+          },
+          {
+            "que": "carriles, ancho, largo, barandas y color del desnivel",
+            "generico": true
+          },
+          {
+            "que": "los carros y la gente: cuántos y cómo",
+            "generico": true
+          },
+          {
+            "que": "la luz de día (se inauguró de noche: licencia de estilo)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El largo no se rotula (en disputa); los carros ilustran."
+      },
+      "estilo": "dia"
+    }
+  },
+  "gancho": {
+    "id": "g1",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Así era El Trébol de Guatemala antes de ser El Trébol. Un montón de callecitas y una fábrica de tejidos: así lo recordaba Carlos Haeussler, que dice haberlo diseñado. El 8 de marzo de 1959 se inauguró con tres puentes. No era un cruce cualquiera: ahí se juntaban los caminos del sur y del occidente, y la calle real seguía hasta la garita del Guarda Viejo. Era una puerta en pleno descampado, donde paraban mulas y carretas. En 1875, en un potrero cercano, se trazó el cantón La Paz: la ciudad crecía hacia el sur. Hoy por ese nudo pasa el Transmetro, que funciona desde 2007; su Línea 12 para ahí. Y para mediados de 2027 se prevé el AeroMetro: junto al nudo ya se excava su estación. En agosto se abrió un paso a desnivel en la Roosevelt, y el primer día, según la PMT, mucha gente lo usó para esquivar El Trébol. Donde antes se juntaban los caminos para entrar a la ciudad, hoy se abren otros para rodearlo.",
+  "no_afirmar": [
+    "Ninguna cifra de vehículos del Trébol (no existe): ni 135 mil, ni 138 mil, ni el millón 200 mil de toda la ciudad.",
+    "«El más transitado» de la capital.",
+    "Cuántas vías confluyen en El Trébol, sus nombres uno por uno y hacia dónde va cada una: las calles salen de la traza OSM sin rótulo de destino.",
+    "Una rotonda previa al Trébol.",
+    "El origen del nombre «Trébol».",
+    "El puente gemelo de 2006.",
+    "El largo del desnivel (402 m frente a 350 m) y que esté en El Trébol: está en la Roosevelt y la 9a. avenida.",
+    "Las 44 mil o 50 mil personas beneficiadas.",
+    "El número de estaciones del AeroMetro; su apertura es prevista, no hecha; sin cable, cabinas ni torres levantadas en El Trébol.",
+    "El periodo exacto de obra (1957 o 1958): solo 1959 como inauguración.",
+    "Quién diseñó el puente como hecho: Haeussler lo dice (alegato, atribuido en la voz) y el CEUR atribuye el proyecto a Aycinena.",
+    "Cuál tablero es el puente Pamplona, Bolívar o Roosevelt.",
+    "Que en 1959 existieran las cuatro hojas.",
+    "Que las callecitas fueran de tierra; forma y lugar de la fábrica de tejidos.",
+    "Forma, caseta o materiales de la garita del Guarda Viejo, su punto exacto, soldados en ella o bueyes en las carretas.",
+    "Casas de adobe y teja en el cantón La Paz (se dibujan solo las manzanas trazadas).",
+    "Que el desnivel sea un paso inferior (es un puente elevado), sus carriles, ancho o número de pilas; que se inaugurara de día.",
+    "Color, marca o librea del Transmetro y dónde queda su parada en el nudo.",
+    "Cuántos obreros, qué maquinaria o qué empresa en cualquiera de las obras."
+  ],
+  "caption": {
+    "tiktok": "Así era El Trébol antes de ser El Trébol: callecitas donde se juntaban los caminos del sur, cerca de la vieja garita del Guarda Viejo. El 8 de marzo de 1959 se inauguró con 3 puentes. Hoy lo cruza el Transmetro, se excava el AeroMetro y en agosto se abrió un desnivel que muchos usaron para rodearlo.\n\n#Guatemala #ElTrebol #CiudadDeGuatemala #Historia #AntesYAhora",
+    "instagram": "Así era El Trébol antes de ser El Trébol.\n\nDonde se juntaban los caminos del sur y del occidente, la calle real seguía hasta la garita del Guarda Viejo, una puerta en pleno descampado donde paraban mulas y carretas. El 8 de marzo de 1959 ahí se inauguraron 3 puentes: Pamplona, Bolívar y Roosevelt (Prensa Libre).\n\nHoy lo cruza el Transmetro, se excava la estación del AeroMetro (prevista para mediados de 2027) y, según la PMT, el primer día del desnivel de la Roosevelt mucha gente lo usó para esquivarlo.\n\n#Guatemala #ElTrebol #CiudadDeGuatemala #HistoriaDeGuatemala #AntesYAhora",
+    "facebook": "El Trébol no siempre fue un nudo de puentes. Carlos Haeussler, que dice haberlo diseñado, recordaba ahí un montón de callecitas y una fábrica de tejidos. Por ese cruce entraban a la ciudad los caminos del sur y del occidente, rumbo a la garita del Guarda Viejo.\n\nEl 8 de marzo de 1959 se inauguró con 3 puentes. Hoy pasa el Transmetro, se excava el AeroMetro y en agosto se abrió un desnivel en la Roosevelt que, según la PMT, mucha gente usó para no pasar por El Trébol.\n\n¿Lo recuerdas de otra forma?",
+    "shorts": "Así era El Trébol antes de ser El Trébol\n\nDe las callecitas junto a la entrada sur de la ciudad a los 3 puentes de 1959 y el nudo que hoy se rodea.\n\n#Shorts #Guatemala #ElTrebol"
+  },
+  "aviso": "Maqueta · no a escala",
+  "ajustes": [
+    {
+      "fecha": "2026-11-17",
+      "escena": 9,
+      "elemento": "eventos:0",
+      "antes": {
+        "dur": 1.5,
+        "hundir_desde_s": 0
+      },
+      "cambios": {
+        "dur": 2.5,
+        "hundir_desde_s": 0.8
+      },
+      "quita": [],
+      "por": "3C6 bucle: el primer cuadro del cierre debe repetir las callecitas del gancho"
+    },
+    {
+      "fecha": "2026-11-17",
+      "escena": 6,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null,
+        "hasta_dice": "su Línea 12"
+      },
+      "cambios": {
+        "dura": 2.2
+      },
+      "quita": [
+        "hasta_dice"
+      ],
+      "por": "3C2 marca Transmetro tapada por 2007"
+    },
+    {
+      "fecha": "2026-11-17",
+      "escena": 7,
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 48
+      },
+      "cambios": {
+        "elevacion": 56
+      },
+      "quita": [],
+      "por": "3C11 prisma salmón"
+    }
+  ],
+  "id": "video3d-el-trebol",
+  "slug": "el-trebol",
+  "tema": "El Trébol de la Ciudad de Guatemala, antes y ahora: del cruce en las afueras al intercambio vial más transitado de la capital",
+  "fecha": "2026-11-17",
+  "paleta": "atitlan",
+  "musica": "atitlan-1",
+  "desde": null,
+  "motor": "three",
+  "duracion_s": 69.9,
+  "creditos_voz": 991.9
+}

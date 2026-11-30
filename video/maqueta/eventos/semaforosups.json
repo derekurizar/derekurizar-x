@@ -1,0 +1,122 @@
+{
+ "tipo": "semaforosups",
+ "clase": "evento",
+ "cuando": "apagón total: los semáforos siguen ciclando con su respaldo y luego se apagan; en el cruce los carros dudan y se amontonan sin chocar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "circuitosciudad"
+   ],
+   "requerido": true,
+   "descripcion": "la ciudad (con `semaforos: true`) que un cortarcarga con `todo` deja a oscuras. Para ver un cruce: mira «<pieza>.circuito-N», dist_m 45–90, elevación 18–35°, de noche; para ver la ciudad entera con sus semáforos encendidos: dist_m 700–1100, elevación 35–55°"
+  },
+  "sectores": {
+   "tipo": "lista",
+   "todos": true,
+   "requerido": false,
+   "defecto": "todos",
+   "descripcion": "los cruces de la red conectada: «todos» o una lista de «circuito-N» (los semáforos de los demás sectores se apagan con el colapso, sin respaldo)"
+  },
+  "semaforos": {
+   "tipo": "texto",
+   "valores": [
+    "quedan",
+    "apagan"
+   ],
+   "requerido": false,
+   "defecto": "apagan",
+   "descripcion": "apagan: siguen ciclando con su respaldo, al mismo brillo, hasta `semaforos_hasta_s` (o hasta t + dur) y se apagan del todo; quedan: siguen ciclando hasta el final del video"
+  },
+  "semaforos_hasta_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo del video (absoluto, como `t`) en que el respaldo se acaba y los semáforos se apagan; sin él, en t + dur. Que los cruces aguanten 1 a 2 horas lo dice la voz con su respaldo: aquí es un instante del video, no una duración"
+  },
+  "atasco": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "al apagarse: en los cuatro accesos de cada cruce los carros llegan, se detienen, dudan y avanzan de a poco en una fila arrimada al bordillo, sin entrar al cruce ni chocar (≥ 1.6 m entre carros)"
+  },
+  "carros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    5
+   ],
+   "defecto": 4,
+   "descripcion": "carros que se amontonan en cada acceso (llegan uno cada 2–3.6 s)"
+  },
+  "agentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 2,
+   "descripcion": "agentes de tránsito que llegan caminando a una esquina del cruce tras el apagado y se quedan de pie (muñecos genéricos, sin uniforme ni insignia)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "cambia las llegadas, los arrimones y los colores de los carros; por defecto, la de la pieza"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro",
+  "persona"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "las seis lámparas de cada cruce (dos cabezas: rojo, ámbar y verde) que siguen el ciclo de la pieza con el respaldo, al mismo brillo",
+  "el apagado del respaldo: las lámparas se apagan del todo en el segundo indicado",
+  "en cada uno de los cuatro accesos, una fila de carros arrimada al bordillo junto al carril de la pieza (dos filas lado a lado)",
+  "carros que llegan desde el borde del sector frenando hasta su lugar, con los pilotos encendidos al detenerse",
+  "los arrimones: el de adelante avanza medio metro y se detiene, y la fila lo sigue hacia atrás, sin entrar al cruce",
+  "agentes de tránsito que llegan caminando por la banqueta y se quedan de pie en una esquina, mirando al cruce"
+ ],
+ "animado": "los semáforos de respaldo ciclan con el reloj (mismo ciclo que la pieza) y se apagan en `semaforos_hasta_s`; después los carros llegan uno a uno frenando, se detienen, dudan y avanzan de a poco en cuatro arrimones que corren por la fila; los agentes caminan a su esquina y se quedan de pie (todo función de t; licencia gráfica: ni qué cruces tienen respaldo ni cuánto dura)",
+ "gente": "agentes de tránsito genéricos (persona: caminar y luego de_pie), muñecos sin rostro, sin uniforme ni insignia",
+ "distancia_m": [
+  45,
+  300
+ ],
+ "caja_m": [
+  92,
+  92,
+  6
+ ],
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 3.0,
+  "tipo": "semaforosups",
+  "pieza": "red",
+  "sectores": "todos",
+  "semaforos": "apagan",
+  "semaforos_hasta_s": 3.6,
+  "atasco": true,
+  "carros": 4,
+  "agentes": 2
+ }
+}

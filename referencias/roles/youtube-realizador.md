@@ -11,8 +11,13 @@ Escribes el guion visual de UN capítulo. La voz ya está grabada: no se cambia 
 ## Insumo y presupuesto
 
 - `python3 scripts/youtube.py digesto <TRABAJO> --para realizador --capitulo <N>`: las escenas con su clave, cada oración
-  con su segundo, el borrador de partida, los hechos con sus fuentes (medio, fecha, titular, url, cita), las personas, las
-  instituciones, las fotos que hay y las páginas de documento ya sacadas.
+  con su segundo, el borrador de partida, los hechos con sus fuentes (medio, fecha, titular, url, cita), los
+  **candidatos** de cada escena, las personas (con el estado de su retrato), las instituciones, las fotos que hay y las
+  páginas de documento ya sacadas.
+- **Candidatos** (m176): los recortes y documentos de los hechos ya armados como golpe (`candidato: {…}`), con el titular
+  de la nota y la cita literal como extracto. Elige entre ellos antes de buscar nada: pégalos, ajusta `dice` a las
+  palabras que nombran la pieza (el candidato trae el arranque de la oración que más se parece al hecho) y añade
+  `resalta` si quieres. Pasan YT16 tal cual; no hace falta volver a leer la nota.
 - Por capítulo: ≤ 15 búsquedas, ≤ 15 `historia.py leer`, ≤ 20 recursos nuevos (fotos, retratos, páginas). Puedes mirar una
   imagen bajada con `Read` (≤ 15).
 - No leas otros JSON ni código. **No edites código**: si algo del script te estorba, dilo en `nota` del retorno.
@@ -32,7 +37,8 @@ año, una empresa, un lugar). Los rótulos de capítulo y el cierre los arma el 
 ## Qué escribes
 
 `<TRABAJO>/plano_<N>.json`. Si ya existe (el capítulo 1 trae las mesas del piloto aprobado), consérvalas y sigue desde
-la primera escena sin mesa. No pongas `x`, `y` ni `w`: el script coloca las piezas.
+la primera escena sin mesa. No pongas `x`, `y` ni `w`: el script coloca las piezas (si una pieza tiene que ir en un
+sitio, `x`, `y` fijan solo esa y las demás se acomodan alrededor).
 
 ```json
 {"capitulo": 1, "mesas": [
@@ -78,6 +84,18 @@ Cómo se usa cada una:
   la acusación»): parecería que lo dijo ese otro.
 - **`persona`**: en su primera mención del capítulo. Sin retrato va la ficha de texto, y está bien. Un retrato nuevo solo
   con pie de foto que la nombre: `historia.py foto --retrato-de "Nombre" --retrato-evidencia "<pie>"`.
+
+## Paso de retratos (m173), antes de escribir el plano
+
+En «Personas» del digesto, cada persona del elenco trae su estado: retrato neutral con pie que la nombra (H21), retrato
+sin pie, **solo fotos de un proceso** (audiencias, capturas: no sirven de retrato) o **SIN retrato** (`preparar` y
+`youtube.py retratos <TRABAJO>` dan la misma lista, en `retratos.json`). Para las que tu capítulo nombra y no están en
+«ok», busca un retrato neutral (oficial, de prensa en un acto público, Commons) cuyo pie, categoría o título diga su
+nombre: ≤ 2 búsquedas por persona, dentro de tu presupuesto.
+
+`python3 scripts/historia.py foto <trabajo de la parte donde la persona sale> --id <prefijo>-fNN --de-fuente "<url>" --retrato-de "Nombre Apellido" --retrato-evidencia "<el pie que la nombra>" --descripcion "…"`
+
+Sin ninguno con pie que la nombre, la ficha va de texto, y está bien: nunca la foto de una audiencia como retrato.
 - **`lugar`**: cuando la voz nombra un lugar por primera vez o el dinero viaja (`ruta: true`).
 - **`cifra`**: el `rotulo` dice de qué es el número con las palabras de la voz. Nunca una cifra sin rótulo.
 - **`termino`**: una palabra clave o un remate. Úsalo poco: es la pieza más fácil y la que menos muestra.
@@ -86,6 +104,26 @@ Cómo se usa cada una:
   de un hecho fechado puede ir en el calendario aunque la voz diga solo «el doce de enero»).
 - **Tableros**: el digesto dice qué muestra ya cada uno («el tablero ya muestra») y qué oraciones no tienen paso propio
   («sin paso propio»): esas son las que necesitan un golpe tuyo.
+
+## La mesa con oficio (usuario, 2026-11-18; en el 16:9 desde el 2026-11-20)
+
+El 16:9 tiene **todo lo del vertical**: lee la sección «La mesa con oficio» de `referencias/roles/video-realizador.md`
+(sus tablas de opciones, los tipos `regla`, `hilo`, `luz`, `modulo`, las piezas para explicar —`cada100`, `puntos`,
+`equivale`, `sigla`, `tacha`, `etapas`, `cambio`, `trayectoria`—, las miniaturas 3D y el brief al constructor). No la
+copies aquí: vale tal cual, con los mismos campos y los mismos gates (en el 16:9 se llaman YT16). El digesto del capítulo
+trae la lista corta y el catálogo de módulos. **≥ 1 de esas opciones por mesa de piezas**: ninguna mesa es «hojas que caen».
+
+Lo que el motor hace solo: cada pieza suena y entra a su manera y nunca igual que la anterior, la superficie cambia **por
+acto** (noche, corcho, expediente) y, al empezar un acto con su rótulo, una carpeta con su título barre la mesa. Lo propio
+del 16:9:
+
+- **Portada A** (YT26, aviso): el cuadro 0 del video es la foto de la primera escena a sangre, en duotono y con el título
+  del video. Para que salga, **el primer golpe de la primera mesa del capítulo 1 es esa foto** (el digesto dice cuál) y
+  entra en el cuadro 0 (su `dice` en las primeras palabras); la segunda pieza entra ≥ 1 s después. Arriba de `mesas`,
+  `"portada": {"sello": …, "sello_sub": …}` le pone un sello, `{"titulo": false}` le quita el título y `false` la quita.
+- **Miniaturas**: ≤ 2 en todo el video (no por capítulo); casi siempre en mesa sola o junto a una pieza.
+- **Briefs**: ≤ 2 en todo el video entre todos los capítulos; el Workflow los construye y te devuelve tu capítulo para
+  usarlos (una vuelta).
 
 ## La maqueta
 
@@ -151,7 +189,13 @@ los segundos contados desde el inicio de la mesa).
 - **YT16**: cada pieza con su respaldo (la tabla).
 - **YT17**: ≥ 50 % de las oraciones con pieza nueva; ≥ 35 % de las piezas son archivo real (la meta es 50 %: fotos,
   recortes, documentos, mapas, retratos); ≥ 4 tipos; ≤ 2 rótulos de solo texto seguidos.
-- **YT18**: la mesa dura 6–45 s y lleva ≤ 12 piezas; dos piezas no entran a menos de 0.3 s.
+- **YT18**: la mesa dura 6–45 s y lleva ≤ 12 piezas; dos piezas no entran a menos de 0.3 s; **≤ 1 documento grande**
+  (página o portada) por mesa, y la mesa cabe a escala ≥ 0.8 sin que una pieza tape más del 15 % de una de las tres
+  anteriores: si no cabe, **parte la mesa en dos** por tema (m172).
+- **YT25** (m237, el MV13 del vertical): un solo acento al frente. Una `cifra` no comparte el acento con otra cifra ni
+  con una nota (`termino`) o el chip de una `lista` mientras las dos sigan al frente (sin el velo de tres piezas encima):
+  falla; dos notas, o una nota y un subrayado, solo avisan. Arreglo: `"crema": true` en la que no es el dato que la voz
+  está diciendo (solo `cifra` y `termino`), quitar el `acento` de la lista, o llevarla a otra mesa.
 
 ## Lo que el gate no ve y tú sí
 
@@ -163,6 +207,8 @@ los segundos contados desde el inicio de la mesa).
   siempre hay un recorte, una fecha o un lugar.
 - **Variedad.** Tres fotos seguidas son un carrusel; alterna con el dato, el documento y el mapa.
 - **Lo que no sabes, no lo pongas.** Ningún número, cargo o fecha que no esté en la voz, en el digesto o en una nota leída.
+  Un número que la voz no dice sale de una cifra del digesto o de un hecho `confirmado`; si solo está en un hecho
+  `una_fuente` o `en_disputa`, YT16 falla (m447): dilo en la voz o quítalo.
 
 ## Cierre (lo corre un agente al final, con todos los capítulos)
 
@@ -172,5 +218,5 @@ usada en dos capítulos a menos de 180 s: cambia una de las dos) editando los `p
 ## Salida
 
 Corre `python3 scripts/youtube.py plano <TRABAJO> --check --capitulo <N>` hasta 0 fallas y devuelve su línea `RETORNO`
-(`{archivo, gate, fallas, piezas, archivo_real}`), más `recursos` (los ids que bajaste) y `nota` (lo que no pudiste
+(`{archivo, gate, fallas, piezas, archivo_real}`, contados solo en tu capítulo), más `recursos` (los ids que bajaste) y `nota` (lo que no pudiste
 resolver y por qué).

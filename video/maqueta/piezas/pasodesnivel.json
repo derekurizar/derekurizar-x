@@ -15,7 +15,7 @@
     0,
     360
    ],
-   "descripcion": "hacia dónde corre el eje en recta (grados; 0 = este, 90 = norte); con él no se busca la vía «desnivel» de la traza. Sin él ni vía en la traza, perpendicular a la calle más cercana. Para verlo de lado: azimut = 90 − rumbo ± 90"
+   "descripcion": "hacia dónde corre el eje en recta (grados; 0 = este, 90 = norte); con él no se busca la vía «desnivel» de la traza. Sin él ni vía en la traza, perpendicular a la calle más cercana. Para verlo de lado: azimut = rumbo + 90 ± 90"
   },
   "forma": {
    "tipo": "texto",

@@ -37,10 +37,21 @@
       const agua = lin(ES.modo === 4 ? COL.mar_hondo : COL.mar), reflejo = lin(COL.costa);
       const lev = ES.cubos ? 0.12 : 0.07;
       return piezas.map((p) => {
-        const pos = [], idx = [], visto = new Map(), orillas = [];
-        const vert = (q) => { const k = q[0] + "," + q[1]; let i = visto.get(k);
+        const pos = [], idx = [], visto = new Map(), orillas = [], nivel = [];
+        let ra = 0;                                             // el anillo que se está armando
+        const vert = (q) => { const k = ra + ":" + q[0] + "," + q[1]; let i = visto.get(k);
           if (i === undefined) { i = pos.length / 3; pos.push(q[0], S(q[0], q[1]) + lev, -q[1]); visto.set(k, i); } return i; };
-        for (const an of p.anillos) for (const t of teselar(THREE, an, 0.75)) idx.push(vert(t[0]), vert(t[1]), vert(t[2]));
+        for (const an of p.anillos) {
+          const v0 = pos.length / 3;
+          for (const t of teselar(THREE, an, 0.75)) idx.push(vert(t[0]), vert(t[1]), vert(t[2]));
+          // [estilo:voxel] (m390) el agua es plana: todo el lago al nivel del tope que más pisa (posado columna a columna
+          // quedaba partido en escalones); las columnas de la orilla que suben más asoman como bloques
+          if (ES.cubos) { const cuenta = new Map(); let mejor = null, n = 0;
+            for (let i = v0; i < pos.length / 3; i++) { const h = Math.round(pos[3 * i + 1] * 1000), c = (cuenta.get(h) || 0) + 1; cuenta.set(h, c); if (c > n || (c === n && h < mejor)) { n = c; mejor = h; } }
+            for (let i = v0; i < pos.length / 3; i++) pos[3 * i + 1] = mejor / 1000;
+            nivel.push(mejor === null ? null : mejor / 1000); }
+          ra++;
+        }
         const g = new THREE.BufferGeometry();
         g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3));
         g.setIndex(pos.length / 3 > 65535 ? new THREE.BufferAttribute(new Uint32Array(idx), 1) : new THREE.BufferAttribute(new Uint16Array(idx), 1));
@@ -56,12 +67,14 @@
               gl_FragColor = vec4(salida(niebla(c, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0); }` });
         const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 0; ctx.scene.add(m);
         if (p.orilla || p.protagonista) {                     // la orilla: una sola cinta con un salto entre lago y lago
-          const cad = []; let s = 0;
+          const cad = [], cortes = []; let s = 0;
           for (const an of p.anillos) { const n = an.length / 2;
             for (let i = 0; i <= n; i++) { const x = an[2 * (i % n)], y = an[2 * (i % n) + 1]; if (i) s += Math.hypot(x - cad[cad.length - 1][0], y - cad[cad.length - 1][1]); cad.push([x, y, s, i === n ? 1 : 0]); }
-            s += 1; }
+            cortes.push(s); s += 1; }
           const pts = ctx.pegar(cad, 0.75, lev);
-          for (const q of pts) q.v.y = S(q.v.x, -q.v.z) + lev + 0.05;
+          // en voxel la orilla va al nivel plano de su lago (el anillo sale de s: cada uno termina en su corte)
+          for (const q of pts) { let r = 0; while (r < cortes.length - 1 && q.s > cortes[r] + 0.5) r++;
+            q.v.y = (ES.cubos && nivel[r] != null ? nivel[r] : S(q.v.x, -q.v.z) + lev) + 0.05; }
           const ancho = CFG.frontera.ancho * (p.protagonista ? 1.1 : claro ? 0.7 : 0.5);
           ctx.linea(p.id, p.protagonista ? cinta(pts, COL.acento, ancho, 1, 1)
             : cinta(pts, claro ? lin(COL.costa) : lin(COL.mar_hondo).lerp(lin(COL.linea), 0.25), ancho, claro ? 0.75 : 0.7, 1));

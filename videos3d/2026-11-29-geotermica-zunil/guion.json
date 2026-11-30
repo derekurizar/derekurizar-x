@@ -1,0 +1,823 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "planta",
+      "secuencia": 1,
+      "texto": "Bajo una ladera de Guatemala hay agua líquida de hasta 290 grados.",
+      "titular": {
+        "kicker": "GEOTÉRMICA DE ZUNIL · ESQUEMA",
+        "texto": "Lo que hay debajo de la planta"
+      },
+      "camara": [
+        {
+          "mira": "centro",
+          "dist_m": 880,
+          "azimut": 0,
+          "elevacion": 22
+        },
+        {
+          "al": "fin",
+          "mira": "campo.yacimiento",
+          "dist_m": 560,
+          "azimut": 0,
+          "elevacion": 12
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.4,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "abrir",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "agua líquida",
+          "dur": 2.5,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "calentar"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "agua líquida",
+          "valor": "290 °C",
+          "rotulo": "hasta, en el yacimiento",
+          "cifra": "planta-c09"
+        }
+      ],
+      "hechos_voz": [
+        "planta-h06"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "planta",
+      "texto": "Sube sola por 7 pozos, sin ninguna bomba. Arriba, en la plataforma, un separador la parte en dos: vapor y salmuera.",
+      "camara": [
+        {
+          "dice": "7 pozos",
+          "mira": "campo.plataforma",
+          "dist_m": 520,
+          "azimut": 0,
+          "elevacion": 20
+        },
+        {
+          "dice": "Arriba, en la plataforma",
+          "mira": "campo.plataforma",
+          "dist_m": 320,
+          "azimut": 0,
+          "elevacion": 24
+        },
+        {
+          "dice": "un separador",
+          "mira": "campo.separador",
+          "dist_m": 180,
+          "azimut": 0,
+          "elevacion": 24
+        },
+        {
+          "al": "fin",
+          "mira": "campo.separador",
+          "dist_m": 150,
+          "azimut": -6,
+          "elevacion": 22
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Sube sola",
+          "dur": 3.2,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "subir",
+          "pozos": 7,
+          "vel": 1
+        },
+        {
+          "dice": "un separador",
+          "dur": 3.0,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "separar"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Sube sola",
+          "lugar": "campo.plataforma",
+          "texto": "Pozos de producción",
+          "dura": 2.6
+        },
+        {
+          "dice": "un separador",
+          "lugar": "campo.separador",
+          "texto": "Separador",
+          "sub": "Vapor arriba, salmuera abajo"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "7 pozos",
+          "valor": "7",
+          "rotulo": "pozos de producción en uso, 2023",
+          "cifra": "planta-c06",
+          "fuente": "Ormat · GRC 2023",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "planta",
+      "texto": "El vapor hierve un líquido orgánico que corre por otro circuito, y ese gas hace girar la turbina que genera la electricidad.",
+      "camara": [
+        {
+          "dice": "un líquido orgánico",
+          "mira": "campo.intercambiadores",
+          "dist_m": 240,
+          "azimut": -5,
+          "elevacion": 24
+        },
+        {
+          "dice": "ese gas",
+          "mira": "campo.turbina",
+          "dist_m": 220,
+          "azimut": -10,
+          "elevacion": 22
+        },
+        {
+          "al": "fin",
+          "mira": "campo.turbina",
+          "dist_m": 190,
+          "azimut": -12,
+          "elevacion": 22
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un líquido orgánico",
+          "dur": 4.0,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "binario"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "otro circuito",
+          "lugar": "campo.intercambiadores",
+          "texto": "Fluido orgánico",
+          "sub": "Un circuito aparte",
+          "hasta_dice": "ese gas"
+        },
+        {
+          "dice": "hace girar",
+          "lugar": "campo.turbina",
+          "texto": "Turbina"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "planta",
+      "texto": "Después, toda la salmuera y el agua del vapor vuelven al fondo por 2 pozos de reinyección, a no más de 90 grados.",
+      "camara": [
+        {
+          "dice": "vuelven al fondo",
+          "mira": "campo.reinyeccion",
+          "dist_m": 460,
+          "azimut": -5,
+          "elevacion": 18
+        },
+        {
+          "al": "fin",
+          "mira": "campo.reinyeccion",
+          "dist_m": 600,
+          "azimut": 0,
+          "elevacion": 16
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "vuelven al fondo",
+          "dur": 3.5,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "reinyectar"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "2 pozos de reinyección",
+          "lugar": "campo.reinyeccion",
+          "texto": "Reinyección",
+          "sub": "2 pozos activos en 2023",
+          "cifra": "planta-c07"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "90 grados",
+          "valor": "90 °C",
+          "rotulo": "a lo más, al volver",
+          "cifra": "planta-c10",
+          "fuente": "Ormat · GRC 2023",
+          "hasta": 5
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "planta",
+      "texto": "Es un circuito cerrado: el agua no se tira afuera.",
+      "camara": [
+        {
+          "dice": "afuera",
+          "mira": "centro",
+          "dist_m": 900,
+          "azimut": 0,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": "centro",
+          "dist_m": 880,
+          "azimut": 5,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un circuito cerrado",
+          "dur": 3.4,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "todo",
+          "pozos": 7,
+          "vel": 1
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "faldas",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Ese campo está en Zunil, Quetzaltenango, y da electricidad desde 1999.",
+      "camara": [
+        {
+          "mira": "zunil",
+          "dist_km": 60,
+          "azimut": 0,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": "zunil",
+          "dist_km": 20,
+          "azimut": 15,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ese campo",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "zunil"
+          ],
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Zunil, Quetzaltenango",
+          "lugar": "zunil",
+          "texto": "Zunil, Quetzaltenango",
+          "sub": "Campo geotérmico"
+        }
+      ],
+      "anotaciones": [],
+      "cifras": [
+        {
+          "dice": "desde 1999",
+          "valor": "1999",
+          "rotulo": "produce electricidad desde",
+          "cifra": "planta-c20"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "pais",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En 2022 tenía 17.96 megavatios de capacidad.",
+      "titular": {
+        "kicker": "GUATEMALA",
+        "texto": "La geotermia en el país"
+      },
+      "camara": [
+        {
+          "mira": "zunil",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": "zunil",
+          "dist_km": 130,
+          "azimut": 0,
+          "elevacion": 48
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En 2022",
+          "dur": 1.6,
+          "tipo": "encender",
+          "lugares": [
+            "zunil"
+          ],
+          "sfx": "pulso"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En 2022",
+          "lugar": "zunil",
+          "texto": "Zunil"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "17.96 megavatios",
+          "valor": "17.96 MW",
+          "rotulo": "capacidad de Zunil en 2022",
+          "cifra": "pais-c02",
+          "fuente": "AMM vía Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "pais",
+      "texto": "Con la de Amatitlán, son las 2 únicas geotérmicas del país, y ese año dieron el 2.1 % de su electricidad.",
+      "camara": [
+        {
+          "dice": "son las 2 únicas",
+          "mira": [
+            -91.0,
+            14.6
+          ],
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.9,
+            14.9
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Amatitlán",
+          "dur": 1.8,
+          "tipo": "encender",
+          "lugares": [
+            "amatitlan"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Amatitlán",
+          "lugar": "amatitlan",
+          "texto": "Amatitlán",
+          "hasta_dice": "ese año"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2 únicas",
+          "valor": "2",
+          "rotulo": "plantas geotérmicas en el país, 2022",
+          "cifra": "pais-c15",
+          "fuente": "AMM vía Prensa Libre",
+          "dura": 2.8
+        },
+        {
+          "dice": "2.1 %",
+          "valor": "2.1 %",
+          "rotulo": "de la electricidad generada en 2022",
+          "cifra": "pais-c04",
+          "fuente": "AMM vía Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "pais",
+      "texto": "Y un plan oficial estima que se podrían aprovechar 966 megavatios.",
+      "camara": [
+        {
+          "dice": "966 megavatios",
+          "mira": [
+            -90.6,
+            15.2
+          ],
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 62
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.25,
+            15.6
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un plan oficial",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "frontera"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "966 megavatios",
+          "valor": "966 MW",
+          "rotulo": "potencial geotérmico aprovechable estimado",
+          "cifra": "pais-c08",
+          "fuente": "Plan Nacional de Energía 2018-2032"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "planta",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Ese calor sigue ahí abajo, y el país usa muy poco de él.",
+      "final": "El calor sigue bajo la ladera. El país usa muy poco de él.",
+      "camara": [
+        {
+          "mira": "campo.reinyeccion",
+          "dist_m": 600,
+          "azimut": 0,
+          "elevacion": 16
+        },
+        {
+          "al": "fin",
+          "mira": "centro",
+          "dist_m": 880,
+          "azimut": 0,
+          "elevacion": 22
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ese calor",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "campo",
+          "sfx": "resolucion"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el país usa",
+          "tipo": "pulso",
+          "sobre": [
+            "campo.yacimiento"
+          ],
+          "radio_m": 60,
+          "anillos": 2
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "diorama",
+    "razon": "Lo eligió el usuario, por mundo. El global es `diorama` porque el lugar real (la falda de Zunil, Quetzaltenango) es un sitio concreto en miniatura con foco corto sobre el municipio. El corte del mecanismo va en `plano` (lámina técnica: los dos circuitos como líneas distintas sobre las capas de roca) y el país del final en `arquitecto` (blanco mate con solo Zunil y Amatitlán en luz: lo blanco es lo que la geotermia aún no usa). No `voxel` en el corte: el separador, los intercambiadores y la turbina pierden su silueta en cubos.",
+    "confianza": "alta",
+    "elegido_por_usuario": true,
+    "candidatos": [
+      "diorama",
+      "plano",
+      "voxel",
+      "arquitecto"
+    ],
+    "por_mundo": {
+      "faldas": "diorama",
+      "planta": "plano",
+      "pais": "arquitecto"
+    }
+  },
+  "idea_visual": "Una planta quieta en la falda del volcán se abre como un corte y por dentro corre un circuito cerrado: el agua de hasta 290 °C sube sola, cede su calor a otro fluido que mueve la turbina y vuelve entera al fondo.",
+  "protagonista": "campo",
+  "mundos": {
+    "faldas": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "diorama",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "punto-zunil",
+          "tipo": "luces",
+          "lugares": [
+            "zunil"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "punto-zunil"
+    },
+    "planta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "tamano_m": 1600,
+      "semilla": 7,
+      "estilo": "plano",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "geotermica",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos_prod": 7,
+          "pozos_rein": 2,
+          "corte": true,
+          "hondo": 1,
+          "volcan": true,
+          "personas": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 600,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "campo",
+      "escena": {
+        "que_pasa": "El fluido del yacimiento sube solo por los pozos, se separa en vapor y salmuera en la plataforma, cede su calor a un fluido orgánico que se vaporiza y mueve la turbina, y toda la salmuera y el condensado vuelven al yacimiento por los pozos de reinyección.",
+        "quien": "nadie",
+        "con_que": "pozos productores artesianos, separador en la plataforma, intercambiadores de calor, turbina con su generador, tuberías, pozos de reinyección",
+        "se_mueve": "la ladera se abre en corte; el yacimiento brilla; el fluido sube por los pozos; en el separador se parte en dos colores (vapor y salmuera); el fluido orgánico corre en su propio circuito y la turbina gira; un pulso de electricidad sale de la planta; la salmuera y el condensado bajan por los pozos de reinyección",
+        "sostiene": [
+          {
+            "que": "zona montañosa y volcánica con parcelas alrededor (sin especie)",
+            "hecho": "visual-planta-h01"
+          },
+          {
+            "que": "la ladera cerca de los domos del volcán, más baja que su entorno",
+            "hecho": "visual-planta-h02"
+          },
+          {
+            "que": "yacimiento líquido de una sola fase, de 275 a 290 °C, hondo",
+            "hecho": "visual-planta-h03"
+          },
+          {
+            "que": "siete pozos productores artesianos: el fluido sube solo",
+            "hecho": "visual-planta-h04"
+          },
+          {
+            "que": "el separador en la plataforma de pozos, no en la planta",
+            "hecho": "visual-planta-h05"
+          },
+          {
+            "que": "vapor y salmuera; el vapor vaporiza el fluido orgánico",
+            "hecho": "visual-planta-h06"
+          },
+          {
+            "que": "la turbina movida por el vapor del fluido orgánico",
+            "hecho": "visual-planta-h07"
+          },
+          {
+            "que": "toda la salmuera y el condensado vuelven al yacimiento",
+            "hecho": "visual-planta-h08"
+          },
+          {
+            "que": "dos pozos de reinyección con fluido más frío",
+            "hecho": "visual-planta-h09"
+          },
+          {
+            "que": "la forma del separador, los edificios, los tanques y las tuberías",
+            "generico": true
+          },
+          {
+            "que": "la posición de la planta frente a los pozos y las distancias",
+            "generico": true
+          },
+          {
+            "que": "los colores de los fluidos y de las capas de roca",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un corte del mecanismo, no el plano de Zunil: la forma de los equipos, las distancias entre plataformas y la posición de la planta frente a los pozos son genéricas; el aviso dice «Esquema»."
+      }
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "arquitecto",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "plantas",
+          "tipo": "luces",
+          "lugares": [
+            "zunil",
+            "amatitlan"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "plantas"
+    }
+  },
+  "gancho": {
+    "id": "g1",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Bajo una ladera de Guatemala hay agua líquida de hasta 290 grados. Sube sola por 7 pozos, sin ninguna bomba. Arriba, en la plataforma, un separador la parte en dos: vapor y salmuera. El vapor hierve un líquido orgánico que corre por otro circuito, y ese gas hace girar la turbina que genera la electricidad. Después, toda la salmuera y el agua del vapor vuelven al fondo por 2 pozos de reinyección, a no más de 90 grados. Es un circuito cerrado: el agua no se tira afuera. Ese campo está en Zunil, Quetzaltenango, y da electricidad desde 1999. En 2022 tenía 17.96 megavatios de capacidad. Con la de Amatitlán, son las 2 únicas geotérmicas del país, y ese año dieron el 2.1 % de su electricidad. Y un plan oficial estima que se podrían aprovechar 966 megavatios. Ese calor sigue ahí abajo, y el país usa muy poco de él.",
+  "no_afirmar": [
+    "El número de unidades de la planta (ni turbinas contadas en pantalla).",
+    "El sistema de enfriamiento (sin torres ni aerocondensadores dibujados).",
+    "La subestación y el trazado de la línea de transmisión (la electricidad sale por el borde, sin torres).",
+    "La posición exacta de la planta frente a los pozos y la distancia entre plataformas: el mundo `planta` es esquema, no lugar real.",
+    "La posición exacta de la planta en el mapa: la marca va sobre el municipio de Zunil.",
+    "La potencia de arranque (24 frente a 28 MW, planta-c01/c02 en disputa): no se dice.",
+    "La distancia a la capital (200 o 220 km, en disputa): no se dice.",
+    "El mes de arranque de 1999 (agosto o septiembre, en disputa): solo el año.",
+    "La temperatura de 300 °C (planta-h30, en disputa): solo «hasta 290 grados».",
+    "Una capacidad sin su año: 17.96 MW es de 2022; 7 pozos y 17 MW netos, de 2023.",
+    "Qué pueblos o casas reciben esa luz: no se encienden luces de pueblos ni se traza una ruta de la energía.",
+    "Que el potencial de 966 MW está en lugares concretos del mapa: no se dibujan zonas de potencial.",
+    "Qué fluido orgánico usa Zunil (pentano, isopentano u otro): solo «fluido orgánico».",
+    "Aspas, torres de enfriamiento o un número de unidades Ormat.",
+    "La forma exacta del separador, de los edificios, tanques y tuberías, y el color de la planta.",
+    "Qué cultivo hay alrededor: solo parcelas sin especie.",
+    "Personas o vehículos en la planta (escena «nadie»).",
+    "Hora del día o época: esquema atemporal.",
+    "El generador como pieza aparte con descripción propia.",
+    "Las coordenadas del Cerro Quemado y del Santa María: no se dibujan los volcanes en el mapa (solo la distancia en la capa)."
+  ],
+  "aviso": "Esquema · no a escala",
+  "hechos_voz": [
+    "planta-h06",
+    "planta-h09",
+    "planta-h11",
+    "planta-h28",
+    "planta-h29",
+    "planta-h15",
+    "planta-h13",
+    "planta-h25",
+    "planta-h02",
+    "planta-h03",
+    "pais-h01",
+    "pais-h02",
+    "pais-h04"
+  ],
+  "palabra_clave": "geotermia Guatemala",
+  "caption": {
+    "tiktok": "Geotermia Guatemala: cómo la planta de Zunil, Quetzaltenango, saca electricidad de agua líquida de hasta 290 °C. Sube sola por 7 pozos (2023), un separador la parte en vapor y salmuera, el vapor hierve un fluido orgánico que mueve la turbina y todo vuelve al fondo. Esquema, no el plano real. #Guatemala #geotermia #energia #Zunil #Quetzaltenango",
+    "instagram": "Bajo una ladera de Zunil, Quetzaltenango, hay agua líquida de hasta 290 °C.\n\nSube sola por 7 pozos de producción (2023), sin bomba. En la plataforma, un separador la parte en vapor y salmuera. El vapor hierve un fluido orgánico que corre por otro circuito y mueve la turbina. Después, toda la salmuera y el condensado vuelven al yacimiento por 2 pozos de reinyección: un circuito cerrado.\n\nEn 2022, Zunil tenía 17.96 MW de capacidad. Con Amatitlán, son las 2 geotérmicas del país: el 2.1 % de la electricidad de ese año. El potencial aprovechable estimado es de 966 MW.\n\nEsquema del mecanismo, no el plano de la planta.\n\n#Guatemala #geotermia #energia #Zunil #Quetzaltenango",
+    "facebook": "La geotérmica de Zunil, Quetzaltenango, produce electricidad desde 1999 con el calor de la tierra: agua líquida de hasta 290 °C que sube sola por 7 pozos (2023), cede su calor a un fluido orgánico que mueve la turbina y vuelve entera al fondo.\n\nEn 2022, Zunil tenía 17.96 MW de capacidad; con Amatitlán son las 2 geotérmicas del país y dieron el 2.1 % de la electricidad de ese año. El potencial aprovechable estimado: 966 MW.\n\n¿Sabías que en Quetzaltenango sale luz de un volcán?",
+    "shorts": "Agua de 290 °C bajo Zunil: así se vuelve electricidad #Shorts\nLa geotérmica de Zunil, Quetzaltenango, por dentro: 7 pozos (2023), separador, ciclo binario y reinyección de todo el fluido. En 2022 era parte del 2.1 % de la electricidad de Guatemala. Esquema del mecanismo. #Guatemala #geotermia #energia"
+  },
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-11-29",
+      "escena": 5,
+      "elemento": "camara:0",
+      "antes": {
+        "dist_m": 780
+      },
+      "cambios": {
+        "dist_m": 900
+      },
+      "quita": [],
+      "por": "M3D6"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 4,
+      "elemento": "marcas:0",
+      "antes": {
+        "cifra": null
+      },
+      "cambios": {
+        "cifra": "planta-c07"
+      },
+      "quita": [],
+      "por": "crítico C2: la marca «2 pozos activos en 2023» enlaza su cifra (planta-c07)"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 6,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_km": 30
+      },
+      "cambios": {
+        "dist_km": 20
+      },
+      "quita": [],
+      "por": "crítico 3C10: la ladera de Zunil se lee como lugar"
+    }
+  ],
+  "id": "video3d-geotermica-zunil",
+  "slug": "geotermica-zunil",
+  "tema": "La geotérmica de Zunil: el calor de la tierra hecho luz",
+  "fecha": "2026-11-29",
+  "paleta": "jade",
+  "musica": "jade-1",
+  "desde": null,
+  "modo": null,
+  "motor": "blender",
+  "duracion_s": 66.3,
+  "creditos_voz": 951
+}

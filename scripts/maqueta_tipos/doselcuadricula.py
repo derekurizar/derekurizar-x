@@ -1,6 +1,7 @@
 """Pieza «doselcuadricula»: un parche de selva tropical de tierras bajas visto de cerca y desde arriba (copas densas de varios
 verdes, emergentes, sotobosque oscuro) con una cuadrícula fina de `celdas_lado` × `celdas_lado` cuadros de `celda_m` metros
-encima; cada cuadro puede cambiar de estado en un segundo dado (`cuadros`: «f-c:estado@t») y teñirse como bosque, pérdida
+encima; cada cuadro puede cambiar de estado en un segundo dado (`cuadros`: «f-c:estado@t») o cuando la voz lo nombra
+(«f-c:estado@resaltar»: en el `t` del «resaltar» de la pieza con `elemento` en ese cuadro, al que el guion le pone su `dice`) y teñirse como bosque, pérdida
 o rebrote. Genérico: sin especies, sin gente, sin máquinas, sin causa ni actor.
 
 - Centrada en `lugar` y girada por `rumbo` (u: a lo largo de las columnas, hacia `rumbo`; v: a su izquierda). La fila 1 es
@@ -8,12 +9,12 @@ o rebrote. Genérico: sin especies, sin gente, sin máquinas, sin causa ni actor
 - PUBLICA sus lugares (`_lugares`; también «<id>.<lugar>»): «c-<fila>-<col>» (el centro de cada cuadro) y «centro».
 - `elemento(pz, x, y)`: el cuadro en (x, y) (para `resaltar` con `elemento`: el borde del cuadro se enciende en el acento).
 Resuelta: {x, y, rumbo, n, celda (unidades), celda_m, densidad, emergentes, cuadricula, cuadricula_desde, tinte, semilla,
-cambios: [[i, estado, t]]} (i = (fila − 1)·n + col − 1, en orden de t)."""
+cambios: [[i, estado, t, ancla]]} (i = (fila − 1)·n + col − 1; ancla: true = el t sale del resaltar de ese cuadro)."""
 import math
 import re
 
 ESTADOS = ("bosque", "tala", "fuego", "quemado", "viento", "rebrote")
-PATRON = re.compile(r"^\s*(?:c-)?(\d+)-(\d+)\s*:\s*([a-z]+)\s*(?:@\s*(\d+(?:\.\d+)?))?\s*$")
+PATRON = re.compile(r"^\s*(?:c-)?(\d+)-(\d+)\s*:\s*([a-z]+)\s*(?:@\s*(\d+(?:\.\d+)?|resaltar))?\s*$")
 
 
 def _ejes(r):
@@ -42,15 +43,16 @@ def resolver(p, X, que):
         m = PATRON.match(str(txt).lower())
         if not m:
             raise X.m3.Falla("M3D2", "%s: «%s» no se entiende: cada cuadro va como «fila-col:estado@segundo» (p. ej. «2-3:fuego@4.5»)" % (que, txt))
-        f, c, est, t = int(m.group(1)), int(m.group(2)), m.group(3), float(m.group(4) or 0)
+        ancla = m.group(4) == "resaltar"     # m360: cambia cuando la voz lo nombra (el resaltar con ese `elemento`)
+        f, c, est, t = int(m.group(1)), int(m.group(2)), m.group(3), (0.0 if ancla else float(m.group(4) or 0))
         if not (1 <= f <= n and 1 <= c <= n):
             raise X.m3.Falla("M3D2", "%s: «%s»: la cuadrícula va de 1-1 a %d-%d" % (que, txt, n, n))
         if est not in ESTADOS:
             raise X.m3.Falla("M3D2", "%s: «%s»: el estado es uno de %s" % (que, txt, ", ".join(ESTADOS)))
         if t > 600:
             raise X.m3.Falla("M3D2", "%s: «%s»: el segundo va de 0 a 600" % (que, txt))
-        cambios.append([(f - 1) * n + (c - 1), est, t])
-    cambios.sort(key=lambda q: (q[2], q[0]))
+        cambios.append([(f - 1) * n + (c - 1), est, t, ancla])
+    cambios.sort(key=lambda q: (q[3], q[2], q[0]))
     r["cambios"] = cambios
     r["_lugares"] = {"centro": {"nombre": "Centro de la cuadrícula", "x": r["x"], "y": r["y"], "peso": 0.4}}
     for f in range(1, n + 1):

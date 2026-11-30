@@ -1,0 +1,45 @@
+{
+ "tipo": "bicicleta",
+ "clase": "objeto",
+ "cuando": "una bicicleta urbana que rueda (ruedas y bielas giran) o estacionada; quien pedalea es `persona` con la pose `pedalear`",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 1.75,
+  "ancho_m": 0.6,
+  "alto_m": 1.05
+ },
+ "ejemplo": {
+  "objeto": "bicicleta"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "cuadro de tubos con vainas, tirantes, dirección y horquilla",
+  "ruedas con llanta, rin, ocho rayos y maza",
+  "bielas con pedales y plato, y la cadena",
+  "sillín, manubrio con puños, guardafangos y pata",
+  "luz de adelante y reflector de atrás (encendidos de noche)"
+ ],
+ "animado": "rodar: las ruedas giran con lo recorrido (est.dist o vel × t) y las bielas 2.6 veces más despacio; estacionada: quieta",
+ "gente": false,
+ "distancia_m": [
+  3,
+  40
+ ],
+ "caja_m": [
+  1.8,
+  1.1,
+  0.6
+ ],
+ "poses": [
+  "rodar",
+  "estacionada"
+ ],
+ "notas": "Sin marca ni logo. El cuadro toma el color de la instancia (la protagonista, en el acento). Para una persona en bicicleta usa `persona` con pose `pedalear` (la misma bici, publicada en MAQ.BICI, con los pies en los pedales): no hace falta un actor aparte. El giro sigue la distancia exacta si quien la lleva da `est.dist`; con solo `vel`, vel × t (exacto a velocidad constante)."
+}

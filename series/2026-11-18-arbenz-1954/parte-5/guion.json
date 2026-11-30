@@ -1,0 +1,335 @@
+{
+ "id": "2026-11-18-arbenz-1954-parte-5",
+ "tipo": "historia",
+ "slug": "arbenz-1954-parte-5",
+ "tema": "Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Qué haría el ejército de Árbenz frente a los invasores?",
+ "arco": "caída: el mecanismo de un derrocamiento, del motivo a la renuncia y a los archivos que lo confesaron",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "Junio 1954",
+   "titulo": "La cuenta",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "27 jun 1954",
+   "titulo": "La noche del 27",
+   "escena": 9
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Árbenz pidió armar a los obreros de Guatemala. El jefe de su ejército le dijo que sí. Árbenz no sabía que sus jefes buscarían al embajador de Estados Unidos. Desde el 18 de junio, el coronel Castillo Armas invadía Guatemala desde Honduras contra su gobierno. El 19 de junio, Árbenz también acusó por radio a unos cuarenta conocidos e impenitentes conspiradores al servicio remunerado de la United Fruit Company. El jefe que le respondió que sí era el coronel Carlos Enrique Díaz. Pero al día siguiente de su sí, no apareció ningún ejército de obreros armados, y el ejército de Díaz tampoco aplastó la invasión."
+  },
+  {
+   "acto": 2,
+   "texto": "Mientras tanto, la CIA, la agencia de espionaje de Estados Unidos, lo dijo en un memorándum del 20 de junio: si el ejército se movía contra Árbenz, lo derrocaba; si seguía leal, Castillo Armas perdía. Por eso, los contactos de la CIA persuadieron a varios oficiales de enfrentar a Árbenz. Una semana después, los jefes del ejército planeaban tomar el poder la noche del 27. Antes, esa misma tarde, se reunieron con el embajador Peurifoy. Esa noche hubo una segunda cita: el coronel Díaz llamó a Peurifoy a su residencia."
+  },
+  {
+   "acto": 3,
+   "texto": "Allí, según el cable del embajador a Washington, Díaz y cuatro jefes militares admitieron su límite: el ejército podía con las tropas de tierra de Castillo Armas, pero no con su aviación. En la versión del embajador, le pidieron frenar los bombardeos y juraron que preferían morir antes que negociar con Castillo Armas. Entonces Díaz decidió ir al Palacio a decirle a Árbenz que él asumía el poder. Si no volvían, llegaría la artillería. Pero quedaba un problema, y Díaz, que a Árbenz lo llamaba Jacobo, lo dijo así: Ahora viene el problema difícil. ¿Quién le va a poner el cascabel al gato? ¿Quién hablará con Jacobo? Según el embajador, esa noche Díaz iría al Palacio a hablar con Árbenz. A Árbenz ya solo le quedaba su propia voz."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p5h1",
+   "escena": 9
+  },
+  {
+   "id": "p5h2",
+   "escena": 4
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "maiz",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 1969,
+ "duracion_s": 131.5,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "personaje",
+  "visual": "foto",
+  "pantalla": "Árbenz pidió armas",
+  "linea": "para los obreros de Guatemala",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "Árbenz no sabía que sus jefes buscarían al embajador de Estados Unidos.",
+  "pregunta": "¿Qué le confesaron al embajador los jefes de Árbenz?",
+  "forma": "presagio",
+  "en": 2,
+  "pago": 9,
+  "revela": 2
+ },
+ "bisagra": {
+  "texto": "Una semana después, los jefes del ejército planeaban tomar el poder la noche del 27.",
+  "forma": "reloj",
+  "en": 7,
+  "pago": 10
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Árbenz pidió armar a los obreros de Guatemala. El jefe de su ejército le dijo que sí.",
+   "voz": "Árbenz pidió armar a los obreros de Guatemala. El jefe de su ejército le dijo que sí.",
+   "dur": 5.896,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "Árbenz no sabía que sus jefes buscarían al embajador de Estados Unidos. Desde el 18 de junio, el coronel Castillo Armas invadía Guatemala desde Honduras contra su gobierno.",
+   "voz": "Árbenz no sabía que sus jefes buscarían al embajador de Estados Unidos. Desde el dieciocho de junio, el coronel Castillo Armas invadía Guatemala desde Honduras contra su gobierno.",
+   "dur": 11.22,
+   "hechos": [
+    "ope-h09"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "cita",
+   "pantalla": "El 19 de junio, Árbenz también acusó por radio a unos cuarenta conocidos e impenitentes conspiradores al servicio remunerado de la United Fruit Company.",
+   "voz": "El diecinueve de junio, Árbenz también acusó por radio a unos cuarenta conocidos e impenitentes conspiradores al servicio remunerado de la United Fruit Company.",
+   "dur": 10.367,
+   "hechos": [
+    "cai-h10"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "El jefe que le respondió que sí era el coronel Carlos Enrique Díaz. Pero al día siguiente de su sí, no apareció ningún ejército de obreros armados, y el ejército de Díaz tampoco aplastó la invasión.",
+   "voz": "El jefe que le respondió que sí era el coronel Carlos Enrique Díaz. Pero al día siguiente de su sí, no apareció ningún ejército de obreros armados, y el ejército de Díaz tampoco aplastó la invasión.",
+   "dur": 13.64,
+   "hechos": [
+    "leg-h23"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Mientras tanto, la CIA, la agencia de espionaje de Estados Unidos, lo dijo en un memorándum del 20 de junio: si el ejército se movía contra Árbenz, lo derrocaba; si seguía leal, Castillo Armas perdía.",
+   "voz": "Mientras tanto, la CIA, la agencia de espionaje de Estados Unidos, lo dijo en un memorándum del veinte de junio: si el ejército se movía contra Árbenz, lo derrocaba; si seguía leal, Castillo Armas perdía.",
+   "dur": 13.077,
+   "hechos": [
+    "ope-h27"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: CIA, colorized by User:BorysMapping · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Por eso, los contactos de la CIA persuadieron a varios oficiales de enfrentar a Árbenz.",
+   "voz": "Por eso, los contactos de la CIA persuadieron a varios oficiales de enfrentar a Árbenz.",
+   "dur": 5.676,
+   "hechos": [
+    "ope-h26"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Una semana después, los jefes del ejército planeaban tomar el poder la noche del 27. Antes, esa misma tarde, se reunieron con el embajador Peurifoy.",
+   "voz": "Una semana después, los jefes del ejército planeaban tomar el poder la noche del veintisiete. Antes, esa misma tarde, se reunieron con el embajador Peurifoy.",
+   "dur": 10.089,
+   "hechos": [
+    "tie-h30",
+    "leg-h24"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Harris & Ewing, photographer · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Esa noche hubo una segunda cita: el coronel Díaz llamó a Peurifoy a su residencia.",
+   "voz": "Esa noche hubo una segunda cita: el coronel Díaz llamó a Peurifoy a su residencia.",
+   "dur": 7.107,
+   "hechos": [
+    "cai-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Allí, según el cable del embajador a Washington, Díaz y cuatro jefes militares admitieron su límite: el ejército podía con las tropas de tierra de Castillo Armas, pero no con su aviación.",
+   "voz": "Allí, según el cable del embajador a Washington, Díaz y cuatro jefes militares admitieron su límite: el ejército podía con las tropas de tierra de Castillo Armas, pero no con su aviación.",
+   "dur": 11.683,
+   "hechos": [
+    "tie-h16",
+    "ope-h25"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "explica",
+   "pantalla": "En la versión del embajador, le pidieron frenar los bombardeos y juraron que preferían morir antes que negociar con Castillo Armas. Entonces Díaz decidió ir al Palacio a decirle a Árbenz que él asumía el poder. Si no volvían, llegaría la artillería.",
+   "voz": "En la versión del embajador, le pidieron frenar los bombardeos y juraron que preferían morir antes que negociar con Castillo Armas. Entonces Díaz decidió ir al Palacio a decirle a Árbenz que él asumía el poder. Si no volvían, llegaría la artillería.",
+   "dur": 15.856,
+   "hechos": [
+    "cai-h02",
+    "cai-h03",
+    "cai-h04"
+   ],
+   "fotos": [],
+   "animacion": "presion-limite",
+   "mecanismo": "umbral"
+  },
+  {
+   "n": 11,
+   "tipo": "cita",
+   "pantalla": "Pero quedaba un problema, y Díaz, que a Árbenz lo llamaba Jacobo, lo dijo así: Ahora viene el problema difícil. ¿Quién le va a poner el cascabel al gato? ¿Quién hablará con Jacobo?",
+   "voz": "Pero quedaba un problema, y Díaz, que a Árbenz lo llamaba Jacobo, lo dijo así: Ahora viene el problema difícil. ¿Quién le va a poner el cascabel al gato? ¿Quién hablará con Jacobo?",
+   "dur": 13.747,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "Según el embajador, esa noche Díaz iría al Palacio a hablar con Árbenz. A Árbenz ya solo le quedaba su propia voz. Sígueme: en la sexta parte te cuento lo que Árbenz le dijo al país por la radio.",
+   "voz": "Según el embajador, esa noche Díaz iría al Palacio a hablar con Árbenz. A Árbenz ya solo le quedaba su propia voz. Sígueme: en la sexta parte te cuento lo que Árbenz le dijo al país por la radio.",
+   "dur": 15.81,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Árbenz pidió armar a los obreros",
+   "La CIA vio que el ejército decidía",
+   "Los jefes hablaron con el embajador"
+  ],
+  "texto": "Según el embajador, esa noche Díaz iría al Palacio a hablar con Árbenz. A Árbenz ya solo le quedaba su propia voz.",
+  "tipo": "remate",
+  "forma": "puente",
+  "final": "A Árbenz ya solo le quedaba su propia voz.",
+  "invitacion": "Sígueme: en la sexta parte te cuento lo que Árbenz le dijo al país por la radio.",
+  "id": "c3",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 5 de 6: El ejército que no peleó · Árbenz y sus jefes\nÁrbenz pidió armar a los obreros de Guatemala en junio de 1954. Sus jefes militares terminaron hablando con el embajador de Estados Unidos.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #Guatemala1954 #historia",
+  "instagram": "Serie · Parte 5 de 6: El ejército que no peleó · Árbenz y sus jefes\nÁrbenz y su ejército en junio de 1954: el sí de Díaz, la cuenta de la CIA y la noche en que los jefes llamaron al embajador Peurifoy.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #Guatemala1954 #historia",
+  "facebook": "Serie · Parte 5 de 6: El ejército que no peleó · Árbenz y sus jefes\nÁrbenz, su ejército y el embajador de Estados Unidos: lo que pasó en Guatemala entre el 18 y el 27 de junio de 1954, según los cables desclasificados. Fuentes en el primer comentario.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.",
+  "shorts": "Árbenz y el ejército que no lo defendió (5/6) #Shorts\nLos jefes militares de Árbenz y el embajador de Estados Unidos, junio de 1954. #Guatemala"
+ }
+}

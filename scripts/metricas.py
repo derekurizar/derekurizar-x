@@ -6,6 +6,11 @@ La captura la hace la sesión con Claude in Chrome (referencias/analisis/captura
    (AAAA-MM-DD[THH:MM]), duracion_s, views, likes, comments, shares, saves, follows, avg_s, completion (0–1),
    viewed_pct (0–1, YouTube «se quedaron viendo»), views_3s, views_1m, distribucion (Facebook, ×), trafico {fuente: 0–1},
    curva [retención por segundo 0–1, curva[0] = 1]}]}
+  y, para los videos largos de YouTube y la búsqueda de TikTok (m221): formato short|largo (YouTube), impresiones y ctr
+  (0–1, CTR de la miniatura), curva_pct [retención relativa en puntos parejos de 0 a 100 % de la duración; con duracion_s
+  y sin curva se vuelve curva por segundo], capitulos [{t (s), titulo, retencion? 0–1.5}] (t creciente y el primero en 0),
+  busquedas [{termino, pct 0–1}] (TikTok «Términos de búsqueda»). Las fuentes de trafico se normalizan («Para ti» →
+  para_ti, «Buscar» → buscar) y deben estar en FUENTES_TRAFICO; una desconocida rechaza la captura (exit 2).
 
 Subcomandos:
   importar CAPTURA… [--dry-run]   normaliza y funde en memoria/metricas.json → publicaciones[] {id (= <plataforma>-<post_id>),
@@ -73,8 +78,21 @@ VACIO = {"version": 1, "_comentario": "Métricas de las piezas publicadas; lo es
 PLATAFORMAS = ("tiktok", "youtube", "instagram", "facebook")
 VINCULOS = ("auto", "manual", "pendiente", "ajena")
 CAMPOS_NUM = ("views", "likes", "comments", "shares", "saves", "follows", "avg_s", "completion", "viewed_pct",
-              "views_3s", "views_1m", "distribucion")
+              "views_3s", "views_1m", "distribucion", "impresiones", "ctr")
 HOLD_S = (1, 2, 3, 5, 10, 15, 30, 60)
+CAMPOS_FRACCION = ("completion", "viewed_pct", "ctr")   # aceptan 7.9 (porcentaje) o 0.079
+FORMATOS = ("short", "largo")   # YouTube: Shorts o video largo (m221)
+# fuentes de tráfico admitidas (claves normalizadas): TikTok Studio «Fuentes de tráfico» y YouTube Studio «Fuentes de tráfico»
+FUENTES_TRAFICO = ("para_ti", "buscar", "perfil", "siguiendo", "sonido", "personal", "otros",       # TikTok
+                   "busqueda_youtube", "sugeridos", "navegacion", "externas", "shorts", "listas", "canal",
+                   "notificaciones", "directo", "pantallas_finales", "tarjetas")                   # YouTube
+ALIAS_TRAFICO = {"para_ti": "para_ti", "for_you": "para_ti", "buscar": "buscar", "busqueda": "buscar", "search": "buscar",
+                 "perfil_personal": "perfil", "perfil": "perfil", "siguiendo": "siguiendo", "following": "siguiendo",
+                 "sonido": "sonido", "sonidos": "sonido", "mensajes_directos": "personal", "otro": "otros",
+                 "busqueda_de_youtube": "busqueda_youtube", "videos_sugeridos": "sugeridos",
+                 "funciones_de_navegacion": "navegacion", "fuentes_externas": "externas", "feed_de_shorts": "shorts",
+                 "listas_de_reproduccion": "listas", "paginas_del_canal": "canal", "acceso_directo_o_desconocido": "directo",
+                 "pantallas_finales": "pantallas_finales", "tarjetas_y_anotaciones": "tarjetas"}
 TRANSICION = 0.3   # = video.TRANSICION (sin importar video.py: este script no depende del motor de video)
 # registro → (archivo, clave de la lista, flujo, campo de la ruta)
 REGISTROS = (("videos.json", "videos", "video", "ruta_video"), ("historias.json", "historias", "historia", "ruta"),
@@ -185,20 +203,70 @@ def cargar():
     return leer(METRICAS) or json.loads(json.dumps(VACIO))
 
 
+def fraccion(v):
+    """«5.6%» · 5.6 · 0.056 · «<1%» (TikTok) → 0.056 (lo que pasa de 1 se lee como porcentaje; «<1%» cuenta como 1 %)."""
+    x = num(v.strip().lstrip("<>") if isinstance(v, str) else v)
+    return None if x is None else round(x / 100 if x > 1 else x, 4)
+
+
+def clave_trafico(k):
+    """«Para ti» · «Buscar» · «Búsqueda de YouTube» → para_ti · buscar · busqueda_youtube (o None si no se conoce)."""
+    c = re.sub(r"[^a-z0-9]+", "_", plano(k)).strip("_")
+    c = ALIAS_TRAFICO.get(c, c)
+    return c if c in FUENTES_TRAFICO else None
+
+
+def curva_de_pct(pts, dur):
+    """Retención en N puntos parejos de 0 a 100 % de la duración (YouTube largo) → curva por segundo (interpolada)."""
+    pts = [float(x) for x in pts if x is not None]
+    if len(pts) < 2 or not dur or dur <= 0:
+        return []
+    if max(pts) > 2:   # vino en porcentaje (85.3)
+        pts = [x / 100 for x in pts]
+    out = []
+    for s in range(int(dur) + 1):
+        u = s / dur * (len(pts) - 1)
+        i = min(int(u), len(pts) - 2)
+        out.append(round(pts[i] + (pts[i + 1] - pts[i]) * (u - i), 4))
+    return out
+
+
 def normalizar(p, plataforma):
-    """Una publicación de la captura → (campos fijos, snapshot)."""
+    """Una publicación de la captura → (campos fijos, snapshot, curva). ValueError si trae una fuente de tráfico desconocida."""
     curva = [round(float(x), 4) for x in (p.get("curva") or []) if x is not None]
+    if not curva and p.get("curva_pct"):
+        curva = curva_de_pct(p["curva_pct"], num(p.get("duracion_s")))
     snap = {k: num(p.get(k)) for k in CAMPOS_NUM if p.get(k) not in (None, "")}
-    for k in ("completion", "viewed_pct"):   # aceptan 7.9 (porcentaje) o 0.079
-        if snap.get(k) is not None and snap[k] > 1:
-            snap[k] = round(snap[k] / 100, 4)
+    for k in CAMPOS_FRACCION:
+        if p.get(k) not in (None, ""):
+            snap[k] = fraccion(p[k])
     if p.get("trafico"):
-        snap["trafico"] = {k: (num(v) / 100 if (num(v) or 0) > 1 else num(v)) for k, v in p["trafico"].items()}
+        snap["trafico"] = {}
+        for k, v in p["trafico"].items():
+            c = clave_trafico(k)
+            if not c:
+                raise ValueError("fuente de tráfico desconocida %r (admitidas: %s)" % (k, ", ".join(FUENTES_TRAFICO)))
+            snap["trafico"][c] = fraccion(v)
+    if p.get("busquedas"):
+        snap["busquedas"] = [{"termino": str(b.get("termino") or "").strip(), "pct": fraccion(b.get("pct"))}
+                             for b in p["busquedas"] if isinstance(b, dict) and str(b.get("termino") or "").strip()]
     if curva:
         snap["hold"] = hold_de(curva)
     fijos = {"plataforma": plataforma, "post_id": str(p.get("post_id") or "").strip(), "url": p.get("url") or "",
              "titulo": (p.get("titulo") or "").strip(), "fecha_pub": p.get("fecha_pub") or "",
              "duracion_s": num(p.get("duracion_s"))}
+    if p.get("formato"):
+        fijos["formato"] = str(p["formato"]).strip().lower()
+    if p.get("capitulos"):
+        fijos["capitulos"] = []
+        for c in p["capitulos"]:
+            if not isinstance(c, dict):
+                continue
+            cp = {"t": num(c.get("t")), "titulo": str(c.get("titulo") or "").strip()}
+            r = num(c.get("retencion"))
+            if r is not None:   # retención relativa al entrar al capítulo: 0.62 o «62 %» (puede pasar de 1 si se repite)
+                cp["retencion"] = round(r / 100 if r > 2 else r, 4)
+            fijos["capitulos"].append(cp)
     return fijos, snap, curva
 
 
@@ -213,7 +281,11 @@ def cmd_importar(a):
             return 2
         fecha = cap.get("fecha") or datetime.date.today().isoformat()
         for p in cap["publicaciones"]:
-            fijos, snap, curva = normalizar(p, cap["plataforma"])
+            try:
+                fijos, snap, curva = normalizar(p, cap["plataforma"])
+            except ValueError as e:
+                print("ERROR: %s · %s: %s" % (ruta, p.get("post_id") or p.get("titulo"), e), file=sys.stderr)
+                return 2
             if not fijos["post_id"]:
                 print("AVISO: publicación sin post_id en %s: %s" % (ruta, fijos["titulo"][:50]))
                 continue
@@ -1073,12 +1145,33 @@ def revisar(M):
         c = x.get("curva") or []
         if c and (any(not isinstance(v, (int, float)) or v < 0 or v > 1.5 for v in c)):
             f.append("M17 publicaciones[%d] curva con valores fuera de 0–1.5" % i)
+        if "formato" in x and (x["formato"] not in FORMATOS or x.get("plataforma") != "youtube"):
+            f.append("M17 publicaciones[%d] formato %r (solo YouTube: %s)" % (i, x["formato"], "|".join(FORMATOS)))
+        caps = x.get("capitulos")
+        if caps is not None:
+            ts = [cp.get("t") if isinstance(cp, dict) else None for cp in caps] if isinstance(caps, list) else [None]
+            if not ts or any(not isinstance(t, (int, float)) for t in ts) or ts[0] != 0 or any(b <= a for a, b in zip(ts, ts[1:])):
+                f.append("M17 publicaciones[%d] capitulos: t numérico, creciente y el primero en 0" % i)
+            elif x.get("duracion_s") and ts[-1] >= x["duracion_s"]:
+                f.append("M17 publicaciones[%d] capitulos: el último empieza después del final (%s ≥ %s s)" % (i, ts[-1], x["duracion_s"]))
+            elif any("retencion" in cp and not (isinstance(cp["retencion"], (int, float)) and 0 <= cp["retencion"] <= 1.5) for cp in caps):
+                f.append("M17 publicaciones[%d] capitulos: retencion fuera de 0–1.5" % i)
         for s in x.get("snapshots") or []:
             if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(s.get("fecha"))):
                 f.append("M17 publicaciones[%d] snapshot sin fecha AAAA-MM-DD" % i)
-            for k in ("completion", "viewed_pct"):
+            for k in CAMPOS_FRACCION:
                 if s.get(k) is not None and not 0 <= s[k] <= 1:
                     f.append("M17 publicaciones[%d] %s=%r fuera de 0–1" % (i, k, s[k]))
+            for k, v in (s.get("trafico") or {}).items():
+                if k not in FUENTES_TRAFICO:
+                    f.append("M17 publicaciones[%d] trafico: fuente desconocida %r" % (i, k))
+                elif v is not None and not 0 <= v <= 1:
+                    f.append("M17 publicaciones[%d] trafico.%s=%r fuera de 0–1" % (i, k, v))
+            if sum(v or 0 for v in (s.get("trafico") or {}).values()) > 1.02:
+                f.append("M17 publicaciones[%d] trafico suma más de 100 %%" % i)
+            for b in s.get("busquedas") or []:
+                if not b.get("termino") or (b.get("pct") is not None and not 0 <= b["pct"] <= 1):
+                    f.append("M17 publicaciones[%d] busquedas: termino vacío o pct fuera de 0–1" % i)
     return f
 
 

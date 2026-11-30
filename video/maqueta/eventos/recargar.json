@@ -1,0 +1,136 @@
+{
+ "tipo": "recargar",
+ "clase": "evento",
+ "cuando": "la recarga de un acuífero: llueve sobre cerros con nombre, el agua entra al suelo y baja por la roca hasta las capas bajo el valle; sin caudal",
+ "parametros": {
+  "lugares": {
+   "tipo": "lugares",
+   "requerido": true,
+   "min": 1,
+   "descripcion": "los cerros donde llueve y entra el agua (ids o [lon, lat]); sus nombres van como marcas en la capa 2D, nunca en el 3D"
+  },
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "fosavalle"
+   ],
+   "requerido": false,
+   "descripcion": "la fosavalle cuyas capas reciben el agua: de ella sale `hacia` (su lugar «<pieza>.centro», «.valle» o «.fondo») y recibe ctx.fase(pieza, «llover» | «entrar» | «recarga») 0–1 para teñir su capa de agua; con pieza, el telón propio (`corte`) va apagado por defecto"
+  },
+  "hacia": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "el centro del valle bajo el que se juntan las gotas (id o [lon, lat]); manda sobre el de la pieza; sin él ni pieza, el centro de los cerros"
+  },
+  "profundidad_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    5
+   ],
+   "defecto": 1.2,
+   "descripcion": "a qué hondura de maqueta bajo el suelo del valle se junta el agua (ilustrativa, ×exageración del mundo: no es una medida ni se rotula)"
+  },
+  "radio_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    8
+   ],
+   "defecto": 2.5,
+   "descripcion": "el radio de la nube y de la lluvia sobre cada cerro (y de la mancha de suelo mojado)"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánta nube, lluvia y gotas bajo tierra (ilustra, no mide milímetros ni litros)"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "el telón translúcido de capas genéricas bajo el camino de cada cerro al valle (lo que deja ver la roca por dentro); por defecto sí sin pieza y no con pieza"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el suelo mojado, el telón y el agua juntada bajo el valle se quedan (quietos) hasta el final; false: se desvanecen al terminar"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: nubes, gotas, caminos de cada gota y las ondas de las capas"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.1
+ },
+ "nivel": "evento",
+ "contiene": [
+  "nubes en bocanadas sobre cada cerro",
+  "lluvia en trazos finos que cae de la nube al cerro",
+  "la mancha de suelo mojado que crece en cada cerro",
+  "gotas que entran al suelo y bajan por dentro de la roca, en curva, del cerro al valle (con su estela corta, sin flechas)",
+  "un telón translúcido de capas genéricas onduladas bajo el camino de cada cerro (sin espesores)",
+  "el agua que se junta como una lente quieta bajo el valle"
+ ],
+ "animado": "las nubes se forman y llueve sobre los cerros; la tierra se moja; las gotas entran escalonadas y bajan por la roca hasta juntarse bajo el valle; al terminar la lluvia para, las nubes se van y lo juntado queda quieto (A1)",
+ "gente": false,
+ "distancia_m": [
+  20000,
+  90000
+ ],
+ "caja_m": [
+  30000,
+  30000,
+  6000
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 6.0,
+  "tipo": "recargar",
+  "lugares": [
+   [
+    -90.64,
+    14.62
+   ],
+   [
+    -90.66,
+    14.6
+   ],
+   [
+    -90.44,
+    14.6
+   ],
+   [
+    -90.47,
+    14.56
+   ]
+  ],
+  "hacia": [
+   -90.53,
+   14.62
+  ],
+  "profundidad_km": 1.2,
+  "radio_km": 2.5,
+  "intensidad": 0.7
+ }
+}

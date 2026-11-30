@@ -1,0 +1,206 @@
+{
+ "tipo": "taludcorte",
+ "clase": "pieza",
+ "epocas": true,
+ "cuando": "carretera de varios carriles al pie de un cerro cortado en pared con bermas; corte lateral con el agua que llega a la cara; épocas corte → abatido",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el PIE del talud, al centro de la pared (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en una receta campo con suelo liso y sin ambiente a 250 m a la redonda. Publica los lugares cima, cara, berma-1…n, pie, carriles y muro (con su lev) y los caminos «<id>.carril-1…n»"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde MIRA la pared, de la pared a la vía (grados; 0 = este, 90 = norte). De frente: azimut = rumbo + 90; para ver también el corte lateral, azimut = rumbo + 90 ± 35, elevación 12–25°"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    100
+   ],
+   "defecto": 70,
+   "descripcion": "alto de la pared del pie a la cresta (m); la cifra, si se dice, va en la capa con su respaldo"
+  },
+  "angulo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    30,
+    85
+   ],
+   "defecto": 75,
+   "descripcion": "inclinación de cada cara en la época «corte» (grados sobre la horizontal)"
+  },
+  "angulo_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    60
+   ],
+   "defecto": 40,
+   "descripcion": "inclinación de cada cara en la época «abatido» (el pie queda, la cresta se va hacia adentro)"
+  },
+  "epoca": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "corte",
+    "abatido"
+   ],
+   "defecto": "corte",
+   "descripcion": "corte: la pared a `angulo` · abatido: la pared a `angulo_final`. Un «transformar» con de: corte, a: abatido sobre esta pieza la va tendiendo mientras dura la obra (el evento pone la tierra, los volteos y los obreros)"
+  },
+  "bermas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas bermas (escalones de 6 m) parten la pared en bancos iguales; ilustrativo: el número y el ancho no se afirman"
+  },
+  "carriles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "carriles de la vía, repartidos en dos calzadas (la de la pared lleva la mitad o uno más)"
+  },
+  "mediana_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 2,
+   "descripcion": "ancho de la mediana: angosta (< 1.6 m) va con barrera de concreto; ancha, con franja de pasto y bordillos; siempre con postes de luz"
+  },
+  "concreto": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "revestimiento de concreto SOLO en las bermas y en la cara del banco de abajo, por paneles y con chorreaduras húmedas (genérico: no dice qué técnica)"
+  },
+  "muros": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "muro bajo de concreto al pie de la pared, con pilastras y corona (genérico)"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "a qué altura de la pared llega el agua subterránea genérica (0 = al pie, 1 = cerca de la cresta; sube hacia adentro del cerro): la cara queda mojada por debajo y el agua escurre por ella hasta el pie. Ilustrativo, sin medida"
+  },
+  "corte_lateral": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las puntas del bloque muestran el cerro por dentro (un solo material arenoso, sin estratos) con la línea y el tinte del agua subterránea y puntos de agua que avanzan hacia la cara; false: solo tierra"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "carros y algunos camiones genéricos por los carriles (ilustrativos: no cuentan nada)"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánta lluvia cae sobre el bloque (oscurece un poco las superficies); 0 = seco"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: árboles, grano de la tierra, paneles, escurrimientos, vehículos y lluvia"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro",
+  "camion"
+ ],
+ "ejemplo": {
+  "id": "talud",
+  "tipo": "taludcorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "alto_m": 70,
+  "angulo": 75,
+  "angulo_final": 40,
+  "epoca": "corte",
+  "bermas": 3,
+  "carriles": 4,
+  "mediana_m": 2,
+  "concreto": true,
+  "muros": true,
+  "nivel": 0.4,
+  "corte_lateral": true,
+  "vehiculos": 8,
+  "lluvia": 0.4,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la pared del cerro cortada en bancos con bermas de 6 m, de un solo material arenoso con su grano, vetas y surcos de escurrimiento",
+  "revestimiento de concreto por paneles en las bermas y en la cara del banco de abajo, húmedo y con chorreaduras",
+  "muro bajo de concreto al pie con pilastras y corona, y cuneta de concreto en V",
+  "carretera de dos calzadas con hombros, raya de orilla continua y rayas discontinuas entre carriles; mediana con barrera o franja de pasto con bordillos",
+  "postes de luz de doble brazo en la mediana y guardavía de lámina del lado del valle",
+  "arriba: margen de pasto, campo agrícola genérico en surcos (sin cultivo preciso) y árboles genéricos al fondo; del lado del valle, pasto y árboles",
+  "el corte lateral: el cerro por dentro, el paquete de la vía (carpeta, base, relleno), la línea del agua subterránea y su tinte, que llega a la cara",
+  "carros y camiones genéricos por los carriles; lluvia"
+ ],
+ "animado": "los vehículos circulan por sus carriles (en fila, a la velocidad de su carril); el agua escurre por la cara desde donde la corta el agua subterránea hasta el pie y avanza en el corte lateral hacia la cara; la lluvia cae; con un «transformar» (de: corte, a: abatido) la pared se tiende de angulo a angulo_final mientras dura la obra (todo función de t); de noche, faros, pilotos y postes de luz",
+ "gente": false,
+ "distancia_m": [
+  120,
+  600
+ ],
+ "caja_m": [
+  230,
+  240,
+  85
+ ]
+}

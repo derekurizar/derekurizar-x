@@ -1,0 +1,70 @@
+{
+ "id": "minimonedas",
+ "clase": "miniatura",
+ "descripcion": "Dos o tres torres de monedas 3D que se apilan moneda por moneda hasta su monto cuando la voz nombra cada una; la altura es proporcional al valor y la cifra va encima. Con gana_dice, la mayor pasa al acento.",
+ "cuando": "La voz compara dos o tres montos de dinero (un año contra otro, lo que cuesta frente a lo que se gana, un presupuesto frente a otro) y la diferencia de tamaño es el dato.",
+ "parametros": {
+  "torres": {
+   "tipo": "lista",
+   "requerido": true,
+   "descripcion": "2 o 3 {rotulo (año o quién, corto), valor (número crudo: da la altura), texto (la cifra en pantalla: «Q15,000»)}, en el orden en que la voz las dice."
+  },
+  "torre1_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que apilan la primera torre (si no viene, al entrar)."
+  },
+  "torre2_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las que apilan la segunda (si no, 1 s después)."
+  },
+  "torre3_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las que apilan la tercera (si no, 2 s después)."
+  },
+  "gana_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que encienden la torre mayor en el acento; sin ellas ninguna se enciende."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "torres": [
+    {
+     "rotulo": "2010",
+     "valor": 8000,
+     "texto": "Q8,000"
+    },
+    {
+     "rotulo": "2024",
+     "valor": 15000,
+     "texto": "Q15,000"
+    }
+   ]
+  }
+ },
+ "tamano": [
+  520,
+  500
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "voto",
+   "en": "torre1",
+   "si_no": 0.3
+  },
+  {
+   "id": "voto",
+   "en": "torre2",
+   "si_no": 1.3
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

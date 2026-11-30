@@ -27,7 +27,9 @@
         return Math.max(0, h - R.base_m) * EX;
       }
       const geo = (lon, lat) => [(lon - P.lon0) * P.m_lon, (lat - P.lat0) * P.m_lat];
-      Object.assign(ctx, { altura, geo, km: geo });
+      // la rejilla de la malla del suelo (un vértice por celda, diagonal b–c): ctx.sueloVisto la sigue triángulo a triángulo
+      // (m353: un punto entre dos vértices queda donde se VE el suelo, no donde lo interpola altura)
+      Object.assign(ctx, { altura, geo, km: geo, rejillaSuelo: { X0, Y1, CX, CY, ancho: RW, alto: RH, paso: 1 } });
       return { ALT, RW, RH, X0, X1, Y0, Y1, CX, CY, EX, base: R.base_m };
     },
     armar(ctx, st) {

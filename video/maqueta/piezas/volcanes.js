@@ -4,7 +4,8 @@
 // macizo: una sola malla por macizo cuya altura es el máximo de los conos y del suelo VISIBLE del relieve (la misma
 // superficie que arma mundos/pais.js), así el pie se funde con la ladera sin flotar ni hundirse. Sin humo ni lava.
 // «resaltar» aviva toda la pieza por su id (ctx.cuadro.brillo) o una cumbre con `elemento` (ctx.cuadro.elementos).
-// `forma: "cono"` quita las barrancas (un cono liso, sin abanico de rayos); `reposo` es la intensidad de la cima naranja
+// `forma: "cono"` quita las barrancas y dibuja el pie entero (hasta 0.8 del radio) en un color que se apaga hacia afuera,
+// con la luz comprimida: las barrancas del relieve no lo cortan en un abanico de rayos; `reposo` es la intensidad de la cima naranja
 // antes de encenderse, y `encendido` («queda»/«solo») la sube al acento pleno cuando un evento cumbres nombra esa cumbre
 // (con «solo», la anterior vuelve a `reposo` cuando prende la siguiente). Todo sale de t y de los eventos: seek puro.
 (function (MAQ) {
@@ -70,8 +71,11 @@
             const il = Math.max(0, i - 1), ir = Math.min(nx - 1, i + 1), jl = Math.max(0, j - 1), jr = Math.min(ny - 1, j + 1);
             const gx = (H[j * nx + ir] - H[j * nx + il]) / ((ir - il) * paso), gy = (H[jr * nx + i] - H[jl * nx + i]) / ((jr - jl) * paso);
             const L = Math.hypot(gx, 1, gy), lam = (ctx.sombra(-gx / L, 1 / L, gy / L) - 0.5) / 0.62;
-            const f = Math.min(1.25, Math.max(0.24, 0.3 + 0.95 * lam));   // más contraste que el relieve: el cono se lee como volumen
-            const cc = cs[Q[k]], w = ctx.suave(0, 0.14 * (cc[3] - cc[4]), E[k]), c = (D[k] ? fondo : color).clone();
+            let f = Math.min(1.25, Math.max(0.24, 0.3 + 0.95 * lam));   // más contraste que el relieve: el cono se lee como volumen
+            // «cono» (m296): todo el pie en un color que se apaga con la distancia a la cima (no con lo que sobresale: las
+            // barrancas reales del relieve que asoman no lo cortan en rayos) y la luz comprimida (las crestas no se leen como rayos)
+            if (liso) f = 0.62 + 0.42 * Math.min(1, Math.max(0, (f - 0.24) / 1.01));
+            const cc = cs[Q[k]], w = liso ? 1 - ctx.suave(0.42, 0.8, U[k]) : ctx.suave(0, 0.14 * (cc[3] - cc[4]), E[k]), c = (D[k] ? fondo : color).clone();
             if (!D[k]) c.lerp(pie, 1 - w);                               // el pie se funde con la ladera donde el cono apenas sobresale
             // la cima (y el cráter) en el naranja del acento a su nivel: el shader la mezcla con uNivel de su cumbre
             const wc = cima ? (D[k] ? 1 : 0.85 * (1 - ctx.suave(0.1, 0.26, U[k]))) : 0;
@@ -80,7 +84,7 @@
             return mapa[k]; };
           for (let j = 0; j + 1 < ny; j++) for (let i = 0; i + 1 < nx; i++) {
             const k = j * nx + i;
-            if (Math.max(E[k], E[k + 1], E[k + nx], E[k + nx + 1]) <= 0) continue;   // el cono no sobresale: queda el relieve
+            if (liso ? Math.min(U[k], U[k + 1], U[k + nx], U[k + nx + 1]) >= 0.8 : Math.max(E[k], E[k + 1], E[k + nx], E[k + nx + 1]) <= 0) continue;   // el cono no sobresale: queda el relieve (cono: hasta 0.8 del radio)
             const a = vert(i, j), b = vert(i + 1, j), c = vert(i, j + 1), d = vert(i + 1, j + 1);
             idx.push(a, c, b, b, c, d);
           }

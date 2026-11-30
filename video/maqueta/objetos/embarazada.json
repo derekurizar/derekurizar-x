@@ -1,0 +1,49 @@
+{
+ "tipo": "embarazada",
+ "clase": "objeto",
+ "cuando": "mujer embarazada de tercer trimestre, sin rostro: de pie, camina lento con la mano en el vientre, sentada, recostada o apoyada del brazo de alguien",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 0.6,
+  "ancho_m": 0.55,
+  "alto_m": 1.62
+ },
+ "ejemplo": {
+  "objeto": "embarazada"
+ },
+ "notas": "Articulada con esqueleto anidado (cuerpo → torso con el vientre → cabeza; brazos con codo, piernas con rodilla; IK de dos huesos). La pose la pide el actor con `pose` (de_pie, caminar, sentada, recostada, apoyada; `sentado`/`recostado` valen como alias) o una pieza con ctx.flota(\"embarazada\", n, {pose: nombre | {nombre, banco: 0|1, cama: 0|1}}); el actor apaga el banco o la cama que dibuje otra pieza con pose_param {banco: 0} o {cama: 0}. Sin pose: caminar si vel > 0.25 m/s (o si nadie la da), de_pie si no. Por instancia (la semilla del actor): talla 0.88–0.96 (≈ 1.50–1.62 m), la blusa toma el color de `variante` y la falda un segundo color, más oscuro, para que el vientre se recorte. caminar: paso lento y corto (1.5–1.8 s) con balanceo de lado, mano derecha en el vientre, izquierda en la espalda baja. de_pie: respira, cambia el peso, mira alrededor, acaricia el vientre. sentada: en un banco bajo de madera, rodillas abiertas, las dos manos en el vientre. recostada: boca arriba en una cama baja de tablones con manta y rollo de tela de almohada, rodillas dobladas, una mano en el vientre (la cama mide 1.9 × 0.85 m y se centra en x = −0.1 m del lugar del actor; con rumbo 0 la cabeza queda al oeste). apoyada: colgada del brazo de quien va a su IZQUIERDA (otro actor `persona` a ≈ 0.5 m, mismo camino o lugar), cargada hacia ese lado; camina si avanza, espera si vel = 0. Genérica: ninguna vestimenta de un pueblo (blusa y falda lisas, sin bordado), ninguna marca, ningún rostro, ninguna persona real. Ilustra, no cuenta gente.",
+ "nivel": "objeto",
+ "contiene": [
+  "vientre de tercer trimestre bajo la blusa",
+  "blusa holgada y falda larga lisas",
+  "moño bajo y trenza",
+  "sandalias",
+  "banco bajo de madera",
+  "cama baja de tablones con manta y rollo de tela"
+ ],
+ "animado": "según la pose: respira, acaricia el vientre con un óvalo lento, camina lento meciéndose con la mano en el vientre y la otra en los riñones, sentada o recostada respira y mira alrededor, apoyada camina colgada del brazo ajeno",
+ "gente": true,
+ "distancia_m": [
+  4,
+  30
+ ],
+ "caja_m": [
+  0.6,
+  0.55,
+  1.62
+ ],
+ "poses": [
+  "de_pie",
+  "caminar",
+  "sentada",
+  "recostada",
+  "apoyada"
+ ]
+}

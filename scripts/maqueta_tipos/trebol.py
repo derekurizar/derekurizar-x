@@ -20,12 +20,16 @@ industrial genérica), obra (tierra removida, pilas a medio hacer, cimbras gené
 
 Publica:
 - `_caminos`: «<id>.carril-1…N» (cada vía del nudo, en el sentido de OSM; en 1959 sin los lazos; en callecitas, las
-  callecitas). Van a ras del suelo del mundo: un `flujo` sobre ellos no sube a los tableros (lo dibuja la pieza con `carros`).
+  callecitas) y los RAMALES «<id>.a-<arteria>» (-2, -3… si hay más de uno): la vía en su sentido seguida por las vías en
+  que se incorpora hasta salir del nudo, con el nombre de la arteria del set junto a su salida (roosevelt, bolivar…). Cada punto
+  lleva su altura (m372: [x, y, s, 0, z], la del asfalto del trébol): un `flujo` o un `actor` sobre ellos sube a los tableros.
 - `_lugares`: centro, puentes (el medio de los tableros) y fabrica (la nave industrial; en callecitas y obra se dibuja).
 - `_cosas` (M3D15–M3D16, maqueta_escena): lo que la pieza dibuja con volumen EN SU ÉPOCA, con las medidas de trebol.js:
   callecitas → casas, nave, chimenea y gente; obra → pilas (a medio hacer), tableros por tramos, cimbras, rampas de tierra,
   montículos, obreros y la nave; 1959 y hoy → tableros, pilas, rampas, lazos (hoy), postes de luz y carros. El asfalto a ras
   no cuenta (no tiene volumen). Un `transformar` sobre la pieza añade lo suyo y marca con `hasta` lo viejo que hunde.
+`ceder_arterias`: las arterias que dibuja otra pieza (una `carretera`): a menos de CEDE_M m de ellas y a ras, el trébol no
+pone asfalto, bordes, rayas ni flechas (no hay dos calzadas encimadas); sus tableros sí.
 Elementos para «resaltar» con `elemento`: «<id>.puentes» → 1 (enciende todos los tableros, sin decir cuál es cuál);
 «<id>.fabrica» → 2; otro lugar → 0 (el nudo entero)."""
 import heapq
@@ -42,6 +46,7 @@ H_TABLERO = 4.2           # m: desde aquí, el tramo va sobre pilas
 PASO = 6.0
 EPOCAS = ("callecitas", "obra", "1959", "hoy")
 EL = {"puentes": 1, "fabrica": 2}
+CEDE_M = 9.5              # m: una muestra a ras a menos de esto de una arteria cedida no lleva asfalto del trébol
 
 
 def _remuestrear(pts, paso=PASO):
@@ -362,17 +367,37 @@ def resolver(p, X, que):
             s += 11 + 7 * R.random()
     casas = casas[:70]
 
+    # ---- las arterias que dibuja otra pieza (una `carretera` sobre la misma calzada): el trébol cede su asfalto a ras ahí
+    arts = capa.get("arterias") or {}
+    ceder = list(p.get("ceder_arterias") or [])
+    for k in ceder:
+        if k not in arts:
+            raise X.m3.Falla("M3D2", "%s: `ceder_arterias` «%s» no es una arteria con nombre del set %s (hay: %s)" % (que, k, S.id, ", ".join(sorted(arts)) or "ninguna"))
+    cede = [[1 if z[w][i] < 1.0 and any(MU.dist_linea(q[0], q[1], arts[k]["puntos"]) < CEDE_M for k in ceder) else 0
+             for i, q in enumerate(c)] for w, c in enumerate(vias)]
+
     # ---- los caminos que publica
     usar = [w for w in range(len(vias)) if not (epoca == "1959" and lazo[w])]
     caminos = {}
     fuente = callecitas if epoca == "callecitas" else [vias[w] for w in usar]
+    # m372: cada punto lleva su altura (el quinto valor: z sobre el suelo del mundo, en unidades de la escena; la del asfalto
+    # del trébol, LEV_VIA sobre la vía): un flujo o un actor sobre ellos sube a los tableros
     for k, c in enumerate(fuente):
-        cad, s = [], 0.0
-        for i, q in enumerate(c):
-            if i:
-                s += math.hypot(q[0] - c[i - 1][0], q[1] - c[i - 1][1])
-            cad.append([round(q[0] / um, 2), round(q[1] / um, 2), round(s / um, 2), 0])
-        caminos["%s.carril-%d" % (p["id"], k + 1)] = cad
+        caminos["%s.carril-%d" % (p["id"], k + 1)] = _cadena(c, um, None if epoca == "callecitas" else z[usar[k]])
+    # los RAMALES con el nombre de la calzada a la que salen («<id>.a-roosevelt»): cada vía en su sentido de OSM, seguida
+    # por las vías en que se incorpora hasta salir del nudo; se nombra por la arteria del set junto a esa salida
+    ramales = {}
+    if epoca != "callecitas":
+        for w in usar:
+            r_ = _ramal(w, vias, usar, arts, cx, cy, z)
+            if not r_:
+                continue
+            dest, pts, zs = r_
+            nom, n = "%s.a-%s" % (p["id"], dest), 2
+            while nom in caminos:
+                nom, n = "%s.a-%s-%d" % (p["id"], dest, n), n + 1
+            caminos[nom] = _cadena(pts, um, zs)
+            ramales[nom[len(p["id"]) + 1:]] = w
 
     # ---- los lugares
     if puentes:
@@ -385,11 +410,13 @@ def resolver(p, X, que):
     elementos = [[round(lug[k][1] / um, 2), round(lug[k][2] / um, 2), EL[k]] for k in EL]
 
     r = {"epoca": epoca, "fabrica": bool(p["fabrica"]), "obreros": int(p["obreros"]), "carros": int(p["carros"]),
-         "semilla": int(p["semilla"]), "centro": [round(cx, 1), round(cy, 1)], "radio": RADIO,
+         "semilla": int(p["semilla"]),
+         "detalle_ramales": p.get("detalle_ramales", True) is not False, "ocultar_areas_osm": p.get("ocultar_areas_osm", True) is not False,
+         "centro": [round(cx, 1), round(cy, 1)], "radio": RADIO,
          "vias": [[[round(q[0], 1), round(q[1], 1)] for q in c] for c in vias], "z": z, "clases": clases,
          "lazo": lazo, "puentes": puentes, "cruces": [[c["arriba"], c["abajo"], round(c["x"], 1), round(c["y"], 1)] for c in cruces],
          "callecitas": [[[round(q[0], 1), round(q[1], 1)] for q in c] for c in callecitas], "casas": casas,
-         "nave": [round(fx, 1), round(fy, 1), round(rumbo_f, 3)], "elementos": elementos}
+         "nave": [round(fx, 1), round(fy, 1), round(rumbo_f, 3)], "elementos": elementos, "cede": cede, "ramales": ramales}
     usa = []
     if epoca == "callecitas" and casas:
         usa.append("casa")
@@ -401,7 +428,55 @@ def resolver(p, X, que):
     r["_caminos"] = caminos
     r["_lugares"] = {k: {"nombre": v[0], "x": round(v[1] / um, 2), "y": round(v[2] / um, 2), "peso": v[3]} for k, v in lug.items()}
     r["_cosas"] = _cosas(r, um)
+    if p.get("recortar_calles") is True:   # m379: su huella: `calles` no dibuja dentro (el nudo trae sus vías)
+        r["_recorte"] = {"x": round(cx / um, 2), "y": round(cy / um, 2), "r": round((RADIO - 6) / um, 2)}
     return r
+
+
+LEV_VIA = 0.57            # m: el asfalto del trébol sobre la altura de su vía (LEV0 + capa de trebol.js)
+
+
+def _cadena(c, um, zs=None):
+    """[[x, y, s, 0]] en unidades de la escena; con zs (m sobre el suelo, uno por punto) [[x, y, s, 0, z]] (m372)."""
+    cad, s = [], 0.0
+    for i, q in enumerate(c):
+        if i:
+            s += math.hypot(q[0] - c[i - 1][0], q[1] - c[i - 1][1])
+        cad.append([round(q[0] / um, 2), round(q[1] / um, 2), round(s / um, 2), 0])
+        if zs is not None:
+            cad[-1].append(round((zs[i] + LEV_VIA) / um, 2))
+    return cad
+
+
+def _ramal(w, vias, usar, arts, cx, cy, z):
+    """(arteria, puntos) del ramal que empieza en la vía w: la sigue en su sentido y, si termina dentro del nudo, se pasa a la
+    vía en que se incorpora (una sola: si al final se abren dos, el destino es ambiguo y no se nombra) hasta salir del radio."""
+    pts, vistos, zs = [tuple(q) for q in vias[w]], {w}, list(z[w])
+    for _ in range(5):
+        ex, ey = pts[-1]
+        if math.hypot(ex - cx, ey - cy) > RADIO - 25:
+            break
+        cand = []
+        for w2 in usar:
+            if w2 in vistos:
+                continue
+            c2 = vias[w2]
+            d, j = min((math.hypot(q[0] - ex, q[1] - ey), j) for j, q in enumerate(c2))
+            if d < 10 and j < len(c2) - 2:
+                cand.append((d, w2, j))
+        if len(cand) != 1:
+            return None
+        _, w2, j = cand[0]
+        vistos.add(w2)
+        pts += [tuple(q) for q in vias[w2][j + 1:]]
+        zs += list(z[w2][j + 1:])
+    ex, ey = pts[-1]
+    if math.hypot(ex - cx, ey - cy) <= RADIO - 25:
+        return None
+    mejor = min(((MU.dist_linea(ex, ey, a["puntos"]), k) for k, a in arts.items()), default=None)
+    if not mejor or mejor[0] > 45:
+        return None
+    return mejor[1], pts, zs
 
 
 def ancho_via(c, lazo, clase):
@@ -415,14 +490,14 @@ def _cosas(r, um):
     ep, co = r["epoca"], []
     CALLE, OBRA, N59, HOY = ep == "callecitas", ep == "obra", ep == "1959", ep == "hoy"
     P = lambda x, y: (x / um, y / um)
-    LEV, HT = 0.32, 4.2
+    LEV, HT = 0.55, 4.2
     gente = int(r["obreros"])
     if r["fabrica"] and (CALLE or OBRA):
         fx, fy, ang = r["nave"]
         ca, sa = math.cos(ang), math.sin(ang)
-        co.append(ME.cosas_pieza("nave industrial", *P(fx, fy), 56.4, 24.4, 11.0, ca, sa, contiene=["techo de dientes de sierra"]))
+        co.append(ME.cosas_pieza("nave industrial", *P(fx, fy), 56.5, 24.5, 13.15, ca, sa, contiene=["techo de dientes de sierra"]))
         chx, chy = fx + (-28 + 6) * ca - (12 + 5) * sa, fy + (-28 + 6) * sa + (12 + 5) * ca
-        co.append(ME.cosas_pieza("chimenea", *P(chx, chy), 6.0, 6.4, 24.8, ca, sa, animado=True))
+        co.append(ME.cosas_pieza("chimenea", *P(chx, chy), 6.0, 6.4, 26.8, ca, sa, animado=True))
         co.append(ME.cosas_pieza("cajas y tambos", *P(fx + 31 * ca + 5 * sa, fy + 31 * sa - 5 * ca), 1.6, 13.0, 2.0, ca, sa))
     if CALLE:
         for i, (x, y, a) in enumerate(r["casas"]):

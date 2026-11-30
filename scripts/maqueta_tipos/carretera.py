@@ -4,7 +4,10 @@ nombre del set (calles.json → arterias: «roosevelt», «bolivar»…).
 
 Publica sus CAMINOS (ctx.caminos, para que otras piezas los sigan): «<id>» (el eje) y «<id>.carril-k», k = 1…N: los
 carriles 1…N/2 van en el sentido del eje, a su derecha; los demás en sentido contrario, y sus puntos ya van en el sentido
-de la marcha. Resuelta: {eje: [[x, y], …], carriles, ancho_carril, mediana}."""
+de la marcha. Con `carril_exclusivo` publica también «<id>.exclusivo-1» (el exclusivo en el sentido del eje) y
+«<id>.exclusivo-2» (el del sentido contrario; con un carril k, solo -1): el camino del actor bus. Resuelta: {eje: [[x, y], …],
+carriles, ancho_carril, mediana, bordillo, flechas, flechas_m, flechas_cada_m, exclusivo: [k…], tono_exclusivo,
+libre: [[x, y, r], …]}."""
 import math
 
 from maqueta_tipos import _mundo as MU
@@ -38,7 +41,26 @@ def resolver(p, X, que):
             caminos["%s.carril-%d" % (p["id"], k)] = cadena(desplazar(eje, -(med / 2 + (k - 0.5) * w)))
         else:
             caminos["%s.carril-%d" % (p["id"], k)] = cadena(desplazar(eje, med / 2 + (k - n // 2 - 0.5) * w)[::-1])
-    return {"eje": eje, "carriles": n, "ancho_carril": w, "mediana": med, "largo_m": round(caminos[p["id"]][-1][2], 1), "_caminos": caminos}
+    exc = []
+    ce = p.get("carril_exclusivo")
+    if ce in ("izq", "der"):
+        exc = [1, n // 2 + 1] if ce == "izq" else [n // 2, n]
+    elif ce:
+        k = int(ce)
+        if not 1 <= k <= n:
+            raise X.m3.Falla("M3D2", "%s: carril_exclusivo %d no existe (la vía tiene %d carriles)" % (que, k, n))
+        exc = [k]
+    for i, k in enumerate(exc):
+        caminos["%s.exclusivo-%d" % (p["id"], i + 1)] = caminos["%s.carril-%d" % (p["id"], k)]
+    libre = []
+    for j, ref in enumerate(p.get("libre") or []):
+        l = X.lugar(ref, "%s → libre %d" % (que, j + 1))
+        libre.append([round(l["x"], 1), round(l["y"], 1), float(p.get("libre_m", 120))])
+    return {"eje": eje, "carriles": n, "ancho_carril": w, "mediana": med, "largo_m": round(caminos[p["id"]][-1][2], 1),
+            "bordillo": p.get("bordillo", True) is not False, "flechas": bool(p.get("flechas", False)),
+            "flechas_m": float(p.get("flechas_m", 6.0)), "flechas_cada_m": float(p.get("flechas_cada_m", 60.0)),
+            "exclusivo": exc, "tono_exclusivo": p.get("tono_exclusivo") or "secundario", "libre": libre,
+            "exclusivo_en_libre": bool(p.get("exclusivo_en_libre", False)), "_caminos": caminos}
 
 
 def tramos(pz):

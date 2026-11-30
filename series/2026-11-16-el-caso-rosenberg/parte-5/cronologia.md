@@ -1,0 +1,38 @@
+# Cronología verificada · el caso Rosenberg
+
+La línea de tiempo de lo que cuenta el video (2026-11-16).
+
+- **2009-04-14** · Khalil Musa y su hija Marjorie son asesinados a tiros en la capital. · confirmado · CICIG, Time
+- **2009-05** · Rosenberg graba un video, a inicios de mayo de 2009, en que advierte que, si lo ven, ya estará muerto por culpa del presidente Colom. · en disputa — La CICIG, en su presentación del 12 de enero de 2010, fija la grabación el 7 de mayo de 2009 a las 17:56; el comunicado de la CICIG sobre la sentencia dice miércoles 6 de mayo de 2009. TIME dice «la semana antes de su muerte». La voz no da el día: «unos días antes de morir». · CICIG
+- **2009-05-10** · El abogado Rodrigo Rosenberg fue asesinado a tiros el 10 de mayo de 2009, en la zona 14 de la capital, junto a la Avenida de las Américas, después de andar en bicicleta. · confirmado · CICIG (sentencia de apelaciones), Prensa Libre (hemeroteca), CBS News (AP)
+- **2009-05-12** · Tras conocerse el video hubo protestas en la capital: se pidió la renuncia de Colom frente a la Casa Presidencial, entre gritos de «asesino». · confirmado · Reuters (vía Stabroek News), Cooperativa (Chile), TIME (2009)
+- **2010** · En 2010 una jueza décima penal, Verónica Galicia, giró la orden de captura contra Barrientos, que estuvo prófugo 15 años. · una fuente (La Hora) · La Hora
+- **2010-01-12** · Tras ocho meses, la CICIG concluye que Rosenberg ordenó su propia muerte: el extorsionista era ficticio y el blanco era él. · confirmado · TIME, Revista DRCLAS (Harvard)
+- **2010-07-15** · El Tribunal Primero de Sentencia declara culpables a los nueve acusados del asesinato, con penas de ocho a 48 años; Lucas Santiago, quien disparó, recibe 38. · confirmado · Prensa Libre, CICIG
+- **2010-07-15** · El Tribunal Primero de Sentencia condenó a los autores materiales del asesinato de Rosenberg: 38 años a tres, 48 años a otro y 8 años a tres más por asociación ilícita. · confirmado · CICIG, Prensa Libre
+- **2010-07-15** · El Tribunal Primero de Sentencia declaró culpables a nueve acusados de ejecutar el asesinato, con condenas de entre ocho y 48 años de cárcel. · confirmado · Prensa Libre, CICIG (sentencia de apelaciones)
+- **2010-10** · La UEFAC acusó a los hermanos Francisco José Ramón y José Estuardo Valdés Paiz ante el Juzgado Décimo. · en disputa — Fecha de la acusación: la CICIG dice 5 de octubre de 2010; La Hora (2017) dice 10 de octubre de 2010. La voz dirá «en octubre de 2010» sin día. · CICIG, La Hora
+- **2010-10-05** · La fiscalía especial acusa a los hermanos Valdés Paiz ante el Juzgado Décimo; queda pendiente la audiencia de apertura a juicio. · una fuente (CICIG) · CICIG
+- **2010-10-29** · La Sala de Apelaciones confirma por unanimidad la condena; el tribunal acredita que los Valdés Paiz pactaron el pago por matar a un supuesto extorsionador. · una fuente (CICIG) · CICIG
+- **2010-10-29** · La Sala Primera de la Corte de Apelaciones del Ramo Penal declaró por unanimidad improcedentes los recursos y confirmó las condenas a los autores materiales. · una fuente (CICIG) · CICIG
+- **2013-07-16** · Luis Mario Paz Mejía, colaborador eficaz, se retractó en una audiencia en el IGSS y dijo que un fiscal lo obligó a declarar contra los Valdés Paiz; murió en enero de 2014. · una fuente (Prensa Libre) · Prensa Libre
+- **2013-07-16** · Luis Mario Paz Mejía: «en una hoja escrita a máquina me pusieron las cosas que yo tenía que decir en contra de ellos» · una fuente (Prensa Libre) · Prensa Libre
+- **2015** · La Corte de Constitucionalidad amparó a los Valdés Paiz y ordenó no usar en su juicio la declaración de un colaborador eficaz, un revés para la CICIG. · una fuente (Prensa Libre) · Prensa Libre
+- **2017-05-15** · El juez Mynor Moto clausura provisionalmente el proceso contra los hermanos Valdés Paiz. · confirmado · La Hora, Prensa Libre
+- **2017-05-15** · El juez Mynor Moto clausuró provisionalmente el proceso contra los Valdés Paiz por contradicciones entre los colaboradores eficaces y dio plazo al MP hasta el 14 de agosto. · una fuente (La Hora) · La Hora
+- **2017-08-28** · El juez Mynor Moto declara el cierre definitivo del proceso contra los hermanos Francisco y Estuardo Valdés Paiz; la Sala Cuarta de Apelaciones lo confirma. · confirmado · Prensa Libre, Emisoras Unidas
+- **2017-08-28** · Moto declaró el cierre definitivo del proceso contra los Valdés Paiz: dictó el sobreseimiento por falta de pruebas. · una fuente (Prensa Libre) · Prensa Libre
+- **2017-08-28** · 2017: el juez Mynor Moto cerró el proceso contra los hermanos Valdés Paiz, señalados como autores intelectuales; la Sala Cuarta lo confirmó en noviembre. · confirmado · Prensa Libre, Emisoras Unidas
+- **2017-11** · La Sala Cuarta de Apelaciones confirmó el cierre de la persecución penal contra los Valdés Paiz; el MP y la CICIG habían apelado. · confirmado · Prensa Libre, Emisoras Unidas
+- **2018** · Según Prensa Libre (2018), el gobierno de Colom salió indemne de la crisis y los tribunales apenas condenaron a los autores materiales del asesinato de Rosenberg. · una fuente (Prensa Libre) · Prensa Libre (Hemeroteca)
+- **2019-04-19** · Estuardo Valdés Paiz muere de cáncer de hígado, según sus abogados. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2019-04-19** · José Estuardo Valdés Paiz murió, aparentemente por un cáncer terminal. · confirmado · Prensa Libre, Emisoras Unidas
+- **2019-04-19** · 2019: murió José Estuardo Valdés Paiz, de cáncer, según sus abogados. · confirmado · Emisoras Unidas, Prensa Libre
+- **2022** · La PNC capturó a Nelson Wilfredo Santos Estrada, guardaespaldas de los hermanos Valdés Paiz, en Malacatán, San Marcos; la orden de captura pedida por la FECI databa de 2010. · confirmado · Prensa Libre, La Hora
+- **2022-03-29** · En su primera declaración ante el Juzgado Tercero Penal, Santos Estrada fue ligado a proceso por asesinato y enviado a prisión preventiva. · confirmado · Prensa Libre, La Hora
+- **2022-04** · La PNC capturó a Nelson Wilfredo Santos Estrada, exguardaespaldas de los Valdés Paiz, y fue ligado a proceso. · confirmado · La Hora, Prensa Libre
+- **2022-11-29** · Una jueza cierra el proceso por financiamiento electoral contra Sandra Torres (caso UNE, otro caso); nunca fue procesada por la muerte de Rosenberg. · confirmado · EFE (Swissinfo), Emisoras Unidas
+- **2025-10-18** · Marlon Orlando Barrientos, alias «el Soldado», fue detenido al llegar deportado de Estados Unidos, con orden de captura vigente por el caso Rosenberg. · confirmado · La Hora, Emisoras Unidas
+- **2025-10-30** · El Juzgado Tercero Penal ligó a proceso a Barrientos por asesinato y asociación ilícita y lo dejó en prisión preventiva. · confirmado · Emisoras Unidas, La Hora
+- **2025-10-30** · Según el MP, Barrientos sería quien condujo el vehículo en que se transportaron los asesinos del abogado Rosenberg. · confirmado · Emisoras Unidas, La Hora
+- **2026-04-27** · El Juzgado Tercero Penal condenó a Barrientos el 27 de abril de 2026 por su participación en el caso Rosenberg. · en disputa — La condena la dan dos grupos (Emisoras Unidas y TN23, 27 abr 2026) pero difieren en la pena y los delitos. Emisoras Unidas: «pena de más de 4 años de prisión», con «cargos de asesinato y asociación ilícita» atribuidos. TN23: «pena de cuatro años de prisión conmutables y una multa de Q5 mil» por asociación ilícita y encubrimiento propio, delitos de los que «se declaró culpable». Ninguna dice «procedimiento abreviado» ni si la sentencia está firme; no hay comunicado del MP ni del OJ. La voz atribuye y dice solo «cuatro años, según TN23» o evita la cifra; no afirma condena por asesinato. · Emisoras Unidas, TN23

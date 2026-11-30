@@ -80,7 +80,7 @@
   "cuerpo": {
    "tipo": "bool",
    "requerido": false,
-   "descripcion": "true: el evento dibuja lo viejo (callecitas, casas genéricas, la fábrica de tejidos genérica, potrero) y lo nuevo (tres puentes); false: solo la obra. Sin él: false si la pieza declara `epocas`, true si no"
+   "descripcion": "true: el evento dibuja lo viejo (callecitas, casas genéricas, la fábrica de tejidos genérica, potrero) y lo nuevo (tres puentes); false: solo la obra. Sin él: false si la pieza declara `epocas`, true si no. Si la pieza ya dibuja su nave (trebol con `fabrica` en callecitas u obra), el evento no dibuja otra fábrica (una fábrica, un papel: C3D18) y la de la pieza se hunde con `ultimo`"
   },
   "autos": {
    "tipo": "entero",
@@ -159,13 +159,13 @@
   "casas genéricas de una y dos plantas con zócalo, puerta, ventanas con marco y techo de lámina a un agua o losa con pretil",
   "fábrica de tejidos genérica: nave con ventanales corridos, pilastras, portón y techo de dientes de sierra con vidrio; chimenea de ladrillo por anillos que humea",
   "árboles de patio y de la orilla del potrero",
-  "terreno de obra que se abre y ondula, con zanjas (fondo oscuro, paredes y bordos de tierra sacada) donde van las pilas y montones de tierra de dos o tres lomos; montículos que se empujan, volteos genéricos y obreros genéricos",
+  "terreno de obra a ras del suelo del set (sigue su relieve, sin meseta ni borde) que se abre desde el centro, una capa plana con la orilla fundida en el suelo del mundo, con zanjas de bordos bajos donde van las pilas y montones de tierra chicos y bajos repartidos (ninguno sobre el nudo); montículos chicos que se empujan, volteos genéricos y obreros genéricos",
   "pilas de dos columnas con zapata y viga cabezal",
   "tres puentes con tableros de asfalto, rayas, pretiles de concreto, goterón, vigas, estribo y rampas macizas, postes de luz con brazo",
-  "calzadas a nivel que llegan al cruce por debajo de los puentes y la plancha del cruce; jardines donde quedó tierra",
+  "calzadas a nivel que llegan al cruce por debajo de los puentes; en el centro, el cruce de esas calzadas bajo los tableros (sin disco ni anillo: no es una rotonda); jardín llano donde quedó tierra",
   "carros genéricos que suben por las rampas y cruzan los puentes; de noche, faros, ventanas y postes encendidos"
  ],
- "animado": "cada parte de lo viejo se hunde en su turno con polvo (con `hundir_desde_s`, no antes de ese segundo, y lo de `ultimo` al final); mientras tanto los volteos llegan desde afuera; la tierra se abre con sus zanjas y montones; los montículos crecen, se arrastran y se aplanan; volteos y obreros trabajan; las pilas suben y los tableros se tienden tramo a tramo desde el centro de cada puente con un rebote corto; se asfaltan las calzadas, zanjas y montones se aplanan, la tierra se vuelve jardín y entran los carros, que siguen andando (todo función de t)",
+ "animado": "cada parte de lo viejo se hunde en su turno con polvo (con `hundir_desde_s`, no antes de ese segundo, y lo de `ultimo` al final); mientras tanto los volteos llegan desde afuera; la tierra se abre con sus zanjas y montones; los montículos crecen, se arrastran y se aplanan; volteos y obreros trabajan; las pilas suben y los tableros se tienden tramo a tramo desde el centro de cada puente con un rebote corto; se asfaltan las calzadas, zanjas y montones se hunden bajo la tierra, la tierra se vuelve jardín y entran los carros, que siguen andando (todo función de t)",
  "gente": "paseantes en las callecitas antes de la obra y obreros genéricos durante (muñecos sin rostro)",
  "distancia_m": [
   200,

@@ -60,3 +60,30 @@ def origen(e, G):
     if not cs:
         return None
     return sum(c[0] for c in cs) / len(cs), sum(c[1] for c in cs) / len(cs)
+
+
+def textos(e):
+    """m354: lo que el contador pone en la capa 2D (el rótulo y el último año); nada si no lleva contador."""
+    if e.get("contador") is False:
+        return []
+    return [x for x in (e.get("rotulo"), str(e.get("a", ""))) if x]
+
+
+def tarjeta(e):
+    """m354: los eventos de una misma pieza comparten UN contador (correranios.js): una sola tarjeta para M3D4."""
+    return e["pieza"]
+
+
+def caja(e, Z):
+    """m354: la tarjeta del contador en px (x0, y0, x1, y1), con las medidas de correranios.js: letra = 0.62 × cifra_px,
+    padding 14/22/12, alineada a la derecha en Z["der"]; arriba (bajo el titular) o abajo (sobre la banda). M3D4 la cuenta
+    como una tarjeta: no pisa las marcas."""
+    if e.get("contador") is False:
+        return None
+    fs = round(Z.get("cifra_px", 150) * 0.62)
+    rot = e.get("rotulo") or ""
+    ancho = max(0.58 * fs * len(str(e.get("a", "2000"))), 15.0 * len(rot)) + 44   # el rótulo: capa.css .anot-reloj small (20 px mono, .12em)
+    alto = fs * 1.0 + 26 + (28 if rot else 0)   # medido en el video de la biosfera (9:16: 494–666 px)
+    der = Z.get("der", 876)
+    y0 = (Z.get("fin_marcas", 1282) - alto - 10) if e.get("pos") == "abajo" else Z.get("tit_y", 256) + Z.get("tit_px", 84) * 2 + 70
+    return der - ancho, y0, der, y0 + alto

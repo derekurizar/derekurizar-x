@@ -75,7 +75,8 @@
   "pais"
  ],
  "motores": [
-  "three"
+  "three",
+  "blender"
  ],
  "ejemplo": {
   "id": "volcanes",

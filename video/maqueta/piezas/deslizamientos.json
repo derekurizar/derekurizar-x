@@ -1,0 +1,183 @@
+{
+ "tipo": "deslizamientos",
+ "clase": "pieza",
+ "cuando": "laderas que ceden: cicatrices claras de suelo desnudo, cuesta abajo, en oleadas sobre laderas empinadas junto a ríos con nombre; cantidad ilustrativa",
+ "parametros": {
+  "area": {
+   "tipo": "puntos",
+   "requerido": true,
+   "min": 3,
+   "descripcion": "el polígono donde pueden caer [[lon, lat], …] (≥ 3 puntos); geodato genérico de la zona, no un inventario de deslizamientos"
+  },
+  "rios": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "ríos del set por id o nombre (\"motagua\", \"Río Polochic\"; design/sets3d/<set>/rios.json): las cicatrices caen a menos de `cerca_km` de ellos, más juntas cerca del cauce; publica «<id>.rio-<rio>». No dibuja el río: suma una pieza `rios`"
+  },
+  "pendiente_min": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 20,
+   "descripcion": "grados de ladera desde los que cae una cicatriz, medidos sobre el relieve del set (celdas de ≈ 0.7 km: la ladera se ve más suave que en el terreno; 10–15 en sierras del set). Si muy pocos lugares la pasan, toma los más empinados del área (aviso)"
+  },
+  "densidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuántas cicatrices (0 ≈ 24, 1 ≈ 324, limitado por el espacio del área); ILUSTRATIVO: no es el número de deslizamientos"
+  },
+  "largo_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    6
+   ],
+   "defecto": 2.2,
+   "descripcion": "largo medio de una cicatriz (cada una varía ±40 %); exagerado a propósito para que se lea a escala de país"
+  },
+  "cerca_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    40
+   ],
+   "defecto": 10,
+   "descripcion": "a cuántos km de los `rios` pueden caer (sin `rios`, en toda el área)"
+  },
+  "oleadas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "en cuántas tandas aparecen dentro de `aparecer_s`"
+  },
+  "aparecer_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0.6,
+   "descripcion": "segundo en que se abre la primera cicatriz (hazlo coincidir con «cedieron» en la voz); antes no se ve ninguna"
+  },
+  "aparecer_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    20
+   ],
+   "defecto": 4,
+   "descripcion": "cuánto duran las oleadas: al terminar, todas quedan quietas"
+  },
+  "tono": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "tierra"
+   ],
+   "defecto": "tierra",
+   "descripcion": "tierra: suelo desnudo claro (con corona oscura y pie pardo); acento: las cicatrices en el acento de la paleta (cuando son la protagonista)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de dónde caen, su largo, su ancho y su oleada"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "deslizamientos",
+  "tipo": "deslizamientos",
+  "area": [
+   [
+    -90.15,
+    15.02
+   ],
+   [
+    -89.75,
+    14.93
+   ],
+   [
+    -89.3,
+    15.0
+   ],
+   [
+    -89.05,
+    15.12
+   ],
+   [
+    -89.1,
+    15.42
+   ],
+   [
+    -89.6,
+    15.43
+   ],
+   [
+    -90.05,
+    15.32
+   ]
+  ],
+  "rios": [
+   "motagua",
+   "polochic"
+  ],
+  "pendiente_min": 20,
+  "densidad": 0.6,
+  "aparecer_desde": 0.6,
+  "aparecer_s": 4,
+  "tono": "tierra",
+  "semilla": 3
+ },
+ "nivel": "fondo",
+ "contiene": [
+  "cicatrices de suelo desnudo claro, alargadas cuesta abajo siguiendo la ladera real del set",
+  "corona oscura arriba (el escarpe) y labios oscuros a los lados",
+  "pie en abanico, más pardo, donde se junta el material",
+  "surcos cuesta abajo dentro de cada cicatriz",
+  "frente claro de polvo mientras cada una se abre",
+  "solo en laderas empinadas del área y cerca de los ríos nombrados"
+ ],
+ "animado": "las cicatrices aparecen en `oleadas` entre aparecer_desde y aparecer_desde + aparecer_s: cada una se abre de la corona al pie con un frente claro y queda quieta; «resaltar» por su id las aviva",
+ "gente": false,
+ "distancia_m": [
+  30000,
+  200000
+ ],
+ "caja_m": [
+  60000,
+  50000,
+  3000
+ ],
+ "publica": [
+  "centro",
+  "rio-<id>"
+ ]
+}

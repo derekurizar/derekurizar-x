@@ -746,14 +746,14 @@
       "arco": "origen y expansión de una marca: de la panadería de barrio a la tienda en otro país",
       "paleta": "maiz",
       "musica": "cacao-2",
-      "duracion_s": 164.0,
-      "creditos_voz": 2432,
+      "duracion_s": 156.4,
+      "creditos_voz": 2981,
       "estado": "listo",
       "frases": {
         "promesa": "Su pan iba a cruzar dos fronteras",
         "promesa_forma": "presagio",
-        "bisagra": "La primera de sus dos fronteras fue El Salvador; cuándo la cruzó, nadie lo publicó.",
-        "bisagra_forma": "secreto",
+        "bisagra": "¿Cuál sería la primera de sus dos fronteras?",
+        "bisagra_forma": "pregunta",
         "gancho": "En El Salvador hay quien cree que San Martín nació allá.",
         "aperturas": [
           "Quince años después, en",
@@ -768,7 +768,7 @@
           "La segunda abrió en",
           "Con ella, según la",
           "Viviana Luna de Arévalo,",
-          "Pero quién abrió aquella",
+          "Pero la tienda nueva",
           "Empezó como una panadería"
         ],
         "segun": 1,
@@ -798,8 +798,8 @@
       "arco": "origen y ascenso de una marca, con la etiqueta como hilo",
       "paleta": "jade",
       "musica": "cacao-2",
-      "duracion_s": 145.8,
-      "creditos_voz": 2130.79,
+      "duracion_s": 141.7,
+      "creditos_voz": 2371.79,
       "estado": "listo",
       "frases": {
         "promesa": "Es un aguardiente de Xela, pero hoy su planta está en otro municipio.",
@@ -819,7 +819,7 @@
           "Pero la casa no",
           "El presidente de Industrias",
           "Tres años después, en",
-          "Y aquel nombre sin",
+          "Y en la gala,",
           "Empezó con una licencia"
         ],
         "segun": 1,
@@ -851,8 +851,8 @@
       "arco": "origen y reinvención familiar: del garaje y la tijera al estilo de vida",
       "paleta": "cacao",
       "musica": "cacao-1",
-      "duracion_s": 147.5,
-      "creditos_voz": 2199,
+      "duracion_s": 144.5,
+      "creditos_voz": 2354.98,
       "estado": "listo",
       "frases": {
         "promesa": "¿Dónde se cortan hoy los trajes que empezaron en un garaje?",
@@ -862,7 +862,7 @@
         "gancho": "El sastre Saúl Méndez dejó Patulul a los trece años.",
         "aperturas": [
           "Antes, cuenta su hijo",
-          "Don Saúl murió en",
+          "Don Saúl murió. Entonces,",
           "El menor, Emilio, tomó",
           "Emilio dice que volvió",
           "Pero Emilio no quería",
@@ -872,7 +872,7 @@
           "Los trajes, en cambio,",
           "Emilio no se queda",
           "Diez años después, la",
-          "Setenta años con su",
+          "Setenta años después de",
           "Todo empezó con casimir"
         ],
         "segun": 0,
@@ -954,8 +954,8 @@
       "arco": "ascenso: de banco de un gremio a banco de todo el país",
       "paleta": "cielo",
       "musica": "cielo-1",
-      "duracion_s": 161.5,
-      "creditos_voz": 2443,
+      "duracion_s": 153.9,
+      "creditos_voz": 2726,
       "estado": "listo",
       "frases": {
         "promesa": "Nació para las fábricas, pero un día compraría bancos fuera del país.",
@@ -975,10 +975,10 @@
           "Un año después, en",
           "Un ejecutivo del BI",
           "Para dos mil veinticuatro",
-          "Pero ninguna fuente dice",
-          "Falta esa cifra, pero"
+          "Ya en dos mil",
+          "Nació para las fábricas,"
         ],
-        "segun": 0,
+        "segun": 1,
         "aperturas_atribuidas": 0,
         "pregunta": "Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
         "cierre": "Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
@@ -1007,8 +1007,8 @@
       "arco": "origen y permanencia: una ruta que cambia de dueño (del tren a la carretera) y la empresa que se queda con ella",
       "paleta": "atitlan",
       "musica": "atitlan-1",
-      "duracion_s": 164.4,
-      "creditos_voz": 2408,
+      "duracion_s": 165.2,
+      "creditos_voz": 2519,
       "estado": "listo",
       "frases": {
         "promesa": "Rumbo al mar, el bus y el tren se jugaban los mismos pasajeros.",
@@ -1029,7 +1029,7 @@
           "El tren, en cambio,",
           "Seis años después, en",
           "Dieciocho años después, en",
-          "Aun así, ninguna fuente",
+          "Y en la Semana",
           "Nació con dos buses"
         ],
         "segun": 1,

@@ -33,8 +33,8 @@ entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
 
 | # | Paso | Comando |
 |---|---|---|
-| 1 | Preparar (con `--desde` reutiliza las cifras verificadas de una pieza ya investigada) | `video3d.py preparar <slug> --tema "…" --musica-tema <tema>` |
-| 2 | Investigar y verificar lo que falte, incluidos los geodatos (qué se dibuja y de dónde sale); `historia.py digesto` y `hechos --check` sirven en un TRABAJO 3D (sin fotos) | agentes de /historia; `video3d.py datos --sumar` (también los años de las fechas: `anio-AAAA`) |
+| 1 | Preparar (con `--desde` reutiliza las cifras verificadas de una pieza ya investigada); la paleta (`--paleta`, por el tinte del tema, H8p) o `--musica-tema` (que trae la suya) es obligatoria y se valida antes de crear nada | `video3d.py preparar <slug> --tema "…" --musica-tema <tema>` |
+| 2 | Investigar y verificar lo que falte, incluidos los geodatos (qué se dibuja y de dónde sale); `historia.py digesto` y `hechos --check` sirven en un TRABAJO 3D (sin fotos). Brief: «El brief de la investigación», abajo | agentes de /historia; `video3d.py datos --sumar` (también los años de las fechas: `anio-AAAA`) |
 | 3 | Dirección visual por frase (idea visual, criterio, escala, estilo, mundo, el verbo del catálogo por oración); lo que falta, al constructor | Workflow `video3d`: `video3d-director` → `maqueta-constructor` |
 | 3b | **Referencia visual:** un verificador por mundo de cerca (cómo se ve el lugar, qué pasa ahí, con qué; lo que no se puede afirmar) → `verificacion_visual_<mundo>.json` | Workflow `video3d`: `historia-verificador` (≤ 3 a la vez) |
 | 4 | Ganchos: 5 candidatos con su cuadro renderizado; el crítico recomienda y **el usuario elige** (y el estilo, si la confianza es baja) | Workflow: `ganchos --check --cuadros` → para con `elegir_gancho` |
@@ -44,10 +44,58 @@ entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
 | 7b | **Revisión de escenas:** una hoja por mundo y su medida; el crítico puntúa detalle, vida, realismo y claridad; ≤ 2 vuelve al director o al constructor. Las mejoras probadas se aplican solas | `maqueta3d.py escena --hoja` · Workflow |
 | — | **Retoque visual** (la voz ya existe): cambia solo lo que se ve; lo que el crítico ve se corrige en la misma corrida (una pasada del director; `correcciones` suma lo que se vio en las hojas) y, si algo cambió, el crítico vuelve a mirar solo esos mundos (`segunda_lectura`: los puntajes del retorno son los de después de corregir). Con 5 o más mundos de cerca en `mundos`, el director trabaja de 3 en 3 | Workflow con `desde: "retoque_visual"` + `notas` [+ `mundos`, `correcciones`] |
 | 8 | Voz (ElevenLabs, El Faraon 4) y escucha independiente (V11) | `voz` → MCP → `descargar --estado` (o `--nodos` si el estado llegó en el chat) → `escuchar` |
-| 9 | Tiempos reales (si un gate M3D falla, se ajusta lo que se ve con `aplicar`, nunca a mano) | `tiempos` · `aplicar` |
+| 9 | Tiempos reales (si un gate M3D falla, se ajusta lo que se ve con `aplicar`, nunca a mano; ver «`aplicar`», abajo) | `tiempos` · `aplicar` |
 | 10 | Render en 9:16 y 4:5 | `render` |
 | 11 | Montaje: voz, música del tema con ducking, efectos, −14 LUFS; `.srt` y portada | `montar` |
 | 12 | Entrega en `videos3d/<fecha>-<slug>/` y registro (M21) | `entregar` → `memoria.py --video3d <entrega>` |
+
+### El brief de la investigación (paso 2)
+
+Los agentes de /historia esperan un `encuadre.json`; en /video-3d no lo hay, así que su directiva lo dice todo (m249):
+
+- **Investigador** (`historia-investigador`, uno por eje): «TRABAJO = sesiones/video3d-<slug>, eje `<eje>`. No hay
+  encuadre.json: no corras historia.py digesto. Sin fotos. Escribe `hallazgos_<eje>.json` con ids `<eje>-hNN` (hechos) y
+  `<eje>-cNN` (cifras), cita literal guardada con `historia.py leer`.»
+- **Verificador** (`historia-verificador`): «… escribe `verificacion_<eje>.json` con los MISMOS ids `<eje>-hNN` y
+  `<eje>-cNN` (no inventes otros: H1 falla), cada uno con `estado` (confirmado, una_fuente, en_disputa, no_confirmado),
+  `fuentes[{url, medio, archivo, cita, fecha}]`, `valor` y `unidad` en las cifras. **Cada número que la voz pueda decir
+  va en su propia cifra**, aunque salga de la misma cita: el numerador, el denominador y el porcentaje («68 de 70 peces»
+  y «97.14 %» son tres cifras) (m327). Una cifra derivada lleva `calculo`.»
+- **Sumar:** `video3d.py datos <TRABAJO> --sumar verificacion_<eje>.json` lee ese archivo tal cual (m325): `confirmado`
+  y `una_fuente` entran como `verificada` (`una_fuente: true` la segunda), con `valor_final = valor` y la url, la cita y
+  el archivo de la primera fuente que cuente (las marcadas «NO CUENTA» se ignoran; `texto` hace de `concepto` si falta);
+  `en_disputa` y `no_confirmado` quedan fuera con un aviso. Suma también el año de cada hecho fechado (`anio-AAAA`).
+
+### Escenarios hipotéticos («¿Qué pasaría si…?», 2026-11-18)
+
+Un escenario que no ha ocurrido tiene sus propios agentes, para no mezclarse con las reglas de /historia (donde todo
+pasó): `hipotesis-investigador` ⇢ `hipotesis-verificador` (`referencias/roles/hipotesis-*.md`). Cada hecho lleva
+`escenario.papel`: `calculado` (norma, plan o estudio oficial que ya lo proyecta), `dependencia` (qué depende de qué en
+Guatemala), `precedente` (lo más cerca que llegó el país, como prueba a mitad del video), `referencia` (el mismo
+escenario en otro país, con su `pais`, nunca trasladado) y `proyeccion` (lo que dice un experto, atribuido). El
+director lee su modo `referencias/roles/video3d-director/hipotesis.md`: el gancho va en condicional y sin la fecha de
+un precedente. Los archivos son los mismos (`hallazgos_<eje>.json`, `verificacion_<eje>.json`, `datos --sumar`).
+
+### Modos pueblo y relieve: las sagas (`/pueblo-100`, `/relieve`; usuario, 2026-11-19)
+
+Dos sagas que se explotan sin pista: el comando busca el tema (un `ideas-explorador`), lo verifica y produce. **El tema
+no elige la escena: la elige la FORMA del dato verificado** (`scripts/video3d_modos.py`, que llaman `preparar --modo`,
+`video3d.py forma` y `guion --check`). Las cifras traen `serie` y `clave` (y `orden`, `flujo` o `dentro_de` cuando
+aplica); `forma` escribe `<TRABAJO>/forma.json` con las escenas posibles y los números exactos que el guion usa.
+
+| Modo | Mundo y piezas | Escenas (la forma del dato) | Gates |
+|---|---|---|---|
+| `pueblo` | `esquema` (receta plaza) con la pieza `pueblo` (100 personas; 1,000 si el dato es < 1 %; `objeto: casa` si es de hogares) y el evento `gente` | P1 un porcentaje · P2 partes que suman 100 (resto mayor: 100 exacto) · P3 dos grupos (dos pueblos) · P4 etapas (el embudo) · P5 hogares o de cada 1,000 · P6 un dato dentro de otro · P7 flujos de un año · P8 edades (pirámide) · P9 deciles (la fila del dinero) · P10 «tú» | PB1 hay pueblo · PB2 1,000 solo si hace falta · PB3 cada número sale de una cifra · PB4 montones de los deciles |
+| `relieve` | `pais` (set guatemala, exageración 2–3) con la pieza `mapadato` (los 22 departamentos, o los municipios de UN departamento, pintados sobre el relieve) y el evento `mapear` | R1 gradiente · R2 peor que el país · R3 uno por uno · R4 el peor se levanta (gancho) · R5 mejoró o empeoró (dos años) · R6 un departamento por dentro (municipios) | RL1 hay mapa, por municipio con departamento · RL2 valores verificados y crudos · RL3 `antes` de otra serie · RL4 cada nombre pegado a su unidad |
+
+- **Relieve sin barras** (usuario, 2026-11-19): el mapa visto desde arriba, cada unidad con su forma y su borde; el que
+  tiene el problema se levanta como bloque (paredes y sombra) y lleva su nombre (anotación `etiqueta` en el lugar que
+  publica la pieza, `mapa.gt16`). **Nunca los 340 municipios a la vez:** por municipio se entra a un departamento.
+- Los límites salen de la capa `divisiones` del set (geoBoundaries, CC BY 3.0 IGO; 22 departamentos y 340 municipios,
+  `build_set3d.py guatemala --capa divisiones`); el pie nombra «geoBoundaries». Ids: `video3d_modos.py ids`.
+- El director lee su modo (`referencias/roles/video3d-director/pueblo.md` o `relieve.md`); el kicker lleva el número de
+  episodio de la saga (el digesto lo cuenta de `memoria/videos3d.json → modo`). Pruebas sin render:
+  `python3 scripts/pruebas/video3d_modos.py`. Lienzo de diseño aprobado: https://claude.ai/artifact/K1aJzJBTXkGSRD11enkauK.
 
 ## La orquestación (Workflow `video3d`, 2026-11-15)
 
@@ -56,13 +104,25 @@ Desde el 2026-11-15 la dirección, los ganchos, el guion y el `maqueta.json` no 
 | Fase | Quién | Qué deja |
 |---|---|---|
 | Dirección | `video3d-director` (opus; `referencias/roles/video3d-director.md`) | `direccion.json`: idea visual, criterio (`lugar` o `mecanismo`), escala (`pais`, `ciudad`, `esquema`), estilo con `razon` y `confianza`, mundo, borrador y **la dirección por frase**: para cada oración, el verbo visual del catálogo que la cuenta; `briefs[]` con lo que falta |
-| Constructor | `maqueta-constructor` (opus; `referencias/roles/maqueta-constructor.md`), uno por brief, ≤ 3 a la vez | un módulo nuevo del vocabulario (`video/maqueta/<clase>/<tipo>.js` + ficha), probado con `scripts/maqueta_modulo.py check` (lint, pureza, hojas) y registrado; o «ya existía» |
+| Constructor | `maqueta-constructor` (opus; `referencias/roles/maqueta-constructor.md`), uno por brief, ≤ 3 a la vez | un módulo nuevo del vocabulario (`video/maqueta/<clase>/<tipo>.js` + ficha), probado con `scripts/maqueta_modulo.py check` (lint, pureza, hojas de día y de noche con la cámara que encuadra el ejemplo a su `distancia_m`; `--estilo`, `--hora`, `--mira lon,lat`; `necesita` en la ficha suma piezas al ejemplo; borra de `sesiones/_modulos/<tipo>/` solo lo suyo) y registrado (`registrar` reusa el check que pasó con los mismos archivos); o «ya existía» |
 | — | el usuario | el estilo, si la confianza es baja (`elegir_estilo`, cuadros en `estilos/<id>/`) |
 | Ganchos | el director (el único que tiene el estilo, el mundo y el catálogo: más simple que darle a `video-gancho` un modo 3D) | `ganchos.json` + hojas (`ganchos --check --cuadros`) |
 | Selección | `video-critico` (selección del gancho 3D) | `seleccion.json`; luego **el usuario elige** (`elegir_gancho`) |
 | Guion | el director | narración, `direccion.json` final, `guion.json`, `guion --check` en 0, `storyboard`; un brief nuevo va al constructor UNA vez |
 | Crítica | `video-critico` en «Modo 3D» (≤ 2 pasadas; el director corrige) | `critica.json` |
 | Cierres | el director | `cierres.json` (5, cada uno probado en una copia con `guion --check`); **el usuario elige** (`elegir_cierre`) |
+
+Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
+
+- `elegir_estilo`: `args.estilo` = el id elegido, o `{mundo: estilo}` cuando va uno por mundo (la `propuesta_por_mundo`
+  que devuelve la parada, tal cual); el director lo copia a `mundos.<id>.estilo` (m349).
+- `faltan_datos`: la sesión suma lo verificado con `datos --sumar` y reanuda con `args.datos`.
+- `construir` (m369): el guion solo falla por gates M3D que arregla una pieza (trae `briefs`); el constructor no los
+  resolvió en la corrida. Se construye (o se ajusta la pieza) y se reanuda con `args.pistas` = lo que se hizo o se midió;
+  `args.pistas` llega también al MODO GUION en cualquier reanudación.
+- `corregir` tras la crítica (m363): el usuario revisa `faltas_pendientes`; si las aprueba, `args.correcciones_aprobadas`
+  (`true`, o el texto de lo que aprobó) hace que el director las aplique en una pasada y el Workflow sigue a las mejoras
+  probadas y a los 5 cierres, sin otra crítica.
 
 El vocabulario (qué se puede dibujar) **no se lista en ningún workflow ni guía**: todos leen el catálogo
 (`maqueta3d.py catalogo --para sesion|realizador|critico [--escala E]`), que escribe solo `maqueta3d.py catalogo
@@ -74,6 +134,9 @@ El vocabulario (qué se puede dibujar) **no se lista en ningún workflow ni guí
   caracteres en la primera línea y `#Shorts`), con las cifras en dígitos y sin anunciar el video. Sin él, `guion
   --check` falla y `entregar` no entrega. Las reglas son las de `video.py` (están escritas dentro de su `cmd_guion`;
   `video3d.revisar_caption` las repite con las mismas constantes).
+- **Palabra clave obligatoria (V19, m218, desde el 2026-11-18).** `guion.palabra_clave` (1–3 palabras que la gente
+  busca) y `caption.tiktok` la trae en sus primeros 100 caracteres (`video.revisar_clave_obligatoria`); un TRABAJO
+  anterior solo avisa.
 - **Portada.** `montar` (con el 9:16) deja `salida/portada.png`: el cuadro cero del video sin subtítulos, dibujado por
   `maqueta3d.py cuadro` (`video3d.py portada <TRABAJO>` la rehace sola). Es el archivo que `caption.md` pide como
   miniatura; `entregar` falla si falta.
@@ -99,20 +162,47 @@ Antes de escribir una palabra, una oración: **qué imagen es el video**. De ah�
 que va en acento (`protagonista`) y el cierre. Ejemplo: «La falla es lo único encendido: una grieta naranja que
 cruza el país a oscuras». Si la idea visual no se puede decir en una oración, el video todavía no existe.
 
-## El estilo (uno por video)
+## El estilo (uno global y uno por mundo)
 
-| Estilo | Motor | Cuándo |
-|---|---|---|
-| `noche` | three.js | De noche, o temas oscuros (desastre, crimen, cortes de luz); una sola cosa encendida. Es el más cercano a la marca |
-| `color` | three.js | Lugares de día que se reconocen por sus colores (Antigua, un mercado, una fiesta) |
-| `plano` | three.js | Infraestructura y mecanismos: redes, tuberías, cómo funciona algo |
-| `contorno` | three.js | Historias con personajes y tono de ilustración |
-| `voxel` | three.js | Tono ligero; pierde el detalle de los monumentos |
-| `arquitecto` | Blender | Explicar un espacio: todo blanco y solo el protagonista en color |
-| `diorama` | Blender | Un solo lugar aislado (un volcán, un lago); no sirve para vuelos largos |
-| `papel` | Blender | Historia y efemérides, tono de libro ilustrado |
+El estilo **no rota ni se sortea**: lo decide la idea visual de cada mundo, con lo que cada estilo sabe dibujar. La
+tabla viva es `design/sets3d/estilos.json` (`cuando`) y `video3d.py estilo <TRABAJO>` la imprime con lo que dibuja cada
+uno y cuánto se ha usado.
 
-`estilo` lleva `id`, `razon` (por qué ese y no otro, atado a la idea visual) y `confianza` (`alta` o `baja`).
+| Estilo | Motor | Dibuja | Cuándo |
+|---|---|---|---|
+| `noche` | three.js | todo | Lo que pasa de noche o lo que se enciende; una sola cosa en el acento sobre el país a oscuras |
+| `color` | three.js | todo | El mapa de día: geografía, recorridos, dónde queda cada cosa |
+| `dia` | three.js | todo | Una escena de cerca a la luz del día, con sol y sombra |
+| `plano` | three.js | todo | Infraestructura, límites y el corte de un mecanismo; de lejos, sin curvas |
+| `contorno` | three.js | todo | Un tiempo que ya no existe, personajes, un mapa que se lee como lámina |
+| `voxel` | three.js | todo | Lo que se cuenta o se apila; no para lugares chicos que se reconocen por su silueta |
+| `arquitecto` | Blender | solo `pais` | La forma del territorio en blanco y una sola línea en color |
+| `diorama` | Blender | solo `pais` | Un lugar concreto en miniatura (un volcán, un lago); no para vuelos largos |
+| `papel` | Blender | solo `pais` | El mapa de época de una historia o una efeméride |
+
+`estilo` lleva `id`, `razon` (por qué ese y **por qué no el segundo mejor**, atado a la idea visual), `confianza`
+(`alta` o `baja`) y `candidatos`.
+
+**Por qué casi todo salía en `noche`, `color` y `dia`** (revisión del 2026-11-27, 22 videos y 71 mundos):
+
+1. **Los tres estilos de Blender solo dibujan el mundo `pais` y 13 de las 166 entradas del catálogo** (ruta, línea,
+   frontera, falla, luces y sus eventos; ni anotaciones, ni objetos, ni `ciudad`, ni `esquema`). La regla decía «Blender
+   solo si TODO el video lo dibuja Blender», y todos los videos llevan escenas de cerca: quedaban fuera antes de pensar.
+   **Ahora se decide por mundo**: un mundo `pais` que solo usa esas piezas puede ir en `papel`, `diorama` o
+   `arquitecto` y las escenas de cerca en three.js (cada tramo se graba con su motor; aún sin un video entregado así:
+   el primero es el piloto). Lo que le falte a Blender se pide en un brief. **Desde el 2026-11-28 Blender también
+   dibuja la geografía del set (`rios`, `lagos`, `carreteras`, `volcanes`) y las cuatro anotaciones (`pulso`, `medida`,
+   `etiqueta`, `reloj`) sobre lugares fijos**: 22 entradas. Siguen siendo solo de three.js los objetos, lo que se mueve
+   y las piezas y eventos hechos a medida (con ellos, ese mundo va en three.js).
+2. **Las escenas de cerca iban a `dia` por regla** («usa `dia` si hace sentido»): 38 de 71 mundos. `contorno`, `voxel` y
+   `plano` también dibujan de cerca y ahora la guía lo dice.
+3. **El «cuándo» de `voxel` y `contorno` pedía «humor», «tono de juego» y «públicos jóvenes»**, que ningún tema del
+   canal tiene; ahora describen qué imagen cuentan. Y esta tabla decía que `noche` es «el más cercano a la marca».
+4. **`plano` cuesta una pregunta más** (las capas) y sus curvas ensucian de lejos: fue candidato en 5 videos y ganó 1.
+5. **La confianza salía «alta» en 20 de 22**: el usuario casi nunca vio el mismo cuadro en dos estilos. Ahora, si el
+   estilo global elegido es el de ≥ 3 de los últimos 6 videos (sin sagas ni partes 2…M de una serie), `video3d.py
+   estilo <TRABAJO> --check` y `guion --check` (C3D1) piden confianza «baja», el mejor candidato distinto y el mismo
+   cuadro en los dos: **el usuario elige**. No prohíbe repetir; impide repetir por costumbre.
 
 **Con `plano`, se pregunta por las capas** (usuario, 2026-11-15): junto con el estilo, muestra el mismo cuadro con todas
 las capas y en versión limpia (`mundo.capas`: sin `curvas` de nivel ni `batimetria`; la `reticula` de paralelos y
@@ -187,7 +277,38 @@ Familias de gancho 3D (los 5 candidatos son de familias distintas):
   clave con `al: "fin"` hace que el vuelo dure toda la escena.
 - **Marcas y cifras:** viven hasta el final de su escena, o `hasta: N` (el final de la escena N), `hasta_dice` o
   `dura` (segundos). Las cifras llevan `cifra` (el id verificado), `rotulo` y, si salen de una sola fuente, `fuente`.
-- **Eventos:** `dur` en segundos o `hasta_dice`; `sfx` es un id de `design/sfx/catalogo.json`.
+- **Eventos:** `dur` en segundos o `hasta_dice`; `sfx` es un id de `design/sfx/catalogo.json`. Un `correranios` con
+  contador lee cada año en pantalla: `cifra_por_anio` (el prefijo, «anio-») y la cifra verificada de cada año de `de` a
+  `a` (C3D5, m355).
+- **Lugares que publica una pieza:** una marca o la cámara pueden usar `<id de la pieza>.<lugar>` (`orilla-hoy.tular`):
+  C3D3 lo acepta si la pieza es del mundo y M3D2 confirma que la pieza lo publica (m341).
+- **Portada** (`portada_t`, opcional, m336): la portada es el cuadro cero; si el evento del gancho crece (florecer, poblar)
+  y el titular habla del resultado, `"portada_t": 2.4` (segundos, dentro del gancho) o `"portada_t": "evento"` (al
+  terminar el primer evento del gancho) la dibuja en ese cuadro. C3D6 avisa cuando el cuadro cero muestra el evento del
+  gancho a menos de la mitad. Con el guion aprobado se fija con `aplicar --elemento portada_t --set valor=1.8` (o
+  `valor=evento`; `--quitar valor` la vuelve al cuadro 0), con rastro en `guion.ajustes` (m415).
+- **El velo del cierre** (opcional, m371): la frase final y «Sígueme en» entran al ≈ 35 % de la voz del cierre (≤ 1.2 s);
+  `velo_dice` (una frase de su voz) o `velo_desde_s` (segundos desde que empieza la escena) los retrasan para que lo que
+  el cierre construye se vea limpio; nunca a menos de 3 s del final.
+- **Hechos sin número** (`hechos_voz`, opcional, m248): los ids de los `verificacion_*.json` que la voz afirma sin una
+  cifra (una opinión atribuida, lo que hace una institución, un lugar). `guion --check` exige que existan (confirmado o
+  una_fuente) y `entregar` los lleva a `fuentes.md` con su fuente y su cita, como las cifras.
+- **Atribución hablada** (usuario, 2026-11-17): solo para lo que está en disputa, los alegatos y las citas. La cifra de
+  una sola fuente lleva `fuente` en pantalla, no «según…» en la voz; `guion --check` avisa (C3D4) si la voz atribuye en
+  una escena con una cifra una_fuente o repite la misma fórmula en dos escenas (m339).
+
+### `aplicar` (paso 9)
+
+`video3d.py aplicar <TRABAJO> --escena N --elemento CLASE:I --set CLAVE=VALOR [--quitar CLAVE] --por "la falla"` ajusta
+lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a correr los gates; si fallan, lo deshace.
+
+- **Con voz real** (`tiempos.json` con `real: true`) corre `guion --check` y luego `tiempos`; las fallas M3D de `guion
+  --check` (medidas con los tiempos estimados) no deshacen: decide `tiempos`, con los segundos reales (m348). Antes de la
+  voz (el `tiempos.json` estimado que deja el storyboard) solo corre `guion --check` (m326).
+- **Dos elementos en un ajuste:** `--set ELEMENTO@CLAVE=VALOR` toca otro elemento de la misma escena en el mismo ajuste
+  (`--elemento camara:1 --set azimut=-20 --set camara:2@azimut=-10`): dos claves de cámara que solo pasan juntas (m348).
+- **`--sugerir`:** si el ajuste de una clave de cámara falla, prueba esa clave con otros azimuts (±60°) y elevaciones
+  (±25°) y dice qué rango pasa M3D4–M3D6 (m381); son ≈ 24 corridas de los gates.
 
 ## Concordancia: gates C3D (`video3d.py guion --check`)
 
@@ -195,13 +316,13 @@ Familias de gancho 3D (los 5 candidatos son de familias distintas):
 |---|---|
 | C3D1 | Un estilo con su razón (y nadie más declara estilo), la idea visual, el protagonista, 4 escenas o más (tope: ≈ una cada 7 s del objetivo, y nunca menos de 9), gancho primero y cierre al final |
 | C3D2 | Cada `dice` y `hasta_dice` es una frase que la voz de esa escena dice |
-| C3D3 | Cada lugar que la voz nombra tiene su marca (en esa escena o viva de antes) o es adonde mira la cámara; las marcas y la cámara usan lugares que existen |
-| C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente |
-| C3D5 | Cada número que se lee en pantalla tiene respaldo (como V2 para la voz) |
-| C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular |
+| C3D3 | Cada lugar que la voz nombra tiene su marca (en esa escena o viva de antes) o es adonde mira la cámara; las marcas y la cámara usan lugares que existen (del set, de la receta, de `mundo.lugares` o publicados por una pieza: `<pieza>.<lugar>`) |
+| C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente; aviso si la voz la atribuye o repite una fórmula de atribución |
+| C3D5 | Cada número que se lee en pantalla tiene respaldo (como V2 para la voz), también cada año del contador de un `correranios` |
+| C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular; `portada_t` válido y aviso si la portada muestra el evento a medias |
 | C3D7 | Ritmo: aviso a los 6 s sin nada nuevo en pantalla; falla a los 9 s |
 | C3D8 | El cierre: frase final corta, sin anunciar el final, sin «sígueme» ni fuentes en la voz, ≤ 160 caracteres |
-| C3D9 | Duración estimada dentro del objetivo ±20 % |
+| C3D9 | Duración estimada dentro del objetivo ±20 %; aviso si un video de más de 60 s no trae ningún `sfx` (m403, m413) |
 | C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle) |
 | C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido` u `oscuro`, y todo mundo se usa |
 | C3D13 | No se vuelve a un mundo a mitad del video (solo el cierre puede volver al del gancho) |
@@ -228,6 +349,11 @@ Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura,
   hecho y unas flechas largas dicen que todo ese tramo se movió: se revisa en el storyboard.
 - Los geodatos se verifican como las cifras: qué tramo, de dónde a dónde, hacia dónde, con su fuente guardada (el USGS,
   la NOAA y la NASA cuentan como oficiales en `historia.py leer`).
+- **Pérdida de bosque (m357):** `scripts/geodatos_hansen.py <poligono.geojson> [más] --celda 0.02` lee Hansen/UMD Global
+  Forest Change v1.12 (30 m; `lossyear` y `treecover2000`) en Python puro dentro de cada polígono: área, bosque 2000
+  (cobertura ≥ 30 %) y pérdida por año; para el primero, las celdas que dibuja `coberturaceldas`. Mosaicos en la caché
+  `sesiones/_descargas/hansen-v1.12/` (`--descargar` baja los que falten). Lento (≈ 25 min reserva + Petén): se corre una
+  vez y su JSON es la evidencia (`calculo`). Pie: «Hansen/UMD/Google/USGS/NASA (CC BY 4.0)».
 - **El esquema no es un lugar.** Un mundo de escala `esquema` (una ciudad, una carretera, el campo, la costa o una plaza
   hechos por una receta; `referencias/diseno/maqueta3d.md` § «Mundos») sirve para mostrar un MECANISMO (cómo se forma una
   cola, cómo cruza una autopista), no para afirmar geografía: lleva «Esquema» en el aviso y sus lugares y marcas usan
@@ -253,6 +379,36 @@ se lee tres veces). Prueba cada arreglo en una copia del TRABAJO antes de propon
 - Con la voz real los tiempos se mueven: `tiempos` vuelve a correr los gates M3D y a veces hay que ajustar una clave de
   cámara o la duración de un titular, sin tocar la voz: con `video3d.py aplicar` (m303).
 
+## Serie 3D (2 o 3 partes; solo si el usuario la pide)
+
+No es un comando nuevo: es `/video-3d` con una serie declarada. **Se activa solo si el usuario lo dice** («serie», «en
+3 partes», «parte 2 de 3», o una serie del § 11 de `ideas/video-3d.md`); nunca se infiere del tema. Más de 3 partes es
+de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
+
+1. **Plan** (la sesión, con el usuario): el título de la serie y, por parte, título, qué cuenta de nuevo y el puente
+   hacia la siguiente. El usuario lo aprueba antes de preparar.
+2. **Preparar cada parte**: `video3d.py preparar <slug-parte> --tema "…" --serie <slug-serie> --parte N --de M
+   [--titulo "…"]`. La parte 1 fija la paleta y el tema de la música; las partes 2…M los heredan y toman `--desde` la
+   parte 1 (los datos verificados se comparten; lo propio de cada parte se suma con `datos --sumar`). El plan queda en
+   `sesiones/video3d-serie-<slug>/serie.json`.
+3. **Investigación compartida**: una sola, con los ejes de las tres partes, antes del primer Workflow.
+4. **Workflow `video3d` por parte**, en orden, con `args.serie = {slug, parte, de, titulo, puente}`. La parte 1 elige el
+   estilo (y lo decide el usuario si hace falta); las demás lo heredan sin preguntar. El digesto de cada parte trae lo que
+   ya contaron las otras.
+5. **La serie entera antes de la voz**: `video3d.py serie <slug-serie> --check` (S3D7) sale 0 solo cuando todas las
+   partes tienen guion y pasan sus gates. Ninguna parte se graba antes.
+6. Voz, `producir` y `entregar` por parte, como siempre. `memoria/videos3d.json` guarda `serie`.
+
+| Gate | Qué revisa (`guion --check`) |
+|---|---|
+| S3D1 | `guion.serie` = `{slug, parte, de, titulo}`, lo de `video3d.json`; 2 o 3 partes |
+| S3D2 | El titular del gancho lleva el kicker «Parte N de M»; ninguna escena dice «como vimos», «en la parte anterior» |
+| S3D3 | Partes 1…M−1: el cierre lleva `invitacion`, la última oración de la voz tras la frase final («Sígueme: en la segunda parte, …», ≤ 18 palabras); la última parte no la lleva |
+| S3D4 | Cada caption dice «Parte N de M»; desde la parte 2, «Empieza por la Parte 1, fijada en mi perfil» en los captions y en la pantalla del cierre (la pone el script) |
+| S3D5 | Un mundo: el estilo global y la paleta son los de la parte 1 |
+| S3D6 | Ninguna parte repite el gancho ni la frase final de otra |
+| S3D7 | `serie --check`: todas las partes con guion aprobado antes de grabar la primera voz |
+
 ## Costos (medidos el 2026-11-14 en un M4 Max)
 
 - Voz: ≈ 1 crédito por carácter (45 s ≈ 700 créditos).
@@ -266,6 +422,17 @@ se lee tres veces). Prueba cada arreglo en una copia del TRABAJO antes de propon
 - Un cuadro suelto de three.js: segundos (por eso los ganchos y el storyboard se ven antes de la voz).
 - **Límite del render:** 600 s + 40 s por segundo de video (un render 3D va a ≈ 2–4× la duración); si lo pasa se detiene con
   todos sus procesos y dice dónde está el registro. `MAQUETA_RENDER_LIMITE_S=<segundos>` lo sube en una máquina lenta.
+- **Vigía del render (m370):** desde que arranca el navegador, si en 90 s no sale un cuadro nuevo (el progreso
+  `@hf-progress` de HyperFrames), el render se da por colgado, se detiene y se reintenta UNA vez antes de fallar (el
+  tramo garita-2 del trébol esperó 1261 s sin capturar nada; al reintentar, 27 s). `MAQUETA_VIGIA_S=<segundos>` lo cambia
+  (0 lo apaga). La captura que llegó a su último cuadro, o a uno del final, ya terminó: lo que sigue (codificar, encadenar
+  la placa) no lo cuenta el vigía, solo el límite (m402, m408, m417: la placa encadenada se «colgaba» en 2633 de 2634).
+- **Un render a la vez por usuario (m340):** HyperFrames tiene un candado; si otra sesión está renderizando, el tramo
+  ESPERA. En Atitlán (2026-11-17) el tramo «lago-6» (mundo pais, 7.6 s) marcó 267 s y 274 s, pero su captura fueron 13.6 s
+  y 13.4 s (1.8 s por segundo de video, como el resto): lo demás fue esperar el render de la sesión del Banco Industrial
+  (lo mismo en tular-3, orilla-hoy-4 y drenaje-hoy-5 en 9:16). No hay nada que cachear en la placa de cierre ni en el
+  resaltar de lagos. Desde entonces el render informa la espera aparte («más N s esperando el render de otra sesión») y
+  la espera no cuenta para el límite. Para medir un tramo, mira «rendered in … · capture …» al final de su `render.log`.
 - **El pie se arma solo con lo que el video dibuja** (las capas de sus mundos, agrupadas por fuente); `guion.pie` lo fija
   a mano cuando hay una fuente propia (una traza, un tratado).
 - **La carpeta de entrega lleva la fecha de la entrega**; volver a entregar el mismo video reutiliza su carpeta.

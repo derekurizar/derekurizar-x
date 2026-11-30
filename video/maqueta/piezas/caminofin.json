@@ -1,0 +1,217 @@
+{
+ "tipo": "caminofin",
+ "clase": "pieza",
+ "cuando": "el final de un camino de carretas de cerca: se acaba contra maleza y troncos caídos en un claro; la recua llega de frente, un arriero se voltea y otro descarga",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el FIN del camino: el pie de la pared de troncos y maleza (un lugar del mundo o [x, y] en metros en un esquema). El camino viene de atrás (largo_m) y la selva sigue delante"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el camino y se acaba (grados; 0 = este, 90 = norte). Cámara: mira «<id>.recua» o «<id>.fin» con el ojo SIEMPRE del lado del camino: azimut = rumbo − 60 (tres cuartos por detrás y a la derecha: se ven la pared, la carreta, la fila de cargadas y quien descarga), rumbo − 90 (detrás, por el camino) o rumbo (de lado, a la derecha); dist_m 30–90, elevación 14–26°. Nunca azimut ≈ rumbo + 90: el ojo quedaría dentro de la selva"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala del lugar (1 = medidas reales: lecho de 4.8 m, troncos de 7–12 m, árboles de selva de 9–31 m)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    60,
+    220
+   ],
+   "defecto": 110,
+   "descripcion": "cuánto camino se ve llegar desde atrás, entre lomas, hasta el fin (m × tamano)"
+  },
+  "curva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4,
+   "descripcion": "cuánto se curva el camino al venir (0 = recto; 1 = media onda de 6 m que se endereza al llegar). Trazo genérico: no es el de ningún camino real"
+  },
+  "arrieros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "arrieros a pie sin rostro: 1 al frente (el que se da vuelta), 2 junto a la primera mula cargada (el que descarga), 3 junto a la carreta, 4 detrás. Ilustran: no cuentan a nadie"
+  },
+  "mulas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "mulas: con carreta, las dos primeras la tiran en collera y las demás van cargadas en fila a su derecha; sin carreta, todas cargadas en fila por el camino. Ilustra: no cuenta"
+  },
+  "carreta": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la carreta de dos ruedas con carga en sacos y fardos (con mulas: 0, ya está quieta frente a la pared)"
+  },
+  "llegada_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    120
+   ],
+   "defecto": 6,
+   "descripcion": "el segundo en que la recua se detiene frente a la pared (frena en los últimos 2.5 s; antes camina, luego queda de pie)"
+  },
+  "desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "dónde va la cabeza de la recua en t = 0 (0 = el inicio del tramo, 1 = el fin); la velocidad sale de desde y llegada_s (0.4–2.2 m/s, paso de mula)"
+  },
+  "troncos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "troncos caídos atravesados en la pared (los primeros en el suelo, los demás encima, inclinados; uno con su raigón)"
+  },
+  "selva": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuán honda es la selva detrás de la pared (0 = 45 m, 1 = 100 m). Selva genérica: no es la de ningún lugar"
+  },
+  "vuelta_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el arriero del frente se da vuelta hacia atrás (1.3 s) y da dos pasos de regreso; sin él, se queda mirando la pared. Si va antes de llegada_s, empieza al llegar"
+  },
+  "descarga_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el segundo arriero empieza a bajar la carga de la primera mula cargada (ciclo de 7 s: toma el fardo, lo lleva al hombro, lo deja en el suelo y vuelve; repite). Pide arrieros ≥ 2 y una mula cargada; nunca antes de llegada_s + 0.8"
+  },
+  "enfasis": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    1.5
+   ],
+   "defecto": 1.2,
+   "descripcion": "cuánto se agranda la recua y la gente para leerse a distancia (1 = real; 1.2 = un 20 % más)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: lomas, matas, troncos, maleza, árboles y el pelo de las mulas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "camino",
+  "tipo": "caminofin",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "largo_m": 110,
+  "curva": 0.4,
+  "arrieros": 2,
+  "mulas": 4,
+  "carreta": true,
+  "llegada_s": 3,
+  "desde": 0.8,
+  "troncos": 5,
+  "selva": 0.8,
+  "vuelta_s": 3.6,
+  "descarga_s": 4.0,
+  "enfasis": 1.2,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "camino de tierra apisonada para carretas con dos roderas y el lomo de pasto, que llega entre lomas y se borra (sin asfalto, estacas, postes ni puentes)",
+  "la pared del fin: troncos caídos atravesados con corteza, ramas rotas, hojarasca seca, la punta quebrada clara y un raigón con su tierra",
+  "maleza espesa que cierra el camino de orilla a orilla y crece hacia el monte, con platanillos y palmas bajas",
+  "un claro de pasto corto alrededor del fin, sin nada alto entre el camino y la cámara",
+  "potrero con matas, lomas a los lados con pinos en grupos y árboles sueltos",
+  "la selva genérica detrás: árboles altos de copa ancha, emergentes, palmas y sotobosque",
+  "carreta de dos ruedas con carga en sacos y fardos y su farol, tirada por una pareja de mulas en collera",
+  "mulas cargadas con aparejo, bultos de costado, fardo de encima y soga, en fila a la derecha de la carreta",
+  "arrieros a pie sin rostro",
+  "de día, zopilotes que planean sobre la selva; de noche, el farol de la carreta y luciérnagas en la orilla del monte"
+ ],
+ "animado": "la recua llega caminando (patas que andan, ruedas que giran) y se detiene de frente a la pared en llegada_s; quietas, las mulas cabecean, pastan, mueven la cola y cambian de pata; los arrieros caminan y se quedan de pie; en vuelta_s el del frente se da vuelta y da dos pasos de regreso; en descarga_s el otro se arrima a la mula, baja el fardo de encima al hombro y lo deja en el suelo; zopilotes en círculos; de noche, farol que titila y luciérnagas (todo función de t)",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "descargar"
+ ],
+ "distancia_m": [
+  25,
+  240
+ ],
+ "caja_m": [
+  255,
+  160,
+  32
+ ]
+}

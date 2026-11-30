@@ -380,7 +380,9 @@
       E.barras.forEach((bar, i) => {
         const n = numTexto(bar.txt), [a, b] = ventanaDe(T, [bar.v, n && n.v], i), p = prog(t, a, b);
         bar.r.setAttribute("width", p >= 1 ? bar.w : parseFloat(bar.w) * p);
-        if (bar.t) { contar(bar.t, bar.txt, p); bar.t.style.opacity = prog(t, a, a + 0.2); }
+        // m320: el valor no cuenta desde 0 (a media barra se leía «6» en la fila de Guatemala: el 6 de otra fila, una cifra que
+        // no existe); aparece entero cuando su barra termina de crecer
+        if (bar.t) { bar.t.textContent = bar.txt; bar.t.style.opacity = prog(t, b - 0.15, b + 0.25); }
       });
     } else if (plantilla === "waffle") {
       const n = numTexto(E.txt), [a, b] = ventanaDe(T, [D.cifra && D.cifra.valor, D.porcentaje, n && n.v], 0), p = prog(t, a, b);

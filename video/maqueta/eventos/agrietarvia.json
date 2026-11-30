@@ -1,0 +1,109 @@
+{
+ "tipo": "agrietarvia",
+ "clase": "evento",
+ "cuando": "el asfalto de un tramo de carretera se raja: fisuras que nacen en un punto y corren de borde a borde por los carriles, sin hundimiento ni grada",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "carretera"
+   ],
+   "requerido": true,
+   "descripcion": "la carretera cuyo asfalto se agrieta"
+  },
+  "en": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "dónde está el centro del tramo, en fracción del largo del eje de la carretera (ahí nace la primera fisura)"
+  },
+  "carriles": {
+   "tipo": "lista",
+   "todos": true,
+   "requerido": false,
+   "defecto": "todos",
+   "descripcion": "«todos» o los números de carril como textos ([\"1\", \"2\"]: 1…N/2 a la derecha del eje, los demás a la izquierda); las fisuras cruzan cada calzada de borde a borde y no pisan la mediana"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    80
+   ],
+   "defecto": 25,
+   "descripcion": "largo del tramo agrietado a lo largo de la vía (ilustrativo: la fuente no lo mide)"
+  },
+  "fisuras": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "fisuras que cruzan de borde a borde (la primera en el centro, las demás hacia los extremos); cada una suma 1–4 ramales cortos de largo y rumbo variados. Ilustrativo, no un conteo"
+  },
+  "grada": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true = una sombra de escalón a un lado de cada fisura (solo si la fuente dice que hay grada o desnivel); false = grietas a ras"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: trazo, inclinación y ancho de cada fisura y de sus ramales"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.5
+ },
+ "nivel": "evento",
+ "contiene": [
+  "fisuras de borde a borde por cada calzada, con trazo quebrado y una inclinación distinta cada una (sin orientación fija)",
+  "un núcleo oscuro y un borde de asfalto quebrado más claro, con ancho que varía a lo largo",
+  "ramales cortos de largo y rumbo variados que salen de cada fisura",
+  "la punta que avanza, con un poco del acento mientras corre",
+  "la mediana sin grietas: cada calzada se raja por su lado",
+  "opcional (grada): sombra de escalón a un lado de cada fisura"
+ ],
+ "animado": "la primera fisura nace en el centro del tramo y corre hacia los dos bordes; luego nacen las demás, del centro hacia los extremos, y sus ramales salen cuando el frente pasa por su raíz (posición = función de t); lo agrietado se queda el resto del tramo",
+ "gente": "ninguna (el tráfico que sigue circulando lo pone un flujo sobre los carriles de la carretera)",
+ "distancia_m": [
+  15,
+  160
+ ],
+ "caja_m": [
+  80,
+  30,
+  0.2
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "agrietarvia",
+  "pieza": "via",
+  "en": 0.5,
+  "carriles": "todos",
+  "largo_m": 25,
+  "fisuras": 4,
+  "grada": false,
+  "semilla": 1
+ }
+}

@@ -5,7 +5,9 @@
  "parametros": {
   "pieza": {
    "tipo": "pieza",
-   "piezas": ["volcanes"],
+   "piezas": [
+    "volcanes"
+   ],
    "requerido": true,
    "descripcion": "la pieza volcanes cuyas bocas se encienden (en el acento si es la protagonista; en crema si no)"
   },
@@ -19,7 +21,11 @@
   "orden": {
    "tipo": "texto",
    "requerido": false,
-   "valores": ["lista", "oeste-este", "este-oeste"],
+   "valores": [
+    "lista",
+    "oeste-este",
+    "este-oeste"
+   ],
    "defecto": "lista",
    "descripcion": "en qué orden se encienden: el de la lista (o el de la pieza) o de oeste a este / de este a oeste"
   },
@@ -28,12 +34,32 @@
    "requerido": false,
    "defecto": true,
    "descripcion": "true: las bocas quedan encendidas hasta el final; false: se apagan al terminar"
+  },
+  "solo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: al empezar, las bocas que encendieron los `cumbres` anteriores sobre la misma pieza se apagan (se nombra un volcán a la vez)"
   }
  },
- "escalas": ["pais"],
- "motores": ["three"],
- "usa": ["volcanes"],
- "adelanto": {"dur": 0.2},
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "volcanes"
+ ],
+ "adelanto": {
+  "dur": 0.2
+ },
  "animado": "cada boca se enciende con un destello y un anillo que se abre una vez; luego queda con su núcleo, su halo y un aro fino que respiran",
- "ejemplo": {"t": 0.6, "dur": 3.0, "tipo": "cumbres", "pieza": "volcanes", "orden": "oeste-este"}
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 3.0,
+  "tipo": "cumbres",
+  "pieza": "volcanes",
+  "orden": "oeste-este"
+ }
 }

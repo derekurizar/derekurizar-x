@@ -1,7 +1,7 @@
 {
  "tipo": "carretera",
  "clase": "pieza",
- "cuando": "una vía con sus carriles y su línea central (por donde pasan los carros: sus caminos tienen nombre)",
+ "cuando": "una calle o autopista que se lee como vía: carriles, acera, flechas de sentido y un carril exclusivo de bus (sus caminos tienen nombre)",
  "parametros": {
   "camino": {
    "tipo": "texto",
@@ -36,6 +36,89 @@
     30
    ],
    "descripcion": "el ancho de la mediana entre los dos sentidos"
+  },
+  "bordillo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "bordillo y acera clara a cada lado de la calzada"
+  },
+  "flechas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "flechas de sentido pintadas en cada carril (hacia dónde va cada uno)"
+  },
+  "flechas_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    3,
+    30
+   ],
+   "defecto": 6,
+   "descripcion": "el largo de cada flecha (6 m es el real; más grande para verla de lejos)"
+  },
+  "flechas_cada_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    400
+   ],
+   "defecto": 60,
+   "descripcion": "cada cuántos metros se repite la flecha en un carril"
+  },
+  "carril_exclusivo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "izq",
+    "der",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "descripcion": "el carril exclusivo (bus): «izq» el de junto a la mediana en cada sentido, «der» el de la orilla en cada sentido, o el número k de un carril; publica «<id>.exclusivo-1» (y «-2» en el otro sentido)"
+  },
+  "tono_exclusivo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "secundario",
+    "acento",
+    "bien",
+    "medio",
+    "mal"
+   ],
+   "defecto": "secundario",
+   "descripcion": "el tono del pavimento y los separadores del exclusivo (acento solo si es el protagonista)"
+  },
+  "libre": {
+   "tipo": "lugares",
+   "requerido": false,
+   "descripcion": "lugares donde la vía queda lisa (sin acera, flechas, tinte ni separadores): el nudo donde se cruzan las rampas de otra pieza"
+  },
+  "libre_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    600
+   ],
+   "defecto": 120,
+   "descripcion": "el radio de cada lugar libre"
+  },
+  "exclusivo_en_libre": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "el carril exclusivo (tinte y separadores) sigue pintado dentro de los lugares libres: el bus cruza el nudo por su carril"
   }
  },
  "escalas": [
@@ -51,10 +134,33 @@
  "ejemplo": {
   "id": "autopista",
   "tipo": "carretera",
-  "camino": "eje"
+  "camino": "eje",
+  "carriles": 6,
+  "bordillo": true,
+  "flechas": true,
+  "carril_exclusivo": "izq",
+  "tono_exclusivo": "secundario"
  },
  "nivel": "fondo",
- "contiene": [],
+ "contiene": [
+  "asfalto",
+  "acera",
+  "bordillo",
+  "rayas de carril",
+  "línea central",
+  "flechas de sentido",
+  "carril exclusivo",
+  "separadores"
+ ],
  "animado": false,
- "gente": false
+ "gente": false,
+ "distancia_m": [
+  60,
+  1500
+ ],
+ "caja_m": [
+  1600,
+  32,
+  1
+ ]
 }

@@ -134,7 +134,11 @@ la cámara que se aleja cuando la capa de acento engorda.
 | P1–P4 promesa y bisagra | `guion --check` (de `video.py`) | forma del catálogo, sin anunciar el video, rotación entre piezas, bisagra antes del giro (`referencias/promesas.md`) |
 
 Además corren los de `/video`:
-- en `guion --check`: V1–V5, V9 (sin «la escena 2 es T1») y F1–F8;
+- en `guion --check`: V1–V5, V9 (sin «la escena 2 es T1»), F1–F8 y V19 (palabra clave obligatoria desde el
+  2026-11-18, m218: declarada y en los primeros 100 caracteres de `caption.tiktok`);
+- en `guion --check`, con la mesa: **H36** de `/historia` (huecos de tablero): con la voz estimada, los pasos de cada
+  tablero (`explica`, `tarjeta`, capas) no quedan a más del tope de la mesa entre sí (aviso desde 4 s; falla desde el
+  2026-11-18): el paso intermedio va en el guion, antes de grabar la voz;
 - R1–R14 en los ganchos (R6 acepta «quetzales»);
 - al grabar y montar: V6, V7, V8, V10, V11, V12, V13, V15 y V16.
 

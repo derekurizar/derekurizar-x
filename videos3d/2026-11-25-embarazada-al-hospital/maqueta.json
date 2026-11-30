@@ -1,0 +1,2312 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "terracota",
+  "fps": 30,
+  "duracion_s": 104.0333,
+  "protagonista": "hospital",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "MUERTES MATERNAS · GUATEMALA",
+        "texto": "Llegar al hospital no basta",
+        "hasta": 3.8667
+      },
+      {
+        "t": 3.8667,
+        "kicker": "2023 · MUERTES MATERNAS",
+        "texto": "Dónde murieron",
+        "hasta": 15.1667
+      },
+      {
+        "t": 15.1667,
+        "kicker": "ALTA VERAPAZ",
+        "texto": "De la aldea al hospital",
+        "hasta": 25.7
+      },
+      {
+        "t": 35.6333,
+        "kicker": "UNA ALDEA · ESQUEMA",
+        "texto": "El parto empieza en casa",
+        "hasta": 46.5333
+      },
+      {
+        "t": 50.7333,
+        "kicker": "UN CAMINO DE MONTAÑA · ESQUEMA",
+        "texto": "La norma: una hora",
+        "hasta": 58.6333
+      },
+      {
+        "t": 64.4333,
+        "kicker": "2019 · EN EL TRASLADO",
+        "texto": "Murieron en el camino",
+        "hasta": 71.7333
+      },
+      {
+        "t": 71.7333,
+        "kicker": "LAS 4 DEMORAS · MSPAS",
+        "texto": "Dónde se pierde el tiempo",
+        "hasta": 82.0333
+      },
+      {
+        "t": 82.0333,
+        "kicker": "2019 · CONTADAS POR DEMORA",
+        "texto": "¿Qué pesa más?",
+        "hasta": 93.7667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "316",
+        "rotulo": "muertes maternas en 2023",
+        "fuente": "MSPAS vía AGN",
+        "t": 5.7667,
+        "hasta": 8.9667
+      },
+      {
+        "valor": "49.4 %",
+        "rotulo": "en hospitales públicos",
+        "fuente": "MSPAS vía AGN",
+        "t": 9.4333,
+        "hasta": 12.3333
+      },
+      {
+        "valor": "33 %",
+        "rotulo": "en su casa",
+        "fuente": "MSPAS vía AGN",
+        "t": 12.7667,
+        "hasta": 15.1667
+      },
+      {
+        "valor": "7,893",
+        "rotulo": "habitantes del sector",
+        "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+        "t": 22.7333,
+        "hasta": 25.7
+      },
+      {
+        "valor": "3",
+        "rotulo": "hospitales en Alta Verapaz",
+        "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+        "t": 28.7,
+        "hasta": 32.7
+      },
+      {
+        "valor": "140 min",
+        "rotulo": "viaje estimado al hospital",
+        "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+        "t": 33.0667,
+        "hasta": 35.6333
+      },
+      {
+        "valor": "37.2 %",
+        "rotulo": "de los partos rurales, con comadrona",
+        "fuente": "ENSMI 2014-2015",
+        "t": 43.2333,
+        "hasta": 46.5333
+      },
+      {
+        "valor": "60 min",
+        "rotulo": "a pie, al primer nivel (norma)",
+        "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+        "t": 53.5333,
+        "hasta": 56.4333
+      },
+      {
+        "valor": "60 min",
+        "rotulo": "en carro, al segundo nivel (norma)",
+        "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+        "t": 57.3667,
+        "hasta": 60.2667
+      },
+      {
+        "valor": "120 min",
+        "rotulo": "solo hasta la sede de Carchá (estimado)",
+        "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+        "t": 60.8333,
+        "hasta": 64.4333
+      },
+      {
+        "valor": "33",
+        "rotulo": "muertes maternas en el traslado",
+        "fuente": "MSPAS, informe de mortalidad materna 2019",
+        "t": 65.6667,
+        "hasta": 68.1667
+      },
+      {
+        "valor": "8 %",
+        "rotulo": "del total de 2019",
+        "fuente": "MSPAS, informe de mortalidad materna 2019",
+        "t": 68.3667,
+        "hasta": 71.7333
+      },
+      {
+        "valor": "16",
+        "rotulo": "por no poder llegar (de 400)",
+        "fuente": "MSPAS, informe de mortalidad materna 2019",
+        "t": 85.0,
+        "hasta": 89.5
+      },
+      {
+        "valor": "239",
+        "rotulo": "por la atención en el servicio",
+        "fuente": "MSPAS, informe de mortalidad materna 2019",
+        "t": 90.7333,
+        "hasta": 93.7667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.211
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.254,
+        "end": 0.855
+      },
+      {
+        "text": "llegar",
+        "start": 0.876,
+        "end": 1.14
+      },
+      {
+        "text": "al",
+        "start": 1.172,
+        "end": 1.214
+      },
+      {
+        "text": "hospital",
+        "start": 1.256,
+        "end": 1.742
+      },
+      {
+        "text": "no",
+        "start": 1.815,
+        "end": 1.91
+      },
+      {
+        "text": "siempre",
+        "start": 1.974,
+        "end": 2.333
+      },
+      {
+        "text": "salva",
+        "start": 2.395,
+        "end": 2.765
+      },
+      {
+        "text": "a",
+        "start": 2.871,
+        "end": 2.913
+      },
+      {
+        "text": "una",
+        "start": 2.987,
+        "end": 3.155
+      },
+      {
+        "text": "madre.",
+        "start": 3.208,
+        "end": 3.673
+      },
+      {
+        "text": "En",
+        "start": 4.067,
+        "end": 4.194
+      },
+      {
+        "text": "2023",
+        "start": 4.247,
+        "end": 5.419
+      },
+      {
+        "text": "murieron",
+        "start": 5.609,
+        "end": 5.988
+      },
+      {
+        "text": "316",
+        "start": 6.03,
+        "end": 7.297
+      },
+      {
+        "text": "mujeres",
+        "start": 7.349,
+        "end": 7.803
+      },
+      {
+        "text": "por",
+        "start": 7.846,
+        "end": 7.962
+      },
+      {
+        "text": "causas",
+        "start": 8.025,
+        "end": 8.363
+      },
+      {
+        "text": "maternas:",
+        "start": 8.405,
+        "end": 9.123
+      },
+      {
+        "text": "49.4 %",
+        "start": 9.671,
+        "end": 11.575
+      },
+      {
+        "text": "en",
+        "start": 11.607,
+        "end": 11.659
+      },
+      {
+        "text": "hospitales",
+        "start": 11.691,
+        "end": 12.166
+      },
+      {
+        "text": "públicos,",
+        "start": 12.219,
+        "end": 12.905
+      },
+      {
+        "text": "33 %",
+        "start": 13.021,
+        "end": 14.15
+      },
+      {
+        "text": "en",
+        "start": 14.193,
+        "end": 14.246
+      },
+      {
+        "text": "su",
+        "start": 14.288,
+        "end": 14.383
+      },
+      {
+        "text": "casa.",
+        "start": 14.446,
+        "end": 14.974
+      },
+      {
+        "text": "¿Pesa",
+        "start": 15.367,
+        "end": 15.747
+      },
+      {
+        "text": "más",
+        "start": 15.81,
+        "end": 16.01
+      },
+      {
+        "text": "el",
+        "start": 16.063,
+        "end": 16.127
+      },
+      {
+        "text": "camino",
+        "start": 16.179,
+        "end": 16.591
+      },
+      {
+        "text": "o",
+        "start": 16.676,
+        "end": 16.718
+      },
+      {
+        "text": "lo",
+        "start": 16.77,
+        "end": 16.855
+      },
+      {
+        "text": "que",
+        "start": 16.887,
+        "end": 16.96
+      },
+      {
+        "text": "pasa",
+        "start": 17.013,
+        "end": 17.277
+      },
+      {
+        "text": "al",
+        "start": 17.299,
+        "end": 17.372
+      },
+      {
+        "text": "llegar?",
+        "start": 17.404,
+        "end": 17.974
+      },
+      {
+        "text": "Mira",
+        "start": 18.607,
+        "end": 18.86
+      },
+      {
+        "text": "Panzamalá,",
+        "start": 18.913,
+        "end": 19.578
+      },
+      {
+        "text": "un",
+        "start": 19.662,
+        "end": 19.747
+      },
+      {
+        "text": "sector",
+        "start": 19.799,
+        "end": 20.127
+      },
+      {
+        "text": "de",
+        "start": 20.2,
+        "end": 20.274
+      },
+      {
+        "text": "San",
+        "start": 20.317,
+        "end": 20.453
+      },
+      {
+        "text": "Pedro",
+        "start": 20.528,
+        "end": 20.823
+      },
+      {
+        "text": "Carchá,",
+        "start": 20.865,
+        "end": 21.414
+      },
+      {
+        "text": "en",
+        "start": 21.572,
+        "end": 21.72
+      },
+      {
+        "text": "Alta",
+        "start": 21.794,
+        "end": 22.016
+      },
+      {
+        "text": "Verapaz,",
+        "start": 22.058,
+        "end": 22.68
+      },
+      {
+        "text": "con",
+        "start": 22.786,
+        "end": 22.934
+      },
+      {
+        "text": "7,893",
+        "start": 22.976,
+        "end": 24.759
+      },
+      {
+        "text": "habitantes.",
+        "start": 24.802,
+        "end": 25.54
+      },
+      {
+        "text": "Su",
+        "start": 25.848,
+        "end": 25.964
+      },
+      {
+        "text": "hospital",
+        "start": 25.985,
+        "end": 26.481
+      },
+      {
+        "text": "es",
+        "start": 26.618,
+        "end": 26.787
+      },
+      {
+        "text": "el",
+        "start": 26.851,
+        "end": 26.904
+      },
+      {
+        "text": "Regional",
+        "start": 26.987,
+        "end": 27.463
+      },
+      {
+        "text": "de",
+        "start": 27.526,
+        "end": 27.579
+      },
+      {
+        "text": "Cobán,",
+        "start": 27.621,
+        "end": 28.117
+      },
+      {
+        "text": "uno",
+        "start": 28.413,
+        "end": 28.613
+      },
+      {
+        "text": "de",
+        "start": 28.655,
+        "end": 28.718
+      },
+      {
+        "text": "los",
+        "start": 28.761,
+        "end": 28.898
+      },
+      {
+        "text": "3",
+        "start": 28.951,
+        "end": 29.194
+      },
+      {
+        "text": "de",
+        "start": 29.246,
+        "end": 29.32
+      },
+      {
+        "text": "todo",
+        "start": 29.425,
+        "end": 29.722
+      },
+      {
+        "text": "el",
+        "start": 29.764,
+        "end": 29.816
+      },
+      {
+        "text": "departamento.",
+        "start": 29.869,
+        "end": 30.755
+      },
+      {
+        "text": "El",
+        "start": 31.305,
+        "end": 31.453
+      },
+      {
+        "text": "Ministerio",
+        "start": 31.474,
+        "end": 31.875
+      },
+      {
+        "text": "de",
+        "start": 31.916,
+        "end": 31.97
+      },
+      {
+        "text": "Salud",
+        "start": 32.012,
+        "end": 32.349
+      },
+      {
+        "text": "calcula",
+        "start": 32.403,
+        "end": 32.751
+      },
+      {
+        "text": "el",
+        "start": 32.772,
+        "end": 32.825
+      },
+      {
+        "text": "viaje",
+        "start": 32.877,
+        "end": 33.194
+      },
+      {
+        "text": "en",
+        "start": 33.215,
+        "end": 33.278
+      },
+      {
+        "text": "2",
+        "start": 33.331,
+        "end": 33.479
+      },
+      {
+        "text": "horas",
+        "start": 33.553,
+        "end": 33.775
+      },
+      {
+        "text": "con",
+        "start": 33.827,
+        "end": 33.965
+      },
+      {
+        "text": "20",
+        "start": 34.027,
+        "end": 34.334
+      },
+      {
+        "text": "minutos.",
+        "start": 34.376,
+        "end": 35.189
+      },
+      {
+        "text": "Imagina",
+        "start": 35.633,
+        "end": 36.182
+      },
+      {
+        "text": "a",
+        "start": 36.214,
+        "end": 36.235
+      },
+      {
+        "text": "una",
+        "start": 36.309,
+        "end": 36.499
+      },
+      {
+        "text": "madre",
+        "start": 36.551,
+        "end": 36.879
+      },
+      {
+        "text": "en",
+        "start": 36.911,
+        "end": 36.963
+      },
+      {
+        "text": "una",
+        "start": 37.069,
+        "end": 37.216
+      },
+      {
+        "text": "aldea",
+        "start": 37.238,
+        "end": 37.607
+      },
+      {
+        "text": "cualquiera.",
+        "start": 37.66,
+        "end": 38.409
+      },
+      {
+        "text": "En",
+        "start": 38.758,
+        "end": 38.884
+      },
+      {
+        "text": "2014-2015,",
+        "start": 38.926,
+        "end": 40.805
+      },
+      {
+        "text": "en",
+        "start": 40.942,
+        "end": 41.059
+      },
+      {
+        "text": "el",
+        "start": 41.132,
+        "end": 41.185
+      },
+      {
+        "text": "área",
+        "start": 41.259,
+        "end": 41.47
+      },
+      {
+        "text": "rural,",
+        "start": 41.522,
+        "end": 42.03
+      },
+      {
+        "text": "una",
+        "start": 42.167,
+        "end": 42.335
+      },
+      {
+        "text": "comadrona",
+        "start": 42.378,
+        "end": 42.842
+      },
+      {
+        "text": "atendía",
+        "start": 42.884,
+        "end": 43.36
+      },
+      {
+        "text": "el",
+        "start": 43.381,
+        "end": 43.443
+      },
+      {
+        "text": "37.2 %",
+        "start": 43.496,
+        "end": 45.46
+      },
+      {
+        "text": "de",
+        "start": 45.512,
+        "end": 45.565
+      },
+      {
+        "text": "los",
+        "start": 45.608,
+        "end": 45.713
+      },
+      {
+        "text": "partos.",
+        "start": 45.777,
+        "end": 46.336
+      },
+      {
+        "text": "Si",
+        "start": 46.734,
+        "end": 46.84
+      },
+      {
+        "text": "el",
+        "start": 46.882,
+        "end": 46.935
+      },
+      {
+        "text": "parto",
+        "start": 46.998,
+        "end": 47.283
+      },
+      {
+        "text": "se",
+        "start": 47.325,
+        "end": 47.41
+      },
+      {
+        "text": "complica,",
+        "start": 47.452,
+        "end": 48.117
+      },
+      {
+        "text": "hay",
+        "start": 48.222,
+        "end": 48.371
+      },
+      {
+        "text": "que",
+        "start": 48.455,
+        "end": 48.55
+      },
+      {
+        "text": "salir",
+        "start": 48.613,
+        "end": 49.003
+      },
+      {
+        "text": "hacia",
+        "start": 49.035,
+        "end": 49.289
+      },
+      {
+        "text": "el",
+        "start": 49.31,
+        "end": 49.373
+      },
+      {
+        "text": "hospital.",
+        "start": 49.415,
+        "end": 50.26
+      },
+      {
+        "text": "La",
+        "start": 50.733,
+        "end": 50.965
+      },
+      {
+        "text": "norma",
+        "start": 51.008,
+        "end": 51.251
+      },
+      {
+        "text": "del",
+        "start": 51.282,
+        "end": 51.388
+      },
+      {
+        "text": "Ministerio",
+        "start": 51.43,
+        "end": 52.0
+      },
+      {
+        "text": "pide",
+        "start": 52.052,
+        "end": 52.242
+      },
+      {
+        "text": "un",
+        "start": 52.306,
+        "end": 52.37
+      },
+      {
+        "text": "servicio",
+        "start": 52.422,
+        "end": 52.855
+      },
+      {
+        "text": "de",
+        "start": 52.897,
+        "end": 52.95
+      },
+      {
+        "text": "primer",
+        "start": 52.992,
+        "end": 53.288
+      },
+      {
+        "text": "nivel",
+        "start": 53.361,
+        "end": 53.657
+      },
+      {
+        "text": "a",
+        "start": 53.721,
+        "end": 53.741
+      },
+      {
+        "text": "60",
+        "start": 53.783,
+        "end": 54.269
+      },
+      {
+        "text": "minutos",
+        "start": 54.321,
+        "end": 54.723
+      },
+      {
+        "text": "a",
+        "start": 54.797,
+        "end": 54.818
+      },
+      {
+        "text": "pie",
+        "start": 54.861,
+        "end": 55.103
+      },
+      {
+        "text": "y",
+        "start": 55.324,
+        "end": 55.388
+      },
+      {
+        "text": "uno",
+        "start": 55.451,
+        "end": 55.578
+      },
+      {
+        "text": "de",
+        "start": 55.62,
+        "end": 55.683
+      },
+      {
+        "text": "segundo",
+        "start": 55.736,
+        "end": 56.19
+      },
+      {
+        "text": "nivel",
+        "start": 56.242,
+        "end": 56.517
+      },
+      {
+        "text": "a",
+        "start": 56.57,
+        "end": 56.591
+      },
+      {
+        "text": "60",
+        "start": 56.633,
+        "end": 57.13
+      },
+      {
+        "text": "minutos",
+        "start": 57.171,
+        "end": 57.562
+      },
+      {
+        "text": "en",
+        "start": 57.625,
+        "end": 57.7
+      },
+      {
+        "text": "carro.",
+        "start": 57.762,
+        "end": 58.259
+      },
+      {
+        "text": "Desde",
+        "start": 59.003,
+        "end": 59.235
+      },
+      {
+        "text": "Panzamalá,",
+        "start": 59.288,
+        "end": 59.911
+      },
+      {
+        "text": "el",
+        "start": 59.953,
+        "end": 60.048
+      },
+      {
+        "text": "Ministerio",
+        "start": 60.09,
+        "end": 60.575
+      },
+      {
+        "text": "estima",
+        "start": 60.597,
+        "end": 60.987
+      },
+      {
+        "text": "2",
+        "start": 61.071,
+        "end": 61.272
+      },
+      {
+        "text": "horas",
+        "start": 61.346,
+        "end": 61.6
+      },
+      {
+        "text": "solo",
+        "start": 61.652,
+        "end": 62.032
+      },
+      {
+        "text": "hasta",
+        "start": 62.191,
+        "end": 62.422
+      },
+      {
+        "text": "la",
+        "start": 62.465,
+        "end": 62.528
+      },
+      {
+        "text": "sede",
+        "start": 62.591,
+        "end": 62.823
+      },
+      {
+        "text": "de",
+        "start": 62.876,
+        "end": 62.94
+      },
+      {
+        "text": "salud",
+        "start": 62.992,
+        "end": 63.362
+      },
+      {
+        "text": "de",
+        "start": 63.393,
+        "end": 63.457
+      },
+      {
+        "text": "Carchá.",
+        "start": 63.51,
+        "end": 64.153
+      },
+      {
+        "text": "En",
+        "start": 64.708,
+        "end": 64.834
+      },
+      {
+        "text": "2019,",
+        "start": 64.877,
+        "end": 65.869
+      },
+      {
+        "text": "33",
+        "start": 65.921,
+        "end": 66.439
+      },
+      {
+        "text": "mujeres",
+        "start": 66.491,
+        "end": 66.851
+      },
+      {
+        "text": "murieron",
+        "start": 66.892,
+        "end": 67.272
+      },
+      {
+        "text": "en",
+        "start": 67.325,
+        "end": 67.367
+      },
+      {
+        "text": "el",
+        "start": 67.421,
+        "end": 67.473
+      },
+      {
+        "text": "traslado:",
+        "start": 67.515,
+        "end": 68.138
+      },
+      {
+        "text": "el",
+        "start": 68.433,
+        "end": 68.539
+      },
+      {
+        "text": "8 %",
+        "start": 68.602,
+        "end": 69.331
+      },
+      {
+        "text": "de",
+        "start": 69.383,
+        "end": 69.436
+      },
+      {
+        "text": "las",
+        "start": 69.468,
+        "end": 69.562
+      },
+      {
+        "text": "muertes",
+        "start": 69.615,
+        "end": 69.942
+      },
+      {
+        "text": "maternas.",
+        "start": 69.985,
+        "end": 71.262
+      },
+      {
+        "text": "El",
+        "start": 71.733,
+        "end": 71.871
+      },
+      {
+        "text": "Ministerio",
+        "start": 71.902,
+        "end": 72.345
+      },
+      {
+        "text": "cuenta",
+        "start": 72.398,
+        "end": 72.704
+      },
+      {
+        "text": "4",
+        "start": 72.778,
+        "end": 73.148
+      },
+      {
+        "text": "demoras:",
+        "start": 73.19,
+        "end": 73.865
+      },
+      {
+        "text": "no",
+        "start": 74.414,
+        "end": 74.551
+      },
+      {
+        "text": "reconocer",
+        "start": 74.657,
+        "end": 75.311
+      },
+      {
+        "text": "el",
+        "start": 75.364,
+        "end": 75.417
+      },
+      {
+        "text": "peligro,",
+        "start": 75.481,
+        "end": 76.187
+      },
+      {
+        "text": "no",
+        "start": 76.441,
+        "end": 76.651
+      },
+      {
+        "text": "decidir",
+        "start": 76.715,
+        "end": 77.116
+      },
+      {
+        "text": "buscar",
+        "start": 77.159,
+        "end": 77.464
+      },
+      {
+        "text": "ayuda,",
+        "start": 77.507,
+        "end": 78.066
+      },
+      {
+        "text": "no",
+        "start": 78.361,
+        "end": 78.467
+      },
+      {
+        "text": "poder",
+        "start": 78.51,
+        "end": 78.752
+      },
+      {
+        "text": "llegar",
+        "start": 78.773,
+        "end": 79.174
+      },
+      {
+        "text": "y",
+        "start": 79.216,
+        "end": 79.238
+      },
+      {
+        "text": "no",
+        "start": 79.291,
+        "end": 79.364
+      },
+      {
+        "text": "recibir",
+        "start": 79.438,
+        "end": 79.797
+      },
+      {
+        "text": "a",
+        "start": 79.839,
+        "end": 79.861
+      },
+      {
+        "text": "tiempo",
+        "start": 79.913,
+        "end": 80.293
+      },
+      {
+        "text": "una",
+        "start": 80.356,
+        "end": 80.504
+      },
+      {
+        "text": "buena",
+        "start": 80.557,
+        "end": 80.884
+      },
+      {
+        "text": "atención.",
+        "start": 80.916,
+        "end": 81.718
+      },
+      {
+        "text": "En",
+        "start": 82.35,
+        "end": 82.476
+      },
+      {
+        "text": "2019,",
+        "start": 82.518,
+        "end": 83.542
+      },
+      {
+        "text": "por",
+        "start": 83.679,
+        "end": 83.827
+      },
+      {
+        "text": "no",
+        "start": 83.901,
+        "end": 83.985
+      },
+      {
+        "text": "poder",
+        "start": 84.038,
+        "end": 84.333
+      },
+      {
+        "text": "llegar",
+        "start": 84.355,
+        "end": 84.745
+      },
+      {
+        "text": "murieron",
+        "start": 84.819,
+        "end": 85.21
+      },
+      {
+        "text": "16",
+        "start": 85.262,
+        "end": 85.906
+      },
+      {
+        "text": "de",
+        "start": 85.959,
+        "end": 86.011
+      },
+      {
+        "text": "400",
+        "start": 86.064,
+        "end": 86.803
+      },
+      {
+        "text": "mujeres.",
+        "start": 86.856,
+        "end": 87.511
+      },
+      {
+        "text": "Por",
+        "start": 87.911,
+        "end": 88.081
+      },
+      {
+        "text": "no",
+        "start": 88.165,
+        "end": 88.26
+      },
+      {
+        "text": "recibir",
+        "start": 88.323,
+        "end": 88.735
+      },
+      {
+        "text": "a",
+        "start": 88.777,
+        "end": 88.798
+      },
+      {
+        "text": "tiempo",
+        "start": 88.851,
+        "end": 89.294
+      },
+      {
+        "text": "una",
+        "start": 89.4,
+        "end": 89.601
+      },
+      {
+        "text": "buena",
+        "start": 89.653,
+        "end": 89.959
+      },
+      {
+        "text": "atención,",
+        "start": 89.991,
+        "end": 90.751
+      },
+      {
+        "text": "239",
+        "start": 90.972,
+        "end": 92.461
+      },
+      {
+        "text": "mujeres.",
+        "start": 92.502,
+        "end": 93.305
+      },
+      {
+        "text": "Las",
+        "start": 93.767,
+        "end": 93.957
+      },
+      {
+        "text": "2",
+        "start": 93.999,
+        "end": 94.147
+      },
+      {
+        "text": "horas",
+        "start": 94.22,
+        "end": 94.453
+      },
+      {
+        "text": "con",
+        "start": 94.516,
+        "end": 94.664
+      },
+      {
+        "text": "20",
+        "start": 94.728,
+        "end": 95.044
+      },
+      {
+        "text": "minutos",
+        "start": 95.086,
+        "end": 95.498
+      },
+      {
+        "text": "de",
+        "start": 95.539,
+        "end": 95.593
+      },
+      {
+        "text": "camino",
+        "start": 95.635,
+        "end": 96.047
+      },
+      {
+        "text": "pesan.",
+        "start": 96.131,
+        "end": 96.649
+      },
+      {
+        "text": "Pero",
+        "start": 97.049,
+        "end": 97.26
+      },
+      {
+        "text": "en",
+        "start": 97.292,
+        "end": 97.334
+      },
+      {
+        "text": "el",
+        "start": 97.377,
+        "end": 97.429
+      },
+      {
+        "text": "país,",
+        "start": 97.482,
+        "end": 97.968
+      },
+      {
+        "text": "lo",
+        "start": 98.052,
+        "end": 98.168
+      },
+      {
+        "text": "que",
+        "start": 98.21,
+        "end": 98.295
+      },
+      {
+        "text": "más",
+        "start": 98.369,
+        "end": 98.59
+      },
+      {
+        "text": "madres",
+        "start": 98.653,
+        "end": 98.991
+      },
+      {
+        "text": "se",
+        "start": 99.012,
+        "end": 99.118
+      },
+      {
+        "text": "lleva",
+        "start": 99.139,
+        "end": 99.456
+      },
+      {
+        "text": "es",
+        "start": 99.498,
+        "end": 99.561
+      },
+      {
+        "text": "la",
+        "start": 99.614,
+        "end": 99.699
+      },
+      {
+        "text": "atención",
+        "start": 99.73,
+        "end": 100.374
+      },
+      {
+        "text": "al",
+        "start": 100.427,
+        "end": 100.49
+      },
+      {
+        "text": "llegar.",
+        "start": 100.532,
+        "end": 101.239
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        3.8667,
+        35.6333,
+        71.7333
+      ]
+    },
+    "seguir": {
+      "t": 46.8,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen · Frontera: Natural Earth · Carreteras, ríos y lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · lugares y personas genéricos",
+    "cierre": {
+      "t": 97.0333,
+      "frase": "En el país, lo que más madres se lleva es la atención al llegar.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "verapaz": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3.0,
+      "estilo": "noche",
+      "protagonista": "ruta-panzamala",
+      "lugares": {
+        "panzamala": {
+          "lon": -90.034,
+          "lat": 15.452,
+          "nombre": "Panzamalá (aprox.)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 0.6
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 2,
+          "grosor": 0.6
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "coban",
+            "san-pedro-carcha",
+            "san-juan-chamelco",
+            "tactic",
+            "lanquin",
+            "santa-maria-cahabon",
+            "chisec"
+          ],
+          "encendidas": true
+        },
+        {
+          "id": "hospitales",
+          "tipo": "luces",
+          "lugares": [
+            "coban",
+            "santa-catalina-la-tinta",
+            "fray-bartolome-de-las-casas"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "ruta-panzamala",
+          "tipo": "ruta",
+          "lugares": [
+            "panzamala",
+            "san-pedro-carcha",
+            "coban"
+          ]
+        }
+      ]
+    },
+    "casa": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1124,
+      "tamano_m": 600,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "casa",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 220,
+          "semilla": 1124
+        },
+        {
+          "id": "casa",
+          "tipo": "casaparto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "familiares": 3,
+          "vecinos": 2,
+          "sale_s": 10.4,
+          "embarazada": "recostada",
+          "semilla": 1
+        },
+        {
+          "id": "esposo",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "casa.corredor",
+          "pose": "hablar",
+          "tamano": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "El parto empieza dentro de la casa, en la cocina con el fogón en el piso; la comadrona la atiende con la familia al lado y, cuando algo se complica, un familiar sale por la vereda.",
+        "quien": "la embarazada (genérica, muñeco sin rostro), la comadrona y la familia que acompaña (esposo, suegra)",
+        "con_que": "la casa de tablas con techo de lámina y piso de tierra, el fogón, la palangana y la lona de la comadrona, la vereda",
+        "se_mueve": "el fuego del fogón y su humo; la comadrona la atiende; un familiar sale por la puerta de la cocina y se va por la vereda; la cámara entra por el corte de la cocina y luego sigue la vereda",
+        "sostiene": [
+          {
+            "que": "en el área rural la comadrona atiende el 37.2 % de los partos",
+            "hecho": "muerte-h20"
+          },
+          {
+            "que": "casa de tablas, techo de lámina y piso de tierra",
+            "hecho": "visual-casa-h01"
+          },
+          {
+            "que": "el parto dentro de la casa, en la cocina, con el fogón en el piso",
+            "hecho": "visual-casa-h02"
+          },
+          {
+            "que": "acompañan la comadrona y la familia",
+            "hecho": "visual-casa-h03"
+          },
+          {
+            "que": "la gabacha, el recipiente de metal y la lona de la comadrona",
+            "hecho": "visual-casa-h06"
+          },
+          {
+            "que": "la milpa de maíz y frijol alrededor",
+            "hecho": "visual-casa-h10"
+          },
+          {
+            "que": "sin postes ni cables",
+            "hecho": "visual-casa-h12"
+          },
+          {
+            "que": "la forma exacta de la casa, los vecinos y la ropa de las figuras",
+            "generico": true
+          },
+          {
+            "que": "la vereda angosta y quebrada",
+            "hecho": "visual-casa-h09"
+          },
+          {
+            "que": "la cama baja de tablones (una postura entre varias)",
+            "hecho": "visual-casa-h04"
+          },
+          {
+            "que": "un familiar que sale a buscar ayuda",
+            "hecho": "visual-casa-h07"
+          },
+          {
+            "que": "el patio, la leña y las casas de los vecinos",
+            "generico": true
+          },
+          {
+            "que": "que el parto que se complica obliga a llevarla al hospital",
+            "hecho": "camino-h01"
+          }
+        ],
+        "ilustrativa": "Una casa cualquiera de aldea: no es una casa de Panzamalá ni una persona real."
+      }
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2207,
+      "tamano_m": 1600,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "traslado",
+      "lugares": {
+        "salida": {
+          "x": -300,
+          "y": 0,
+          "nombre": "Salida"
+        },
+        "cuesta": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Cuesta"
+        },
+        "llegada": {
+          "x": 320,
+          "y": 40,
+          "nombre": "Llegada"
+        }
+      },
+      "piezas": [
+        {
+          "id": "camino",
+          "tipo": "caminomonte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "curvas": 2,
+          "pendiente_m": 40,
+          "guardavia": false,
+          "vehiculos": 2,
+          "camion": false,
+          "superficie": "neutra",
+          "cultivo": "ninguno",
+          "semilla": 2207
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 700,
+          "semilla": 2207
+        },
+        {
+          "id": "traslado",
+          "tipo": "actor",
+          "objeto": "carro",
+          "camino": "camino.carril-1",
+          "claves": [
+            {
+              "t": 49.0,
+              "s": "4%",
+              "vel_kmh": 30
+            }
+          ],
+          "tamano": 1.5
+        }
+      ],
+      "escena": {
+        "que_pasa": "El traslado de una embarazada por un camino de montaña: dos horas hasta Carchá y veinte minutos más hasta el hospital de Cobán, según el cálculo del MSPAS.",
+        "quien": "nadie",
+        "con_que": "un vehículo genérico por un camino de montaña con curvas, entre monte y pinos (sin decir su superficie)",
+        "se_mueve": "el vehículo genérico (la familia va adentro) sube las curvas y la cámara lo sigue; en la capa corre el tiempo",
+        "sostiene": [
+          {
+            "que": "2 h 20 min de travesía estimada de Panzamalá al Hospital de Cobán",
+            "hecho": "camino-h08"
+          },
+          {
+            "que": "norma del MSPAS: 60 min a pie al primer nivel, 60 min en carro al segundo",
+            "hecho": "camino-h07"
+          },
+          {
+            "que": "las muertes durante el traslado: complicaciones referidas desde lejos, con problemas en las vías",
+            "hecho": "muerte-h12"
+          },
+          {
+            "que": "el tipo de vehículo, la forma del camino y su vegetación",
+            "generico": true
+          },
+          {
+            "que": "un camino largo de montaña como idea de distancia (sin superficie ni kilómetros)",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "tiempos del MSPAS en la capa, sin velocidades",
+            "hecho": "visual-camino-h03"
+          },
+          {
+            "que": "el firme neutro del camino, las curvas, el monte, los pinos y los otros vehículos (sin decir superficie ni cultivo)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un camino de montaña cualquiera: no es la ruta real de Panzamalá ni dice si es de tierra o asfalto; el hecho es el tiempo estimado frente a la norma."
+      }
+    },
+    "hospital": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "horizonte": "montanas",
+      "semilla": 3311,
+      "tamano_m": 900,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "hospital",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "hospital",
+          "tipo": "hospitalemergencia",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "esperan": 3,
+          "personal": 3,
+          "ambulancia": false,
+          "camilla_s": 2.0,
+          "semilla": 1
+        },
+        {
+          "id": "llega",
+          "tipo": "actor",
+          "objeto": "carro",
+          "puntos": [
+            [
+              9.8,
+              -21
+            ],
+            [
+              9.6,
+              -9
+            ],
+            [
+              6.2,
+              -4.6
+            ],
+            [
+              4.25,
+              -2.2
+            ],
+            [
+              4.1,
+              1
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0
+            },
+            {
+              "t": 3.6,
+              "s": "100%"
+            }
+          ],
+          "tamano": 1
+        },
+        {
+          "id": "madre",
+          "tipo": "actor",
+          "objeto": "embarazada",
+          "lugar": [
+            2.3,
+            2.6
+          ],
+          "rumbo": 90,
+          "pose": "apoyada",
+          "tamano": 1.3
+        },
+        {
+          "id": "acompana",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            2.3,
+            2.1
+          ],
+          "rumbo": 90,
+          "pose": "de_pie",
+          "tamano": 1.3
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una embarazada llega a la entrada de emergencia de un hospital público, del brazo de un familiar, junto al vehículo que la trajo; el personal sale con la camilla a recibirla.",
+        "quien": "la embarazada (genérica, muñeco sin rostro), el familiar que la acompaña y el personal que sale con la camilla",
+        "con_que": "el edificio genérico, la entrada de emergencia, la camilla, un vehículo genérico",
+        "se_mueve": "el vehículo llega y se detiene; la puerta se abre y la camilla baja la rampa; la embarazada respira apoyada del brazo del familiar",
+        "sostiene": [
+          {
+            "que": "en 2023, el 49.4 % de las muertes maternas ocurrió en hospitales públicos",
+            "hecho": "muerte-h02"
+          },
+          {
+            "que": "un hospital público con emergencia y maternidad",
+            "hecho": "visual-hospital-h02"
+          },
+          {
+            "que": "camillas como parte del equipo del hospital",
+            "hecho": "visual-hospital-h05"
+          },
+          {
+            "que": "mucha gente atendida cada día",
+            "hecho": "visual-hospital-h01"
+          },
+          {
+            "que": "el vehículo que llega (no es una ambulancia ni el modo real de traslado)",
+            "generico": true
+          },
+          {
+            "que": "el edificio, la rampa, el alero, las pocas personas en las bancas y cómo se recibe a la paciente",
+            "generico": true
+          },
+          {
+            "que": "la embarazada y quien la acompaña (figuras genéricas, no personas reales)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un hospital público cualquiera, con el rótulo vacío: no es el Hospital Regional de Cobán."
+      },
+      "carriles": 2
+    },
+    "demoras": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "colinas",
+      "semilla": 4404,
+      "tamano_m": 400,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "demoras",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "demoras",
+          "tipo": "demoras",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "conteos": [
+            "105",
+            "40",
+            "16",
+            "239"
+          ],
+          "estaciones": [
+            "casa",
+            "cruce",
+            "camino",
+            "hospital"
+          ],
+          "llenado_s": 1.5,
+          "separacion_m": 12,
+          "destaca": 0,
+          "semilla": 1,
+          "llenan": [
+            "2.2",
+            "3.8",
+            "12.1",
+            "17.3"
+          ],
+          "tamano_figura": 3.5,
+          "arboles": 0.5
+        }
+      ],
+      "escena": {
+        "que_pasa": "Las 400 muertes maternas de 2019 se reparten en las cuatro demoras que cuenta el MSPAS: no reconocer el peligro, no decidir buscar atención, no tener acceso y no recibir atención oportuna y de calidad en el servicio.",
+        "quien": "nadie",
+        "con_que": "cuatro estaciones en fila (casa, encrucijada, tramo de camino, puerta de hospital) con su montón",
+        "se_mueve": "cada montón se llena cuando la voz lo nombra; el del acceso queda chico y el de la atención en el servicio crece hasta ser el mayor; el humo del fogón de la casa",
+        "sostiene": [
+          {
+            "que": "las cuatro demoras del MSPAS, en ese orden",
+            "hecho": "visual-demoras-h01"
+          },
+          {
+            "que": "105, 40, 16 y 239 de 400 muertes por demora (2019)",
+            "hecho": "visual-demoras-h02"
+          },
+          {
+            "que": "la forma de las estaciones y de las figuras",
+            "generico": true
+          },
+          {
+            "que": "las tres primeras del lado de la comunidad y la cuarta del lado del servicio de salud",
+            "hecho": "visual-demoras-h03"
+          },
+          {
+            "que": "la cuarta como servicio de salud en general; la puerta de hospital es convención de dibujo",
+            "hecho": "visual-demoras-h05"
+          },
+          {
+            "que": "cada figura en una sola demora (clasificación del MSPAS)",
+            "hecho": "visual-demoras-h04"
+          }
+        ],
+        "ilustrativa": "Un mecanismo: cada figura es una muerte contada por el MSPAS en 2019; las estaciones no son lugares reales."
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "hospital-1",
+      "mundo": "hospital",
+      "desde": 0.0,
+      "hasta": 15.1667,
+      "camara": [
+        {
+          "mira": "hospital.rampa",
+          "dist_m": 34,
+          "azimut": 104,
+          "elevacion": 13,
+          "t": 0.0
+        },
+        {
+          "mira": "hospital.llegada",
+          "dist_m": 27,
+          "azimut": 110,
+          "elevacion": 12,
+          "t": 3.6667
+        },
+        {
+          "mira": "hospital.llegada",
+          "dist_m": 32,
+          "azimut": 118,
+          "elevacion": 16,
+          "t": 5.6
+        },
+        {
+          "mira": "hospital.entrada",
+          "dist_m": 40,
+          "azimut": 124,
+          "elevacion": 20,
+          "t": 14.9667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "hospital.entrada",
+          "sfx": "impacto"
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "hospital.entrada",
+          "t": 11.6
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "hospital.entrada",
+          "texto": "Emergencia",
+          "sub": "Hospital genérico",
+          "t": 0.9333,
+          "hasta": 3.8667
+        }
+      ]
+    },
+    {
+      "id": "verapaz-2",
+      "mundo": "verapaz",
+      "desde": 15.1667,
+      "hasta": 35.6333,
+      "camara": [
+        {
+          "mira": "coban",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 15.1667
+        },
+        {
+          "mira": [
+            -90.17,
+            15.47
+          ],
+          "dist_km": 80,
+          "azimut": 5,
+          "elevacion": 52,
+          "t": 18.6
+        },
+        {
+          "mira": [
+            -90.17,
+            15.47
+          ],
+          "dist_km": 70,
+          "azimut": 10,
+          "elevacion": 50,
+          "t": 25.5333
+        },
+        {
+          "mira": [
+            -90.1,
+            15.56
+          ],
+          "dist_km": 175,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 28.4
+        },
+        {
+          "mira": "san-pedro-carcha",
+          "dist_km": 50,
+          "azimut": 20,
+          "elevacion": 45,
+          "t": 32.4
+        },
+        {
+          "mira": "coban",
+          "dist_km": 45,
+          "azimut": 25,
+          "elevacion": 44,
+          "t": 35.2
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "panzamala",
+          "sfx": "whoosh",
+          "t": 18.6
+        },
+        {
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "coban",
+            "santa-catalina-la-tinta",
+            "fray-bartolome-de-las-casas"
+          ],
+          "t": 28.4
+        },
+        {
+          "dur": 3.233,
+          "tipo": "energizar",
+          "pieza": "ruta-panzamala",
+          "desde": "panzamala",
+          "hasta": "coban",
+          "pulsos": 2,
+          "t": 32.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "panzamala",
+          "texto": "Panzamalá",
+          "sub": "Ubicación aproximada",
+          "t": 18.3667,
+          "hasta": 25.7
+        },
+        {
+          "lugar": "san-pedro-carcha",
+          "texto": "San Pedro Carchá",
+          "t": 20.0667,
+          "hasta": 25.7
+        },
+        {
+          "lugar": "coban",
+          "texto": "Hospital Regional de Cobán",
+          "t": 26.6,
+          "hasta": 35.6333
+        },
+        {
+          "lugar": "santa-catalina-la-tinta",
+          "texto": "Hospital",
+          "t": 28.1667,
+          "hasta": 30.1667
+        },
+        {
+          "lugar": "fray-bartolome-de-las-casas",
+          "texto": "Hospital",
+          "t": 28.1667,
+          "hasta": 30.1667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "casa-3",
+      "mundo": "casa",
+      "desde": 35.6333,
+      "hasta": 50.7333,
+      "camara": [
+        {
+          "mira": "casa.cocina",
+          "dist_m": 22,
+          "azimut": 30,
+          "elevacion": 30,
+          "t": 35.6333
+        },
+        {
+          "mira": "casa.cocina",
+          "dist_m": 10,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 42.1667
+        },
+        {
+          "mira": "casa.cocina",
+          "dist_m": 9,
+          "azimut": -10,
+          "elevacion": 18,
+          "t": 46.3333
+        },
+        {
+          "mira": "casa.cocina",
+          "dist_m": 20,
+          "azimut": 35,
+          "elevacion": 26,
+          "t": 50.2667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "casa.cocina",
+          "texto": "La comadrona",
+          "sub": "en la cocina",
+          "alto": 1.2,
+          "t": 41.9333,
+          "hasta": 50.7333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "camino-4",
+      "mundo": "camino",
+      "desde": 50.7333,
+      "hasta": 71.7333,
+      "camara": [
+        {
+          "mira": {
+            "actor": "traslado"
+          },
+          "dist_m": 70,
+          "azimut": 200,
+          "elevacion": 42,
+          "t": 50.7333
+        },
+        {
+          "mira": {
+            "actor": "traslado"
+          },
+          "dist_m": 55,
+          "azimut": 230,
+          "elevacion": 38,
+          "t": 58.2667
+        },
+        {
+          "mira": {
+            "actor": "traslado"
+          },
+          "dist_m": 75,
+          "azimut": 270,
+          "elevacion": 35,
+          "t": 61.0667
+        },
+        {
+          "mira": "camino.curva",
+          "dist_m": 200,
+          "azimut": 300,
+          "elevacion": 60,
+          "t": 64.4333
+        },
+        {
+          "mira": "camino.curva",
+          "dist_m": 230,
+          "azimut": 320,
+          "elevacion": 66,
+          "t": 71.2667
+        }
+      ],
+      "eventos": [],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "demoras-5",
+      "mundo": "demoras",
+      "desde": 71.7333,
+      "hasta": 93.7667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            -17
+          ],
+          "dist_m": 122,
+          "azimut": 10,
+          "elevacion": 40,
+          "t": 71.7333
+        },
+        {
+          "mira": [
+            0,
+            -17
+          ],
+          "dist_m": 116,
+          "azimut": 14,
+          "elevacion": 38,
+          "t": 81.7333
+        },
+        {
+          "mira": [
+            0,
+            -18
+          ],
+          "dist_m": 120,
+          "azimut": 5,
+          "elevacion": 42,
+          "t": 85.2667
+        },
+        {
+          "mira": [
+            4,
+            -20
+          ],
+          "dist_m": 118,
+          "azimut": 18,
+          "elevacion": 40,
+          "t": 90.9667
+        },
+        {
+          "mira": [
+            4,
+            -20
+          ],
+          "dist_m": 115,
+          "azimut": 22,
+          "elevacion": 40,
+          "t": 93.3
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-1",
+          "sfx": "whoosh",
+          "t": 74.4
+        },
+        {
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-2",
+          "t": 76.4333
+        },
+        {
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-3",
+          "t": 78.3667
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-4",
+          "t": 79.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "demoras.estacion-1",
+          "texto": "Reconocer el peligro",
+          "alto": 40,
+          "t": 74.1667,
+          "hasta": 75.7667
+        },
+        {
+          "lugar": "demoras.estacion-2",
+          "texto": "Decidir buscar ayuda",
+          "alto": 40,
+          "t": 76.2,
+          "hasta": 77.7333
+        },
+        {
+          "lugar": "demoras.estacion-3",
+          "texto": "Poder llegar",
+          "alto": 40,
+          "t": 78.1,
+          "hasta": 79.4
+        },
+        {
+          "lugar": "demoras.estacion-4",
+          "texto": "Recibir buena atención",
+          "alto": 150,
+          "t": 79.0333,
+          "hasta": 82.0333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "hospital-6",
+      "mundo": "hospital",
+      "desde": 93.7667,
+      "hasta": 104.0333,
+      "camara": [
+        {
+          "mira": "hospital.llegada",
+          "dist_m": 30,
+          "azimut": 120,
+          "elevacion": 14,
+          "t": 93.7667
+        },
+        {
+          "mira": "hospital.rampa",
+          "dist_m": 34,
+          "azimut": 104,
+          "elevacion": 13,
+          "t": 101.2333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "hospital.entrada",
+          "sfx": "grave",
+          "t": 97.0333
+        },
+        {
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "hospital.rampa",
+          "t": 99.6
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

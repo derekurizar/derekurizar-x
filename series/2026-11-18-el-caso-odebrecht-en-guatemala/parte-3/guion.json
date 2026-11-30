@@ -1,0 +1,331 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-3",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-3",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2012",
+   "titulo": "El préstamo",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2018",
+   "titulo": "El reparto",
+   "escena": 9
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Un funcionario de Guatemala eligió a quién pagaba Odebrecht. El acuerdo calla su nombre. Detrás de ese funcionario había también un intermediario con su propia tajada. Pero, según el Ministerio Público, todo empezó en 2011, cuando la constructora brasileña llegó a Guatemala y buscó al ministro de Comunicaciones, Alejandro Sinibaldi. Entonces, en diciembre de 2011, Sinibaldi se reunió por primera vez con directivos de Odebrecht. Para la fiscal Aldana, con él en el cargo se adjudicó y se firmó el contrato para ampliar la carretera CA-2 Occidente."
+  },
+  {
+   "acto": 2,
+   "texto": "Al año siguiente, en octubre de 2012, el Congreso aprobó US$399 millones de préstamo para ampliarla con Odebrecht. Seis años después, alguien de dentro de la constructora empezaría a hablar. En enero de 2018, la fiscalía y la comisión Cicig, de la ONU, hicieron público el relato de un colaborador de Odebrecht. Según él, el primer pago lo pidió el propio Sinibaldi. Para la fiscalía, el ministro también pedía el 7.5 % de cada proyecto. Los pagos de Brasil llegaban a cuentas que manejaba alguien designado por él. La del porcentaje era de su concuño, Juan Arturo Jegerlehner."
+  },
+  {
+   "acto": 3,
+   "texto": "Ese mismo mes, la fiscal Aldana sacó la cuenta del reparto: 11.6 millones de dólares eran para Sinibaldi. Y en ese reparto aparecía otro nombre: Manuel Baldizón, excandidato presidencial del partido Líder. Pero en medio quedaba otro hombre, distinto del concuño, entre la constructora y el ministro. Para el MP, era el intermediario de los pagos, y recibió 4.9 millones de dólares en sobornos. En mayo de 2024, el concuño aceptó cargos y fue condenado a 4 años y medio, conmutables por un pago. Pero en aquel reparto de 2018 también estaba Baldizón. ¿Qué hacía un candidato presidencial en el dinero de una carretera?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p3h1",
+   "escena": 8
+  },
+  {
+   "id": "p3h2",
+   "pasa_a": 4
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 1983,
+ "duracion_s": 131.8,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 3,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 3
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "Odebrecht: ¿quién?",
+  "linea": "El acuerdo calla su nombre",
+  "id": "g2",
+  "elegido_por": "usuario",
+  "recomendado": "g2"
+ },
+ "promesa": {
+  "texto": "Detrás de ese funcionario había también un intermediario con su propia tajada.",
+  "forma": "secreto",
+  "en": 2,
+  "pago": 10,
+  "revela": 1,
+  "pregunta": "¿Cuánto cobró el intermediario de Odebrecht?"
+ },
+ "bisagra": {
+  "texto": "Seis años después, alguien de dentro de la constructora empezaría a hablar.",
+  "forma": "presagio",
+  "en": 6,
+  "pago": 7
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Un funcionario de Guatemala eligió a quién pagaba Odebrecht. El acuerdo calla su nombre.",
+   "voz": "Un funcionario de Guatemala eligió a quién pagaba Odebrecht. El acuerdo calla su nombre.",
+   "dur": 6.406,
+   "hechos": [
+    "pol-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Detrás de ese funcionario había también un intermediario con su propia tajada.",
+   "voz": "Detrás de ese funcionario había también un intermediario con su propia tajada.",
+   "dur": 4.896,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Pero, según el Ministerio Público, todo empezó en 2011, cuando la constructora brasileña llegó a Guatemala y buscó al ministro de Comunicaciones, Alejandro Sinibaldi.",
+   "voz": "Pero, según el Ministerio Público, todo empezó en dos mil once, cuando la constructora brasileña llegó a Guatemala y buscó al ministro de Comunicaciones, Alejandro Sinibaldi.",
+   "dur": 11.718,
+   "hechos": [
+    "odb-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Alejandro Jorge Sinibaldi Aparicio · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Entonces, en diciembre de 2011, Sinibaldi se reunió por primera vez con directivos de Odebrecht. Para la fiscal Aldana, con él en el cargo se adjudicó y se firmó el contrato para ampliar la carretera CA-2 Occidente.",
+   "voz": "Entonces, en diciembre de dos mil once, Sinibaldi se reunió por primera vez con directivos de Odebrecht. Para la fiscal Aldana, con él en el cargo se adjudicó y se firmó el contrato para ampliar la carretera CA-dos Occidente.",
+   "dur": 14.609,
+   "hechos": [
+    "car-h01",
+    "fis-h04"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Thcerbedo · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Al año siguiente, en octubre de 2012, el Congreso aprobó US$399 millones de préstamo para ampliarla con Odebrecht.",
+   "voz": "Al año siguiente, en octubre de dos mil doce, el Congreso aprobó trescientos noventa y nueve millones de dólares de préstamo para ampliarla con Odebrecht.",
+   "dur": 9.261,
+   "hechos": [
+    "pol-h11"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Seis años después, alguien de dentro de la constructora empezaría a hablar.",
+   "voz": "Seis años después, alguien de dentro de la constructora empezaría a hablar.",
+   "dur": 5.563,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "En enero de 2018, la fiscalía y la comisión Cicig, de la ONU, hicieron público el relato de un colaborador de Odebrecht. Según él, el primer pago lo pidió el propio Sinibaldi.",
+   "voz": "En enero de dos mil dieciocho, la fiscalía y la comisión Cicig, de la Onu, hicieron público el relato de un colaborador de Odebrecht. Según él, el primer pago lo pidió el propio Sinibaldi.",
+   "dur": 11.943,
+   "hechos": [
+    "odb-h11"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "explica",
+   "pantalla": "Para la fiscalía, el ministro también pedía el 7.5 % de cada proyecto. Los pagos de Brasil llegaban a cuentas que manejaba alguien designado por él. La del porcentaje era de su concuño, Juan Arturo Jegerlehner.",
+   "voz": "Para la fiscalía, el ministro también pedía el siete punto cinco por ciento de cada proyecto. Los pagos de Brasil llegaban a cuentas que manejaba alguien designado por él. La del porcentaje era de su concuño, Juan Arturo Jegerlehner.",
+   "dur": 15.79,
+   "hechos": [
+    "odb-h12",
+    "odb-h11"
+   ],
+   "fotos": [],
+   "animacion": "desvio-tanque",
+   "mecanismo": "balance"
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Ese mismo mes, la fiscal Aldana sacó la cuenta del reparto: 11.6 millones de dólares eran para Sinibaldi. Y en ese reparto aparecía otro nombre: Manuel Baldizón, excandidato presidencial del partido Líder.",
+   "voz": "Ese mismo mes, la fiscal Aldana sacó la cuenta del reparto: once millones seiscientos mil dólares eran para Sinibaldi. Y en ese reparto aparecía otro nombre: Manuel Baldizón, excandidato presidencial del partido Líder.",
+   "dur": 15.662,
+   "hechos": [
+    "car-h10"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Carlos Sebastián · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "Pero en medio quedaba otro hombre, distinto del concuño, entre la constructora y el ministro. Para el MP, era el intermediario de los pagos, y recibió 4.9 millones de dólares en sobornos.",
+   "voz": "Pero en medio quedaba otro hombre, distinto del concuño, entre la constructora y el ministro. Para el eme pe, era el intermediario de los pagos, y recibió cuatro millones novecientos mil dólares en sobornos.",
+   "dur": 13.92,
+   "hechos": [
+    "fis-h06",
+    "car-h10"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "En mayo de 2024, el concuño aceptó cargos y fue condenado a 4 años y medio, conmutables por un pago.",
+   "voz": "En mayo de dos mil veinticuatro, el concuño aceptó cargos y fue condenado a cuatro años y medio, conmutables por un pago.",
+   "dur": 8.506,
+   "hechos": [
+    "jus-h19"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "Pero en aquel reparto de 2018 también estaba Baldizón. ¿Qué hacía un candidato presidencial en el dinero de una carretera? Sígueme: en la cuarta parte te cuento qué pasó con el candidato y los diputados.",
+   "voz": "Pero en aquel reparto de dos mil dieciocho también estaba Baldizón. ¿Qué hacía un candidato presidencial en el dinero de una carretera? Sígueme: en la cuarta parte te cuento qué pasó con el candidato y los diputados.",
+   "dur": 16.274,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó",
+  "resumen": [
+   "Un ministro señalado en 2018",
+   "Un concuño condenado en 2024",
+   "Un candidato en la cuenta"
+  ],
+  "texto": "Pero en aquel reparto de 2018 también estaba Baldizón. ¿Qué hacía un candidato presidencial en el dinero de una carretera?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Qué hacía un candidato presidencial en el dinero de una carretera?",
+  "invitacion": "Sígueme: en la cuarta parte te cuento qué pasó con el candidato y los diputados."
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 3 de 7: El ministro de la carretera · el caso Odebrecht en Guatemala\nOdebrecht y el exministro Alejandro Sinibaldi: lo que un colaborador relató en 2018, el porcentaje por proyecto que señala el MP y las cuentas por donde pasaba el dinero.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 3 de 7: El ministro de la carretera · el caso Odebrecht en Guatemala\nOdebrecht en Guatemala: la reunión con el ministro de Comunicaciones, el reparto que presentó la fiscalía en 2018 y el intermediario de los pagos.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 3 de 7: El ministro de la carretera · el caso Odebrecht en Guatemala\nOdebrecht y el ministro de la carretera CA-2 Occidente: lo que el MP y la Cicig presentaron en 2018 y el concuño que aceptó cargos en 2024.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "Odebrecht y el ministro de la carretera (3/7) #Shorts\nSerie · Parte 3 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

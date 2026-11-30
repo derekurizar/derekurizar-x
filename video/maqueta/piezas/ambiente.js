@@ -91,8 +91,11 @@
         semaforos = [];                                               // {fl: [verde, ámbar, rojo] en three, fase}
         const sem = (p.semilla || 1) * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const I = p.items || {};
-        const cada = (clase, fn) => { const a = I[clase] || []; for (let i = 0, n = 0; i + 3 < a.length; i += 4, n++) fn(a[i], a[i + 1], a[i + 2], a[i + 3], n); };
         const H0 = (x, y) => ctx.suelo(x, y);     // el suelo del mundo: el ambiente no se sube al relieve de otra pieza
+        // m282: lo que caería bajo el relieve de otra pieza (la ladera de un cafetal, una rampa) quedaría enterrado: no se
+        // dibuja. Las reglas ya lo esquivan (la caja de cada pieza con polígono); esto cubre lo que su relieve sube de más
+        const enterrado = (x, y) => ctx.altura(x, y) - H0(x, y) > 0.15 * metros(1);
+        const cada = (clase, fn) => { const a = I[clase] || []; for (let i = 0, n = 0; i + 3 < a.length; i += 4, n++) if (!enterrado(a[i], a[i + 1])) fn(a[i], a[i + 1], a[i + 2], a[i + 3], n); };
         // ---------------- vegetación
         const copa = (x, y, r, e, n, k0) => {
           const h = H0(x, y), alto = 2.4 * e, R = 2.1 * e, col = cCopa[Math.floor(hz(n, k0) * 3) % 3], f = hz(n, k0 + 1) * TAU;

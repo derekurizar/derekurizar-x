@@ -1,0 +1,182 @@
+{
+ "tipo": "ingeniocorte",
+ "clase": "pieza",
+ "cuando": "ingenio azucarero genérico que se abre como juguete: de la báscula al ensacado, con gente, lámparas y el color de cada etapa (jugo, meladura, cristal)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del patio de fábrica (un lugar del mundo, o [x, y] en metros en un esquema): ≈ 24 × 40 m por `tamano`, con el patio de caña hacia v− (−20…−37 m) y el camino con la báscula hacia u+ (hasta +31 m). Publica los lugares bascula, descarga, picado, molinos, calderas, turbina, chimenea, clarificador, evaporadores, tachos, centrifugas, secadora, ensacado y patio, y el camino «entrada» (punta del camino → báscula → volteo)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el frente (grados; 0 = este, 90 = norte): las naves de molienda y calderas quedan al frente, la fábrica al fondo, el patio de caña a la derecha (v−). Para verlo de frente: azimut ≈ rumbo + 90 (± 30), elevación 25–45°, dist_m 55–85 (todo) o 15–25 sobre una estación"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de maqueta en metros; la gente va ×1.3 para leerse)"
+  },
+  "abierto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto está abierto: 0 = cerrado (techos y paredes), 1 = los techos se levantaron y se esfumaron y las paredes quedaron a media rodilla: se ve la línea de adentro. Abierto y con la cámara a menos de ≈ 30 m de una estación, columnas y vigas bajan con las paredes para que se vean las máquinas"
+  },
+  "abrir_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que se abre solo (de `abierto` a 1 en abrir_s): «así se hace por dentro». También lo abre un evento que escriba la fase «abrir» de la pieza (0–1)"
+  },
+  "abrir_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    20
+   ],
+   "defecto": 4,
+   "descripcion": "cuánto tarda en abrirse con abrir_desde"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "operarios sin rostro (objeto persona), en este orden: báscula (atiende), ensacado (lleva sacos), centrífugas, molinos, calderas (atienden), patio de caña (de pie), ensacado (cose), tachos, turbina (habla), clarificador ; con gente (≥ 1), además uno fijo en la plataforma de los tachos"
+  },
+  "humo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto humo sale de la chimenea y vapor de la torre de enfriamiento (0 = nada)"
+  },
+  "lamparas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "enciende las lámparas de cada estación también de día (de noche se encienden siempre); se prenden una por estación en el orden de la línea"
+  },
+  "lamparas_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "segundo en que empieza a encenderse la primera lámpara (cada estación, 0.35 s después de la anterior)"
+  },
+  "patio_cana": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánta caña hay en el patio: de 2 a 5 montones y de 0 a 2 camiones con jaula estacionados"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo (tonos, montones, fase del camión y de la gente)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "ingenio",
+  "tipo": "ingeniocorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "abierto": 0,
+  "abrir_desde": 1.5,
+  "abrir_s": 4,
+  "personas": 8,
+  "humo": 0.8,
+  "lamparas": true,
+  "lamparas_desde": 4,
+  "patio_cana": 0.7,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "naves de lámina con franja de ventanas, estructura y techos de dos aguas que se levantan",
+  "chimenea de ladrillo con humo y torre de enfriamiento con ventiladores",
+  "patio de caña con montones y camiones con jaula",
+  "báscula de camiones con caseta y el camino «entrada»",
+  "volteo lateral y mesa alimentadora con caña",
+  "picado con cuchillas que giran",
+  "tándem de molinos con masas que giran, agua y bandeja de jugo",
+  "banda de bagazo a las calderas con hogar encendido y domo",
+  "turbina con generador y acople que gira",
+  "clarificador con rastra y filtro de tambor con cachaza",
+  "evaporadores en fila y tachos con condensador",
+  "centrífugas con canasta que gira sobre su plataforma",
+  "elevador y secadora de tambor",
+  "ensacado: tolva, saco que se llena, máquina de coser, banda y montón de sacos lisos",
+  "tubos de jugo y de vapor entre estaciones",
+  "lámparas por estación y reflectores del patio",
+  "el hilo del color por etapa: jugo turbio verde-pardo (molinos → clarificador), jugo claro, meladura ámbar en evaporadores y tachos, masa en el malaxador, cristal blanco desde las centrífugas hasta el saco"
+ ],
+ "animado": "el camión entra, se pesa, vuelca la caña y sale; la caña, el bagazo y el azúcar corren por sus bandas; giran cuchillas, masas, rastra, filtro, canastas, secadora, acople y ventiladores; cae agua sobre los molinos; sube humo; el saco se llena y los sacos viajan; el fuego tiembla; las naves se abren y las lámparas se encienden por estación",
+ "gente": true,
+ "poses": [
+  "atender",
+  "cargar",
+  "de_pie",
+  "hablar"
+ ],
+ "distancia_m": [
+  15,
+  85
+ ],
+ "caja_m": [
+  43,
+  60,
+  29
+ ]
+}

@@ -20,6 +20,11 @@ protagonista), `arco`, `actos` (3 títulos), `espina` (las cuatro frases), `hilo
 `personajes` (nombres), `periodos` (títulos), `ejes` (ids), `paleta` y `justicia` (true si
 hay personas señaladas en un caso judicial).
 
+Si el protagonista es una marca, una empresa o una institución, declara su sitio oficial en
+`dominios_propios` (`["pinulitogt.com"]`): sin él su og:image no se puede bajar y sus páginas
+no cuentan como fuente propia (m243; `encuadre --check` y `hechos --check` avisan y sugieren
+el dominio que encuentren en las fuentes leídas).
+
 En RE-ENCUADRE (la directiva trae `desde: encuadre`): tu insumo es `python3
 scripts/historia.py digesto <TRABAJO> --para editor`, sin búsquedas; conserva tema, slug,
 protagonista, revelaciones, fotos_clave, ejes, periodos, paleta, sensibles y no_afirma, y

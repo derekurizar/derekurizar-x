@@ -11,14 +11,23 @@
 // (sentado, sentado_sorber), taza con su asa (sentado_sorber).
 // POSES (`est.pose`: el nombre que pidió quien la puso; o un objeto {nombre, periodo, fase, saco, banco} con el que una pieza
 // sincroniza el ciclo con lo suyo y apaga un accesorio que dibuja ella): de_pie (respira, mira alrededor), caminar (paso de
-// 0.9–1.1 s con rodillas y codos, escalado por `vel`), cosechar (el brazo sube a la rama y baja al costal), rastrillar (torso
+// 0.9–1.1 s con rodillas y codos, escalado por `vel`; con `est.dist` —metros recorridos— el paso va ligado al suelo), cosechar (el brazo sube a la rama y baja al costal), rastrillar (torso
 // inclinado, el rastrillo va y viene; si avanza, pasos cortos), cargar (sube el saco del pecho a una tolva alta, lo inclina,
 // lo baja: fases 0.1 · 0.3 · 0.76 · 0.9 de su ciclo, ~6 s), sorber (lleva el vaso a la cintura y lo sube a la boca cada
 // 4–6 s; camina si avanza), sentado (cadera abajo, rodillas a 90°, manos en los muslos), atender (detrás de un mostrador: las
 // manos al frente se mueven poco), clasificar (frente a una mesa: inclinado, las dos manos alternan barridas cortas sobre la
 // mesa; `mesa` = su altura), descargar (toma un costal de la plataforma de un camión, lo lleva al hombro, se da la vuelta,
-// camina dos pasos, lo deja en el suelo y vuelve; `alto` = la altura donde lo toma, `alcance` = a cuánto está la orilla),
-// sentado_sorber (como sentado; sube la taza de la mesa a la boca cada 4–6 s y la baja; `mesa`, `taza: false`). Sin pose pedida: `caminar` si vel > 0.3 m/s (o si nadie da la velocidad), `de_pie` si no.
+// camina dos pasos, lo deja en el suelo y vuelve; los costales quedan en una PILA que crece (hasta 8; `pila: 0` = el costal se
+// va como antes); `alto` = la altura donde lo toma, `alcance` = a cuánto está la orilla),
+// sentado_sorber (como sentado; sube la taza de la mesa a la boca cada 4–6 s y la baja; `mesa`, `taza: false`), pedalear (en
+// la bici de objetos/bicicleta.js, los pies en los pedales), patinar (patines en línea: empuja y se desliza). Sin pose pedida: `caminar` si vel > 0.3 m/s (o si nadie da la velocidad), `de_pie` si no.
+// m404/m418: empujar_vara (el balsero: hinca la vara adelante, la empuja hacia atrás bajando las manos por ella y la saca;
+// `vara` = su largo, 4.2 m; `periodo`), hachar (alza el hacha sobre la cabeza y la deja caer sobre un trozo al frente;
+// `tronco: false` lo apaga), empujar (inclinada, las dos manos al frente a la altura `alto` —1.1 m—: una carreta, un carro
+// varado; si avanza, pasos cortos), hablar y gesticular (de pie, las manos marcan lo que dice; gesticular, más amplio y con
+// las dos), sentado_escribir (sentada frente a una mesa de altura `mesa` —0.74 m—: la mano derecha escribe con el lápiz
+// sobre la hoja y la izquierda la sostiene; `banco: false`, `papel: false`). MOCHILA: `mochila: true` (o 1) en cualquier
+// pose (el actor la pide con `pose_param`).
 // Todo es función pura de t, desfasada por instancia con ctx.hash(i).
 (function (MAQ) {
   const B = (T, l, h, w, x, y, z) => new T.BoxGeometry(l, h, w).translate(x, y + h / 2, z);   // caja con la base en y
@@ -27,8 +36,27 @@
   const PIERNA = 0.28, BRAZO = 0.23, TAU = 2 * Math.PI;
   const s3 = (u) => { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); };
   const fr = (x) => ((x % 1) + 1) % 1;
-  const ACC = ["sombrero", "costal", "rastrillo", "saco", "vaso", "delantal", "banco", "taza"];
-  const POSES = ["de_pie", "caminar", "cosechar", "rastrillar", "cargar", "sorber", "sentado", "atender", "clasificar", "descargar", "sentado_sorber"];
+  // la PILA de `descargar` (m281): hasta NPILA costales que se quedan donde los dejó, en dos capas; [dx, dy, dz] de cada lugar
+  // desde donde cae el primero (dx hacia atrás, lejos del camión; dy, la segunda capa)
+  const PILA = [[0, 0, 0], [0, 0, 0.36], [0, 0, -0.36], [-0.52, 0, 0], [-0.52, 0, 0.36], [-0.52, 0, -0.36], [0, 0.28, 0.18], [0, 0.28, -0.18]];
+  const NPILA = PILA.length;
+  const ZANCADA = 1.5;                  // m por ciclo de paso (dos pasos) cuando quien la lleva da la distancia (`est.dist`)
+  const ACC = ["sombrero", "costal", "rastrillo", "saco", "vaso", "delantal", "banco", "taza"].concat(PILA.map((_, k) => "pila" + k),
+    ["bici_cuadro", "bici_rueda_t", "bici_rueda_d", "bici_biela", "patin_d", "patin_i"], ["mochila", "vara", "hacha", "tronco", "papel", "lapiz"]);
+  const ZPATIN = 3.2, SK = 0.1;          // m por ciclo de zancada al patinar (con `est.dist`) · lo que suben los patines
+  const POSES = ["de_pie", "caminar", "cosechar", "rastrillar", "cargar", "sorber", "sentado", "atender", "clasificar", "descargar", "sentado_sorber", "pedalear", "patinar",
+    "empujar_vara", "hachar", "empujar", "hablar", "gesticular", "sentado_escribir"];
+  const VARA = 4.2, VARA_ARRIBA = 0.6;   // la vara del balsero: largo y lo que sobresale arriba de la mano de arriba (m)
+  const MANGO = 0.82;                    // el mango del hacha: de la mano izquierda (el cabo) a la cabeza (m)
+  // IK de dos huesos de la PIERNA: el pie (la suela) hacia (fx, fy) del objeto con el cuerpo corrido (dx, dy) → [rz del muslo,
+  // rz de la rodilla] (0 = colgando; muslo + = hacia adelante; rodilla − = se dobla hacia atrás)
+  const ikPierna = (fx, fy, dx, dy) => {
+    const L1 = CADERA - RODILLA, L2 = RODILLA, vx = fx - dx, vy = fy - (CADERA + dy);
+    const d = Math.max(0.1, Math.min(L1 + L2 - 0.003, Math.hypot(vx, vy))), fT = Math.atan2(vx, -vy);
+    const al = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+    const be = Math.acos(Math.max(-1, Math.min(1, (L2 * L2 + d * d - L1 * L1) / (2 * L2 * d))));
+    return [fT + al, -(al + be)];
+  };
   // sentado_sorber: cuánto está arriba la taza (0 en la mesa, 1 en la boca) a qq segundos de su ciclo. Lo exporta el objeto
   // (tazaArriba) para que una pieza apague el vapor de la mesa mientras la taza no está
   const sorbo = (qq) => (qq < 0.8 ? s3(qq / 0.8) : qq < 1.9 ? 1 : qq < 2.7 ? 1 - s3((qq - 1.9) / 0.8) : 0);
@@ -65,6 +93,18 @@
       rastrillo: { pivote: [0.5, 1.0, 0.05], padre: "cuerpo" },
       banco: { pivote: [0, 0, 0] },
       taza: { pivote: [0.005, MUNECA - 0.05, HZ], padre: "antebrazo_d" },
+      // m404/m418: la mochila (en la espalda: sigue al torso), la vara del balsero y el hacha (en el marco del cuerpo: la pose
+      // las pone donde están las manos), el trozo donde se hacha, la hoja sobre la mesa y el lápiz en la mano derecha
+      mochila: { pivote: [-0.22, 1.1, 0], padre: "torso" },
+      vara: { pivote: [0, 0, 0], padre: "cuerpo" }, hacha: { pivote: [0, 0, 0], padre: "cuerpo" }, tronco: { pivote: [0, 0, 0] },
+      papel: { pivote: [0, 0, 0] }, lapiz: { pivote: [0.005, MUNECA - 0.06, HZ], padre: "antebrazo_d" },
+      // la bicicleta de `pedalear` (geometría de objetos/bicicleta.js → MAQ.BICI) y los patines de `patinar`
+      bici_cuadro: { pivote: [0, 0, 0] }, bici_rueda_t: { pivote: [-0.52, 0.34, 0] }, bici_rueda_d: { pivote: [0.53, 0.34, 0] },
+      bici_biela: { pivote: [-0.02, 0.3, 0] },
+      patin_d: { pivote: [0, RODILLA, PZ], padre: "espinilla_d" }, patin_i: { pivote: [0, RODILLA, -PZ], padre: "espinilla_i" },
+      // los costales de la pila (descargar): sin padre, quietos en el marco del objeto; la pose los pone en su lugar
+      pila0: { pivote: [0, 0, 0] }, pila1: { pivote: [0, 0, 0] }, pila2: { pivote: [0, 0, 0] }, pila3: { pivote: [0, 0, 0] },
+      pila4: { pivote: [0, 0, 0] }, pila5: { pivote: [0, 0, 0] }, pila6: { pivote: [0, 0, 0] }, pila7: { pivote: [0, 0, 0] },
     },
     // sentado_sorber: 0–1, la taza arriba en t (con el periodo y la fase que la pieza le pasó a la pose)
     tazaArriba(t, periodo, fase) { return sorbo(fr(t / periodo + fase) * periodo); },
@@ -121,6 +161,45 @@
         { geo: new T.CylinderGeometry(0.038, 0.038, 0.004, 14).translate(0.08, MUNECA - 0.05 + 0.037, HZ), color: L("tierra_media").multiplyScalar(0.3), grupo: "taza" },
         { geo: new T.TorusGeometry(0.022, 0.0075, 6, 12).translate(0.032, MUNECA - 0.05 + 0.005, HZ), color: taza, grupo: "taza" },
       ];
+      // los costales de la pila: el mismo saco (0.5 × 0.3 × 0.34, base en el suelo) con su amarre, un tono distinto cada uno
+      for (let k = 0; k < NPILA; k++) {
+        const c = yute.clone().multiplyScalar(0.9 + 0.05 * (k % 3));
+        P.push({ geo: B(T, 0.5, 0.3, 0.34, 0, 0, 0), color: c, grupo: "pila" + k });
+        P.push({ geo: B(T, 0.08, 0.16, 0.2, -0.27, 0.07, 0), color: c.clone().multiplyScalar(0.8), grupo: "pila" + k });
+      }
+      // la BICICLETA (pedalear): la de objetos/bicicleta.js, con el cuadro en un tono fijo (la camisa es la que lleva el tinte)
+      if (MAQ.BICI) for (const q of MAQ.BICI.partes(ctx, { pre: "bici_", cuadro: tonos.secundario.clone().lerp(tonos.linea, 0.25) })) P.push(q);
+      // los PATINES en línea (patinar): bota alta, la placa, el riel y cuatro ruedas bajo la suela (suben SK = 0.1 m)
+      { const bota = tonos.muro.clone().lerp(tonos.linea, 0.25), rueda = L("luces").lerp(tonos.linea, 0.45), riel = tonos.linea.clone().lerp(tonos.muro, 0.5);
+        for (const [sd, z] of [["d", PZ], ["i", -PZ]]) {
+          const g = "patin_" + sd;
+          P.push({ geo: B(T, 0.17, 0.2, 0.155, 0.0, 0.05, z), color: bota, grupo: g });
+          P.push({ geo: B(T, 0.28, 0.03, 0.12, 0.045, -0.03, z), color: bota.clone().multiplyScalar(0.8), grupo: g });
+          P.push({ geo: B(T, 0.3, 0.03, 0.03, 0.045, -0.06, z), color: riel, grupo: g });
+          for (let k = 0; k < 4; k++) P.push({ geo: new T.CylinderGeometry(0.035, 0.035, 0.024, 10).rotateX(Math.PI / 2).translate(-0.065 + 0.073 * k, -0.065, z), color: rueda, grupo: g });
+        } }
+      // MOCHILA (m404): el cuerpo en la espalda, la tapa, la bolsa de enfrente y las dos correas que pasan por los hombros
+      { const mo = dia ? L("tierra_alta").lerp(tonos.linea, 0.35) : tonos.muro.clone().lerp(tonos.linea, 0.45).lerp(tonos.secundario, 0.15);
+        P.push({ geo: B(T, 0.19, 0.46, 0.34, -0.24, 0.94, 0), color: mo, grupo: "mochila" });
+        P.push({ geo: B(T, 0.21, 0.07, 0.32, -0.24, 1.36, 0), color: mo.clone().multiplyScalar(0.82), grupo: "mochila" });
+        P.push({ geo: B(T, 0.06, 0.2, 0.26, -0.355, 0.98, 0), color: mo.clone().multiplyScalar(0.9), grupo: "mochila" });
+        for (const z of [-0.11, 0.11]) {
+          P.push({ geo: B(T, 0.32, 0.03, 0.05, -0.02, HOMBRO - 0.01, z), color: mo.clone().multiplyScalar(0.7), grupo: "mochila" });
+          P.push({ geo: B(T, 0.025, 0.36, 0.05, 0.15, 1.05, z), color: mo.clone().multiplyScalar(0.7), grupo: "mochila" });
+        } }
+      // VARA del balsero (m404): a lo largo de −y desde el pivote (la mano de arriba), con VARA_ARRIBA de más por encima
+      P.push({ geo: new T.CylinderGeometry(0.024, 0.03, VARA, 8).translate(0, VARA_ARRIBA - VARA / 2, 0), color: madera, grupo: "vara" });
+      // HACHA (m418): el mango a lo largo de +x desde el pivote (la mano del cabo) y la cabeza de fierro con su filo abajo
+      P.push({ geo: new T.CylinderGeometry(0.02, 0.024, MANGO + 0.1, 8).rotateZ(Math.PI / 2).translate((MANGO + 0.1) / 2 - 0.06, 0, 0), color: madera, grupo: "hacha" });
+      P.push({ geo: B(T, 0.09, 0.07, 0.05, MANGO - 0.01, 0.0, 0), color: fierro, grupo: "hacha" });
+      P.push({ geo: B(T, 0.13, 0.14, 0.022, MANGO + 0.005, -0.14, 0), color: fierro.clone().multiplyScalar(1.15), grupo: "hacha" });
+      // el TROZO donde se hacha: un tronco corto al frente (1.05 m) con su corte claro, y un leño encima
+      P.push({ geo: new T.CylinderGeometry(0.22, 0.24, 0.4, 12).translate(1.05, 0.2, 0), color: madera.clone().multiplyScalar(0.9), grupo: "tronco" });
+      P.push({ geo: new T.CylinderGeometry(0.205, 0.205, 0.01, 12).translate(1.05, 0.405, 0), color: paja.clone().lerp(madera, 0.4), grupo: "tronco" });
+      P.push({ geo: new T.CylinderGeometry(0.06, 0.06, 0.34, 8).rotateX(Math.PI / 2).translate(1.05, 0.46, 0.02), color: madera, grupo: "tronco" });
+      // la HOJA sobre la mesa (sentado_escribir; la altura la pone la pose) y el LÁPIZ en la mano derecha (hacia abajo)
+      P.push({ geo: B(T, 0.21, 0.004, 0.29, 0, 0, 0), color: tonos.secundario.clone().lerp(L("luces"), 0.35).multiplyScalar(noche ? 0.8 : 1.12), grupo: "papel" });
+      P.push({ geo: eje(new T.CylinderGeometry(0.006, 0.006, 0.15, 6)).translate(-0.04, MUNECA - 0.07, HZ - 0.02), color: L("luces").lerp(tonos.techo, 0.4), grupo: "lapiz" });
       // la correa del costal: del costal (derecha, abajo) al hombro izquierdo, por delante del pecho
       { const a = [0.15, 0.98, 0.3], b = [0.15, HOMBRO + 0.02, -0.18], dy = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dy, dz);
         P.push({ geo: new T.BoxGeometry(0.02, l, 0.05).rotateX(Math.atan2(dz, dy)).translate(a[0], (a[1] + b[1]) / 2, (a[2] + b[2]) / 2),
@@ -159,7 +238,9 @@
       const brazo = (s, tx, ty, th, dy, rx = 0) => { const [a, e] = ik(tx, ty, th, dy); pon("brazo_" + s, [rx, 0, a]); pon("antebrazo_" + s, [0, 0, e]); };
       // el paso (lo comparten caminar, rastrillar y sorber): f = cuánto camina (por la velocidad)
       const paso = (f, amp = 1) => {
-        const per = 0.9 + 0.2 * h(i, 81), w = TAU * (t / (2 * per) + h(i, 82)), s = f * Math.sin(w), c = Math.cos(w);
+        // con la distancia recorrida (`est.dist`, m) el paso va ligado al suelo (los pies no resbalan); sin ella, por reloj
+        const per = 0.9 + 0.2 * h(i, 81), dist = typeof E.dist === "number" ? E.dist : null;
+        const w = TAU * (dist !== null ? dist / (ZANCADA * (0.92 + 0.16 * h(i, 81))) + h(i, 82) : t / (2 * per) + h(i, 82)), s = f * Math.sin(w), c = Math.cos(w);
         const a = PIERNA * (0.9 + 0.2 * h(i, 83)) * s * amp;
         pon("pierna_d", [0, 0, a]); pon("pierna_i", [0, 0, -a]);
         pon("espinilla_d", [0, 0, -f * amp * (0.08 + 0.5 * Math.max(0, c))]); pon("espinilla_i", [0, 0, -f * amp * (0.08 + 0.5 * Math.max(0, -c))]);
@@ -277,8 +358,13 @@
         // (0.75 m) de donde lo pusieron; se arrima, lo jala al hombro derecho, se da la vuelta, camina dos pasos, se agacha, lo
         // deja en el suelo, se da la vuelta y vuelve. Ciclo ~7 s (fases 0.1 · 0.28 · 0.36 · 0.56 · 0.7 · 0.77 · 0.96).
         // El costal es el `saco` (con `saco: false` no sale: lo dibuja la pieza). En el suelo queda quieto hasta 0.9 y se va.
-        const per = O.periodo || 6.6 + 1.0 * h(i, 111), f = fr(t / per + (O.fase !== undefined ? O.fase : h(i, 112)));
+        const per = O.periodo || 6.6 + 1.0 * h(i, 111), f0 = O.fase !== undefined ? O.fase : h(i, 112), f = fr(t / per + f0);
         const solo = O.saco !== false;
+        // la pila (m281): cuántos costales ya quedaron (las veces que el ciclo pasó por 0.9 desde t = 0) y dónde cae el de
+        // ahora; con `pila: 0` (o sin saco propio) el costal del suelo se encoge y se va, como antes
+        const NP_ = solo ? Math.max(0, Math.min(NPILA, O.pila === undefined || O.pila === true ? NPILA : (+O.pila || 0))) : 0;
+        const hechos = Math.max(0, Math.floor(t / per + f0 - 0.9) - Math.floor(f0 - 0.9));
+        const enPila = Math.min(hechos, NP_), lugar = hechos < NP_ ? PILA[hechos] : null;
         const alto = O.alto || 1.3, AC = O.alcance || 0.75, X1 = Math.max(0, AC - 0.5), X2 = X1 - (O.trecho || 0.9);
         let X = X1, yaw = 0, q = 0, b = 0, e = 1, camina = 0, cae = -1;
         if (f < 0.1) { e = s3(f / 0.1); }
@@ -310,13 +396,14 @@
         const enSuelo = cae >= 0 || f >= 0.7;
         if (enSuelo) {
           // en el suelo, quieto en el mundo: dónde quedó (marco del padre) y de vuelta al marco del cuerpo que ya se mueve
-          const g = cae >= 0 ? Math.min(1, cae) : 1, py = 0.62 - (0.62 - 0.15) * g * g;
-          const wx = X2 - bajo[0], wz = 0, c = Math.cos(yaw), sn = Math.sin(yaw), ax = wx - X, az = wz;
+          const L0 = lugar || [0, 0, 0], g = cae >= 0 ? Math.min(1, cae) : 1, py = 0.62 - (0.62 - 0.15 - L0[1]) * g * g;
+          const wx = X2 - bajo[0] + L0[0] * g, wz = L0[2] * g, c = Math.cos(yaw), sn = Math.sin(yaw), ax = wx - X, az = wz;
           cx = ax * c - az * sn; cz = ax * sn + az * c; cy = py - dy; ry = Math.PI - yaw; rx = 0; rz = 0.12 * g;
-          if (f >= 0.9) ks = 1 - s3((f - 0.9) / 0.1);
+          if (f >= 0.9) ks = lugar ? 0 : 1 - s3((f - 0.9) / 0.1);   // con lugar en la pila, la pila lo toma en 0.9
         }
         if (f < 0.05) ks = s3(f / 0.05);
         G.saco = [rx, ry, rz, cx - 0.38, cy - 1.2, cz, solo ? ks : 0];
+        for (let k = 0; k < enPila; k++) { const L1_ = PILA[k]; G["pila" + k] = [0, 0.04 * (h(i * 7 + k, 113) - 0.5), 0, X2 - bajo[0] + L1_[0], L1_[1], L1_[2], 1]; }
         // las manos: a los costados del costal mientras lo jala; luego la derecha lo sostiene en el hombro; al bajar, las dos
         const reposo = [0.03, 0.8];
         const lerp2 = (A, B2, k) => [A[0] + (B2[0] - A[0]) * k, A[1] + (B2[1] - A[1]) * k];
@@ -337,6 +424,40 @@
         }
         brazo("d", md[0], md[1], th, dy, rxd); brazo("i", mi[0], mi[1], th, dy, rxi);
         pon("cabeza", [-0.22 * q * (1 - b), 0, (b > 0 ? -0.3 * b : 0.25 * (1 - q) * e - 0.05)]);
+      } else if (nom === "pedalear") {
+        // m353: sentada en el sillín de la bici (MAQ.BICI, objetos/bicicleta.js), inclinada al manubrio; los pies siguen los
+        // pedales (IK de la pierna) y las ruedas y la biela giran con lo recorrido (est.dist; si no, vel × t, o 4 m/s)
+        const BI = MAQ.BICI;
+        if (BI) {
+          for (const g of ["bici_cuadro", "bici_rueda_t", "bici_rueda_d", "bici_biela"]) ve(g);
+          const d = BI.recorrido(t, E, 4) + 5 * h(i, 131), a = BI.giro(d), ph = a / BI.RELACION;
+          G.bici_rueda_t[2] = a; G.bici_rueda_d[2] = a; G.bici_biela[2] = ph;
+          const dx = BI.SILLIN[0] + 0.02, dy = BI.SILLIN[1] + 0.025 - (CADERA - 0.1), th = -0.55 + 0.015 * Math.sin(2 * ph);
+          pon("cuerpo", [0, 0, 0, dx, dy, 0]);
+          pon("torso", [0, 0, th]);
+          for (const [sd, q] of [["d", ph], ["i", ph + Math.PI]]) {
+            const [aa, bb] = ikPierna(BI.BB[0] + BI.BIELA * Math.cos(q), BI.BB[1] + BI.BIELA * Math.sin(q) + 0.012, dx, dy);
+            pon("pierna_" + sd, [sd === "d" ? -0.02 : 0.02, 0, aa]); pon("espinilla_" + sd, [0, 0, bb]);
+          }
+          brazo("d", BI.MANUBRIO[0] - dx, BI.MANUBRIO[1] + 0.02, th, dy, 0.02); brazo("i", BI.MANUBRIO[0] - dx, BI.MANUBRIO[1] + 0.02, th, dy, -0.02);
+          pon("cabeza", [0, 0.1 * mira, 0.38]);
+        }
+      } else if (nom === "patinar") {
+        // m353: en patines en línea: agachada, una pierna se desliza doblada mientras la otra empuja hacia el costado y atrás;
+        // los brazos van y vienen y el torso gira con la zancada. Paso ligado a lo recorrido (est.dist) o por reloj (1.4 s)
+        ve("patin_d"); ve("patin_i");
+        const f = vel === null ? 1 : Math.min(1, Math.max(0, vel) / 1.5), dist = typeof E.dist === "number" ? E.dist : null;
+        const w = TAU * (dist !== null ? dist / ZPATIN + h(i, 141) : t / (1.3 + 0.2 * h(i, 142)) + h(i, 141)), sw = Math.sin(w);
+        const pierna = (sd, p) => { const a = 0.38 - 0.5 * p, b = -0.7 + 0.6 * p, rx = (sd === "d" ? -1 : 1) * (0.05 + 0.27 * p);
+          pon("pierna_" + sd, [rx, 0, a]); pon("espinilla_" + sd, [0, 0, b]);
+          return (( CADERA - RODILLA) * Math.cos(a) + RODILLA * Math.cos(a + b)) * Math.cos(rx); };
+        const hd = pierna("d", f * Math.max(0, sw)), hi = pierna("i", f * Math.max(0, -sw));
+        const dy = Math.max(hd, hi) + SK - CADERA, th = -0.42 + 0.03 * Math.sin(2 * w);
+        pon("cuerpo", [0, 0, 0, 0, dy, 0]);
+        pon("torso", [0, 0.12 * f * sw, th]);
+        pon("brazo_d", [-0.12, 0, -0.55 * f * sw]); pon("brazo_i", [0.12, 0, 0.55 * f * sw]);
+        pon("antebrazo_d", [0, 0, 0.35]); pon("antebrazo_i", [0, 0, 0.35]);
+        pon("cabeza", [0, -0.1 * f * sw, 0.32]);
       } else if (nom === "sentado_sorber") {
         // sentado como `sentado` (con su banco salvo `banco: false`) frente a una mesa de altura `mesa` (0.74 m): la taza en la
         // mesa a `tazax` (0.5 m) al frente; cada 4–6 s la sube a la boca (0.8 s), sorbe (1.1 s) y la baja (0.8 s)
@@ -361,7 +482,92 @@
         G.taza = [0.5 * r, 0, -(a + e2 + th) + 0.55 * r, 0, 0, 0, O.taza !== false ? 1 : 0];
         brazo("i", 0.3, 0.6, th, dy, 0.05);
         pon("cabeza", [0, 0.2 * mira * (1 - r), -0.12 * (1 - r) + 0.12 * r]);
+      } else if (nom === "empujar_vara") {
+        // m404: el balsero. La vara cuelga de la mano de arriba (P) con ángulo a (0 = vertical; + = la punta hacia adelante).
+        // Ciclo (`periodo`, ~3.4 s): la hinca adelante (0–0.15), la empuja hacia atrás mientras las manos bajan por ella y el
+        // torso se dobla (0.15–0.78), la saca del agua y la lleva otra vez adelante (0.78–1)
+        ve("vara");
+        const per = O.periodo || 3.2 + 0.5 * h(i, 151), u = fr(t / per + (O.fase !== undefined ? O.fase : h(i, 152)));
+        let a, px, py, sube = 0, th;
+        if (u < 0.15) { const w = s3(u / 0.15); a = -0.1 + 0.4 * w; px = 0.12 + 0.2 * w; py = 1.62 - 0.04 * w; sube = 0.35 * (1 - w); th = -0.12 - 0.05 * w; }
+        else if (u < 0.78) { const w = s3((u - 0.15) / 0.63); a = 0.3 - 0.85 * w; px = 0.32 - 0.36 * w; py = 1.58 - 0.5 * w; th = -0.17 - 0.33 * w; }
+        else { const w = s3((u - 0.78) / 0.22); a = -0.55 + 0.45 * w; px = -0.04 + 0.16 * w; py = 1.08 + 0.54 * w; sube = 0.35 * Math.sin(Math.PI * Math.min(1, w * 1.4)); th = -0.5 + 0.38 * w; }
+        const sa = Math.sin(a), ca = Math.cos(a), dvx = sa, dvy = -ca;          // hacia la punta (abajo)
+        G.vara = [0, 0, a, px + 0.12, py + sube, 0.3, 1];          // a la derecha del cuerpo (no lo atraviesa)
+        pon("torso", [0, 0, th]);
+        brazo("d", px + 0.12, py + sube, th, 0, -0.06);
+        brazo("i", px + 0.12 + 0.55 * dvx, py + sube + 0.55 * dvy, th, 0, -0.55);
+        pon("cabeza", [0, 0.1 * mira, -0.1 + 0.15 * th]);
+        pon("pierna_d", [-0.05, 0, 0.22]); pon("pierna_i", [0.05, 0, -0.18]);
+        pon("espinilla_d", [0, 0, -0.28 + 0.2 * th]); pon("espinilla_i", [0, 0, -0.06]);
+      } else if (nom === "hachar") {
+        // m418: alza el hacha por encima de la cabeza (0–0.5), la deja caer de golpe sobre el trozo (0.5–0.6), queda clavada
+        // un instante (0.6–0.78) y la suelta para la siguiente (0.78–1). El cabo en la mano izquierda, la derecha más arriba
+        ve("hacha"); if (O.tronco !== false) ve("tronco");
+        const per = O.periodo || 1.6 + 0.4 * h(i, 161), u = fr(t / per + (O.fase !== undefined ? O.fase : h(i, 162)));
+        let k;   // 0 = el golpe (la cabeza en el trozo), 1 = arriba
+        if (u < 0.5) k = s3(u / 0.5);
+        else if (u < 0.6) { const w = (u - 0.5) / 0.1; k = 1 - w * w; }
+        else if (u < 0.78) k = 0;
+        else k = 0.18 * s3((u - 0.78) / 0.22);
+        const golpe = u >= 0.6 && u < 0.66 ? Math.sin(Math.PI * (u - 0.6) / 0.06) : 0;
+        const hx = 0.42 + (0.02 - 0.42) * k, hy = 0.72 + (1.9 - 0.72) * k + 0.02 * golpe, a = -0.44 + (2.25 + 0.44) * k;
+        const ca = Math.cos(a), sa = Math.sin(a), th = -0.5 + 0.58 * k - 0.04 * golpe;
+        G.hacha = [0, 0, a, hx, hy, 0.02, 1];
+        pon("torso", [0, 0, th]);
+        brazo("i", hx, hy, th, 0, -0.2);
+        brazo("d", hx + 0.28 * ca, hy + 0.28 * sa, th, 0, 0.12);
+        pon("cabeza", [0, 0, -0.35 + 0.45 * k]);
+        const fl = 1 - k;                                                      // las rodillas se doblan en el golpe
+        pon("pierna_d", [-0.14, 0, 0.12 + 0.18 * fl]); pon("pierna_i", [0.14, 0, -0.1 + 0.12 * fl]);
+        pon("espinilla_d", [0, 0, -0.1 - 0.3 * fl]); pon("espinilla_i", [0, 0, -0.08 - 0.22 * fl]);
+        const dy = -0.06 * fl;
+        pon("cuerpo", [0, 0, 0, 0, dy, 0]);
+      } else if (nom === "empujar") {
+        // m418: inclinada hacia adelante, las dos manos al frente a la altura `alto` (1.1 m) contra lo que empuja; si avanza,
+        // pasos cortos y cargados; quieta, hace fuerza (el torso tiembla apenas y las piernas se afirman atrás)
+        const alto = O.alto || 1.1, f = vel === null ? 0 : Math.min(1, Math.max(0, vel) / 0.8);
+        const fuerza = 0.5 + 0.5 * Math.sin(TAU * (t / (1.7 + 0.4 * h(i, 171)) + h(i, 172)));
+        const th = -0.5 - 0.06 * fuerza;
+        pon("torso", [0, 0, th]);
+        const s = paso(f, 0.7);
+        G.pierna_d[2] += 0.22; G.pierna_i[2] -= 0.4; G.espinilla_d[2] -= 0.35; G.espinilla_i[2] -= 0.05;
+        const sx = -LT * Math.sin(th), hx = sx + 0.48 + 0.02 * fuerza;
+        brazo("d", hx + 0.03 * s, alto, th, -0.04, 0.08); brazo("i", hx - 0.03 * s, alto, th, -0.04, -0.08);
+        pon("cuerpo", [0, 0, 0, 0, -0.04, 0]);
+        pon("cabeza", [0, 0, 0.42]);
+      } else if (nom === "hablar" || nom === "gesticular") {
+        // m418: de pie, la mano derecha marca lo que dice (va de un punto a otro frente al pecho, un golpe por frase corta);
+        // gesticular: más amplio, más seguido y con las dos manos; la cabeza asiente y mira a quien escucha
+        const g = nom === "gesticular", per = O.periodo || (g ? 0.9 : 1.3) + 0.4 * h(i, 181), q = t / per + h(i, 182), n = Math.floor(q), w = s3(fr(q) / 0.45);
+        const pt = (m, k) => [0.2 + (g ? 0.2 : 0.12) * ctx.hash(i * 97 + m, 183 + k), 0.98 + (g ? 0.42 : 0.22) * ctx.hash(i * 97 + m, 185 + k)];
+        const A = pt(n, 0), Bp = pt(n + 1, 0), th = -0.03 + 0.012 * respira;
+        pon("torso", [0, 0.06 * Math.sin(TAU * q / 3), th]);
+        brazo("d", A[0] + (Bp[0] - A[0]) * w, A[1] + (Bp[1] - A[1]) * w, th, 0, 0.1 + 0.15 * ctx.hash(i * 97 + n, 187));
+        if (g) { const C = pt(n + 3, 1), D = pt(n + 4, 1); brazo("i", C[0] + (D[0] - C[0]) * w, C[1] + (D[1] - C[1]) * w, th, 0, -0.1 - 0.15 * ctx.hash(i * 97 + n, 188)); }
+        else { pon("brazo_i", [0.06, 0, 0.03 + 0.015 * respira]); pon("antebrazo_i", [0, 0, 0.1]); }
+        pon("cabeza", [0, 0.25 * mira, -0.05 + 0.06 * Math.sin(TAU * q * 2)]);
+        pon("pierna_d", [-0.04, 0, 0]); pon("pierna_i", [0.04, 0, 0]);
+      } else if (nom === "sentado_escribir") {
+        // m418: sentada (con su banco salvo `banco: false`) frente a una mesa de altura `mesa` (0.74 m); la hoja en la mesa,
+        // la mano derecha escribe un renglón (va y viene corto) y salta al siguiente; la izquierda sostiene la hoja
+        if (O.banco !== false) ve("banco");
+        if (O.papel !== false) ve("papel");
+        ve("lapiz");
+        const mesa = O.mesa || 0.74, per = O.periodo || 2.6 + 0.8 * h(i, 191), q = t / per + h(i, 192), u = fr(q);
+        const dy = 0.47 - CADERA, th = -0.26 + 0.01 * respira;
+        pon("cuerpo", [0, 0, 0, 0, dy, 0]);
+        pon("torso", [0, 0, th]);
+        pon("pierna_d", [-0.04, 0, Math.PI / 2]); pon("pierna_i", [0.04, 0, Math.PI / 2]);
+        pon("espinilla_d", [0, 0, -Math.PI / 2 + 0.06]); pon("espinilla_i", [0, 0, -Math.PI / 2 - 0.04]);
+        G.papel = [0, 0.18, 0, 0.5, mesa + 0.002, 0.04, O.papel !== false ? 1 : 0];
+        const renglon = u < 0.85 ? u / 0.85 : 1 - s3((u - 0.85) / 0.15), garabato = 0.012 * Math.sin(TAU * t * 3.1 + i) * (u < 0.85 ? 1 : 0);
+        const levanta = u >= 0.85 ? 0.03 * Math.sin(Math.PI * (u - 0.85) / 0.15) : 0;
+        brazo("d", 0.46 + 0.1 * renglon + garabato, mesa + 0.1 + levanta, th, dy, 0.22);
+        brazo("i", 0.5, mesa + 0.08, th, dy, -0.28);
+        pon("cabeza", [0, 0.08 * Math.sin(TAU * renglon * 0.5), -0.42]);
       }
+      if (O.mochila) G.mochila[6] = 1;   // m404: la mochila, en cualquier pose
       return G;
     },
   };

@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:04,878
+En Guatemala, el mismo temblor tumba
+una casa y deja de pie la de al lado.
+
+2
+00:00:05,199 --> 00:00:06,214
+No es suerte.
+
+3
+00:00:06,465 --> 00:00:09,929
+La norma mide la amenaza
+sísmica de 2 a 4, y la
+
+4
+00:00:09,949 --> 00:00:12,938
+capital y la costa sur
+están en lo más alto.
+
+5
+00:00:13,341 --> 00:00:17,323
+En 1976 no había código sísmico:
+
+6
+00:00:17,521 --> 00:00:20,752
+el terremoto dejó más de
+22 mil muertos y más de
+
+7
+00:00:20,772 --> 00:00:25,070
+250 mil viviendas destruidas,
+sobre todo de adobe.
+
+8
+00:00:25,275 --> 00:00:31,390
+En el censo de 2018, el 15.3 % de
+las viviendas seguía siendo de adobe.
+
+9
+00:00:31,789 --> 00:00:36,720
+Hoy, CONRED hace obligatorias las
+normas de AGIES, y empiezan por abajo.
+
+10
+00:00:37,033 --> 00:00:38,471
+Primero, el suelo:
+
+11
+00:00:38,670 --> 00:00:40,931
+hay que estudiarlo antes de diseñar.
+
+12
+00:00:41,060 --> 00:00:43,394
+Un suelo blando amplifica la sacudida:
+
+13
+00:00:43,541 --> 00:00:49,326
+en México, en 1985, el lodo de un
+antiguo lago la hizo más fuerte.
+
+14
+00:00:49,540 --> 00:00:50,871
+Luego, la fuerza:
+
+15
+00:00:50,891 --> 00:00:53,395
+un coeficiente por el peso del edificio.
+
+16
+00:00:53,540 --> 00:00:55,506
+Más peso, más empuje.
+
+17
+00:00:55,707 --> 00:00:58,127
+Cada edificio se mece a su ritmo:
+
+18
+00:00:58,230 --> 00:01:03,500
+con la fórmula de la norma, uno de 12
+metros va y vuelve en 0.32 segundos;
+
+19
+00:01:03,751 --> 00:01:06,877
+uno de 60, en 1.06.
+
+20
+00:01:07,134 --> 00:01:09,732
+Si el suelo vibra a ese
+mismo ritmo, el edificio
+
+21
+00:01:09,752 --> 00:01:13,248
+entra en resonancia y sufre el mayor daño.
+
+22
+00:01:13,567 --> 00:01:17,337
+Para aguantar, ese empuje
+baja hasta el cimiento:
+
+23
+00:01:17,482 --> 00:01:22,572
+por muros que toman el 100 % de la
+fuerza, o por marcos de columnas y vigas.
+
+24
+00:01:22,833 --> 00:01:25,485
+Otra salida es separar
+el edificio del suelo:
+
+25
+00:01:25,556 --> 00:01:28,618
+aisladores de acero y caucho
+dejan que la tierra se mueva
+
+26
+00:01:28,638 --> 00:01:32,851
+debajo, y el edificio responde
+lento, como un bloque.
+
+27
+00:01:33,167 --> 00:01:37,518
+En una casa, el amarre son mochetas
+y soleras de concreto y hierro.
+
+28
+00:01:37,716 --> 00:01:39,787
+La que queda en pie no tiene suerte:
+
+29
+00:01:39,859 --> 00:01:41,591
+las tiene bien hechas.

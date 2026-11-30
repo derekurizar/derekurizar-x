@@ -1,0 +1,62 @@
+{
+ "id": "minirecorrido",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: unas cuadras se levantan; un bus, carro o moto low poly va del alfiler A al B por las calles dejando la ruta trazada en el acento; origen y destino entran con la voz.",
+ "cuando": "La voz cuenta un trayecto de todos los días o un traslado (el bus sale de un lugar y llega a otro, cuánto tarda); la traza es un esquema de ilustración, nunca el recorrido real calle por calle.",
+ "parametros": {
+  "vehiculo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "bus | carro | moto (por defecto bus)."
+  },
+  "desde": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "El origen, ≤ 16 caracteres (p. ej. «Mixco»)."
+  },
+  "hasta": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "El destino, ≤ 16 caracteres (p. ej. «Zona 1»); entra cuando el vehículo llega."
+  },
+  "sale_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que el vehículo arranca (si no viene, a los 1.6 s)."
+  },
+  "llega_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que llega a B (el viaje dura de sale a llega, al menos 1.2 s; si no viene, 2.6 s)."
+  },
+  "texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Lo que dura o cuesta el viaje, abajo a la derecha (≤ 14 caracteres, con respaldo; p. ej. «1 h 30 min»)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "vehiculo": "bus",
+   "desde": "Mixco",
+   "hasta": "Zona 1",
+   "texto": "1 h 30 min"
+  }
+ },
+ "tamano": [
+  600,
+  480
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "alfiler",
+   "en": "llega",
+   "si_no": 4.2
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

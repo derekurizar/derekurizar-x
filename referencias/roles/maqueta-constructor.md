@@ -42,7 +42,8 @@ Tres archivos con el mismo nombre (`<tipo>`: minúsculas, sin tildes ni guiones;
   `poligono` (armada sobre un trazo) publica también `_cosas` (`maqueta_escena.cosas_pieza`/`agrupar`: sus partes con volumen),
   o M3D15–M3D16 la miden en 0 %. Nunca escribas en `X.propios`.
 - **La cámara**: `azimut: 0` deja el ojo al sur mirando al norte y positivo lo gira hacia el este (el ojo queda en
-  `mira + d·(sen az, −cos az)` en este y norte); para ver de frente una pieza que mira hacia su `rumbo` r, `azimut = 90 − r`.
+  `mira + d·(sen az, −cos az)` en este y norte); para ver de frente una pieza que mira hacia su `rumbo` r (0 = este, 90 = norte), `azimut = r + 90` (con r = 0, 90: el ojo al
+  este; con r = 90, 180: el ojo al norte).
 
 Reglas del módulo (las revisa el lint):
 - **Seek puro**: lo que se ve en `t` se calcula de `t`. Nada de acumular entre cuadros (ni contadores, ni posiciones que

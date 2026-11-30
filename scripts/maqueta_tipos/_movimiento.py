@@ -383,7 +383,7 @@ def resolver_ancla(ref, X, que, varias=False):
     por delante del móvil (o [adelante, a su izquierda]); `lev_m`: metros sobre el suelo."""
     if not es_ref_movil(ref):
         l = X.lugar(ref, que)
-        return [{"x": l["x"], "y": l["y"]}]
+        return [dict({"x": l["x"], "y": l["y"]}, **({"lev": l["lev"]} if l.get("lev") else {}))]   # m298: un lugar publicado a una altura
     if not isinstance(ref, dict):
         raise X.m3.Falla("M3D2", "%s: un ancla es un lugar o {actor: id} / {flujo: id, …}" % que)
     extra = [k for k in ref if k not in CLAVES_ANCLA]

@@ -61,9 +61,9 @@ PORTADA_T = 0.1
 VOCABULARIO = os.path.join(SETS, "vocabulario.json")
 CLASES = {"pieza": "piezas", "evento": "eventos", "objeto": "objetos", "anotacion": "anotaciones", "mundo": "mundos"}   # clase → carpeta en video/maqueta/
 ESCALAS = ("pais", "ciudad", "esquema")
-TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos")
+TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos", "lista_objetos")
 COMUNES = {"pieza": ("id", "tipo"), "evento": ("tipo", "t", "dur", "sfx"), "anotacion": ("tipo", "t", "hasta", "sfx"),   # campos comunes (no van en la ficha)
-           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente")}   # escena: la ficha de la escena viva (video3d.py, C3D14)
+           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar")}   # escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298
 # capas del dibujo del terreno que el guion puede apagar (mundo.capas; por defecto todas encendidas). Hoy las usa el
 # estilo `plano`: curvas de nivel, líneas del fondo del mar y retícula de paralelos y meridianos (usuario, 2026-11-15:
 # con `plano` se pregunta siempre si se quieren todas o una versión limpia)
@@ -160,6 +160,13 @@ def validar_campos(o, f, que, por_id=None, avisos=None):
                     mal(nombre, "lleva %s" % {"lugares": "lugares (ids o [lon, lat])", "lista": "textos", "puntos": "puntos [lon, lat]"}[t])
                 if len(v) < d.get("min", 0):
                     mal(nombre, "necesita al menos %d y trae %d" % (d["min"], len(v)))
+        elif t == "lista_objetos":   # m410: [{campo: valor, …}, …], cada objeto contra `campos` (como una ficha chica)
+            if not (isinstance(v, list) and all(isinstance(x, dict) for x in v)):
+                mal(nombre, "es una lista de objetos {%s}; vale %r" % (", ".join(d.get("campos") or {}), v))
+            if len(v) < d.get("min", 0):
+                mal(nombre, "necesita al menos %d y trae %d" % (d["min"], len(v)))
+            sub = {"parametros": d.get("campos") or {}, "clase": "_lista", "tipo": f.get("tipo")}
+            r[nombre] = [validar_campos(x, sub, "%s → %s[%d]" % (que, nombre, i), por_id, avisos) for i, x in enumerate(v)]
         elif t == "circulos":   # [[x, y, radio], …] en la unidad del mundo (zonas que algo esquiva)
             if not (isinstance(v, list) and all(isinstance(x, (list, tuple)) and len(x) == 3 and all(isinstance(y, (int, float)) and not isinstance(y, bool) for y in x) for x in v)):
                 mal(nombre, "es una lista de [x, y, radio]; vale %r" % (v,))
@@ -264,6 +271,9 @@ def resolver_entrada(o, f, que, X, base):
             base[nombre] = MV.resolver_ancla(v, X, que + " → " + nombre)[0]
         elif d["tipo"] == "anclas":    # una ref con `cuantos` se vuelve varias
             base[nombre] = [a for x in v for a in MV.resolver_ancla(x, X, que + " → " + nombre, varias=True)]
+        elif d["tipo"] == "lista_objetos":   # m410: cada objeto como una ficha chica (sus lugares en km)
+            base[nombre] = [resolver_entrada(x, {"tipo": None, "parametros": d.get("campos") or {}}, "%s → %s[%d]" % (que, nombre, i), X, dict(x))
+                            for i, x in enumerate(v)]
         else:
             base[nombre] = v
     return base
@@ -625,13 +635,21 @@ def resolver(m, formato, avisos=None):
     # nadie más lo usa) y los de mundo.lugares (que mandan sobre todos)
     propios = mundo.get("lugares") or {}
     publicados = {}
+    ahora = {"t": None}   # m443: el segundo de quien nombra el lugar (marca, clave de cámara, evento, anotación)
 
-    def lugar(ref, que):
+    def lugar(ref, que, t=None):
         if isinstance(ref, (list, tuple)) and len(ref) == 2 and all(isinstance(v, (int, float)) for v in ref):
             (x, y), nombre, donde = S.punto(ref[0], ref[1]), "", tuple(ref)
         elif isinstance(ref, str) and ref in publicados and ref not in propios:
             l = publicados[ref]
-            return {"x": l["x"], "y": l["y"], "nombre": l["nombre"], "peso": l["peso"]}
+            r = {"x": l["x"], "y": l["y"], "nombre": l["nombre"], "peso": l["peso"]}
+            if l.get("tramos"):   # m443: un lugar que cambia con t: el último tramo con desde_t ≤ t (antes del primero, el primero)
+                t = ahora["t"] if t is None else t
+                tr = [z for z in l["tramos"] if t is not None and z["desde_t"] <= float(t)] or l["tramos"][:1]
+                r["x"], r["y"] = tr[-1]["x"], tr[-1]["y"]
+            if l.get("lev"):   # m298: un lugar que una pieza publica a una altura (un tablero, una placa): sobre el suelo
+                r["lev"] = l["lev"]
+            return r
         elif isinstance(ref, str) and (ref in propios or ref in S.lugares):
             l = propios.get(ref) or S.lugares[ref]
             try:
@@ -644,6 +662,26 @@ def resolver(m, formato, avisos=None):
         if not S.dentro(x, y):
             raise Falla("M3D2", "%s: el lugar «%s» (%.3f, %.3f) cae fuera de la caja del %s" % (que, ref, donde[0], donde[1], "mundo %s" % S.id if S.escala == "esquema" else "set %s" % S.id))
         return {"x": round(x, 3), "y": round(y, 3), "nombre": nombre, "peso": (propios.get(ref) or S.lugares.get(ref) or {}).get("peso", 0.4) if isinstance(ref, str) else 0.4}
+
+    def publicar_lugares(pid, lugares, que):
+        """Los lugares con nombre que publica una pieza (`_lugares` de su resolver, o lo que devuelve su con_eventos, m442),
+        en unidades de la escena: «<pid>.<id>» siempre y «<id>» si nadie más lo usa. Con `tramos` ([{desde_t, x, y}],
+        m443) el lugar cambia con el t de quien lo nombra; su x, y es la del primer tramo."""
+        for i, l in (lugares or {}).items():
+            try:
+                tramos = sorted(({"desde_t": round(float(z["desde_t"]), 3), "x": round(float(z["x"]), 3), "y": round(float(z["y"]), 3)}
+                                 for z in l.get("tramos") or []), key=lambda z: z["desde_t"])
+                x0, y0 = (tramos[0]["x"], tramos[0]["y"]) if tramos else (l["x"], l["y"])
+                l = {"x": round(float(x0), 3), "y": round(float(y0), 3), "nombre": str(l.get("nombre") or i), "peso": float(l.get("peso", 0.5)),
+                     **({"lev": round(float(l["lev"]), 3)} if l.get("lev") else {}),   # m298: `lev` (unidades de la escena) sobre el suelo
+                     **({"tramos": tramos} if tramos else {})}
+            except (KeyError, TypeError, ValueError, AttributeError):
+                raise Falla("M3D2", "%s: publica el lugar «%s» mal formado (va {x, y, nombre, peso} o {tramos: [{desde_t, x, y}], nombre, peso} "
+                                    "en unidades de la escena)" % (que, i))
+            if not all(S.dentro(z["x"], z["y"]) for z in l.get("tramos") or [l]):
+                continue
+            publicados["%s.%s" % (pid, i)] = l
+            publicados.setdefault(i, l)
 
     # piezas: cada una contra su ficha (validador genérico) y las reglas de su tipo (scripts/maqueta_tipos/<tipo>.py)
     import types
@@ -685,15 +723,7 @@ def resolver(m, formato, avisos=None):
             RL.revisar(pz["_alturas"], que, Falla)
             S.alturas.extend(pz["_alturas"])
             pz["relieve"] = True                            # (los gates la miden desde el suelo del mundo, no desde el suyo)
-        for i, l in (pz.get("_lugares") or {}).items():     # sus lugares con nombre, en unidades de la escena
-            try:
-                l = {"x": round(float(l["x"]), 3), "y": round(float(l["y"]), 3), "nombre": str(l.get("nombre") or i), "peso": float(l.get("peso", 0.5))}
-            except (KeyError, TypeError, ValueError):
-                raise Falla("M3D2", "%s: publica el lugar «%s» mal formado (va {x, y, nombre, peso} en unidades de la escena)" % (que, i))
-            if not S.dentro(l["x"], l["y"]):
-                continue
-            publicados["%s.%s" % (pid, i)] = l
-            publicados.setdefault(i, l)
+        publicar_lugares(pid, pz.get("_lugares"), que)
         piezas.append(pz)
     for tipo in dict.fromkeys(p["tipo"] for p in piezas):
         rg = reglas(tipo)
@@ -729,7 +759,9 @@ def resolver(m, formato, avisos=None):
         r = {"tipo": tipo, "t": float(e.get("t", -1)), "dur": float(e.get("dur", 0))}
         if e.get("sfx"):
             r["sfx"] = e["sfx"]
+        ahora["t"] = r["t"]
         r = resolver_entrada(validar_campos(e, f, que, por_id, avisos), f, que, X, r)
+        ahora["t"] = None
         ad = adelanto_de(tipo, r["dur"])
         if r["t"] <= PORTADA_T and ad is not None:
             r["adelanto"] = round(ad, 3)
@@ -743,7 +775,11 @@ def resolver(m, formato, avisos=None):
     for tipo in dict.fromkeys(p["tipo"] for p in piezas):
         rg = reglas(tipo)
         if rg and hasattr(rg, "con_eventos"):
-            rg.con_eventos([p for p in piezas if p["tipo"] == tipo], eventos, X)
+            # m442: con_eventos puede devolver {id de la pieza: {lugar: {x, y, nombre, peso} | {tramos, …}}}: la vía formal
+            # para publicar lugares que dependen de los eventos (antes se escribía directo en X.publicados)
+            nuevos = rg.con_eventos([p for p in piezas if p["tipo"] == tipo], eventos, X)
+            for pid, lugs in (nuevos or {}).items():
+                publicar_lugares(pid, lugs, "pieza «%s» (con_eventos)" % pid)
 
     # cámara
     # la distancia va en la unidad de la escala (la ficha del mundo → camara.campo: dist_km en pais, dist_m en ciudad y
@@ -761,7 +797,7 @@ def resolver(m, formato, avisos=None):
             x0, y0 = MV.ancla_en(sigue, float(k.get("t", 0)), X.moviles)[:2]
             l = {"x": round(x0, 3), "y": round(y0, 3)}
         else:
-            l = lugar(k.get("mira"), que_c)
+            l = lugar(k.get("mira"), que_c, float(k.get("t", 0)))
         if k.get(campo) is None and k.get(otro) is not None:
             raise Falla("M3D3", "cámara, clave %d: en un mundo de escala %s la distancia va en `%s` (%s), no en `%s`" % (n, S.escala, campo, CF["unidad"], otro))
         d = float(k.get(campo, 0))
@@ -770,6 +806,7 @@ def resolver(m, formato, avisos=None):
         lev_c = float(k.get("mira_lev_m", 0) or 0) / S.unidad_m
         if sigue and not MV.ancla_en(sigue, float(k.get("t", 0)), X.moviles)[4]:
             raise Falla("M3D3", "cámara, clave %d: lo que sigue (%s) no está en su camino en t = %.2f s: elige otro vehículo (`cerca: <lugar>, t: s`) o mueve la clave" % (n, json.dumps(k.get("mira"), ensure_ascii=False), float(k.get("t", 0))))
+        lev_c += float(l.get("lev", 0) or 0)                 # m298: el lugar publicado a una altura
         clave = {"t": float(k.get("t", -1)), "x": l["x"], "y": l["y"], "alt": round(alt_km(l["x"], l["y"]) + lev_c, 3), "lev": round(lev_c, 4),
                  "dist": d, "dist_km": d * S.km, "cerca": CF["cerca"], "azimut": float(k.get("azimut", 0)), "elevacion": el,
                  "fov": float(k.get("fov", 50))}
@@ -782,11 +819,11 @@ def resolver(m, formato, avisos=None):
     marcas = []
     for n, k in enumerate(m.get("marcas") or []):
         que = "marca %d «%s»" % (n, k.get("texto"))
-        l = lugar(k.get("lugar"), que); sfx_ok(k, que)
+        l = lugar(k.get("lugar"), que, float(k.get("t", 0))); sfx_ok(k, que)
         sep = k.get("separada_de")
         if sep is not None and (sep not in por_id or not tiene_regla(por_id[sep]["tipo"], "tramos")):
             raise Falla("M3D2", "%s: `separada_de` «%s» no es el id de una pieza que sea una línea (%s)" % (que, sep, ", ".join(t for t in tipos("pieza") if tiene_regla(t, "tramos"))))
-        marcas.append({"t": float(k.get("t", -1)), "hasta": float(k.get("hasta", -1)), "x": l["x"], "y": l["y"], "z": round(alt_km(l["x"], l["y"]) + 0.3, 3),
+        marcas.append({"t": float(k.get("t", -1)), "hasta": float(k.get("hasta", -1)), "x": l["x"], "y": l["y"], "z": round(alt_km(l["x"], l["y"]) + 0.3 + float(l.get("lev", 0) or 0), 3),
                        "texto": str(k.get("texto") or ""), "sub": str(k.get("sub") or ""), "alto": int(k.get("alto", 110)), "sfx": k.get("sfx"),
                        "separada_de": sep})
 
@@ -801,7 +838,9 @@ def resolver(m, formato, avisos=None):
         r = {"tipo": tipo, "t": float(o.get("t", -1)), "hasta": float(o.get("hasta", -1))}
         if o.get("sfx"):
             r["sfx"] = o["sfx"]
+        ahora["t"] = r["t"]
         anotaciones.append(resolver_entrada(validar_campos(o, f, que, por_id, avisos), f, que, X, r))
+        ahora["t"] = None
 
     # [motor blender, relieve «base»] el diorama recorta la caja del país: lo que cae fuera queda sobre el piso del estudio
     if est["motor"] == "blender" and (est.get("blender") or {}).get("relieve") == "base":
@@ -821,6 +860,14 @@ def resolver(m, formato, avisos=None):
             "seguir": C.get("seguir"), "aviso": C.get("aviso") or "", "pie": C.get("pie") or "", "handle": C.get("handle") or "", "subs_hasta": dur + 1,
             "aviso_ventanas": C.get("aviso_ventanas"),   # video con tramos: el aviso «Esquema» solo mientras se ve un esquema
             "pie_ventanas": C.get("pie_ventanas")}       # … y el pie de fuentes solo mientras se ve un mapa
+    # … y la tinta de la capa, la del estilo del mundo que se ve en cada ventana ([[desde, hasta, estilo], …] → sus variables)
+    capa["tinta_ventanas"] = []
+    for v in C.get("tinta_ventanas") or []:
+        c2 = (catalogo_estilos().get(v[2]) or {}).get("capa")
+        if c2:
+            capa["tinta_ventanas"].append({"desde": float(v[0]), "hasta": float(v[1]), "vars": {
+                "ink": color(c2["ink"]), "tinta": color(c2["tinta"]), "sombra": color(c2["sombra"]), "tarjeta-bg": color(c2["tarjeta_bg"]),
+                "tarjeta-ink": color(c2["tarjeta_ink"]), "sombra-op": c2.get("sombra_op", 1), "vineta-op": c2.get("vineta_op", 1)}})
     for o in capa["titulares"] + capa["cifras"] + ([C["seguir"]] if C.get("seguir") else []) + ([C["cierre"]] if C.get("cierre") else []):
         sfx_ok(o, "capa")
     ci = C.get("cierre")
@@ -838,7 +885,8 @@ def resolver(m, formato, avisos=None):
                 capa["subs_hasta"] = t0   # la pantalla ya dice la frase: sin subtítulo debajo
         fin_frase = pal_c[-1]["end"] if pal_c else t0 + 0.3
         capa["cierre"] = {"t": t0, "frase": ci.get("frase") or "", "palabras": pal_c, "redes": ci.get("redes") or [],
-                          "t_redes": round(float(ci.get("t_redes", fin_frase + 0.35)), 3), "sfx": ci.get("sfx")}
+                          "t_redes": round(float(ci.get("t_redes", fin_frase + 0.35)), 3), "sfx": ci.get("sfx"),
+                          "nota": str(ci.get("nota") or "").strip()}   # una serie 3D, desde la parte 2: «Empieza por la Parte 1 · …»
     cfg = dict(est["cfg"])
     # LA HORA (mundo.hora, sobre un estilo que declare `horas`): el cielo, la luz, el tinte, las luces encendidas, las estrellas
     hora = mundo.get("hora")
@@ -860,6 +908,13 @@ def resolver(m, formato, avisos=None):
     if malas:
         raise Falla("M3D1", "mundo.capas: «%s» no existe (hay: %s)" % (", ".join(malas), ", ".join(CAPAS_MUNDO)))
     cfg["capas"] = {k: bool(capas.get(k, True)) for k in CAPAS_MUNDO}
+    # m298: mundo.suelo «liso» (esquema: una mesa sin textura, sin suelos de receta ni horizonte) y mundo.mar «hondo» (pais:
+    # el fondo del mar baja con su batimetría) o «transparente» (además, una lámina de agua translúcida encima)
+    for k, vals in (("suelo", ("liso",)), ("mar", ("hondo", "transparente"))):
+        if mundo.get(k) is not None:
+            if mundo[k] not in vals:
+                raise Falla("M3D1", "mundo.%s: «%s» no existe (hay: %s)" % (k, mundo[k], ", ".join(vals)))
+            cfg[k] = mundo[k]
     col = {k: color(v) for k, v in colores_est.items()}
     return {
         "version": 1, "formato": formato, "W": Z["W"], "H": Z["H"], "fps": int(m.get("fps", 30)), "dur": dur, "estilo": est["id"], "paleta": m["paleta"],
@@ -886,7 +941,8 @@ def lugares_ctx(S, propios, lugar, publicados=None):
     out = {}
     for i in dict.fromkeys(ids + list(publicados or {}) + list(propios)):
         l = lugar(i, "mundo.lugares «%s»" % i)
-        out[i] = {"x": l["x"], "y": l["y"], "nombre": l["nombre"]}
+        out[i] = {"x": l["x"], "y": l["y"], "nombre": l["nombre"], **({"lev": l["lev"]} if l.get("lev") else {}),
+                  **({"tramos": publicados[i]["tramos"]} if i in (publicados or {}) and i not in propios and publicados[i].get("tramos") else {})}
     return out
 
 
@@ -1062,6 +1118,47 @@ def gates_formato(m, R):
             if tot and pisa / tot > 0.25:
                 F("M3D4", "las marcas «%s» y «%s» se pisan %d %% del tiempo que comparten: cambia el `alto` de una (p. ej. 190) o separa sus ventanas"
                   % (ka["texto"], kb["texto"], round(100 * pisa / tot)))
+
+    # M3D4 · los textos 2D de un evento (m354): un evento que pone texto en la capa (el contador de año de correranios) lo
+    # declara en sus reglas — textos(e) (lo que se lee) y caja(e, Z) (x0, y0, x1, y1 en px; None si no muestra nada) — y
+    # cuenta como una TARJETA más: no pisa la de una marca ni la de otro evento más de 25 % del tiempo que comparten.
+    # Su ventana: de `t` a `t + dur` (con `queda`, hasta el final del video).
+    # Los eventos que comparten UNA tarjeta (los correranios de una misma pieza: un solo contador) lo dicen con
+    # tarjeta(e) → la misma clave; cuentan como una, de la primera ventana a la última.
+    grupos = {}
+    for n, e in enumerate(R["eventos"]):
+        rg = reglas(e["tipo"])
+        if not (rg and hasattr(rg, "caja") and hasattr(rg, "textos")) or e.get("ignorar"):
+            continue
+        cj = rg.caja(e, Z)
+        txt = [x for x in rg.textos(e) if x]
+        if cj and txt:
+            hasta = dur if e.get("queda") else min(dur, e["t"] + e["dur"])
+            g = (e["tipo"], rg.tarjeta(e)) if hasattr(rg, "tarjeta") else (e["tipo"], n)
+            q = grupos.get(g)
+            grupos[g] = ("evento %d (%s) «%s»" % (n, e["tipo"], " · ".join(txt)) if not q else q[0], min(e["t"], q[1]) if q else e["t"],
+                         max(hasta, q[2]) if q else hasta, cj if not q else (min(cj[0], q[3][0]), min(cj[1], q[3][1]), max(cj[2], q[3][2]), max(cj[3], q[3][3])))
+    # tocarse no es taparse: la caja estimada del evento se encoge 8 px por lado (las estimaciones de las dos tarjetas
+    # llevan unos px de holgura; medido en el video de la biosfera, donde se rozan sin taparse)
+    tarjetas_ev = [(q, a, b, (c[0] + 8, c[1] + 8, c[2] - 8, c[3] - 8)) for q, a, b, c in grupos.values()]
+    for i, (qa, ta, ha, ca) in enumerate(tarjetas_ev):
+        for qb, tb, hb, cb in tarjetas_ev[i + 1:]:
+            if min(ha, hb) - max(ta, tb) > 0.3 and se_pisan(ca, cb):
+                F("M3D4", "%s y %s se pisan en pantalla de %.1f a %.1f s: cambia la `pos` de uno o separa sus ventanas" % (qa, qb, max(ta, tb), min(ha, hb)))
+        for k in marcas:
+            t0, t1 = max(ta, k["t"]), min(ha, k["hasta"])
+            if t1 - t0 <= 0.3:
+                continue
+            pisa = tot = 0; t = t0
+            while t < t1:
+                tot += 1
+                pk = proy(t)(k["x"], k["y"], k["z"])
+                if pk and se_pisan(ca, caja_tarjeta(R, k, *pk)):
+                    pisa += 1
+                t += 0.1
+            if tot and pisa / tot > 0.25:
+                F("M3D4", "%s tapa la marca «%s» %d %% del tiempo que comparten: cambia la `pos` del evento, sube o baja el `alto` de la marca, "
+                          "o mueve la cámara para que el ancla quede lejos del texto" % (qa, k["texto"], round(100 * pisa / tot)))
 
     # M3D4 · anotaciones (pulso, medida, etiqueta, reloj…): su ventana cabe, lo que dicen se alcanza a leer (sus reglas →
     # textos) y, si están atadas al 3D (reglas → anclas), al menos la mitad de sus anclas se ve en cuadro ≥ 80 % de su ventana
@@ -1409,9 +1506,13 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     shutil.copyfile(versiones.GSAP_JS, os.path.join(A, "gsap.min.js"))
     for f in ("archivo-wdth.woff2", "jetbrains-mono-var.woff2"):
         shutil.copyfile(os.path.join(RAIZ, "design", "fonts", f), os.path.join(A, "fonts", f))
+    mods_anot = []
     if placa:
         R["anclas"] = anclas_de(R)
         R["placa"] = {"fotos": sorted(fotos)} if fotos else {"video": "assets/placa.mp4"}
+        if R["motor"] == "blender" and R.get("anotaciones"):   # las anotaciones sobre la placa: su cámara por cuadro y el suelo bajo sus anclas
+            R["placa_mundo"] = mundo_placa(R, S)
+            mods_anot = [x for x in modulos_de(R) if x.startswith(CLASES["anotacion"] + "/")]
         for k in ("piezas", "eventos", "camara", "relieve", "frontera", "blender", "estilo_cfg", "mundo"):   # la capa no los usa: el mundo ya viene dibujado
             R.pop(k, None)
         if fotos:
@@ -1419,7 +1520,10 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
                 '<img class="placa-foto" data-n="%d" src="assets/placa/c_%05d.png" alt="" />' % (n, n) for n in sorted(fotos))
         else:
             fondo = '<video id="placa" class="clip" data-start="0" data-duration="@D@" data-track-index="0" muted playsinline src="assets/placa.mp4"></video>'
-        guion_motor = '<script src="assets/placa.js"></script>'
+        for rel_m in mods_anot:
+            os.makedirs(os.path.join(A, "modulos", os.path.dirname(rel_m)), exist_ok=True)
+            shutil.copyfile(os.path.join(MOTOR, rel_m), os.path.join(A, "modulos", rel_m))
+        guion_motor = "".join('<script src="assets/modulos/%s"></script>\n    ' % x for x in mods_anot) + '<script src="assets/placa.js"></script>'
     else:
         for f in ("three.module.js", "three.core.js", "LICENSE"):
             shutil.copyfile(os.path.join(versiones.THREE_DIR, f), os.path.join(A, "three", f))
@@ -1506,8 +1610,9 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
         frase = "".join("<span>%s</span>" % esc(p["text"]) for p in ci["palabras"])
         redes = "".join('<div class="c">%s<span class="h">%s</span></div>' % (
             '<div class="i"><svg viewBox="0 0 24 24">%s</svg></div>' % ICONOS[normal(r.get("nombre"))] if normal(r.get("nombre")) in ICONOS else "", esc(r.get("handle", ""))) for r in ci["redes"])
-        L.append(clip("cierre", ci["t"], D - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s</div></div>'
-                      % (frase, " enfila" if formato == "4:5" else "", boton, redes)))
+        L.append(clip("cierre", ci["t"], D - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s%s</div></div>'
+                      % (frase, " enfila" if formato == "4:5" else "", boton, redes,
+                         '<div class="nota">%s</div>' % esc(ci["nota"]) if ci.get("nota") else "")))
     if R.get("anotaciones"):   # las anotaciones (pulso, medida, etiqueta, reloj) las dibuja capa.js con sus módulos: una capa SVG
         # y una de texto, debajo de titulares, cifras y subtítulos (van justo tras las sombras en el DOM; su pista, aparte)
         L.insert(1, clip("anot", 0, D, p0 + 5, '<div id="anot"><svg class="anot-svg" width="%d" height="%d" viewBox="0 0 %d %d"></svg><div class="anot-txt"></div></div>'
@@ -1546,6 +1651,42 @@ def anclas_de(R):
             pts.append([round(q[0], 2), round(q[1], 2)] if q else None)
         out.append({"n0": n0, "p": pts})
     return out
+
+
+def mundo_placa(R, S):
+    """MODO PLACA con anotaciones (pulso, medida, etiqueta, reloj): lo que video/maqueta/placa.js necesita para que
+    capa.js las dibuje sobre un mundo ya renderizado, sin motor 3D en el navegador → {unidad_m, cam: [[dist, azimut,
+    elevacion, fov, x, y, alt, cerca] por cuadro] (la misma cámara de `camara_en`: placa.js repite `proyector`), suelo:
+    {x0, y0, dx, dy, nx, ny, z: [...]} (la altura del suelo, la misma de las marcas, en una rejilla bajo las anclas y lo que
+    sus figuras abren; None si ninguna anotación va atada a un lugar)}. En un mundo de Blender las anclas son lugares fijos."""
+    fps = R["fps"]
+    cam = []
+    for n in range(int(round(R["dur"] * fps)) + 1):
+        c = camara_en(R["camara"], n / fps)
+        cam.append([round(c[k], 4) for k in ("dist", "azimut", "elevacion", "fov", "x", "y", "alt")] + [c.get("cerca", 0.5)])
+    pts, radio = [], 0.0
+
+    def anclas(v):
+        if isinstance(v, dict):
+            if isinstance(v.get("x"), (int, float)) and isinstance(v.get("y"), (int, float)):
+                pts.append((v["x"], v["y"]))
+            for w in v.values():
+                anclas(w)
+        elif isinstance(v, list):
+            for w in v:
+                anclas(w)
+    for o in R["anotaciones"]:
+        anclas(o)
+        radio = max(radio, float(o.get("radio_m") or 0) / S.unidad_m)
+    suelo = None
+    if pts:
+        mg, n = radio * 1.15 + 2000.0 / S.unidad_m, 72
+        x0, y0 = min(q[0] for q in pts) - mg, min(q[1] for q in pts) - mg
+        x1, y1 = max(q[0] for q in pts) + mg, max(q[1] for q in pts) + mg
+        dx, dy = (x1 - x0) / (n - 1), (y1 - y0) / (n - 1)
+        suelo = {"x0": round(x0, 4), "y0": round(y0, 4), "dx": dx, "dy": dy, "nx": n, "ny": n,
+                 "z": [round(S.suelo(x0 + i * dx, y0 + j * dy), 4) for j in range(n) for i in range(n)]}
+    return {"unidad_m": S.unidad_m, "cam": cam, "suelo": suelo}
 
 
 def placa_blender(ruta_maqueta, formato, destino, registro, cuadros=None, total=0):
@@ -1631,6 +1772,99 @@ def capas_usadas(mundo, escala, hay_marcas):
             if d.get("capa") and (mp.get(nombre) if mp.get(nombre) is not None else d.get("defecto")):
                 usadas.add(d["capa"])
     return usadas
+
+
+VIGIA_S = 90.0      # m370: un render que no saca un cuadro nuevo en este tiempo (ya en el navegador) está colgado
+VIGIA_RC = 125
+
+
+def vigia_s():
+    """MAQUETA_VIGIA_S lo cambia (0 lo apaga)."""
+    try:
+        return float(os.environ["MAQUETA_VIGIA_S"])
+    except (KeyError, ValueError):
+        return VIGIA_S
+
+
+def _matar(pr):
+    import signal
+    for senal in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(pr.pid, senal)
+        except OSError:
+            break
+        try:
+            pr.wait(timeout=8)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+
+
+def captura_terminada(estado):
+    """m402, m408, m417: la captura que llegó a su último cuadro (o a uno del final: el progreso de HyperFrames va a saltos)
+    ya terminó; lo que sigue (codificar, encadenar) no saca cuadros nuevos y el vigía no lo cuenta: lo cubre el límite.
+    La placa encadenada se «colgaba» ahí (2633 de 2634, 3966 de 3967, 3227 de 3228) y el vigía la mataba y reintentaba."""
+    return estado.get("fase") == "capture" and estado.get("total", 0) > 0 and estado.get("hecho", -1) >= estado["total"] - 1
+
+
+def correr_vigilado(cmd, cwd, registro, limite, vigia):
+    """m370: como correr() con límite, pero leyendo el progreso de HyperFrames (`@hf-progress {…}`) mientras corre: desde
+    que arranca el navegador (start_browsers / capture), si en `vigia` segundos no sale un cuadro nuevo, lo da por colgado,
+    lo detiene y devuelve VIGIA_RC (el que llama reintenta una vez). El tramo garita-2 del trébol esperó 1261 s sin
+    capturar nada; al reintentar tardó 27 s."""
+    import threading
+    t0 = time.time()
+    pr = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    lineas, estado = [], {"fase": None, "hecho": -1, "total": 0, "ultimo": time.time(), "espera_desde": None, "espera": 0.0}
+
+    def leer():
+        for ln in pr.stdout:
+            lineas.append(ln)
+            # m340: HyperFrames corre un render a la vez por usuario: si otra sesión tiene el candado, este espera (en
+            # Atitlán, lago-6 «tardó» 267 s y su captura fueron 13 s: el resto fue esperar el render de otra sesión).
+            # La espera no cuenta para el límite y se informa aparte.
+            if "Waiting for another render" in ln and estado["espera_desde"] is None:
+                estado["espera_desde"] = time.time()
+            m = re.search(r'@hf-progress (\{.*\})', ln)
+            if m and estado["espera_desde"] is not None:
+                estado["espera"] += time.time() - estado["espera_desde"]
+                estado["espera_desde"] = None
+            if m:
+                try:
+                    d = json.loads(m.group(1))
+                except ValueError:
+                    continue
+                if d.get("code") != estado["fase"] or int(d.get("done", -1)) > estado["hecho"]:
+                    estado["ultimo"] = time.time()
+                estado["fase"], estado["hecho"] = d.get("code"), max(estado["hecho"], int(d.get("done", -1)))
+                try:
+                    estado["total"] = int(float(d.get("total") or 0)) or estado["total"]
+                except (TypeError, ValueError):
+                    pass
+    hilo = threading.Thread(target=leer, daemon=True)
+    hilo.start()
+    rc, nota = None, ""
+    while rc is None:
+        try:
+            rc = pr.wait(timeout=2)
+        except subprocess.TimeoutExpired:
+            ahora = time.time()
+            esperado = estado["espera"] + (ahora - estado["espera_desde"] if estado["espera_desde"] is not None else 0.0)
+            if limite and ahora - t0 - esperado > limite:
+                _matar(pr); rc = 124
+                nota = "\nLÍMITE: el render pasó %.0f s y se detuvo (MAQUETA_RENDER_LIMITE_S=<segundos> lo sube)" % limite
+            elif vigia and estado["fase"] in ("start_browsers", "capture") and not captura_terminada(estado) and ahora - estado["ultimo"] > vigia:
+                _matar(pr); rc = VIGIA_RC
+                nota = ("\nVIGÍA: %.0f s sin un cuadro nuevo (fase %s, %d cuadros hechos): colgado, se detuvo (m370; MAQUETA_VIGIA_S lo cambia)"
+                        % (vigia, estado["fase"], max(0, estado["hecho"])))
+    hilo.join(timeout=10)
+    out = "".join(lineas) + nota
+    if registro:
+        with open(registro, "w", encoding="utf-8") as f:
+            f.write(out)
+    p = subprocess.CompletedProcess(cmd, rc, out, "")
+    p.espera_s = estado["espera"]
+    return p, time.time() - t0
 
 
 def correr(cmd, cwd, registro=None, limite=None):
@@ -1883,8 +2117,21 @@ def renderizar(m, f, proy, final, registro, placa=None):
                 return 1
             extra = ["--video-frame-format", "png"]
         # un solo proceso de Chrome SIEMPRE: con varios, el video tiembla
-        p, seg = correr(HF + ["render", "--fps", str(R["fps"]), "--workers", "1", "--crf", "18", "--quality", "delivery", "--browser-gpu"] + extra + ["-o", os.path.abspath(crudo)],
-                        proy, registro, limite=limite_render(R["dur"]))
+        orden = HF + ["render", "--fps", str(R["fps"]), "--workers", "1", "--crf", "18", "--quality", "delivery", "--browser-gpu"] + extra + ["-o", os.path.abspath(crudo)]
+        # m370: con el vigía, un render que se cuelga al arrancar el navegador (o deja de sacar cuadros) se mata a los
+        # ≈ 90 s y se reintenta UNA vez, en vez de esperar todo su límite
+        for intento in (1, 2):
+            if vigia_s() > 0:
+                p, seg = correr_vigilado(orden, proy, registro, limite_render(R["dur"]), vigia_s())
+            else:
+                p, seg = correr(orden, proy, registro, limite=limite_render(R["dur"]))
+            if p.returncode != VIGIA_RC:
+                break
+            if os.path.exists(crudo):
+                os.remove(crudo)
+            print("AVISO render %s: %s%s" % (f, p.stdout.strip().splitlines()[-1].strip(), "; reintento una vez" if intento == 1 else ""))
+        if p.returncode == VIGIA_RC:
+            print("FALLA render %s: se colgó dos veces sin sacar cuadros (ver %s)" % (f, registro)); return 1
         if p.returncode == 124:
             print("FALLA render %s: pasó su límite de %.0f s para %.1f s de video y se detuvo (ver %s; en una máquina lenta, MAQUETA_RENDER_LIMITE_S=<segundos>)" % (f, limite_render(R["dur"]), R["dur"], registro)); return 1
         if p.returncode != 0 or not os.path.exists(crudo):
@@ -1907,7 +2154,10 @@ def renderizar(m, f, proy, final, registro, placa=None):
             print("render %s: %s · %d×%d · %d cuadros (%.2f s a %d fps) · placa de Blender %.1f s (%.2f s por cuadro) + capa 2D %.1f s = %.1f s (%.1f s por segundo de video)"
                   % (f, final, R["W"], R["H"], cuadros, cuadros / R["fps"], R["fps"], seg_placa, seg_placa / max(1, cuadros), seg, seg + seg_placa, (seg + seg_placa) / R["dur"]))
         else:
-            print("render %s: %s · %d×%d · %d cuadros (%.2f s a %d fps) · %.1f s de render (%.2f s por segundo de video)" % (f, final, R["W"], R["H"], cuadros, cuadros / R["fps"], R["fps"], seg, seg / R["dur"]))
+            espera = float(getattr(p, "espera_s", 0.0) or 0.0)   # m340: el candado de otro render no es costo de este
+            print("render %s: %s · %d×%d · %d cuadros (%.2f s a %d fps) · %.1f s de render (%.2f s por segundo de video)%s"
+                  % (f, final, R["W"], R["H"], cuadros, cuadros / R["fps"], R["fps"], seg - espera, (seg - espera) / R["dur"],
+                     " · más %.0f s esperando el render de otra sesión (un render a la vez por usuario)" % espera if espera >= 1 else ""))
     return 0
 
 
@@ -1960,7 +2210,7 @@ def cmd_pieza(a):
 
 # ---------- el catálogo del vocabulario (design/sets3d/vocabulario.json) ----------
 CLAVES_FICHA = ("tipo", "clase", "cuando", "parametros", "escalas", "motores", "ejemplo")
-CLAVES_PARAM = {"tipo", "requerido", "descripcion", "rango", "valores", "defecto", "min", "todos", "piezas", "capa", "valores_de"}   # valores_de: "objetos" (los del catálogo, con usa_objetos)
+CLAVES_PARAM = {"tipo", "requerido", "descripcion", "rango", "valores", "defecto", "min", "todos", "piezas", "capa", "valores_de", "campos"}   # valores_de: "objetos" (los del catálogo, con usa_objetos)
 REGISTRO_JS = {"pieza": "PIEZAS", "evento": "EVENTOS", "objeto": "OBJETOS", "anotacion": "ANOTACIONES", "mundo": "MUNDOS"}
 
 
@@ -2004,6 +2254,18 @@ def revisar_ficha(fi, clase, tipo, ruta_js):
             f.append("%s: `rango` es [mínimo, máximo]" % q)
         if d.get("valores") is not None and not (isinstance(d["valores"], list) and d["valores"]):
             f.append("%s: `valores` es una lista no vacía" % q)
+        if (d.get("tipo") == "lista_objetos") != ("campos" in d):
+            f.append("%s: `campos` va con `tipo: lista_objetos` y solo con él ({campo: {tipo, requerido, descripcion}})" % q)
+        elif d.get("tipo") == "lista_objetos":   # m410: el esquema de cada objeto de la lista
+            C = d["campos"]
+            if not (isinstance(C, dict) and C):
+                f.append("%s: `campos` es un objeto no vacío {campo: {tipo, requerido, descripcion}}" % q); C = {}
+            for cn, cd in C.items():
+                if not (isinstance(cd, dict) and cd.get("tipo") in TIPOS_PARAM and cd.get("tipo") != "lista_objetos"
+                        and isinstance(cd.get("requerido"), bool) and isinstance(cd.get("descripcion"), str) and cd["descripcion"].strip()):
+                    f.append("%s.campos.%s: lleva `tipo` (uno de los de parámetro, sin anidar lista_objetos), `requerido` y `descripcion`" % (q, cn))
+                elif set(cd) - CLAVES_PARAM - {"campos"} or "campos" in cd:
+                    f.append("%s.campos.%s: claves desconocidas %s" % (q, cn, ", ".join(sorted(set(cd) - CLAVES_PARAM))))
     ad = fi.get("adelanto")
     if ad is not None and (clase != "evento" or not isinstance(ad, dict) or not ad or set(ad) - {"s", "dur"}):
         f.append("%s.json: `adelanto` (solo eventos) es {\"s\": segundos} o {\"dur\": fracción de la duración}: cuánto lleva un evento que empieza en la portada" % que)
@@ -2162,7 +2424,8 @@ def fmt_param(nombre, d):
 
 def lineas_catalogo(para="sesion", escala=None, motor=None):
     """El catálogo legible (≤ 1 página por escala): una línea por entrada con sus parámetros clave y un ejemplo mínimo.
-    para: sesion (todo) · realizador (la maqueta dentro de la mesa: `dice` en vez de `t`) · critico (qué hay y para qué)."""
+    para: sesion (todo) · realizador (la maqueta dentro de la mesa: `dice` en vez de `t`) · critico (qué hay: una línea por
+    clase con sus tipos, m446)."""
     V = vocabulario()
     if not V:
         return ["(el catálogo está vacío: python3 scripts/maqueta3d.py catalogo --registrar)"]
@@ -2177,6 +2440,9 @@ def lineas_catalogo(para="sesion", escala=None, motor=None):
     for clase in CLASES:
         fs = sorted((f for f in sel if f["clase"] == clase), key=lambda f: f["tipo"])
         if not fs:
+            continue
+        if para == "critico":   # m446: una línea por clase con sus tipos (el catálogo crece; el crítico ve qué hay, no cómo se usa)
+            L.append("- %s: %s" % (titulos[clase], ", ".join("`%s`" % f["tipo"] for f in fs)))
             continue
         L.append("### " + titulos[clase])
         for f in fs:

@@ -22,12 +22,22 @@ falta); contrato en referencias/diseno/maqueta3d.md («Añadir vocabulario»). A
      objeto); una `anotacion`, con su ejemplo en `anotaciones` (de t = 0.6 a t + lo que dure su ejemplo); un `mundo` se prueba con --maqueta (una
      maqueta que lo use); sin ella, solo lint y ficha (aviso).
 
+     La maqueta mínima (m279): su cámara mira el CENTRO del ejemplo a media distancia de lectura (`distancia_m` de la
+     ficha, o la de la pieza que el evento mueve); un mundo de cerca se dibuja de día en el estilo con `horas` y la hoja
+     de la OTRA HORA, de noche (también con --maqueta si su estilo declara `horas`). La pieza que nombra el ejemplo de un
+     evento se respeta (m380): la de la base si ya la trae, el tipo de `piezas` del parámetro, el de `necesita`, o el tipo
+     que se llama como el id; `necesita` (m280) suma el ejemplo de esos tipos (las `luces` de encender). Una pieza sin
+     x/y ni polígono que no publica `_cosas` da un aviso (M3D15–M3D16 la medirían en 0 %; m347).
+
 Subcomandos:
-  check <clase>/<tipo> [--maqueta M] [--sin-render] [--salida DIR]
+  check <clase>/<tipo> [--maqueta M] [--sin-render] [--salida DIR] [--estilo E] [--hora H] [--mira LON,LAT]
         <clase>: piezas | eventos | objetos | anotaciones | mundos (o pieza, evento, objeto, anotacion, mundo). Salida por defecto:
-        sesiones/_modulos/<tipo>/ (cuadros, hojas, maqueta de prueba). Última línea: RETORNO {json}.
-  registrar <clase>/<tipo> [--maqueta M] [--sin-render]
-        corre el check y, si pasa, `maqueta3d.py catalogo --registrar` (el único escritor del catálogo).
+        sesiones/_modulos/<tipo>/ (cuadros, hojas, maqueta de prueba, check.json). De esa carpeta se borra SOLO lo que el
+        check escribe (m299, m374): las maquetas de prueba que guardaste ahí se quedan. Última línea: RETORNO {json}.
+  registrar <clase>/<tipo> [--maqueta M] [--sin-render] [--redibujar]
+        corre el check y, si pasa, `maqueta3d.py catalogo --registrar` (el único escritor del catálogo). Si el último check
+        pasó con estos mismos archivos (check.json), no vuelve a dibujar ni pisa sus hojas; sin --maqueta usa la de ese
+        check (m353).
 
 No edita motor.js, maqueta3d.py ni otro módulo. Exit: 0 ok · 1 falla · 2 uso incorrecto.
 """
@@ -50,6 +60,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, AQUI)
 import maqueta3d as M3  # noqa: E402  (solo se importa: este script no lo edita)
+import maqueta_escena as ESC  # noqa: E402
 
 SALIDA = os.path.join(RAIZ, "sesiones", "_modulos")
 PSNR_MIN = 45.0          # dB: por encima, el mismo cuadro (el rasterizado de la GPU puede mover ±1 nivel algún píxel)
@@ -169,6 +180,15 @@ def lint(clase, carpeta, tipo):
     for u in (fi.get("usa") or []) if isinstance(fi, dict) else []:
         if u not in M3.vocabulario():
             f.append("%s/%s.json: `usa` «%s», que no está en el catálogo (regístralo antes)" % (carpeta, tipo, u))
+    # m280: `necesita` (opcional) = los tipos de pieza cuyo ejemplo entra en la maqueta mínima (un evento sobre las luces)
+    nec = fi.get("necesita") if isinstance(fi, dict) else None
+    if nec is not None:
+        if not (isinstance(nec, list) and all(isinstance(t, str) for t in nec)):
+            f.append("%s/%s.json: `necesita` es una lista de tipos de pieza del catálogo" % (carpeta, tipo))
+        else:
+            for t in nec:
+                if (M3.vocabulario().get(t) or {}).get("clase") != "pieza":
+                    f.append("%s/%s.json: `necesita` «%s», que no es una pieza del catálogo" % (carpeta, tipo, t))
     rg = os.path.join(M3.REGLAS_DIR, tipo + ".py")
     if os.path.isfile(rg):
         try:
@@ -213,8 +233,10 @@ def base_de(escala):
     return (bases_de(escala) or [(None, None)])[0]
 
 
-def maqueta_minima(clase, tipo, fi):
-    """→ (maqueta, t_foco, tiempos de la hoja, nota) o (None, …, motivo). El ejemplo de la ficha sobre la base de su escala."""
+def maqueta_minima(clase, tipo, fi, mira=None):
+    """→ (maqueta, t_foco, tiempos de la hoja, nota) o (None, …, motivo). El ejemplo de la ficha sobre la base de su escala,
+    con la cámara quieta que lo encuadra (m279): mira su centro a media distancia de lectura (`distancia_m` de la ficha);
+    `mira` ([lon, lat] o [x, y] en un esquema; m380) la fuerza."""
     V = M3.vocabulario()
     if clase == "objeto":
         duenas = sorted(t for t, f in V.items() if f["clase"] == "pieza" and tipo in (f.get("usa") or []))
@@ -223,7 +245,8 @@ def maqueta_minima(clase, tipo, fi):
         fd = copy.deepcopy(V[duenas[0]])
         if "objeto" in (fd.get("parametros") or {}):   # la pieza dibuja ESTE objeto (actor: `objeto`)
             fd["ejemplo"]["objeto"] = tipo
-        return maqueta_minima("pieza", duenas[0], fd)[:3] + ("objeto probado con la pieza «%s»" % duenas[0],)
+        r = maqueta_minima("pieza", duenas[0], fd, mira)
+        return r[:3] + (("objeto probado con la pieza «%s» · %s" % (duenas[0], r[3])) if r[0] is not None else r[3],)
     if clase == "mundo":
         return None, 0, [], "un mundo se prueba con --maqueta (una maqueta que lo use)"
     # la base: la primera, entre las de sus escalas, sobre la que el ejemplo SE RESUELVE (un ejemplo de esquema —un camino
@@ -239,10 +262,12 @@ def maqueta_minima(clase, tipo, fi):
         primera = primera or r
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                M3.resolver(copy.deepcopy(r[0]), "9:16", [])
-            return r
+                R = M3.resolver(copy.deepcopy(r[0]), "9:16", [])
         except Exception:
             continue
+        return encuadrar(r, R, clase, fi, V, mira)
+    if primera and primera[0] is not None and mira is not None:
+        primera[0]["camara"][0]["mira"] = list(mira)
     return primera
 
 
@@ -260,16 +285,40 @@ def _minima_sobre(m, ruta, clase, tipo, fi, V):
         ej["t"] = t0
         if clase == "anotacion":
             ej["hasta"] = round(t0 + dur, 2)
+        base_ids = {p.get("id"): p for p in (m["mundo"].get("piezas") or [])}
+        necesita = [t for t in (fi.get("necesita") or []) if t in V and V[t]["clase"] == "pieza"]
         for nombre, d in (fi.get("parametros") or {}).items():   # las piezas a las que apunta el evento
             if d["tipo"] == "pieza" and ej.get(nombre):
-                tipos_ok = d.get("piezas") or sorted(t for t, f in V.items() if f["clase"] == "pieza")
-                t_p = next((t for t in tipos_ok if t in V), None)
-                if not t_p:
-                    return None, 0, [], "el ejemplo apunta a una pieza de tipo %s, que no está en el catálogo" % "/".join(tipos_ok)
-                p = copy.deepcopy(V[t_p]["ejemplo"]); p["id"] = ej[nombre]
-                if not any(x["id"] == p["id"] for x in piezas):
-                    piezas.append(p)
+                pid = ej[nombre]
+                if any(x["id"] == pid for x in piezas):
+                    continue
+                if pid in base_ids:              # m380: la base ya trae esa pieza (el trébol de una ciudad): se respeta
+                    piezas.append(copy.deepcopy(base_ids[pid]))
+                    continue
+                # m380: la pieza del ejemplo se RESPETA: su tipo es el que la ficha dice (`piezas` del parámetro o
+                # `necesita`), o el tipo que se llama como el id («pieza»: «trebol» → la pieza trebol); nunca un actor
+                # cualquiera (antes se tomaba el primer tipo en orden alfabético y la maqueta no resolvía, M3D2)
+                tipos_ok = [t for t in (d.get("piezas") or []) if t in V] or [t for t in necesita if t in V] or \
+                           ([pid] if pid in V and V[pid]["clase"] == "pieza" else [])
+                if not tipos_ok:
+                    return None, 0, [], ("el ejemplo apunta a la pieza «%s» y la ficha no dice de qué tipo es: pon `piezas` en el "
+                                         "parámetro «%s», o `necesita` en la ficha, o pasa --maqueta" % (pid, nombre))
+                p = copy.deepcopy(V[tipos_ok[0]]["ejemplo"]); p["id"] = pid
+                piezas.append(p)
         prota = piezas[0]["id"] if piezas else None
+        # m374: un evento que se ubica por `lugar` (transformar: dónde pasa la obra) y no lo trae en su ejemplo toma el de
+        # la pieza sobre la que actúa (el trébol del ejemplo de trebol), en vez de no resolver
+        par = fi.get("parametros") or {}
+        if (par.get("lugar") or {}).get("tipo") == "lugar" and ej.get("lugar") is None and piezas and piezas[0].get("lugar") is not None:
+            ej["lugar"] = copy.deepcopy(piezas[0]["lugar"])
+    # m280: `necesita` (ficha) = los tipos de pieza cuyo ejemplo entra en la maqueta mínima aunque ningún parámetro los nombre
+    # (encender y parpadear prenden las luces de una pieza `luces`)
+    for t_n in fi.get("necesita") or []:
+        if t_n in V and V[t_n]["clase"] == "pieza" and t_n != tipo and not any(x.get("tipo") == t_n for x in piezas):
+            p = copy.deepcopy(V[t_n]["ejemplo"])
+            if any(x["id"] == p.get("id") for x in piezas):
+                p["id"] = "%s-%s" % (p.get("id") or t_n, len(piezas))
+            piezas.append(p)
     total = round(max(4.0, t0 + dur + 1.5), 2)
     m["mundo"]["piezas"] = piezas
     m["eventos"] = [ej] if clase == "evento" else []
@@ -296,6 +345,223 @@ def _minima_sobre(m, ruta, clase, tipo, fi, V):
     return m, foco, hoja, "sobre %s" % os.path.relpath(ruta, RAIZ)
 
 
+
+# ---------- m279 · la cámara de la maqueta mínima encuadra el ejemplo ----------
+def a_mira(S, x, y):
+    """(x, y) de la escena → la referencia que entiende `camara[].mira`: [x, y] en un esquema, [lon, lat] en pais y ciudad."""
+    if S.escala == "esquema":
+        return [round(x, 2), round(y, 2)]
+    P = S.P
+    k_lon, k_lat = (P["m_lon"], P["m_lat"]) if "m_lon" in P else (P["km_lon"], P["km_lat"])
+    return [round(P["lon0"] + x / k_lon, 6), round(P["lat0"] + y / k_lat, 6)]
+
+
+def caja_xy(pts):
+    xs, ys = [q[0] for q in pts], [q[1] for q in pts]
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+
+def caja_pieza(R, pid, t):
+    """La caja (x0, y0, x1, y1) en unidades de la escena de lo que dibuja una pieza resuelta: su punto, su polígono, sus
+    `_cosas`, el actor donde va en t o sus `tramos` (las líneas). None si no se sabe dónde está."""
+    pz = next((p for p in R["piezas"] if p["id"] == pid), None)
+    if not pz:
+        return None
+    M = (R.get("_moviles") or {}).get(pid)
+    if pz["tipo"] in ("actor", "flujo") and M:
+        pts = [M.en(t, n)[:2] for n in range(len(M) if pz["tipo"] == "flujo" else 1) if M.en(t, n)[5]]
+        if pts:
+            c = caja_xy(pts)
+            return c if pz["tipo"] == "flujo" else (c[0] - 4 / R["mundo"]["unidad_m"], c[1] - 4 / R["mundo"]["unidad_m"],
+                                                     c[2] + 4 / R["mundo"]["unidad_m"], c[3] + 4 / R["mundo"]["unidad_m"])
+    if pz.get("_cosas"):
+        pts = []
+        for k in pz["_cosas"]:
+            hx, hy = max(k["l_m"], k["a_m"]) / 2 / R["mundo"]["unidad_m"], max(k["l_m"], k["a_m"]) / 2 / R["mundo"]["unidad_m"]
+            pts += [(k["x"] - hx, k["y"] - hy), (k["x"] + hx, k["y"] + hy)]
+        return caja_xy(pts)
+    if pz.get("poligono"):
+        q = pz["poligono"]
+        pts = [tuple(v[:2]) for v in q] if q and isinstance(q[0], (list, tuple)) else list(zip(q[0::2], q[1::2]))
+        return caja_xy(pts)
+    if "x" in pz and "y" in pz:
+        l, a, _ = ESC._caja_de(M3.ficha(pz["tipo"], "pieza") or {}, float(pz.get("tamano", 1)))
+        h = max(l, a) / 2 / R["mundo"]["unidad_m"]
+        return pz["x"] - h, pz["y"] - h, pz["x"] + h, pz["y"] + h
+    rg = M3.reglas(pz["tipo"])
+    if rg and hasattr(rg, "tramos"):
+        try:
+            return caja_xy([(a, b) for tr in rg.tramos(pz) for (a, b, _s) in tr])
+        except Exception:
+            return None
+    return None
+
+
+def centro_ejemplo(R, clase, m, t):
+    """→ (x, y, tamaño en metros, id de la pieza que lo sostiene) de lo que prueba la maqueta mínima, o None."""
+    um = R["mundo"]["unidad_m"]
+    G = {"R": R, "por_id": {p["id"]: p for p in R["piezas"]}, "m3": M3}
+    if clase == "evento" and R["eventos"]:
+        e = R["eventos"][0]
+        rg = M3.reglas(e["tipo"])
+        o = None
+        try:
+            if rg and hasattr(rg, "origen"):
+                o = rg.origen(e, G)
+            if o is None and rg and hasattr(rg, "puntos"):
+                o = caja_xy(rg.puntos(e, 0.6, G) or [])
+                o = o and ((o[0] + o[2]) / 2, (o[1] + o[3]) / 2)
+        except Exception:
+            o = None
+        pid = e.get("pieza") if isinstance(e.get("pieza"), str) else m.get("protagonista")
+        c = caja_pieza(R, pid, t) if pid else None
+        if o is not None:
+            return o[0], o[1], (max(c[2] - c[0], c[3] - c[1]) * um if c else None), pid
+        if c:
+            return (c[0] + c[2]) / 2, (c[1] + c[3]) / 2, max(c[2] - c[0], c[3] - c[1]) * um, pid
+        return None
+    if clase == "anotacion" and R.get("anotaciones"):
+        o = R["anotaciones"][0]
+        rg = M3.reglas(o["tipo"])
+        anc = rg.anclas(o) if rg and hasattr(rg, "anclas") else []
+        pts = [M3.MV.ancla_en(A, t, R["_moviles"])[:2] for A in anc]
+        c = caja_xy(pts)
+        return c and ((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, max(c[2] - c[0], c[3] - c[1]) * um, None)
+    pid = m.get("protagonista")
+    c = caja_pieza(R, pid, t) if pid else None
+    return c and ((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, max(c[2] - c[0], c[3] - c[1]) * um, pid)
+
+
+def encuadrar(r, R, clase, fi, V, mira=None):
+    """La maqueta mínima con la cámara que mira el ejemplo (m279): el centro de lo que se prueba y, de distancia, la mitad
+    del rango de lectura de la ficha (`distancia_m`, o la de la pieza que el evento mueve), dentro del rango de la cámara
+    de la escala; sin `distancia_m`, 1.6 veces lo que mide el ejemplo. `mira` (m380) fuerza el punto."""
+    m, foco, hoja, nota = r
+    S = R["_set"]
+    CF = S.ficha["camara"]
+    k0 = dict(m["camara"][0], t=0.0)
+    c = centro_ejemplo(R, clase, m, foco)
+    if mira is not None:
+        k0["mira"] = list(mira)
+        que = "mira %s (--mira)" % json.dumps(list(mira))
+    elif c:
+        k0["mira"] = a_mira(S, c[0], c[1])
+        que = "mira el ejemplo en %s" % json.dumps(k0["mira"])
+    else:
+        return m, foco, hoja, nota + " · cámara de la base (no se supo dónde está el ejemplo)"
+    dist = fi.get("distancia_m")
+    if not dist and c and c[3]:
+        dist = (V.get((next((p for p in R["piezas"] if p["id"] == c[3]), {}) or {}).get("tipo")) or {}).get("distancia_m")
+    if isinstance(dist, (int, float)) and not isinstance(dist, bool):
+        dist = [dist, dist]
+    if dist:
+        d_m, de = (float(dist[0]) + float(dist[1])) / 2.0, "media distancia de lectura (%g–%g m)" % (dist[0], dist[1])
+    elif c and c[2]:
+        d_m, de = 1.6 * c[2], "1.6 × lo que mide el ejemplo (%.0f m; la ficha no trae `distancia_m`)" % c[2]
+    else:
+        d_m, de = None, "distancia de la base"
+    if d_m:
+        v = d_m / 1000.0 if CF["campo"] == "dist_km" else d_m
+        v = min(max(v, CF["rango"][0]), CF["rango"][1])
+        for campo in ("dist_m", "dist_km"):
+            k0.pop(campo, None)
+        k0[CF["campo"]] = round(v, 3)
+        if S.escala != "pais":
+            k0["elevacion"] = 40
+    m["camara"] = [k0]
+    return m, foco, hoja, nota + " · cámara: %s a %s %s (%s)" % (que, k0.get(CF["campo"]), CF["unidad"], de)
+
+
+# ---------- m279 / m299 / m380 · la hora de la hoja y la otra hora ----------
+ESTILO_CLARO = "color"   # m411: el estilo claro en que también se dibuja la hoja pais
+
+
+def estilo_oscuro(estilo):
+    """¿El fondo del estilo es oscuro? (luminancia de colores.fondo < 0.5; sin dato, se toma por oscuro, como noche)"""
+    fondo = str(((M3.catalogo_estilos().get(estilo) or {}).get("colores") or {}).get("fondo") or "")
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", fondo):
+        return True
+    r, g, b = (int(fondo[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.5
+
+
+def estilo_con_horas():
+    return next((k for k, e in M3.catalogo_estilos().items() if e.get("horas")), None)
+
+
+def poner_hora(m, estilo=None, hora=None):
+    """Fuerza el estilo y la hora de una maqueta de UN mundo (--estilo / --hora, m380). → texto de lo que quedó."""
+    if estilo:
+        m["estilo"] = estilo
+    if hora:
+        m.setdefault("mundo", {})["hora"] = hora
+    elif estilo and not (M3.catalogo_estilos().get(estilo) or {}).get("horas"):
+        (m.get("mundo") or {}).pop("hora", None)
+    return "%s%s" % (m.get("estilo"), " · %s" % m["mundo"]["hora"] if (m.get("mundo") or {}).get("hora") else "")
+
+
+def otra_hora(m):
+    """La misma maqueta a la otra hora DE VERDAD (m279): sobre un estilo con `horas`, de día ↔ de noche (o la hora que el
+    estilo tenga más lejos de la actual); sobre uno sin horas, el estilo con horas de NOCHE. → (maqueta, nombre) o (None, motivo)."""
+    est = M3.catalogo_estilos()
+    otra = json.loads(json.dumps(m))
+    horas = list(((est.get(m.get("estilo")) or {}).get("horas") or {}))
+    if not horas:
+        eh = estilo_con_horas()
+        if not eh:
+            return None, "ningún estilo declara `horas`"
+        otra["estilo"] = eh
+        horas = list(est[eh]["horas"])
+        actual = None
+    else:
+        actual = (m.get("mundo") or {}).get("hora") or "dia"
+    quiero = "noche" if actual != "noche" else "dia"
+    if quiero not in horas:
+        quiero = next((h for h in reversed(horas) if h != actual), None)
+    if not quiero:
+        return None, "el estilo «%s» solo tiene la hora «%s»" % (otra["estilo"], actual)
+    otra["mundo"]["hora"] = quiero
+    return otra, "%s · %s" % (otra["estilo"], quiero)
+
+
+# ---------- m347 · una pieza que no publica dónde está con volumen ----------
+def sin_cosas(R, tipo):
+    """Las piezas de este tipo que la escena viva no puede medir (ni x/y, ni polígono, ni `_cosas`): M3D15–M3D16 las
+    cuentan en 0 % aunque la hoja se vea llena (m347)."""
+    fi = M3.ficha(tipo, "pieza") or {}
+    if fi.get("nivel") == "fondo" or tipo in ESC.PLANAS or tipo in ("actor", "flujo", "edificios"):
+        return []
+    return [p["id"] for p in R["piezas"] if p["tipo"] == tipo and not p.get("_cosas") and not p.get("poligono") and not ("x" in p and "y" in p)]
+
+
+# ---------- m299 / m374 · la carpeta del check: solo se borra lo que escribe el check ----------
+ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "maqueta.json", "maqueta_check.json", "maqueta_otra_hora.json", "check.json")
+
+
+def limpiar(dest, conservar=None):
+    """Borra de `dest` SOLO lo que el check escribe (ESCRIBE): las maquetas de prueba y lo demás que un constructor guardó
+    ahí se quedan (m299, m374; antes se vaciaba la carpeta entera). `conservar`: una ruta que no se toca (la --maqueta)."""
+    os.makedirs(dest, exist_ok=True)
+    for n in ESCRIBE:
+        x = os.path.join(dest, n)
+        if conservar and os.path.abspath(x) == conservar:
+            continue
+        if os.path.isdir(x):
+            shutil.rmtree(x, ignore_errors=True)
+        elif os.path.exists(x):
+            os.remove(x)
+
+
+def firma(carpeta, tipo):
+    """sha1 del módulo, su ficha y sus reglas: registrar reusa el check que pasó con ESTOS archivos (m353)."""
+    import hashlib
+    h = hashlib.sha1()
+    for ruta in (os.path.join(M3.MOTOR, carpeta, tipo + ".js"), os.path.join(M3.MOTOR, carpeta, tipo + ".json"), os.path.join(M3.REGLAS_DIR, tipo + ".py")):
+        if os.path.isfile(ruta):
+            with open(ruta, "rb") as fh:
+                h.update(fh.read())
+    return h.hexdigest()
+
 def cuadros(ruta, tiempos, salida, formato, hoja):
     """maqueta3d.py cuadro en el mismo proceso (con el módulo inyectado) → (rc, segundos, {t: png}, salida de texto)."""
     a = types.SimpleNamespace(maqueta=ruta, t=[str(t) for t in tiempos], salida=salida, formato=formato, hoja=hoja,
@@ -321,14 +587,16 @@ def psnr(a, b):
     return None if not m else (float("inf") if m.group(1) == "inf" else float(m.group(1)))
 
 
-def check(spec, maqueta=None, sin_render=False, salida=None):
-    """→ (rc, retorno dict)."""
+def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=None, mira=None):
+    """→ (rc, retorno dict). estilo / hora / mira: m380 (fuerzan la hoja; mira solo en la maqueta mínima)."""
     p = partir(spec)
     if not p:
         return 2, {"fallas": ["uso: <clase>/<tipo> con clase piezas|eventos|objetos|mundos y tipo en minúsculas (p. ej. eventos/onda)"]}
     clase, carpeta, tipo = p
     R = {"modulo": "%s/%s" % (carpeta, tipo), "clase": clase, "check": "falla", "fallas": [], "avisos": [], "pureza": None,
          "s_por_cuadro": None, "hojas": [], "maqueta": None}
+    if estilo and estilo not in M3.catalogo_estilos():
+        return 2, {"fallas": ["--estilo «%s» no existe (hay: %s)" % (estilo, ", ".join(M3.catalogo_estilos()))]}
     fi, f = lint(clase, carpeta, tipo)
     R["fallas"] += f
     if f or sin_render:
@@ -338,39 +606,56 @@ def check(spec, maqueta=None, sin_render=False, salida=None):
         return (1 if f else 0), R
     inyectar(fi, carpeta, tipo)
     dest = os.path.abspath(salida or os.path.join(SALIDA, tipo))
-    # la carpeta se limpia, pero la maqueta de prueba que el constructor guardó AHÍ (la guía se lo pide) se conserva (m252)
+    # m299 / m374: de la carpeta se borra SOLO lo que escribe el check; las maquetas de prueba de un constructor (la suya,
+    # la de otro) se quedan. La --maqueta, si vive ahí, tampoco se toca (m252).
     propia = os.path.abspath(maqueta) if maqueta else None
-    guardada = M3.cargar_texto(propia) if propia and os.path.isfile(propia) and os.path.commonpath([propia, dest]) == dest else None
-    shutil.rmtree(dest, ignore_errors=True)
-    os.makedirs(dest)
-    if guardada is not None:
-        os.makedirs(os.path.dirname(propia), exist_ok=True)
-        with open(propia, "w", encoding="utf-8") as fh:
-            fh.write(guardada)
+    limpiar(dest, propia)
+    forzada = bool(estilo or hora)
     if maqueta:
         m = M3.cargar_json(maqueta)
+        if mira is not None:
+            R["avisos"].append("--mira solo mueve la cámara de la maqueta mínima: con --maqueta manda su cámara")
+        if forzada:
+            if m.get("tramos"):
+                R["avisos"].append("--estilo/--hora no se aplican a una maqueta con tramos (pásalos en su mundo)")
+            else:
+                R["avisos"].append("hoja forzada: %s" % poner_hora(m, estilo, hora))
         total = float(m.get("duracion_s", 4.0))
         foco = round(total * 0.5, 2)
         hoja = sorted({0.0, round(total * 0.25, 2), foco, round(total * 0.75, 2)})
         nota = "sobre %s" % maqueta
     else:
-        m, foco, hoja, nota = maqueta_minima(clase, tipo, fi)
+        m, foco, hoja, nota = maqueta_minima(clase, tipo, fi, mira)
         if m is None:
             R["avisos"].append("sin render: %s" % nota)
             R["check"] = "ok"
             return 0, R
+        # m279: un mundo de cerca se prueba de día en el estilo con horas (como los videos), y la otra hora es de noche
+        escala_m = (m.get("mundo") or {}).get("escala") or "pais"
+        if forzada:
+            nota += " · hoja forzada: %s" % poner_hora(m, estilo, hora)
+        elif escala_m in ("esquema", "ciudad") and not (M3.catalogo_estilos().get(m.get("estilo")) or {}).get("horas") and estilo_con_horas():
+            nota += " · %s" % poner_hora(m, estilo_con_horas(), "dia")
     ruta = os.path.join(dest, "maqueta.json")
+    if propia == ruta:          # la --maqueta del constructor se llama así: no se pisa
+        ruta = os.path.join(dest, "maqueta_check.json")
     with open(ruta, "w", encoding="utf-8") as fh:
         json.dump(m, fh, ensure_ascii=False, indent=1)
     R["maqueta"] = os.path.relpath(ruta, RAIZ)
-    R["avisos"].append("maqueta mínima %s" % nota)
+    R["avisos"].append("maqueta mínima %s" % nota if not maqueta else "maqueta %s" % nota)
     # el validador genérico sobre la maqueta entera (lo que vería `maqueta3d.py check`, sin los gates de tiempos de lectura)
     try:
         for f_ in ("9:16", "4:5"):
-            M3.resolver(m, f_, R["avisos"])
+            Rr = M3.resolver(m, f_, R["avisos"])
     except M3.Falla as e:
         R["fallas"].append("la maqueta de prueba no resuelve: %s %s" % e.args)
         return 1, R
+    # m347: una pieza armada sobre un trazo (sin x/y ni polígono) que no publica `_cosas` mide 0 % en M3D15–M3D16
+    if clase == "pieza" and not m.get("tramos"):
+        for pid in sin_cosas(Rr, tipo):
+            R["avisos"].append("la pieza «%s» (%s) no tiene x/y ni polígono y no publica `_cosas`: la escena viva (M3D15–M3D16) la mide "
+                               "en 0 %% aunque la hoja se vea llena; publica sus partes con volumen en `_cosas` desde "
+                               "scripts/maqueta_tipos/%s.py (maqueta_escena.cosas_pieza / agrupar)" % (pid, tipo, tipo))
     antes = round(max(0.0, foco - 1.1), 2)
     despues = round(min(float(m["duracion_s"]) - 0.1, foco + 0.9), 2)
     # 1) seek directo: una página nueva que solo dibuja `foco`
@@ -403,32 +688,61 @@ def check(spec, maqueta=None, sin_render=False, salida=None):
         if os.path.isfile(h):
             R["hojas"].append(os.path.relpath(h, RAIZ))
     # LA OTRA HORA (un mundo de cerca se ve de día y de noche: la vara pide que el módulo se lea en las dos): la misma maqueta
-    # con la hora contraria (estilo dia ↔ hora noche; el estilo noche ↔ el estilo dia). Un aviso si no resuelve; la hoja, en
-    # hojas[] (`…/otra_hora/hoja_9x16.jpg`): se mira junto con la primera.
+    # a la otra hora DE VERDAD (m279: de día ↔ de noche en el estilo con horas; antes salía «dia · dia»). Corre en los
+    # mundos de cerca y siempre que el estilo declare `horas` (m299). Un aviso si no resuelve; la hoja, en hojas[]
+    # (`…/otra_hora/hoja_9x16.jpg`): se mira junto con la primera.
     escala = (m.get("mundo") or {}).get("escala") or "pais"
-    if not R["fallas"] and escala in ("esquema", "ciudad") and not m.get("tramos"):
-        otra = json.loads(json.dumps(m))
-        horas = (M3.catalogo_estilos().get(otra.get("estilo")) or {}).get("horas")
-        if horas:
-            otra["mundo"]["hora"] = "dia" if (otra["mundo"].get("hora") == "noche") else "noche"
-            nombre_h = otra["mundo"]["hora"]
+    con_horas = bool((M3.catalogo_estilos().get(m.get("estilo")) or {}).get("horas"))
+    if not R["fallas"] and (escala in ("esquema", "ciudad") or con_horas) and not m.get("tramos"):
+        otra, nombre_h = otra_hora(m)
+        if otra is None:
+            R["avisos"].append("sin la otra hora: %s" % nombre_h)
         else:
-            otra["estilo"] = next((k for k, e in M3.catalogo_estilos().items() if e.get("horas")), otra.get("estilo"))
-            otra["mundo"]["hora"] = "noche" if otra.get("estilo") != m.get("estilo") and m.get("estilo") != "noche" else "dia"
-            nombre_h = "%s · %s" % (otra["estilo"], otra["mundo"]["hora"])
-        ruta_o = os.path.join(dest, "maqueta_otra_hora.json")
-        with open(ruta_o, "w", encoding="utf-8") as fh:
-            json.dump(otra, fh, ensure_ascii=False, indent=1)
-        rc4, s4, _, out4 = cuadros(ruta_o, hoja, os.path.join(dest, "otra_hora"), "9:16", True)
-        h = os.path.join(dest, "otra_hora", "hoja_9x16.jpg")
-        if rc4 or not os.path.isfile(h):
-            R["avisos"].append("la otra hora (%s) no se pudo dibujar: %s" % (nombre_h, (" | ".join(x for x in out4.splitlines() if "FALLA" in x) or out4.strip()[-200:])))
+            ruta_o = os.path.join(dest, "maqueta_otra_hora.json")
+            with open(ruta_o, "w", encoding="utf-8") as fh:
+                json.dump(otra, fh, ensure_ascii=False, indent=1)
+            rc4, s4, _, out4 = cuadros(ruta_o, hoja, os.path.join(dest, "otra_hora"), "9:16", True)
+            h = os.path.join(dest, "otra_hora", "hoja_9x16.jpg")
+            if rc4 or not os.path.isfile(h):
+                R["avisos"].append("la otra hora (%s) no se pudo dibujar: %s" % (nombre_h, (" | ".join(x for x in out4.splitlines() if "FALLA" in x) or out4.strip()[-200:])))
+            else:
+                R["hojas"].append(os.path.relpath(h, RAIZ))
+                R["avisos"].append("otra hora dibujada (%s; la primera: %s): mira las dos hojas" % (nombre_h, poner_hora(json.loads(json.dumps(m)))))
+    # m411: a escala pais la hoja sale en el estilo de la maqueta (de ordinario noche); una pieza para un estilo claro no se
+    # podía revisar de día. Si el fondo del estilo es oscuro, la misma maqueta también en ESTILO_CLARO (`…/claro/hoja_9x16.jpg`)
+    if not R["fallas"] and escala == "pais" and not con_horas and not m.get("tramos") and estilo_oscuro(m.get("estilo")) and ESTILO_CLARO in M3.catalogo_estilos():
+        clara = json.loads(json.dumps(m))
+        clara["estilo"] = ESTILO_CLARO
+        ruta_c = os.path.join(dest, "maqueta_claro.json")
+        with open(ruta_c, "w", encoding="utf-8") as fh:
+            json.dump(clara, fh, ensure_ascii=False, indent=1)
+        rc5, _, _, out5 = cuadros(ruta_c, hoja, os.path.join(dest, "claro"), "9:16", True)
+        h = os.path.join(dest, "claro", "hoja_9x16.jpg")
+        if rc5 or not os.path.isfile(h):
+            R["avisos"].append("la hoja en estilo %s no se pudo dibujar: %s" % (ESTILO_CLARO, (" | ".join(x for x in out5.splitlines() if "FALLA" in x) or out5.strip()[-200:])))
         else:
             R["hojas"].append(os.path.relpath(h, RAIZ))
-            R["avisos"].append("otra hora dibujada (%s): mira las dos hojas" % nombre_h)
+            R["avisos"].append("hoja también en estilo %s (la primera: %s): mira las dos" % (ESTILO_CLARO, m.get("estilo")))
     if not R["fallas"]:
         R["check"] = "ok"
+    # m353: lo que pasó, con qué archivos y sobre qué maqueta: registrar lo reusa en vez de volver a dibujar (y pisar) las hojas
+    with open(os.path.join(dest, "check.json"), "w", encoding="utf-8") as fh:
+        json.dump({"modulo": R["modulo"], "check": R["check"], "firma": firma(carpeta, tipo), "maqueta": propia, "estilo": estilo, "hora": hora,
+                   "mira": list(mira) if mira is not None else None, "hojas": R["hojas"], "fecha": time.strftime("%Y-%m-%d %H:%M")},
+                  fh, ensure_ascii=False, indent=1)
     return (1 if R["fallas"] else 0), R
+
+
+def check_previo(spec, salida=None):
+    """El check.json que dejó el último check de este módulo (o None)."""
+    p = partir(spec)
+    if not p:
+        return None
+    ruta = os.path.join(os.path.abspath(salida or os.path.join(SALIDA, p[2])), "check.json")
+    try:
+        return M3.cargar_json(ruta)
+    except (OSError, ValueError):
+        return None
 
 
 def imprimir(rc, R):
@@ -446,26 +760,70 @@ def imprimir(rc, R):
     return rc
 
 
+def parse_mira(txt):
+    """«lon,lat» (o «x,y» en un esquema) → [a, b]; None si no viene. ValueError si está mal."""
+    if txt is None:
+        return None
+    a = [float(v) for v in str(txt).replace(" ", "").split(",")]
+    if len(a) != 2:
+        raise ValueError(txt)
+    return a
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     for nombre in ("check", "registrar"):
         s = sub.add_parser(nombre, help="lint + ficha + pureza + hoja" + (" y, si pasa, catalogo --registrar" if nombre == "registrar" else ""))
         s.add_argument("modulo", help="<clase>/<tipo>, p. ej. eventos/onda o piezas/ruta")
-        s.add_argument("--maqueta", help="una maqueta de prueba propia (en vez de la mínima armada del ejemplo)")
+        s.add_argument("--maqueta", help="una maqueta de prueba propia (en vez de la mínima armada del ejemplo)" +
+                       ("; sin ella, registrar reusa la del último check (check.json)" if nombre == "registrar" else ""))
         s.add_argument("--sin-render", dest="sin_render", action="store_true", help="solo lint y ficha")
         s.add_argument("--salida", help="carpeta de los cuadros (por defecto sesiones/_modulos/<tipo>/)")
+        s.add_argument("--estilo", help="fuerza el estilo de la hoja (m380; p. ej. dia, noche, contorno)")
+        s.add_argument("--hora", help="fuerza la hora de la hoja en un estilo con horas (m380; amanecer, dia, atardecer, noche)")
+        s.add_argument("--mira", help="«lon,lat» (o «x,y» en un esquema): adónde mira la cámara de la maqueta mínima (m380)")
+        if nombre == "registrar":
+            s.add_argument("--redibujar", action="store_true", help="vuelve a dibujar aunque el último check haya pasado con estos mismos archivos")
         s.add_argument("--motor", help=argparse.SUPPRESS)   # pruebas: una copia de video/maqueta/ con módulos rotos a propósito
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
+        return 2
+    try:
+        mira = parse_mira(a.mira)
+    except ValueError:
+        print("ERROR --mira va como «lon,lat» (dos números separados por coma)", file=sys.stderr)
         return 2
     if a.motor:
         if a.cmd == "registrar":
             print("ERROR --motor es solo para check (registrar escribe el catálogo real)", file=sys.stderr)
             return 2
         M3.MOTOR = os.path.abspath(a.motor)
-    rc, R = check(a.modulo, a.maqueta, a.sin_render, a.salida)
+    maqueta = a.maqueta
+    if a.cmd == "registrar" and not a.sin_render:
+        # m353: registrar no vuelve a dibujar (ni pisa las hojas buenas) si el último check pasó con ESTOS archivos y la
+        # misma maqueta; sin --maqueta, usa la de ese check
+        prev = check_previo(a.modulo, a.salida)
+        p = partir(a.modulo)
+        if prev and p and not maqueta and prev.get("maqueta") and os.path.isfile(prev["maqueta"]):
+            maqueta = prev["maqueta"]
+            print("AVISO registrar: sin --maqueta, uso la del último check (%s)" % os.path.relpath(maqueta, RAIZ))
+        mismo = (prev and p and prev.get("check") == "ok" and prev.get("firma") == firma(p[1], p[2])
+                 and (prev.get("maqueta") or None) == (os.path.abspath(maqueta) if maqueta else None)
+                 and not (a.estilo or a.hora or mira is not None) and not a.redibujar)
+        if mismo:
+            fi, f = lint(p[0], p[1], p[2])
+            if f:
+                rc, R = 1, {"modulo": prev["modulo"], "check": "falla", "fallas": f, "avisos": [], "hojas": []}
+                return imprimir(rc, R)
+            rc, R = 0, {"modulo": prev["modulo"], "clase": p[0], "check": "ok", "fallas": [], "hojas": prev.get("hojas") or [],
+                        "avisos": ["registrar reusa el check del %s (los mismos archivos%s): las hojas no se vuelven a dibujar (--redibujar lo fuerza)"
+                                   % (prev.get("fecha"), ", sobre %s" % os.path.relpath(maqueta, RAIZ) if maqueta else "")]}
+        else:
+            rc, R = check(a.modulo, maqueta, a.sin_render, a.salida, a.estilo, a.hora, mira)
+    else:
+        rc, R = check(a.modulo, maqueta, a.sin_render, a.salida, a.estilo, a.hora, mira)
     if rc == 2:
         print("ERROR " + R["fallas"][0], file=sys.stderr)
         return 2

@@ -21,13 +21,6 @@
      "dice": "Así empezó",
      "foto": "ori-f01",
      "pie": "Así empezó La Espiga en Xela"
-    },
-    {
-     "tipo": "foto",
-     "escena": "promesa",
-     "dice": "Un solo",
-     "foto": "ori-f01",
-     "pie": "Un solo horno"
     }
    ]
   },
@@ -102,20 +95,6 @@
     "P2.e6"
    ],
    "golpes": [
-    {
-     "tipo": "foto",
-     "escena": "puente-1",
-     "dice": "Diez años",
-     "foto": "ori-f05",
-     "pie": "El horno no da abasto"
-    },
-    {
-     "tipo": "foto",
-     "escena": "P2.e5",
-     "dice": "Pero el",
-     "foto": "ori-f05",
-     "pie": "4,500 panes al día"
-    },
     {
      "tipo": "fecha",
      "escena": "P2.e5",

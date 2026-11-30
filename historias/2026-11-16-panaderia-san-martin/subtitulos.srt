@@ -18,171 +18,163 @@ con una panadería pequeña
 en la Ciudad de Guatemala.
 
 5
-00:00:15,583 --> 00:00:21,642
+00:00:15,267 --> 00:00:21,105
 Quince años después, en 1989, la revista
 Estrategia y Negocios cuenta que un
 
 6
-00:00:21,662 --> 00:00:26,425
+00:00:21,125 --> 00:00:26,309
 joven empresario guatemalteco la compró
 y la dio a conocer como San Martín.
 
 7
-00:00:26,571 --> 00:00:28,811
-Pero la revista no dice su nombre.
-
-8
-00:00:29,067 --> 00:00:30,874
+00:00:26,567 --> 00:00:28,374
 ¿Y de dónde salió su pan?
 
-9
-00:00:31,072 --> 00:00:33,322
+8
+00:00:28,572 --> 00:00:30,822
 La empresa cuenta que
 lo hornea con una masa
 
-10
-00:00:33,342 --> 00:00:36,246
+9
+00:00:30,842 --> 00:00:33,746
 madre que un maestro
 panadero trajo de Italia.
 
-11
-00:00:36,675 --> 00:00:38,597
+10
+00:00:34,142 --> 00:00:36,064
 Del mostrador pasó a la mesa:
 
-12
-00:00:38,996 --> 00:00:42,439
+11
+00:00:36,463 --> 00:00:39,906
 en 2000, San Martín abrió su
 primer restaurante casual.
 
-13
-00:00:42,732 --> 00:00:48,497
+12
+00:00:40,232 --> 00:00:45,997
 Dieciséis años después, en julio de
 2016, iba por su tienda número 40,
 
-14
-00:00:48,537 --> 00:00:53,205
+13
+00:00:46,037 --> 00:00:50,705
 y la abrió en la Casa Pavón, un
 edificio centenario de la Sexta Avenida.
 
-15
-00:00:53,467 --> 00:00:58,882
+14
+00:00:50,967 --> 00:00:56,382
 Esa casa había pasado a ser el Banco
 Central en 1926, pero el terremoto
 
-16
-00:00:58,902 --> 00:01:05,291
+15
+00:00:56,402 --> 00:01:02,791
 de 1976 le tumbó un muro, y a principios
 de este siglo quedó abandonada.
 
-17
-00:01:05,707 --> 00:01:10,026
+16
+00:01:02,933 --> 00:01:06,840
 Álvaro Arzú, entonces alcalde
 de la capital, lo celebró así:
 
-18
-00:01:10,425 --> 00:01:13,961
+17
+00:01:07,239 --> 00:01:10,608
 Es la restauración más importante
 de los últimos años en una
 
-19
-00:01:13,981 --> 00:01:17,224
+18
+00:01:10,628 --> 00:01:14,123
 de las propiedades más
 significativas de la Calle Real.
 
+19
+00:01:14,438 --> 00:01:17,438
+¿Cuál sería la primera
+de sus dos fronteras?
+
 20
-00:01:17,623 --> 00:01:20,507
-La primera de sus dos
-fronteras fue El Salvador;
-
-21
-00:01:20,705 --> 00:01:23,271
-cuándo la cruzó, nadie lo publicó.
-
-22
-00:01:23,533 --> 00:01:28,665
+00:01:17,700 --> 00:01:22,832
 En 2018, Prensa Libre ya contaba
 8 sucursales en El Salvador.
 
-23
-00:01:28,900 --> 00:01:32,797
+21
+00:01:23,067 --> 00:01:26,964
 La segunda frontera la
 cruzó en diciembre de 2018:
 
-24
-00:01:32,943 --> 00:01:36,733
+22
+00:01:27,110 --> 00:01:30,900
 abrió su primera tienda en
 Estados Unidos, en Uptown Dallas.
 
-25
-00:01:37,175 --> 00:01:41,674
+23
+00:01:31,308 --> 00:01:35,807
 Luis Ibarra, que administraba la marca
 en El Salvador, contó por qué Dallas:
 
-26
-00:01:42,072 --> 00:01:46,824
+24
+00:01:36,205 --> 00:01:40,957
 El dueño empezó a venir a Dallas
 hace 12 años y le gustó mucho Texas.
 
-27
-00:01:47,022 --> 00:01:49,725
+25
+00:01:41,155 --> 00:01:43,858
 La empresa dijo que esa tienda
 era para centroamericanos
 
-28
-00:01:49,745 --> 00:01:52,355
+26
+00:01:43,878 --> 00:01:46,488
 que conocían la marca y para oficinistas.
 
-29
-00:01:52,666 --> 00:01:56,508
+27
+00:01:46,833 --> 00:01:50,675
 La segunda abrió en
 agosto de 2024, y dos años
 
-30
-00:01:56,528 --> 00:02:00,394
+28
+00:01:50,695 --> 00:01:54,561
 después, la tercera, en
 Plano, también en Texas.
 
-31
-00:02:00,667 --> 00:02:04,120
+29
+00:01:54,833 --> 00:01:58,286
 Con ella, según la empresa,
 suma más de 70 tiendas
 
-32
-00:02:04,140 --> 00:02:08,004
+30
+00:01:58,306 --> 00:02:02,170
 en Guatemala, 12 en El
 Salvador y 3 en Texas.
 
-33
-00:02:08,147 --> 00:02:12,425
+31
+00:02:02,314 --> 00:02:06,592
 Viviana Luna de Arévalo, vicepresidenta
 de Marketing, lo dijo así:
 
-34
-00:02:13,014 --> 00:02:16,983
+32
+00:02:07,181 --> 00:02:11,150
 Hoy contamos con 12 tiendas en El
 Salvador y nos llena de orgullo
 
-35
-00:02:17,003 --> 00:02:21,269
+33
+00:02:11,170 --> 00:02:15,436
 escuchar que algunos salvadoreños
 creen que San Martín nació en su país.
 
+34
+00:02:15,500 --> 00:02:18,215
+Pero la tienda nueva de
+Plano ya no es pequeña:
+
+35
+00:02:18,360 --> 00:02:24,769
+mide 758 metros cuadrados y
+tiene lugar para 192 personas.
+
 36
-00:02:21,533 --> 00:02:26,527
-Pero quién abrió aquella
-panadería en 1974, quién la compró
-
-37
-00:02:26,547 --> 00:02:32,338
-en 1989 y cuándo llegó a El
-Salvador, ninguna fuente lo dice.
-
-38
-00:02:32,600 --> 00:02:35,505
+00:02:25,033 --> 00:02:27,938
 Empezó como una panadería
 pequeña de la capital.
 
-39
-00:02:35,703 --> 00:02:40,772
+37
+00:02:28,136 --> 00:02:33,205
 Hoy, en Plano, Texas, unos 100 empleados
 sirven un pan nacido en Guatemala.

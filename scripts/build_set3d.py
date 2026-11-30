@@ -4,8 +4,11 @@
 uso:
   python3 scripts/build_set3d.py guatemala            baja (con caché) y escribe design/sets3d/guatemala/
   python3 scripts/build_set3d.py guatemala --check    revisa el set ya escrito (sin red); 0 ok · 1 falla
-  python3 scripts/build_set3d.py guatemala --capa lugares   rehace solo una capa (relieve|fallas|frontera|lugares|rios|lagos|carreteras)
+  python3 scripts/build_set3d.py guatemala --capa lugares   rehace solo una capa (relieve|fallas|frontera|lugares|rios|lagos|carreteras|divisiones)
+  python3 scripts/build_set3d.py guatemala --capa rios_extra   suma a rios.json los ríos de otro país (`rios_extra`: Belice)
+  python3 scripts/build_set3d.py norte                Guatemala + México + el sur de EE. UU. (escala pais, ≈ 2.2 km por celda)
   python3 scripts/build_set3d.py capital              un set de ciudad (escala «ciudad»): design/sets3d/capital/
+  python3 scripts/build_set3d.py capital --capa niveles     marca puentes y niveles (bridge/layer de OSM) en calles.json
   python3 scripts/build_set3d.py --lista              los sets que sabe armar, con su escala
 
 Dos tipos de set (la ESCALA del mundo que los usa, `mundo.escala` del maqueta.json; fuente.json → escala):
@@ -22,6 +25,8 @@ Dos tipos de set (la ESCALA del mundo que los usa, `mundo.escala` del maqueta.js
                                  anillos (el contorno exterior) en lon/lat
     carreteras.json              la red troncal (OSM highway=motorway|trunk → troncal, primary → primaria) por número de
                                  ruta (`ref`: CA-1, CA-9, RN-14…), sin el doble sentido: id, ref, nombre, clase, km y lineas
+    divisiones.json              los 22 departamentos (GT01–GT22) y los 340 municipios («GTxx-<slug>») de geoBoundaries
+                                 (CONRED y OCHA; CC BY 3.0 IGO), en lon/lat con un punto interior para el rótulo (pieza mapadato)
   ciudad  una caja de pocos km en metros (relieve a zoom 14, ≈ 15 m por celda). Coordenadas en METROS locales:
           x = (lon − lon0)·m_lon (este), y = (lat − lat0)·m_lat (norte), enteros; lon0/lat0/m_lon/m_lat en relieve.json →
           proyeccion (de ahí se recupera lon/lat). Capas de OpenStreetMap (Overpass, ODbL):
@@ -78,6 +83,12 @@ SETS = {
         "rio_min_km": 45.0, "rio_hueco_km": 6.0, "rio_tol_km": 0.12, "rio_frontera_km": 8.0,
         "rios_frontera": ["Usumacinta", "Suchiate", "Sarst[uú]n", "Salinas", "Chixoy", "R[ií]o Dulce$", "Motagua", "R[ií]o Paz$", "Santa Isabel", "Canc[uú]en"],
         "rios_obligatorios": ["motagua", "usumacinta", "polochic", "chixoy", "pasion", "suchiate", "samala", "dulce"],
+        # m416: ríos de otro país que una historia necesita (capa `rios_extra`: se suman a rios.json con su `pais`, sin rehacer
+        # los del país): los de Belice que marcan las concesiones de 1783 y 1786 (Hondo, Belice/Belize, Sibún), hasta 18.6 N
+        "rios_extra": [{"pais": "Belice", "caja": {"lon_min": -89.3, "lon_max": -87.4, "lat_min": 16.9, "lat_max": 18.6},
+                        "nombres": ["Hondo", "Belize River", "R[ií]o Belice", "Sib[uú]n"],
+                        "alias": {"belize-river": "belice", "belize": "belice", "sibun-river": "sibun"},
+                        "obligatorios": ["hondo", "belice", "sibun"]}],
         # lagos (capa `lagos`): natural=water con nombre de ≥ lago_min_km2
         "lago_min_km2": 2.5, "lago_tol_km": 0.08,
         "lagos_alias": {"empresa-chixoy": "embalse-chixoy"},   # así se llama en OSM el embalse de la hidroeléctrica (el nombre no se toca)
@@ -85,6 +96,34 @@ SETS = {
         # carreteras (capa `carreteras`): las rutas centroamericanas que no pueden faltar
         "carretera_tol_km": 0.1,
         "carreteras_obligatorias": ["ca-1", "ca-2", "ca-9", "ca-13", "ca-14"],
+    },
+    # m406: el NORTE, Guatemala + México + la franja sur de EE. UU. a menor zoom (≈ 2.2 km por celda), para las rutas
+    # migratorias y de comercio por tierra hasta la frontera norte. Guatemala sigue siendo el país del set (su contorno);
+    # México, EE. UU. y los demás son vecinos. Solo relieve, fallas, frontera y lugares (las ciudades grandes de la caja y los
+    # cruces de frontera); los ríos, lagos y carreteras del detalle son de Guatemala y están en su set.
+    "norte": {
+        "escala": "pais",
+        "nombre": "Guatemala, México y el sur de Estados Unidos",
+        "caja": {"lon_min": -118.5, "lon_max": -86.0, "lat_min": 12.5, "lat_max": 34.0},
+        "ancho": 1625, "alto": 1075,         # celdas: 1/50 de grado ≈ 2.2 km
+        "zoom": 6,                           # mosaicos terrarium: ≈ 45 px por grado
+        "pais_id": "320", "pais_iso": "GT",
+        "capas": ["relieve", "fallas", "frontera", "lugares"],
+        "max_m": [4400, 5800],               # el Pico de Orizaba (5 636 m), suavizado a ≈ 4 700 m por las celdas de 2 km
+        "fallas_obligatorias": ["Motagua Fault", "Polochic Fault"],
+        "cabeceras": {"Guatemala": ("Ciudad de Guatemala", "guatemala"), "Quetzaltenango": ("Quetzaltenango", "quetzaltenango"),
+                      "Huehuetenango": ("Huehuetenango", "huehuetenango"), "Petén": ("Flores", "flores"),
+                      "San Marcos": ("San Marcos", "san-marcos"), "Izabal": ("Puerto Barrios", "puerto-barrios")},
+        # lugares fuera de Guatemala: las ciudades (place=city) de la caja con ≥ min_poblacion y los cruces de frontera por nombre
+        "lugares_caja": {"min_poblacion": 250000,
+                         "nombres": ["Ciudad Tecún Umán", "Ciudad Hidalgo", "Tapachula", "La Mesilla", "Ciudad Cuauhtémoc", "El Ceibo",
+                                     "Tenosique", "Ciudad Juárez", "El Paso", "Tijuana", "San Diego", "Nuevo Laredo", "Laredo",
+                                     "Reynosa", "McAllen", "Matamoros", "Brownsville", "Piedras Negras", "Eagle Pass", "Nogales",
+                                     "Mexicali", "Ciudad de México", "Houston", "Los Angeles", "Phoenix", "Tucson", "San Antonio"]},
+        "obligatorios": ["Ciudad Tecún Umán", "La Mesilla", "Tapachula", "Ciudad Juárez", "Tijuana", "Nuevo Laredo", "Reynosa",
+                         "Matamoros", "Piedras Negras", "Nogales", "Mexicali", "El Paso", "San Diego", "Laredo", "Brownsville",
+                         "Ciudad de México", "Houston", "Phoenix"],
+        "alias": {"ciudad-de-guatemala": "guatemala"},
     },
     # el centro de la capital: zonas 1, 2, 3, 4, 5, 8, 9, 10, 11, 13 y El Trébol (≈ 6.5 × 7.2 km). La receta de las vías
     # (design/vias/capital.fuente.json) cubre 26 × 34 km: a escala de ciudad, con calles residenciales y edificios, esa caja
@@ -100,6 +139,9 @@ SETS = {
         "m_por_nivel": 3.0,
         "edificio_min_m2": 15,
         "lugares_obligatorios": ["capital", "el-trebol"],
+        # arterias con nombre que la receta de las vías no trae (m353): se arman de los tramos de la capa calles con esos
+        # nombres (su eje, sin red): `--capa arterias` las rehace sobre el calles.json ya escrito
+        "arterias_calles": [{"id": "reforma", "nombre": "Avenida La Reforma", "nombres": ["Avenida Reforma"], "clases": ["primaria"]}],
     },
 }
 DESFASE_M = 8000      # la altura se guarda como metros + DESFASE (el fondo del mar llega a −8000: la fosa se ve)
@@ -315,7 +357,7 @@ def dist_km(a, b):
 
 # ---------- frontera ----------
 NOMBRES_PAIS = {"484": "México", "084": "Belice", "340": "Honduras", "222": "El Salvador", "558": "Nicaragua",
-                "188": "Costa Rica", "320": "Guatemala"}
+                "188": "Costa Rica", "320": "Guatemala", "840": "Estados Unidos"}
 
 
 def capa_vecinos(T, g_pais, caja, arco):
@@ -407,6 +449,23 @@ def capa_lugares(sid, S, cache, salida):
             raise ultimo
     with open(destino, encoding="utf-8") as f:
         R = json.load(f)
+    LC = S.get("lugares_caja")
+    if LC:   # m406: fuera del país, las ciudades grandes de la caja y los lugares que se piden por nombre (cruces de frontera)
+        caja = "(%s,%s,%s,%s)" % (c["lat_min"], c["lon_min"], c["lat_max"], c["lon_max"])
+        ruta2 = overpass('[out:json][timeout:180];(node[place="city"]%s;node[place~"^(city|town|village)$"][name~"^(%s)$"]%s;);out body;'
+                         % (caja, "|".join(LC["nombres"]), caja), os.path.join(cache, "overpass_lugares_caja.json"))
+        pedidos = {slug(n) for n in LC["nombres"]}
+        with open(ruta2, encoding="utf-8") as f:
+            ya = {e["id"] for e in R["elements"]}
+            for e in json.load(f)["elements"]:
+                t = e.get("tags", {})
+                try:
+                    pob = int(re.sub(r"[^0-9]", "", t.get("population", "")) or 0)
+                except ValueError:
+                    pob = 0
+                if e["id"] not in ya and (pob >= LC.get("min_poblacion", 0) or slug(t.get("name:es") or t.get("name") or "") in pedidos
+                                          or slug(t.get("name") or "") in pedidos):
+                    R["elements"].append(e)
     orden = {"city": 0, "town": 1, "suburb": 2, "village": 3}
     nodos = []
     for e in R["elements"]:
@@ -690,6 +749,61 @@ def capa_rios(sid, S, cache, salida):
                 atribucion="Ríos: © OpenStreetMap")
 
 
+def capa_rios_extra(sid, S, cache, salida):
+    """m416: los ríos de `rios_extra` (de otro país, por nombre y en su caja) → se suman a rios.json con su `pais` (los que
+    ya traían ese `pais` se reemplazan; los del país del set no se tocan). Cosidos y simplificados como los demás."""
+    xy = proyector_km(S)
+    ruta_r = os.path.join(salida, "rios.json")
+    with open(ruta_r, encoding="utf-8") as f:
+        R = json.load(f)
+    paises = {x["pais"] for x in S.get("rios_extra") or []}
+    rios = [r for r in R["rios"] if r.get("pais") not in paises]
+    usados = {}
+    for r in rios:
+        id_unico(r["id"], usados)
+    nuevos, fuentes = [], []
+    for k, X in enumerate(S.get("rios_extra") or []):
+        c = X["caja"]
+        ruta = overpass('[out:json][timeout:180];way["waterway"="river"]["name"~"%s"](%s,%s,%s,%s);out tags geom;'
+                        % ("|".join(X["nombres"]), c["lat_min"], c["lon_min"], c["lat_max"], c["lon_max"]),
+                        os.path.join(cache, "overpass_rios_extra_%d.json" % k))
+        dentro = lambda q, c=c: c["lon_min"] <= q[0] <= c["lon_max"] and c["lat_min"] <= q[1] <= c["lat_max"]
+        por_nombre = {}
+        with open(ruta, encoding="utf-8") as f:
+            for e in sorted((e for e in json.load(f)["elements"] if e.get("type") == "way"), key=lambda e: e["id"]):
+                t = e.get("tags", {})
+                nombre = (t.get("name:es") or t.get("name") or "").strip()
+                if not nombre:
+                    continue
+                base = sin_prefijo(nombre, PREFIJOS_RIO)
+                base = re.sub(r"-river$", "", base) if base.endswith("-river") and base[:-6] not in X.get("alias", {}) else base
+                base = X.get("alias", {}).get(base, base)
+                g = por_nombre.setdefault(base, {"nombres": {}, "tramos": []})
+                g["nombres"][nombre] = g["nombres"].get(nombre, 0) + 1
+                g["tramos"] += recortes(geo_osm(e), dentro)
+        for base in sorted(por_nombre):
+            g = por_nombre[base]
+            lineas = coser(g["tramos"])
+            ls = [simplificar(l, xy, S.get("rio_tol_km", 0.12)) for l in sorted(lineas, key=lambda l: -largo_km(l, xy)) if largo_km(l, xy) >= 1.5]
+            ls = [l for l in ls if len(l) >= 2]
+            if not ls:
+                continue
+            km = sum(largo_km(l, xy) for l in ls)
+            nombre = sorted(g["nombres"].items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+            nuevos.append({"id": id_unico(base, usados), "nombre": nombre, "km": round(km, 1), "pais": X["pais"],
+                           "orden": 1 if km >= RIO_ORDEN_KM[0] else 2 if km >= RIO_ORDEN_KM[1] else 3, "lineas": ls})
+        falta = [o for o in X.get("obligatorios", []) if o not in {r["id"] for r in nuevos}]
+        if falta:
+            raise RuntimeError("rios_extra (%s): OpenStreetMap no trajo %s (hay: %s)" % (X["pais"], ", ".join(falta), ", ".join(sorted(por_nombre)) or "ninguno"))
+        fuentes.append("%s (%s)" % (X["pais"], ", ".join(r["nombre"] for r in nuevos if r["pais"] == X["pais"])))
+    R["rios"] = rios + nuevos
+    with open(ruta_r, "w", encoding="utf-8") as f:
+        json.dump(R, f, ensure_ascii=False, separators=(",", ":"))
+    print("rios_extra: %s · rios.json %d KB" % ("; ".join("%s %s %d km" % (r["pais"], r["id"], r["km"]) for r in nuevos), os.path.getsize(ruta_r) // 1024))
+    return dict(OSM_PAIS, fuente="OpenStreetMap (Overpass API): waterway=river por nombre en la caja de cada país vecino: " + "; ".join(fuentes),
+                atribucion="Ríos: © OpenStreetMap")
+
+
 def anillos_osm(e):
     """Los anillos exteriores de un `natural=water` de Overpass (way cerrado o relación multipolígono) → [[(lon, lat)…]]
     cerrados (sin repetir el primer punto)."""
@@ -849,8 +963,144 @@ def capa_carreteras(sid, S, cache, salida):
                 atribucion="Carreteras: © OpenStreetMap")
 
 
+# ---------- divisiones: departamentos y municipios (geoBoundaries; /relieve y la pieza `mapadato`) ----------
+# geoBoundaries gbOpen GTM (fuente: CONRED y OCHA FISS; CC BY 3.0 IGO), versión fijada por commit: el mismo archivo hoy y
+# mañana. ADM1 = los 22 departamentos; ADM2 = los municipios (sin código INE: el id es «GTxx-<slug del nombre>», con el
+# departamento sacado de dónde cae el municipio)
+URL_GEOB = "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/GTM/{n}/geoBoundaries-GTM-{n}_simplified.geojson"
+DIV_TOL_KM = {"departamentos": 0.45, "municipios": 0.18}
+
+
+def _poligonos_geojson(g):
+    """Los anillos EXTERIORES de un Polygon o MultiPolygon de GeoJSON (las islas de un lago no se ven a esta escala)."""
+    cerrar = lambda a: [q[:2] for q in (a[:-1] if len(a) > 1 and a[0][:2] == a[-1][:2] else a)]
+    if g["type"] == "Polygon":
+        return [cerrar(g["coordinates"][0])]
+    if g["type"] == "MultiPolygon":
+        return [cerrar(p[0]) for p in g["coordinates"]]
+    return []
+
+
+def _dentro_anillo(lon, lat, an):
+    c, n = False, len(an)
+    for i in range(n):
+        x1, y1 = an[i][0], an[i][1]
+        x2, y2 = an[i - 1][0], an[i - 1][1]
+        if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
+            c = not c
+    return c
+
+
+def _punto_rotulo(anillos, xy):
+    """Un punto DENTRO del polígono, lejos de sus bordes (donde va el nombre): el de la rejilla con más distancia al borde
+    del anillo más grande. Un centroide puede caer fuera (Petén con su cola, un municipio en media luna)."""
+    an = max(anillos, key=lambda a: abs(area_km2(a, xy)))
+    lons, lats = [q[0] for q in an], [q[1] for q in an]
+    P = [xy(q) for q in an]
+    mejor, dmax = None, -1.0
+    for i in range(1, 30):
+        for j in range(1, 30):
+            lon = min(lons) + (max(lons) - min(lons)) * i / 30.0
+            lat = min(lats) + (max(lats) - min(lats)) * j / 30.0
+            if not _dentro_anillo(lon, lat, an):
+                continue
+            x, y = xy((lon, lat))
+            d = min(_dist_segmento(x, y, P[k - 1], P[k]) for k in range(len(P)))
+            if d > dmax:
+                mejor, dmax = [round(lon, 4), round(lat, 4)], d
+    if mejor is None:
+        mejor = [round(sum(lons) / len(lons), 4), round(sum(lats) / len(lats), 4)]
+    return mejor
+
+
+def _dist_segmento(x, y, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = dx * dx + dy * dy
+    u = 0.0 if L == 0 else max(0.0, min(1.0, ((x - a[0]) * dx + (y - a[1]) * dy) / L))
+    return math.hypot(x - a[0] - u * dx, y - a[1] - u * dy)
+
+
+def _depto_de(anillos, por_cod):
+    """El departamento donde cae la MAYOR parte del municipio (votan los puntos de una rejilla dentro de él): los bordes de
+    ADM1 y ADM2 no coinciden del todo y un solo punto equivoca los municipios de la orilla (Río Bravo, Purulhá)."""
+    votos = {}
+    for an in anillos:
+        lons, lats = [q[0] for q in an], [q[1] for q in an]
+        for i in range(1, 16):
+            for j in range(1, 16):
+                lon = min(lons) + (max(lons) - min(lons)) * i / 16.0
+                lat = min(lats) + (max(lats) - min(lats)) * j / 16.0
+                if _dentro_anillo(lon, lat, an):
+                    c = next((c for c, pols in por_cod.items() if any(_dentro_anillo(lon, lat, a) for a in pols)), None)
+                    if c:
+                        votos[c] = votos.get(c, 0) + 1
+    return max(votos, key=votos.get) if votos else None
+
+
+def capa_divisiones(sid, S, cache, salida):
+    """Los 22 departamentos (con el código GT01–GT22 de templates/base.html, el mismo de las tarjetas y de
+    scripts/departamentos.py) y los municipios de cada uno, en lon/lat, simplificados, con un punto interior para el
+    rótulo. Solo el set de Guatemala (lo pide la pieza `mapadato`)."""
+    if S.get("pais_iso") != "GT":
+        raise SystemExit("divisiones: solo el set de Guatemala trae departamentos y municipios")
+    sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+    import departamentos as DEP
+    xy = proyector_km(S)
+    capas = {}
+    for n in ("ADM1", "ADM2"):
+        ruta = bajar(URL_GEOB.format(n=n), os.path.join(cache, "geoboundaries_%s.geojson" % n.lower()))
+        with open(ruta, encoding="utf-8") as f:
+            capas[n] = json.load(f)["features"]
+    nombres = DEP.nombres_base()
+    deptos, por_cod = [], {}
+    for f in capas["ADM1"]:
+        cod = DEP.resolver(f["properties"]["shapeName"])
+        if not cod or cod in por_cod:
+            raise SystemExit("divisiones: el departamento «%s» de geoBoundaries no se reconoce (o se repite)" % f["properties"]["shapeName"])
+        anillos = [simplificar_anillo([q[:2] for q in a], xy, DIV_TOL_KM["departamentos"]) for a in _poligonos_geojson(f["geometry"])
+                   if area_km2([q[:2] for q in a], xy) >= 2.0]
+        anillos = [[[round(q[0], 4), round(q[1], 4)] for q in a] for a in anillos if len(a) >= 3]
+        d = {"id": cod, "nombre": nombres.get(cod, f["properties"]["shapeName"]), "anillos": anillos,
+             "rotulo": _punto_rotulo(anillos, xy), "km2": round(sum(area_km2(a, xy) for a in anillos))}
+        deptos.append(d)
+        por_cod[cod] = [[q for q in a] for a in _poligonos_geojson(f["geometry"])]
+    if len(deptos) != 22:
+        raise SystemExit("divisiones: geoBoundaries trae %d departamentos (se esperaban 22)" % len(deptos))
+    munis, usados = [], set()
+    for f in capas["ADM2"]:
+        ans = [[q[:2] for q in a] for a in _poligonos_geojson(f["geometry"])]
+        if slug(f["properties"]["shapeName"]).startswith("lago-"):   # geoBoundaries trae Atitlán y Amatitlán como «municipios»
+            continue
+        cod = _depto_de(ans, por_cod)
+        if not cod:
+            print("AVISO divisiones: el municipio «%s» no cae en ningún departamento: fuera" % f["properties"]["shapeName"])
+            continue
+        mid = "%s-%s" % (cod, slug(f["properties"]["shapeName"]))
+        if mid in usados:
+            print("AVISO divisiones: «%s» se repite en %s: fuera el segundo" % (f["properties"]["shapeName"], cod))
+            continue
+        usados.add(mid)
+        anillos = [simplificar_anillo(a, xy, DIV_TOL_KM["municipios"]) for a in ans if abs(area_km2(a, xy)) >= 0.3]
+        anillos = [[[round(q[0], 4), round(q[1], 4)] for q in a] for a in anillos if len(a) >= 3]
+        munis.append({"id": mid, "nombre": f["properties"]["shapeName"], "depto": cod, "anillos": anillos,
+                      "rotulo": _punto_rotulo(anillos, xy), "km2": round(sum(area_km2(a, xy) for a in anillos), 1)})
+    deptos.sort(key=lambda d: d["id"])
+    munis.sort(key=lambda m: m["id"])
+    for d in deptos:
+        d["municipios"] = sum(1 for m in munis if m["depto"] == d["id"])
+    with open(os.path.join(salida, "divisiones.json"), "w", encoding="utf-8") as f:
+        json.dump({"set": sid, "formato": "anillos: [[[lon, lat], …], …] exteriores sin repetir el primer punto; rotulo = un punto interior lejos del borde; "
+                   "id de departamento GT01–GT22 (templates/base.html), de municipio «GTxx-<slug>»",
+                   "departamentos": deptos, "municipios": munis}, f, ensure_ascii=False, separators=(",", ":"))
+    print("divisiones: %d departamentos · %d municipios · %d KB · %s" % (len(deptos), len(munis), os.path.getsize(os.path.join(salida, "divisiones.json")) // 1024,
+                                                                        ", ".join("%s %d" % (d["id"], d["municipios"]) for d in deptos)))
+    return {"fuente": "geoBoundaries gbOpen GTM ADM1 y ADM2 (Coordinadora Nacional para la Reducción de Desastres, OCHA FISS), versión 9469f09",
+            "url": "https://www.geoboundaries.org/", "licencia": "CC BY 3.0 IGO", "atribucion": "Límites: geoBoundaries (CC BY 3.0 IGO)"}
+
+
+CAPAS_OPCIONALES = {"rios_extra": "rios_extra"}   # capa → la clave del set que la pide (sin ella, la capa no aplica)
 CAPAS = {"relieve": capa_relieve, "fallas": capa_fallas, "frontera": capa_frontera, "lugares": capa_lugares,
-         "rios": capa_rios, "lagos": capa_lagos, "carreteras": capa_carreteras}
+         "rios": capa_rios, "rios_extra": capa_rios_extra, "lagos": capa_lagos, "carreteras": capa_carreteras, "divisiones": capa_divisiones}
 
 
 # ---------- sets de ciudad (escala «ciudad»): todo en metros locales ----------
@@ -980,6 +1230,106 @@ def altura_osm(t, S):
     return S["altura_defecto_m"], False
 
 
+def arteria_de_calles(calles, nombres, clases=None, paso=25.0):
+    """El EJE de una avenida a partir de sus tramos con nombre (las dos calzadas): los puntos se proyectan sobre su eje
+    principal, se agrupan cada `paso` m a lo largo y cada grupo da su punto medio. Sirve para una avenida casi recta (la
+    Reforma); sin red. → [[x, y], …] (m) o None."""
+    pts = []
+    for q in calles:
+        if q["nombre"] in nombres and (not clases or q["clase"] in clases):
+            P = q["puntos"]
+            for a, b in zip(P, P[1:]):   # densificado a ≤ 10 m: el peso de cada tramo es su largo
+                k = max(1, int(math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / 10.0)))
+                pts += [(a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k) for j in range(k)]
+            pts.append(tuple(P[-1]))
+    if len(pts) < 4:
+        return None
+    mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    sxx = sum((p[0] - mx) ** 2 for p in pts); syy = sum((p[1] - my) ** 2 for p in pts); sxy = sum((p[0] - mx) * (p[1] - my) for p in pts)
+    ang = 0.5 * math.atan2(2 * sxy, sxx - syy)
+    ux, uy = math.cos(ang), math.sin(ang)
+    grupos = {}
+    for x, y in pts:
+        grupos.setdefault(int(math.floor(((x - mx) * ux + (y - my) * uy) / paso)), []).append((x, y))
+    eje = [(sum(p[0] for p in g) / len(g), sum(p[1] for p in g) / len(g)) for _, g in sorted(grupos.items())]
+    return [[entero(x), entero(y)] for x, y in dp(eje, 3.0)]
+
+
+def arterias_de_calles(calles, S):
+    """Las arterias del set que salen de la capa calles (`arterias_calles` del set): {id: {nombre, puntos, m}}."""
+    out = {}
+    for a in S.get("arterias_calles") or []:
+        pts = arteria_de_calles(calles, set(a.get("nombres") or [a["nombre"]]), a.get("clases"))
+        if not pts:
+            continue
+        L = sum(math.hypot(b[0] - q[0], b[1] - q[1]) for q, b in zip(pts, pts[1:]))
+        if L >= 400:
+            out[a["id"]] = {"nombre": a["nombre"], "puntos": pts, "m": entero(L)}
+    return out
+
+
+def rehacer_arterias(sid, S):
+    """`--capa arterias`: suma (o rehace) las arterias de `arterias_calles` en el calles.json ya escrito, sin red."""
+    ruta = os.path.join(RAIZ, "design", "sets3d", sid, "calles.json")
+    with open(ruta, encoding="utf-8") as f:
+        C = json.load(f)
+    nuevas = arterias_de_calles(C["calles"], S)
+    C["arterias"] = dict(C.get("arterias") or {}, **nuevas)
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
+    print("calles.json: arterias %s (%s)" % (", ".join(C["arterias"]), ", ".join("%s %d m" % (k, v["m"]) for k, v in nuevas.items()) or "ninguna nueva"))
+
+
+def rehacer_niveles(sid, S):
+    """m375 · `--capa niveles`: marca en el calles.json ya escrito los tramos que OpenStreetMap da como puente (`bridge`) o en
+    otro nivel (`layer`), sin rehacer las demás capas: una consulta chica (solo esas vías de la caja, con caché) y cada tramo
+    se marca si TODOS sus puntos caen a ≤ 3 m de una de ellas con su mismo nombre. → `puente` (1 o el tipo de OSM) y `nivel`
+    (el layer, ≠ 0) en el tramo: los tableros de un nudo (trebol, pasodesnivel) salen de la fuente y no de los cruces."""
+    cache = os.path.join(RAIZ, "sesiones", "_descargas", "sets3d", sid)
+    os.makedirs(cache, exist_ok=True)
+    c, xy = S["caja"], proyector_m(S)
+    caja = "(%s,%s,%s,%s)" % (c["lat_min"], c["lon_min"], c["lat_max"], c["lon_max"])
+    ruta = overpass('[out:json][timeout:120];(way["highway"]["bridge"]%s;way["highway"]["layer"]%s;);out tags geom;' % (caja, caja),
+                    os.path.join(cache, "overpass_niveles.json"))
+    with open(ruta, encoding="utf-8") as f:
+        vias = []
+        for e in json.load(f)["elements"]:
+            t = e.get("tags", {})
+            if e.get("type") != "way" or CLASE_CALLE.get(t.get("highway")) is None:
+                continue
+            extra = {}
+            if t.get("bridge") and t.get("bridge") != "no":
+                extra["puente"] = t["bridge"] if t["bridge"] != "yes" else 1
+            mo = re.match(r"\s*(-?[0-9]+)", t.get("layer", ""))
+            if mo and int(mo.group(1)) != 0:
+                extra["nivel"] = int(mo.group(1))
+            if extra:
+                vias.append((t.get("name", ""), [xy(p["lon"], p["lat"]) for p in e.get("geometry") or [] if p], extra))
+    ruta_c = os.path.join(RAIZ, "design", "sets3d", sid, "calles.json")
+    with open(ruta_c, encoding="utf-8") as f:
+        C = json.load(f)
+
+    def cerca(q, pts, tol=3.0):
+        for a, b in zip(pts, pts[1:]):
+            dx, dy = b[0] - a[0], b[1] - a[1]
+            h = min(1.0, max(0.0, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy or 1e-9)))
+            if math.hypot(q[0] - a[0] - dx * h, q[1] - a[1] - dy * h) <= tol:
+                return True
+        return False
+    n = {"puente": 0, "nivel": 0}
+    for q in C["calles"]:
+        q.pop("puente", None); q.pop("nivel", None)
+        for nombre, pts, extra in vias:
+            if nombre == q["nombre"] and len(pts) >= 2 and all(cerca(p, pts) for p in q["puntos"]):
+                q.update(extra)
+                for k in extra:
+                    n[k] += 1
+                break
+    with open(ruta_c, "w", encoding="utf-8") as f:
+        json.dump(C, f, ensure_ascii=False, separators=(",", ":"))
+    print("calles.json: %d vías de OSM con bridge/layer · %d tramos marcados puente, %d con nivel" % (len(vias), n["puente"], n["nivel"]))
+
+
 def capas_ciudad(sid, S, cache, salida):
     """Calles, edificios, agua, zonas y lugares de la caja (metros locales enteros). → {capa: info de fuente.json}."""
     import build_vias as BV
@@ -1001,10 +1351,18 @@ def capas_ciudad(sid, S, cache, salida):
         if e.get("type") != "way" or not cl or e["id"] in vistos:
             continue
         vistos.add(e["id"])
+        # m375: si OSM dice que el tramo es un puente (bridge) o va en otro nivel (layer), se guarda: los tableros de un nudo
+        # salen de la fuente y no de los cruces
+        extra = {}
+        if t.get("bridge") and t.get("bridge") != "no":
+            extra["puente"] = t["bridge"] if t["bridge"] != "yes" else 1
+        mo = re.match(r"\s*(-?[0-9]+)", t.get("layer", ""))
+        if mo and int(mo.group(1)) != 0:
+            extra["nivel"] = int(mo.group(1))
         for tramo in recortes(geo(e), dentro):
             pts = [[entero(x), entero(y)] for x, y in dp(tramo, 1.5)]
             if len(pts) >= 2:
-                calles.append({"clase": cl, "nombre": t.get("name", ""), "puntos": pts})
+                calles.append(dict({"clase": cl, "nombre": t.get("name", ""), "puntos": pts}, **extra))
     calles.sort(key=lambda k: (CLASES_CIUDAD.index(k["clase"]), k["nombre"], k["puntos"][0]))
     ancho_m, alto_m = bx1 - bx0, by1 - by0
     xy_lienzo = lambda lat, lon: (xy(lon, lat)[0] - bx0, by1 - xy(lon, lat)[1])   # el «lienzo» de build_vias.arteria, en metros
@@ -1020,6 +1378,7 @@ def capas_ciudad(sid, S, cache, salida):
         L = sum(math.hypot(b[0] - a_[0], b[1] - a_[1]) for a_, b in zip(pts, pts[1:]))
         if L >= 400:
             arterias[a["id"]] = {"nombre": a["nombre"], "puntos": pts, "m": entero(L)}
+    arterias.update(arterias_de_calles(calles, S))
     with open(os.path.join(salida, "calles.json"), "w", encoding="utf-8") as f:
         json.dump({"set": sid, "unidad": "m", "clases": list(CLASES_CIUDAD), "calles": calles, "arterias": arterias}, f, ensure_ascii=False, separators=(",", ":"))
     print("calles: %d tramos (%s) · %d arterias con nombre: %s" % (len(calles), ", ".join("%s %d" % (k, sum(1 for q in calles if q["clase"] == k)) for k in CLASES_CIUDAD),
@@ -1205,7 +1564,7 @@ def revisar_ciudad(sid):
 
 ORDEN_PAIS = ("relieve", "fallas", "frontera", "lugares", "rios", "lagos", "carreteras")
 PIE_CLAVES_PAIS = {"relieve": "Mapzen", "fallas": "GEM", "lugares": "OpenStreetMap", "rios": "OpenStreetMap", "lagos": "OpenStreetMap",
-                   "carreteras": "OpenStreetMap"}
+                   "carreteras": "OpenStreetMap", "divisiones": "geoBoundaries"}   # divisiones no va en el pie del set: la pone quien usa la pieza mapadato
 PIE_MAX = 132   # lo que cabe en el pie del video (dos renglones; M3D7 en maqueta3d.py)
 PIE_CORTO = (("Mapzen Terrain Tiles", "Mapzen"), (" · Frontera: Natural Earth", ""))   # Natural Earth es dominio público: no exige atribución
 
@@ -1230,6 +1589,10 @@ def pie_de(atribuciones):
 
 def construir(sid, solo=None):
     S = SETS[sid]
+    if S.get("escala") == "ciudad" and solo == "arterias":
+        return rehacer_arterias(sid, S)
+    if S.get("escala") == "ciudad" and solo == "niveles":
+        return rehacer_niveles(sid, S)
     if S.get("escala") == "ciudad":
         return construir_ciudad(sid, S, solo)
     cache = os.path.join(RAIZ, "sesiones", "_descargas", "sets3d", sid)
@@ -1240,10 +1603,15 @@ def construir(sid, solo=None):
     if os.path.exists(ruta_f):
         with open(ruta_f, encoding="utf-8") as f:
             fuente = json.load(f)
+    fuente["caja"] = S["caja"]            # m416: la caja del set es la del relieve (la de un fuente.json viejo quedaba atrás)
     hoy = datetime.date.today().isoformat()
     for capa, fn in CAPAS.items():
         if solo and capa != solo:
             continue
+        if (capa in CAPAS_OPCIONALES and not S.get(CAPAS_OPCIONALES[capa])) or (S.get("capas") and capa not in S["capas"]):
+            if solo:
+                raise RuntimeError("la capa «%s» no aplica al set %s" % (capa, sid))
+            continue                      # la capa no aplica a este set (sin su configuración, o fuera de `capas`)
         info = fn(sid, S, cache, salida)
         info["descarga"] = hoy
         fuente["capas"][capa] = info
@@ -1282,10 +1650,11 @@ def revisar(sid):
     peso = os.path.getsize(os.path.join(d, "relieve.png"))
     if peso > 2.6e6:
         falla("relieve.png pesa %.1f MB (tope ≈ 2.5 MB)" % (peso / 1e6))
-    if not (3500 <= M["max_m"] <= 4400):
-        falla("relieve: la altura máxima es %d m (el Tajumulco mide 4 220 m)" % M["max_m"])
+    lo, hi = S.get("max_m", (3500, 4400))
+    if not (lo <= M["max_m"] <= hi):
+        falla("relieve: la altura máxima es %d m (debía caer entre %d y %d m; en Guatemala, el Tajumulco mide 4 220 m)" % (M["max_m"], lo, hi))
     F = carga("fallas.json")
-    for n in ("Motagua Fault", "Western Motagua Fault", "Mixco Fault", "Polochic Fault"):
+    for n in S.get("fallas_obligatorias", ("Motagua Fault", "Western Motagua Fault", "Mixco Fault", "Polochic Fault")):
         if n not in F["nombres"]:
             falla("fallas: falta «%s»" % n)
     B = carga("frontera.json")
@@ -1310,7 +1679,7 @@ def revisar(sid):
         if not all(cc.get(x) for x in ("fuente", "licencia", "descarga", "atribucion")):
             falla("fuente.json: la capa «%s» no trae fuente, licencia, descarga y atribución" % k)
         clave = PIE_CLAVES_PAIS.get(k)
-        if clave and ((Fu.get("pie_claves") or {}).get(k) != clave or clave not in Fu.get("pie", "")):
+        if clave and ((Fu.get("pie_claves") or {}).get(k) != clave or (clave not in Fu.get("pie", "") and k not in FUERA_DEL_PIE)):
             falla("fuente.json: el pie no nombra la fuente de la capa «%s» («%s»; rehaz la capa: build_set3d.py %s --capa %s)" % (k, clave, sid, k))
     if len(Fu.get("pie", "")) > PIE_MAX:
         falla("fuente.json: el pie sugerido tiene %d caracteres y caben %d" % (len(Fu["pie"]), PIE_MAX))
@@ -1320,7 +1689,9 @@ def revisar(sid):
     return 1 if fallas else 0
 
 
-TOPE_KB = {"rios": 300, "lagos": 150, "carreteras": 400}   # lo que cada capa de detalle puede pesar en el repositorio
+TOPE_KB = {"rios": 300, "lagos": 150, "carreteras": 400, "divisiones": 450}
+FUERA_DEL_PIE = ("divisiones",)   # capas que no van en el pie del set (no caben): el pie del video las nombra si su pieza las usa (M3D7)
+MUNICIPIOS_GT = 340   # INE: los municipios de Guatemala (Petatán, Sipacate, Raxruhá, La Blanca… ya incluidos)   # lo que cada capa de detalle puede pesar en el repositorio
 
 
 def revisar_detalle(sid, S, d, carga, falla):
@@ -1358,6 +1729,28 @@ def revisar_detalle(sid, S, d, carga, falla):
         if capa == "carreteras" and any(x.get("clase") not in CLASES_CARRETERA for x in lista):
             falla("carreteras: cada ruta lleva `clase` %s" % " o ".join(CLASES_CARRETERA))
         hay[capa] = "%d %s (%d KB)" % (len(lista), {"rios": "ríos", "lagos": "lagos", "carreteras": "rutas"}[capa], round(kb))
+    ruta = os.path.join(d, "divisiones.json")
+    if os.path.exists(ruta):
+        kb = os.path.getsize(ruta) / 1024.0
+        if kb > TOPE_KB["divisiones"]:
+            falla("divisiones.json pesa %d KB (tope %d KB): sube DIV_TOL_KM" % (kb, TOPE_KB["divisiones"]))
+        D = carga("divisiones.json")
+        ids = [x["id"] for x in D["departamentos"]]
+        if sorted(ids) != ["GT%02d" % i for i in range(1, 23)]:
+            falla("divisiones: los departamentos no son GT01–GT22")
+        for x in D["departamentos"] + D["municipios"]:
+            lineas_ok("divisiones", x["id"], x.get("anillos"), 3)
+            if not (isinstance(x.get("rotulo"), list) and dentro(x["rotulo"])):
+                falla("divisiones: «%s» sin punto de rótulo dentro de la caja" % x["id"])
+        mids = [m["id"] for m in D["municipios"]]
+        if len(set(mids)) != len(mids):
+            falla("divisiones: hay municipios repetidos")
+        for x in D["departamentos"]:
+            if x.get("municipios") != sum(1 for m in D["municipios"] if m["depto"] == x["id"]) or not x.get("municipios"):
+                falla("divisiones: %s no cuadra con sus municipios" % x["id"])
+        if len(mids) != MUNICIPIOS_GT:
+            falla("divisiones: %d municipios (Guatemala tiene %d)" % (len(mids), MUNICIPIOS_GT))
+        hay["divisiones"] = "%d departamentos y %d municipios (%d KB)" % (len(ids), len(mids), round(kb))
     return hay
 
 
@@ -1366,7 +1759,8 @@ def main():
                                  epilog="Sets: " + ", ".join(SETS))
     ap.add_argument("set", nargs="?", help="id del set (carpeta de design/sets3d/)")
     ap.add_argument("--check", action="store_true", help="solo revisa el set ya escrito (sin red)")
-    ap.add_argument("--capa", choices=list(CAPAS) + ["calles", "edificios", "agua", "zonas"], help="rehace solo esa capa (en una ciudad, calles|edificios|agua|zonas|lugares rehacen las cinco de OSM)")
+    ap.add_argument("--capa", choices=list(CAPAS) + ["calles", "edificios", "agua", "zonas", "arterias", "niveles"],
+                    help="rehace solo esa capa (en una ciudad, calles|edificios|agua|zonas|lugares rehacen las cinco de OSM; arterias: suma las de `arterias_calles` al calles.json ya escrito, sin red; niveles: marca puentes y niveles de OSM en el calles.json ya escrito, con una consulta chica)")
     ap.add_argument("--lista", action="store_true", help="los sets que sabe armar, con su escala")
     a = ap.parse_args()
     if a.lista:

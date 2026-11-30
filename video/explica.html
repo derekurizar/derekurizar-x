@@ -16,6 +16,10 @@
 #lienzo { position: absolute; top: 450px; left: var(--izq); right: var(--der); height: 900px; transform-origin: 50% 50%; will-change: transform; }
 /* formato 4:5 (1080×1350) para el feed */
 html.f45 #lienzo { top: 260px; height: 800px; }
+/* tablero limpio de la mesa (1080×1350 recortado a 950×1040 desde y 60): sin título ni subtítulos, el lienzo ocupa
+   todo el recorte; con top 260 la animación quedaba abajo y sus ondas cortadas en una raya a 200 px (usuario,
+   2026-11-17, caso Rosenberg) */
+html.limpio.f45:not(.f169) #lienzo { top: 60px; height: 1030px; }
 /* 16:9 (video largo de YouTube): el lienzo de la animación centrado (≈ 1000×800: las animaciones son de caja casi
    cuadrada), el título arriba */
 html.f169.f45 #lienzo { top: 200px; height: 800px; left: 460px; right: 460px; }
@@ -74,8 +78,23 @@ window.__anticipo = (t) => {
   const opac = (el) => { let o = 1; for (let x = el; x && x.nodeType === 1; x = x.parentElement) {
     const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden') return 0; o *= parseFloat(c.opacity); }
     return o; };
+  // m103: una animación marca con data-paso="i" (índice 0 de P.pasos) el texto del paso Y las formas que entran con él;
+  // esos elementos se miden aunque el texto vaya partido en varios nodos o abreviado. Una forma sin área (un rect de
+  // alto 0, un trazo sin largo) no se ve. Las que no marcan siguen con la búsqueda del texto entero (abajo).
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width * r.height < 1) {
+      const c = getComputedStyle(el);
+      if (!(c.stroke && c.stroke !== 'none' && parseFloat(c.strokeWidth) > 0 && (r.width >= 1 || r.height >= 1))) return 0;
+    }
+    return opac(el);
+  };
   S.T.pasos.forEach((p, i) => {
     if (t >= p.start - 0.15) return;
+    for (const el of lienzo.querySelectorAll('[data-paso="' + i + '"]')) {
+      const o = visible(el);
+      if (o >= 0.06) { out.push({ paso: p.texto, start: p.start, opacidad: Math.round(o * 100) / 100 }); return; }
+    }
     const k = normal(p.texto);
     // el texto propio del elemento (sus nodos de texto directos: «1 Un número» con el número en un <span> cuenta) o todo
     const propio = (el) => [...el.childNodes].filter((x) => x.nodeType === 3).map((x) => x.textContent).join(' ');

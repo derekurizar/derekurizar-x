@@ -1,0 +1,1085 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "placas",
+      "secuencia": 1,
+      "texto": "En Guatemala y sus alrededores se registran unos 32 sismos cada día.",
+      "titular": {
+        "kicker": "2025 · INSIVUMEH",
+        "texto": "Unos 32 sismos al día"
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 1250,
+          "azimut": 0,
+          "elevacion": 75
+        },
+        {
+          "al": "fin",
+          "mira": "guatemala",
+          "dist_km": 110,
+          "azimut": -12,
+          "elevacion": 48
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "dur": 3.0
+        },
+        {
+          "tipo": "parpadear",
+          "lugares": "todos",
+          "dur": 3.2,
+          "sfx": "pulso"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "32",
+          "valor": "32",
+          "rotulo": "sismos al día en promedio, 2025",
+          "cifra": "frecuencia-c03",
+          "dura": 3.0
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "placas",
+      "texto": "Es que el país está donde se tocan tres placas: Cocos, Norteamérica y el Caribe. Por eso tiembla desde tres lugares distintos. ¿De cuál sale la mayoría?",
+      "camara": [
+        {
+          "dice": "Cocos",
+          "mira": [
+            -90.8,
+            14.1
+          ],
+          "dist_km": 650,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "dice": "¿De cuál sale",
+          "mira": [
+            -90.7,
+            14.1
+          ],
+          "dist_km": 820,
+          "azimut": 4,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.7,
+            14.1
+          ],
+          "dist_km": 800,
+          "azimut": 8,
+          "elevacion": 57
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Por eso tiembla",
+          "tipo": "resaltar",
+          "pieza": "subduccion",
+          "dur": 2.2
+        },
+        {
+          "dice": "tres lugares",
+          "tipo": "resaltar",
+          "pieza": "motagua-polochic",
+          "dur": 2.0
+        },
+        {
+          "dice": "tres lugares",
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Cocos",
+          "lugar": "placa-cocos",
+          "texto": "Placa de Cocos",
+          "hasta_dice": "Por eso tiembla",
+          "alto": 270
+        },
+        {
+          "dice": "Norteamérica",
+          "lugar": "placa-norteamerica",
+          "texto": "Placa de Norteamérica",
+          "hasta_dice": "Por eso tiembla",
+          "alto": 60
+        },
+        {
+          "dice": "el Caribe",
+          "lugar": "placa-caribe",
+          "texto": "Placa del Caribe",
+          "sub": "INSIVUMEH",
+          "hasta_dice": "Por eso tiembla"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "placas",
+      "texto": "El primero está en el mar. Frente a la costa del Pacífico, según el INSIVUMEH, Cocos se mete por debajo del Caribe.",
+      "titular": {
+        "kicker": "1 · EN EL MAR",
+        "texto": "La subducción",
+        "dice": "El primero",
+        "dura": 3.0
+      },
+      "camara": [
+        {
+          "dice": "en el mar",
+          "mira": [
+            -91.4,
+            13.7
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 56
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.5,
+            13.8
+          ],
+          "dist_km": 520,
+          "azimut": -4,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en el mar",
+          "tipo": "resaltar",
+          "pieza": "subduccion",
+          "dur": 3.2,
+          "sfx": "grave"
+        },
+        {
+          "dice": "Cocos se mete",
+          "tipo": "onda",
+          "pieza": "subduccion",
+          "radio_km": 110,
+          "dur": 2.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Cocos se mete",
+          "lugar": "placa-cocos",
+          "texto": "Cocos bajo el Caribe",
+          "sub": "Subducción"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "placas",
+      "texto": "De ahí salió el sismo de 2012 frente a Champerico.",
+      "camara": [
+        {
+          "dice": "el sismo",
+          "mira": "sismo-2012",
+          "dist_km": 300,
+          "azimut": -8,
+          "elevacion": 50
+        },
+        {
+          "dice": "frente a Champerico",
+          "mira": "champerico",
+          "dist_km": 300,
+          "azimut": -8,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.0,
+            14.4
+          ],
+          "dist_km": 450,
+          "azimut": -6,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el sismo de 2012",
+          "tipo": "onda",
+          "centro": "sismo-2012",
+          "radio_km": 60,
+          "dur": 2.0,
+          "sfx": "impacto"
+        }
+      ],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "2012",
+          "valor": "2012",
+          "rotulo": "sismo de subducción",
+          "cifra": "anio-2012",
+          "fuente": "USGS",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "placas",
+      "texto": "El segundo cruza el país, del Caribe hacia el oeste: las fallas del Polochic y del Motagua. Ahí Norteamérica y el Caribe se deslizan de lado, una contra la otra.",
+      "titular": {
+        "kicker": "2 · CRUZA EL PAÍS",
+        "texto": "Polochic y Motagua",
+        "dice": "El segundo",
+        "dura": 3.0
+      },
+      "camara": [
+        {
+          "dice": "hacia el oeste",
+          "mira": [
+            -89.3,
+            15.2
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "del Motagua",
+          "mira": [
+            -90.1,
+            15.1
+          ],
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 57
+        },
+        {
+          "dice": "se deslizan",
+          "mira": [
+            -89.7,
+            15.05
+          ],
+          "dist_km": 330,
+          "azimut": -10,
+          "elevacion": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.7,
+            15.05
+          ],
+          "dist_km": 310,
+          "azimut": -14,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "cruza el país",
+          "tipo": "resaltar",
+          "pieza": "motagua-polochic",
+          "dur": 4.0,
+          "sfx": "grave"
+        },
+        {
+          "dice": "se deslizan de lado",
+          "tipo": "deslizar",
+          "pieza": "motagua-polochic",
+          "en": [
+            -89.7,
+            14.98
+          ],
+          "km": 80,
+          "sentido": "izquierdo",
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "del Polochic",
+          "lugar": "polochic",
+          "texto": "Falla del Polochic",
+          "dura": 2.6
+        },
+        {
+          "dice": "del Motagua",
+          "lugar": "motagua",
+          "texto": "Falla del Motagua",
+          "dura": 2.6
+        },
+        {
+          "dice": "Ahí Norteamérica",
+          "lugar": "na-norte",
+          "texto": "Norteamérica"
+        },
+        {
+          "dice": "el Caribe se deslizan",
+          "lugar": "caribe-sur",
+          "texto": "Caribe"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "valle",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El tercero está más cerca todavía: fallas cortas dentro de la placa del Caribe. La capital está en un valle hundido entre dos de ellas, las fallas de Mixco y de Pinula.",
+      "titular": {
+        "kicker": "3 · BAJO LAS CIUDADES",
+        "texto": "Fallas cortas, adentro",
+        "dura": 3.0
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            14.55
+          ],
+          "dist_km": 170,
+          "azimut": 0,
+          "elevacion": 56
+        },
+        {
+          "dice": "La capital",
+          "mira": "guatemala",
+          "dist_km": 60,
+          "azimut": 0,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": "guatemala",
+          "dist_km": 52,
+          "azimut": -3,
+          "elevacion": 18
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "fallas cortas",
+          "tipo": "resaltar",
+          "pieza": "graben",
+          "dur": 2.4,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "La capital",
+          "tipo": "parpadear",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "santa-catarina-pinula",
+            "villa-nueva"
+          ],
+          "dur": 2.0
+        },
+        {
+          "dice": "entre dos de ellas",
+          "tipo": "resaltar",
+          "pieza": "graben",
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "La capital",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "sub": "Un valle hundido",
+          "hasta_dice": "entre dos de ellas",
+          "alto": 330
+        },
+        {
+          "dice": "entre dos de ellas",
+          "lugar": "mixco",
+          "texto": "Falla de Mixco",
+          "sub": "Al oeste"
+        },
+        {
+          "dice": "entre dos de ellas",
+          "lugar": "santa-catarina-pinula",
+          "texto": "Falla de Pinula",
+          "sub": "Al este",
+          "alto": 150
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "valle",
+      "texto": "En julio de 2025, la de Jalpatagua, en Jutiapa, dio dos sismos de magnitud 5.8 y 5.7. Nacieron a entre 5 y 10 kilómetros de profundidad, y por eso se sintieron fuerte.",
+      "titular": {
+        "kicker": "JULIO DE 2025 · INSIVUMEH",
+        "texto": "Jalpatagua, Jutiapa",
+        "dura": 3.0
+      },
+      "camara": [
+        {
+          "dice": "dio dos sismos",
+          "mira": [
+            -89.95,
+            14.2
+          ],
+          "dist_km": 95,
+          "azimut": 0,
+          "elevacion": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.95,
+            14.2
+          ],
+          "dist_km": 88,
+          "azimut": 8,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la de Jalpatagua",
+          "tipo": "resaltar",
+          "pieza": "jalpatagua",
+          "dur": 2.4
+        },
+        {
+          "dice": "dio dos sismos",
+          "tipo": "onda",
+          "centro": "jalpatagua",
+          "radio_km": 28,
+          "dur": 1.6,
+          "sfx": "impacto"
+        },
+        {
+          "dice": "por eso",
+          "tipo": "parpadear",
+          "lugares": [
+            "jalpatagua",
+            "jutiapa"
+          ],
+          "dur": 1.2
+        },
+        {
+          "dice": "y 5.7",
+          "tipo": "onda",
+          "centro": "jalpatagua",
+          "radio_km": 28,
+          "dur": 1.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la de Jalpatagua",
+          "lugar": "jalpatagua",
+          "texto": "Falla de Jalpatagua"
+        },
+        {
+          "dice": "en Jutiapa",
+          "lugar": "jutiapa",
+          "texto": "Jutiapa"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "5.8 y 5.7",
+          "valor": "5.8 y 5.7",
+          "rotulo": "de magnitud local, los dos sismos",
+          "cifra": "placas-c12",
+          "dura": 3.2
+        },
+        {
+          "dice": "kilómetros de profundidad",
+          "valor": "5 a 10 km",
+          "rotulo": "de profundidad",
+          "cifra": "placas-c11"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "corteza",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Entonces, ¿de cuál sale la mayoría? De los 11,811 sismos de 2025, solo 1,415 fueron de subducción.",
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "La Tierra, cortada",
+        "dura": 3.0
+      },
+      "camara": [
+        {
+          "mira": "corte.valle",
+          "dist_m": 1200,
+          "azimut": 0,
+          "elevacion": 20
+        },
+        {
+          "dice": "solo 1,415",
+          "mira": "corte.placa",
+          "dist_m": 1000,
+          "azimut": 6,
+          "elevacion": 13
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "corte",
+          "dur": 1.6,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "solo 1,415",
+          "tipo": "focos",
+          "pieza": "corte",
+          "zona": "placa",
+          "valor": 1415,
+          "cada": 100,
+          "tandas": 3,
+          "dur": 2.4,
+          "accion": "encender",
+          "titilar_pueblo": false,
+          "semilla": 4,
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "solo 1,415",
+          "lugar": "corte.placa",
+          "texto": "Placa que se hunde",
+          "sub": "Subducción",
+          "dura": 2.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "11,811",
+          "valor": "11,811",
+          "rotulo": "sismos registrados en 2025",
+          "cifra": "frecuencia-c01",
+          "fuente": "INSIVUMEH",
+          "dura": 2.2
+        },
+        {
+          "dice": "1,415",
+          "valor": "1,415",
+          "rotulo": "de subducción en 2025",
+          "cifra": "frecuencia-c20",
+          "fuente": "INSIVUMEH"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "corteza",
+      "texto": "9,409 fueron corticales: nacieron en la corteza, la roca donde están el segundo y el tercero.",
+      "titular": {
+        "kicker": "¿DE CUÁL SALE LA MAYORÍA?",
+        "texto": "De la corteza",
+        "dice": "nacieron en la corteza"
+      },
+      "camara": [
+        {
+          "dice": "9,409",
+          "mira": "corte.corteza",
+          "dist_m": 1150,
+          "azimut": 6,
+          "elevacion": 26
+        },
+        {
+          "dice": "el segundo y el tercero",
+          "mira": "corte.corteza",
+          "dist_m": 1200,
+          "azimut": 8,
+          "elevacion": 26
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "nacieron en la corteza",
+          "tipo": "focos",
+          "pieza": "corte",
+          "zona": "corteza",
+          "valor": 9409,
+          "cada": 100,
+          "tandas": 4,
+          "dur": 4.0,
+          "accion": "encender",
+          "titilar_pueblo": true,
+          "semilla": 3,
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "en la corteza",
+          "lugar": "corte.corteza",
+          "texto": "Corteza",
+          "sub": "La roca de arriba",
+          "hasta_dice": "el segundo y el tercero"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "9,409",
+          "valor": "9,409",
+          "rotulo": "corticales",
+          "cifra": "frecuencia-c19",
+          "fuente": "INSIVUMEH"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "corteza",
+      "texto": "La mayoría no viene del mar. Viene de debajo de donde vivimos.",
+      "camara": [
+        {
+          "dice": "no viene del mar",
+          "mira": "corte.placa",
+          "dist_m": 1250,
+          "azimut": 10,
+          "elevacion": 16
+        },
+        {
+          "dice": "Viene de debajo",
+          "mira": "corte.corteza",
+          "dist_m": 1300,
+          "azimut": 14,
+          "elevacion": 10
+        },
+        {
+          "al": "fin",
+          "mira": "corte.corteza",
+          "dist_m": 1250,
+          "azimut": 16,
+          "elevacion": 10
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "no viene del mar",
+          "tipo": "focos",
+          "pieza": "corte",
+          "zona": "placa",
+          "valor": 1415,
+          "cada": 100,
+          "accion": "atenuar",
+          "dur": 1.2
+        },
+        {
+          "dice": "Viene de debajo",
+          "tipo": "resaltar",
+          "lugar": "corte.pueblo",
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "donde vivimos",
+          "lugar": "corte.pueblo",
+          "texto": "Donde vivimos"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "placas",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En Guatemala y sus alrededores, el temblor que más se repite no llega de lejos: nace bajo nuestros pies.",
+      "final": "El temblor que más se repite nace bajo nuestros pies.",
+      "camara": [
+        {
+          "mira": "guatemala",
+          "dist_km": 160,
+          "azimut": -12,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 72
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "parpadear",
+          "lugares": "todos",
+          "dur": 2.4,
+          "sfx": "grave"
+        },
+        {
+          "dice": "nace bajo",
+          "tipo": "resaltar",
+          "pieza": "motagua-polochic",
+          "dur": 2.6
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es el país a oscuras con las luces de sus pueblos y lo único encendido es la fuente del temblor de turno: que los focos queden bajo las luces es el giro. Tema de amenaza (desastre). 'color' aclara el mapa pero apaga ese contraste; 'plano' ensucia el relieve con curvas al alejarse.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "color"
+    ]
+  },
+  "idea_visual": "Guatemala a oscuras con sus pueblos encendidos y tres fuentes de temblor que se prenden una tras otra —la fosa en el mar, la grieta Polochic–Motagua que cruza el país y las fallas cortas bajo la capital—, hasta que un corte de la Tierra muestra que casi todos los focos se encienden debajo de los pueblos y no en el mar.",
+  "protagonista": "motagua-polochic",
+  "mundos": {
+    "placas": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "lugares": {
+        "placa-cocos": {
+          "lon": -91.8,
+          "lat": 13.0,
+          "nombre": "Placa de Cocos"
+        },
+        "placa-norteamerica": {
+          "lon": -90.3,
+          "lat": 15.75,
+          "nombre": "Placa de Norteamérica"
+        },
+        "placa-caribe": {
+          "lon": -89.9,
+          "lat": 14.45,
+          "nombre": "Placa del Caribe"
+        },
+        "sismo-2012": {
+          "lon": -91.916,
+          "lat": 14.083,
+          "nombre": "Epicentro de 2012"
+        },
+        "polochic": {
+          "lon": -89.64,
+          "lat": 15.38,
+          "nombre": "Falla del Polochic"
+        },
+        "motagua": {
+          "lon": -89.7,
+          "lat": 14.98,
+          "nombre": "Falla del Motagua"
+        },
+        "na-norte": {
+          "lon": -89.7,
+          "lat": 15.6,
+          "nombre": "Norteamérica"
+        },
+        "caribe-sur": {
+          "lon": -89.6,
+          "lat": 14.75,
+          "nombre": "Caribe"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "subduccion",
+          "tipo": "falla",
+          "trazos": [
+            "Middle America Trench megathrust"
+          ]
+        },
+        {
+          "id": "motagua-polochic",
+          "tipo": "falla",
+          "trazos": [
+            "Polochic Fault",
+            "Polochic Fault-Cuilco Segment",
+            "Motagua Fault"
+          ]
+        }
+      ],
+      "protagonista": "motagua-polochic"
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 12,
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "graben",
+          "tipo": "falla",
+          "trazos": [
+            "Mixco Fault",
+            "Guatemala City Fault"
+          ]
+        },
+        {
+          "id": "jalpatagua",
+          "tipo": "falla",
+          "trazos": [
+            "Jalpatagua Fault"
+          ]
+        }
+      ],
+      "protagonista": "graben",
+      "escena": {
+        "que_pasa": "La capital vive en un valle hundido (graben) entre dos fallas normales, Mixco al oeste y Pinula al este; al sur-oriente, la falla de Jalpatagua dio dos sismos someros en julio de 2025.",
+        "quien": "nadie (las luces de los pueblos son la gente)",
+        "con_que": "el relieve del set, las trazas GEM de las fallas y las luces de OpenStreetMap",
+        "se_mueve": "la cámara baja de la región al piso del valle y mira al norte a lo largo del graben, con la capital al fondo entre las dos paredes; las dos fallas se encienden; una onda sale de Jalpatagua y las luces de Jutiapa titilan",
+        "sostiene": [
+          {
+            "que": "el valle de la capital entre las fallas de Mixco (oeste) y Pinula (este)",
+            "hecho": "placas-h11"
+          },
+          {
+            "que": "Mixco, Pinula y Jalpatagua como fallas dentro de la placa del Caribe",
+            "hecho": "placas-h09"
+          },
+          {
+            "que": "los dos sismos someros de Jalpatagua en Jutiapa, julio de 2025",
+            "hecho": "placas-h10"
+          },
+          {
+            "que": "las paredes del valle hundido entre Mixco (oeste) y Pinula (este), con la capital al fondo; relieve exagerado ×12 para leerse",
+            "hecho": "visual-valle-h01"
+          },
+          {
+            "que": "Mixco y Pinula como líneas que cruzan la zona urbana, no como abismo",
+            "hecho": "visual-valle-h04"
+          },
+          {
+            "que": "Jalpatagua como línea corta",
+            "hecho": "visual-valle-h05"
+          },
+          {
+            "que": "el trazo exacto de cada falla (GEM)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "corteza": {
+      "escala": "esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "cortecorteza",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "angulo_grados": 30,
+          "graben": true,
+          "fallas": 3,
+          "casas": 40,
+          "personas": 12,
+          "conos": 1,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "corte",
+      "escena": {
+        "que_pasa": "Los sismos nacen en dos lugares: en la placa que se hunde frente a la costa (subducción) y en la corteza, la capa de roca de arriba donde están las fallas bajo los pueblos; en 2025 hubo muchos más en la corteza.",
+        "quien": "nadie: es la Tierra cortada; arriba, un pueblo genérico con sus ventanas encendidas y gente en la calle",
+        "con_que": "un bloque-diagrama: mar, placa oceánica que baja, corteza con fallas y un valle hundido, el pueblo encima",
+        "se_mueve": "la placa baja; los focos se encienden por tandas en proporción (pocos en la placa, muchos en la corteza bajo el pueblo); las luces del pueblo titilan",
+        "sostiene": [
+          {
+            "que": "la placa oceánica de Cocos que se hunde bajo la del Caribe frente a la costa, con el mar a un lado",
+            "hecho": "visual-corteza-h01"
+          },
+          {
+            "que": "la placa inclinada hacia el norte, con un ángulo ilustrativo y sin cifras",
+            "hecho": "visual-corteza-h02"
+          },
+          {
+            "que": "los dos grupos de focos de 2025: 9,409 corticales y 1,415 de subducción (un punto por cada 100); los 987 regionales fuera",
+            "hecho": "visual-corteza-h03"
+          },
+          {
+            "que": "la corteza: la capa de roca de arriba donde están las fallas",
+            "hecho": "visual-corteza-h04"
+          },
+          {
+            "que": "sin límite nítido entre corteza y placa cerca de la costa",
+            "hecho": "visual-corteza-h05"
+          },
+          {
+            "que": "fallas cortas poco profundas dentro de la corteza",
+            "hecho": "visual-corteza-h07"
+          },
+          {
+            "que": "el valle hundido entre dos fallas de extensión, como el de la capital",
+            "hecho": "visual-corteza-h08"
+          },
+          {
+            "que": "el pueblo de arriba con casas, calles, ventanas y personas",
+            "generico": true
+          },
+          {
+            "que": "la posición de cada punto dentro de su zona",
+            "generico": true
+          },
+          {
+            "que": "el cono del fondo",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo (dónde nacen los sismos), no un lugar: los puntos se reparten al azar dentro de su zona y solo su cantidad (proporcional) es dato."
+      },
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 3200,
+      "semilla": 5
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Fallas: GEM · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g4",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala y sus alrededores se registran unos 32 sismos cada día. Es que el país está donde se tocan tres placas: Cocos, Norteamérica y el Caribe. Por eso tiembla desde tres lugares distintos. ¿De cuál sale la mayoría? El primero está en el mar. Frente a la costa del Pacífico, según el INSIVUMEH, Cocos se mete por debajo del Caribe. De ahí salió el sismo de 2012 frente a Champerico. El segundo cruza el país, del Caribe hacia el oeste: las fallas del Polochic y del Motagua. Ahí Norteamérica y el Caribe se deslizan de lado, una contra la otra. El tercero está más cerca todavía: fallas cortas dentro de la placa del Caribe. La capital está en un valle hundido entre dos de ellas, las fallas de Mixco y de Pinula. En julio de 2025, la de Jalpatagua, en Jutiapa, dio dos sismos de magnitud 5.8 y 5.7. Nacieron a entre 5 y 10 kilómetros de profundidad, y por eso se sintieron fuerte. Entonces, ¿de cuál sale la mayoría? De los 11,811 sismos de 2025, solo 1,415 fueron de subducción. 9,409 fueron corticales: nacieron en la corteza, la roca donde están el segundo y el tercero. La mayoría no viene del mar. Viene de debajo de donde vivimos. En Guatemala y sus alrededores, el temblor que más se repite no llega de lejos: nace bajo nuestros pies.",
+  "promesa": {
+    "forma": "pregunta",
+    "texto": "¿De cuál sale la mayoría?",
+    "en": 2,
+    "pago": 9
+  },
+  "palabra_clave": "sismos en Guatemala",
+  "no_afirmar": [
+    "Que el 70 % de los sismos viene de la subducción (dicho de un experto; el INSIVUMEH da 12 % en 2025 y 25 % en 2024).",
+    "Muertos ni municipios afectados del sismo de 2012; su magnitud solo atribuida al USGS (y no va en la voz).",
+    "Una velocidad única del Motagua o del Polochic; ninguna velocidad en mm/año en la voz ni en pantalla.",
+    "La placa de Cocos sin atribuir (la voz dice «según el INSIVUMEH») ni su rumbo: sin flechas de dirección sobre la fosa (placas-h15 en disputa).",
+    "Un punto exacto de la unión triple, ni un departamento o pueblo donde estaría.",
+    "Departamentos por los que pasa el Motagua o el Polochic; que el Motagua llegue por tierra hasta el Pacífico.",
+    "Que las fallas del graben sean «más peligrosas» o cuándo romperán; que causen un porcentaje de los sismos.",
+    "Que los 9,409 corticales salgan de una falla concreta (Motagua, Mixco, Jalpatagua): no se dibujan epicentros reales; los puntos del esquema son ilustrativos y solo su cantidad es dato.",
+    "Que los 11,811 ocurrieron dentro del territorio: son «Guatemala y regiones cercanas».",
+    "Que hubo más sismos en 2025 por tener más sensores (la red bajó de 96 a 93).",
+    "Que todos esos sismos se sienten: en 2025 se sintieron 397 (sensible = percibido, no dañino).",
+    "Repetir el gancho o las frases del terremoto de 1976 (la ruptura de Los Amates) y de los volcanes en fila («casi todos los volcanes… en una sola fila», «hay que cortar la Tierra»).",
+    "Que los puntos del esquema sean la posición real de sismos: se reparten al azar y solo su cantidad es dato.",
+    "Ángulo, profundidad en km o espesor de corteza como dato en voz o pantalla: 30° y 80 km son supuesto de modelo.",
+    "Profundidad típica por grupo, ni sismos profundos (más de 100 km) dentro de los 1,415.",
+    "Un límite nítido corteza/placa cerca de la costa.",
+    "Un pueblo concreto (capital, Mixco, Jutiapa) en el esquema: casas, calles y personas son genéricos.",
+    "Los 987 regionales y distantes como puntos del corte.",
+    "Volcanes concretos: los conos del fondo son decorado.",
+    "Que la hora nocturna o las ventanas encendidas sean dato: es estilo.",
+    "Que la traza GEM del borde este del graben sea exactamente la falla de Pinula: los pines van en los municipios, no en la traza.",
+    "Paredes del graben como acantilado vertical: el relieve está exagerado solo para leerse",
+    "Altura o desnivel medido de las paredes del valle en pantalla"
+  ],
+  "hechos_voz": [
+    "placas-h01",
+    "placas-h02",
+    "placas-h04",
+    "placas-h05",
+    "placas-h06",
+    "placas-h09",
+    "placas-h10",
+    "placas-h11",
+    "visual-corteza-h01",
+    "visual-corteza-h03",
+    "visual-corteza-h04"
+  ],
+  "caption": {
+    "tiktok": "Sismos en Guatemala: en 2025 el INSIVUMEH registró 11,811, unos 32 al día. 9,409 fueron corticales y solo 1,415 de subducción: la mayoría nace en la corteza, bajo donde vivimos. #Guatemala #sismos #temblor #ciencia",
+    "instagram": "¿Por qué tiembla tanto en Guatemala?\n\nEl país está donde se tocan tres placas: Cocos, Norteamérica y el Caribe. Tiembla desde tres fuentes: la subducción frente a la costa del Pacífico, las fallas del Polochic y del Motagua que cruzan el país, y fallas cortas dentro de la placa del Caribe, como las de Mixco y Pinula que encierran el valle de la capital, o la de Jalpatagua, que en julio de 2025 dio sismos de 5.8 y 5.7 a entre 5 y 10 km de profundidad.\n\nEn 2025 el INSIVUMEH registró 11,811 sismos en Guatemala y regiones cercanas: 9,409 corticales y 1,415 de subducción.\n\nFuentes: INSIVUMEH, USGS, CONRED.\n\n#Guatemala #sismos #temblor #ciencia",
+    "facebook": "En 2025 el INSIVUMEH registró 11,811 sismos en Guatemala y regiones cercanas, unos 32 al día. Vienen de tres fuentes: la subducción frente al Pacífico, el sistema Polochic–Motagua que cruza el país y las fallas cortas dentro de la placa del Caribe, como las del valle de la capital o la de Jalpatagua. De esos sismos, 9,409 fueron corticales y solo 1,415 de subducción: la mayoría no viene del mar, nace en la corteza, bajo donde vivimos.",
+    "shorts": "¿Por qué tiembla tanto en Guatemala?\n11,811 sismos registrados en 2025: 9,409 corticales y solo 1,415 de subducción. La mayoría nace bajo donde vivimos. #Shorts #Guatemala #sismos"
+  },
+  "portada_t": "evento",
+  "id": "video3d-por-que-tiembla",
+  "slug": "por-que-tiembla",
+  "tema": "¿Por qué tiembla tanto en Guatemala?",
+  "fecha": "2026-11-24",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-2",
+  "desde": "sesiones/video3d-volcanes-en-fila",
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 98.8,
+  "creditos_voz": 1388
+}

@@ -1,12 +1,13 @@
 // Animación «fraccion-espacios» (semilla de la biblioteca, mecanismo «proporcion»): una fracción grande. Arriba, el
-// numerador: una cuadrícula apretada de figuras que respiran; una raya gruesa; abajo, el denominador: una fila de
+// numerador: una cuadrícula apretada de figuras; una raya gruesa; abajo, el denominador: una fila de
 // casillas vacías, muchas menos que las figuras. A la derecha, un medidor vertical con una marca tenue de «lleno».
 // Fases, cada una cuando la voz dice su paso: (1) se arma la división y el medidor sube muy por encima de la marca;
 // (2) las casillas quedan fijas: un marco con candado las encierra, intentan crecer y se frenan; (3) unas pocas figuras
 // salen del numerador; (4) el medidor baja apenas y sigue muy por encima de la marca. Con 2–6 pasos se reparten esas
 // fases (el primero arma la división, el último muestra el medidor casi igual). Sin cifras propias. seek puro.
 // Estilo Noche: figuras, raya, casillas, marco y candado en crema; lo único en acento es lo que el medidor pasa de la
-// marca de «lleno» (el exceso, la idea de la escena).
+// marca de «lleno» (el exceso, la idea de la escena). Cámara quieta (m102): cada fase termina ≤ 1.5 s después de su
+// paso y luego todo queda quieto (A1: sin respiración, superficie viva ni marca que late); nada antes de la voz (A2).
 //
 // Contrato (referencias/roles/video-animador.md): ANIM.registrar(id, { meta, pintar(lienzo, P, ctx), seek(t, T) })
 //   P   = { titulo, pasos: [texto] }
@@ -127,6 +128,7 @@ ANIM.registrar('fraccion-espacios', {
       tx.style.cssText = `font:800 ${fsL}px/1.05 Archivo,sans-serif;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;` +
         'overflow:hidden;text-overflow:ellipsis;min-width:0;transform-origin:0 50%';
       tx.textContent = txt;
+      tx.setAttribute('data-paso', i);   // A2 (m103)
       fila.appendChild(marca); fila.appendChild(tx);
       lienzo.appendChild(fila);
       return { fila, marca, tx };
@@ -140,27 +142,28 @@ ANIM.registrar('fraccion-espacios', {
       const ps = T.pasos, n = ps.length;
       const st = (i) => ps[Math.min(i, n - 1)].start;
       const du = (i) => (i + 1 < n ? ps[i + 1].start : T.fin) - st(i);
-      const en = (i, fr) => st(i) + Math.min(2.4, Math.max(0, fr * du(i)));
+      // A1: dentro de un paso, una fase empieza a lo más 0.3 s después de él (todo termina antes de 1.6 s)
+      const en = (i, fr) => st(i) + Math.min(0.3, Math.max(0, fr * du(i)));
       const f = { armar: st(0) };
-      if (n === 2) Object.assign(f, { sube: en(0, 0.12), fijar: en(0, 0.5), salA: en(1, 0), salB: null, medir: en(1, 0.5) });
-      else if (n === 3) Object.assign(f, { sube: en(0, 0.15), fijar: en(1, 0), salA: en(2, 0), salB: null, medir: en(2, 0.5) });
-      else if (n === 4) Object.assign(f, { sube: en(0, 0.15), fijar: en(1, 0), salA: en(2, 0), salB: null, medir: en(3, 0) });
-      else if (n === 5) Object.assign(f, { sube: en(0, 0.15), fijar: en(1, 0), salA: en(2, 0), salB: en(3, 0), medir: en(4, 0) });
+      if (n === 2) Object.assign(f, { sube: en(0, 0.05), fijar: en(0, 0.5), salA: en(1, 0), salB: null, medir: en(1, 0.5) });
+      else if (n === 3) Object.assign(f, { sube: en(0, 0.05), fijar: en(1, 0), salA: en(2, 0), salB: null, medir: en(2, 0.5) });
+      else if (n === 4) Object.assign(f, { sube: en(0, 0.05), fijar: en(1, 0), salA: en(2, 0), salB: null, medir: en(3, 0) });
+      else if (n === 5) Object.assign(f, { sube: en(0, 0.05), fijar: en(1, 0), salA: en(2, 0), salB: en(3, 0), medir: en(4, 0) });
       else Object.assign(f, { sube: en(1, 0), fijar: en(2, 0), salA: en(3, 0), salB: en(4, 0), medir: en(5, 0) });
       return f;
     })();
-    const insinua = 0.14 * eo((t - T.ini) / 0.5);
+    const insinua = 0;
 
     // numerador: entran escalonadas, respiran; las de SALEN se van hacia afuera
     const salida = (i) => {
       const k = this.SALEN.indexOf(i);
       if (k < 0) return 0;
-      const t0 = F.salB === null ? F.salA + k * 0.25 : (k < 2 ? F.salA + k * 0.25 : F.salB);
-      return eo((t - t0) / 0.9);
+      const t0 = F.salB === null ? F.salA + Math.min(0.5, k * 0.25) : (k < 2 ? F.salA + k * 0.25 : F.salB);
+      return eo(clamp((t - t0) / 0.9));
     };
     this.figs.forEach((fg) => {
       const entra = eo((t - F.armar - (fg.i / this.figs.length) * 0.9) / 0.4);
-      const resp = 1 + 0.035 * Math.sin(t * 2.1 + fg.i * 0.73);
+      const resp = 1;
       const s = salida(fg.i);
       const dx = s * 0.55 * c, dy = -s * 0.35 * c;
       const esc = (0.85 + 0.15 * entra) * resp * (1 - 0.35 * s);
@@ -181,8 +184,8 @@ ANIM.registrar('fraccion-espacios', {
 
     // marco + candado: aparece, intenta crecer y se frena
     const fm = eo((t - F.fijar) / 0.5);
-    const bump = Math.sin(Math.PI * clamp((t - F.fijar - 0.6) / 1.4));
-    const tiembla = Math.sin(Math.PI * clamp((t - F.fijar - 1.3) / 0.7)) * Math.sin((t - F.fijar) * 28);
+    const bump = Math.sin(Math.PI * clamp((t - F.fijar - 0.3) / 0.8));
+    const tiembla = Math.sin(Math.PI * clamp((t - F.fijar - 0.7) / 0.5)) * Math.sin((t - F.fijar) * 28);
     const ext = 0.45 * c * Math.max(0, bump);
     const ancho = this.cas.n * c + 0.08 * c + ext;
     this.marco.setAttribute('width', ancho.toFixed(1));
@@ -200,9 +203,8 @@ ANIM.registrar('fraccion-espacios', {
     // medidor
     const ALTO = 0.92, total = this.figs.length, salen = this.SALEN.length;
     const fin = ALTO * (total - salen) / total;
-    const sube = eo((t - F.sube - 0.3) / 1.3), baja = eo((t - F.medir - 0.2) / 1.2);
-    let nivel = ALTO * sube - (ALTO - fin) * baja;
-    nivel += 0.006 * Math.sin(t * 2.4) * sube; // superficie viva
+    const sube = eo(clamp((t - F.sube - 0.3) / 0.9)), baja = eo(clamp((t - F.medir - 0.2) / 0.9));
+    const nivel = ALTO * sube - (ALTO - fin) * baja;
     const m = this.med, y = m.bot - 7 - (m.h - 14) * clamp(nivel);
     const yM = m.marca;
     const yBajo = Math.max(y, yM);
@@ -215,9 +217,8 @@ ANIM.registrar('fraccion-espacios', {
     const yPrev = m.bot - 7 - (m.h - 14) * ALTO;
     this.previo.setAttribute('y1', yPrev.toFixed(1)); this.previo.setAttribute('y2', yPrev.toFixed(1));
     this.previo.style.opacity = (eo((t - F.medir) / 0.4)).toFixed(3);
-    // la marca de lleno late cuando el medidor ya quedó casi igual
-    const late = 0.5 + 0.5 * Math.sin((t - F.medir) * 3);
-    this.marcaL.setAttribute('stroke-width', (6 + (t > F.medir + 1.4 ? 2 * late : 0)).toFixed(2));
+    // la marca de lleno se engrosa una vez cuando el medidor ya quedó casi igual
+    this.marcaL.setAttribute('stroke-width', (6 + 2 * eo(clamp((t - F.medir - 0.6) / 0.4))).toFixed(2));
     const cubierto = y < yM + 50;
     this.lleno.style.color = cubierto ? 'var(--bg)' : 'color-mix(in srgb, var(--ink) 60%, transparent)';
     this.lleno.style.opacity = Math.max(0.35, eo((t - T.ini) / 0.5)).toFixed(3);
@@ -226,9 +227,9 @@ ANIM.registrar('fraccion-espacios', {
     let activo = -1;
     ps.forEach((p, i) => { if (t >= p.start) activo = i; });
     this.rotulos.forEach((ro, i) => {
-      const entra = eo((t - ps[i].start) / 0.45), fant = 0.28 * eo((t - T.ini) / 0.5);
+      const entra = eo(clamp((t - ps[i].start) / 0.45));
       const on = i === activo;
-      ro.fila.style.opacity = Math.max(fant, entra * (on ? 1 : 0.5)).toFixed(3);
+      ro.fila.style.opacity = (entra * (on ? 1 : 0.5)).toFixed(3);
       ro.tx.style.fontWeight = on ? '800' : '600';
       ro.tx.style.transform = `translateX(${((1 - entra) * -24).toFixed(1)}px)`;
       // el acento es del medidor: la marca del paso activo va en crema plena

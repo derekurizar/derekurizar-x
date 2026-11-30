@@ -1,0 +1,37 @@
+{
+ "id": "linea",
+ "clase": "grafica",
+ "descripcion": "Gráfica de línea en tarjeta oscura: la línea se dibuja con la voz, una marca punteada con etiqueta de papel señala el año del quiebre y al final queda el punto con la cifra en grande.",
+ "cuando": "La voz cuenta cómo cambió algo a lo largo de los años (3 a 30 años), nombra el año en que cambió el rumbo y dice cuánto cambió en total.",
+ "parametros": {
+  "serie": {"tipo": "lista", "requerido": true, "descripcion": "De 3 a 30 puntos {anio, valor} en orden de año; valores crudos en la unidad de la fuente, con respaldo."},
+  "unidad": {"tipo": "texto", "requerido": false, "descripcion": "Qué mide la línea y en qué unidad, arriba a la izquierda («Índice (2015 = 100)»); ≤ 30 caracteres."},
+  "marca_anio": {"tipo": "numero", "requerido": false, "descripcion": "El año de la marca punteada; dentro de la serie (si cae fuera, no hay marca)."},
+  "marca_texto": {"tipo": "texto", "requerido": false, "descripcion": "La etiqueta de papel de la marca, de 1 a 4 palabras («El quiebre»)."},
+  "marca_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que entra la marca; la línea se detiene en ese año hasta oírlas."},
+  "final": {"tipo": "texto", "requerido": false, "descripcion": "La cifra que resume, ya formateada («+86 %»); con respaldo. Va en grande arriba a la derecha."},
+  "final_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que la línea llega al final y entra la cifra."},
+  "desde_cero": {"tipo": "booleano", "requerido": false, "descripcion": "true (por defecto): la escala empieza en 0; false: en el mínimo de la serie, con el corte del eje a la vista."}
+ },
+ "ejemplo": {
+  "datos": {
+   "serie": [
+    {"anio": 2015, "valor": 100}, {"anio": 2016, "valor": 104}, {"anio": 2017, "valor": 109},
+    {"anio": 2018, "valor": 112}, {"anio": 2019, "valor": 118}, {"anio": 2020, "valor": 121},
+    {"anio": 2021, "valor": 152}, {"anio": 2022, "valor": 170}, {"anio": 2023, "valor": 178},
+    {"anio": 2024, "valor": 186}
+   ],
+   "unidad": "Índice (2015 = 100)",
+   "marca_anio": 2020,
+   "marca_texto": "El quiebre",
+   "final": "+86 %",
+   "desde_cero": true
+  }
+ },
+ "tamano": [760, 520],
+ "fondo": "ninguno",
+ "sonido": "marcador",
+ "sonidos": [{"id": "pulso", "en": "final"}],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

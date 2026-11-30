@@ -595,6 +595,14 @@ def validar_videos(paletas):
                 err("K4 " + x)
         except Exception as e:  # noqa: BLE001
             err("K4 scripts/animaciones.py: %s" % e)
+    # K5: los módulos de la mesa (video/mesa/modulos/, scripts/mesa_modulo.py): el catálogo coincide con sus archivos
+    if os.path.exists(os.path.join(RAIZ, "video", "mesa", "modulos", "catalogo.json")):
+        try:
+            import mesa_modulo as _mm  # noqa: E402
+            for x in _mm.fallas_k5():
+                err(x)
+        except Exception as e:  # noqa: BLE001
+            err("K5 scripts/mesa_modulo.py: %s" % e)
     rel_mem = "memoria/videos.json"
     if not os.path.exists(os.path.join(RAIZ, rel_mem)):  # ausente = ok: memoria.py lo crea con el primer video
         return
@@ -721,6 +729,8 @@ def validar_video3d(paletas):
             err("M21 videos3d[%d] estado %r" % (i, v.get("estado")))
         if paletas and v.get("paleta") not in paletas:
             err("M21 videos3d[%d] paleta %r desconocida" % (i, v.get("paleta")))
+        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve"):
+            err("M21 videos3d[%d] modo %r (pueblo o relieve: las sagas de /video-3d)" % (i, v.get("modo")))
         if v.get("musica") not in musica:
             err("M21 videos3d[%d] música %r no está en el catálogo" % (i, v.get("musica")))
         if estilos and v.get("estilo") not in estilos:

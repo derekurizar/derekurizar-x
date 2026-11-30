@@ -20,7 +20,7 @@
   },
   {
    "acto": 3,
-   "texto": "Por eso vino la caída, paso a paso: primero la harina vencida, luego la multa y la mala fama que la siguió, después cada vez menos clientes, y al final cierran sucursales una tras otra. Seis años después, en 2010, La Espiga cerró su última sucursal en la capital; su familia dice que fue en 2011. De aquellas 25 sucursales, solo quedaron dos hornos encendidos en Xela. Qué fue de Marta Pérez nunca se supo. La Espiga nació con un horno de leña y llegó a tener 25 sucursales. En Xela, sus trabajadores aún encienden los dos hornos."
+   "texto": "Por eso vino la caída, paso a paso: primero la harina vencida, luego la multa y la mala fama que la siguió, después cada vez menos clientes, y al final cierran sucursales una tras otra. Seis años después, en 2010, La Espiga cerró su última sucursal en la capital; su familia dice que fue en 2011. De aquellas 25 sucursales, solo quedaron dos hornos encendidos en Xela. Uno es el horno que encendió Marta Pérez. La Espiga nació con un horno de leña y llegó a tener 25 sucursales. En Xela, sus trabajadores aún encienden los dos hornos."
   }
  ],
  "hilos": [
@@ -30,7 +30,7 @@
   },
   {
    "id": "h2",
-   "sin_respuesta": "Nunca se supo qué fue de Marta Pérez"
+   "fuera": "qué fue de Marta Pérez: ninguna fuente lo dice"
   }
  ],
  "secuencias": [
@@ -229,7 +229,7 @@
    "pantalla": "Dos hornos",
    "linea": "de aquellas 25 sucursales",
    "verbo": "quedaron",
-   "texto": "De aquellas 25 sucursales, solo quedaron dos hornos encendidos en Xela. Qué fue de Marta Pérez nunca se supo."
+   "texto": "De aquellas 25 sucursales, solo quedaron dos hornos encendidos en Xela. Uno es el horno que encendió Marta Pérez."
   }
  ],
  "cierre": {
@@ -248,10 +248,11 @@
    "verbo": "encienden"
   }
  },
+ "palabra_clave": "La Espiga",
  "caption": {
   "tiktok": "MAQUETA · La Espiga: de un horno de leña en 1952 a 25 sucursales, y de vuelta a dos hornos. Historia de ejemplo. #Guatemala #LaEspiga #historia",
-  "instagram": "MAQUETA · Historia de ejemplo: una panadería de Xela que llegó a 25 sucursales. #Guatemala #LaEspiga #historia",
-  "facebook": "MAQUETA · Historia de ejemplo de una panadería de Xela. Fuentes en el primer comentario.",
+  "instagram": "MAQUETA · Historia de ejemplo: La Espiga, una panadería de Xela que llegó a 25 sucursales. #Guatemala #LaEspiga #historia",
+  "facebook": "MAQUETA · Historia de ejemplo de La Espiga, una panadería de Xela. Fuentes en el primer comentario.",
   "shorts": "MAQUETA · La panadería que llegó a 25 sucursales #Shorts\nHistoria de ejemplo. #Guatemala"
  },
  "bisagra": {

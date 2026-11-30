@@ -1,0 +1,131 @@
+{
+ "tipo": "islasred",
+ "clase": "pieza",
+ "cuando": "red eléctrica regional genérica a oscuras: centrales chicas con su pueblo, enlaces entre islas y una central grande (arranque en negro)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la red (un lugar del mundo o [x, y] en metros en un esquema). Mide ≈ 1,440 × 800 m con tamano 1; publica central-a/b/c, pueblo-a/b/c, salud-a/b/c, linea-a/b/c, enlace-ab, enlace-bc, central-grande y linea-grande. salud-<x> queda en la manzana del pueblo opuesta a la línea de su central (a: suroeste, b: noreste, c: sureste con rumbo 0)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "giro de todo el plano (grados; 0 = la isla b al norte y la central grande al sur). Para verla entera: mira «<id>», dist_m ≈ 1500, elevación 35–50°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: casa de máquinas de 12 m, torres de 26 m, casas de 4 m; los conductores se dibujan en píxeles para leerse de lejos)"
+  },
+  "islas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    3
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas islas (central chica + línea + pueblo): con 2, solo a y b (y el enlace a–b)"
+  },
+  "casas_por_pueblo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    6,
+    40
+   ],
+   "defecto": 18,
+   "descripcion": "casas de cada pueblo, en manzanas alrededor de su plaza (ilustrativo: no es un conteo); al encenderse, sus ventanas se prenden en cuatro tandas y una de cada cinco queda a oscuras"
+  },
+  "central_grande": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la central grande genérica (nave de turbinas, banco de ventiladores, patio grande) con su línea hacia la central a: la que recibe energía auxiliar de afuera"
+  },
+  "apagado": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "si todo empieza apagado (true: ventanas negras, conductores sin luz, ventiladores quietos). false: todo encendido (la red normal). Lo enciende parte por parte `encendidos` o un evento que escriba MAQ.ISLASRED (ver el módulo)"
+  },
+  "encendidos": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "las partes que ya están encendidas desde el inicio (central-a…c, linea-a…c, pueblo-a…c, enlace-ab, enlace-bc, central-grande, linea-grande): el estado de un tramo ya avanzado del regreso"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, tonos, árboles, qué ventanas quedan a oscuras y la fase de los pulsos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "arbol"
+ ],
+ "ejemplo": {
+  "id": "red",
+  "tipo": "islasred",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "islas": 3,
+  "casas_por_pueblo": 18,
+  "central_grande": true,
+  "apagado": true,
+  "encendidos": [
+   "central-b",
+   "linea-b",
+   "pueblo-b"
+  ],
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "2–3 centrales chicas genéricas: casa de máquinas con costillas, ventanas y ventiladores en el techo, caseta de control, tanque y cerca",
+  "patio de subestación de cada central: transformadores con radiadores y aisladores, interruptores, barras y pórticos de celosía",
+  "líneas en torres de celosía (crucetas, aisladores, tres conductores con su flecha) de cada central a su pueblo, entre islas vecinas y hacia la central grande",
+  "pueblos en manzanas alrededor de una plaza (andadores, jardineras, bancas, quiosco y ocho farolas que son lo primero que se enciende), calles de tierra, postes y casas de techo a dos aguas",
+  "un centro de salud genérico en cada pueblo, más claro que las casas, con muro perimetral, alero de entrada, cruz grande sobre pedestal en el techo y otra en la fachada; va en el cuadrante opuesto a la línea que llega (su marca no cruza la línea)",
+  "subestación chica de llegada en cada pueblo",
+  "central grande genérica: nave de turbinas, banco de ventiladores elevado y patio grande con tres transformadores",
+  "caminos de tierra entre centrales y pueblos, árboles",
+  "su propio campo: parcelas en franjas irregulares de cultivo, potrero y barbecho bajo toda la red (no flota sobre la mesa)"
+ ],
+ "animado": "apagado, quieto y negro; lo que se enciende cobra vida: las ventanas de la central y de las casas se prenden por tandas, los ventiladores del techo giran, los conductores se iluminan y por ellos corren pulsos de luz desde la central (licencia gráfica), y las lámparas del patio y del pueblo se prenden",
+ "gente": false,
+ "distancia_m": [
+  300,
+  2700
+ ],
+ "caja_m": [
+  1440,
+  800,
+  40
+ ]
+}

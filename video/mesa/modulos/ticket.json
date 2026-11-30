@@ -1,0 +1,79 @@
+{
+ "id": "ticket",
+ "clase": "cifra",
+ "descripcion": "Un ticket de caja que se imprime renglón por renglón (lo comprado y su monto), con el total en letra doble al final y un marcador de acento que cae sobre el renglón que importa.",
+ "cuando": "La voz cuenta lo que se paga en una compra de todos los días (la canasta, un recibo, cuánto de lo pagado es impuesto o sobreprecio) y un renglón del ticket es el dato.",
+ "parametros": {
+  "titulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El encabezado, ≤ 18 caracteres («TIENDA · TICKET»; si no viene, «TICKET»). Nunca el nombre de un comercio real."
+  },
+  "renglones": {
+   "tipo": "lista",
+   "requerido": true,
+   "descripcion": "De 2 a 8 renglones [{\"texto\": ≤ 18 caracteres, \"monto\": como se imprime, «Q15.00»}], cada monto con respaldo. El módulo no suma."
+  },
+  "total": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El total como se imprime («Q112.00»), con respaldo: lo trae el plano, el módulo no lo calcula."
+  },
+  "destaca": {
+   "tipo": "objeto",
+   "requerido": false,
+   "descripcion": "El renglón que importa, {\"texto\", \"monto\"}: si su texto es el de un renglón (o «Total»), el marcador cae sobre ese; si no, se imprime bajo el total («IVA incluido (12 %)», «Q12.00»)."
+  },
+  "destaca_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que el marcador cae sobre el renglón que importa."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "titulo": "TIENDA · TICKET",
+   "renglones": [
+    {
+     "texto": "Arroz",
+     "monto": "Q15.00"
+    },
+    {
+     "texto": "Frijol",
+     "monto": "Q14.00"
+    },
+    {
+     "texto": "Aceite",
+     "monto": "Q29.00"
+    },
+    {
+     "texto": "Huevos",
+     "monto": "Q36.00"
+    },
+    {
+     "texto": "Tortillas",
+     "monto": "Q18.00"
+    }
+   ],
+   "total": "Q112.00",
+   "destaca": {
+    "texto": "IVA incluido (12 %)",
+    "monto": "Q12.00"
+   }
+  }
+ },
+ "tamano": [
+  440,
+  660
+ ],
+ "fondo": "ninguno",
+ "sonido": "impresora",
+ "sonidos": [
+  {
+   "id": "marcador",
+   "en": "destaca"
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

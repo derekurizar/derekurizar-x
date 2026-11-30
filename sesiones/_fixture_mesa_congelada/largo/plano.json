@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_comentario": "Plano CURADO A MANO del 16:9 sobre las escenas congeladas (scripts/pruebas/mesa_congelada.py): parte del borrador y pasa YT13–YT19 con 0 fallas y 0 avisos. --congelar no lo toca; si las escenas cambian, se ajusta a mano.",
+ "_comentario": "Plano CURADO A MANO del 16:9 sobre las escenas congeladas (scripts/pruebas/mesa_congelada.py): parte del borrador y pasa YT13–YT19 y YT25 (m237: `crema` en la nota o la cifra que no es el dato) con 0 fallas y 0 avisos. --congelar no lo toca; si las escenas cambian, se ajusta a mano.",
  "mesas": [
   {
    "escenas": ["adelanto-1", "P1.e1", "promesa"],
@@ -8,7 +8,7 @@
     {"tipo": "foto", "escena": "adelanto-1", "dice": "el salto", "foto": "ori-f05", "pie": "El pan de La Espiga"},
     {"tipo": "lugar", "escena": "adelanto-1", "dice": "el barrio entero", "mapa": "guatemala", "depto": "Quetzaltenango", "rotulo": "Xela"},
     {"tipo": "foto", "escena": "P1.e1", "dice": "Así empezó", "foto": "ori-f01", "pie": "Un horno de leña en Xela"},
-    {"tipo": "termino", "escena": "promesa", "dice": "Un solo", "texto": "Un solo horno"},
+    {"tipo": "termino", "escena": "promesa", "dice": "Un solo", "texto": "Un solo horno", "crema": true},
     {"tipo": "cifra", "escena": "promesa", "dice": "cinco panaderías.", "valor": "5", "rotulo": "panaderías"}
    ]
   },
@@ -25,7 +25,7 @@
    "escenas": ["P1.e3"],
    "golpes": [
     {"tipo": "persona", "dice": "Marta Pérez,", "persona": "Marta Pérez", "cargo": "la fundadora de La Espiga"},
-    {"tipo": "termino", "dice": "con sus propias manos", "texto": "Con sus propias manos"},
+    {"tipo": "termino", "dice": "con sus propias manos", "texto": "Con sus propias manos", "crema": true},
     {"tipo": "termino", "dice": "antes de que", "texto": "Antes de abrir"},
     {"tipo": "foto", "dice": "ya con el negocio", "foto": "ori-f03", "pie": "Marta Pérez, años después"},
     {"tipo": "cita", "dice": "Cada pan sale", "texto": "Cada pan sale del mismo horno que encendí el primer día", "autor": "Marta Pérez", "cargo": "fundadora de La Espiga"}
@@ -47,8 +47,8 @@
     {"tipo": "lugar", "escena": "P2.e5", "dice": "el barrio entero", "mapa": "guatemala", "depto": "Quetzaltenango", "rotulo": "Xela"},
     {"tipo": "fecha", "escena": "P2.e5", "dice": "1968,", "grande": "1968", "chico": "en"},
     {"tipo": "cifra", "escena": "P2.e5", "dice": "4,500", "valor": "4,500", "rotulo": "panes al día"},
-    {"tipo": "termino", "escena": "P2.e6", "dice": "un solo fuego", "texto": "Un solo fuego"},
-    {"tipo": "cifra", "escena": "P2.e6", "dice": "4,500", "valor": "4,500", "rotulo": "panes cada día"}
+    {"tipo": "termino", "escena": "P2.e6", "dice": "un solo fuego", "texto": "Un solo fuego", "crema": true},
+    {"tipo": "cifra", "escena": "P2.e6", "dice": "4,500", "valor": "4,500", "rotulo": "panes cada día", "crema": true}
    ]
   },
   {

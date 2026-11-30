@@ -1,7 +1,8 @@
 // Evento «arrastrar» (ficha: arrastrar.json; reglas: scripts/maqueta_tipos/arrastrar.py): una crecida. Por el cauce de un
 // río (de la fuente a la boca) primero baja el agua turbia, la corriente se acelera (estelas claras que corren cada vez más
-// rápido) y la basura que había en las orillas se suelta: cientos de pedazos (bolsas, botellas, restos: piezas chicas,
-// alargadas, giradas por semilla, en el acento con tonos mezclados) bajan por el cauce y, en la boca, salen sobre el lago y se
+// rápido) y la basura que había en las orillas se suelta: por defecto (`dibujo: "mancha"`) una película de puntos blandos,
+// claros y de pocos píxeles —a escala país ningún objeto tiene tamaño legible—; con `dibujo: "piezas"`, cientos de pedazos
+// (bolsas, botellas, restos: piezas chicas, alargadas, giradas por semilla, en el acento con tonos mezclados) bajan por el cauce y, en la boca, salen sobre el lago y se
 // abren en abanico hasta donde las reglas dejaron a cada una (dentro del agua). Con `barda`, una hilera de boyas en arco las
 // detiene. Al terminar, la mancha queda flotando (se mece apenas) o, con queda=false, se desvanece.
 // Seek puro: todo sale de t − e.t con una velocidad que crece suave (su integral es cerrada) y ctx.hash para el azar.
@@ -39,6 +40,9 @@
     const KV = Math.min(140, Math.max(8, Math.round(L / 0.35))), KF = Math.min(160, Math.ceil(NM / 6));
     const o = { velo: 0, fan: KV, est: KV + KF, boya: KV + KF + ESTELAS * COLA, pza: KV + KF + ESTELAS * COLA + NB };
     const NP = o.pza + NM;
+    // m330: en escala país la basura es una MANCHA fina y clara (puntos blandos de pocos píxeles, sin un objeto de tamaño
+    // legible que afirme una cantidad); `dibujo: "piezas"` deja los pedazos de antes
+    const mancha = e.dibujo !== "piezas";
     const g = new THREE.BufferGeometry(), F = (k) => new THREE.BufferAttribute(new Float32Array(NP * k), k);
     g.setAttribute("position", F(3));
     for (const a of ["aTam", "aAlfa", "aTono", "aForma", "aRot", "aAsp"]) g.setAttribute(a, F(1));
@@ -50,30 +54,33 @@
       A.aTono.setX(i, hash(i, 11));
       A.aRot.setX(i, 6.2832 * hash(i, 12));
       A.aAsp.setX(i, 1 + 1.6 * hash(i, 13));
-      A.aTam.setX(i, forma === 0 ? 0.05 + 0.06 * hash(i, 14) : forma === 1 ? 0.42 + 0.3 * hash(i, 15) : forma === 2 ? 0.055 : 0.045);
+      A.aTam.setX(i, forma === 0 ? (mancha ? 0.018 + 0.012 * hash(i, 14) : 0.05 + 0.06 * hash(i, 14)) : forma === 1 ? (mancha && i >= o.fan ? 0.16 + 0.1 * hash(i, 15) : 0.42 + 0.3 * hash(i, 15)) : forma === 2 ? 0.055 : 0.045);
     }
     const noche = !!ES.noche;
     const cAc = lin(COL.acento), cCrema = lin(COL.luces);
     const mat = new THREE.ShaderMaterial({
       uniforms: {
-        uPx: { value: 1 }, cAc: { value: cAc }, cCrema: { value: cCrema },
+        uPx: { value: 1 }, uMancha: { value: mancha ? 1 : 0 }, cAc: { value: cAc },
+        cClara: { value: cCrema.clone().lerp(cAc, 0.22) }, cCrema: { value: cCrema },
         cTierra: { value: lin(COL.tierra_media).lerp(lin(COL.acento), 0.35) },
         cTurbia: { value: lin(COL.tierra_media).lerp(lin(COL.acento), 0.3).lerp(lin(COL.mar), 0.25) },
         cEstela: { value: lin(COL.costa).lerp(lin(COL.luces), 0.5) },
         cBorde: { value: lin(COL.linea) }, uNoche: { value: noche ? 1 : 0 } },
       transparent: true, depthWrite: false, depthTest: true, blending: THREE.NormalBlending,
-      vertexShader: `attribute float aTam, aAlfa, aTono, aForma, aRot, aAsp; uniform float uPx;
+      vertexShader: `attribute float aTam, aAlfa, aTono, aForma, aRot, aAsp; uniform float uPx, uMancha;
         varying float vAlfa, vTono, vForma, vRot, vAsp;
         void main(){ vAlfa = aAlfa; vTono = aTono; vForma = aForma; vRot = aRot; vAsp = aAsp;
           vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;
           float px = aTam * uPx / max(0.001, -mv.z);
-          float lo = aForma < 0.5 ? 2.6 : aForma < 1.5 ? 5.0 : aForma < 2.5 ? 2.2 : 2.4;
-          float hi = aForma < 0.5 ? 15.0 : aForma < 1.5 ? 140.0 : aForma < 2.5 ? 9.0 : 9.0;
+          float lo = aForma < 0.5 ? mix(2.6, 1.3, uMancha) : aForma < 1.5 ? 5.0 : aForma < 2.5 ? 2.2 : 2.4;
+          float hi = aForma < 0.5 ? mix(15.0, 3.6, uMancha) : aForma < 1.5 ? 140.0 : aForma < 2.5 ? 9.0 : 9.0;
           gl_PointSize = aAlfa > 0.003 ? clamp(px, lo, hi) : 0.0; }`,
-      fragmentShader: `uniform vec3 cAc, cCrema, cTierra, cTurbia, cEstela, cBorde; uniform float uNoche;
+      fragmentShader: `uniform vec3 cAc, cCrema, cClara, cTierra, cTurbia, cEstela, cBorde; uniform float uNoche, uMancha;
         varying float vAlfa, vTono, vForma, vRot, vAsp;
         void main(){ vec2 d = gl_PointCoord - 0.5; float r = length(d) * 2.0; vec3 c; float a;
-          if (vForma < 0.5) {                       // un pedazo de basura: un rectángulo redondeado, girado y alargado
+          if (vForma < 0.5 && uMancha > 0.5) {      // la mancha: un punto blando y claro (juntos hacen una película fina)
+            if (r > 1.0) discard; a = exp(-r * r * 2.6) * 0.55; c = cClara;
+          } else if (vForma < 0.5) {                // un pedazo de basura: un rectángulo redondeado, girado y alargado
             float cs = cos(vRot), sn = sin(vRot); vec2 q = vec2(cs * d.x - sn * d.y, sn * d.x + cs * d.y);
             vec2 h = vec2(0.42, 0.42 / vAsp); vec2 k = abs(q) - h + 0.06;
             float sd = length(max(k, 0.0)) + min(max(k.x, k.y), 0.0) - 0.06;

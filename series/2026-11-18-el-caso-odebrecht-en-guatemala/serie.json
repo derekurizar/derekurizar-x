@@ -1,0 +1,903 @@
+{
+ "version": 6,
+ "slug": "el-caso-odebrecht-en-guatemala",
+ "tema": "el caso Odebrecht en Guatemala",
+ "motor": "historia",
+ "fecha": "2026-11-18",
+ "carpeta": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+ "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala",
+ "n_partes": 7,
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "plan_aprobado": true,
+ "estado": "completa",
+ "partes": [
+  {
+   "n": 1,
+   "titulo": "La confesión de Odebrecht",
+   "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+   "periodo": {
+    "desde": "2016",
+    "hasta": "2018-01"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?",
+   "hilos": [
+    "p1h1",
+    "p1h2"
+   ],
+   "revelaciones": [
+    "Odebrecht admitió ante la justicia de Estados Unidos que pagó más de 18 millones de dólares en sobornos en Guatemala entre 2013 y 2015"
+   ],
+   "tema": "cómo se descubrió",
+   "hechos": [
+    "odb-h03",
+    "odb-h04",
+    "odb-h05",
+    "car-h06",
+    "car-h09",
+    "odb-h09",
+    "pol-h04",
+    "odb-h24",
+    "odb-c01",
+    "odb-c02",
+    "odb-c03",
+    "car-c01",
+    "odb-c04",
+    "odb-q01",
+    "car-q04"
+   ],
+   "obligatorio": [
+    "odb-h03",
+    "odb-q01",
+    "car-h09",
+    "odb-h09"
+   ],
+   "en_juego": "la reputación de una constructora",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-1",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-1",
+   "duracion_s": 149.3
+  },
+  {
+   "n": 2,
+   "titulo": "Una carretera hacia la frontera",
+   "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+   "periodo": {
+    "desde": "2012",
+    "hasta": "2018"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?",
+   "hilos": [
+    "p2h1",
+    "p2h2"
+   ],
+   "revelaciones": [
+    "Los sobornos compraron la ampliación de la carretera CA-2 Occidente, que según la Contraloría salió sobrevalorada y nunca se terminó"
+   ],
+   "tema": "la obra",
+   "hechos": [
+    "car-h04",
+    "pol-h13",
+    "car-h02",
+    "odb-h02",
+    "car-h07",
+    "car-h12",
+    "pol-h24",
+    "pol-h14",
+    "car-c03",
+    "car-c04",
+    "car-c05",
+    "car-c07",
+    "car-c08"
+   ],
+   "obligatorio": [
+    "car-h04",
+    "car-h02",
+    "car-h07",
+    "car-h12"
+   ],
+   "en_juego": "una carretera pagada con deuda pública",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-2",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-2",
+   "duracion_s": 126.7
+  },
+  {
+   "n": 3,
+   "titulo": "El ministro de la carretera",
+   "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+   "periodo": {
+    "desde": "2011",
+    "hasta": "2016"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+   "hilos": [
+    "p3h1",
+    "p3h2"
+   ],
+   "revelaciones": [
+    "Según el MP, el intermediario Carlos Batres Gil recibió 4.9 millones de dólares en sobornos"
+   ],
+   "tema": "quién cobraba",
+   "hechos": [
+    "odb-h01",
+    "car-h01",
+    "pol-h02",
+    "car-h10",
+    "odb-h12",
+    "odb-h11",
+    "fis-h06",
+    "jus-h19",
+    "pol-c02",
+    "car-c10",
+    "odb-c10",
+    "fis-c06"
+   ],
+   "obligatorio": [
+    "car-h01",
+    "pol-h02",
+    "car-h10",
+    "fis-h06"
+   ],
+   "en_juego": "el cargo de un ministro y el dinero de su ministerio",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-3",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-3",
+   "duracion_s": 131.8
+  },
+  {
+   "n": 4,
+   "titulo": "El candidato y los diputados",
+   "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+   "periodo": {
+    "desde": "2012",
+    "hasta": "2018-01"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Cómo cayeron el ministro y el candidato?",
+   "hilos": [
+    "p4h1",
+    "p4h2"
+   ],
+   "revelaciones": [
+    "Según el MP, a la campaña de Manuel Baldizón se le prometieron 3 millones de dólares"
+   ],
+   "tema": "la plaza política",
+   "hechos": [
+    "car-h24",
+    "car-h03",
+    "car-h11",
+    "fis-h05",
+    "pol-h06",
+    "pol-h27",
+    "odb-h08",
+    "odb-h10",
+    "pol-h23",
+    "pol-h08",
+    "odb-h07",
+    "car-c11",
+    "fis-c04",
+    "fis-c05",
+    "pol-c05",
+    "odb-q02",
+    "car-q01"
+   ],
+   "obligatorio": [
+    "car-h24",
+    "car-h11",
+    "odb-h08",
+    "odb-q02"
+   ],
+   "en_juego": "el voto del Congreso y una elección presidencial",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-4",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-4",
+   "duracion_s": 136.0
+  },
+  {
+   "n": 5,
+   "titulo": "La caída de los dos",
+   "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+   "periodo": {
+    "desde": "2018-01",
+    "hasta": "2023"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Qué pasó con los fiscales que destaparon el caso?",
+   "hilos": [
+    "p5h1",
+    "p5h2"
+   ],
+   "revelaciones": [
+    "En 2020 Sinibaldi se entregó a la justicia tras más de cuatro años prófugo",
+    "La condena de 2019 contra tres abogados del caso la anuló una sala en 2023"
+   ],
+   "tema": "la caída",
+   "hechos": [
+    "jus-h13",
+    "pol-h10",
+    "pol-h25",
+    "jus-h14",
+    "jus-h15",
+    "odb-h14",
+    "jus-h23",
+    "jus-h24",
+    "jus-c07",
+    "jus-c08",
+    "odb-q03"
+   ],
+   "obligatorio": [
+    "jus-h13",
+    "odb-h14",
+    "jus-h14",
+    "jus-h23"
+   ],
+   "en_juego": "la libertad de un ministro y de un excandidato",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-5",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-5",
+   "duracion_s": 138.6
+  },
+  {
+   "n": 6,
+   "titulo": "Los fiscales en el banquillo",
+   "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+   "periodo": {
+    "desde": "2021",
+    "hasta": "2026-04"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+   "hilos": [
+    "p6h1",
+    "p6h2"
+   ],
+   "revelaciones": [
+    "Los fiscales que destaparon el caso terminaron acusados por los acuerdos con Odebrecht, y Sinibaldi y Baldizón se volvieron querellantes"
+   ],
+   "tema": "el giro",
+   "hechos": [
+    "odb-h19",
+    "car-h13",
+    "fis-h09",
+    "fis-h10",
+    "fis-h07",
+    "pol-h29",
+    "pol-h28",
+    "car-h17",
+    "jus-h05",
+    "car-h26",
+    "fis-h15",
+    "fis-h18",
+    "odb-h25",
+    "fis-h24",
+    "jus-c09",
+    "fis-c07",
+    "fis-q04",
+    "car-q03",
+    "fis-q01",
+    "car-q02"
+   ],
+   "obligatorio": [
+    "fis-h09",
+    "car-h17",
+    "jus-h05",
+    "fis-h18",
+    "odb-h19"
+   ],
+   "en_juego": "la justicia del país y quienes la ejercen",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-6",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-6",
+   "duracion_s": 144.6
+  },
+  {
+   "n": 7,
+   "titulo": "Lo que quedó",
+   "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+   "periodo": {
+    "desde": "2023",
+    "hasta": "2026"
+   },
+   "mecanismo": null,
+   "ejes": null,
+   "puente": null,
+   "hilos": [
+    "p7h1",
+    "p7h2"
+   ],
+   "revelaciones": [
+    "En 2026 la justicia libró de juicio a Sinibaldi y a Baldizón; los condenados fueron sus abogados y operadores"
+   ],
+   "tema": "lo que quedó",
+   "hechos": [
+    "jus-h12",
+    "odb-h26",
+    "car-h25",
+    "jus-h11",
+    "fis-h25",
+    "car-h18",
+    "fis-h23",
+    "jus-h22",
+    "jus-h25",
+    "jus-h26",
+    "jus-h20",
+    "jus-h21",
+    "car-h21",
+    "fis-q03",
+    "jus-q02",
+    "odb-q06",
+    "fis-c08",
+    "jus-c06",
+    "jus-c10",
+    "car-c06",
+    "act-h10",
+    "act-h11",
+    "act-h12",
+    "act-h13",
+    "act-h01",
+    "act-h02",
+    "act-h03",
+    "act-h04",
+    "act-h05",
+    "act-h28",
+    "act-h17",
+    "act-h21",
+    "act-h06",
+    "act-h07",
+    "act-h14",
+    "act-h22",
+    "act-h26",
+    "act-h08",
+    "act-h09",
+    "act-h24",
+    "act-h25",
+    "act-c01",
+    "act-c02",
+    "act-c09",
+    "act-c10",
+    "act-q04",
+    "act-q05"
+   ],
+   "obligatorio": [
+    "car-h25",
+    "car-h18",
+    "fis-h23",
+    "car-h21",
+    "jus-h22",
+    "act-h24",
+    "act-h09",
+    "act-h01",
+    "act-h02",
+    "act-h06"
+   ],
+   "en_juego": "la idea de que un soborno probado tiene castigo",
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-odebrecht-en-guatemala/parte-7",
+   "ruta": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-7",
+   "duracion_s": 173.5
+  }
+ ],
+ "historial": [
+  {
+   "version": 1,
+   "fecha": "2026-11-18",
+   "nota": "plan nuevo",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La confesión de Odebrecht",
+     "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+     "periodo": {
+      "desde": "2016",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?"
+    },
+    {
+     "n": 2,
+     "titulo": "Una carretera hacia la frontera",
+     "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?"
+    },
+    {
+     "n": 3,
+     "titulo": "El ministro de la carretera",
+     "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+     "periodo": {
+      "desde": "2011",
+      "hasta": "2016"
+     },
+     "mecanismo": null,
+     "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?"
+    },
+    {
+     "n": 4,
+     "titulo": "El candidato y los diputados",
+     "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Cómo cayeron el ministro y el candidato?"
+    },
+    {
+     "n": 5,
+     "titulo": "La caída de los dos",
+     "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+     "periodo": {
+      "desde": "2018-01",
+      "hasta": "2023"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué pasó con los fiscales que destaparon el caso?"
+    },
+    {
+     "n": 6,
+     "titulo": "Los fiscales en el banquillo",
+     "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+     "periodo": {
+      "desde": "2021",
+      "hasta": "2026-04"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?"
+    },
+    {
+     "n": 7,
+     "titulo": "Lo que quedó",
+     "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+     "periodo": {
+      "desde": "2023",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 2,
+   "fecha": "2026-11-18",
+   "nota": "plan aprobado por el usuario",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La confesión de Odebrecht",
+     "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+     "periodo": {
+      "desde": "2016",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?"
+    },
+    {
+     "n": 2,
+     "titulo": "Una carretera hacia la frontera",
+     "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?"
+    },
+    {
+     "n": 3,
+     "titulo": "El ministro de la carretera",
+     "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+     "periodo": {
+      "desde": "2011",
+      "hasta": "2016"
+     },
+     "mecanismo": null,
+     "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?"
+    },
+    {
+     "n": 4,
+     "titulo": "El candidato y los diputados",
+     "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Cómo cayeron el ministro y el candidato?"
+    },
+    {
+     "n": 5,
+     "titulo": "La caída de los dos",
+     "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+     "periodo": {
+      "desde": "2018-01",
+      "hasta": "2023"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué pasó con los fiscales que destaparon el caso?"
+    },
+    {
+     "n": 6,
+     "titulo": "Los fiscales en el banquillo",
+     "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+     "periodo": {
+      "desde": "2021",
+      "hasta": "2026-04"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?"
+    },
+    {
+     "n": 7,
+     "titulo": "Lo que quedó",
+     "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+     "periodo": {
+      "desde": "2023",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 3,
+   "fecha": "2026-11-19",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La confesión de Odebrecht",
+     "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+     "periodo": {
+      "desde": "2016",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?"
+    },
+    {
+     "n": 2,
+     "titulo": "Una carretera hacia la frontera",
+     "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?"
+    },
+    {
+     "n": 3,
+     "titulo": "El ministro de la carretera",
+     "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+     "periodo": {
+      "desde": "2011",
+      "hasta": "2016"
+     },
+     "mecanismo": null,
+     "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?"
+    },
+    {
+     "n": 4,
+     "titulo": "El candidato y los diputados",
+     "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Cómo cayeron el ministro y el candidato?"
+    },
+    {
+     "n": 5,
+     "titulo": "La caída de los dos",
+     "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+     "periodo": {
+      "desde": "2018-01",
+      "hasta": "2023"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué pasó con los fiscales que destaparon el caso?"
+    },
+    {
+     "n": 6,
+     "titulo": "Los fiscales en el banquillo",
+     "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+     "periodo": {
+      "desde": "2021",
+      "hasta": "2026-04"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?"
+    },
+    {
+     "n": 7,
+     "titulo": "Lo que quedó",
+     "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+     "periodo": {
+      "desde": "2023",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 4,
+   "fecha": "2026-11-19",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La confesión de Odebrecht",
+     "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+     "periodo": {
+      "desde": "2016",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?"
+    },
+    {
+     "n": 2,
+     "titulo": "Una carretera hacia la frontera",
+     "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?"
+    },
+    {
+     "n": 3,
+     "titulo": "El ministro de la carretera",
+     "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+     "periodo": {
+      "desde": "2011",
+      "hasta": "2016"
+     },
+     "mecanismo": null,
+     "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?"
+    },
+    {
+     "n": 4,
+     "titulo": "El candidato y los diputados",
+     "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Cómo cayeron el ministro y el candidato?"
+    },
+    {
+     "n": 5,
+     "titulo": "La caída de los dos",
+     "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+     "periodo": {
+      "desde": "2018-01",
+      "hasta": "2023"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué pasó con los fiscales que destaparon el caso?"
+    },
+    {
+     "n": 6,
+     "titulo": "Los fiscales en el banquillo",
+     "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+     "periodo": {
+      "desde": "2021",
+      "hasta": "2026-04"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?"
+    },
+    {
+     "n": 7,
+     "titulo": "Lo que quedó",
+     "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+     "periodo": {
+      "desde": "2023",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 5,
+   "fecha": "2026-11-19",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La confesión de Odebrecht",
+     "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+     "periodo": {
+      "desde": "2016",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?"
+    },
+    {
+     "n": 2,
+     "titulo": "Una carretera hacia la frontera",
+     "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?"
+    },
+    {
+     "n": 3,
+     "titulo": "El ministro de la carretera",
+     "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+     "periodo": {
+      "desde": "2011",
+      "hasta": "2016"
+     },
+     "mecanismo": null,
+     "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?"
+    },
+    {
+     "n": 4,
+     "titulo": "El candidato y los diputados",
+     "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Cómo cayeron el ministro y el candidato?"
+    },
+    {
+     "n": 5,
+     "titulo": "La caída de los dos",
+     "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+     "periodo": {
+      "desde": "2018-01",
+      "hasta": "2023"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué pasó con los fiscales que destaparon el caso?"
+    },
+    {
+     "n": 6,
+     "titulo": "Los fiscales en el banquillo",
+     "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+     "periodo": {
+      "desde": "2021",
+      "hasta": "2026-04"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?"
+    },
+    {
+     "n": 7,
+     "titulo": "Lo que quedó",
+     "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+     "periodo": {
+      "desde": "2023",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 6,
+   "fecha": "2026-11-19",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "La confesión de Odebrecht",
+     "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+     "periodo": {
+      "desde": "2016",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué compró Odebrecht en Guatemala con esos sobornos?"
+    },
+    {
+     "n": 2,
+     "titulo": "Una carretera hacia la frontera",
+     "pregunta": "¿Qué compró Odebrecht en Guatemala con sus sobornos?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién cobró por abrirle a Odebrecht esa carretera?"
+    },
+    {
+     "n": 3,
+     "titulo": "El ministro de la carretera",
+     "pregunta": "¿Quién cobró por abrirle la carretera a Odebrecht?",
+     "periodo": {
+      "desde": "2011",
+      "hasta": "2016"
+     },
+     "mecanismo": null,
+     "puente": "¿Por qué Odebrecht también le pagó a un candidato de oposición?"
+    },
+    {
+     "n": 4,
+     "titulo": "El candidato y los diputados",
+     "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+     "periodo": {
+      "desde": "2012",
+      "hasta": "2018-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Cómo cayeron el ministro y el candidato?"
+    },
+    {
+     "n": 5,
+     "titulo": "La caída de los dos",
+     "pregunta": "¿Cómo cayeron el ministro y el candidato?",
+     "periodo": {
+      "desde": "2018-01",
+      "hasta": "2023"
+     },
+     "mecanismo": null,
+     "puente": "¿Qué pasó con los fiscales que destaparon el caso?"
+    },
+    {
+     "n": 6,
+     "titulo": "Los fiscales en el banquillo",
+     "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+     "periodo": {
+      "desde": "2021",
+      "hasta": "2026-04"
+     },
+     "mecanismo": null,
+     "puente": "¿Quién terminó pagando por los sobornos de Odebrecht?"
+    },
+    {
+     "n": 7,
+     "titulo": "Lo que quedó",
+     "pregunta": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+     "periodo": {
+      "desde": "2023",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  }
+ ],
+ "fixture": false,
+ "modo": "caso",
+ "promesa": "¿Quién pagó por los sobornos de Odebrecht en Guatemala?",
+ "guiones_revisados": {
+  "fecha": "2026-11-19",
+  "huella": "84825f00c0e9"
+ }
+}

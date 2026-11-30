@@ -194,10 +194,13 @@
         if (ES.cubos) return armarCubos(g);
         const PASO = 2, nx = Math.floor((RW - 1) / PASO) + 1, ny = Math.floor((RH - 1) / PASO) + 1;
         const pos = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2);
+        // m298: mundo.mar «hondo» / «transparente»: el fondo del mar baja con su batimetría (una fosa es un valle, no una banda)
+        // · m365: los campos de relieve `hundir` (una barranca) bajan la malla (ctx.hundido; 0 si no hay)
+        const HONDO = CFG.mar === "hondo" || CFG.mar === "transparente", hund = ctx.hundido || (() => 0);
         for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
           const ci = i * PASO, cj = j * PASO, k = j * nx + i;
-          const x = X0 + (ci + 0.5) * CX, y = Y1 - (cj + 0.5) * CY;
-          pos[3 * k] = x; pos[3 * k + 1] = Math.max(0, ALT[cj * RW + ci]) / 1000 * EXAG; pos[3 * k + 2] = -y;
+          const x = X0 + (ci + 0.5) * CX, y = Y1 - (cj + 0.5) * CY, a = ALT[cj * RW + ci];
+          pos[3 * k] = x; pos[3 * k + 1] = (HONDO ? a : Math.max(0, a)) / 1000 * EXAG + hund(x, y); pos[3 * k + 2] = -y;
           uv[2 * k] = (ci + 0.5) / RW; uv[2 * k + 1] = (cj + 0.5) / RH;
         }
         const idx = new Uint32Array((nx - 1) * (ny - 1) * 6); let q = 0;
@@ -208,34 +211,52 @@
           vertexShader: "varying vec2 vUv; varying vec3 vPos; varying float vAlt; void main(){ vUv = uv; vPos = position; vAlt = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
           fragmentShader: FRAG_RELIEVE });
         const malla = new THREE.Mesh(geo, matRelieve); malla.frustumCulled = false; scene.add(malla);
+        // «transparente»: una lámina de agua translúcida al nivel del mar sobre el fondo hundido (se ve la fosa debajo)
+        if (CFG.mar === "transparente") {
+          const ga = new THREE.PlaneGeometry(X1 - X0, Y1 - Y0); ga.rotateX(-Math.PI / 2); ga.translate((X0 + X1) / 2, 0, -(Y0 + Y1) / 2);
+          const ma = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cMar: { value: lin(COL.mar) }, tPais: { value: uRelieve.tNormal.value }, uCaja: { value: uRelieve.uCaja.value }, uBorde: { value: CFG.borde_km } },
+            transparent: true, depthWrite: false,
+            vertexShader: "varying vec3 vPos; varying vec2 vUv; void main(){ vPos = position; vUv = vec2(uv.x, 1.0 - uv.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+            fragmentShader: GLSL_COMUN + `uniform vec3 cMar; uniform sampler2D tPais; uniform vec4 uCaja; uniform float uBorde; varying vec3 vPos; varying vec2 vUv;
+              void main(){ float mar = 1.0 - smoothstep(0.35, 0.65, texture2D(tPais, vUv).a);
+                float bd = min(min(vPos.x - uCaja.x, uCaja.y - vPos.x), min(vPos.z - uCaja.z, uCaja.w - vPos.z));
+                float a = 0.42 * mar * smoothstep(0.0, uBorde, bd); if (a < 0.003) discard;
+                gl_FragColor = vec4(salida(niebla(cMar, vPos, gl_FragCoord.xy), gl_FragCoord.xy), a); }` });
+          const agua = new THREE.Mesh(ga, ma); agua.frustumCulled = false; agua.renderOrder = 2; agua.userData.sinSombra = true; scene.add(agua);
+        }
       }
 
       // [estilo:voxel] el relieve en columnas: una por cada bloque de 6×6 celdas, altura en escalones, tono por altura
       function armarCubos(gPais) {
-        const B = 6, nx = Math.floor(RW / B), ny = Math.floor(RH / B), paso = 0.3 * EXAG;   // escalón: 300 m reales
-        const pais = gPais.getImageData(0, 0, 2048, 2048).data;
+        const B = ctx.VOXEL_B, nx = Math.floor(RW / B), ny = Math.floor(RH / B), paso = 0.3 * EXAG;   // escalón: 300 m reales
+        const pais = gPais.getImageData(0, 0, 2048, 2048).data, G = { X0, Y1, CX, CY };
         const cBaja = lin(COL.tierra_baja), cMedia = lin(COL.tierra_media), cAlta = lin(COL.tierra_alta), cMar = lin(COL.mar), cHondo = lin(COL.mar_hondo), cF = lin(COL.exterior);
         const lista = [];
+        // cada bloque de B × B celdas es una columna o, donde la cámara baja, (B / b)² columnas de b celdas (ctx.voxelLado, m390)
         for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
-          let s = 0, t = 0, fondo = 0; for (let b = 0; b < B; b++) for (let a = 0; a < B; a++) { const v = ALT[(j * B + b) * RW + i * B + a]; s += Math.max(0, v); fondo += Math.min(0, v); if (v > 0) t++; }
-          const m = s / (B * B), x = X0 + (i + 0.5) * B * CX, y = Y1 - (j + 0.5) * B * CY;
-          const borde = suave(0, CFG.borde_km, Math.min(x - X0, X1 - x, y - Y0, Y1 - y));
-          if (borde <= 0.02) continue;
-          const tierra = t > B * B / 2;
-          const alto = tierra ? Math.max(1, Math.round(m / 1000 * EXAG / paso)) * paso : paso * 0.35;
-          const hN = clamp(m / R.max_m), col = new THREE.Color();
-          if (tierra) { col.copy(cBaja).lerp(cMedia, suave(0, 0.38, hN)).lerp(cAlta, suave(0.38, 1, hN)); col.multiplyScalar(0.92 + 0.16 * hash(i, j)); }
-          else col.copy(cMar).lerp(cHondo, suave(0, 5000, -fondo / (B * B))).multiplyScalar(0.95 + 0.1 * hash(i, j));
-          const dentro = pais[(Math.floor((Y1 - y) / (Y1 - Y0) * 2048) * 2048 + Math.floor((x - X0) / (X1 - X0) * 2048)) * 4] > 127;
-          if (!dentro && tierra) col.lerp(cF, 1 - CFG.fuera);
-          col.lerp(cF, 1 - borde);
-          lista.push({ x, y, alto, col });
+          const b = ctx.voxelLado(i, j, G), nb = B / b;
+          for (let sj = 0; sj < nb; sj++) for (let si = 0; si < nb; si++) {
+            const c0 = i * B + si * b, f0 = j * B + sj * b;
+            let s = 0, t = 0, fondo = 0; for (let q = 0; q < b; q++) for (let a = 0; a < b; a++) { const v = ALT[(f0 + q) * RW + c0 + a]; s += Math.max(0, v); fondo += Math.min(0, v); if (v > 0) t++; }
+            const m = s / (b * b), x = X0 + (c0 + 0.5 * b) * CX, y = Y1 - (f0 + 0.5 * b) * CY;
+            const borde = suave(0, CFG.borde_km, Math.min(x - X0, X1 - x, y - Y0, Y1 - y));
+            if (borde <= 0.02) continue;
+            const tierra = t > b * b / 2;
+            const alto = tierra ? Math.max(1, Math.round(m / 1000 * EXAG / paso)) * paso : paso * 0.35;
+            const hN = clamp(m / R.max_m), col = new THREE.Color(), hs = b === B ? hash(i, j) : hash(c0, f0 + 7919);
+            if (tierra) { col.copy(cBaja).lerp(cMedia, suave(0, 0.38, hN)).lerp(cAlta, suave(0.38, 1, hN)); col.multiplyScalar(0.92 + 0.16 * hs); }
+            else col.copy(cMar).lerp(cHondo, suave(0, 5000, -fondo / (b * b))).multiplyScalar(0.95 + 0.1 * hs);
+            const dentro = pais[(Math.floor((Y1 - y) / (Y1 - Y0) * 2048) * 2048 + Math.floor((x - X0) / (X1 - X0) * 2048)) * 4] > 127;
+            if (!dentro && tierra) col.lerp(cF, 1 - CFG.fuera);
+            col.lerp(cF, 1 - borde);
+            lista.push({ x, y, alto, col, k: b / B });
+          }
         }
         const geo = new THREE.BoxGeometry(B * CX * 0.96, 1, B * CY * 0.96); geo.translate(0, 0.5, 0);
         const mat = new THREE.MeshLambertMaterial();
         cubos = new THREE.InstancedMesh(geo, mat, lista.length); cubos.frustumCulled = false;
         const m4 = new THREE.Matrix4();
-        lista.forEach((c, k) => { m4.makeScale(1, c.alto, 1); m4.setPosition(c.x, 0, -c.y); cubos.setMatrixAt(k, m4); cubos.setColorAt(k, c.col); });
+        lista.forEach((c, k) => { m4.makeScale(c.k, c.alto, c.k); m4.setPosition(c.x, 0, -c.y); cubos.setMatrixAt(k, m4); cubos.setColorAt(k, c.col); });
         cubos.userData = { lista, base: lista.map((c) => c.col.clone()) };
         scene.add(cubos);
         const az = CFG.luz.azimut * Math.PI / 180, el = CFG.luz.elevacion * Math.PI / 180;

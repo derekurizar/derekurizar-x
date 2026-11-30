@@ -1,0 +1,1370 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "red",
+      "secuencia": 1,
+      "texto": "En Guatemala, la carretera de México a El Salvador pasa por la capital.",
+      "titular": {
+        "kicker": "CA-1 · LA MESILLA → SAN CRISTÓBAL",
+        "texto": "De frontera a frontera… por la capital",
+        "dura": 5.0
+      },
+      "camara": [
+        {
+          "mira": [
+            -91.35,
+            15.1
+          ],
+          "dist_km": 430,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.0,
+            15.35
+          ],
+          "dist_km": 470,
+          "azimut": 0,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.5,
+          "tipo": "confluir",
+          "pieza": "rutas-ca",
+          "rutas": [
+            "CA-1"
+          ],
+          "hacia": "guatemala",
+          "sentido": "hacia",
+          "pulsos": 4,
+          "periodo_s": 1.2,
+          "queda": true,
+          "apaga_resto": true,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "México",
+          "lugar": "la-mesilla",
+          "texto": "La Mesilla",
+          "sub": "Frontera con México"
+        },
+        {
+          "dice": "la capital",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "dura": 2.2
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "portada_t": "evento"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "red",
+      "texto": "La CA-9 sube del Pacífico, en Iztapa, cruza la capital y sigue hasta el Atlántico, en Puerto Barrios. Su tramo al Atlántico se abrió en 1959.",
+      "camara": [
+        {
+          "dice": "sube del Pacífico",
+          "mira": [
+            -90.85,
+            14.15
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 56
+        },
+        {
+          "dice": "en Puerto Barrios",
+          "mira": [
+            -89.5,
+            15.05
+          ],
+          "dist_km": 470,
+          "azimut": 8,
+          "elevacion": 55
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.2,
+            15.3
+          ],
+          "dist_km": 360,
+          "azimut": 12,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La CA-9 sube del Pacífico",
+          "dur": 4.5,
+          "tipo": "confluir",
+          "pieza": "rutas-ca",
+          "rutas": [
+            "CA-9"
+          ],
+          "hacia": "guatemala",
+          "sentido": "hacia",
+          "pulsos": 4,
+          "periodo_s": 1.2,
+          "queda": true,
+          "apaga_resto": false
+        },
+        {
+          "dice": "Su tramo al Atlántico",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "puerto-barrios"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Iztapa",
+          "lugar": "iztapa",
+          "texto": "Iztapa",
+          "sub": "Pacífico",
+          "hasta_dice": "cruza"
+        },
+        {
+          "dice": "Puerto Barrios",
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "sub": "Atlántico"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1959",
+          "valor": "1959",
+          "rotulo": "se abre la carretera al Atlántico",
+          "cifra": "anio-1959",
+          "fuente": "Prensa Libre",
+          "dura": 3.2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "red",
+      "texto": "Por definición, las rutas CA comunican la Ciudad de Guatemala con fronteras y puertos. Pero no todas: la CA-2 corre junto a la costa del Pacífico, de México a El Salvador.",
+      "camara": [
+        {
+          "dice": "comunican",
+          "mira": [
+            -90.3,
+            15.1
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 64
+        },
+        {
+          "dice": "Pero no todas",
+          "mira": [
+            -91.1,
+            14.3
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -91.1,
+            14.25
+          ],
+          "dist_km": 540,
+          "azimut": 4,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "fronteras y puertos",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "la-mesilla",
+            "san-cristobal-frontera",
+            "iztapa",
+            "puerto-san-jose",
+            "puerto-barrios",
+            "santo-tomas-de-castilla",
+            "ciudad-tecun-uman",
+            "ciudad-pedro-de-alvarado",
+            "guatemala"
+          ]
+        },
+        {
+          "dice": "la CA-2",
+          "dur": 4.0,
+          "tipo": "resaltar",
+          "pieza": "ca2"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la Ciudad de Guatemala",
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "hasta_dice": "Pero no todas"
+        },
+        {
+          "dice": "corre junto a la costa",
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Tecún Umán",
+          "sub": "Frontera con México"
+        },
+        {
+          "dice": "corre junto a la costa",
+          "lugar": "ciudad-pedro-de-alvarado",
+          "texto": "Ciudad Pedro de Alvarado",
+          "sub": "Frontera con El Salvador"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "terremoto",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "¿Y por qué la capital? En 1773, los terremotos de Santa Marta dejaron en ruinas la vieja capital del Reino.",
+      "titular": {
+        "kicker": "1773",
+        "texto": "La vieja capital del Reino"
+      },
+      "camara": [
+        {
+          "mira": "plaza",
+          "dist_m": 420,
+          "azimut": 20,
+          "elevacion": 34
+        },
+        {
+          "dice": "los terremotos de Santa Marta",
+          "mira": "plaza",
+          "dist_m": 300,
+          "azimut": 34,
+          "elevacion": 28
+        },
+        {
+          "al": "fin",
+          "mira": "plaza",
+          "dist_m": 210,
+          "azimut": 48,
+          "elevacion": 24,
+          "mira_lev_m": 5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "los terremotos de Santa Marta",
+          "dur": 6.0,
+          "tipo": "terremoto",
+          "pieza": "ciudad",
+          "intensidad": 0.85,
+          "danos": 0.6,
+          "polvo": true,
+          "personas": 14,
+          "sfx": "impacto"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1773",
+          "valor": "1773",
+          "rotulo": "terremotos de Santa Marta",
+          "cifra": "anio-1773"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "traslado",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Se buscó sitio entre tres llanos, y en 1776 el cabildo se reunió en el Valle de la Ermita.",
+      "camara": [
+        {
+          "dice": "tres llanos",
+          "mira": [
+            -90.4,
+            14.65
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.5,
+            14.64
+          ],
+          "dist_km": 240,
+          "azimut": 6,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "tres llanos",
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "chimaltenango",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "tres llanos",
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "jalapa"
+        },
+        {
+          "dice": "el cabildo se reunió",
+          "dur": 2.6,
+          "tipo": "mudar",
+          "desde": "antigua-guatemala",
+          "hacia": "guatemala",
+          "pieza": "sitios",
+          "altura_km": 12
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "tres llanos",
+          "lugar": "chimaltenango",
+          "texto": "Chimaltenango",
+          "sub": "Llano candidato",
+          "hasta_dice": "y en 1776"
+        },
+        {
+          "dice": "tres llanos",
+          "lugar": "jalapa",
+          "texto": "Jalapa",
+          "sub": "Llano candidato",
+          "hasta_dice": "y en 1776"
+        },
+        {
+          "dice": "se reunió",
+          "lugar": "guatemala",
+          "texto": "Valle de la Ermita"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1776",
+          "valor": "1776",
+          "rotulo": "primer cabildo en la Ermita",
+          "cifra": "anio-1776"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "caminos",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Desde ahí se buscó salida a los puertos del Caribe. Mientras tanto, la carga iba a lomo de mula.",
+      "titular": {
+        "kicker": "FINALES DEL SIGLO XVIII",
+        "texto": "Rumbo a los puertos"
+      },
+      "camara": [
+        {
+          "mira": [
+            -150,
+            -21
+          ],
+          "dist_m": 60,
+          "azimut": 0,
+          "elevacion": 18,
+          "mira_lev_m": 1.5
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -143,
+            -20
+          ],
+          "dist_m": 46,
+          "azimut": 8,
+          "elevacion": 17,
+          "mira_lev_m": 1.5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Desde ahí",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "arriero",
+          "sfx": "whoosh"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "kmcero",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "texto": "Hoy el kilómetro cero está en la entrada del Palacio Nacional, y de ahí parten los caminos a los cuatro puntos cardinales.",
+      "titular": {
+        "kicker": "CIUDAD DE GUATEMALA · HOY",
+        "texto": "El kilómetro cero"
+      },
+      "camara": [
+        {
+          "mira": "kmcero.plaza",
+          "dist_m": 190,
+          "azimut": 5,
+          "elevacion": 16
+        },
+        {
+          "dice": "Palacio Nacional",
+          "mira": "kmcero.km0",
+          "dist_m": 160,
+          "azimut": 10,
+          "elevacion": 22,
+          "mira_lev_m": 4
+        },
+        {
+          "dice": "parten los caminos",
+          "mira": "kmcero.km0",
+          "dist_m": 300,
+          "azimut": 8,
+          "elevacion": 24
+        },
+        {
+          "al": "fin",
+          "mira": "kmcero.km0",
+          "dist_m": 380,
+          "azimut": 5,
+          "elevacion": 25
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Palacio Nacional",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "kmcero",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Palacio Nacional",
+          "lugar": "kmcero.km0",
+          "texto": "Palacio Nacional",
+          "sub": "Kilómetro cero en su entrada",
+          "hasta_dice": "parten los caminos"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "el kilómetro cero",
+          "tipo": "pulso",
+          "sobre": [
+            "kmcero.km0"
+          ],
+          "radio_m": 20
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "kmcero",
+      "texto": "Y esa ciudad pesa: el departamento de Guatemala aporta el 43.6 % del PIB del país.",
+      "camara": [
+        {
+          "dice": "aporta",
+          "mira": "kmcero.km0",
+          "dist_m": 370,
+          "azimut": 14,
+          "elevacion": 24
+        },
+        {
+          "al": "fin",
+          "mira": "kmcero.km0",
+          "dist_m": 360,
+          "azimut": 24,
+          "elevacion": 22
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "43.6 %",
+          "valor": "43.6 %",
+          "rotulo": "del PIB del país sale del departamento de Guatemala",
+          "cifra": "cons-c03",
+          "fuente": "Banguat"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "acceso",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Por uno solo de sus accesos pasan 308,214 vehículos al día.",
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "Un acceso a la ciudad"
+      },
+      "camara": [
+        {
+          "mira": [
+            -110,
+            -3
+          ],
+          "dist_m": 23,
+          "azimut": -80,
+          "elevacion": 18,
+          "mira_lev_m": 1.5
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -100,
+            -3
+          ],
+          "dist_m": 19,
+          "azimut": -75,
+          "elevacion": 18,
+          "mira_lev_m": 1.5
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "pasan",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "cola",
+          "sfx": "whoosh"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "308,214",
+          "valor": "308,214",
+          "rotulo": "vehículos al día por la CA-1 Oriente, 2025",
+          "cifra": "cons-c09",
+          "fuente": "Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "acceso",
+      "texto": "En el tráfico de la capital se pierden 1,300 horas al año, y la congestión cuesta más de 25 mil millones de quetzales.",
+      "camara": [
+        {
+          "dice": "se pierden",
+          "mira": [
+            -95,
+            -3
+          ],
+          "dist_m": 22,
+          "azimut": -78,
+          "elevacion": 18,
+          "mira_lev_m": 1.5
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -52,
+            -9
+          ],
+          "dist_m": 27,
+          "azimut": -72,
+          "elevacion": 18,
+          "mira_lev_m": 1.8
+        }
+      ],
+      "eventos": [],
+      "cifras": [
+        {
+          "dice": "1,300 horas",
+          "valor": "1,300",
+          "rotulo": "horas al año perdidas en el tráfico",
+          "cifra": "cons-c05",
+          "fuente": "BID vía Fundesa",
+          "hasta_dice": "la congestión"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "se pierden",
+          "tipo": "pulso",
+          "sobre": [
+            [
+              -90,
+              -3
+            ]
+          ],
+          "radio_m": 30,
+          "dura": 2.0
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "acceso",
+      "texto": "El camión pesado espera a la orilla: entre semana, de mañana y de tarde, la ciudad le está cerrada.",
+      "camara": [
+        {
+          "dice": "espera a la orilla",
+          "mira": [
+            -45,
+            -11
+          ],
+          "dist_m": 29,
+          "azimut": -70,
+          "elevacion": 18,
+          "mira_lev_m": 2
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -35,
+            -12
+          ],
+          "dist_m": 24,
+          "azimut": -65,
+          "elevacion": 18,
+          "mira_lev_m": 2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El camión pesado",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pesado-1"
+        },
+        {
+          "dice": "la ciudad le está cerrada",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "pesado-2"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "El camión pesado",
+          "lugar": "orilla-1",
+          "texto": "Transporte pesado",
+          "sub": "Horario restringido"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "red",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Las fronteras y los puertos se unen en un solo punto. Y quien maneja a la capital deja ahí sus horas.",
+      "final": "Y quien maneja a la capital deja ahí sus horas.",
+      "camara": [
+        {
+          "mira": [
+            -90.5,
+            14.7
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.95,
+            14.85
+          ],
+          "dist_km": 430,
+          "azimut": -8,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se unen en un solo punto",
+          "dur": 4.0,
+          "tipo": "confluir",
+          "pieza": "rutas-ca",
+          "hacia": "guatemala",
+          "sentido": "hacia",
+          "pulsos": 4,
+          "periodo_s": 1.2,
+          "queda": true,
+          "apaga_resto": false,
+          "sfx": "grave"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "deja ahí sus horas",
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala"
+          ],
+          "radio_m": 9000,
+          "anillos": 3
+        }
+      ],
+      "velo_dice": "Y quien maneja",
+      "consecuencia": {
+        "mecanismo": "perdida",
+        "quien": "quien maneja a la capital",
+        "verbo": "deja"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es una red que se enciende sobre un país a oscuras y converge en un punto de luz: rutas y redes son lo que mejor cuenta `noche`, con la red CA como lo único en el acento. Las escenas de cerca llevan su propio estilo (dia) y el mapa de la mudanza, `color`.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "plano"
+    ],
+    "por_mundo": {
+      "red": "noche",
+      "terremoto": "dia",
+      "traslado": "color",
+      "caminos": "dia",
+      "kmcero": "dia",
+      "acceso": "dia"
+    }
+  },
+  "idea_visual": "El país a oscuras y sus rutas CA que se encienden desde cada frontera y cada puerto y corren, todas, a un solo punto de luz: la capital.",
+  "protagonista": "rutas-ca",
+  "mundos": {
+    "red": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "noche",
+      "protagonista": "rutas-ca",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "red-troncal",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 0.6
+        },
+        {
+          "id": "rutas-ca",
+          "tipo": "carreteras",
+          "nombres": [
+            "CA-1",
+            "CA-9"
+          ],
+          "grosor": 1.8
+        },
+        {
+          "id": "ca2",
+          "tipo": "carreteras",
+          "nombres": [
+            "CA-2"
+          ],
+          "grosor": 1.0
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "la-mesilla",
+            "san-cristobal-frontera",
+            "iztapa",
+            "puerto-san-jose",
+            "puerto-barrios",
+            "santo-tomas-de-castilla",
+            "escuintla",
+            "ciudad-tecun-uman",
+            "ciudad-pedro-de-alvarado"
+          ],
+          "encendidas": false
+        }
+      ]
+    },
+    "terremoto": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "ciudad",
+      "lugares": {
+        "plaza": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Plaza"
+        }
+      },
+      "piezas": [
+        {
+          "id": "ciudad",
+          "tipo": "ciudadcolonial",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "manzanas": 12,
+          "personas": 14,
+          "volcan_fondo": true,
+          "semilla": 1773
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un terremoto sacude de día una capital colonial: tiembla, caen muros, techos y torres de buena parte de la ciudad, sube el polvo y la gente sale a la plaza.",
+        "quien": "vecinos que salen corriendo a la plaza",
+        "con_que": "nada: la ciudad en damero, sus casas bajas de muro grueso y sus templos",
+        "se_mueve": "todo tiembla, caen muros y torres por partes, sube el polvo y la gente corre a la plaza",
+        "sostiene": [
+          {
+            "que": "la capital del Reino en ruinas por los terremotos de Santa Marta",
+            "hecho": "hist-h01"
+          },
+          {
+            "que": "la escena de día (la sacudida fue por la tarde)",
+            "hecho": "visual-terremoto-h01"
+          },
+          {
+            "que": "gran parte de la ciudad destruida, no toda plana",
+            "hecho": "visual-terremoto-h02"
+          },
+          {
+            "que": "calles en damero",
+            "hecho": "visual-terremoto-h03"
+          },
+          {
+            "que": "edificios bajos de muro grueso",
+            "hecho": "visual-terremoto-h04"
+          },
+          {
+            "que": "gente que huye a la plaza",
+            "generico": true
+          },
+          {
+            "que": "volcán al fondo, sin nombre",
+            "generico": true
+          },
+          {
+            "que": "el plano de la ciudad (catedral, palacio, fuente)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de una ciudad colonial cualquiera: no es el plano de Santiago de los Caballeros; el hecho es el terremoto que dejó en ruinas la capital."
+      },
+      "aviso": "Esquema",
+      "ambiente": false
+    },
+    "traslado": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "protagonista": "sitios",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "sitios",
+          "tipo": "luces",
+          "lugares": [
+            "antigua-guatemala",
+            "chimaltenango",
+            "jalapa",
+            "guatemala"
+          ]
+        }
+      ]
+    },
+    "caminos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "recua",
+      "lugares": {
+        "camino": {
+          "x": -143,
+          "y": -20,
+          "nombre": "Camino"
+        }
+      },
+      "piezas": [
+        {
+          "id": "recua",
+          "tipo": "caminotrunco",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 20,
+          "tamano": 1,
+          "largo_m": 360,
+          "curvas": 2,
+          "arrieros": 3,
+          "mulas": 6,
+          "carreta": false,
+          "llegada_s": 120,
+          "desde": 0.5,
+          "selva": 0.3,
+          "semilla": 1776
+        },
+        {
+          "id": "arriero",
+          "tipo": "actor",
+          "objeto": "persona",
+          "pose": "caminar",
+          "puntos": [
+            [
+              -156,
+              -24
+            ],
+            [
+              -120,
+              -18
+            ]
+          ],
+          "claves": [
+            {
+              "t": 43,
+              "s": "0%",
+              "vel_kmh": 5.2
+            }
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 600,
+          "semilla": 4
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una recua de mulas cargadas baja por un camino de tierra rumbo a la costa, con sus arrieros a pie: así iba la carga entre la capital y los puertos del Caribe.",
+        "quien": "arrieros que guían la recua a pie",
+        "con_que": "mulas cargadas en fila, a lomo",
+        "se_mueve": "la recua y los arrieros avanzan camino abajo",
+        "sostiene": [
+          {
+            "que": "la nueva capital que busca caminos a los puertos",
+            "hecho": "hist-h04"
+          },
+          {
+            "que": "recuas de mulas con arrieros que llevan carga hacia los puertos del Caribe",
+            "hecho": "visual-caminos-h01"
+          },
+          {
+            "que": "la carga a lomo de bestia",
+            "hecho": "visual-caminos-h02"
+          },
+          {
+            "que": "el trazo del camino, los pinos y la cantidad de mulas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un camino cualquiera: no es el trazo de ningún camino real ni sale de una puerta de la ciudad; ilustra cómo viajaba la carga."
+      },
+      "aviso": "Esquema"
+    },
+    "kmcero": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "kmcero",
+      "lugares": {
+        "palacio": {
+          "lon": -90.5130674,
+          "lat": 14.642919,
+          "nombre": "Palacio Nacional de la Cultura",
+          "hecho": "red-h06",
+          "precision": "aproximada: el edificio; el km 0 está en su ingreso principal"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "autopista",
+            "primaria",
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "kmcero",
+          "tipo": "palaciokmcero",
+          "lugar": [
+            -90.513002,
+            14.64282
+          ],
+          "rumbo": 261,
+          "tamano": 1,
+          "plaza_m": 70,
+          "plaza_ancho_m": 116,
+          "plaza_desvio_m": -24,
+          "personas": 24,
+          "gente_tamano": 2,
+          "placa_km0": true,
+          "estrella": false,
+          "salidas_desde": 5.0,
+          "salidas_dur": 3.5,
+          "salidas_largo_m": 700,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 2
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un día cualquiera de hoy en el centro de la capital: gente que cruza la plaza frente a la entrada del Palacio Nacional, donde está la placa del kilómetro cero; de ahí salen las calles de la ciudad.",
+        "quien": "peatones que cruzan la plaza",
+        "con_que": "el Palacio Nacional, la plaza central, la placa del km 0 en el ingreso, las calles y los edificios de la ciudad",
+        "se_mueve": "la gente cruza la plaza y va y viene de la entrada; la placa destella y las calles se encienden desde ella hacia fuera, en círculo; la cámara sube hasta ver la ciudad",
+        "sostiene": [
+          {
+            "que": "el kilómetro cero en la entrada del Palacio Nacional",
+            "hecho": "red-h06"
+          },
+          {
+            "que": "la placa del km 0 en la entrada, frente a la plaza, sin texto",
+            "hecho": "visual-kmcero-h01"
+          },
+          {
+            "que": "la fachada y la entrada frente a la plaza central",
+            "hecho": "visual-kmcero-h03"
+          },
+          {
+            "que": "el volumen del Palacio, simétrico, de unos 127 por 70 m",
+            "hecho": "visual-kmcero-h04"
+          },
+          {
+            "que": "los muros verdes",
+            "hecho": "visual-kmcero-h06"
+          },
+          {
+            "que": "escena de hoy",
+            "hecho": "visual-kmcero-h07"
+          },
+          {
+            "que": "el Palacio rodeado de la ciudad y la gente genérica en la plaza",
+            "hecho": "visual-kmcero-h08"
+          },
+          {
+            "que": "las calles que se encienden desde la placa, en círculo, sin ruta ni lado cardinal",
+            "generico": true
+          },
+          {
+            "que": "el lado hacia el que mira la fachada y la forma de la plaza (del plano de OSM)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "acceso": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "carriles": 4,
+      "tamano_m": 1600,
+      "horizonte": "ciudad",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "trafico",
+      "piezas": [
+        {
+          "id": "autopista",
+          "tipo": "carretera",
+          "camino": "eje",
+          "carriles": 4,
+          "bordillo": true,
+          "flechas": true
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "carril-1",
+            "carril-2"
+          ],
+          "tipos": {
+            "carro": 0.55,
+            "moto": 0.2,
+            "bus": 0.1,
+            "furgon": 0.15
+          },
+          "densidad": 58,
+          "vel_kmh": 8,
+          "luces": true,
+          "semilla": 3,
+          "tamano": 1.4
+        },
+        {
+          "id": "contrario",
+          "tipo": "flujo",
+          "carriles": [
+            "carril-3",
+            "carril-4"
+          ],
+          "tipos": {
+            "carro": 0.6,
+            "moto": 0.15,
+            "bus": 0.1,
+            "furgon": 0.15
+          },
+          "densidad": 40,
+          "vel_kmh": 45,
+          "luces": true,
+          "semilla": 9,
+          "tamano": 1.4
+        },
+        {
+          "id": "pesado-1",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "orilla-1",
+          "rumbo": 0,
+          "tamano": 1.0
+        },
+        {
+          "id": "pesado-2",
+          "tipo": "actor",
+          "objeto": "camion",
+          "lugar": "orilla-2",
+          "rumbo": 0,
+          "tamano": 1.0,
+          "variante": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.8,
+          "radio_m": 900,
+          "semilla": 5
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un acceso a la capital en hora pico de la tarde: carros y motos en una cola que casi no avanza; los camiones pesados esperan a la orilla a que termine la restricción.",
+        "quien": "nadie",
+        "con_que": "carros, motos, buses y camiones pesados en una autopista",
+        "se_mueve": "el tráfico entra, frena y forma la cola hacia atrás; los camiones quedan quietos a la orilla",
+        "sostiene": [
+          {
+            "que": "cientos de miles de vehículos al día en un acceso a la capital",
+            "hecho": "cons-h15"
+          },
+          {
+            "que": "las horas y el dinero que se pierden en el tráfico",
+            "hecho": "cons-h13"
+          },
+          {
+            "que": "el transporte pesado con horario restringido de mañana y de tarde",
+            "hecho": "cons-h20"
+          },
+          {
+            "que": "la cola casi detenida con motos entre los carros",
+            "hecho": "visual-acceso-h03"
+          },
+          {
+            "que": "camiones pesados a la orilla esperando que termine la restricción",
+            "hecho": "visual-acceso-h01"
+          },
+          {
+            "que": "camión de carga pesado genérico",
+            "generico": true
+          },
+          {
+            "que": "los carriles, la proporción de vehículos y el largo de la cola",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de un acceso cualquiera: no es la CA-1 Oriente ni la CA-9 Sur; la cola ilustra y los números van en la capa con su cifra."
+      },
+      "aviso": "Esquema",
+      "lugares": {
+        "orilla-1": {
+          "x": -40,
+          "y": -13,
+          "nombre": "Orilla"
+        },
+        "orilla-2": {
+          "x": -15,
+          "y": -13,
+          "nombre": "Orilla"
+        },
+        "cola": {
+          "x": -70,
+          "y": -3,
+          "nombre": "Cola"
+        }
+      }
+    }
+  },
+  "pie": "Relieve: Mapzen · Frontera: Natural Earth · Carreteras y lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g1",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, la carretera de México a El Salvador pasa por la capital. La CA-9 sube del Pacífico, en Iztapa, cruza la capital y sigue hasta el Atlántico, en Puerto Barrios. Su tramo al Atlántico se abrió en 1959. Por definición, las rutas CA comunican la Ciudad de Guatemala con fronteras y puertos. Pero no todas: la CA-2 corre junto a la costa del Pacífico, de México a El Salvador. ¿Y por qué la capital? En 1773, los terremotos de Santa Marta dejaron en ruinas la vieja capital del Reino. Se buscó sitio entre tres llanos, y en 1776 el cabildo se reunió en el Valle de la Ermita. Desde ahí se buscó salida a los puertos del Caribe. Mientras tanto, la carga iba a lomo de mula. Hoy el kilómetro cero está en la entrada del Palacio Nacional, y de ahí parten los caminos a los cuatro puntos cardinales. Y esa ciudad pesa: el departamento de Guatemala aporta el 43.6 % del PIB del país. Por uno solo de sus accesos pasan 308,214 vehículos al día. En el tráfico de la capital se pierden 1,300 horas al año, y la congestión cuesta más de 25 mil millones de quetzales. El camión pesado espera a la orilla: entre semana, de mañana y de tarde, la ciudad le está cerrada. Las fronteras y los puertos se unen en un solo punto, y ese punto ya no da abasto.",
+  "palabra_clave": "carreteras de Guatemala",
+  "no_afirmar": [
+    "La longitud de la CA-1 (343 km en disputa; tampoco se suman 342 + 165 en voz).",
+    "La longitud de la CA-9 (296 vs 300 km): si se dice, se atribuye; en este guion no se dice.",
+    "Los 182 km del Anillo Regional C-50 (en disputa).",
+    "El número y la fecha de la Ley de Vialidad de Ubico (decreto 1474 no confirmado; los dos quetzales en disputa).",
+    "Que la CA-9 compitió con el ferrocarril de la IRCA.",
+    "Cuántos camiones entran a diario (no hay dato).",
+    "Que las cuatro clases de red suman el total de 19,284 km (suman 14,680).",
+    "Que la CA-2 no entra a la capital: se dibuja desde el set OSM, la voz no lo afirma.",
+    "Que TODAS las carreteras pasan por la capital: la voz dice «a fronteras y puertos» y el matiz de la CA-2.",
+    "El trazado de los caminos coloniales a los puertos: no se dibujan en el mapa (el arco de `mudar` no es un camino).",
+    "Que el traslado de la capital es la única causa de la red radial: la voz lo cuenta como raíz histórica, sin «por eso».",
+    "La ubicación exacta del km 0 dentro del ingreso y el lado de la fachada del Palacio (puesta en escena hasta la referencia visual).",
+    "Que el esquema del acceso es la CA-1 Oriente o la CA-9 Sur, o que los camiones esperan en un lugar concreto.",
+    "Las horas exactas de la restricción en pantalla (5:00–9:00 y 16:30–21:00) sin una cifra verificada en base/datos.json.",
+    "El parque vehicular de 3 millones, los 44 municipios y los 5 millones del área metropolitana (en disputa).",
+    "El trazado de los caminos coloniales y que la recua salga de una puerta de la ciudad (sin garita, tranca ni guardas: visual-caminos-h04 no_confirmado).",
+    "Que la ciudad colonial dibujada sea Santiago de los Caballeros.",
+    "Que el acceso esquemático tenga cuatro carriles o la proporción de vehículos dibujada."
+  ],
+  "caption": {
+    "tiktok": "Carreteras de Guatemala: la CA-1 va de México a El Salvador y la CA-9 del Pacífico al Atlántico, y las dos pasan por la capital. El kilómetro cero está en la entrada del Palacio Nacional. Desde 1776 la capital está en el Valle de la Ermita. Hoy el departamento aporta el 43.6 % del PIB y el tráfico cuesta más de Q25 mil millones al año.\n\nFuentes: CIV, Prensa Libre, Banguat, BID vía Fundesa.\n\n#Guatemala #Carreteras #CiudadDeGuatemala #Tráfico",
+    "instagram": "¿Por qué las carreteras de Guatemala pasan por la capital?\n\nLas rutas CA comunican la Ciudad de Guatemala con fronteras y puertos: la CA-1 va de La Mesilla a San Cristóbal y la CA-9, de Iztapa a Puerto Barrios; su tramo al Atlántico se abrió en 1959. La raíz es vieja: tras los terremotos de 1773, en 1776 el cabildo se reunió en el Valle de la Ermita, y de ahí se buscaron caminos a los puertos.\n\nHoy el kilómetro cero está en la entrada del Palacio Nacional. El departamento aporta el 43.6 % del PIB, por la CA-1 Oriente pasan 308,214 vehículos al día y en el tráfico se pierden 1,300 horas al año.\n\nFuentes: CIV, Prensa Libre, Banguat, BID vía Fundesa.\n\n#Guatemala #Carreteras #CiudadDeGuatemala #Tráfico",
+    "facebook": "La carretera de México a El Salvador y la del Pacífico al Atlántico se cruzan en el mismo lugar: la Ciudad de Guatemala.\n\nPor definición, las rutas CA comunican la capital con fronteras y puertos, y el kilómetro cero está en la entrada del Palacio Nacional. La raíz viene de 1773: los terremotos de Santa Marta arruinaron la vieja capital y en 1776 el cabildo se reunió en el Valle de la Ermita, desde donde se buscaron caminos a los puertos.\n\nEl resultado hoy: el departamento de Guatemala aporta el 43.6 % del PIB, por la CA-1 Oriente pasan 308,214 vehículos al día, y la congestión cuesta más de Q25 mil millones al año. El transporte pesado tiene horario restringido de mañana y de tarde.\n\nFuentes: CIV, Prensa Libre, Banguat, BID vía Fundesa.",
+    "shorts": "Por qué las carreteras de Guatemala pasan por la capital\n\nLa CA-1 y la CA-9 se cruzan en la Ciudad de Guatemala; el kilómetro cero está en el Palacio Nacional. El departamento aporta el 43.6 % del PIB y el tráfico cuesta más de Q25 mil millones al año.\n\n#Shorts #Guatemala #Carreteras"
+  },
+  "ajustes": [
+    {
+      "escena": 12,
+      "por": "el usuario eligió el cierre c2"
+    },
+    {
+      "escena": 9,
+      "por": "el usuario aprobó quitar el cuadro negro (3C10): fundido directo kmcero → acceso (C3D19: el acceso pasa de atardecer a día para fundir sin negro)"
+    },
+    {
+      "fecha": "2026-11-24",
+      "escena": 2,
+      "elemento": "marcas:0",
+      "antes": {
+        "hasta_dice": "cruza la capital"
+      },
+      "cambios": {
+        "hasta_dice": "cruza"
+      },
+      "quita": [],
+      "por": "M3D4 marca Iztapa 79 %"
+    },
+    {
+      "fecha": "2026-11-24",
+      "escena": 12,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": [
+          -90.2,
+          14.8
+        ]
+      },
+      "cambios": {
+        "mira": [
+          -90.5,
+          14.7
+        ]
+      },
+      "quita": [],
+      "por": "M3D6 confluir del cierre 56 % en cámara"
+    }
+  ],
+  "id": "video3d-carreteras-capital",
+  "slug": "carreteras-capital",
+  "tema": "¿Por qué todas las carreteras pasan por la capital?",
+  "fecha": "2026-11-24",
+  "paleta": "atitlan",
+  "musica": "atitlan-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 98.2,
+  "creditos_voz": 1434
+}

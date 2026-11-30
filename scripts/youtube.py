@@ -37,7 +37,10 @@ Subcomandos:
   voz TRABAJO [--falsa]                         arma nuevas/ (guion y locucion de las piezas nuevas) e imprime los nodos
   tiempos TRABAJO                               los tiempos de las piezas nuevas (nuevas/escenas.json; V16)
   armar TRABAJO                                 el TRABAJO unido: escenas.json, audio recortado, recursos; plano.borrador.json
-  digesto TRABAJO --para realizador --capitulo N  el insumo del youtube-realizador (oraciones, fuentes, fotos, borrador)
+  digesto TRABAJO --para realizador --capitulo N  el insumo del youtube-realizador (oraciones, fuentes, fotos, borrador
+                                                y, por hecho, los recortes y documentos listos para elegir: m176)
+  retratos TRABAJO                              quién del elenco tiene retrato neutral con pie que lo nombra (H21) →
+                                                retratos.json; `preparar` ya lo lista (m173)
   plano TRABAJO [--check] [--hoja] [--borrador]  une plano_<N>.json en plano.json; YT13–YT19; plano.md para revisarlo
   grabar TRABAJO [--fps 30]                     los tableros (escenas explica y tarjeta, limpias) → clips_tablero/, y las mesas
                                                 con maqueta 3D → clips_maqueta_16x9/ (MESA_RENDER=0: dobles sin render)
@@ -47,7 +50,8 @@ Subcomandos:
   render TRABAJO [--capitulo N]                 render por capítulo (--workers 1) → segs_16x9/video_solo.mp4
   montar TRABAJO                                video de HyperFrames + pista de audio → salida/video.mp4 (YT9)
   miniatura TRABAJO --texto "…" [--foto ID] [--cifra "…"]   miniatura 1280×720 (YT10)
-  entregar TRABAJO [--salida DIR]               series/<fecha>-<slug>/youtube/ (video, miniatura, caption con capítulos…)
+  entregar TRABAJO [--salida DIR]               series/<fecha>-<slug>/youtube/ (video, miniatura, caption con capítulos…;
+                                                fuentes.md con una línea «Geodatos: …» por maqueta 3D, m191)
   --revisar SERIE                               lo que preparar comprueba, sin escribir
 
 Gates:
@@ -431,7 +435,34 @@ def cmd_preparar(a):
     print("")
     print("partes %d · escenas %d · %.1f min tal cual · hechos repetidos %d · personas presentadas de nuevo %d · glosas repetidas %d"
           % (len(partes), len(idx), R["duracion_s"] / 60, len(R["hechos"]), len(R["presentaciones"]), len(R["glosas"])))
+    print("")
+    print("\n".join(lineas_retratos(trabajo)))   # m173: el paso de retratos, antes del plano
     print(rel(trabajo))
+    return 0
+
+
+def lineas_retratos(trabajo):
+    """m173: el paso de retratos del largo. Por cada persona del elenco, si tiene un retrato neutral con pie que la nombre
+    (H21); lo deja en TRABAJO/retratos.json y lo lista. La búsqueda la hace el agente (historia.py foto --retrato-de …
+    --retrato-evidencia «pie»), antes del paso Plano; `youtube.py retratos TRABAJO` lo vuelve a medir."""
+    import youtube_hf as YH
+    Y = estado_y(trabajo)
+    R = YH.retratos_elenco(Y)
+    escribir(os.path.join(trabajo, "retratos.json"), {"personas": R})
+    faltan = [r for r in R if r["estado"] != "ok"]
+    L = ["Retratos (H21, m173): %d de %d personas con retrato neutral y pie que las nombra%s" % (len(R) - len(faltan), len(R), "" if faltan else ".")]
+    nota = {"sin_retrato": "sin retrato", "solo_proceso": "solo fotos de un proceso (audiencia, captura)", "sin_evidencia": "retrato sin pie que la nombre"}
+    for r in faltan:
+        L.append("  BUSCAR %s · %s%s" % (r["nombre"], nota[r["estado"]], " (%s)" % r["foto"] if r.get("foto") else ""))
+    if faltan:
+        L.append("  → historia.py foto <trabajo de la parte> --id <prefijo>-fNN --retrato-de \"Nombre\" --retrato-evidencia \"<pie que la nombra>\"; "
+                 "sin ninguno con pie, la ficha va de texto")
+    return L
+
+
+def cmd_retratos(a):
+    trabajo = os.path.abspath(a.trabajo)
+    print("\n".join(lineas_retratos(trabajo)))
     return 0
 
 
@@ -533,7 +564,7 @@ def cola_de(S):
 def voz_nueva(texto):
     """(pantalla, voz en palabras, segmentos) de un texto nuevo, como video.py guion (cifras en palabras)."""
     NE.AVISOS.clear()
-    segs = NE.segmentos(VD.sin_pausas(texto))
+    segs = NE.letras_sueltas(NE.segmentos(VD.sin_pausas(texto)))   # m310: «la t» → «la te» en la voz, como video.py
     VD.mayuscula_inicial(segs)
     avisos = list(NE.AVISOS)
     NE.AVISOS.clear()
@@ -1484,6 +1515,19 @@ def elenco_serie(Y):
             out.append({"nombre": p["nombre"], "corto": corto, "cargo": (p.get("cargo") or p.get("presentacion") or "").strip()[:60],
                         "claves": sorted(set(HI.claves_personaje(p)), key=len, reverse=True),
                         "foto": r[0] if r else None, "foco": r[1] if r else None})
+    # si se tiene la foto, se agrega (decisión del usuario, 2026-11-17, caso Rosenberg): una persona con retrato bajado
+    # (`retrato_de`, sin `proceso`) que no está entre los personajes también entra al elenco, para que su ficha lleve su
+    # cara y no solo el nombre (Luis Mendizábal y Mario David García salían sin foto)
+    for fid, rec in sorted(fotos.items()):
+        nom = (rec.get("retrato_de") or "").strip()
+        if not nom or rec.get("proceso") or VD._plano(nom) in vistos:
+            continue
+        vistos.add(VD._plano(nom))
+        pal = nom.split()
+        fs = rec.get("focos") or []
+        out.append({"nombre": nom, "corto": " ".join(pal[1:]) if len(pal) >= 3 else pal[-1], "cargo": "",
+                    "claves": sorted({VD._plano(nom), VD._plano(pal[-1])} if len(pal) > 1 else {VD._plano(nom)}, key=len, reverse=True),
+                    "foto": rec.get("archivo"), "foco": fs[0] if len(fs) == 1 else None})
     return out
 
 
@@ -1584,6 +1628,14 @@ SEGMENTO_MIN_S = 2.2        # un segmento de imagen más corto que esto se une a
 CLAUSULA_MIN_S = 1.5       # una coma parte una oración larga si deja ≥ esto a cada lado
 CLAUSULA = {"para", "pero", "porque", "que", "cuando", "donde", "mientras", "aunque", "sin", "desde", "hasta", "como",
             "y", "pues", "tras", "antes", "despues", "luego", "entonces"}
+# m167: sin coma ni cláusula, la imagen no cambia tras una palabra que pide la siguiente («desde 1995 Bancafé le | pedía
+# préstamos»): ni tras un artículo, un pronombre átono, una preposición o una contracción, ni dentro de un nombre o una cifra
+TRAS_NO_PARTIR = {"el", "la", "los", "las", "lo", "un", "una", "unos", "unas", "le", "les", "se", "me", "te", "nos", "os",
+                  "de", "del", "al", "a", "en", "con", "por", "para", "sin", "sobre", "entre", "su", "sus", "mi", "mis", "tu", "tus",
+                  "este", "esta", "estos", "estas", "ese", "esa", "esos", "esas", "aquel", "aquella", "que", "y", "o", "e", "u", "ni",
+                  "no", "muy", "mas", "cada", "otro", "otra", "otros", "otras", "todo", "toda", "todos", "todas", "cuyo", "cuya"}
+# y se prefiere que el tramo nuevo empiece con una palabra con contenido (un sustantivo o un verbo), no con otra de estas
+NO_ABRE = TRAS_NO_PARTIR - {"de", "del", "al", "a", "en", "con", "por", "para", "sin", "sobre", "entre", "que", "y", "ni", "no"}
 RE_FIN_ORACION = re.compile(r"[.?!…:;»\"]$")
 RE_ANIO = re.compile(r"^\D*(1[89]|20)\d\d\D*$")
 FOTO_ID = re.compile(r"(?:^|/)([a-z]{2,6}-f\d{2})\.(?:jpe?g|png|webp)$")
@@ -1614,11 +1666,17 @@ def segmentos(S, cambio=None, minimo=SEGMENTO_MIN_S):
             return [i0]
         fin = t_de(i1) if i1 < len(P) else dur
         cabe = lambda j, m: t_de(j) - t0 >= m and fin - t_de(j) >= m   # noqa: E731
+        def suelta(j):   # m167: P[j-1] no pide a P[j] (artículo, átono, preposición) y no parte un nombre ni una cifra
+            return VD._plano(P[j - 1]["text"]) not in TRAS_NO_PARTIR and not (es_nombre(P[j - 1]) and es_nombre(P[j])) \
+                and not (P[j - 1].get("num") and P[j].get("num"))
         comas = [j for j in range(i0 + 1, i1) if P[j - 1]["text"].strip().endswith(",") and cabe(j, CLAUSULA_MIN_S)]
         if not comas:   # sin coma útil: el inicio de una cláusula («para tapar…», «pero no…», «desde 1995…»)
-            comas = [j for j in range(i0 + 1, i1) if VD._plano(P[j]["text"]) in CLAUSULA and cabe(j, minimo)]
-        if not comas:   # último recurso: la palabra más cercana a la mitad (un tramo nunca pasa del objetivo)
-            comas = [j for j in range(i0 + 1, i1) if cabe(j, CLAUSULA_MIN_S)]
+            comas = [j for j in range(i0 + 1, i1) if VD._plano(P[j]["text"]) in CLAUSULA and cabe(j, minimo) and suelta(j)]
+        if not comas:   # último recurso: la palabra más cercana a la mitad (un tramo nunca pasa del objetivo), pero
+            # nunca tras un artículo o un átono, y mejor antes de un sustantivo o un verbo (m167)
+            todas = [j for j in range(i0 + 1, i1) if cabe(j, CLAUSULA_MIN_S)]
+            sueltas = [j for j in todas if suelta(j)]
+            comas = [j for j in sueltas if VD._plano(P[j]["text"]) not in NO_ABRE] or sueltas or todas
         if not comas:
             return [i0]
         mid = (t0 + t1) / 2
@@ -2046,6 +2104,9 @@ def pista_final(voz, fondo, efectos, D, segs):
     → (ruta, medición, número de efectos)."""
     gv = VD.VOZ_LUFS - VD.medir(voz)["input_i"]
     cat = {x["id"]: x for x in leer(os.path.join(VD.SFX_DIR, "catalogo.json"))["efectos"]}
+    # «_silencio» (la mesa con oficio, 2026-11-18): la música calla 0.6 s antes de una revelación (el golpe `silencio` del plano)
+    silencios = sorted(t for t, i in efectos if i == "_silencio" and 0 <= t < D - 1.0)
+    calla = "".join(",volume=0:enable='between(t,%.3f,%.3f)'" % (t, t + 0.6) for t in silencios)
     efectos = sorted((t, i) for t, i in efectos if i in cat and 0 <= t < D - 0.2)
     tasas = [1.0, 0.94, 1.06]   # tres tomas del mismo efecto: el mismo papel en cada entrada delata la plantilla
     fx = os.path.join(segs, "efectos.wav")
@@ -2069,8 +2130,8 @@ def pista_final(voz, fondo, efectos, D, segs):
     else:
         VD.ff("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "%.3f" % D, fx)
     fc = ("[0:a]volume=%.2fdB,asplit=2[v][k];"
-          "[1:a]aformat=channel_layouts=stereo,volume=%s,afade=t=in:st=0:d=1,afade=t=out:st=%.2f:d=4[m0];"
-          "[m0][k]sidechaincompress=%s[m];[v][m][2:a]amix=inputs=3:duration=first:normalize=0[a]" % (gv, VD.MUSICA_VOLUMEN, D - 4, VD.DUCK))
+          "[1:a]aformat=channel_layouts=stereo,volume=%s,afade=t=in:st=0:d=1,afade=t=out:st=%.2f:d=4%s[m0];"
+          "[m0][k]sidechaincompress=%s[m];[v][m][2:a]amix=inputs=3:duration=first:normalize=0[a]" % (gv, VD.MUSICA_VOLUMEN, D - 4, calla, VD.DUCK))
     mezcla = os.path.join(segs, "mezcla.wav")
     VD.ff("-i", voz, "-i", fondo, "-i", fx, "-filter_complex", fc, "-map", "[a]", "-ar", "48000", mezcla)
     m1 = VD.medir(mezcla)
@@ -2350,6 +2411,21 @@ def fuentes_del_video(Y, caps, escenas, por_id):
     return "\n".join(md).rstrip() + "\n", texto
 
 
+def geodatos_plano(trabajo):
+    """m191: `mesa.credito_maqueta` de cada maqueta del plano (sin repetir): la atribución de los geodatos (relieve,
+    OpenStreetMap, GEM…) que solo salía en pantalla. [] si el plano no trae maquetas o no se puede leer."""
+    fp = os.path.join(trabajo, "plano.json")
+    if not os.path.exists(fp):
+        return []
+    import youtube_hf as YH
+    try:
+        mesas, _ = YH.resolver(YH.contexto(trabajo), leer(fp))
+    except YH.DATOS_ILEGIBLES as ex:
+        print("AVISO m191 no se pudieron leer las maquetas del plano (%s): fuentes.md sale sin la línea «Geodatos»" % ex)
+        return []
+    return list(dict.fromkeys(c for c in (YH.credito_maqueta(M["maqueta"]) for M in mesas if M.get("clase") == "maqueta" and M.get("maqueta")) if c))
+
+
 def revisar_capitulos(caps, total, minimo=3):
     f = []
     if len(caps) < minimo:
@@ -2417,6 +2493,9 @@ def cmd_entregar(a):
     f_md, f_com = fuentes_del_video(Y, caps, Es, por_id_e)
     if f_md.count("\n- ") < 3:   # sin hechos por escena (una maqueta): las fuentes de cada parte, como antes
         f_md, f_com = fuentes_unidas(Y, caps), None
+    geo = geodatos_plano(trabajo)   # m191: la atribución de los geodatos de cada maqueta 3D, también en fuentes.md
+    if geo:
+        f_md = f_md.rstrip() + "\n\n" + "\n".join("Geodatos: %s" % x for x in geo) + "\n"
     open(os.path.join(dest, "fuentes.md"), "w", encoding="utf-8").write(f_md)
     if f_com:
         open(os.path.join(dest, "comentario.txt"), "w", encoding="utf-8").write(f_com)
@@ -2448,9 +2527,39 @@ def cmd_entregar(a):
     return 0
 
 
+def planos_nuevos(trabajo):
+    """m448: los plano_<N>.json más nuevos que plano.json (editados después de unirlos): sin repetir `plano --check`,
+    `producir` reanudaría en «proyecto» con el plano.json viejo."""
+    import youtube_hf as YH
+    fp = os.path.join(trabajo, "plano.json")
+    if not os.path.exists(fp):
+        return []
+    t0 = os.path.getmtime(fp)
+    return [p for p in YH.planos_capitulo(trabajo) if os.path.getmtime(p) > t0]
+
+
+def replanear(args):
+    """m448: antes de `producir`, si algún plano_<N>.json cambió después de plano.json, repite `plano --check --hoja`
+    (que los vuelve a unir); con el plano.json nuevo, producir rehace desde el paso «plano». → código (0 sigue)."""
+    pos = [x for x in args if not x.startswith("-")]
+    if not pos or "--borrador" in args or not os.path.exists(os.path.join(pos[0], "youtube.json")):
+        return 0
+    nuevos = planos_nuevos(os.path.abspath(pos[0]))
+    if not nuevos:
+        return 0
+    print("producir: %s más nuevo que plano.json → plano --check" % ", ".join(os.path.basename(p) for p in nuevos))
+    rc = subprocess.run([sys.executable, os.path.abspath(__file__), "plano", pos[0], "--check", "--hoja"], cwd=RAIZ).returncode
+    if rc:
+        print("producir: el plano unido no pasa YT13–YT26; arregla plano_<N>.json y repite")
+    return rc
+
+
 # ---------- main ----------
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "producir":   # la cadena de producción común y reanudable (scripts/producir.py)
+        rc = replanear(sys.argv[2:])
+        if rc:
+            return rc
         return subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "producir.py")] + sys.argv[2:], cwd=RAIZ).returncode
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     sub = ap.add_subparsers(dest="cmd")
@@ -2471,6 +2580,7 @@ def main():
         q.add_argument("trabajo")
         q.add_argument("--cambios", required=True)
     sub.add_parser("resumen").add_argument("trabajo")
+    sub.add_parser("retratos", help="m173: quién del elenco tiene retrato neutral con pie que lo nombra (H21) → retratos.json").add_argument("trabajo")
     q = sub.add_parser("voz")
     q.add_argument("trabajo")
     q.add_argument("--falsa", action="store_true")
@@ -2529,7 +2639,7 @@ def main():
     return {"preparar": cmd_preparar, "digesto": cmd_digesto, "montaje": cmd_montaje, "probar": cmd_probar,
             "aplicar": cmd_aplicar, "resumen": cmd_resumen, "voz": cmd_voz, "tiempos": cmd_tiempos, "armar": cmd_armar,
             "grabar": cmd_grabar, "audio": cmd_audio, "montar": cmd_montar, "miniatura": cmd_miniatura, "teaser": cmd_teaser,
-            "entregar": cmd_entregar}[a.cmd](a)
+            "entregar": cmd_entregar, "retratos": cmd_retratos}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -19,7 +19,7 @@ help:
 	@echo "make tabla URL=<xlsx|html|csv> [OUT=ruta]                descarga y convierte a CSV (sesiones/_descargas/)"
 	@echo "make pdf URL=<pdf> [OUT=ruta.pdf]                         descarga y extrae texto (pdftotext -layout)"
 	@echo "make test [RAPIDO=1]                                     pruebas: validate, catalogo, fixture, fixture dato, negativos, contar_x, sintaxis de los workflows"
-	@echo "make doctor                                              comprueba node/playwright/python/fuentes/agentes"
+	@echo "make doctor [VOZ=1]                                      comprueba node/playwright/python/fuentes/agentes (VOZ=1: sin whisper es ERROR)"
 	@echo "make costo [RUN=wf_xxx]                                  tokens, herramientas y tiempo por agente de una corrida (default: la última)"
 	@echo "make contacto DIR=<carpeta con tuit_N.png>               hoja de contacto contacto.png"
 	@echo "make digesto SESION=sesiones/<slug> [PARA=guionista]     resumen compacto de la sesión para agentes"
@@ -106,8 +106,8 @@ podar-intermedios:
 test:
 	RAPIDO=$(RAPIDO) bash scripts/test.sh
 
-doctor:
-	bash scripts/doctor.sh
+doctor:   # VOZ=1: antes de una corrida con voz real, sin whisper la escucha V11 es ERROR (m313)
+	bash scripts/doctor.sh $(if $(VOZ),--voz,)
 
 costo:
 	python3 scripts/costo.py $(if $(RUN),--run $(RUN),--ultimo)
@@ -179,7 +179,17 @@ video-fixture:
 	python3 scripts/video.py entregar $(VF)/trabajo --salida $(VF)/salida
 
 whisper:   # V11: whisper.cpp local; el binario viene de Homebrew (brew install whisper-cpp), el modelo se baja aquí
-	python3 scripts/video.py whisper
+	@# m309: la descarga (~488 MB) a veces se corta (ContentTooShortError): hasta 3 intentos y luego se comprueba el tamaño
+	@ok=0; for i in 1 2 3; do \
+	  if python3 scripts/video.py whisper; then ok=1; break; fi; \
+	  echo "make whisper: el intento $$i falló; reintento en 5 s"; sleep 5; \
+	done; [ $$ok = 1 ] || { echo "ERROR: no se pudo bajar el modelo de whisper tras 3 intentos"; exit 1; }
+	@m="$${HILOS_WHISPER:-sesiones/_descargas/whisper/ggml-small.bin}"; \
+	b=$$(stat -f%z "$$m" 2>/dev/null || stat -c%s "$$m" 2>/dev/null || echo 0); \
+	if [ -z "$$HILOS_WHISPER" ] && [ "$$b" != 487601967 ]; then \
+	  echo "ERROR: $$m pesa $$b bytes (va 487601967): descarga cortada; bórralo y corre make whisper otra vez"; exit 1; \
+	fi; echo "modelo de whisper: $$m ($$b bytes) · OK"
+	@command -v whisper-cli >/dev/null || echo "AVISO: falta whisper-cli (brew install whisper-cpp): sin él la escucha V11 se salta"
 
 iconos:   # K3: biblioteca fija de iconos (Lucide, tag fijado en scripts/iconos.py); importar solo si falta el catálogo
 	@test -s design/iconos/catalogo.json || python3 scripts/iconos.py --importar

@@ -1,0 +1,51 @@
+{
+ "id": "miniexpedientes",
+ "clase": "miniatura",
+ "descripcion": "Carpetas de expediente 3D (kraft, papeles, pestaña) que caen una sobre otra hasta su número cuando la voz dice la cifra; al lado, un contador sube con cada carpeta hasta la cantidad exacta, con su rótulo.",
+ "cuando": "La voz da un volumen de papeles o de casos (documentos reunidos, denuncias, expedientes, folios) y el tamaño de la pila hace sentir la cifra; la cantidad con respaldo, cada = cuántos por carpeta.",
+ "parametros": {
+  "cantidad": {
+   "tipo": "numero",
+   "requerido": true,
+   "descripcion": "La cifra real (cruda): el contador termina exactamente en ella."
+  },
+  "cada": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "Cuántos van en cada carpeta: carpetas = cantidad / cada, redondeado, entre 1 y 40 (sin cada, una carpeta por unidad)."
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Qué se cuenta, bajo la cifra («documentos», «denuncias»)."
+  },
+  "cantidad_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz que hacen caer la pila y arrancar el contador (si no, al entrar)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "cantidad": 10000,
+   "cada": 1000,
+   "rotulo": "documentos"
+  }
+ },
+ "tamano": [
+  560,
+  480
+ ],
+ "fondo": "ninguno",
+ "sonido": "carpeta",
+ "sonidos": [
+  {
+   "id": "hojas",
+   "en": "cantidad",
+   "si_no": 0.4
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

@@ -1,0 +1,338 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-1",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-1",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Cómo supo Guatemala que Odebrecht había pagado sobornos aquí?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2013–2015",
+   "titulo": "La cifra de Guatemala",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2018",
+   "titulo": "El destape",
+   "escena": 8
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Odebrecht sobornó en Guatemala, pero lo confesó afuera. ¿Cuánto dinero repartió Odebrecht en el país? La respuesta quedó firmada en Estados Unidos, en diciembre de 2016, en un acuerdo de culpabilidad. Ante el Departamento de Justicia, Odebrecht, la constructora brasileña, admitió sobornos por unos US$788 millones en más de cien proyectos de 12 países. En 2016, Sérgio Foguel, encargado de la política anticorrupción de Odebrecht, llamó así a esos sobornos: desvíos de conducta lamentables. Pero entre esos 12 países también estaba Guatemala."
+  },
+  {
+   "acto": 2,
+   "texto": "El acuerdo cuenta que allí Odebrecht pagó a funcionarios para asegurarse obras públicas. Por eso, entre 2013 y 2015, obtuvo aquí beneficios por más de US$34 millones. Pero ese acuerdo guarda un nombre que nunca escribe. En una obra de infraestructura, Odebrecht pagó unos US$11.5 millones a empresas que designó un alto funcionario guatemalteco: el dinero no iba a su nombre. Quién era, el acuerdo no lo dice. En total, el Departamento de Justicia lo escribió: Odebrecht hizo pagos ilícitos por aproximadamente 18 millones de dólares a funcionarios de Guatemala, entre 2013 y 2015. Pagó 18; ganó más de 34."
+  },
+  {
+   "acto": 3,
+   "texto": "Más de un año después de aquel acuerdo, en enero de 2018, el Ministerio Público, la fiscalía de Guatemala, y la Cicig, la comisión de la ONU contra la impunidad, presentaron el caso Odebrecht en la capital. Thelma Aldana, la fiscal general que destapó el caso, anunció que Odebrecht se comprometió a pagarle a Guatemala US$17.9 millones por esos sobornos, casi la cifra confesada en Estados Unidos. A su lado estaba Iván Velásquez, comisionado de la Cicig. Ese 24 de enero, dos exdirectivos de la constructora aceptaron colaborar con la fiscalía guatemalteca como testigos, lo que la ley llama colaboradores eficaces. Ya había un caso, un pago prometido y dos testigos. Pero faltaba otra respuesta: ¿qué compró Odebrecht en Guatemala con esos sobornos?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p1h1",
+   "escena": 7
+  },
+  {
+   "id": "p1h2",
+   "pasa_a": 2
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   8,
+   9,
+   10
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2207,
+ "duracion_s": 149.3,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "paradoja",
+  "visual": "foto",
+  "pantalla": "Odebrecht confesó afuera",
+  "linea": "lo que pagó en Guatemala",
+  "id": "g2",
+  "elegido_por": "usuario",
+  "recomendado": "g2"
+ },
+ "promesa": {
+  "texto": "¿Cuánto dinero repartió Odebrecht en el país?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 7,
+  "revela": 1,
+  "pregunta": "¿Cuánto repartió Odebrecht en Guatemala?"
+ },
+ "bisagra": {
+  "texto": "Pero ese acuerdo guarda un nombre que nunca escribe.",
+  "forma": "secreto",
+  "en": 6,
+  "pago": 6
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Odebrecht sobornó en Guatemala, pero lo confesó afuera.",
+   "voz": "Odebrecht sobornó en Guatemala, pero lo confesó afuera.",
+   "dur": 4.382,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Luiz gonzaga da silva filho · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "¿Cuánto dinero repartió Odebrecht en el país? La respuesta quedó firmada en Estados Unidos, en diciembre de 2016, en un acuerdo de culpabilidad.",
+   "voz": "¿Cuánto dinero repartió Odebrecht en el país? La respuesta quedó firmada en Estados Unidos, en diciembre de dos mil dieciséis, en un acuerdo de culpabilidad.",
+   "dur": 9.857,
+   "hechos": [
+    "odb-h03",
+    "car-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Thcerbedo · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Ante el Departamento de Justicia, Odebrecht, la constructora brasileña, admitió sobornos por unos US$788 millones en más de cien proyectos de 12 países.",
+   "voz": "Ante el Departamento de Justicia, Odebrecht, la constructora brasileña, admitió sobornos por unos setecientos ochenta y ocho millones de dólares en más de cien proyectos de doce países.",
+   "dur": 12.29,
+   "hechos": [
+    "odb-h04",
+    "car-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Luiz gonzaga da silva filho · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "cita",
+   "pantalla": "En 2016, Sérgio Foguel, encargado de la política anticorrupción de Odebrecht, llamó así a esos sobornos: desvíos de conducta lamentables. Pero entre esos 12 países también estaba Guatemala.",
+   "voz": "En dos mil dieciséis, Sérgio Foguel, encargado de la política anticorrupción de Odebrecht, llamó así a esos sobornos: desvíos de conducta lamentables. Pero entre esos doce países también estaba Guatemala.",
+   "dur": 14.407,
+   "hechos": [
+    "odb-h04"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "El acuerdo cuenta que allí Odebrecht pagó a funcionarios para asegurarse obras públicas. Por eso, entre 2013 y 2015, obtuvo aquí beneficios por más de US$34 millones.",
+   "voz": "El acuerdo cuenta que allí Odebrecht pagó a funcionarios para asegurarse obras públicas. Por eso, entre dos mil trece y dos mil quince, obtuvo aquí beneficios por más de treinta y cuatro millones de dólares.",
+   "dur": 13.752,
+   "hechos": [
+    "odb-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Pero ese acuerdo guarda un nombre que nunca escribe. En una obra de infraestructura, Odebrecht pagó unos US$11.5 millones a empresas que designó un alto funcionario guatemalteco: el dinero no iba a su nombre. Quién era, el acuerdo no lo dice.",
+   "voz": "Pero ese acuerdo guarda un nombre que nunca escribe. En una obra de infraestructura, Odebrecht pagó unos once millones quinientos mil dólares a empresas que designó un alto funcionario guatemalteco: el dinero no iba a su nombre. Quién era, el acuerdo no lo dice.",
+   "dur": 18.213,
+   "hechos": [
+    "fis-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Thcerbedo · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "cita",
+   "pantalla": "En total, el Departamento de Justicia lo escribió: Odebrecht hizo pagos ilícitos por aproximadamente 18 millones de dólares a funcionarios de Guatemala, entre 2013 y 2015. Pagó 18; ganó más de 34.",
+   "voz": "En total, el Departamento de Justicia lo escribió: Odebrecht hizo pagos ilícitos por aproximadamente dieciocho millones de dólares a funcionarios de Guatemala, entre dos mil trece y dos mil quince. Pagó dieciocho; ganó más de treinta y cuatro.",
+   "dur": 17.57,
+   "hechos": [
+    "pol-h01",
+    "fis-h01",
+    "jus-h16"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Más de un año después de aquel acuerdo, en enero de 2018, el Ministerio Público, la fiscalía de Guatemala, y la Cicig, la comisión de la ONU contra la impunidad, presentaron el caso Odebrecht en la capital.",
+   "voz": "Más de un año después de aquel acuerdo, en enero de dos mil dieciocho, el Ministerio Público, la fiscalía de Guatemala, y la Cicig, la comisión de la Onu contra la impunidad, presentaron el caso Odebrecht en la capital.",
+   "dur": 14.674,
+   "hechos": [
+    "car-h09",
+    "fis-h03"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Thelma Aldana, la fiscal general que destapó el caso, anunció que Odebrecht se comprometió a pagarle a Guatemala US$17.9 millones por esos sobornos, casi la cifra confesada en Estados Unidos. A su lado estaba Iván Velásquez, comisionado de la Cicig.",
+   "voz": "Thelma Aldana, la fiscal general que destapó el caso, anunció que Odebrecht se comprometió a pagarle a Guatemala diecisiete millones novecientos mil dólares por esos sobornos, casi la cifra confesada en Estados Unidos. A su lado estaba Iván Velásquez, comisionado de la Cicig.",
+   "dur": 18.499,
+   "hechos": [
+    "pol-h04",
+    "odb-h09"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: U.S. Department of State from United… · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    },
+    {
+     "credito": "Foto: U.S. Department of State from United… · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    },
+    {
+     "credito": "Foto: US Embassy Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "Ese 24 de enero, dos exdirectivos de la constructora aceptaron colaborar con la fiscalía guatemalteca como testigos, lo que la ley llama colaboradores eficaces.",
+   "voz": "Ese veinticuatro de enero, dos exdirectivos de la constructora aceptaron colaborar con la fiscalía guatemalteca como testigos, lo que la ley llama colaboradores eficaces.",
+   "dur": 10.567,
+   "hechos": [
+    "odb-h09"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: expansion.mx",
+     "origen": "medio",
+     "licencia": "© expansion.mx (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "cierre",
+   "pantalla": "Ya había un caso, un pago prometido y dos testigos. Pero faltaba otra respuesta: ¿qué compró Odebrecht en Guatemala con esos sobornos? Sígueme: en la segunda parte te cuento qué carretera hacia la frontera está en este caso.",
+   "voz": "Ya había un caso, un pago prometido y dos testigos. Pero faltaba otra respuesta: ¿qué compró Odebrecht en Guatemala con esos sobornos? Sígueme: en la segunda parte te cuento qué carretera hacia la frontera está en este caso.",
+   "dur": 17.509,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que abrió",
+  "resumen": [
+   "Confesó en EE. UU. en 2016",
+   "Unos 18 millones en Guatemala",
+   "El caso estalló en 2018"
+  ],
+  "texto": "Ya había un caso, un pago prometido y dos testigos. Pero faltaba otra respuesta: ¿qué compró Odebrecht en Guatemala con esos sobornos?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿qué compró Odebrecht en Guatemala con esos sobornos?",
+  "invitacion": "Sígueme: en la segunda parte te cuento qué carretera hacia la frontera está en este caso.",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 1 de 7: La confesión de Odebrecht\nOdebrecht admitió en Estados Unidos sobornos en 12 países, y Guatemala estaba en la lista. Cuánto pagó aquí y cómo llegó el caso a la fiscalía en 2018.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 1 de 7: La confesión de Odebrecht\nEn diciembre de 2016, la constructora brasileña firmó en Estados Unidos un acuerdo de culpabilidad. Una línea de ese papel hablaba de Guatemala.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 1 de 7: La confesión de Odebrecht\nOdebrecht confesó en Estados Unidos lo que pagó en Guatemala, sin dar un solo nombre. En enero de 2018, el caso llegó a la fiscalía guatemalteca. Fuentes en el primer comentario.",
+  "shorts": "La confesión de Odebrecht en Guatemala (1/7) #Shorts\nSerie · Parte 1 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

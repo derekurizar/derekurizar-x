@@ -1,0 +1,44 @@
+{
+ "tipo": "contornear",
+ "clase": "evento",
+ "cuando": "modo contorno de resaltar sobre un socavon: pulsa solo la línea del borde del hueco (calle y corte) y el interior queda oscuro",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "socavon"
+   ],
+   "requerido": true,
+   "descripcion": "la pieza socavon cuyo borde se marca. Toma la forma del hueco en ese cuadro (su etapa, su socava_desde o la fase que le escriba un evento socavar): con la caverna cerrada, la vuelta entera en la cara; con el cráter, la U de la cara y la media luna sobre la calle"
+  },
+  "cara": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "marca el borde del hueco en la cara del corte (de la boca al fondo)"
+  },
+  "calle": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "marca el borde del cráter sobre la calle y la acera (solo cuando el cráter ya está abierto); en una toma desde arriba, cara: false deja solo este"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "la línea del borde (trazo en el acento, ≈ 6–9 px, y un halo suave más ancho) entra en 0.3 s, late cada 1.2 s y sale en 0.4 s; el ancho va en píxeles a cualquier distancia; el interior del hueco no cambia",
+ "ejemplo": {
+  "t": 4.6,
+  "dur": 2.4,
+  "tipo": "contornear",
+  "pieza": "socavon"
+ }
+}

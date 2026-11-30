@@ -1,0 +1,85 @@
+{
+ "id": "minibalanza",
+ "clase": "miniatura",
+ "descripcion": "Una balanza de platillos en 3D, de frente: las carpetas de cada lado caen en su platillo cuando la voz lo nombra y el brazo se asienta nivelado (nadie decide) o hacia el lado que pesa más; sello opcional.",
+ "cuando": "La voz pone dos lados frente a frente (fiscalía y defensa, dos versiones, dos cifras) y dice si algo ya inclinó la balanza; nivelada para un caso abierto, inclinada solo si un dato con respaldo pesa más.",
+ "parametros": {
+  "izquierda": {
+   "tipo": "objeto",
+   "requerido": true,
+   "descripcion": "{rotulo: ≤ 18 caracteres («Fiscalía»), peso: 1–4 carpetas que caen en su platillo (2 por defecto)}."
+  },
+  "derecha": {
+   "tipo": "objeto",
+   "requerido": true,
+   "descripcion": "{rotulo: ≤ 18 caracteres («Defensa»), peso: 1–4 carpetas (2 por defecto)}. El número de carpetas no inclina nada: inclina el estado."
+  },
+  "estado": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "nivelada (por defecto: nadie decide) · izquierda · derecha (ese lado pesa más y baja; solo si un dato lo sostiene)."
+  },
+  "sello": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Un sello neutro arriba, ≤ 24 caracteres («El juez aún no decide»), 0.35 s después del estado."
+  },
+  "izquierda_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz nombra el lado izquierdo: su rótulo entra y sus carpetas caen."
+  },
+  "derecha_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz nombra el lado derecho."
+  },
+  "estado_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz dice cómo está el caso: el brazo se asienta (y cae el sello)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "izquierda": {
+    "rotulo": "Fiscalía",
+    "peso": 3
+   },
+   "derecha": {
+    "rotulo": "Defensa",
+    "peso": 2
+   },
+   "estado": "nivelada",
+   "sello": "El juez aún no decide"
+  }
+ },
+ "tamano": [
+  540,
+  500
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "papel",
+   "en": "izquierda",
+   "si_no": 0.6
+  },
+  {
+   "id": "papel",
+   "en": "derecha",
+   "si_no": 1.4
+  },
+  {
+   "id": "sello",
+   "en": "estado",
+   "si_no": 2.5,
+   "si": "sello",
+   "desfase": 0.35
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

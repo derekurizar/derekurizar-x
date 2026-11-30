@@ -1,0 +1,412 @@
+{
+ "id": "2026-11-16-el-caso-rosenberg-parte-5",
+ "tipo": "historia",
+ "slug": "el-caso-rosenberg-parte-5",
+ "tema": "el caso Rosenberg",
+ "fecha": "2026-11-16",
+ "pregunta": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?",
+ "arco": "caso: un muerto que acusa, la crisis que desata, la investigación que da la vuelta a todo y los tribunales que nunca la cerraron del todo",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2010",
+   "titulo": "La acusación",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2018 a hoy",
+   "titulo": "Lo que quedó",
+   "escena": 11
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Rosenberg murió en 2009. En 2025, Guatemala detenía a otro. Hubo condenas, pero el video culpó al presidente Colom. ¿Quién pagó el crimen? El detenido era Marlon Orlando Barrientos, alias el Soldado. La fiscalía sostiene que manejó el carro de los que mataron al abogado Rosenberg. En 2010, un tribunal condenó a 9 hombres por ejecutar el asesinato, con penas de hasta 48 años. En octubre de 2010, la apelación las confirmó. Pero faltaban los primos."
+  },
+  {
+   "acto": 2,
+   "texto": "También en 2010, para la fiscalía, Francisco y Estuardo Valdés Paiz, primos de la exesposa de Rosenberg, pactaron el pago por matar a un supuesto extorsionador: el propio Rosenberg. Pero en 2013, Luis Mario Paz Mejía, uno de los testigos contra los primos, se retractó y dijo: «en una hoja escrita a máquina me pusieron las cosas que yo tenía que decir en contra de ellos». En 2015, la Corte de Constitucionalidad amparó a los primos: vetó un testimonio. En mayo de 2017, el juez Mynor Moto clausuró provisionalmente el proceso, porque los testigos se contradecían. La fiscalía tenía hasta el 14 de agosto para traer pruebas. Vencido el plazo, Moto dictó el cierre definitivo, por falta de pruebas. La fiscalía apeló, pero la Sala Cuarta confirmó el cierre."
+  },
+  {
+   "acto": 3,
+   "texto": "Un año después, Prensa Libre dijo que el gobierno de Colom salió indemne. Ni él ni los demás que culpaba el video figuraron entre los acusados. Estuardo Valdés Paiz murió en 2019, sin condena. Tres años después cayó preso Santos Estrada, escolta de los primos, acusado del crimen; no consta sentencia. En 2026 condenaron a Barrientos, el Soldado: a cuatro años, dijo un noticiero; a más de cuatro, otro. Así fue todo. En 2009, Rosenberg culpó en un video al presidente Colom de la muerte de un cliente y su hija; lo mataron y hubo protestas. En 2010, la CICIG, la comisión de la ONU, afirmó que él mismo, a través de los primos, encargó su muerte. En 2017 llegó el cierre para los primos. Desde 2010, el caso Rosenberg quedó partido en dos. Los hombres que lo ejecutaron cargan una condena; por pagarles, nadie la carga."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p5h1",
+   "escena": 9
+  },
+  {
+   "id": "p5h2",
+   "escena": 11
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12,
+   13,
+   14
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "corrupcion-judicial",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2192,
+ "duracion_s": 148.3,
+ "critica": {
+  "veredicto": "pasa",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 3,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 3
+  }
+ },
+ "gancho": {
+  "familia": "resultado",
+  "visual": "foto",
+  "pantalla": "Rosenberg, 2025",
+  "linea": "Guatemala detenía a otro",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "Hubo condenas, pero el video culpó al presidente Colom. ¿Quién pagó el crimen?",
+  "forma": "contradiccion",
+  "en": 2,
+  "pago": 11,
+  "revela": 3,
+  "pregunta": "¿Respondieron ante un juez los que señaló Rosenberg?"
+ },
+ "bisagra": {
+  "texto": "La fiscalía tenía hasta el 14 de agosto para traer pruebas.",
+  "forma": "reloj",
+  "en": 8,
+  "pago": 9
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Rosenberg murió en 2009. En 2025, Guatemala detenía a otro.",
+   "voz": "Rosenberg murió en dos mil nueve. En dos mil veinticinco, Guatemala detenía a otro.",
+   "dur": 6.313,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Hubo condenas, pero el video culpó al presidente Colom. ¿Quién pagó el crimen?",
+   "voz": "Hubo condenas, pero el video culpó al presidente Colom. ¿Quién pagó el crimen?",
+   "dur": 5.361,
+   "hechos": [
+    "jui-h01"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "El detenido era Marlon Orlando Barrientos, alias el Soldado. La fiscalía sostiene que manejó el carro de los que mataron al abogado Rosenberg.",
+   "voz": "El detenido era Marlon Orlando Barrientos, alias el Soldado. La fiscalía sostiene que manejó el carro de los que mataron al abogado Rosenberg.",
+   "dur": 9.348,
+   "hechos": [
+    "nov-h01",
+    "nov-h04",
+    "nov-h03"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "tarjeta",
+   "pantalla": "En 2010, un tribunal condenó a 9 hombres por ejecutar el asesinato, con penas de hasta 48 años. En octubre de 2010, la apelación las confirmó. Pero faltaban los primos.",
+   "voz": "En dos mil diez, un tribunal condenó a nueve hombres por ejecutar el asesinato, con penas de hasta cuarenta y ocho años. En octubre de dos mil diez, la apelación las confirmó. Pero faltaban los primos.",
+   "dur": 13.979,
+   "hechos": [
+    "inv-h18",
+    "jui-h01",
+    "vid-h15",
+    "inv-h20",
+    "jui-h02"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "También en 2010, para la fiscalía, Francisco y Estuardo Valdés Paiz, primos de la exesposa de Rosenberg, pactaron el pago por matar a un supuesto extorsionador: el propio Rosenberg.",
+   "voz": "También en dos mil diez, para la fiscalía, Francisco y Estuardo Valdés Paiz, primos de la exesposa de Rosenberg, pactaron el pago por matar a un supuesto extorsionador: el propio Rosenberg.",
+   "dur": 12.629,
+   "hechos": [
+    "jui-h03",
+    "inv-h21",
+    "vid-h19"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "cita",
+   "pantalla": "Pero en 2013, Luis Mario Paz Mejía, uno de los testigos contra los primos, se retractó y dijo: «en una hoja escrita a máquina me pusieron las cosas que yo tenía que decir en contra de ellos».",
+   "voz": "Pero en dos mil trece, Luis Mario Paz Mejía, uno de los testigos contra los primos, se retractó y dijo: «en una hoja escrita a máquina me pusieron las cosas que yo tenía que decir en contra de ellos».",
+   "dur": 12.866,
+   "hechos": [
+    "jui-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "golpe",
+   "pantalla": "En 2015, la Corte de Constitucionalidad amparó a los primos: vetó un testimonio.",
+   "voz": "En dos mil quince, la Corte de Constitucionalidad amparó a los primos: vetó un testimonio.",
+   "dur": 6.257,
+   "hechos": [
+    "jui-h08"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "En mayo de 2017, el juez Mynor Moto clausuró provisionalmente el proceso, porque los testigos se contradecían. La fiscalía tenía hasta el 14 de agosto para traer pruebas.",
+   "voz": "En mayo de dos mil diecisiete, el juez Mynor Moto clausuró provisionalmente el proceso, porque los testigos se contradecían. La fiscalía tenía hasta el catorce de agosto para traer pruebas.",
+   "dur": 12.181,
+   "hechos": [
+    "inv-h26",
+    "jui-h09"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Sistematización y Co… · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Vencido el plazo, Moto dictó el cierre definitivo, por falta de pruebas.",
+   "voz": "Vencido el plazo, Moto dictó el cierre definitivo, por falta de pruebas.",
+   "dur": 4.728,
+   "hechos": [
+    "inv-h27",
+    "jui-h10",
+    "vid-h19"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "La fiscalía apeló, pero la Sala Cuarta confirmó el cierre.",
+   "voz": "La fiscalía apeló, pero la Sala Cuarta confirmó el cierre.",
+   "dur": 4.146,
+   "hechos": [
+    "jui-h11"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "Un año después, Prensa Libre dijo que el gobierno de Colom salió indemne. Ni él ni los demás que culpaba el video figuraron entre los acusados.",
+   "voz": "Un año después, Prensa Libre dijo que el gobierno de Colom salió indemne. Ni él ni los demás que culpaba el video figuraron entre los acusados.",
+   "dur": 8.926,
+   "hechos": [
+    "mus-h10",
+    "inv-h29"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Sistematización y Co… · CC BY-SA 3.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 3.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "foto",
+   "pantalla": "Estuardo Valdés Paiz murió en 2019, sin condena. Tres años después cayó preso Santos Estrada, escolta de los primos, acusado del crimen; no consta sentencia.",
+   "voz": "Estuardo Valdés Paiz murió en dos mil diecinueve, sin condena. Tres años después cayó preso Santos Estrada, escolta de los primos, acusado del crimen; no consta sentencia.",
+   "dur": 12.459,
+   "hechos": [
+    "vid-h20",
+    "jui-h12",
+    "inv-h28",
+    "nov-h06",
+    "nov-h07",
+    "jui-h13"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "foto",
+   "pantalla": "En 2026 condenaron a Barrientos, el Soldado: a cuatro años, dijo un noticiero; a más de cuatro, otro.",
+   "voz": "En dos mil veintiséis condenaron a Barrientos, el Soldado: a cuatro años, dijo un noticiero; a más de cuatro, otro.",
+   "dur": 8.686,
+   "hechos": [
+    "nov-h05",
+    "nov-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "explica",
+   "pantalla": "Así fue todo. En 2009, Rosenberg culpó en un video al presidente Colom de la muerte de un cliente y su hija; lo mataron y hubo protestas. En 2010, la CICIG, la comisión de la ONU, afirmó que él mismo, a través de los primos, encargó su muerte. En 2017 llegó el cierre para los primos.",
+   "voz": "Así fue todo. En dos mil nueve, Rosenberg culpó en un video al presidente Colom de la muerte de un cliente y su hija; lo mataron y hubo protestas. En dos mil diez, la Cicig, la comisión de la Onu, afirmó que él mismo, a través de los primos, encargó su muerte. En dos mil diecisiete llegó el cierre para los primos.",
+   "dur": 21.849,
+   "hechos": [
+    "inv-h04",
+    "inv-h02",
+    "vid-h01",
+    "vid-h12",
+    "inv-h13",
+    "inv-h27"
+   ],
+   "fotos": [],
+   "animacion": "riel-anios",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 15,
+   "tipo": "cierre",
+   "pantalla": "Desde 2010, el caso Rosenberg quedó partido en dos. Los hombres que lo ejecutaron cargan una condena; por pagarles, nadie la carga.",
+   "voz": "Desde dos mil diez, el caso Rosenberg quedó partido en dos. Los hombres que lo ejecutaron cargan una condena; por pagarles, nadie la carga.",
+   "dur": 12.155,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó",
+  "resumen": [
+   "Condenas por los disparos",
+   "Primos: proceso cerrado en 2017",
+   "Ninguna condena por el encargo"
+  ],
+  "texto": "Desde 2010, el caso Rosenberg quedó partido en dos. Los hombres que lo ejecutaron cargan una condena; por pagarles, nadie la carga.",
+  "tipo": "remate",
+  "forma": "consecuencia",
+  "final": "Los hombres que lo ejecutaron cargan una condena; por pagarles, nadie la carga.",
+  "consecuencia": {
+   "mecanismo": "quien",
+   "quien": "hombres",
+   "verbo": "cargan"
+  },
+  "hechos": [
+   "jui-h01",
+   "inv-h27"
+  ],
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 5 de 5: Lo que dijeron los tribunales\nNueve condenados por los disparos, un proceso cerrado contra los primos y un detenido en 2025: lo que hicieron los tribunales con la muerte de Rodrigo Rosenberg.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #CasoRosenberg #CICIG #historia",
+  "instagram": "Serie · Parte 5 de 5: Lo que dijeron los tribunales\nDe la sentencia de 2010 al cierre que dictó el juez Mynor Moto en 2017: quién respondió en un tribunal por la muerte de Rosenberg y quién no.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #CasoRosenberg #CICIG #historia",
+  "facebook": "Serie · Parte 5 de 5: Lo que dijeron los tribunales\nLas condenas a los autores materiales, la acusación contra los hermanos Valdés Paiz, el amparo de la Corte de Constitucionalidad y el cierre de 2017. Y qué pasó con cada señalado.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "El caso Rosenberg (5/5): lo que dijeron los tribunales #Shorts\nCondenas, un proceso cerrado y lo que quedó del caso. #Guatemala #CasoRosenberg"
+ }
+}

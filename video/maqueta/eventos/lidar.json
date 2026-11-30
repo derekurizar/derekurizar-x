@@ -1,0 +1,174 @@
+{
+ "tipo": "lidar",
+ "clase": "evento",
+ "cuando": "lidar aéreo sobre selva con ruinas: pulsos que rebotan en las copas, pocos al suelo; la selva se vuelve nube de puntos y quedan terreno y ruinas (volver: crece)",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "selvaruinas"
+   ],
+   "requerido": false,
+   "descripcion": "la selvaruinas que barre (su centro, su rumbo y su tamano_m). Con pieza el evento no dibuja selva propia: escribe ctx.fase(<pieza>, \"desnudar\") (0–1; en volver baja de 1 a 0) y también \"quitar\"/\"volver\" y ctx.cuadro.lidar[<pieza>]; la pieza desnuda con su propio frente"
+  },
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "dónde va el parche si no hay `pieza` (su centro); el evento dibuja su propia selva con ruinas"
+  },
+  "modo": {
+   "tipo": "texto",
+   "valores": [
+    "quitar",
+    "volver"
+   ],
+   "requerido": false,
+   "defecto": "quitar",
+   "descripcion": "quitar: la avioneta barre y la selva se vuelve nube de puntos y se va; volver: la selva crece otra vez árbol por árbol (el cierre; sin avioneta)"
+  },
+  "rumbo_vuelo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "hacia dónde vuela la primera franja (0 = este, 90 = norte); las franjas van y vienen. Sin él, el rumbo de la pieza o 0. Cámara: azimut ≈ rumbo_vuelo + 90 (el ojo en la línea de vuelo: la cortina se ve de frente, como abanico), elevación 20–35°; con azimut = rumbo_vuelo la cortina se ve de canto"
+  },
+  "lado_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    150,
+    900
+   ],
+   "defecto": 360,
+   "descripcion": "el lado del parche cuadrado en metros (con pieza, su lado_m/ancho_m)"
+  },
+  "altura_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    50,
+    700
+   ],
+   "defecto": 180,
+   "descripcion": "a qué altura vuela la avioneta sobre el parche (legibilidad: más baja que la real; no es un dato)"
+  },
+  "franjas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "en cuántas franjas se barre el parche (la avioneta pasa una vez por franja, alternando el sentido)"
+  },
+  "desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "qué fracción del barrido entero ya está hecha al empezar (para encadenar llamadas franja por franja: desde = el hasta de la anterior)"
+  },
+  "hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "qué fracción del barrido queda hecha al terminar (con franjas 2: 0.5 = la primera franja)"
+  },
+  "avion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "dibuja la avioneta genérica (ala alta, hélice, sensor en la panza); false: solo la cortina"
+  },
+  "retornos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.15,
+   "descripcion": "qué parte de los pulsos llega al suelo y cuántos puntos de suelo quedan frente a los de las copas (ilustrativo, no es una cifra)"
+  },
+  "selva_propia": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "dibuja su propio parche de selva con ruinas (por defecto: sí sin pieza, no con pieza)"
+  },
+  "ruinas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "en la selva propia, las ruinas genéricas bajo el dosel (plataformas escalonadas con tres pirámides arriba, otra pirámide alta, montículos, una calzada elevada recta y una aguada hundida); no son el plano de ningún sitio"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo del parche (árboles, montículos)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "un parche de selva cerrada como bloque de maqueta: copas en grumos de varios verdes, emergentes más altos y algunas palmas, con su tronco",
+  "una avioneta genérica de ala alta con hélice que gira, tren fijo y el sensor en la panza; de noche, luces de navegación",
+  "la cortina de pulsos: un velo translúcido y hilos que destellan en las copas; unos pocos bajan hasta el suelo",
+  "la nube de puntos que queda detrás de la franja (copas y pocos del suelo) y se desvanece",
+  "el terreno desnudo en gris con relieve kárstico sombreado",
+  "ruinas en el acento: plataformas escalonadas con tres pirámides arriba y su subida, otra pirámide alta, montículos menores",
+  "una calzada elevada recta entre los dos conjuntos y una aguada hundida"
+ ],
+ "animado": "la avioneta cruza cada franja y gira la hélice; los pulsos centellean (azar fijo por cuadro de 1/30 s); los árboles se encogen al pasar la cortina y su nube de puntos aparece y se apaga; las copas se mecen; en volver los árboles crecen uno a uno. Todo función de t",
+ "gente": false,
+ "distancia_m": [
+  350,
+  1100
+ ],
+ "caja_m": [
+  360,
+  360,
+  200
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "lidar",
+  "lugar": [
+   0,
+   0
+  ],
+  "modo": "quitar",
+  "rumbo_vuelo": 90,
+  "altura_m": 180,
+  "franjas": 2,
+  "desde": 0,
+  "hasta": 1,
+  "avion": true,
+  "retornos": 0.15,
+  "semilla": 1
+ }
+}

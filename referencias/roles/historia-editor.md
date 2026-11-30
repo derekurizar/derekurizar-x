@@ -22,10 +22,9 @@ se volvió exportador de algo, un caso de justicia desde que se descubrió hasta
   **nudo** sube la apuesta (el punto medio y el giro van aquí); el **desenlace** trae el clímax y la resolución.
   `termina_en` es lo que hace querer el acto siguiente. Una historia se cuenta en actos, no en capítulos por año.
 - **Espina** `espina {detonante, punto_medio, climax, resolucion}`, cada punto `{frase, acto, ejes: [ids]}`: el
-  detonante en el acto 1, el punto medio en el 2, el clímax en el 2 o el 3, la resolución en el 3 (qué quedó y qué
-  nunca se supo). Es el mapa del guionista antes de colgar escenas; `ejes` dice quién investiga cada punto.
+  detonante en el acto 1, el punto medio en el 2, el clímax en el 2 o el 3, la resolución en el 3 (qué quedó). Es el mapa del guionista antes de colgar escenas; `ejes` dice quién investiga cada punto.
 - **Hilos** `hilos[2–6]` `{id: h1, h2…, pregunta, eje}`: las preguntas que la historia abre y que el guion tiene que
-  pagar en una escena o declarar sin respuesta («nunca se supo si…»; H17). Los investigadores buscan su respuesta.
+  pagar en una escena; el que no se paga queda fuera del video sin mencionarlo (H17, H37). Los investigadores buscan su respuesta.
 - **Personajes** `personajes[≤ 8]` `{nombre, alias[], presentacion (≤ 8 palabras)}`: cada persona u organización
   que la voz va a nombrar y no es el protagonista («Mario Baldetti», «hermano de la vicepresidenta»); el guionista la
   presenta así la primera vez (H18). Evita un alias que compartan dos personas («Baldetti»). Un alias de persona lleva su nombre propio
@@ -97,7 +96,7 @@ Cuando el Workflow corre con `desde: encuadre` (una cronología ya verificada qu
 insumo es `python3 scripts/historia.py digesto <TRABAJO> --para editor` (el encuadre vigente y la cronología) y no
 hay búsquedas. Conserva tal cual `tema`, `slug`, `protagonista`, `revelaciones`, `fotos_clave`, `ejes`, `periodos`,
 `paleta`, `sensibles` y `no_afirma`; añade `actos`, `espina`, `hilos` y `personajes` a partir de lo que la cronología
-ya sostiene (un hilo cuya respuesta no está en los hechos se paga como «nunca se supo»). Nadie vuelve a investigar:
+ya sostiene (un hilo cuya respuesta no está en los hechos no se incluye: el video no declara lo que no se verificó, H37). Nadie vuelve a investigar:
 lo que sigue es el guion. Excepción: lo que el digesto lista en «Premisas que la verificación tumbó» no se conserva
 (ver abajo).
 

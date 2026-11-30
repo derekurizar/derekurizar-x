@@ -1,0 +1,94 @@
+{
+ "tipo": "confluir",
+ "clase": "evento",
+ "cuando": "todos los caminos llevan a un lugar: rutas de una pieza carreteras corren a la vez de fronteras y puertos a un centro que destella y queda encendido",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "carreteras"
+   ],
+   "requerido": true,
+   "descripcion": "la pieza carreteras cuyas rutas se encienden (los caminos siguen sus tramos, no rectas)"
+  },
+  "rutas": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "las rutas que corren, por su número (\"CA-1\", \"CA-9\"): tienen que estar en la pieza; sin ella, todas las de la pieza con número. Cada una da uno o dos extremos (los más lejanos del centro por la red; dos si sale por dos lados)"
+  },
+  "hacia": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el lugar central adonde confluyen (id del set o de mundo.lugares, o [lon, lat]); se une al punto más cercano de las rutas"
+  },
+  "sentido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "hacia",
+    "desde"
+   ],
+   "defecto": "hacia",
+   "descripcion": "hacia: de los extremos al centro (todo llega aquí); desde: del centro a los extremos (todo sale de aquí)"
+  },
+  "pulsos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos pulsos de luz viajan a la vez por cada camino ya encendido (0: solo la cabeza y la línea)"
+  },
+  "periodo_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.4,
+    4
+   ],
+   "defecto": 1.2,
+   "descripcion": "segundos entre un pulso y el siguiente al llegar (más bajo = más rápido)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: los caminos y el lugar central quedan encendidos al terminar (los pulsos se calman); false: todo se apaga al terminar"
+  },
+  "apaga_resto": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: el resto de la pieza carreteras baja a un cuarto mientras dura (y se queda así si `queda`)"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "animado": "una cabeza brillante por camino corre por la carretera desde su extremo y deja la línea encendida; pulsos de luz viajan por ella hacia el centro; al llegar todas a la vez, el centro destella, abre anillos y queda encendido",
+ "distancia_m": 520000,
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 4.5,
+  "tipo": "confluir",
+  "pieza": "carreteras",
+  "rutas": [
+   "CA-1",
+   "CA-9",
+   "CA-2"
+  ],
+  "hacia": "guatemala",
+  "pulsos": 4,
+  "periodo_s": 1.2,
+  "apaga_resto": true
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "tipo": "abrircapa",
+ "clase": "evento",
+ "cuando": "el corte de una callecorte se abre con la voz: la lámina de tierra se corre y deja ver una capa (cables, agua, colector) o todas; con cerrar, vuelve",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "callecorte"
+   ],
+   "requerido": true,
+   "descripcion": "la callecorte cuyo corte se abre. Desde que lleva un abrircapa, las láminas del evento reemplazan la tapa propia de la pieza (`abierto` ya no manda): la capa que un abrircapa abre empieza tapada. Cámara de frente: azimut = rumbo de la pieza, elevación 8–20°, mirando a «<pieza>.tubo-agua» o «<pieza>.colector»"
+  },
+  "capa": {
+   "tipo": "texto",
+   "valores": [
+    "cables",
+    "agua",
+    "colector",
+    "todo"
+   ],
+   "requerido": true,
+   "descripcion": "qué capa se abre: agua (la lámina de bajo el asfalto: base, relleno, el tubo con sus acometidas, la toma y la fuga), colector (la lámina honda: el colector partido y los tragantes que bajan a él), cables (van arriba, sin lámina: solo se encienden en el acento, con las acometidas) o todo (las dos láminas, la del agua primero, y las tres capas en el acento). La que no se nombra queda tapada"
+  },
+  "modo": {
+   "tipo": "texto",
+   "valores": [
+    "abrir",
+    "cerrar"
+   ],
+   "requerido": false,
+   "defecto": "abrir",
+   "descripcion": "abrir: la lámina se despega de la cara y se corre a lo largo de la calle hasta salir del bloque; cerrar: vuelve por el mismo camino y se asienta contra la cara (para el cierre)"
+  },
+  "acento": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: al abrir, la capa descubierta se enciende en el acento (el `elemento` de la pieza) desde que la lámina va a medio camino hasta el final del evento, y se apaga en 0.8 s"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: la capa queda abierta (o cerrada) hasta el próximo abrircapa; false: al terminar el evento la lámina vuelve a como estaba, en 1.2 s"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "dos láminas de tierra delante de la cara del corte: la del agua (grava y relleno bajo el asfalto) y la del colector (tierra), con veta y piedras",
+  "la lámina que se despega de la cara, con su borde curvo hacia afuera, y se corre a lo largo de la calle hasta salir del bloque",
+  "el grueso de la lámina: cara de atrás, borde que encabeza, tapa y piso",
+  "el filo del borde en el acento mientras la lámina se mueve",
+  "la capa descubierta en el acento un momento (tubo de agua, colector o cables con sus acometidas)",
+  "con cerrar, la lámina que vuelve y se asienta contra la cara"
+ ],
+ "animado": "la lámina se despega (se adelanta y curva su borde), se corre hasta salir y la capa se enciende y se apaga en el acento; quieta antes y después (A1, A2); todo función de t",
+ "gente": false,
+ "distancia_m": [
+  30,
+  200
+ ],
+ "caja_m": [
+  120,
+  34,
+  24
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 4.0,
+  "tipo": "abrircapa",
+  "pieza": "calle",
+  "capa": "agua",
+  "modo": "abrir",
+  "acento": true,
+  "queda": true
+ }
+}

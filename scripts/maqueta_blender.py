@@ -16,7 +16,8 @@ proyección (`proyector`, con la que comprueba que la cámara de Blender cae en 
   1) relieve: el PNG del set → malla (numpy), con una forma por estilo (`blender.relieve` en design/sets3d/estilos.json):
      liso (arquitecto: maqueta blanca, el mar un escalón abajo) · base (diorama: el país recortado en una base con canto
      sobre un fondo de estudio, foco corto) · capas (papel: curvas de nivel recortadas en cartulina)
-  2) piezas: falla (tubo o cinta posado en el terreno), frontera, ruta (rayas), luces (bloques por pueblo)
+  2) piezas: falla (tubo o cinta posado en el terreno), frontera, ruta (rayas), linea (con trazar), luces (bloques por pueblo)
+     y la geografía del set: rios y carreteras (cintas por clase), lagos (losas planas con su orilla), volcanes (conos por macizo)
   3) cuadro: `mundo_en(t)` pone la cámara del contrato y el estado de cada evento (ruptura, onda, deslizar, encender,
      apagar, parpadear, resaltar) como función pura de t: sin curvas de animación, sin reloj y sin azar
 
@@ -51,7 +52,9 @@ def leer_args():
 
 
 def lin(hexa):
-    """«#RRGGBB» (sRGB) → (r, g, b, 1) lineal."""
+    """«#RRGGBB» (sRGB) → (r, g, b, 1) lineal (una tupla ya lineal pasa igual)."""
+    if not isinstance(hexa, str):
+        return tuple(hexa[:3]) + (1.0,)
     h = hexa.lstrip("#")
     c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c) + (1.0,)
@@ -680,6 +683,194 @@ def main():
             ln = (x[idx], y[idx], z[idx], s[idx], [k == len(idx) - 1 or idx[k + 1] != idx[k] + 1 for k in range(len(idx))])
             mat_l = m_acento if p["protagonista"] else material("ruta", COL["ruta"])
             lineas[p["id"]] = {"p": p, "px": CFG["ruta"]["ancho"] * (1.5 if p["protagonista"] else 1.0), "cintas": [Cinta("ruta_" + p["id"], ln, mat_l, FORMA_LINEA, 5, sombra=False)]}
+        elif p["tipo"] == "linea":
+            # m245: una línea por sus puntos; un `trazar` la dibuja (antes del primero no se ve), como en motor.js
+            cl = "acento" if p["protagonista"] else p.get("color", "frontera")
+            mat_l = m_acento if p["protagonista"] else material("linea_" + cl, COL.get(cl) or COL["frontera"])
+            x, y, z, s, sl = pegar([[q[0], q[1], q[2]] for q in p["puntos"]], 1.5, float(p.get("lev", 0) or 0))
+            ln = (x, y, z, s, sl)
+            raya = float(p.get("raya") or 0)
+            if raya > 0:
+                idx = [i for i in range(len(s)) if (s[i] / raya) % 1 <= 0.55]
+                ln = (x[idx], y[idx], z[idx], s[idx], [k == len(idx) - 1 or idx[k + 1] != idx[k] + 1 for k in range(len(idx))])
+            lineas[p["id"]] = {"p": p, "px": float(p.get("ancho", 2.4)) * (1.6 if p["protagonista"] else 1.0),
+                               "cintas": [Cinta("linea_" + p["id"], ln, mat_l, FORMA_LINEA, 5, sombra=False)],
+                               "trazar": [e for e in EV if e["tipo"] == "trazar" and e.get("trazo") == p["id"]]}
+
+    # ------------------------------------------------------------------ la geografía del set: ríos, carreteras, lagos y volcanes
+    # Las mismas piezas que video/maqueta/piezas/{rios,carreteras,lagos,volcanes}.js, con lo que el resolver ya trae. Los
+    # ríos y las carreteras son cintas por clase (la de más peso, más ancha); un lago es una losa plana a la altura de su
+    # orilla (el agua no sube laderas), con la orilla en línea; un volcán es una malla por macizo (el máximo de los conos y
+    # del suelo que se ve), en cartulinas si el relieve es de capas. «resaltar» las sube por su id, como a las líneas.
+    def mezcla_lin(a, b, f):
+        A_, B_ = lin(a), lin(b)
+        return tuple(A_[k] + (B_[k] - A_[k]) * f for k in range(3)) + (1.0,)
+
+    def cadena_clase(lns, clase):
+        """Líneas [[clase, x0, y0, x1, y1, …], …] de una clase → UNA cadena [x, y, s, salto] (un salto entre línea y línea)."""
+        cad, s = [], 0.0
+        for ln in lns:
+            if ln[0] != clase:
+                continue
+            n = (len(ln) - 1) // 2
+            for i in range(n):
+                x, y = ln[1 + 2 * i], ln[2 + 2 * i]
+                if i:
+                    s += math.hypot(x - ln[2 * i - 1], y - ln[2 * i])
+                cad.append([x, y, s, 1 if i == n - 1 else 0])
+            s += 1.0
+        return cad if len(cad) >= 2 else None
+
+    def en_malla(ln):
+        """Corta lo que cae fuera de la malla que se ve (el diorama recorta la caja del país): fuera no hay suelo donde posarse."""
+        x, y, z, s, sl = ln
+        ok = (x >= SUP.x[0]) & (x <= SUP.x[-1]) & (y >= SUP.y[-1]) & (y <= SUP.y[0])
+        if ok.all():
+            return ln
+        idx = [i for i in range(len(x)) if ok[i]]
+        if len(idx) < 2:
+            return None
+        return (x[idx], y[idx], z[idx], s[idx], [bool(sl[i]) or k == len(idx) - 1 or idx[k + 1] != i + 1 for k, i in enumerate(idx)])
+
+    AGUA = COL.get("agua") or mezcla_lin(COL["mar_hondo"], COL["ruta"], 0.25)      # el hilo del agua: el mar hondo, un poco hacia la tinta
+    for p in PIEZAS:
+        if p["tipo"] in ("rios", "carreteras"):
+            rio = p["tipo"] == "rios"
+            anchos = {1: 0.9, 2: 0.65, 3: 0.48} if rio else {1: 0.72, 2: 0.5}
+            mat_l = m_acento if p["protagonista"] else material(p["tipo"], AGUA if rio else COL["secundario"])
+            cintas, ks = [], []
+            for clase in sorted(anchos):                          # la de más peso primero: es la que manda en el ancho
+                cad = cadena_clase(p["lineas"], clase)
+                ln = en_malla(pegar(cad, 1.2, 0.0)) if cad else None
+                if ln is None:
+                    continue
+                cintas.append(Cinta("%s_%s_%d" % (p["tipo"], p["id"], clase), ln, mat_l, "cinta" if rio else FORMA_LINEA, 5, sombra=False))
+                ks.append(anchos[clase])
+            if cintas:
+                lineas[p["id"]] = {"p": p, "px": CFG["frontera"]["ancho"] * float(p.get("grosor", 1) or 1) * (1.4 if p["protagonista"] else 1.0), "cintas": cintas, "k": ks}
+        elif p["tipo"] == "lagos":
+            m_lago = material("lago_" + p["id"], COL["mar"], rugosidad=float(BL.get("mar_rugosidad", 1.0)), especular=float(BL.get("especular", 0.0)) if FORMA == "base" else 0.0)
+            m_orilla = m_acento if p["protagonista"] else material("orilla_" + p["id"], AGUA)
+            cintas = []
+            for k, an in enumerate(p["anillos"]):
+                pts = []
+                for i in range(0, len(an) - 1, 2):
+                    if not pts or (an[i], an[i + 1]) != pts[-1]:
+                        pts.append((an[i], an[i + 1]))
+                if len(pts) > 1 and pts[0] == pts[-1]:
+                    pts.pop()
+                xs, ys = np.array([q[0] for q in pts]), np.array([q[1] for q in pts])
+                if len(pts) < 3 or xs.min() < SUP.x[0] or xs.max() > SUP.x[-1] or ys.min() < SUP.y[-1] or ys.max() > SUP.y[0]:
+                    continue
+                if float(np.sum(xs * np.roll(ys, -1) - np.roll(xs, -1) * ys)) < 0:   # antihorario: la cara mira hacia arriba
+                    pts.reverse(); xs, ys = xs[::-1], ys[::-1]
+                zl = float(np.percentile(SUP.en(xs, ys), 85)) + 0.06                  # el nivel del lago: el de su orilla
+                bm = bmesh.new()
+                try:
+                    cara = bm.faces.new([bm.verts.new((q[0], q[1], zl)) for q in pts])
+                except ValueError:
+                    bm.free()
+                    continue
+                bmesh.ops.triangulate(bm, faces=[cara])
+                me = bpy.data.meshes.new("lago_%s_%d" % (p["id"], k))
+                bm.to_mesh(me); bm.free()
+                objeto(me.name, me, m_lago, sombra=False)
+                if p.get("orilla") or p["protagonista"]:
+                    n = len(pts)
+                    s_ = np.concatenate([[0.0], np.cumsum(np.hypot(np.diff(xs), np.diff(ys)))])
+                    cintas.append(Cinta("orilla_%s_%d" % (p["id"], k), (xs, ys, np.full(n, zl), s_, [False] * n), m_orilla, "cinta", cerrada=True, sombra=False))
+            if cintas:
+                lineas[p["id"]] = {"p": p, "px": CFG["frontera"]["ancho"] * (1.1 if p["protagonista"] else 0.5), "cintas": cintas}
+
+    volcanes3d = {}                                              # id → el valor de su brillo («resaltar»)
+    VOLC = [p for p in PIEZAS if p["tipo"] == "volcanes"]
+    if VOLC:
+        from maqueta_tipos import volcanes as VOL
+        for p in VOLC:
+            cs, crater, liso = p["cumbres"], p.get("crater") is not False, p.get("forma") == "cono"
+            acento = (p.get("tono") or ("acento" if p["protagonista"] else "atenuado")) != "atenuado"
+            mv = bpy.data.materials.new("volcanes_" + p["id"])
+            mv.use_nodes = True
+            n5, u5 = mv.node_tree.nodes, mv.node_tree.links.new
+            b5 = n5.get("Principled BSDF")
+            b5.inputs["Roughness"].default_value = 1.0
+            b5.inputs["Specular IOR Level"].default_value = 0.0
+            a5, v5 = n5.new("ShaderNodeAttribute"), n5.new("ShaderNodeValue")
+            a5.attribute_name = "tono"
+            v5.outputs[0].default_value = 0.0
+            if FORMA == "capas":                                  # cartulina: el corte de cada capa, en el claro del canto (como el relieve)
+                g5, s5, r5, x5 = n5.new("ShaderNodeNewGeometry"), n5.new("ShaderNodeSeparateXYZ"), n5.new("ShaderNodeMapRange"), n5.new("ShaderNodeMix")
+                r5.interpolation_type = "SMOOTHSTEP"
+                r5.inputs["From Min"].default_value, r5.inputs["From Max"].default_value = float(BL.get("canto_desde", 0.55)), float(BL.get("canto_hasta", 0.93))
+                r5.inputs["To Min"].default_value, r5.inputs["To Max"].default_value = 1.0, 0.0
+                x5.data_type = "RGBA"
+                x5.inputs[7].default_value = lin(COL["canto"])
+                u5(g5.outputs["True Normal"], s5.inputs[0]); u5(s5.outputs["Z"], r5.inputs["Value"]); u5(r5.outputs["Result"], x5.inputs[0])
+                u5(a5.outputs["Color"], x5.inputs[6]); u5(x5.outputs[2], b5.inputs["Base Color"])
+            else:
+                u5(a5.outputs["Color"], b5.inputs["Base Color"])
+            b5.inputs["Emission Color"].default_value = lin(COL["acento"] if acento else COL["resalte"])
+            u5(v5.outputs[0], b5.inputs["Emission Strength"])
+            volcanes3d[p["id"]] = v5
+            c_ac, c_alta, c_hondo = (np.asarray(lin(COL[k])[:3], np.float32) for k in ("acento", "tierra_alta", "falla_dormida"))
+            for gi, grupo in enumerate(VOL.macizos(cs)):
+                G = [cs[i] for i in grupo]
+                x0, y0 = max(float(SUP.x[0]), min(c[0] - c[2] for c in G)), max(float(SUP.y[-1]), min(c[1] - c[2] for c in G))
+                x1, y1 = min(float(SUP.x[-1]), max(c[0] + c[2] for c in G)), min(float(SUP.y[0]), max(c[1] + c[2] for c in G))
+                paso = min(c[2] for c in G) / 40.0
+                if x1 - x0 < 2 * paso or y1 - y0 < 2 * paso:
+                    continue
+                gx, gy = np.arange(x0, x1 + paso * 0.5, paso), np.arange(y0, y1 + paso * 0.5, paso)
+                X_, Y_ = np.meshgrid(gx, gy)
+                Sg = SUP.en(X_, Y_)
+                Hc, U, Dc = np.full(X_.shape, -1e9), np.full(X_.shape, 9.0), np.zeros(X_.shape, bool)
+                for cx, cy, Rr, top, base, fase in G:             # la misma cuenta que volcanes.py → forma, con arreglos
+                    dx, dy = X_ - cx, Y_ - cy
+                    u = np.hypot(dx, dy) / Rr
+                    alto, uc = top - base, VOL.CRATER if crater else 0.0
+                    v = np.clip((u - uc) / (1 - uc), 0, 1)
+                    h = base + alto * (1 - v) ** VOL.POT
+                    if not liso and FORMA != "capas":             # en cartulina, sin barrancas: cada capa es un óvalo limpio
+                        h = h - VOL.BARRANCAS * alto * 4 * v * (1 - v) * (0.5 + 0.5 * np.sin((9 + int(fase) % 4) * np.arctan2(dy, dx) + fase * 2.4)) ** 3
+                    if uc:
+                        h = np.where(u <= uc, top - VOL.HONDO * alto * (1 - (u / uc) ** 2), h)
+                        Dc |= u < uc * 0.92
+                    Hc = np.maximum(Hc, np.where(u < 1, h, -1e9))
+                    U = np.minimum(U, u)
+                if FORMA == "capas":                              # papel: el cono, en las mismas cartulinas que el relieve
+                    Hc = np.where(Hc > -1e8, (np.floor(Hc / dz) + 0.5) * dz, Hc)
+                E = Hc - Sg                                       # lo que el cono sobresale del suelo que se ve
+                Hh = np.maximum(Sg + 0.03, Hc)
+                ny, nx = X_.shape
+                idx = np.arange(nx * ny, dtype=np.int32).reshape(ny, nx)
+                sale = np.maximum(np.maximum(E[:-1, :-1], E[1:, :-1]), np.maximum(E[1:, 1:], E[:-1, 1:])) > 0
+                q = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], axis=-1)[sale]   # y crece con la fila: normal hacia arriba
+                if not len(q):
+                    continue
+                co = np.stack([X_, Y_, Hh], axis=-1).reshape(-1, 3)
+                me = malla_caras("volcan_%s_%d" % (p["id"], gi), co, q.tolist())
+                # el tono: el pie toma el color del relieve de ahí (sin costura); el cuerpo, el acento (protagonista) o las
+                # tierras altas; el cráter, en sombra. La luz y la sombra las pone el sol de Blender.
+                ti = np.clip(((X_ - S.x0) / S.cx).astype(int), 0, RW - 1)
+                tj = np.clip(((S.y1 - Y_) / S.cy).astype(int), 0, RH - 1)
+                pie = TEX[tj, ti, :3]
+                alto_g = max(c[3] - c[4] for c in G)
+                w = sm(0.0, 0.14 * alto_g, E)[..., None] if not liso else (1 - sm(0.42, 0.8, U))[..., None]
+                cuerpo = c_ac if acento else pie + (c_alta - pie) * 0.55
+                if FORMA == "capas" and not acento:               # cada cartulina, en el tono de su altura (la misma rampa del relieve)
+                    tk = np.clip(np.floor(np.maximum(Hc, 0) / dz) / kmax, 0, 1)
+                    cuerpo = np.where((tk > 0.42)[..., None], mezcla(lin(COL["tierra_media"]), lin(COL["tierra_alta"]), np.clip((tk - 0.42) / 0.58, 0, 1)),
+                                      mezcla(lin(COL["tierra_baja"]), lin(COL["tierra_media"]), np.clip(tk / 0.42, 0, 1)))
+                tono = pie + (cuerpo - pie) * w
+                tono = np.where(Dc[..., None], (c_ac * 0.45 if acento else c_hondo), tono)
+                at = me.color_attributes.new("tono", "FLOAT_COLOR", "POINT")
+                at.data.foreach_set("color", np.concatenate([tono.reshape(-1, 3), np.ones((nx * ny, 1), np.float32)], axis=1).astype(np.float32).ravel())
+                if FORMA != "capas":
+                    try:
+                        me.shade_smooth()
+                    except Exception:
+                        pass
+                objeto(me.name, me, mv)
 
     # ------------------------------------------------------------------ luces: un bloque por pueblo, en una sola malla
     LUZ = []                                                     # {x, y, z, peso, id, on, ac}
@@ -780,9 +971,22 @@ def main():
                         ob.location, ob.scale = (x, y, sup(x, y) + rn * 0.55), (rc, rc, rc)
         for lid, o in lineas.items():
             b = brillo.get(lid, 1.0)
-            for cn in o["cintas"]:
-                r = o["px"] * kl * kpp * (1 + 0.8 * (b - 1))
-                cn.poner(r, sube=r * 0.4)
+            dib = None
+            if o.get("trazar"):                                   # hasta dónde se ve la línea en t (el mismo cálculo que eventos/trazar.js)
+                dib = -1.0
+                for e in o["trazar"]:
+                    if t >= e["t"]:
+                        u = min(1.0, max(0.0, (t - e["t"]) / max(1e-3, e["dur"])))
+                        k_ = 2 * u * u if u < 0.5 else 1 - (-2 * u + 2) ** 2 / 2
+                        dib = e["de"] + (e["a"] - e["de"]) * k_
+            for nc, cn in enumerate(o["cintas"]):
+                r = o["px"] * (o["k"][nc] if o.get("k") else 1.0) * kl * kpp * (1 + 0.8 * (b - 1))
+                if dib is None:
+                    cn.poner(r, sube=r * 0.4)
+                else:
+                    cn.poner(r, 0.0, dib, sube=r * 0.4)
+        for vid, val in volcanes3d.items():                       # «resaltar» un volcán: su color sale un poco como luz propia
+            val.outputs[0].default_value = 0.7 * (brillo.get(vid, 1.0) - 1)
         # deslizar: galones a los dos lados, en sentidos opuestos
         for e in DESL:
             tr = t - e["t"]

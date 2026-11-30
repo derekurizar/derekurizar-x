@@ -77,7 +77,7 @@
   "cuadros": {
    "tipo": "lista",
    "requerido": false,
-   "descripcion": "los cambios de cada cuadro, «fila-col:estado@segundo» (p. ej. «2-3:fuego@4.5»). Estados: bosque (solo el tinte verde), tala (los árboles se van uno a uno y queda la tierra limpia con tocones), fuego (llama y humo genéricos; queda la cicatriz oscura con troncos quemados), quemado (la cicatriz ya hecha), viento (los árboles caen volcados hacia un mismo lado), rebrote (plantas jóvenes que empiezan a crecer sobre un cuadro perdido; sin pérdida antes, el cuadro empieza ya talado). En @0, el cuadro arranca en ese estado. Tinte: bosque en el verde del estilo (bien), pérdida en el rojo (mal), rebrote en el ámbar (medio)"
+   "descripcion": "los cambios de cada cuadro, «fila-col:estado@segundo» (p. ej. «2-3:fuego@4.5») o «fila-col:estado@resaltar»: cambia cuando la voz lo nombra, en el `t` del «resaltar» de esta pieza con `elemento: \"<id>.c-fila-col\"` (ponle a ese evento su `dice`; sin él, el cambio no ocurre). Estados: bosque (solo el tinte verde), tala (los árboles caen a lo largo de las filas y se van; queda la tierra con tocones EN FILAS y troncos apilados en hileras), fuego (llama y humo genéricos; queda la cicatriz NEGRA con troncos carbonizados), quemado (la cicatriz ya hecha), viento (todos los árboles caen hacia un mismo lado y quedan TENDIDOS: copa seca, tronco claro), rebrote (plantas jóvenes de un verde tierno que crecen sobre la tierra de un cuadro perdido; sin pérdida antes, el cuadro empieza ya talado). En @0, el cuadro arranca en ese estado. Tinte: bosque en el verde del estilo (bien), pérdida en el rojo (mal, a media fuerza: deja ver la causa), rebrote en el ámbar (medio)"
   },
   "tinte": {
    "tipo": "numero",

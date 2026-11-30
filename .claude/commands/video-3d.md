@@ -1,5 +1,5 @@
 ---
-description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5, de 45 s a 3 min), para temas donde el lugar o el mecanismo se entienden mejor viéndolos moverse: una cámara recorre un mundo simple mientras la voz cuenta (uso — /video-3d &lt;tema|desde:&lt;pieza&gt;&gt; [sin-voz])
+description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5, de 45 s a 3 min), para temas donde el lugar o el mecanismo se entienden mejor viéndolos moverse: una cámara recorre un mundo simple mientras la voz cuenta (uso — /video-3d &lt;tema|desde:&lt;pieza&gt;&gt; [serie de 2–3 partes, solo si se pide] [sin-voz])
 ---
 
 # /video-3d $ARGUMENTS
@@ -10,6 +10,13 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
 1. **Preflight.** `make doctor`. Decide si el tema es de 3D: **el lugar o el mecanismo se entienden mejor viéndolos
    moverse** (una falla, una ruta, un barrio; cómo se forma una cola, cómo viaja una señal). Si no, propón el flujo que sí le
    toca y no sigas.
+   **¿Es una serie?** Solo si el usuario lo dice en su pedido («serie», «en 2/3 partes», «parte 2 de 3», o el nombre de
+   una serie del § 11 de `ideas/video-3d.md`): nunca la infieras del tema ni la propongas a mitad de la corrida. Si la
+   pide: tope 3 partes (más es de `/serie`); acuerda con él el plan (título de la serie y, por parte, título, lo nuevo y
+   el puente) y sigue «Serie 3D» de la guía: `preparar … --serie <slug> --parte N --de M` por parte, una investigación
+   compartida, el Workflow por parte con `args.serie = {slug, parte, de, titulo, puente}` y **`video3d.py serie <slug>
+   --check` en 0 antes de grabar cualquier voz** (S3D7). Si una parte ya está entregada como video suelto, dilo: entra a
+   la serie rehaciendo su gancho y su cierre, no tal cual.
 2. **Preparar.** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --musica-tema <tema de MUSICA_TEMAS>
    [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
 3. **Investigación.** Lo que falte se investiga y verifica con los agentes de /historia (`historia-investigador` ⇢
@@ -18,6 +25,11 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    --eje <eje>` y `hechos --check` también en un TRABAJO 3D (sin fotos: H7 y H12 no aplican; el brief del eje va en el
    prompt). Suma lo verificado con `video3d.py datos <TRABAJO> --sumar <archivo>` (suma también el año de cada hecho
    fechado como cifra `anio-AAAA`: lo que la voz dirá) y anota en el guion lo que NO se puede dibujar (`no_afirmar`).
+   **Si el tema es hipotético** («¿Qué pasaría si…?», formato 5 de `ideas/video-3d.md`), la investigación es de los
+   agentes `hipotesis-investigador` ⇢ `hipotesis-verificador` (lo calculado, las dependencias, el precedente, los casos de
+   otros países y las proyecciones, cada uno con su `escenario.papel`), no de los de /historia; y el `angulo` del
+   Workflow pide al director su modo hipótesis (`referencias/roles/video3d-director/hipotesis.md`: gancho en condicional
+   y sin fecha). Usuario, 2026-11-18.
 4. **Workflow `video3d`** (0 créditos; `.claude/workflows/video3d.js`): `{trabajo: <TRABAJO>, tema: "<tema>", angulo?}`.
    La sesión ya no escribe a mano la dirección, los ganchos, el guion ni el `maqueta.json`: el agente `video3d-director`
    escribe la **dirección visual por frase** (`direccion.json`: idea visual, criterio, escala `pais|ciudad|esquema`,
@@ -30,8 +42,9 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    claridad) con su hoja. `python3 scripts/maqueta3d.py escena <TRABAJO>/maqueta.json --hoja` la mide y la dibuja.
    **Retoque visual** (el video ya tiene voz y el usuario quiere cambiar lo que se ve): `{trabajo, tema, desde:
    "retoque_visual", notas: "<lo que pidió>"}` → `retoque_listo`; luego `video3d.py producir <TRABAJO> --desde render`.
-5. **El estilo, si hay duda** (`veredicto: "elegir_estilo"`): muestra al usuario los cuadros de `<TRABAJO>/estilos/<id>/`
-   de cada candidato con la `razon`; reanuda con `resumeFromRunId` y `args.estilo`. Un estilo por mundo (con varios mundos, cada uno el suyo si hace sentido). Con `plano`, **pregunta siempre** si
+5. **El estilo, si hay duda o si se repite el dominante** (`veredicto: "elegir_estilo"`; C3D1: un estilo global que va
+   en ≥ 3 de los últimos 6 videos no se repite sin enseñarle al usuario otro candidato): muestra al usuario los cuadros de `<TRABAJO>/estilos/<id>/`
+   de cada candidato con la `razon`; reanuda con `resumeFromRunId` y `args.estilo` (un id, o `{mundo: estilo}` tal cual `propuesta_por_mundo`, m349). Un estilo por mundo (con varios mundos, cada uno el suyo si hace sentido). Con `plano`, **pregunta siempre** si
    quiere todas las capas o una versión limpia (`mundo.capas`: `curvas`, `batimetria`, `reticula`), con el mismo cuadro
    en las dos. Si el video habla de una frontera o sale del país, la pieza `frontera` lleva `vecinos: true`.
 6. **El gancho** (`veredicto: "elegir_gancho"`): muéstrale las hojas de `<TRABAJO>/ganchos/<id>/` y la voz de cada uno
@@ -39,7 +52,9 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    `args.auto` deja la recomendación del crítico (solo si el usuario lo pide).
 7. **El cierre** (`veredicto: "elegir_cierre"`, `cierres`): el usuario elige uno de los 5 o dicta el suyo; ponlo en la
    escena de cierre de `guion.json` y vuelve a correr `video3d.py guion <TRABAJO> --check` y `storyboard`. Con
-   `veredicto: "corregir"`, decide con el usuario las `faltas_pendientes`; con `"no_es_3d"`, propón el flujo de la `nota`;
+   `veredicto: "corregir"`, decide con el usuario las `faltas_pendientes` (si las aprueba, reanuda con
+   `args.correcciones_aprobadas` y el Workflow sigue a los cierres, m363); con `"construir"` (el guion solo falla por M3D que
+   arregla una pieza), lanza al constructor con los `briefs` y reanuda con `args.pistas` (m369); con `"no_es_3d"`, propón el flujo de la `nota`;
    con `"faltan_datos"` (al guion le falta una cifra en `base/datos.json`, que el director no escribe), revisa las de
    `faltan` (y su `archivo_datos`, si lo trae), súmalas con `datos --sumar` y reanuda con `resumeFromRunId` y
    `args.datos` = lo que sumaste.

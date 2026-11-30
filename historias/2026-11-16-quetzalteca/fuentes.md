@@ -50,6 +50,8 @@ Para la descripción o el primer comentario. Cada hecho que cuenta el video con 
   - AGN: https://agn.gt/industria-licorera-quezalteca-es-galardonada-como-exportador-del-ano-2020-por-agexport/
 - nos refuerza ese compromiso que hemos tenido durante 20 años en representar a Guatemala en más de 123 países *(una fuente: AGN)*
   - AGN: https://agn.gt/industria-licorera-quezalteca-es-galardonada-como-exportador-del-ano-2020-por-agexport/
+- El presidente Alejandro Giammattei reveló en la gala el nombre de la Industria Licorera Quezalteca como ganadora de Exportador del Año. *(una fuente: AGN)*
+  - AGN: https://agn.gt/industria-licorera-quezalteca-es-galardonada-como-exportador-del-ano-2020-por-agexport/
 
 ## Fotos
 

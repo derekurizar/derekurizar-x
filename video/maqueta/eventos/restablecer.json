@@ -1,0 +1,87 @@
+{
+ "tipo": "restablecer",
+ "clase": "evento",
+ "cuando": "el regreso tras un apagón total, por fases sobre una islasred: arranque en negro, energizar, sincronizar islas, recerrar y energía auxiliar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "islasred"
+   ],
+   "requerido": true,
+   "descripcion": "la red regional que vuelve. De noche se lee mejor. Para una isla: mira «<pieza>.central-a» (o el pueblo), dist_m 450–800, elevación 30–45°; para sincronizar: mira «<pieza>.enlace-ab», dist_m 700–1000; para auxiliar: mira «<pieza>.linea-grande», dist_m 600–900; la red entera: mira «<pieza>», dist_m ≈ 1500, elevación 35–50°"
+  },
+  "fase": {
+   "tipo": "texto",
+   "valores": [
+    "arrancar",
+    "energizar",
+    "sincronizar",
+    "recerrar",
+    "auxiliar"
+   ],
+   "requerido": true,
+   "descripcion": "arrancar: la central chica late tres veces, se abre un anillo y se enciende sola · energizar: un frente de luz recorre su línea hasta la subestación del pueblo, que se enciende por tandas · sincronizar: dos balizas laten a destiempo, se acompasan y el enlace se ilumina desde las dos puntas; un anillo de acento marca la unión · recerrar: en el pueblo, primero el centro de salud (anillo y halo) y después tres circuitos de a uno (destello en la subestación chica y una tanda de casas) · auxiliar: un frente va de la central a a la central grande, que arranca. Cada fase prende lo que necesita de antes (energizar deja la central encendida) y lo que enciende queda encendido"
+  },
+  "isla": {
+   "tipo": "texto",
+   "valores": [
+    "a",
+    "b",
+    "c",
+    "todas"
+   ],
+   "requerido": false,
+   "defecto": "a",
+   "descripcion": "la isla de la fase; todas = una tras otra dentro de `dur` (cada una en el 60 % del tiempo, escalonadas). En sincronizar, todas = los enlaces a–b y b–c. En auxiliar se ignora (siempre central a → central grande)"
+  },
+  "con": {
+   "tipo": "texto",
+   "valores": [
+    "a",
+    "b",
+    "c"
+   ],
+   "requerido": false,
+   "descripcion": "solo en sincronizar: la isla vecina con la que se une (a–b o b–c; a y c no tienen enlace). Sin él, la vecina"
+  },
+  "orden": {
+   "tipo": "texto",
+   "valores": [
+    "lista",
+    "azar"
+   ],
+   "requerido": false,
+   "defecto": "lista",
+   "descripcion": "con isla todas: en orden a, b, c (lista) o en un orden fijo por semilla (azar). Ilustrativo: nada dice qué isla vuelve primero"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "el azar fijo del orden; por defecto, la de la pieza"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "por fase: latidos de un núcleo de luz y anillos que se abren en el suelo cuando una central arranca; frentes de luz con halo y estela que corren por las tres fases de una línea y la dejan encendida; balizas que laten a destiempo y se acompasan antes de la unión, con anillo de acento; destellos en la subestación chica al cerrar cada circuito; lo que se enciende queda encendido (ventanas por tandas, ventiladores, conductores con sus pulsos: los dibuja la islasred). Todo función de t; licencia gráfica: ni el aspecto real de ninguna central ni tiempos ni Hz por paso",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "restablecer",
+  "pieza": "red",
+  "fase": "energizar",
+  "isla": "a"
+ }
+}

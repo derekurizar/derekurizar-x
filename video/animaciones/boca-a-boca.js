@@ -3,7 +3,8 @@
 // (barras tenues). Al decir el primer paso, la voz se propaga: cada casita se enciende cuando la onda la alcanza
 // (por distancia al origen), se dibuja el enlace desde la casita que se lo contó y salta un anillo en acento. Al decir
 // el último paso, la onda llega a la etiqueta, que se voltea y queda en acento con el texto de ese paso. Los pasos
-// intermedios (si hay) se leen abajo mientras la onda avanza. Seek puro: todo es función de t.
+// intermedios (si hay) se leen abajo; con cada uno la onda enciende su franja de casitas. Seek puro: todo es función de t.
+// Cámara quieta (m102): cada tanda se mueve al entrar su paso y luego todo se queda quieto (A1); nada antes de la voz (A2).
 ANIM.registrar('boca-a-boca', {
   meta: {
     descripcion: 'boca a boca: la voz sale de un punto, salta de casa en casa en ondas y, al llegar arriba, la etiqueta cambia',
@@ -77,6 +78,7 @@ ANIM.registrar('boca-a-boca', {
     const txt = document.createElement('div');
     txt.style.cssText = `display:none;padding:0 40px;text-align:center;font:800 ${F ? 40 : 44}px/1.08 Archivo,sans-serif;letter-spacing:-.01em;color:var(--tinta-acento, var(--bg))`;
     txt.textContent = P.pasos[n - 1];
+    txt.setAttribute('data-paso', n - 1);   // A2 (m103)
     et.appendChild(barras); et.appendChild(txt); lienzo.appendChild(et);
     this.et = { el: et, barras, txt };
     // leyenda de abajo: los pasos previos al último, uno a la vez
@@ -86,69 +88,71 @@ ANIM.registrar('boca-a-boca', {
         `text-align:center;font:800 ${F ? 42 : 46}px/1.1 Archivo,sans-serif;letter-spacing:-.01em;color:var(--ink)`;
       d.innerHTML = `<span style="font:600 36px/1 'JetBrains Mono',monospace;margin-right:22px;opacity:.6">${i + 1}</span>`;
       d.appendChild(document.createTextNode(p));
+      d.setAttribute('data-paso', i);
       lienzo.appendChild(d); return d;
     });
   },
   seek(t, T) {
+    // m102 (A1, cámara quieta 2026-11-07): la onda avanza por tandas, una por paso: con cada paso intermedio se encienden
+    // las casitas de su franja (≤ 1.3 s) y todo se queda quieto hasta el paso siguiente; sin respiración ni ondas en bucle
     const { clamp, eo } = this.V, ps = T.pasos, n = this.n;
-    const t0 = ps[0].start, tL = ps[n - 1].start;
-    const fantasma = 0.28 * eo((t - T.ini) / 0.5);
-    const llega = d => t0 + 0.3 + (d / this.Dmax) * Math.max(0.4, tL - t0 - 0.75);
+    const t0 = ps[0].start, tL = ps[n - 1].start, tandas = Math.max(1, n - 1);
+    const fantasma = 0.28 * eo(clamp((t - T.ini) / 0.5));
+    const llega = d => {   // la franja de la casita (por distancia al origen) es la tanda del paso que la enciende
+      const x = clamp(d / this.Dmax) * tandas, k = Math.min(tandas - 1, Math.floor(x));
+      return ps[k].start + 0.2 + 0.8 * clamp(x - k);
+    };
     const fin = t >= tL;
-    // origen: respira siempre; los tres puntos laten como quien habla
-    const r = 1 + 0.035 * Math.sin(2 * Math.PI * (t - T.ini) / 1.8);
-    this.og.setAttribute('transform', `translate(${this.O.x} ${this.O.y}) scale(${r.toFixed(4)})`);
-    this.og.style.opacity = Math.max(fantasma * 1.6, t >= t0 ? 1 : 0).toFixed(3);
-    this.puntos.forEach((c, k) => { c.setAttribute('cy', (-10 - 5 * Math.max(0, Math.sin(2 * Math.PI * ((t - T.ini) / 1.1 - k / 6)))).toFixed(2)); });
-    // ondas del origen (en acento mientras la voz corre; crema tenue cuando la etiqueta ya cambió)
+    let activo = -1; ps.forEach((p, i) => { if (t >= p.start) activo = i; });
+    // origen: fijo; aparece con el primer paso
+    this.og.setAttribute('transform', `translate(${this.O.x} ${this.O.y})`);
+    this.og.style.opacity = Math.max(fantasma * 1.6, eo(clamp((t - t0) / 0.3))).toFixed(3);
+    // ondas del origen: una salida de tres anillos con cada paso (una vez)
     this.ondas.forEach((c, k) => {
-      if (t < t0) { c.style.display = 'none'; return; }
+      const ts = activo >= 0 ? ps[activo].start : Infinity, u = clamp((t - ts - k * 0.2) / 1.0);
+      if (!(t >= ts + k * 0.2) || u >= 1) { c.style.display = 'none'; return; }
       c.style.display = '';
-      const u = ((((t - t0) / 1.6 + k / 3) % 1) + 1) % 1;
       c.setAttribute('r', (50 + u * 230).toFixed(1));
       c.setAttribute('stroke', fin ? 'var(--ink)' : 'var(--acento)');
-      c.style.opacity = ((1 - u) * (fin ? 0.3 : 0.7) * eo((t - t0) / 0.4)).toFixed(3);
+      c.style.opacity = ((1 - u) * (fin ? 0.3 : 0.7)).toFixed(3);
     });
-    // casitas: fantasma → se encienden al llegar la onda (anillo en acento, enlace desde quien se lo contó)
+    // casitas: tenues hasta que llega su tanda; se encienden con un salto, el enlace desde quien se lo contó y un anillo
     this.nodos.forEach(nd => {
-      const ta = llega(nd.d), tp = nd.padre.d !== undefined ? llega(nd.padre.d) : t0;
-      const e = eo((t - ta) / 0.4);
-      const resp = e > 0 ? 1 + 0.04 * Math.sin(2 * Math.PI * (t - ta) / 1.7) : 1;
+      const ta = llega(nd.d);
+      const e = eo(clamp((t - ta) / 0.4));
       const pop = 1 + 0.25 * Math.sin(Math.PI * clamp((t - ta) / 0.4));
-      nd.g.setAttribute('transform', `translate(${nd.x} ${nd.y}) scale(${(nd.s * resp * pop).toFixed(4)})`);
+      nd.g.setAttribute('transform', `translate(${nd.x} ${nd.y}) scale(${(nd.s * pop).toFixed(4)})`);
       nd.g.style.opacity = Math.max(fantasma, e).toFixed(3);
       nd.casa.setAttribute('fill', e > 0.5 ? 'var(--ink)' : 'none');
-      const dl = clamp((t - tp) / Math.max(0.2, ta - tp));
+      const dl = clamp((t - (ta - 0.35)) / 0.35);
       nd.enl.el.style.strokeDashoffset = (nd.enl.len * (1 - dl)).toFixed(1);
       nd.enl.el.style.opacity = (dl > 0 ? 0.45 : fantasma * 0.6).toFixed(3);
-      const ua = (t - ta) / 0.8;
+      const ua = (t - ta) / 0.6;
       if (ua < 0 || ua > 1) { nd.anillo.style.display = 'none'; return; }
       nd.anillo.style.display = '';
       nd.anillo.setAttribute('r', (32 + 80 * eo(ua)).toFixed(1));
       nd.anillo.style.opacity = (0.9 * (1 - ua)).toFixed(3);
     });
-    // enlaces a la etiqueta: se dibujan justo antes del último paso
+    // enlaces a la etiqueta: se dibujan con el último paso
     this.aEtiqueta.forEach(l => {
-      const d = clamp((t - (tL - 0.5)) / 0.45);
+      const d = clamp((t - tL) / 0.4);
       l.el.style.strokeDashoffset = (l.len * (1 - d)).toFixed(1);
-      l.el.style.opacity = (d > 0 ? (fin ? 0.45 : 0.6) : fantasma * 0.6).toFixed(3);
+      l.el.style.opacity = (d > 0 ? 0.45 : fantasma * 0.6).toFixed(3);
     });
-    // etiqueta: se voltea al llegar la onda y queda en acento con el último paso; luego respira
-    const et = this.et, f = clamp((t - tL) / 0.5);
+    // etiqueta: se voltea con el último paso y queda en acento con su texto
+    const et = this.et, f = clamp((t - tL - 0.3) / 0.5);
     const sy = f <= 0 ? 1 : Math.abs(Math.cos(Math.PI * f));
-    const resp = fin ? 1 + 0.015 * Math.sin(2 * Math.PI * (t - tL) / 1.6) : 1;
     const cambiada = f >= 0.5;
     et.el.style.opacity = Math.max(fantasma * 2.2, t >= t0 ? 0.85 : 0, cambiada ? 1 : 0).toFixed(3);
-    et.el.style.transform = `scale(${resp.toFixed(4)}, ${(Math.max(0.02, sy) * resp).toFixed(4)})`;
+    et.el.style.transform = `scale(1, ${Math.max(0.02, sy).toFixed(4)})`;
     et.el.style.background = cambiada ? 'var(--acento)' : 'transparent';
     et.el.style.borderColor = cambiada ? 'var(--acento)' : 'var(--ink)';
     et.barras.style.display = cambiada ? 'none' : 'flex';
     et.txt.style.display = cambiada ? '' : 'none';
     // leyendas: la del paso activo (antes del último); al final queda la anterior atenuada
-    let activo = -1; ps.forEach((p, i) => { if (t >= p.start) activo = i; });
     this.leyendas.forEach((d, i) => {
-      const e = eo((t - ps[i].start) / 0.45), piso = i === n - 2 ? 0.4 : 0;
-      const sale = 1 - (1 - piso) * eo((t - ps[i + 1].start) / 0.3);
+      const e = eo(clamp((t - ps[i].start) / 0.45)), piso = i === n - 2 ? 0.4 : 0;
+      const sale = 1 - (1 - piso) * eo(clamp((t - ps[i + 1].start) / 0.3));
       const op = e * sale;
       d.style.display = op > 0.001 ? 'flex' : 'none';
       d.style.opacity = op.toFixed(3);

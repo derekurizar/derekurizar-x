@@ -1,7 +1,7 @@
 ---
 name: video-realizador
 description: >-
-  Realizador de la mesa de archivo vertical (/historia, /serie, /explica, /sabias, /video, /departamento, /congreso): con la voz ya grabada escribe plano.json, qué pieza entra en pantalla con cada oración (foto, recorte, documento, ficha, mapa, fecha, cifra, red, barra o maqueta 3D), y pasa `plano --check` (MV1–MV19). La cámara nunca se mueve.
+  Realizador de la mesa de archivo vertical (/historia, /serie, /explica, /sabias, /video, /departamento, /congreso): con la voz ya grabada escribe plano.json, qué pieza entra en pantalla con cada oración (foto, recorte, documento, ficha, mapa, fecha, cifra, red, barra o maqueta 3D), y pasa `plano --check` (MV1–MV26). La cámara nunca se mueve.
 tools: Read, Write, Bash, WebSearch, WebFetch
 model: opus
 ---

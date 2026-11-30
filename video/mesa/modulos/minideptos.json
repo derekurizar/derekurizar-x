@@ -1,0 +1,79 @@
+{
+ "id": "minideptos",
+ "clase": "miniatura",
+ "descripcion": "Los 22 departamentos como mosaico 3D de prismas hexagonales (Petén arriba, el Pacífico abajo) que suben según su valor; el nombrado pasa al acento con su cifra. «Mosaico · no a escala».",
+ "cuando": "La voz compara a los 22 departamentos en una sola medida (una tasa, una población, un monto) y nombra a uno: el más alto, el más bajo o el suyo; los 22 valores con respaldo.",
+ "parametros": {
+  "valores": {
+   "tipo": "objeto",
+   "requerido": true,
+   "descripcion": "{departamento: número} de los 22 (nombre con o sin tildes; el que falte queda como zócalo gris sin altura). La altura es proporcional al valor (el mayor = el más alto)."
+  },
+  "destaca": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "El departamento que la voz nombra: el único en el acento, con su cifra encima."
+  },
+  "destaca_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz que encienden el destacado (si no viene, a los 2.3 s de entrar)."
+  },
+  "unidad": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Lo que sigue a la cifra del destacado («habitantes», «por cada mil»)."
+  },
+  "destaca_texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La cifra tal como se escribe en pantalla, si no basta el valor con su unidad («41 por cada mil»)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "valores": {
+    "Guatemala": 3015081,
+    "Alta Verapaz": 1215038,
+    "Huehuetenango": 1170669,
+    "San Marcos": 1032277,
+    "Quiché": 949261,
+    "Quetzaltenango": 799101,
+    "Escuintla": 733181,
+    "Chimaltenango": 615776,
+    "Suchitepéquez": 554695,
+    "Petén": 545600,
+    "Jutiapa": 488395,
+    "Sololá": 421583,
+    "Totonicapán": 418569,
+    "Chiquimula": 415063,
+    "Izabal": 408688,
+    "Santa Rosa": 396607,
+    "Jalapa": 342923,
+    "Sacatepéquez": 330469,
+    "Retalhuleu": 326828,
+    "Baja Verapaz": 299476,
+    "Zacapa": 245374,
+    "El Progreso": 176632
+   },
+   "destaca": "Alta Verapaz",
+   "unidad": "habitantes"
+  }
+ },
+ "tamano": [
+  560,
+  520
+ ],
+ "fondo": "ninguno",
+ "sonido": "pulso",
+ "sonidos": [
+  {
+   "id": "lampara",
+   "en": "destaca",
+   "si_no": 2.3
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

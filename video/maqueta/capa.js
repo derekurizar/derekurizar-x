@@ -38,8 +38,8 @@
   // ANOTACIONES (pulso, medida, etiqueta, reloj…): la capa 2D atada al 3D. Cada tipo es un módulo de
   // video/maqueta/anotaciones/<tipo>.js (MAQ.ANOTACIONES, ficha en el catálogo) que dibuja en la capa SVG (#anot svg) o en la
   // de texto (#anot .anot-txt). Se arman la primera vez que el motor pide un cuadro (los módulos cargan después de este
-  // archivo) y reciben `A` (abajo): dónde cae un ancla en t, un círculo en el suelo proyectado, crear elementos. Solo con el
-  // motor three (el tercer argumento de __capa: el mundo); en modo placa no hay anotaciones.
+  // archivo) y reciben `A` (abajo): dónde cae un ancla en t, un círculo en el suelo proyectado, crear elementos. Con el
+  // mundo como tercer argumento de __capa: el de motor.js, o el de placa.js (Blender: lugares fijos, cámara por cuadro).
   const ANOT = M.anotaciones || [], svgAnot = document.querySelector('#anot svg'), txtAnot = document.querySelector('#anot .anot-txt');
   let anotEst = null;
   const A = {
@@ -59,8 +59,17 @@
   let medidas = null;
   const medir = () => { medidas = { tit: TIT.map((x) => x.el.offsetTop + x.el.offsetHeight), card: MAR.map((x) => [x.card.offsetWidth, x.card.offsetHeight]) }; };
 
+  // la TINTA de la capa sigue al estilo del mundo que se ve (video con tramos de estilos distintos): en cada ventana de
+  // C.tinta_ventanas las variables de color de la capa son las de ese estilo; fuera, las del estilo de la capa (:root)
+  const TV = C.tinta_ventanas || [], TV_VARS = [...new Set(TV.flatMap((v) => Object.keys(v.vars)))];
+  let tvAct = -2;
+  const tinta = (t) => { let k = -1; for (let i = 0; i < TV.length; i++) if (t >= TV[i].desde && t < TV[i].hasta) { k = i; break; }
+    if (k === tvAct) return; tvAct = k; const raiz = document.documentElement.style;
+    for (const n of TV_VARS) { if (k < 0) raiz.removeProperty('--' + n); else raiz.setProperty('--' + n, String(TV[k].vars[n])); } };
+
   window.__capa = function (t, proyectar, mundo) {
     if (!medidas) medir();
+    if (TV.length) tinta(t);
     if (ANOT.length && mundo && svgAnot) {
       A.p = proyectar; A.mundo = mundo;
       if (!anotEst) { anotEst = []; const R = window.MAQ && window.MAQ.ANOTACIONES || {};

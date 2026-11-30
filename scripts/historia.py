@@ -49,6 +49,8 @@ Subcomandos (TRABAJO = sesiones/historia-<slug>/):
   tiempos TRABAJO              video.py tiempos con los constructores de foto, cita y capitulo (y el rótulo de acto), con
         V16 (la voz se aprieta donde se cortó dentro de un nombre o una cifra) → escenas.json
   fotos-contacto TRABAJO       fotos/contacto.png con todas las fotos (QA de contenido)
+  cita-audio TRABAJO --escena N [--palabras JSON]   m421: una cita con `audio` (la excepción a TM0): entrada del narrador +
+        0.4 s + el tramo del archivo recortado y a −18 LUFS → voz_N.mp3, palabras_N.json y la marca audio/archivo_N.json
   entregar TRABAJO [--salida DIR]   → historias/<fecha>-<slug>/ (video, 4:5, caption, fuentes.md, cronologia.md, guion.json)
   voz [--pendientes [--sueltas] | --solo N,N] | voz-falsa | descargar | partir | escuchar | grabar | montar | revisar TRABAJO [...]   → video.py
         (voz: un nodo por secuencia de 2–5 escenas (la voz de corrido) más las sueltas; --pendientes: solo lo que cambió o
@@ -88,13 +90,13 @@ OBJETIVO_DURO_S = 170   # H5 falla por encima (m023, m033, m052: guiones de 176 
 VD.DURACIONES["historia"] = {"s": OBJETIVO_S, "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2}   # V4: 120–180 s
 # la narración de corrido (v3, 2026-10-27): la voz real va a ≈ 145 palabras por minuto (medido: 416 palabras en 172 s),
 # así que 150 s son ≈ 360 palabras; PALABRAS orienta (aviso fuera), PALABRAS_DURO falla
-PALABRAS, PALABRAS_DURO = (320, 400), (280, 410)
+PALABRAS, PALABRAS_DURO = (320, 400), (280, 400)   # m242 (2026-11-17): > 400 palabras falla (antes 410; Pinulito 403, 167 s)
 # /serie (scripts/serie.py): la investigación compartida cubre toda la serie (hasta EJES_MAX_SERIE ejes) y cada parte es
 # un video de ≈ 90 s (formato «historia-serie» en video.json): aplicar_formato cambia estos valores al abrir el TRABAJO
 EJES_MAX_SERIE = 5
 PALABRAS_SERIE, PALABRAS_SERIE_DURO = (190, 250), (170, 265)
 FORMATOS = {"historia": {"OBJETIVO_S": 150, "OBJETIVO_MIN_S": 135, "OBJETIVO_AVISO_S": 165, "OBJETIVO_DURO_S": 170,
-                         "PALABRAS": (320, 400), "PALABRAS_DURO": (280, 410), "HECHOS_MIN": 6, "HILOS": (2, 6)},
+                         "PALABRAS": (320, 400), "PALABRAS_DURO": (280, 400), "HECHOS_MIN": 6, "HILOS": (2, 6)},   # m242: > 400 falla
             "historia-serie": {"OBJETIVO_S": 90, "OBJETIVO_MIN_S": 75, "OBJETIVO_AVISO_S": 105, "OBJETIVO_DURO_S": 110,
                                "PALABRAS": PALABRAS_SERIE, "PALABRAS_DURO": PALABRAS_SERIE_DURO, "HECHOS_MIN": 4,
                                "HILOS": (1, 4)},
@@ -121,6 +123,8 @@ def aplicar_formato(trabajo):
                    "OBJETIVO_DURO_S": min(DURACION_MAX_S, fo["OBJETIVO_DURO_S"] + extra),
                    "PALABRAS": (fo["PALABRAS"][0], fo["PALABRAS"][1] + pal),
                    "PALABRAS_DURO": (fo["PALABRAS_DURO"][0], fo["PALABRAS_DURO"][1] + pal)})
+    if (st.get("formato") or "historia") == "historia" and str(st.get("fecha") or "9") < GATES_1117_DESDE:
+        fo["PALABRAS_DURO"] = (fo["PALABRAS_DURO"][0], max(fo["PALABRAS_DURO"][1], 410))   # m242: lo ya aprobado no se tumba
     globals().update(fo)
     VD.DURACIONES["historia"] = {"s": fo["OBJETIVO_S"], "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2 if fo["OBJETIVO_S"] >= 150 else 0.22}
     return st
@@ -208,12 +212,52 @@ OTROS_OFICIALES = {"cicig.org": "CICIG", "un.org": "ONU", "oas.org": "OEA", "wor
                    "usgs.gov": "Servicio Geológico de EE. UU. (USGS)", "noaa.gov": "NOAA", "nasa.gov": "NASA",
                    # m302 (/video-3d, cuatro capitales, 2026-11-16): la ficha del Patrimonio Mundial (whc.unesco.org) es la
                    # fuente de Antigua y salía «NO CUENTA»
-                   "unesco.org": "UNESCO"}
+                   "unesco.org": "UNESCO",
+                   # m247 (/video-3d, frontera recta): SRE/CILA y la revista del INAH (el sufijo cubre sre.gob.mx y
+                   # revistas.inah.gob.mx)
+                   "gob.mx": "Gobierno de México",
+                   # /video-3d apagón total (2026-11-18): el operador del SNI y los del mercado regional salían
+                   # «NO CUENTA» y son la fuente primaria de los apagones y de las normas NCO
+                   "amm.org.gt": "AMM · Administrador del Mercado Mayorista",
+                   "enteoperador.org": "EOR · Ente Operador Regional", "crie.org.gt": "CRIE",
+                   # escenarios hipotéticos (hipotesis-*, 2026-11-18): el operador o el gobierno de otro país son la
+                   # fuente primaria de su propio caso (papel «referencia»)
+                   "gob.es": "Gobierno de España", "ree.es": "Red Eléctrica (España)", "ren.pt": "REN (Portugal)",
+                   "entsoe.eu": "ENTSO-E", "gov.uk": "Gobierno del Reino Unido", "coordinador.cl": "Coordinador Eléctrico Nacional (Chile)",
+                   "sec.cl": "SEC (Chile)", "gob.cl": "Gobierno de Chile", "pr.gov": "Gobierno de Puerto Rico",
+                   # /video-3d migrante de San Marcos (2026-11-18): la OIM (sus encuestas de migración y remesas viven en
+                   # infounitnca.iom.int), el PNUD y la estadística oficial de EE. UU. sobre la frontera (OHSS-DHS, CBP)
+                   # salían «NO CUENTA» y son la fuente primaria de la migración
+                   "iom.int": "OIM", "undp.org": "PNUD", "dhs.gov": "DHS (EE. UU.)", "cbp.gov": "CBP (EE. UU.)",
+                   # m414 (/video-3d Belice, 2026-11-19): los documentos primarios del diferendo salían «NO CUENTA». La CIJ
+                   # es organismo internacional (como la OEA, oas.org); el Hansard (api.parliament.uk) es el registro oficial
+                   # del Parlamento británico; la oficina de prensa de Belice es gobierno de la parte: cuenta como oficial,
+                   # pero solo respalda la POSTURA de Belice (el verificador la atribuye, nunca la da por hecho neutral)
+                   "icj-cij.org": "Corte Internacional de Justicia (CIJ)", "parliament.uk": "Parlamento del Reino Unido (Hansard)",
+                   "pressoffice.gov.bz": "Gobierno de Belice (oficina de prensa)",
+                   # /video-3d geotérmica de Zunil (2026-11-29): la IFC y la MIGA (Grupo Banco Mundial) publican la
+                   # ficha del proyecto Orzunil y salían «NO CUENTA»
+                   "ifc.org": "IFC (Grupo Banco Mundial)", "miga.org": "MIGA (Grupo Banco Mundial)"}
 ACADEMICAS = {"scielo.org", "jstor.org", "redalyc.org", "dialnet.unirioja.es", "persee.fr", "openedition.org",
               "flacso.edu.gt", "asies.org.gt", "icefi.org", "avancso.org.gt", "cirma.org.gt", "academia.edu",
               "britannica.com", "copernicus.org",
               # m302: revistas universitarias fuera de .edu (Ería, Universidad de Oviedo: reunido.uniovi.es)
-              "uniovi.es"}
+              "uniovi.es",
+              # m358: Global Forest Watch y el World Resources Institute (pérdida de bosque)
+              "globalforestwatch.org", "wri.org",
+              # m414: la Sociedad Americana de Derecho Internacional (ASIL Insights, análisis del caso ante la CIJ)
+              "asil.org",
+              # 2026-11-23 (/video-3d El Mirador): revistas arbitradas y su repositorio público (Ancient Mesoamerica en
+              # Cambridge University Press; Science y su copia de acceso público de la NSF)
+              "cambridge.org", "science.org", "par.nsf.gov",
+              # 2026-11-29 (/video-3d geotérmica de Zunil): los papers técnicos de geotermia (Geothermal Rising/GRC en
+              # mygeoenergynow.org) y los informes del programa de geotermia de la ONU en Islandia (UNU-GTP, en orkustofnun.is)
+              "mygeoenergynow.org", "orkustofnun.is"}
+# m358: fuentes que viven bajo un dominio genérico (un bucket): se aceptan por dominio + prefijo de ruta, nunca todo el
+# dominio (storage.googleapis.com aloja cualquier cosa). → clase
+RUTAS_FUENTE = {"storage.googleapis.com/earthenginepartners-hansen": "academica",
+                # las actas del Simposio de Investigaciones Arqueológicas en Guatemala (MUNAE, Ministerio de Cultura)
+                "mesoweb.com/Simposio": "academica"}   # Hansen et al., Global Forest Change
 # archivos, hemerotecas y museos (instituciones, no sitios de aficionados)
 ARCHIVOS = {"archive.org", "hemeroteca.prensalibre.com", "elpais.com/hemeroteca", "newspapers.com", "loc.gov",
             "archivohistoricopn.org", "nsarchive.gwu.edu", "nsarchive2.gwu.edu", "thehenryford.org", "si.edu",
@@ -227,7 +271,8 @@ INTERNACIONALES = {"nytimes.com": "nyt", "washingtonpost.com": "wapo", "latimes.
                    "forbes.com.mx": "forbes", "axios.com": "axios", "chicagotribune.com": "chicago-tribune",
                    "nbcnews.com": "nbc", "cbsnews.com": "cbs", "npr.org": "npr", "theworld.org": "the-world", "usatoday.com": "usa-today",
                    "time.com": "time", "elfinanciero.com.mx": "el-financiero", "expansion.mx": "expansion",
-                   "eleconomista.com.mx": "el-economista-mx"}
+                   "eleconomista.com.mx": "el-economista-mx",
+                   "mongabay.com": "mongabay", "rainforest-alliance.org": "rainforest-alliance"}   # m358
 # una nota de agencia publicada por otro diario cuenta como la agencia (su grupo, el mismo de FW.MEDIOS), no como el
 # diario: dos diarios con el mismo cable no son independientes y un diario fuera de la lista con el cable sí cuenta
 # (solo firmas: «(AP)» o «Por/By Associated Press»; el crédito de una foto, «Fulano, Associated Press», no cuenta)
@@ -251,6 +296,9 @@ NOMBRES_MEDIOS = {"prensalibre.com": "Prensa Libre", "guatevision.com": "Guatevi
 # una og:image de 1200×630 queda en ≈ 1.9× (2.2× con el Ken Burns) y la página la oscurece un poco más (brillo 0.45
 # en vez de 0.55) y le pone el grano encima para que el aumento no se vea en bloques
 FOTO_LADO_MIN, FOTO_LADO_AVISO = 480, 600     # material de archivo: 480 vale con aviso (a 480 px de alto, ≈ 2.9×)
+# el retrato que solo va en la ficha de una persona (≈ 210×250 px en pantalla): basta 300 px de lado corto; nunca a
+# sangre ni como pieza `foto` (H7, mesa YT16). Caso Rosenberg, 2026-11-17: de Mendizábal y García no había otra.
+FOTO_LADO_FICHA = 300
 # --encaje contener: el lienzo deja la imagen entera, con el margen del Ken Burns, en cualquier lámina de proporción
 # 0.9 (MARCO_ANGOSTO: la de noticia.html) a 1.15 (MARCO_ANCHO); la página la muestra más clara y casi sin Ken Burns,
 # para que se lea entera
@@ -378,6 +426,7 @@ def cmd_preparar(a):
         st["realizacion"] = VD.realizacion_de("historia", getattr(a, "realizacion", None))
     st.update({"tipo": "historia", "slug": slug, "tema": a.tema, "fecha": datetime.date.today().isoformat(),
                "hilo": VD.rel(os.path.join(trabajo, "base")), "paleta": paleta, "musica": pista["id"],
+               "musica_provisional": None if a.musica else pista["id"],   # m316: la de preparar; consolidar la reelige por tema
                "musica_forzada": a.musica, "duracion": "historia", "objetivo_s": OBJETIVO_S,
                "ganchos_recientes": rec_g, "cierres_recientes": rec_c, "animaciones_recientes": [] if a.fixture else animaciones_recientes(slug),
                "promesas_recientes": [] if a.fixture else VD.promesas_recientes(slug)})
@@ -446,6 +495,11 @@ def clasificar_dominio(url, propios=()):
     c, g = FW.clasificar(url)
     if c:
         return c, g
+    ruta = (urllib.parse.urlparse(url).path or "").lstrip("/")
+    for k, clase in RUTAS_FUENTE.items():   # m358: dominio + prefijo de ruta (el segmento entero, no un prefijo suelto)
+        dk, _, pk = k.partition("/")
+        if d == dk and (ruta == pk or ruta.startswith(pk + "/")):
+            return clase, k
     for tabla, clase in ((OTROS_OFICIALES, "oficial"), (INTERNACIONALES, "medio")):
         for k, v in tabla.items():
             if d == k or d.endswith("." + k):
@@ -564,7 +618,27 @@ def cmd_leer(a):
     if a.buscar:
         t = plano(open(os.path.join(RAIZ, meta["archivo"]), encoding="utf-8", errors="replace").read())
         print("cita %s en el texto" % ("SÍ está" if plano(a.buscar) in t else "NO está"))
+    if getattr(a, "contexto", None):
+        crudo = open(os.path.join(RAIZ, meta["archivo"]), encoding="utf-8", errors="replace").read()
+        ors = oraciones_con(crudo, a.contexto)
+        print("contexto «%s»: %d oración(es)" % (a.contexto, len(ors)))
+        for k, o in enumerate(ors[:CONTEXTO_MAX], 1):
+            print("  %d. %s" % (k, o))
+        if len(ors) > CONTEXTO_MAX:
+            print("  … y %d más (afina el término)" % (len(ors) - CONTEXTO_MAX))
     return 0
+
+
+CONTEXTO_MAX = 12
+
+
+def oraciones_con(texto, termino):
+    """m174: las oraciones completas del texto guardado que contienen el término (comparado sin tildes ni mayúsculas): el
+    extracto de un recorte o de una cita sale de aquí sin abrir la nota a mano."""
+    t = re.sub(r"\s+", " ", texto or "")
+    clave = plano(termino)
+    ors = re.split(r"(?<=[.!?…»”])\s+(?=[«“¿¡A-ZÁÉÍÓÚÑ0-9])", t)
+    return [o.strip() for o in ors if clave and clave in plano(o)]
 
 
 # ---------- fotos: Wikimedia Commons (con licencia), oficiales, del medio o de la empresa ----------
@@ -697,9 +771,17 @@ def cmd_foto(a):
                                                capture_output=True, text=True).stdout.strip().split("x")[:2])
     except Exception as ex:  # noqa: BLE001
         return falla("no se pudo bajar o leer la foto %s (%s)" % (url, ex))
-    if min(w, h) < FOTO_LADO_MIN:
-        return falla("H7 %s: %d×%d (lado corto < %d px): busca otra" % (url, w, h, FOTO_LADO_MIN))
-    if min(w, h) < FOTO_LADO_AVISO:
+    if getattr(a, "solo_ficha", False):
+        if not rec.get("retrato_de"):
+            print("--solo-ficha va con --retrato-de: es el retrato de la ficha de una persona", file=sys.stderr)
+            return 2
+        if min(w, h) < FOTO_LADO_FICHA:
+            return falla("H7 %s: %d×%d (lado corto < %d px, aun para una ficha): busca otra" % (url, w, h, FOTO_LADO_FICHA))
+        rec["solo_ficha"] = True
+    elif min(w, h) < FOTO_LADO_MIN:
+        return falla("H7 %s: %d×%d (lado corto < %d px): busca otra, o si es el retrato de una persona y no hay otro, "
+                     "--solo-ficha (≥ %d px: solo en su ficha)" % (url, w, h, FOTO_LADO_MIN, FOTO_LADO_FICHA))
+    if min(w, h) < FOTO_LADO_AVISO and not rec.get("solo_ficha"):
         print("AVISO %s: %d×%d, por debajo de %d px: a sangre se verá blanda (la página la oscurece un poco más)"
               % (a.id, w, h, FOTO_LADO_AVISO))
     os.makedirs(os.path.join(trabajo, "fotos"), exist_ok=True)
@@ -936,6 +1018,39 @@ def numeros_de(texto):
     return out
 
 
+RE_PIDE_ALCANCE = re.compile(r"\bpib\b|producto interno|poblaci[oó]n|habitantes|veh[ií]culos|parque vehicular|automotor", re.I)
+ALCANCES = ("nacional", "departamental", "municipal", "metropolitano", "sin_dato")
+RE_DICE_PAIS = re.compile(r"\b(?:todo el|al|del|el) pa[ií]s\b|\bnacional(?:es|mente)?\b|\btoda guatemala\b|\btodos los guatemaltecos\b", re.I)
+
+
+def alcance_contra_pantalla(escenas, H):
+    """m152: una escena que dice «el país» o «nacional» (golpe, titular, pantalla, línea o voz) con una cifra cuyo `alcance`
+    no es nacional (departamental, metropolitano, sin_dato) → AVISO: la cifra es de una parte, la frase la vuelve de todos."""
+    cifras = [c for c in H.get("cifras") or [] if c.get("alcance") and c["alcance"] != "nacional" and isinstance(c.get("valor"), (int, float))]
+    for i, e in enumerate(escenas, 1):
+        textos = " ".join(str(e.get(k) or "") for k in ("golpe", "titular", "pantalla", "linea", "texto"))
+        m = RE_DICE_PAIS.search(textos)
+        if not m:
+            continue
+        cerca = [c for c in cifras if c["id"] in (e.get("cifras") or []) or VD.escribe_numero(float(c["valor"]), [textos])]
+        for c in cerca[:1]:
+            print("AVISO H4 escena %d: dice «%s» con la cifra %s («%s»), cuyo alcance es %s: di de dónde es (la metrópoli, el "
+                  "departamento) o usa una cifra nacional" % (i, m.group(), c["id"], c.get("texto"), c["alcance"]))
+
+
+def numeros_cita(texto):
+    """[(valor, None)] de los números de una cita, para cotejar un hecho o una cifra: además de los dígitos de siempre, los
+    escritos en palabras o mixtos («dos mil 300», m069) y los separadores de la época mezclados («Q5.294,911.44», m368),
+    con el lector de scripts/verificacion.py (el mismo de /hilo)."""
+    out = [(round(float(m.group().replace(",", "")), 6), None) for m in RE_NUMERO.finditer(texto or "")]
+    vistos = {v for v, _ in out}
+    for v, _ in VM.numeros(texto or ""):
+        if round(v, 6) not in vistos:
+            vistos.add(round(v, 6))
+            out.append((round(v, 6), None))
+    return out
+
+
 def revisar_eje(v, trabajo, propios):
     """H1–H3 sobre verificacion_<eje>.json → (fallas, avisos)."""
     fallas, avisos = [], []
@@ -992,7 +1107,7 @@ def revisar_eje(v, trabajo, propios):
             fallas.append("H2 %s: el año %s no está en ninguna cita (ni es el año de publicación de la fuente): cita el "
                           "fragmento que lo dice o pon precision aprox" % (hid, anio))
         for tok, val, _ in numeros_de(h.get("texto")):
-            if VM.sueltos_prensa(tok, [(round(float(m.group().replace(",", "")), 6), None) for m in RE_NUMERO.finditer(citas)]):
+            if VM.sueltos_prensa(tok, numeros_cita(citas)):
                 fallas.append("H2 %s: el número «%s» del texto no está en sus citas" % (hid, tok))
     for c in v.get("cifras") or []:
         cid, est = c.get("id") or "?", c.get("estado")
@@ -1008,13 +1123,20 @@ def revisar_eje(v, trabajo, propios):
         if not isinstance(c.get("valor"), (int, float)) or isinstance(c.get("valor"), bool):
             fallas.append("H1 %s: valor numérico" % cid)
             continue
+        # m152: de qué territorio es una cifra de % del PIB, población o vehículos («cerca del 10 % del PIB» del Plan Maestro
+        # era de la metrópoli y el golpe dijo «lo pierde todo el país»)
+        if c.get("alcance") not in (None, "") + ALCANCES:
+            fallas.append("H1 %s: alcance %s" % (cid, " | ".join(ALCANCES)))
+        elif not c.get("alcance") and RE_PIDE_ALCANCE.search(" ".join(str(c.get(k) or "") for k in ("concepto", "unidad", "texto"))):
+            avisos.append("H1 %s: «%s» es de PIB, población o vehículos: registra «alcance» (%s) para que el guion no lo "
+                          "cuente como de todo el país si no lo es" % (cid, c.get("texto"), " | ".join(ALCANCES)))
         validas, _ = revisar_fuentes(c, propios, fallas, avisos, cid)
         grupos, clases = {g for _, g, _ in validas}, {k for k, _, _ in validas}
         if est == "confirmado" and len(grupos) < 2 and not clases & {"oficial", "academica"}:
             fallas.append("H2 %s: una cifra confirmada pide 2 fuentes independientes o una oficial o académica" % cid)
         if est in ("una_fuente", "en_disputa") and not validas:
             fallas.append("H2 %s: %s pide ≥ 1 fuente válida" % (cid, est))
-        nums = [(round(float(m.group().replace(",", "")), 6), None) for _, _, f in validas for m in RE_NUMERO.finditer(f.get("cita") or "")]
+        nums = [x for _, _, f in validas for x in numeros_cita(f.get("cita") or "")] + numeros_cita(c.get("transcripcion") or "")
         if VM.sueltos_prensa(c.get("texto") or "", [(round(float(c["valor"]), 6), VM.factor_unidad(c.get("unidad"))), (round(float(c["valor"]), 6), None)]):
             fallas.append("H2 %s: «%s» no es su valor %s" % (cid, c.get("texto"), c["valor"]))
         elif (c.get("calculo") or "").strip():
@@ -1062,8 +1184,9 @@ def revisar_foto(rec, trabajo):
         f.append("H7 %s: origen %s" % (fid, "|".join(ORIGENES_FOTO)))
     if rec.get("origen") == "commons" and not (LICENCIA_LIBRE.match(rec.get("licencia") or "") and not LICENCIA_NO.search(rec.get("licencia") or "")):
         f.append("H7 %s: licencia de Commons «%s» no libre" % (fid, rec.get("licencia")))
-    if min(rec.get("tamano") or [0]) < FOTO_LADO_MIN:
-        f.append("H7 %s: lado corto < %d px" % (fid, FOTO_LADO_MIN))
+    minimo = FOTO_LADO_FICHA if rec.get("solo_ficha") and rec.get("retrato_de") else FOTO_LADO_MIN
+    if min(rec.get("tamano") or [0]) < minimo:
+        f.append("H7 %s: lado corto < %d px" % (fid, minimo))
     if ILUSTRACION.search(rec.get("descripcion") or "") and not rec.get("referencia"):
         f.append("H7 %s: «%s» es una ilustración o un render, no una foto del hecho: busca una foto o márcala de referencia (m024)"
                  % (fid, (rec.get("descripcion") or "")[:60]))
@@ -1103,6 +1226,79 @@ def reclasificar(trabajo, eje=None, aplicar=False):
     return 0
 
 
+CLASES_ID = (("hechos", "h"), ("cifras", "c"), ("citas", "q"), ("fotos", "f"))
+
+
+def _items_eje(trabajo, eje):
+    """{id: (clase, texto)} de hallazgos_<eje>.json y de verificacion_<eje>.json (cada uno por separado)."""
+    out = []
+    for nombre in ("hallazgos", "verificacion"):
+        r = os.path.join(trabajo, "%s_%s.json" % (nombre, eje))
+        d = {}
+        try:
+            x = leer(r) if os.path.exists(r) else {}
+        except ValueError:
+            x = {}
+        for k, _ in CLASES_ID:
+            for it in x.get(k) or []:
+                if isinstance(it, dict) and it.get("id"):
+                    d[it["id"]] = (k, str(it.get("texto") or it.get("descripcion") or ""))
+                elif isinstance(it, str):
+                    d[it] = (k, "")
+        out.append(d)
+    return out
+
+
+def ids_libres(trabajo, eje):
+    """m150: el siguiente id libre por clase del eje, contando hallazgos y verificación: «ori-h07 · ori-c03 · ori-q02 · ori-f04»."""
+    usados = set()
+    for d in _items_eje(trabajo, eje):
+        usados |= set(d)
+    usados |= {os.path.basename(x)[:-5] for x in glob.glob(os.path.join(trabajo, "fotos", "%s-f*.json" % eje))}
+    libres = []
+    for _, c in CLASES_ID:
+        ns = [int(m.group(1)) for u in usados for m in [re.fullmatch(r"%s-%s(\d+)" % (re.escape(eje), c), u)] if m]
+        libres.append("%s-%s%02d" % (eje, c, max(ns or [0]) + 1))
+    return libres
+
+
+def ids_que_chocan(trabajo, ejes):
+    """m150: un id de hallazgos_<eje>.json que verificacion_<eje>.json ya usa para OTRA cosa (al relanzar un eje, el
+    investigador reusó aer-h23 y aer-c16 con otro contenido): falla, renumera con el id libre que da el digesto."""
+    f = []
+    for eje in ejes:
+        hz, ver = _items_eje(trabajo, eje)
+        for iid, (k, t) in hz.items():
+            if iid not in ver or not t or not ver[iid][1]:
+                continue
+            ra, rb = raices_de(t), raices_de(ver[iid][1])
+            if ver[iid][0] != k or (ra and rb and len(ra & rb) < 0.3 * min(len(ra), len(rb))):
+                f.append("H1 %s: el id de hallazgos_%s.json ya es otra cosa en verificacion_%s.json («%s» frente a «%s»): "
+                         "renumera el hallazgo con el siguiente libre (%s)" % (iid, eje, eje, t[:50], ver[iid][1][:50],
+                                                                               " · ".join(ids_libres(trabajo, eje))))
+    return f
+
+
+def revelaciones_sin_hecho(enc, vs):
+    """m068: cada revelación del encuadre y cada punto de la espina tiene al menos un hecho o una cifra publicable que lo
+    cuente (comparten ≥ 2 raíces); si no, el acto que lo necesitaba queda sin pagar (Ron Zacapa, R3) → avisos."""
+    textos = [raices_de(" ".join(str(x.get(k) or "") for k in ("texto", "concepto"))) for v in vs for clase in ("hechos", "cifras")
+              for x in v.get(clase) or [] if x.get("estado") in PUBLICABLES]
+    av = []
+    metas = [("revelación R%d" % k, r) for k, r in enumerate(enc.get("revelaciones") or [], 1) if isinstance(r, str)]
+    for k in PUNTOS_ESPINA:
+        p = (enc.get("espina") or {}).get(k)
+        fr = p.get("frase") if isinstance(p, dict) else p if isinstance(p, str) else None
+        if fr:
+            metas.append(("espina: %s" % k.replace("_", " "), fr))
+    for que, frase in metas:
+        rf = raices_de(frase)
+        if len(rf) >= 2 and not any(len(rf & t) >= 2 for t in textos):
+            av.append("H1 %s («%s») no tiene ningún hecho publicable que la cuente: búscalo en su eje o re-encuadra antes del "
+                      "guion" % (que, frase[:70]))
+    return av
+
+
 def cmd_hechos(a):
     trabajo = os.path.abspath(a.trabajo)
     if getattr(a, "reclasificar", False):
@@ -1114,6 +1310,7 @@ def cmd_hechos(a):
         return falla("hechos: --check o --reclasificar")
     enc = encuadre(trabajo)
     es3d = es_video3d(trabajo)   # m300: /video-3d no lleva fotos (H7, H12) y su verificacion_anios.json no tiene hechos
+    sin_fotos = es3d or getattr(a, "sin_fotos", False)   # m247, m295: también a mano, sin detectar el TRABAJO
     propios = enc.get("dominios_propios") or []
     rutas = [os.path.join(trabajo, "verificacion_%s.json" % a.eje)] if a.eje else sorted(glob.glob(os.path.join(trabajo, "verificacion_*.json")))
     fallas, avisos, n, casos, vs = [], [], 0, 0, []
@@ -1130,7 +1327,7 @@ def cmd_hechos(a):
         avisos += av
         casos += len(v.get("casos") or [])
         n += sum(1 for h in v.get("hechos") or [] if h.get("estado") in PUBLICABLES)
-        if not es3d and len(set(v.get("fotos") or [])) < FOTOS_POR_EJE:
+        if not sin_fotos and len(set(v.get("fotos") or [])) < FOTOS_POR_EJE:
             fallas.append("H7 eje %s: %d foto(s); cada eje trae ≥ %d (la del hecho o, si no hay, una de referencia del lugar, "
                           "la institución, la persona, el producto o la época: historia.py foto … --referencia)"
                           % (v.get("eje") or os.path.basename(r)[13:-5], len(set(v.get("fotos") or [])), FOTOS_POR_EJE))
@@ -1140,12 +1337,17 @@ def cmd_hechos(a):
                 fallas.append("H7 %s: falta fotos/%s.json (python3 scripts/historia.py foto …)" % (fid, fid))
             else:
                 fallas += revisar_foto(leer(ruta_f), trabajo)
+    fallas += ids_que_chocan(trabajo, [a.eje] if a.eje else [v.get("eje") for v in vs if v.get("eje")])   # m150
+    if not a.eje and not es3d:
+        avisos += revelaciones_sin_hecho(enc, vs)   # m068
+    if not es3d:
+        avisos += avisos_dominios(trabajo, enc)   # m243
     if not a.eje and (enc.get("sensibles") or {}).get("justicia") and not casos:
         fallas.append("H3 historia de justicia: cada persona señalada lleva su estado del caso a la fecha de la consulta (casos[] "
                       "en la verificación de su eje)")
     # H12: una foto del protagonista (la del gancho). Sin --eje falla; con --eje falla solo si la tiene a mano (la og:image de
     # una fuente que ya leyó y lo nombra: 0 búsquedas), si no avisa
-    prot, sugerencias = protagonistas(trabajo), []
+    prot, sugerencias = ([] if sin_fotos else protagonistas(trabajo)), []
     recs = [leer(r) for r in sorted(glob.glob(os.path.join(trabajo, "fotos", "*.json")))]
     con_prot = [r["id"] for r in recs if es_protagonista(r, prot)]
     if prot and not con_prot:
@@ -1278,12 +1480,38 @@ def consolidar(trabajo):
         cambia = True
     # la música va por el tema del encuadre (musica_tema), no por el color
     pt = None if st.get("musica_forzada") or not enc.get("musica_tema") else VD.elegir_musica_tema(enc["musica_tema"], st.get("slug"))
-    if pt and pt["id"] != st.get("musica") and st.get("musica_tema") != enc["musica_tema"]:
+    # m316: también si la pista de ahora no es del tema (la provisional de preparar, o la que dejó un cambio de paleta)
+    if pt and pt["id"] != st.get("musica") and (st.get("musica_tema") != enc["musica_tema"]
+                                                  or enc["musica_tema"] not in temas_de_pista(st.get("musica"))):
         st["musica"], st["musica_tema"] = pt["id"], enc["musica_tema"]
         cambia = True
     if cambia:
         escribir(os.path.join(trabajo, "video.json"), st)
     return H
+
+
+def temas_de_pista(pid):
+    try:
+        cat = leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"]
+    except (OSError, ValueError, KeyError):
+        return []
+    return next((x.get("temas") or [] for x in cat if x.get("id") == pid), [])
+
+
+def aviso_musica(trabajo):
+    """H8m (m316): la música del video es la del tema del encuadre, no la provisional que eligió preparar por la paleta
+    (Cementos Progreso quedó con la de preparar). Solo aviso: consolidar la reelige; --musica la fuerza."""
+    st = leer(os.path.join(trabajo, "video.json")) if os.path.exists(os.path.join(trabajo, "video.json")) else {}
+    mt = encuadre(trabajo).get("musica_tema") if os.path.exists(os.path.join(trabajo, "encuadre.json")) else None
+    if st.get("musica_forzada") or not st.get("musica"):
+        return None
+    if mt and mt not in temas_de_pista(st["musica"]):
+        return ("AVISO H8m la música %s no es del tema «%s» del encuadre%s: corre consolidar (la reelige por tema) o fuerza "
+                "una con --musica" % (st["musica"], mt, " (es la provisional de preparar)" if st["musica"] == st.get("musica_provisional") else ""))
+    if not mt and st["musica"] == st.get("musica_provisional"):
+        return ("AVISO H8m la música %s es la provisional de preparar y el encuadre no trae «musica_tema»: el editor elige el "
+                "tema y consolidar la reelige" % st["musica"])
+    return None
 
 
 def cmd_premisas(a):
@@ -1409,10 +1637,78 @@ def visual_del_gancho(e, cifras, valores):
         f.append("H12 la foto del gancho «%s» no muestra al protagonista (%s): la primera imagen dice de qué va la historia; usa %s"
                  % (d.get("foto"), " / ".join(encuadre(TRABAJO_ACTUAL).get("protagonista")),
                     ", ".join(con) if con else "una foto bajada con --protagonista (hechos --check imprime las candidatas)"))
+    elif fo and prot:
+        f += gate_nuevo(gancho_sin_retrato(d, fo))   # m291
     et = (d.get("etiqueta") or "").strip()
     if len(et) > ETIQUETA_GANCHO:
         f.append("visual foto: «etiqueta» de ≤ %d caracteres (la época y el lugar: «Amatitlán · 2015»)" % ETIQUETA_GANCHO)
     return {"tipo": "foto", "foto": fo and fo.get("archivo"), "credito": fo and fo.get("credito"), "etiqueta": et, "numeros": []}, f
+
+
+GANCHOS_CHECK = False   # cmd_ganchos --check lo enciende
+
+
+def gancho_llano_de_parte(pant, lin, texto):
+    """m287: un candidato a gancho no narra llano un hecho en_disputa o de parte (alegato, estimación, opinión): «Tortrix
+    nació para los escolares» era lo que dijeron sus gerentes y llegó al usuario como hecho. Se compara cada oración de la
+    voz, la pantalla y la línea con esos hechos (≥ 2 raíces en común y ≥ 60 % de las suyas, sin el protagonista ni
+    Guatemala, y ≥ 25 % de las del hecho); con atribución en la misma oración («dicen sus gerentes») pasa. → fallas R15."""
+    H = H_ACTUAL or {}
+    de_parte = [h for h in H.get("hechos") or [] if h.get("estado") == "en_disputa" or h.get("tipo_hecho") in ATRIBUIR_SIEMPRE]
+    if not de_parte:
+        return []
+    fuera = set()
+    for x in (encuadre(TRABAJO_ACTUAL).get("protagonista") or []) if TRABAJO_ACTUAL else []:
+        fuera |= raices_de(x)
+    fuera |= raices_de("Guatemala guatemalteco guatemalteca")
+    f = []
+    frases = [x for x in re.split(r"(?<=[.!?…])\s+", VD.sin_pausas(texto or "")) if x.strip()] + [x for x in (pant, lin) if (x or "").strip()]
+    for fr in frases:
+        if ATRIBUCION.search(fr):
+            continue
+        rf = raices_de(fr) - fuera
+        if len(rf) < 2:
+            continue
+        for h in de_parte:
+            rh = raices_de(h.get("texto") or "") - fuera
+            com = rf & rh
+            if len(com) >= 2 and len(com) >= 0.6 * len(rf) and len(com) >= 0.25 * len(rh):
+                f.append("R15 «%s» cuenta llano el hecho %s (%s: «%s»): en el gancho va atribuido («dicen sus gerentes…») "
+                         "o se elige otro momento" % (fr.strip()[:60], h["id"], h.get("tipo_hecho") if h.get("tipo_hecho") in ATRIBUIR_SIEMPRE
+                                                      else h.get("estado"), (h.get("texto") or "")[:60]))
+                break
+    return f
+
+
+RE_PIE_NO_RETRATO = re.compile(r"\b(anuncio|publicidad|campa[ñn]a|afiche|cartel|valla|logo|marca|local|tienda|sede|fachada|"
+                               r"producto|empaque|etiqueta|botella|bolsa|edificio|f[aá]brica|planta|ilustraci[oó]n|dibujo|"
+                               r"modelo|de referencia)\b", re.I)
+
+
+def gancho_sin_retrato(d, fo):
+    """H12 (m291): si el protagonista es una PERSONA y la foto del gancho no es su retrato (`retrato_de` de otra persona o
+    vacío: un anuncio con un modelo, el local, el producto), el espectador cree que la cara es la suya. La foto pasa solo con
+    una «etiqueta» (o `pie`) en visual_datos que diga lo que es («Anuncio de la marca · 2017»); sin pie, falla."""
+    if not TRABAJO_ACTUAL:
+        return []
+    enc = encuadre(TRABAJO_ACTUAL)
+    prot = {VD._plano(x) for x in enc.get("protagonista") or [] if (x or "").strip()}
+    # la persona protagonista: su nombre o un alias es el protagonista, o sus palabras están todas en él («Saúl Méndez» en
+    # la marca «Saúl E. Méndez»)
+    personas = [p for p in enc.get("personajes") or [] if isinstance(p, dict) and es_persona(p)
+                and any(c in prot or (len(c.split()) >= 2 and any(set(c.split()) <= set(x.split()) for x in prot))
+                        for c in claves_personaje(p))]
+    if not personas:
+        return []
+    claves = {VD._plano(c) for p in personas for c in claves_personaje(p)}
+    if VD._plano(fo.get("retrato_de") or "") in claves:
+        return []
+    pie = " ".join((d.get(k) or "") for k in ("etiqueta", "pie")).strip()   # la etiqueta es el pie que se ve sobre la foto
+    if pie and RE_PIE_NO_RETRATO.search(pie):
+        return []
+    return ["H12 la foto del gancho «%s» no es un retrato de %s (retrato_de: %s): quien la vea creerá que esa cara es la suya. "
+            "Usa su retrato o di en la «etiqueta» de visual_datos lo que es («Anuncio de la marca · 2017», «Local de la "
+            "zona 1»)" % (d.get("foto"), personas[0]["nombre"], fo.get("retrato_de") or "ninguno")]
 
 
 def reglas_gancho(e, voz_p, ctx):
@@ -1477,6 +1773,8 @@ def reglas_gancho(e, voz_p, ctx):
     if fam in (rec.get("familias") or []):
         f.append("R9 la familia «%s» ya abrió una de las últimas %d piezas (%s): usa otra" % (fam, ROTACION_FAMILIAS, ", ".join(rec["familias"])))
     f += VD.reglas_r14(pant, lin, texto, voz_p)   # R14 sujeto reconocible: ni «430» ni «¿Sabías que…?» en la pantalla
+    if GANCHOS_CHECK:
+        f += gancho_llano_de_parte(pant, lin, texto)   # m287: solo en ganchos --check (el elegido ya no se tumba en el guion)
     return f, av
 
 
@@ -1508,10 +1806,121 @@ def V9_de_video(x):
 
 def secuencias_por_defecto(g):
     """Las secuencias de voz (H20) cuando el guion no las trae: tramos de escenas consecutivas del mismo acto, de 2 a
-    SECUENCIA[1], que se cortan antes de un giro o de un rótulo (abren una secuencia); el gancho y el cierre van solos."""
+    SECUENCIA[1], que se cortan antes de un giro o de un rótulo (abren una secuencia); el gancho, el cierre y una cita
+    con audio de archivo (m421: el narrador graba solo su entrada) van solos."""
     def rompe(e):   # un giro o un rótulo abren una secuencia
         return e.get("giro") or rotulo_de(e)
-    return VD.secuencias_por_defecto(g, rompe=rompe)
+    out = []
+    sueltas = {i for i, e in enumerate(g.get("escenas") or [], 1) if con_audio(e)}
+    for sec in VD.secuencias_por_defecto(g, rompe=rompe):
+        tramo = []
+        for n in sec + [None]:
+            if n is None or n in sueltas:
+                if len(tramo) >= 2:
+                    out.append(tramo)
+                tramo = []
+            else:
+                tramo.append(n)
+    return out
+
+
+# ---------- m421: la cita con el audio de archivo (la excepción a TM0) ----------
+# Desde TM0 (2026-11-07) una declaración va como cita leída por el narrador. Con la opción explícita `audio` en una escena
+# `cita`, la frase la dice el audio real (una radio, un discurso): el narrador graba solo su entrada («Y entonces, Árbenz
+# anunció:») y `cita-audio` le pega el tramo del archivo recortado y normalizado. El texto de la escena sigue llevando la
+# cita literal AL FINAL (es la transcripción que se enciende en pantalla y lo que alinea la voz), pero el prompt de la
+# voz se queda en la entrada. La mesa la pinta como `cita` con `grabada: <crédito>`.
+CITA_AUDIO_LUFS = -18.0
+CITA_AUDIO_PAUSA_S = 0.4   # entre la entrada del narrador y el audio de archivo
+CITA_AUDIO_CAMPOS = ("archivo", "desde", "hasta", "credito")
+# m421: `audio` de la cita ya está en ESCENA_CLAVES de video.py (tipo objeto)
+
+
+def con_audio(e):
+    return isinstance(e, dict) and e.get("tipo") == "cita" and isinstance(e.get("audio"), dict)
+
+
+def entrada_de_cita(texto, cita):
+    """El texto de la escena hasta donde empieza la cita literal (lo que lee el narrador), o None si la cita no está al final."""
+    t = (texto or "").rstrip()
+    c = (cita or "").strip().rstrip(".!?…»\"' ")
+    k = t.rfind(c) if c else -1
+    if k < 0 or t[k + len(c):].strip(".!?…»\"' "):
+        return None
+    return t[:k].rstrip()
+
+
+def ruta_audio_archivo(trabajo, archivo):
+    if not archivo:
+        return None
+    if os.path.isabs(archivo):
+        return archivo
+    for base in (trabajo, RAIZ):
+        if base and os.path.exists(os.path.join(base, archivo)):
+            return os.path.join(base, archivo)
+    return os.path.join(trabajo or RAIZ, archivo)
+
+
+def revisar_cita_audio(i, e, q, g):
+    """H4/TM0 de una cita con `audio` (m421): {archivo, desde, hasta, credito} con 0 ≤ desde < hasta, el archivo existe,
+    la cita literal cierra el texto (el narrador dice antes su entrada, con quién lo dijo), la entrada no está vacía y la
+    escena no va dentro de una secuencia de voz. → [fallas]."""
+    a, f = e.get("audio"), []
+    forma = "{archivo, desde, hasta, credito} (segundos del archivo; crédito «Audio: <emisora o archivo>, <fecha>»)"
+    if not isinstance(a, dict) or any(a.get(k) in (None, "") for k in CITA_AUDIO_CAMPOS):
+        return ["TM0 escena %d: la cita con audio de archivo lleva `audio`: %s" % (i, forma)]
+    if not all(isinstance(a[k], (int, float)) and not isinstance(a[k], bool) for k in ("desde", "hasta")) or not 0 <= a["desde"] < a["hasta"]:
+        f.append("TM0 escena %d: audio.desde y audio.hasta son segundos del archivo, 0 ≤ desde < hasta" % i)
+    if TRABAJO_ACTUAL and not os.path.isfile(ruta_audio_archivo(TRABAJO_ACTUAL, a["archivo"])):
+        f.append("TM0 escena %d: el audio «%s» no está (ruta relativa al TRABAJO o a la raíz)" % (i, a["archivo"]))
+    if not str(a["credito"]).strip():
+        f.append("TM0 escena %d: el audio de archivo lleva su crédito en pantalla (`credito`)" % i)
+    entrada = entrada_de_cita(e.get("texto"), q.get("texto"))
+    if entrada is None:
+        f.append("TM0 escena %d: con audio de archivo, la cita literal («%s…») cierra el texto de la escena: el narrador lee "
+                 "solo lo de antes y el archivo dice la cita" % (i, (q.get("texto") or "")[:40]))
+    elif len(VD._plano(entrada)) < 3:
+        f.append("TM0 escena %d: con audio de archivo, el narrador presenta la cita antes («Y entonces, Árbenz anunció:»)" % i)
+    if any(i in (s if isinstance(s, list) else s.get("escenas") or []) for s in g.get("secuencias") or []):
+        f.append("TM0 escena %d: la cita con audio de archivo se graba sola: sácala de la secuencia de voz" % i)
+    return f
+
+
+def marcar_citas_con_audio(ruta_loc, g, H):
+    """m421: en locucion.json, la escena cita con `audio` deja en `prompt` solo la entrada del narrador (la cita la dice el
+    archivo; `voz` sigue entera para alinear las palabras), no se coteja con whisper (`escucha_omitir`) y lleva
+    `audio_archivo` (archivo, desde, hasta, crédito); los créditos de voz bajan en lo que el narrador no lee."""
+    loc = leer(ruta_loc)
+    citas, cambio = {q["id"]: q for q in H.get("citas") or []}, False
+    for e, le in zip(g.get("escenas") or [], loc["escenas"]):
+        q = citas.get(e.get("cita")) if con_audio(e) else None
+        if not q:
+            continue
+        ws = (le.get("voz") or "").split()
+        n_cita = len(hablado(q["texto"]).split())   # en palabras dichas: «1954» son varias
+        if len(ws) <= n_cita:
+            continue
+        dicha = " ".join(ws[len(ws) - n_cita:])
+        base = (le.get("prompt") or le.get("voz") or "").rstrip()
+        prompt = base[:len(base) - len(dicha)].rstrip() if base.endswith(dicha) else " ".join(ws[:len(ws) - n_cita])
+        loc["caracteres"] = max(0, loc.get("caracteres", 0) - (len(le.get("prompt") or le.get("voz") or "") - len(prompt)))
+        le["prompt"], le["escucha_omitir"] = prompt, q["texto"]
+        le["audio_archivo"] = {k: e["audio"].get(k) for k in CITA_AUDIO_CAMPOS}
+        le["palabras_archivo"] = n_cita
+        cambio = True
+    if cambio:
+        escribir(ruta_loc, loc)
+
+
+def marcar_tramo_archivo(trabajo, n, desde_s, hasta_s, credito, texto=None, precompensado=None):
+    """m421 con el formato de m427 (referencias/flujo-video.md § V16, video.tramos_archivo): escribe audio/archivo_<n>.json
+    = {"tramos": [[inicio_s, fin_s]]} en segundos de audio/voz_<n>.mp3 antes de `tiempos`, donde `tiempos` no acelera ni
+    aprieta ni mide (V16, V20, V23). Al lado, para quien lo lea: `detalle` [{credito, texto, lufs, precompensado}] por
+    tramo (`precompensado`: el atempo ya aplicado al tramo si video.py no respetaba la marca; None si la respeta)."""
+    ruta = os.path.join(trabajo, "audio", "archivo_%d.json" % n)
+    escribir(ruta, {"escena": n, "tramos": [[round(desde_s, 3), round(hasta_s, 3)]],
+                    "detalle": [{"credito": credito, "texto": texto, "lufs": CITA_AUDIO_LUFS, "precompensado": precompensado}]})
+    return ruta
 
 
 def estructura(g, st, dur, tarjetas):
@@ -1824,8 +2233,15 @@ def estructura_historia(g, st, dur, tarjetas):
             if not q:
                 f.append("H4 escena %d: la cita «%s» no está entre las verificadas" % (i, e.get("cita")))
                 continue
-            if VD._plano(q["texto"]) not in VD._plano(e.get("texto")):
-                f.append("H4 escena %d: la voz lee la cita literal («%s»)" % (i, q["texto"][:60]))
+            # una cita en otro idioma basta con su traducción en la voz (usuario, 2026-11-17, caso Rosenberg: el inglés
+            # «no aporta nada»): la voz dice la `traduccion` y la pantalla la muestra; el original queda en fuentes.md
+            solo_traduccion = otro_idioma(q.get("texto")) and (e.get("traduccion") or "").strip() \
+                and VD._plano(e["traduccion"]) in VD._plano(e.get("texto"))
+            if VD._plano(q["texto"]) not in VD._plano(e.get("texto")) and not solo_traduccion:
+                f.append("H4 escena %d: la voz lee la cita literal («%s») o, si está en otro idioma, solo su `traduccion`"
+                         % (i, q["texto"][:60]))
+            if e.get("audio") is not None:   # m421: la excepción a TM0, solo con la opción explícita
+                f += revisar_cita_audio(i, e, q, g)
             firma = VD._plano(q.get("autor") or "").split()
             for p in H.get("personajes") or []:
                 for nombre in [p.get("nombre")] + list(p.get("alias") or []) if isinstance(p, dict) else []:
@@ -1858,6 +2274,8 @@ def estructura_historia(g, st, dur, tarjetas):
             if not isinstance(gr.get("datos"), dict):
                 f.append("H6 escena %d: «grafico.datos» (el contrato DATA de la plantilla: referencias/diseno/graficos.md)" % i)
     f += usos_de_fotos(escenas, fotos)
+    f += gate_nuevo(fotos_sin_archivo(escenas, fotos))   # m342
+    alcance_contra_pantalla(escenas, H)   # m152 (solo aviso)
     f += hilo_referencias(escenas)
     f += pago_revelacion(g, escenas)
     final = ((g.get("cierre") or {}).get("final") or "").strip()
@@ -1866,7 +2284,49 @@ def estructura_historia(g, st, dur, tarjetas):
                  "hecho confirmado (lo que la historia le hizo a una persona o a un grupo concreto) y deja la atribución "
                  "en el resumen o en una escena anterior")
     avisar_flashbacks(escenas)
+    if en_mesa():
+        f += gate_nuevo(huecos_tablero(escenas))   # H36 (m289, m314, m318, m332, m344)
+    rotulo_adelanta(escenas)   # m321/m346 (solo aviso: el plano lo arregla con `acto_dice` o `"rotulo": false`)
     return f
+
+
+def rotulo_adelanta(escenas):
+    """m321/m346: la lógica de MV21 (video_hf.revisar_actos) llevada al guion, con la voz estimada. AVISO si el título del
+    rótulo de acto nombra algo (un trozo de ≥ 2 palabras con una de peso, o un nombre propio) que la voz de su misma escena
+    dice más de ACTO_ADELANTO_S después de que el rótulo entra (al abrir la escena): el rótulo adelanta el hecho. Solo avisa
+    porque en la mesa el plano tiene el arreglo (`acto_dice`, `"rotulo": false`); aquí se ve antes de grabar la voz."""
+    import video_hf as VH    # noqa: E402
+    av = []
+    for i, e in enumerate(escenas, 1):
+        R = rotulo_de(e)
+        if not R or R.get("capitulo") or not R.get("titulo") or not (e.get("texto") or "").strip():
+            continue
+        toks = [(VD._plano(w), w) for w in R["titulo"].split()]
+        unidades = []
+        for a in range(len(toks)):
+            for b in range(a + 2, len(toks) + 1):
+                q = " ".join(x for x, _ in toks[a:b]).split()
+                if q and any(VH._sig(x) for x in q):
+                    unidades.append((q, " ".join(w for _, w in toks[a:b])))
+        for j, (x, w) in enumerate(toks):
+            if x and VH._sig(x) and ((j and w[:1].isupper()) or any(c.isupper() for c in w[1:])):
+                unidades.append((x.split(), w))   # un nombre propio
+        unidades.sort(key=lambda u: len(u[0]), reverse=True)
+        pal, _ = palabras_estimadas(e.get("texto"))
+        fichas = [w for w, _, _ in pal]
+        for q, dicho in unidades:
+            pos = next((k for k in range(len(fichas) - len(q) + 1) if fichas[k:k + len(q)] == q), None)
+            if pos is None:
+                continue
+            t = pal[pos][1]
+            if t >= 0.05 + VH.ACTO_ADELANTO_S:
+                av.append("H8 escena %d (m321/m346): el rótulo de acto «%s» nombra «%s», que la voz dice ≈ %.0f s después de que el "
+                          "rótulo entra: lo adelanta. Pon en el título lo que la voz dice al abrir la escena, o en la mesa "
+                          "`acto_dice` / `\"rotulo\": false` en el plano" % (i, R["titulo"], dicho.strip(",.;:"), t))
+            break   # la unidad más larga que la voz dice decide
+    for x in av:
+        print("AVISO", x)
+    return av
 
 
 def hilo_referencias(escenas):
@@ -1910,6 +2370,12 @@ def usos_de_fotos(escenas, fotos):
                 usos.setdefault(clave.get(fid, fid), []).append((i, fid))
     f = ["H7 la misma foto (%s) sale en %d escenas (%s): van ≤ %d; usa otra, un mapa, un icono o un gráfico"
          % (u[0][1], len(u), ", ".join(str(i) for i, _ in u), FOTO_USOS_MAX) for u in usos.values() if len(u) > FOTO_USOS_MAX]
+    # un retrato --solo-ficha (pequeño) solo va en la ficha de su persona, nunca como la foto de una escena
+    for i, e in enumerate(escenas, 1):
+        for fid in dict.fromkeys([e.get("foto"), (e.get("visual_datos") or {}).get("foto")] + fotos_de_archivo(e)):
+            if fid and (fotos.get(fid) or {}).get("solo_ficha"):
+                f.append("H7 escena %d: %s es un retrato --solo-ficha (pequeño): va solo en la ficha de %s, no como foto de la escena"
+                         % (i, fid, (fotos.get(fid) or {}).get("retrato_de")))
     # H7b (decisión del usuario, 2026-11-09): dos escenas SEGUIDAS nunca muestran la misma imagen (el gancho y la escena 2
     # incluidos): la imagen nueva es lo que sostiene la atención
     for u in ([] if en_mesa() else usos.values()):   # en la mesa de archivo la foto de la escena es solo la semilla: MV3 vigila el plano
@@ -1917,6 +2383,25 @@ def usos_de_fotos(escenas, fotos):
             if b == a + 1:
                 f.append("H7b las escenas %d y %d seguidas muestran la misma foto (%s): cada escena, una imagen distinta de la anterior"
                          % (a, b, fa))
+    return f
+
+
+def fotos_sin_archivo(escenas, fotos):
+    """H7 (m342): cada foto que cita una escena (la suya, el retrato, la del gancho, las de un archivo o una cortina) tiene su
+    imagen en fotos/: un fotos/<id>.json sin el .jpg pasaba el gate y el plano no tenía qué poner (Banco Industrial)."""
+    f, vistos = [], set()
+    if not TRABAJO_ACTUAL:
+        return f
+    for i, e in enumerate(escenas, 1):
+        for fid in fotos_de_escena(e):
+            if fid in vistos or fid not in fotos:
+                continue
+            vistos.add(fid)
+            arch = fotos[fid].get("archivo") or os.path.join("fotos", "%s.jpg" % fid)
+            ruta = arch if os.path.isabs(arch) else os.path.join(TRABAJO_ACTUAL, arch)
+            if not os.path.exists(ruta):
+                f.append("H7 escena %d: la foto «%s» no tiene su imagen (%s): bájala otra vez con historia.py foto (o cambia de foto)"
+                         % (i, fid, arch))
     return f
 
 
@@ -2002,6 +2487,230 @@ def variedad_de_imagen(escenas, enc):
         print("AVISO", x)
     return f
 
+
+
+# ---------- gates nacidos el 2026-11-17 (mejoras m289 … m368): con un TRABAJO empezado antes, solo avisan ----------
+# Los guiones ya entregados no se vuelven a tumbar: una falla nueva en un TRABAJO con fecha anterior sale como AVISO.
+GATES_1117_DESDE = "2026-11-18"
+
+
+def fecha_trabajo(trabajo=None):
+    trabajo = trabajo or TRABAJO_ACTUAL
+    try:
+        return str(leer(os.path.join(trabajo, "video.json")).get("fecha") or "") if trabajo else ""
+    except (OSError, ValueError):
+        return ""
+
+
+def gate_nuevo(fallas, trabajo=None):
+    """Las fallas de un gate nacido el 2026-11-17: en un TRABAJO con fecha anterior a GATES_1117_DESDE salen como AVISO."""
+    fe = fecha_trabajo(trabajo)
+    if fallas and fe and fe < GATES_1117_DESDE:
+        for x in fallas:
+            print("AVISO", x)
+        return []
+    return list(fallas)
+
+
+# H36 (m289, m314, m318, m332, m344): el tablero de la mesa (explica, tarjeta, deptos, vias…) va SOLO en su mesa y el plano
+# no puede meter piezas antes de su último paso (MV6): si dos pasos quedan lejos en la voz, MV2 falla en el plano y no tiene
+# arreglo ahí (cinco corridas lo resolvieron a mano con `aplicar`). El gate estima con la voz estimada (15.5 car/s, las
+# cifras ya en palabras) cuándo entra cada paso y avisa desde HUECO_TABLERO_AVISO_S; falla por encima del tope de la mesa
+# vertical (video_hf.REGLAS["HUECO_TABLERO_S"], el que usa mesa.py en el plano), para que el guionista ponga el paso
+# intermedio ANTES de grabar la voz.
+HUECO_TABLERO_AVISO_S = 4.0
+TABLERO_INI_S = 0.6   # el lienzo del tablero entra 0.3 s después de la transición (video.py: ini = TRANSICION + 0.3)
+
+
+def hueco_tablero_max():
+    """El hueco que tolera un tablero de la mesa vertical (mesa.regla → video_hf.REGLAS), sin copiar el número."""
+    import mesa as MS        # noqa: E402
+    import video_hf as VH    # noqa: E402
+    return VH.REGLAS.get("HUECO_TABLERO_S") or MS.HUECO_TABLERO_S or MS.HUECO_MAX_S
+
+
+def hablado(t):
+    """El texto como lo dice la voz (cifras en palabras, numeros_es)."""
+    NE.AVISOS.clear()
+    try:
+        return NE.convertir(t)[1]
+    except ValueError:
+        return t
+    finally:
+        NE.AVISOS.clear()
+
+
+def _largo_hablado(t):
+    NE.AVISOS.clear()
+    try:
+        n = len(NE.convertir(t)[1])
+    except ValueError:
+        n = len(t)
+    NE.AVISOS.clear()
+    return n
+
+
+def palabras_estimadas(texto):
+    """[(palabra plana, segundo estimado en que la voz la dice, palabra tal cual)] y el fin estimado de la voz."""
+    t = VD.sin_pausas(texto or "")
+    out = []
+    for m in re.finditer(r"\S+", t):
+        for w in VD._plano(m.group()).split() or [""]:
+            out.append((w, VD.TRANSICION + _largo_hablado(t[:m.start()]) / VD.CPS, m.group()))
+    return out, VD.TRANSICION + _largo_hablado(t) / VD.CPS
+
+
+def _contenido(frase):
+    return [w for w in VD._plano(frase).split() if (len(w) >= 3 or w.isdigit()) and w not in VD.STOP]
+
+
+def _donde(pal, frase, desde):
+    """El índice de la primera palabra de `frase` que la voz dice desde `desde` (la frase entera seguida, si está; si no, su
+    primera palabra con peso). None si no la dice."""
+    pf = VD._plano(frase).split()
+    toks = [w for w, _, _ in pal]
+    for k in range(desde, len(toks) - len(pf) + 1):
+        if pf and toks[k:k + len(pf)] == pf:
+            return k
+    cont = _contenido(frase)
+    for k in range(desde, len(toks)):
+        if any(toks[k] == w or (len(w) >= 5 and toks[k][:5] == w[:5]) for w in cont):
+            return k
+    return None
+
+
+def pasos_de_tablero(e):
+    """(clase, [(rótulo del paso, frase con que lo dice la voz)]) de una escena tablero; None si la escena no es tablero."""
+    tipo = e.get("tipo")
+    if tipo == "explica":
+        pasos = e.get("pasos") if isinstance(e.get("pasos"), list) else (e.get("explica") or {}).get("pasos") or []
+        return "pasos", [(str(x), str(x)) for x in pasos]
+    if tipo in ("vias", "deptos", "lupa", "cortina") and isinstance(e.get("capas"), list):
+        return "capas", [(str(c.get("dice") or ""), str(c.get("dice") or "")) for c in e["capas"] if isinstance(c, dict)]
+    if tipo == "tarjeta":
+        return "tarjeta", []
+    return None
+
+
+def numeros_grafico(gr):
+    """Los valores que dibuja el gráfico de una tarjeta (lo que hace «foco» y «conteo» cuando la voz los dice)."""
+    out = set()
+
+    def rec(x, k=None):
+        if isinstance(x, dict):
+            for kk, v in x.items():
+                if kk not in ("formato", "kicker", "titular", "nota", "fuente", "handle", "destacar", "orden"):
+                    rec(v, kk)
+        elif isinstance(x, list):
+            for v in x:
+                rec(v, k)
+        elif isinstance(x, (int, float)) and not isinstance(x, bool):
+            out.add(round(float(x), 6))
+    rec((gr or {}).get("datos"))
+    return out
+
+
+PASO_ADELANTADO_S = 1.0   # m439: un paso que entra más de esto antes de su oración avisa
+
+
+def pasos_antes_de_su_oracion(i, pasos, pal, fin):
+    """m439 (AVISO H36, antes de la voz): un paso de la animación explica cuya primera palabra la voz no dice entra por
+    interpolación entre sus vecinos (video.inicios_pasos, la misma cuenta que hará el render con la voz real); si eso cae
+    > PASO_ADELANTADO_S antes de la oración que lo cuenta, el paso se adelanta a la voz («Uno, con condición», «14 años»
+    en la serie Árbenz). → [avisos]."""
+    if not pasos or not pal:
+        return []
+    voz = [{"text": crudo, "start": t, "end": t + 0.2} for _, t, crudo in pal]
+    with contextlib.redirect_stdout(io.StringIO()):   # el aviso m343 de video.py es de la voz real, no de esta estimación
+        starts = VD.inicios_pasos(pasos, voz, TABLERO_INI_S, fin, i)
+    toks = [VD._norm(x["text"]) for x in voz]
+    inicios = [0] + [k + 1 for k, (_, _, crudo) in enumerate(pal[:-1]) if crudo.endswith((".", "?", "!", ":", ";"))]
+    out, k = [], 0
+    for paso, t in zip(pasos, starts):
+        p0 = VD._norm((paso.split() or [""])[0])
+        if p0 and p0 in toks[k:]:
+            k = toks.index(p0, k) + 1
+            continue
+        j = _donde(pal, paso, k)
+        if j is None:
+            out.append("H36 escena %d (explica): la voz no dice ninguna palabra del paso «%s»: entra por interpolación a "
+                       "≈ %.1f s estimados, sin que nadie lo nombre (m439): que el paso empiece con la palabra que dice la voz"
+                       % (i, paso[:40], t))
+            continue
+        ini = max(x for x in inicios if x <= j)
+        t_or = pal[ini][1]
+        if t < t_or - PASO_ADELANTADO_S:
+            out.append("H36 escena %d (explica): el paso «%s» no empieza con una palabra que diga la voz («%s») y entra por "
+                       "interpolación a ≈ %.1f s, %.1f s antes de su oración («%s…», ≈ %.1f s) (m439): que empiece con «%s» o "
+                       "con la primera palabra de esa oración, antes de grabar la voz"
+                       % (i, paso[:40], paso.split()[0], t, t_or - t, " ".join(c for _, _, c in pal[ini:ini + 5]), t_or,
+                          pal[j][2].strip(".,;:!?«»")))
+        k = j + 1
+    return out
+
+
+def huecos_tablero(escenas, cod="H36"):
+    """H36: los segundos estimados entre los pasos de cada escena tablero (explica, tarjeta, vias, deptos, lupa, cortina)
+    de un guion que dibuja la mesa. → fallas (> el tope de la mesa); imprime los AVISO (> HUECO_TABLERO_AVISO_S)."""
+    tope = hueco_tablero_max()
+    f = []
+    for i, e in enumerate(escenas, 1):
+        pt = pasos_de_tablero(e)
+        if not pt or not (e.get("texto") or "").strip():
+            continue
+        clase, pasos = pt
+        pal, fin = palabras_estimadas(e.get("texto"))
+        marcas = [(TABLERO_INI_S, "el inicio de la escena")]
+        if clase == "tarjeta":
+            # la tarjeta entra con la escena y solo se mueve cuando la voz dice una de sus cifras (foco y conteo) o al cerrar
+            # la primera oración (la nota): lo demás queda quieto
+            vals = numeros_grafico(e.get("grafico"))
+            for w, t, crudo in pal:
+                for m in re.finditer(r"\d[\d,.]*", crudo):
+                    try:
+                        v = float(m.group().rstrip(".,").replace(",", ""))
+                    except ValueError:
+                        continue
+                    if round(v, 6) in vals:
+                        marcas.append((t + 1.2, "la cifra %s" % m.group().rstrip(".,")))
+            k1 = next((t for _, t, crudo in pal if crudo.endswith((".", "?", "!"))), None)
+            if (e.get("grafico") or {}).get("nota") and k1 is not None and k1 < fin - 0.5:
+                marcas.append((k1 + 0.4, "la nota"))
+        else:
+            k, starts = 0, []
+            for _, frase in pasos:
+                j = _donde(pal, frase, k) if frase.strip() else None
+                starts.append(pal[j][1] if j is not None else None)
+                if j is not None:
+                    k = j + 1
+            for j, t in enumerate(starts):   # lo que la voz no dice literal se reparte entre sus vecinos (como video.py)
+                if t is None:
+                    a = next((starts[x] for x in range(j - 1, -1, -1) if starts[x] is not None), TABLERO_INI_S)
+                    b = next(((x, starts[x]) for x in range(j + 1, len(starts)) if starts[x] is not None), None)
+                    bj, bt = b if b else (len(starts), max(a + 0.6, fin - 0.5))
+                    starts[j] = a + (bt - a) / (bj - j + 1)
+            marcas += [(t, "«%s»" % rot[:40]) for (rot, _), t in zip(pasos, starts)]
+            if clase == "pasos":
+                for x in pasos_antes_de_su_oracion(i, [rot for rot, _ in pasos], pal, fin):
+                    print("AVISO", x)
+        marcas.sort()
+        marcas.append((fin, "el fin de la voz"))
+        peor = max(((b[0] - a[0], a, b) for a, b in zip(marcas, marcas[1:])), default=None)
+        if not peor or peor[0] <= HUECO_TABLERO_AVISO_S:
+            continue
+        d, a, b = peor
+        que = {"pasos": "un paso de la animación", "capas": "una capa (con su «dice»)",
+               "tarjeta": "otra escena: la mesa ya dibuja cifras y barras como piezas (golpe, foto)"}[clase]
+        msg = ("%s escena %d (%s, en la mesa): ≈ %.1f s estimados sin que el tablero se mueva, entre %s y %s (la mesa pide "
+               "algo nuevo cada ≤ %.0f s y no puede meter piezas dentro de un tablero): %s ANTES de grabar la voz"
+               % (cod, i, e.get("tipo"), d, a[1], b[1], HUECO_TABLERO_AVISO_S,
+                  "pon " + que + " para lo que la voz dice en medio" if clase != "tarjeta" else
+                  "una tarjeta sin un paso por oración se queda quieta; cuéntala con " + que))
+        if d > tope and clase != "tarjeta":
+            f.append(msg + " (tope del plano: %.0f s, MV2)" % tope)
+        else:
+            print("AVISO", msg)
+    return f
 
 def pantalla_contra_voz(i, e, hechos):
     voz = e.get("texto") or ""
@@ -2210,6 +2919,49 @@ def revisar_verdad(g, H, valores):
     if VETADAS.search(cap):
         f.append("H3 caption: «%s» sin sentencia firme" % VETADAS.search(cap).group())
     f += revisar_hashtags(g.get("caption") or {})
+    f += revisar_huecos(g)
+    return f
+
+
+# H37 (usuario, 2026-11-21): «Lo que no se pudo verificar» no es parte de la historia. Los guiones cerraban declarando
+# los huecos de la investigación («nunca se ha publicado quién lo fundó… tampoco se sabe si el local sigue abierto»,
+# Los Cebollines) porque H17 exigía `sin_respuesta`. Lo que no se verificó no se dice: ni en la voz, ni en pantalla, ni
+# en los captions. Una cita textual (tipo cita) queda fuera de la regla.
+RE_HUECO = re.compile(
+    r"\bno se (?:ha )?(?:pudo|podido|logro) (?:verificar|confirmar|comprobar|saber|establecer)"
+    r"|\b(?:nunca|no|jamas) se (?:ha |han )?(?:publicado|publico|publicaron|supo|aclaro|explico|dijo|ha dicho|ha explicado)\b"
+    r"|\bnadie (?:lo |la |los )?(?:ha |han )?(?:publicado|publico|explica|explico|explicado|sabe|dice|ha dicho|aclara|aclaro)\b"
+    r"|\b(?:tampoco |aun |todavia |no )?se sabe (?:si|quien|cuando|cuanto|como|por que|de donde|que)\b|\bno se sabe\b"
+    r"|\bse desconoce\b|\bninguna fuente\b|\bsin respuesta\b|\btiene huecos\b|\bsigue sin (?:saberse|aclararse|explicarse)\b"
+    r"|\bno hay (?:registro|dato|fuente|fecha|cifra)s? (?:publicad[oa]s?|oficial(?:es)?)\b|\bsin (?:fecha|dato|registro)s? publicad[oa]s?\b|\blo que no se (?:sabe|pudo)\b|\bsigue siendo un misterio\b")
+
+
+def revisar_huecos(g):
+    """H37: ninguna frase de la voz, la pantalla, el cierre ni los captions declara lo que la investigación no encontró."""
+    f = []
+    def mira(donde, texto):
+        m = RE_HUECO.search(VD._plano(VD.sin_pausas(texto or "")))
+        if m:
+            f.append("H37 %s: «%s» declara lo que no se pudo verificar (usuario, 2026-11-21): lo que no se verificó no se "
+                     "dice; quita la frase o la escena y deja el hilo como {id, fuera: «motivo»}" % (donde, m.group()))
+    for i, e in enumerate(g.get("escenas") or [], 1):
+        if not isinstance(e, dict) or e.get("tipo") == "cita":
+            continue
+        for k in ("texto", "titular", "pantalla", "voz", "resalte"):
+            if isinstance(e.get(k), str):
+                mira("escena %d (%s)" % (i, k), e[k])
+    c = g.get("cierre") or {}
+    for k in ("texto", "final", "resumen", "consecuencia"):
+        v = c.get(k)
+        for t in (v if isinstance(v, list) else [v]):
+            if isinstance(t, str):
+                mira("cierre (%s)" % k, t)
+    for k, v in (g.get("caption") or {}).items():
+        if isinstance(v, str):
+            mira("caption.%s" % k, v)
+    for k in ("promesa", "bisagra"):
+        v = g.get(k)
+        mira(k, v.get("texto") if isinstance(v, dict) else v if isinstance(v, str) else "")
     return f
 
 
@@ -2333,11 +3085,16 @@ def revisar_narracion(g, H, enc):
     if hilos_enc:
         decl = {h.get("id"): h for h in g.get("hilos") or [] if isinstance(h, dict)}
         narr3 = plano_voz(" ".join([t for a, t in narr if a == 3] + [cierre.get("texto") or ""]))
+        caidos = hilos_caidos(H, hilos_enc)   # m307
         for h in hilos_enc:
             d = decl.get(h["id"])
+            if not d and h["id"] in caidos:
+                print("AVISO H17 el hilo %s («%s») cayó con la verificación (%s): no se exige pagarlo%s"
+                      % (h["id"], (h.get("pregunta") or "")[:60], caidos[h["id"]], espina_que_pierde(enc, h)))
+                continue
             if not d:
                 f.append("H17 el hilo %s («%s») no está en guion.hilos: {id, escena: N (la que lo paga, con paga: [id])} o "
-                         "{id, sin_respuesta: «nunca se supo…»}" % (h["id"], (h.get("pregunta") or "")[:60]))
+                         "{id, fuera: «motivo»} (sin mencionarlo en la voz)" % (h["id"], (h.get("pregunta") or "")[:60]))
             elif d.get("escena") is not None:
                 n = d["escena"]
                 if solo_narr:
@@ -2353,13 +3110,13 @@ def revisar_narracion(g, H, enc):
                 elif d["pasa_a"] != ser["parte"] + 1 or ser["parte"] >= ser.get("de", 0):
                     f.append("H17 hilo %s: pasa_a = %s; solo pasa a la parte siguiente (%s) y la última los paga todos"
                              % (h["id"], d["pasa_a"], ser["parte"] + 1 if ser["parte"] < ser.get("de", 0) else "ninguna"))
+            elif (d.get("fuera") or "").strip():
+                pass   # usuario 2026-11-21: el hilo que no se pagó queda fuera del video, sin mencionarlo (H37)
             elif (d.get("sin_respuesta") or "").strip():
-                raices = raices_de(d["sin_respuesta"])
-                if raices and not any(re.search(r"\b" + re.escape(ra), narr3) for ra in raices):
-                    f.append("H17 hilo %s: la narración del acto 3 (o el cierre) no dice que quedó sin respuesta («%s»)"
-                             % (h["id"], d["sin_respuesta"][:60]))
+                f.append("H17 hilo %s: «sin_respuesta» ya no existe (usuario, 2026-11-21): la voz no declara lo que no se "
+                         "pudo verificar; {id, fuera: «motivo»} lo deja fuera del video sin mencionarlo" % h["id"])
             else:
-                f.append("H17 hilo %s: «escena» (la que lo paga), «sin_respuesta» (la frase que lo declara) o, en /serie, «pasa_a»" % h["id"])
+                f.append("H17 hilo %s: «escena» (la que lo paga), «fuera» (queda fuera del video, sin mencionarlo) o, en /serie, «pasa_a»" % h["id"])
         ids = {h["id"] for h in hilos_enc}
         for i, e in enumerate(escenas, 1):
             for hid in e.get("paga") or []:
@@ -2402,7 +3159,111 @@ def revisar_narracion(g, H, enc):
                      "aposición" % (etiqueta(k), p["nombre"], p.get("presentacion")))
     # H19 «según»: ≤ 4 por video, ≤ 2 por acto, nunca en dos escenas seguidas, nunca la misma fuente dos veces en voz
     f += VD.revisar_segun(g_narr, cod="H19", maximo=SEGUN_MAX_VIDEO, por_acto_max=SEGUN_MAX_ACTO)
+    if not solo_narr:
+        f += gate_nuevo(revisar_atribuciones(g, H))   # m317
     return f
+
+
+# m317 (usuario, 2026-11-17: «dice mucho según la prensa, dice la prensa, según Prensa Libre»): H19 contaba solo «según» y
+# dejó pasar cuatro atribuciones seguidas con otras fórmulas. Cuenta toda fórmula de atribución hablada; las escenas cita
+# no cuentan (presentar al autor es obligatorio, H4)
+RE_ATRIBUCION_HABLADA = re.compile(
+    r"\bseg[uú]n\b|\bde acuerdo con\b|\b(?:la|una|otra|esa) (?:prensa|revista)\b|\b(?:el|un|otro|ese) (?:diario|peri[oó]dico)\b|"
+    r"\b(?:cuenta|cuentan|contaba|contaban|cont[oó]|contaron|relata|relataba|relat[oó]|narraba|narr[oó])\b|"
+    r"\bafirm(?:a|an|aba|aban|[oó]|aron)\b|\b(?:dijo|dijeron|dec[ií]a|dec[ií]an|dice|dicen)\b|\basegur(?:a|aba|[oó]|aron)\b", re.I)
+ATRIBUCIONES_POR_3 = 1
+ANTES_DE_CUENTA_SUSTANTIVO = {"la", "una", "su", "sus", "esa", "esta", "de", "por", "en", "cada", "otra", "las", "dar", "tener",
+                              # m434: «se dio cuenta», «abrió cuenta», «a cuenta de», «tenía cuenta»: el sustantivo
+                              "dio", "dieron", "daba", "daban", "darse", "da", "dan", "abrio", "abrieron", "abria", "tenia",
+                              "tenian", "tiene", "tienen", "a", "sin", "nueva", "misma", "aquella", "numero"}
+# m434: lo que sigue a «cuenta» y la hace sustantivo («cuenta bancaria», «cuenta corriente», «cuenta de ahorro»); «en»
+# no entra: «cuenta en su libro» sí es atribución
+DESPUES_DE_CUENTA_SUSTANTIVO = {"bancaria", "bancarias", "corriente", "corrientes", "monetaria", "monetarias", "cifrada",
+                                "secreta", "offshore", "de", "numero", "ahorro", "ahorros", "fiscal"}
+
+
+def atribuciones_habladas(voz):
+    """Las fórmulas de atribución hablada de una voz («según…», «cuenta la prensa», «afirmaba», «dijo»…), sin «la cuenta»."""
+    out, fin = [], -99
+    for m in RE_ATRIBUCION_HABLADA.finditer(voz or ""):
+        antes = VD._plano(voz[:m.start()]).split()
+        if m.group().lower().startswith("cuent") and antes[-1:] and antes[-1] in ANTES_DE_CUENTA_SUSTANTIVO:
+            continue   # «la cuenta», «una cuenta», «se dio cuenta»: el sustantivo
+        despues = VD._plano(voz[m.end():]).split()
+        if m.group().lower() == "cuenta" and despues[:1] and despues[0] in DESPUES_DE_CUENTA_SUSTANTIVO:
+            continue   # m434: «cuenta bancaria», «cuenta de ahorro»: el sustantivo, no «cuenta la prensa»
+        if "no" in antes[-2:] or "ninguna" in antes[-3:] or "ningun" in antes[-3:]:
+            continue   # «no lo cuenta», «ninguna fuente dice»: lo que falta no es una atribución
+        if m.start() - fin <= 45:
+            fin = m.end()
+            continue   # «cuenta el diario La Hora», «la revista E&N cuenta»: una sola atribución
+        out.append(m.group())
+        fin = m.end()
+    return out
+
+
+def revisar_atribuciones(g, H):
+    """H19 (m317): ≤ ATRIBUCIONES_POR_3 atribución hablada por cada 3 escenas seguidas (sin contar las cita) y H4: un hecho
+    una_fuente se narra llano (la fuente va en pantalla), sin «según la prensa / cuenta la revista / según <medio>»."""
+    f = []
+    escenas = g.get("escenas") or []
+    hechos = {h["id"]: h for h in H.get("hechos") or []}
+    voces = [VD.sin_pausas(e.get("texto") or "") for e in escenas] + [VD.sin_pausas((g.get("cierre") or {}).get("texto") or "")]
+    tipos = [e.get("tipo") for e in escenas] + ["cierre"]
+    formulas = [[] if t == "cita" else atribuciones_habladas(v) for v, t in zip(voces, tipos)]
+    k = 0
+    while k < len(formulas):
+        ventana = formulas[k:k + 3]
+        n = sum(len(x) for x in ventana)
+        if n > ATRIBUCIONES_POR_3:
+            a, b = k + 1, min(k + 3, len(formulas))
+            f.append("H19 escenas %d–%d: %d atribuciones habladas en 3 escenas seguidas (%s); va ≤ %d por cada 3: lo de una "
+                     "fuente se narra llano con la fuente en pantalla, y la atribución queda para lo en disputa, los alegatos y "
+                     "las citas" % (a, b, n, ", ".join("«%s»" % x for fs in ventana for x in fs), ATRIBUCIONES_POR_3))
+            k += 3
+        else:
+            k += 1
+    medios = {VD._plano(x) for x in NOMBRES_MEDIOS.values()} | {"prensa", "revista", "diario", "periodico"}
+    for i, e in enumerate(escenas, 1):
+        hs = [hechos[h] for h in e.get("hechos") or [] if h in hechos]
+        if e.get("tipo") == "cita" or not hs or any(h.get("estado") == "en_disputa" or h.get("tipo_hecho") in ATRIBUIR_SIEMPRE for h in hs):
+            continue
+        voz = VD._plano(voces[i - 1])
+        dichos = [m for m in medios if m and re.search(r"\b(?:segun|la|el|cuenta|conto|afirmaba|dijo|dice) %s\b" % re.escape(m), voz)]
+        if dichos and any(h.get("estado") == "una_fuente" for h in hs):
+            f.append("H4 escena %d: la voz atribuye a «%s» un hecho de una fuente (%s): va llano, con la fuente solo en pantalla"
+                     % (i, dichos[0], ", ".join(h["id"] for h in hs if h.get("estado") == "una_fuente")))
+    return f
+
+
+def hilos_caidos(H, hilos):
+    """m307: los hilos del encuadre cuyos hechos descartó la verificación: un descarte que los nombra («(h4, h5)», `hilo`
+    o `hilos`) y ningún hecho publicable que los declare (`hilo`). → {id: «descartado: …»}. H17 no los exige: rellenarlos
+    con un sin_respuesta inventado era peor (Quetzalteca)."""
+    out = {}
+    publicados = {x for hh in H.get("hechos") or [] for x in ([hh.get("hilo")] + list(hh.get("hilos") or [])) if x}
+    for h in hilos:
+        hid = h["id"]
+        if hid in publicados:
+            continue
+        for d in H.get("descartados") or []:
+            nombra = hid == d.get("hilo") or hid in (d.get("hilos") or []) or \
+                re.search(r"\(([^)]*\b%s\b[^)]*)\)" % re.escape(hid), " ".join(str(d.get(k) or "") for k in ("texto", "motivo")))
+            if nombra:
+                out[hid] = "descartado: «%s»" % str(d.get("texto") or "")[:60]
+                break
+    return out
+
+
+def espina_que_pierde(enc, h):
+    """El punto de la espina que se apoyaba en un hilo caído (comparten ≥ 2 raíces con su pregunta) → texto del aviso."""
+    rh = raices_de(h.get("pregunta") or "")
+    for k in PUNTOS_ESPINA:
+        p = (enc.get("espina") or {}).get(k)
+        frase = p.get("frase") if isinstance(p, dict) else p if isinstance(p, str) else ""
+        if len(rh & raices_de(frase or "")) >= 2:
+            return "; la espina pierde su %s («%s»): el editor re-encuadra o el guion cierra en otro punto" % (k.replace("_", " "), (frase or "")[:60])
+    return ""
 
 
 def revisar_encuadre(enc):
@@ -2497,12 +3358,52 @@ def revisar_paleta(enc, trabajo):
     return f
 
 
+def dominios_de_marca(trabajo, enc):
+    """m243: los dominios de las fuentes ya leídas (hallazgos y verificación) que llevan el nombre del protagonista
+    («pinulitogt.com» para Pollo Pinulito) y no están en dominios_propios: la og:image de la marca no se podía bajar."""
+    claves = {w for x in enc.get("protagonista") or [] for w in VD._plano(x).split() if len(w) >= 5 and w not in VD.STOP}
+    propios = enc.get("dominios_propios") or []
+    out = []
+    for r in glob.glob(os.path.join(trabajo, "hallazgos_*.json")) + glob.glob(os.path.join(trabajo, "verificacion_*.json")):
+        try:
+            v = leer(r)
+        except (OSError, ValueError):
+            continue
+        for k in ("hechos", "cifras", "citas"):
+            for x in v.get(k) or []:
+                for ev in (x.get("fuentes") or []) + (x.get("evidencia") or []):
+                    d = FW.dominio(ev.get("url") or "") if isinstance(ev, dict) and ev.get("url") else ""
+                    base = re.sub(r"^www\.", "", d)
+                    if base and base not in out and not any(base == p_ or base.endswith("." + p_) for p_ in propios) \
+                            and clasificar_dominio(ev["url"], propios)[0] is None and any(c in base.replace("-", "") for c in claves):
+                        out.append(base)
+    return out
+
+
+def avisos_dominios(trabajo, enc):
+    """m243: el protagonista que es una marca, empresa o institución declara su sitio en dominios_propios (cuenta como fuente
+    propia y su og:image se puede bajar como «empresa»)."""
+    prot = [x for x in enc.get("protagonista") or [] if (x or "").strip()]
+    if not prot or enc.get("dominios_propios"):
+        sug = dominios_de_marca(trabajo, enc) if prot else []
+        return ["dominios_propios: %s parece el sitio del protagonista (%s) y no está declarado: el editor lo suma al encuadre"
+                % (", ".join(sug), " / ".join(prot))] if sug else []
+    personas = {VD._plano(p.get("nombre")) for p in enc.get("personajes") or [] if isinstance(p, dict) and es_persona(p)}
+    if all(VD._plano(x) in personas for x in prot):
+        return []
+    sug = dominios_de_marca(trabajo, enc)
+    return ["el protagonista (%s) no es una persona y el encuadre no trae «dominios_propios»: declara el sitio oficial de la "
+            "marca, la empresa o la institución%s" % (" / ".join(prot), " (las fuentes leídas sugieren %s)" % ", ".join(sug) if sug else "")]
+
+
 def cmd_encuadre(a):
     trabajo = os.path.abspath(a.trabajo)
     enc = encuadre(trabajo)
     if not enc:
         return falla("falta %s/encuadre.json" % VD.rel(trabajo))
     f = revisar_encuadre(enc) + revisar_paleta(enc, trabajo)
+    for x in avisos_dominios(trabajo, enc):   # m243
+        print("AVISO", x)
     for x in f:
         print("FALLA", x)
     if not f:
@@ -2550,7 +3451,7 @@ def cmd_narracion(a):
     for h in enc.get("hilos") or []:
         d = decl.get(h.get("id")) or {}
         print("hilo %s («%s»): %s" % (h.get("id"), (h.get("pregunta") or "")[:50], "paga la escena %s" % d["escena"] if d.get("escena") is not None
-                                      else "sin respuesta: «%s»" % d["sin_respuesta"][:50] if d.get("sin_respuesta") else "SIN declarar en guion.hilos"))
+                                      else "fuera del video: «%s»" % d["fuera"][:50] if d.get("fuera") else "sin_respuesta (ya no vale: H17/H37)" if d.get("sin_respuesta") else "SIN declarar en guion.hilos"))
     if not getattr(a, "check", False):
         return 0
     f = revisar_narracion({"narracion": g.get("narracion"), "hilos": g.get("hilos"), "cierre": g.get("cierre")}, H, enc)
@@ -2667,8 +3568,12 @@ def cmd_guion(a):
     if fallas and rc == 0 and os.path.exists(loc):
         os.remove(loc)   # una locución que no pasó H3–H14 no se graba
     ok = rc == 0 and not fallas
+    am = aviso_musica(trabajo)   # m316
+    if am:
+        print(am)
     if ok:
         marcar_citas_sin_escucha(loc, g, H)
+        marcar_citas_con_audio(loc, g, H)   # m421
         print("H3–H14 ok")
         av = aviso_duracion(leer(loc)["estimado_s"])
         if av:
@@ -2699,7 +3604,7 @@ def retorno_guion(trabajo, g, ok, fallas):
             "palabras": sum(VD.palabras(t) for _, t in narracion_de(g)),
             "segun": sum(len(RE_SEGUN.findall(VD.sin_pausas(e.get("texto") or ""))) for e in es + [g.get("cierre") or {}]),
             "hilos_pagados": sum(1 for h in hilos_g if h.get("escena") is not None),
-            "hilos_sin_respuesta": sum(1 for h in hilos_g if (h.get("sin_respuesta") or "").strip()),
+            "hilos_fuera": sum(1 for h in hilos_g if (h.get("fuera") or "").strip()),
             "secuencias": len(g.get("secuencias") or []),
             "estimado_s": est, "explica_sin_animacion": [i for i, e in enumerate(es, 1) if e.get("tipo") == "explica" and not e.get("animacion")]}
 
@@ -2736,10 +3641,12 @@ def cmd_cierres(a):
     return 0
 
 def cmd_ganchos(a):
+    global GANCHOS_CHECK
     trabajo = os.path.abspath(a.trabajo)
     aplicar_extension(trabajo)
     if a.check:
         a.usar = None
+        GANCHOS_CHECK = True   # m287
     return VD.cmd_ganchos(a)
 
 
@@ -2777,6 +3684,10 @@ def retrato_de_personaje(p, fotos):
             if f.get("persona") and VD._plano(f["persona"]) in claves:
                 return rec.get("archivo"), f, fid, " ".join(filter(None, [f.get("evidencia"), rec.get("descripcion"), rec.get("retrato_evidencia")]))
     for fid, rec in fotos.items():
+        # una foto de un proceso (audiencia, captura) nunca es el retrato de su ficha: insinúa culpa fuera de la escena
+        # que cuenta ese proceso (H7c; Sandra Torres en una audiencia de 2020, caso Rosenberg, 2026-11-17)
+        if rec.get("proceso"):
+            continue
         if rec.get("retrato_de") and VD._plano(rec["retrato_de"]) in claves:
             fs = rec.get("focos") or []
             return rec.get("archivo"), (fs[0] if len(fs) == 1 else None), fid, \
@@ -2896,6 +3807,17 @@ def revisar_red(g, H):
             por_nivel.setdefault(nd.get("nivel"), []).append(nd)
         if len(por_nivel) > 3:
             f.append("H23 escena %d: %d niveles; van ≤ 3 (los que están a la misma altura del caso, lado a lado)" % (i, len(por_nivel)))
+        if en_mesa():
+            # m181: la pieza `red` de la mesa vertical dibuja ≤ 3 niveles, ≤ 2 por nivel y ≤ 2 acusadores (video_hf, MV4);
+            # una red más grande pasaba el guion y fallaba después en el plano
+            import video_hf as VH   # noqa: E402
+            invest = [nd for nd in nodos if (ids.get(nd.get("id")) or {}).get("bando") == "investigador"]
+            anchos = [k for k, v in por_nivel.items() if len(v) > VH.RED_POR_NIVEL]
+            if len(por_nivel) > VH.RED_NIVELES or anchos or len(invest) > VH.RED_ACUSADORES:
+                print("AVISO H23 escena %d: en la mesa la red dibuja ≤ %d niveles, ≤ %d por nivel y ≤ %d acusadores (aquí: %d "
+                      "niveles%s, %d acusadores): pártela en dos escenas (cada una con su parte de la red) antes del plano (MV4)"
+                      % (i, VH.RED_NIVELES, VH.RED_POR_NIVEL, VH.RED_ACUSADORES, len(por_nivel),
+                         ", nivel %s con más de %d" % ("/".join(map(str, anchos)), VH.RED_POR_NIVEL) if anchos else "", len(invest)))
         if len(por_nivel) >= 3 and all(len(v) == 1 for v in por_nivel.values()):
             f.append("H23 escena %d: una persona por nivel es una fila, no un organigrama: pon lado a lado a los de la "
                      "misma altura (p. ej. el presidente y la vicepresidenta arriba) y suma a los investigadores (bando investigador)" % i)
@@ -3467,7 +4389,22 @@ def frase_en_pdf(pdf, frase):
         cajas = [[round(min(w[0] for w in r) / pw, 4), round(min(w[1] for w in r) / ph, 4),
                   round((max(w[2] for w in r) - min(w[0] for w in r)) / pw, 4), round((max(w[3] for w in r) - min(w[1] for w in r)) / ph, 4)]
                  for r in renglones]
-        return p, cajas, " ".join(w[4] for w in usadas)
+        return p, cajas, " ".join(w[4] for w in usadas), (pw, ph)
+    return None
+
+
+PLIEGO_PROPORCION = 1.15   # ancho / alto desde el que una hoja es un pliego de dos páginas
+
+
+def pliego_de(pw, ph, cajas):
+    """m333: «izquierda»|«derecha» si la hoja es un pliego (más ancha que alta) y la frase cae entera en una mitad; None si
+    no es pliego o la frase cruza el centro."""
+    if not ph or pw / ph < PLIEGO_PROPORCION or not cajas:
+        return None
+    if all(c[0] + c[2] <= 0.5 for c in cajas):
+        return "izquierda"
+    if all(c[0] >= 0.5 for c in cajas):
+        return "derecha"
     return None
 
 
@@ -3485,13 +4422,21 @@ def cmd_pagina(a):
     r = frase_en_pdf(pdf, a.frase)
     if not r:
         return falla("el PDF no trae esa frase palabra por palabra: cópiala de la cita guardada (un trozo de 1–%d renglones)" % PAGINA_RENGLONES)
-    pag, cajas, literal = r
+    pag, cajas, literal, (pw, ph) = r
     if len(cajas) > PAGINA_RENGLONES or not PAGINA_FRASE[0] <= len(literal) <= PAGINA_FRASE[1]:
         return falla("la frase ocupa %d renglones y %d caracteres: va un trozo de ≤ %d renglones y %d–%d caracteres"
                      % (len(cajas), len(literal), PAGINA_RENGLONES, *PAGINA_FRASE))
     os.makedirs(os.path.join(trabajo, "fotos"), exist_ok=True)
     base = os.path.join(trabajo, "fotos", "_pagina_" + a.id)
-    subprocess.run(["pdftoppm", "-f", str(pag), "-l", str(pag), "-r", "120", "-jpeg", "-jpegopt", "quality=80", pdf, base], check=True)
+    # m333: un pliego (dos páginas impresas en una hoja apaisada, como el boletín de la USAC) se recorta a la media página
+    # que trae la frase: a página entera el encuadre caía en el margen en blanco del centro
+    mitad, recorte = pliego_de(pw, ph, cajas), []
+    if mitad:
+        px = 120 / 72.0
+        x0 = 0 if mitad == "izquierda" else int(pw * px / 2)
+        recorte = ["-x", str(x0), "-y", "0", "-W", str(int(pw * px / 2)), "-H", str(int(ph * px))]
+        cajas = [[round((c[0] - (0 if mitad == "izquierda" else 0.5)) * 2, 4), c[1], round(c[2] * 2, 4), c[3]] for c in cajas]
+    subprocess.run(["pdftoppm", "-f", str(pag), "-l", str(pag), "-r", "120"] + recorte + ["-jpeg", "-jpegopt", "quality=80", pdf, base], check=True)
     hechas = glob.glob(base + "*.jpg")
     if not hechas:
         return falla("pdftoppm no escribió la página %d" % pag)
@@ -3500,6 +4445,9 @@ def cmd_pagina(a):
     todo = leer(ruta) if os.path.isfile(ruta) else {}
     todo[a.id] = {"archivo": "fotos/%s.jpg" % a.id, "pagina": pag, "lineas": cajas, "frase": literal,
                   "fuente": a.fuente or (nombre_medio(a.url) if a.url else None), "url": a.url}
+    if mitad:
+        todo[a.id]["pliego"] = mitad   # la imagen es la media hoja; las cajas, relativas a ella
+        print("pliego (hoja apaisada de dos páginas): queda la mitad %s, la de la frase" % mitad)
     escribir(ruta, todo)
     print("pagina %s · pág. %d · %d renglones · «%s» → %s" % (a.id, pag, len(cajas), literal, VD.rel(os.path.join(trabajo, "fotos", a.id + ".jpg"))))
     return 0
@@ -4104,6 +5052,10 @@ def t_cita(S, e, ps, pal, fin_voz, dur, g):
     esc = escena_guion(S, g)
     q = next((x for x in (H_ACTUAL or {}).get("citas") or [] if x["id"] == esc.get("cita")), {})
     ws = (q.get("texto") or "").split()
+    # cita en otro idioma de la que la voz dice solo la traducción (H4): la pantalla muestra la traducción
+    solo_tr = bool((esc.get("traduccion") or "").strip()) and VD._plano(q.get("texto") or "") not in VD._plano(esc.get("texto") or "")
+    if solo_tr:
+        ws = esc["traduccion"].strip().split()
     R = rotulo_de(esc)
     t0 = VD.TRANSICION + 0.1 + (DESFASE_ROTULO if R else 0.0)
     if S.get("seguida") and not R:
@@ -4124,7 +5076,7 @@ def t_cita(S, e, ps, pal, fin_voz, dur, g):
               "retrato": ret.get("archivo"), "credito": ret.get("credito"), "documento": bool(q.get("documento")),
               "membrete": q.get("membrete") or q.get("autor"), "resalte": resalte, "resalte_t": resalte_t,
               "fuente": fuente, "entra": entra, "traduccion": None}
-    if (esc.get("traduccion") or "").strip() and texto:   # entra cuando la voz termina la frase original
+    if (esc.get("traduccion") or "").strip() and texto and not solo_tr:   # entra cuando la voz termina la frase original
         fin_q = texto[-1]["start"]
         t_tr = next((w["start"] for w in pal if w["start"] > fin_q + 0.05), max(fin_q + 0.4, fin_voz - 1.2))
         S["H"]["traduccion"] = {"texto": esc["traduccion"].strip(), "start": round(t_tr, 3)}
@@ -4258,12 +5210,48 @@ def post_historia(S, e, ps, pal, fin_voz, dur, g, ev, sfx):
 
 
 leer_cambios = VD.leer_cambios
+# m434: lo que `probar` y `aplicar` pueden cambiar (el --help de los dos lo lista). Cada forma pasa el mismo gate
+# (narracion --check + guion --check); el texto de una escena cambia también en guion.narracion (V17)
+CAMPOS_ARREGLO = """formas de cada cambio (--cambios es una lista JSON de ellas):
+  {"escena": N, "texto": "…"}                       la voz de la escena N (el mismo texto cambia en guion.narracion)
+  {"escena": N, "campo": C, "valor": V}             un campo de la escena N; "valor": null lo borra. Campos de escena:
+        titular, fecha, lugar, fuente, resalte, traduccion, foto, retrato, cita, hechos, paga, cifra, grafico, rotulo,
+        giro, acto, pasos (explica), capas (vias, deptos, lupa, cortina), audio (cita con audio de archivo, m421),
+        y cualquier otra clave de ESCENA_CLAVES (scripts/video.py, V24)
+  {"escena": N, "tipo": T, …campos}                 rehace la escena con otro tipo (conserva texto, hechos y rótulo)
+  {"insertar": N, "escena": {tipo, texto, …}, "despues_de": "frase literal de la narración"}   inserta una escena
+  {"promesa": "…", "forma"?, "pregunta"?}           la promesa (P1–P4)
+  {"bisagra": "…", "forma"?, "en"?, "pago"?}        la bisagra
+  {"cierre": "…"} | {"cierre": {texto, final, tipo, forma, consecuencia, invitacion, rotulo, resumen}}
+  {"caption": {"tiktok"|"instagram"|"shorts"|"facebook": "…" | null}}   los captions (H35; null borra; m345)
+  {"caption": "tiktok", "texto": "…"}               lo mismo para una plataforma (m383)"""
 
 
 def aplicar_cambios(g, gan, cambios, trabajo=None):
     """VD.aplicar_cambios + m121: una escena cuya foto cambió (campo foto o cambio de tipo) rehace su chip con la foto
     nueva, salvo que el mismo arreglo dé la fecha: «De referencia» si la foto es de referencia; si el chip decía un año y la
     foto es de otro, «Foto de <año de la foto>». Así el chip de la foto anterior no miente sobre la nueva."""
+    # m345: {"caption": {"tiktok": "…", "instagram": …}} cambia los captions (H35) sin un retoque del Workflow; null borra
+    # la clave. Va aparte: VD.aplicar_cambios no conoce el caption y no toca la voz
+    cap_cambios = [c for c in cambios if isinstance(c, dict) and "caption" in c]
+    cambios = [c for c in cambios if c not in cap_cambios]
+    for c in cap_cambios:
+        if isinstance(c["caption"], str) and set(c) == {"caption", "texto"}:   # m383: {"caption": plataforma, "texto": …}
+            c = {"caption": {c["caption"]: c["texto"]}}
+        nuevo_c = c["caption"]
+        if not isinstance(nuevo_c, dict) or not nuevo_c or set(c) != {"caption"} or \
+                not all(isinstance(v, str) or v is None for v in nuevo_c.values()):
+            return 2, ("FALLA cambio %s: {\"caption\": {\"tiktok\"|\"instagram\"|\"shorts\"|\"facebook\"|…: \"texto\" (null lo "
+                       "borra)}} o {\"caption\": \"tiktok\", \"texto\": \"…\"}" % json.dumps(c, ensure_ascii=False)), set()
+        dueno = g.setdefault("caption", {})
+        for k, v in nuevo_c.items():
+            if v is None:
+                dueno.pop(k, None)
+            else:
+                dueno[k] = v
+        print("aplicar: caption.%s cambiado (m345)" % ", caption.".join(nuevo_c))
+    if not cambios:
+        return 0, "", set()
     rc, msg, escenas = VD.aplicar_cambios(g, gan, cambios)
     if rc or not trabajo:
         return rc, msg, escenas
@@ -4387,9 +5375,125 @@ def cmd_tiempos(a):
     g = leer(os.path.join(trabajo, "guion.json"))
     E["tipo"] = "historia"
     E["cierre"]["rotulo"] = (g.get("cierre") or {}).get("rotulo") or "Lo que dejó"
+    for S, e in zip(E.get("escenas") or [], g.get("escenas") or []):
+        if con_audio(e):   # m421: la mesa pinta esta cita con `grabada: <crédito>` (la voz es el audio de archivo)
+            S["grabada"] = e["audio"].get("credito")
+            if not os.path.exists(os.path.join(trabajo, "audio", "archivo_%d.json" % S["n"])):
+                print("AVISO m421 E%d: la cita lleva `audio` y no hay audio/archivo_%d.json: corre `cita-audio %s --escena %d` "
+                      "tras descargar" % (S["n"], S["n"], VD.rel(trabajo), S["n"]))
     escribir(ruta, E)
     if E["total_s"] + VD.BUCLE_S > DURACION_MAX_S:
         print("AVISO H5 duración real %.1f s: pasa de %d s (el tope de YouTube Shorts)" % (E["total_s"] + VD.BUCLE_S, DURACION_MAX_S))
+    f9 = gancho_real_largo(E.get("escenas") or [], VD.rel(trabajo))
+    if f9:
+        print("FALLA", f9)
+        return 1
+    return 0
+
+
+def gancho_real_largo(escenas, trabajo="TRABAJO"):
+    """m385: en /historia y /serie la voz REAL del gancho pasa de GANCHO_VOZ_S (6 s) → FALLA V9 (en video.py, entre 6 y
+    6.5 s solo avisa): tres partes de la serie Árbenz salieron con 6.08–6.21 s. None si cabe."""
+    if not escenas or escenas[0].get("tipo") != "gancho" or not isinstance(escenas[0].get("fin_voz"), (int, float)):
+        return None
+    v = escenas[0]["fin_voz"]
+    if v <= VD.GANCHO_VOZ_S:
+        return None
+    return ("V9 gancho (m385): la voz real dura %.2f s y en /historia va ≤ %.0f s: recorta el texto del gancho (las palabras "
+            "que no cambian lo que se entiende en silencio; probar/aplicar con {\"escena\": 1, \"texto\": …}) y graba solo "
+            "esa escena (`voz %s --solo %d`), o retómala igual si el texto ya es el mínimo; luego repite tiempos"
+            % (v, VD.GANCHO_VOZ_S, trabajo, escenas[0].get("n", 1)))
+
+
+def voz_gancho_primero(datos):
+    """m385: la salida de `video.py voz` con el gancho como PRIMER lote, solo: se graba, se descarga y se mide antes que el
+    resto (≤ 6 s, V9); si pasa, se recorta antes de gastar los créditos de las demás escenas. → (datos, nodo del gancho o
+    None). Si el gancho viene dentro de una secuencia, no se parte: queda como está y lo dice."""
+    nodos = datos.get("nodos") or []
+    gan = next((x for x in nodos if x.get("n") == 1 or 1 in (x.get("escenas") or [])), None)
+    if gan is None or len(nodos) < 2:
+        return datos, gan
+    resto = [x["n"] for x in nodos if x is not gan]
+    lote = VD.LOTE_VOZ
+    datos["lotes"] = [[gan["n"]]] + [resto[i:i + lote] for i in range(0, len(resto), lote)]
+    datos["gancho_primero"] = True
+    return datos, gan
+
+
+def cmd_cita_audio(a):
+    """m421: pega el audio de archivo a la voz de una cita con `audio`. Antes: guion --check, voz (el prompt de esa escena es
+    solo la entrada del narrador) y descargar. Guarda la toma del narrador como voz_N.narrador.mp3 (y palabras_N.narrador.json;
+    repetir el comando parte de ellas), recorta el archivo [desde, hasta], lo normaliza a −18 LUFS en dos pasadas y arma
+    voz_N.mp3 = entrada + 0.4 s + tramo; palabras_N.json suma las palabras de la cita (las de --palabras, un JSON
+    [{text, start, end}] de whisper sobre el tramo, si cuadran en número; si no, repartidas por largo) y escribe la marca
+    audio/archivo_N.json (marcar_tramo_archivo). → 0 ok · 1 falla · 2 uso."""
+    trabajo, n = os.path.abspath(a.trabajo), a.escena
+    g = leer(os.path.join(trabajo, "guion.json"))
+    es = g.get("escenas") or []
+    if not 1 <= n <= len(es) or not con_audio(es[n - 1]):
+        return falla("TM0 escena %d: no es una cita con `audio` (m421)" % n)
+    loc = leer(os.path.join(trabajo, "locucion.json"))
+    le = next((x for x in loc["escenas"] if x["n"] == n), None)
+    if not le or not le.get("audio_archivo"):
+        return falla("TM0 escena %d: corre antes guion --check (locucion.json sin audio_archivo)" % n)
+    au, d = es[n - 1]["audio"], os.path.join(trabajo, "audio")
+    voz, narr = os.path.join(d, "voz_%d.mp3" % n), os.path.join(d, "voz_%d.narrador.mp3" % n)
+    pal, pal_narr = os.path.join(d, "palabras_%d.json" % n), os.path.join(d, "palabras_%d.narrador.json" % n)
+    if not os.path.exists(narr):
+        if not (os.path.exists(voz) and os.path.exists(pal)):
+            return falla("TM0 escena %d: falta la entrada del narrador (voz_%d.mp3 y palabras_%d.json: voz y descargar)" % (n, n, n))
+        shutil.copyfile(voz, narr)
+        shutil.copyfile(pal, pal_narr)
+    src = ruta_audio_archivo(trabajo, au["archivo"])
+    if not os.path.isfile(src):
+        return falla("TM0 escena %d: el audio «%s» no está" % (n, au["archivo"]))
+    ws_voz = (le.get("voz") or "").split()
+    n_cita = le.get("palabras_archivo") or 0
+    ws_narr = VD.sin_etiquetas(leer(pal_narr))
+    if len(ws_narr) != len(ws_voz) - n_cita:
+        return falla("TM0 escena %d: la toma del narrador tiene %d palabras y su entrada %d: graba solo la entrada (el prompt "
+                     "de locucion.json) y vuelve a correr cita-audio" % (n, len(ws_narr), len(ws_voz) - n_cita))
+    # sin la marca respetada por tiempos (m427), el tramo se graba más lento para que atempo 1.1 lo deje a su velocidad
+    precomp = None if hasattr(VD, "tramos_archivo") else round(1 / VD.VELOCIDAD, 4)
+    tmp = os.path.join(d, "archivo_%d_corte.wav" % n)
+    clip = os.path.join(d, "archivo_%d.wav" % n)
+    VD.ff("-ss", "%.3f" % au["desde"], "-to", "%.3f" % au["hasta"], "-i", src, "-ac", "1", "-ar", "44100", tmp)
+    m = VD.medir(tmp)
+    filtro = ("loudnorm=I=%s:TP=-1.5:LRA=11:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true"
+              % (CITA_AUDIO_LUFS, m["input_i"], m["input_tp"], m["input_lra"], m["input_thresh"], m["target_offset"]))
+    if precomp:
+        filtro += ",atempo=%s" % precomp
+    VD.ff("-i", tmp, "-af", filtro, "-ac", "1", "-ar", "44100", clip)
+    os.remove(tmp)
+    VD.ff("-i", narr, "-f", "lavfi", "-t", "%.2f" % CITA_AUDIO_PAUSA_S, "-i", "anullsrc=r=44100:cl=mono", "-i", clip,
+          "-filter_complex", "[0:a]aresample=44100,aformat=channel_layouts=mono[a0];[a0][1:a][2:a]concat=n=3:v=0:a=1[m]",
+          "-map", "[m]", "-c:a", "libmp3lame", "-b:a", "192k", voz)
+    off, d_clip = VD.ffprobe_dur(narr) + CITA_AUDIO_PAUSA_S, VD.ffprobe_dur(clip)
+    dichas = ws_voz[len(ws_voz) - n_cita:]
+    propias = leer(a.palabras) if getattr(a, "palabras", None) else None
+    propias = (propias or {}).get("words", propias) if isinstance(propias, dict) else propias
+    if isinstance(propias, list) and len(propias) == len(dichas):
+        k = 1 / precomp if precomp else 1.0
+        tiempos_ = [(w["start"] * k, w["end"] * k) for w in propias]
+    else:
+        if propias is not None:
+            print("AVISO m421: --palabras trae %d palabras y la cita %d: se reparten por largo" % (len(propias), len(dichas)))
+        largos = [len(w) + 1 for w in dichas]
+        util, t = max(0.2, d_clip - 0.15), 0.05
+        tiempos_ = []
+        for L in largos:
+            dt = util * L / sum(largos)
+            tiempos_.append((t, t + dt * 0.9))
+            t += dt
+    archivo_ws = [{"text": w, "start": round(off + s0, 3), "end": round(off + s1, 3)} for w, (s0, s1) in zip(dichas, tiempos_)]
+    escribir(pal, ws_narr + archivo_ws)
+    lufs = VD.medir(clip)["input_i"]
+    marca = marcar_tramo_archivo(trabajo, n, off, off + d_clip, au["credito"], " ".join(dichas), precomp)
+    print("cita-audio E%d: entrada %.2f s + %.1f s + archivo %.2f s (%.1f LUFS%s) → %s · marca %s"
+          % (n, off - CITA_AUDIO_PAUSA_S, CITA_AUDIO_PAUSA_S, d_clip, lufs,
+             ", grabado a %.3f× para atempo" % precomp if precomp else "", VD.rel(voz), VD.rel(marca)))
+    if abs(lufs - CITA_AUDIO_LUFS) > 1.5:
+        print("AVISO m421: el tramo quedó en %.1f LUFS (va %.0f): revisa el recorte (¿silencio largo?)" % (lufs, CITA_AUDIO_LUFS))
     return 0
 
 
@@ -4426,6 +5530,19 @@ def lineas_encuadre(H, enc):
         out += ["- Personajes (la primera vez que la voz los nombra van presentados con ≤ %d palabras; H18):" % PRESENTACION_PALABRAS]
         out += ["  %s%s — %s" % (p.get("nombre"), " (%s)" % ", ".join(p.get("alias") or []) if p.get("alias") else "", p.get("presentacion")) for p in pers]
     return out
+
+
+def obligatorios_del_eje(enc, eje):
+    """m068: los puntos de la espina de este eje y las revelaciones del encuadre, como hechos que hay que traer (con su cita):
+    sin ellos el acto que los necesita se queda sin pagar."""
+    out = []
+    for k in PUNTOS_ESPINA:
+        p = (enc.get("espina") or {}).get(k)
+        if isinstance(p, dict) and p.get("frase") and eje in (p.get("ejes") or []):
+            out.append("  - espina · %s (acto %s): %s" % (k.replace("_", " "), p.get("acto"), p["frase"]))
+    revs = [r for r in enc.get("revelaciones") or [] if isinstance(r, str)]
+    out += ["  - revelación R%d: %s" % (k, r) for k, r in enumerate(revs, 1)]
+    return (["- OBLIGATORIOS (cada uno con al menos un hecho publicable; si tu eje no lo encuentra, dilo en huecos):"] + out) if out else []
 
 
 def cmd_digesto(a):
@@ -4471,6 +5588,8 @@ def cmd_digesto(a):
                "en_disputa (las fuentes difieren: nota con las dos versiones) · no_confirmado. tipo_hecho: acto | alegato | estimacion | opinion "
                "(lo que no es acto se atribuye en voz)",
                "- Qué buscar: %s" % "; ".join(eje.get("preguntas") or []),
+               ] + obligatorios_del_eje(enc, a.eje) + [
+               "- Ids libres desde (cuentan hallazgos y verificación; no reuses uno ya usado, m150): %s" % " · ".join(ids_libres(trabajo, a.eje)),
                "- Fuentes sugeridas: %s" % "; ".join(eje.get("fuentes") or []),
                "- Dominios de la empresa o institución protagonista (cuentan como fuente propia): %s" % ", ".join(enc.get("dominios_propios") or []) or "—",
                ] + ([
@@ -4599,7 +5718,7 @@ def cmd_digesto(a):
                   "en la escena 2 para el acto 1); una escena capitulo con voz propia es la excepción (≤ %d, el gate avisa). El giro (giro: true) "
                   "va en el acto 2, entre el %d y el %d %%. Nunca %d escenas del mismo tipo seguidas; ≤ %d escenas"
                   % (CAP_ANIO_CARACTERES, CAP_TITULO_PALABRAS, CAPITULOS[1], GIRO_ENTRE[0] * 100, GIRO_ENTRE[1] * 100, SEGUIDAS_MAX + 1, ESCENAS_MAX),
-                  "- Hilos (H17): guion.hilos = [{id, escena: N} (la escena que lo paga lleva paga: [id]) | {id, sin_respuesta: «nunca se supo…»} "
+                  "- Hilos (H17): guion.hilos = [{id, escena: N} (la escena que lo paga lleva paga: [id]) | {id, fuera: «motivo»} (queda fuera, sin mencionarlo; H37: la voz nunca declara lo que no se verificó) "
                   "(la frase va en la narración del acto 3 o el cierre)]. Personajes (H18): la primera voz que los nombra los presenta",
                   "- Secuencias (H20): «secuencias»: [[2,3],[4,5,6],…] grupos de %d–%d escenas consecutivas del mismo acto (sin el gancho ni el "
                   "cierre; un giro o un rótulo solo abren una secuencia): su voz se graba de corrido. Si no las escribes, el gate las deriva"
@@ -4830,7 +5949,7 @@ def cmd_entregar(a):
         "escenas": escenas, "cierre": g.get("cierre"), "caption": g.get("caption")}
     VD.con_eleccion(entrega, trabajo, g)   # quién eligió el gancho y el cierre, y qué recomendaba el crítico
     escribir(os.path.join(destino, "guion.json"), entrega)
-    open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8").write(fuentes_md(st, escenas_g, H))
+    open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8").write(con_geodatos(fuentes_md(st, escenas_g, H), trabajo))
     open(os.path.join(destino, "cronologia.md"), "w", encoding="utf-8").write(cronologia_md(st, escenas_g, H))
     print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Shorts) + video_4x5.mp4 (feed) · caption.md · fuentes.md · "
           "cronologia.md%s" % (VD.rel(destino), entrega["duracion_s"],
@@ -4838,6 +5957,31 @@ def cmd_entregar(a):
     if entrega["duracion_s"] > DURACION_MAX_S:
         print("AVISO dura %.0f s: pasa de %d s (YouTube lo publica como video normal, no como Short)" % (entrega["duracion_s"], DURACION_MAX_S))
     return 0
+
+
+def geodatos_del_plano(trabajo):
+    """m191: la atribución de los geodatos (relieve, OpenStreetMap, GEM…) de cada maqueta 3D que el plano aloja en una mesa
+    (mesa.credito_maqueta), sin repetir. En pantalla ya va al pie del marco; aquí, para fuentes.md."""
+    try:
+        P = leer(os.path.join(trabajo, "plano.json"))
+    except (OSError, ValueError):
+        return []
+    mesas = P.get("mesas") if isinstance(P, dict) else P
+    qs = [M["maqueta"] for M in mesas or [] if isinstance(M, dict) and isinstance(M.get("maqueta"), dict)]
+    if not qs:
+        return []
+    import mesa as MS   # noqa: E402  (solo si hay maqueta: mesa importa más cosas)
+    return list(dict.fromkeys(c for c in (MS.credito_maqueta(q).strip() for q in qs) if c))
+
+
+def con_geodatos(md, trabajo):
+    """m191: fuentes.md + una línea «Geodatos: …» antes del «Sígueme» cuando el video aloja maquetas 3D (historia y explica)."""
+    geo = geodatos_del_plano(trabajo)
+    if not geo:
+        return md
+    linea = "Geodatos: %s\n\n" % " · ".join(geo)
+    k = md.rfind("Sígueme:")
+    return md[:k] + linea + md[k:] if k >= 0 else md + "\n" + linea
 
 
 def etiqueta_estado(x):
@@ -4920,6 +6064,25 @@ def main():
             return falla(bloqueo)
     if len(sys.argv) > 1 and sys.argv[1] == "producir":   # la cadena de producción común y reanudable (scripts/producir.py)
         return subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "producir.py")] + sys.argv[2:], cwd=RAIZ).returncode
+    if len(sys.argv) > 2 and sys.argv[1] == "voz" and not any(x in sys.argv for x in ("-h", "--help")):
+        # m385: el gancho va en un lote propio, el primero: se mide con la voz real antes de grabar el resto
+        r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "video.py")] + sys.argv[1:], cwd=RAIZ,
+                           stdout=subprocess.PIPE, text=True)
+        try:
+            datos = json.loads(r.stdout)
+        except ValueError:
+            sys.stdout.write(r.stdout)
+            return r.returncode
+        datos, gan = voz_gancho_primero(datos)
+        if datos.get("gancho_primero"):
+            print("m385: corre primero el lote del gancho (%s) SOLO, descárgalo y mide su voz (palabras_%s.json: la última "
+                  "palabra ≤ %.0f s; tiempos falla por encima, V9). Si pasa, recorta el gancho antes de grabar los lotes %s"
+                  % (gan["n"], gan["n"], VD.GANCHO_VOZ_S, " · ".join(",".join(map(str, l)) for l in datos["lotes"][1:])), file=sys.stderr)
+            if gan.get("escenas"):
+                print("AVISO m385: el gancho va dentro de la secuencia %s: sepáralo (las secuencias por defecto lo dejan solo)"
+                      % gan["n"], file=sys.stderr)
+        print(json.dumps(datos, ensure_ascii=False, indent=1))
+        return r.returncode
     if len(sys.argv) > 1 and sys.argv[1] in REENVIO:
         return subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "video.py")] + sys.argv[1:], cwd=RAIZ).returncode
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -4935,6 +6098,7 @@ def main():
     q = sub.add_parser("leer")
     q.add_argument("url")
     q.add_argument("--buscar")
+    q.add_argument("--contexto", help="imprime las oraciones completas del texto guardado que contienen este término (m174)")
     q.add_argument("--otra-vez", action="store_true")
     sub.add_parser("commons").add_argument("busqueda")
     q = sub.add_parser("foto")
@@ -4950,6 +6114,8 @@ def main():
     q.add_argument("--lugar")
     q.add_argument("--retrato-de", help="si es el retrato de una persona, su nombre (el de la cita); un objeto o un lugar no lo lleva")
     q.add_argument("--encaje", choices=["contener"], help="gráfico, cartel o logo con texto: márgenes para que la foto a sangre no lo recorte")
+    q.add_argument("--solo-ficha", action="store_true", help="con --retrato-de: un retrato pequeño (≥ %d px de lado corto) "
+                   "que solo irá en la ficha de esa persona, nunca a sangre ni como pieza foto" % FOTO_LADO_FICHA)
     q.add_argument("--retrato-evidencia", help="con --retrato-de: el pie, la categoría de Commons o el título que nombra a la persona (H21)")
     q.add_argument("--proceso", help="m122: la foto muestra a una persona detenida, esposada o en audiencia: su nombre. Solo podrá ir en "
                    "una escena cuya voz la nombre (H7c)")
@@ -4974,6 +6140,8 @@ def main():
     q.add_argument("--check", action="store_true")
     q.add_argument("--reclasificar", action="store_true", help="propone una_fuente para cada en_disputa de un solo grupo sin discrepancia en la nota")
     q.add_argument("--aplicar", action="store_true", help="con --reclasificar: escribe los cambios y repite el check")
+    q.add_argument("--sin-fotos", action="store_true", help="sin H7 (fotos por eje) ni H12 (foto del protagonista): un TRABAJO "
+                   "de /video-3d sin video3d.json o una investigación sin video de fotos (m247, m295)")
     q.add_argument("--eje")
     sub.add_parser("consolidar").add_argument("trabajo")
     q = sub.add_parser("premisas", help="H34: lo que el encuadre da por hecho y la verificación descartó")
@@ -5005,18 +6173,23 @@ def main():
     q = sub.add_parser("guion")
     q.add_argument("trabajo")
     q.add_argument("--check", action="store_true", required=True)
-    q = sub.add_parser("probar", help="el crítico prueba un arreglo contra el gate en una copia, sin tocar el TRABAJO")
+    q = sub.add_parser("probar", help="el crítico prueba un arreglo contra el gate en una copia, sin tocar el TRABAJO",
+                       epilog=CAMPOS_ARREGLO, formatter_class=argparse.RawDescriptionHelpFormatter)
     q.add_argument("trabajo")
-    q.add_argument("--cambios", required=True, help='JSON o archivo: [{"escena": N, "texto": "…"}, {"escena": N, "campo": "fecha", '
-                   '"valor": "…"}, {"promesa": "…", "forma"?}, {"bisagra": "…", "forma"?, "en"?, "pago"?}, {"cierre": "…"}]')
-    q = sub.add_parser("aplicar", help="aplica en el TRABAJO un arreglo ya probado (los mismos cambios que probar) y corre el gate")
+    q.add_argument("--cambios", required=True, help='JSON o archivo: una lista de cambios (las formas y los campos, abajo)')
+    q = sub.add_parser("aplicar", help="aplica en el TRABAJO un arreglo ya probado (los mismos cambios que probar) y corre el gate",
+                       epilog=CAMPOS_ARREGLO, formatter_class=argparse.RawDescriptionHelpFormatter)
     q.add_argument("trabajo")
-    q.add_argument("--cambios", required=True, help="los mismos cambios que probar (JSON o archivo)")
+    q.add_argument("--cambios", required=True, help="los mismos cambios que probar (JSON o archivo; las formas y los campos, abajo)")
     sub.add_parser("tiempos").add_argument("trabajo")
     sub.add_parser("fotos-contacto").add_argument("trabajo")
     q = sub.add_parser("entregar")
     q.add_argument("trabajo")
     q.add_argument("--salida", help="otra carpeta (pruebas, maqueta o voz falsa)")
+    q = sub.add_parser("cita-audio", help="m421: pega el audio de archivo (recortado, −18 LUFS) a la entrada del narrador en una cita con `audio`")
+    q.add_argument("trabajo")
+    q.add_argument("--escena", type=int, required=True)
+    q.add_argument("--palabras", help="JSON [{text, start, end}] de whisper sobre el tramo recortado (si no, se reparten por largo)")
     q = sub.add_parser("pagina", help="la página de un PDF ya leído donde está una frase (imagen + caja de cada renglón) para la escena pagina")
     q.add_argument("trabajo")
     q.add_argument("--id", required=True, help="id de la página (será fotos/<id>.jpg)")
@@ -5032,7 +6205,8 @@ def main():
     return {"preparar": cmd_preparar, "leer": cmd_leer, "commons": cmd_commons, "foto": cmd_foto, "hechos": cmd_hechos,
             "consolidar": cmd_consolidar, "premisas": cmd_premisas, "encuadre": cmd_encuadre, "narracion": cmd_narracion, "digesto": cmd_digesto,
             "ganchos": cmd_ganchos, "cierres": cmd_cierres, "tarjetas": cmd_tarjetas, "guion": cmd_guion, "probar": cmd_probar, "aplicar": cmd_aplicar, "tiempos": cmd_tiempos,
-            "fotos-contacto": cmd_fotos_contacto, "entregar": cmd_entregar, "focos": cmd_focos, "pagina": cmd_pagina}[a.cmd](a)
+            "fotos-contacto": cmd_fotos_contacto, "entregar": cmd_entregar, "focos": cmd_focos, "pagina": cmd_pagina,
+            "cita-audio": cmd_cita_audio}[a.cmd](a)
 
 
 if __name__ == "__main__":

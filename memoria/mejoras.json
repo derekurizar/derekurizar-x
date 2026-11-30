@@ -715,7 +715,7 @@
       "archivo": "scripts/congreso.py",
       "problema": "La entrega quedó con el slug genérico iniciativa-6347",
       "propuesta": "preparar/entregar toman el slug de ley.json → nombre_corto si no se pasa --slug",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m066",
@@ -737,7 +737,7 @@
       "archivo": "scripts/congreso.py",
       "problema": "Los 5 ganchos se probaron uno por uno contra R3/R14 y la pantalla de 4 palabras",
       "propuesta": "congreso.py ganchos --check valida los 5 candidatos de una vez",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m068",
@@ -748,7 +748,7 @@
       "archivo": ".claude/workflows/historia.js · referencias/roles/historia-investigador.md",
       "problema": "El punto medio de la espina del encuadre (los premios 1998–2001 del International Rum Festival, revelación R3) no salió como hecho verificado, así que el acto 2 tuvo que usar otro punto medio y la revelación quedó sin pagar.",
       "propuesta": "Que la directiva del investigador lleve una lista de las revelaciones y de los beats de la espina de su eje, como hechos obligatorios. Que el gate H1–H3 avise cuando una revelación o un beat de la espina no tiene ningún hecho publicable.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m069",
@@ -759,7 +759,7 @@
       "archivo": "scripts/verificacion.py · scripts/historia.py hechos",
       "problema": "Se descartó una cifra porque la fuente escribe «dos mil 300» (palabras y dígitos mezclados) y el cotejo de la cita no la lee.",
       "propuesta": "Normalizar con numeros_es los números escritos en palabras o en forma mixta antes de buscar la cifra en la cita.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m070",
@@ -1122,7 +1122,7 @@
       "archivo": "video/animaciones/*.js (14 pendientes)",
       "problema": "14 de 19 animaciones de la biblioteca no pasan A1/A2 (adorno continuo o pasos fantasma); quedaron `pendiente` y el gate no deja usarlas.",
       "propuesta": "Rehacerlas con el mismo criterio que cadena, bola-nieve, embudo-filtro y presion-limite (o retirar las que no tengan uso) y correr --check en cada una.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m103",
@@ -1133,7 +1133,7 @@
       "archivo": "scripts/animaciones.py",
       "problema": "A2 solo encuentra un paso si su texto está entero en un elemento; una animación que lo parte en varios nodos o lo abrevia escapa.",
       "propuesta": "Que las animaciones marquen cada paso con data-paso=\"i\" y A2 mida esos elementos (y cualquier forma asociada), no el texto.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m104",
@@ -1144,7 +1144,7 @@
       "archivo": "scripts/animaciones.py",
       "problema": "--check no prueba `rotulos`, `sujeto` ni `continua` (el ejemplo del meta no los trae).",
       "propuesta": "meta.ejemplo con rotulos opcionales y una segunda grabación con previos para las que declaren soportar continua.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m105",
@@ -1650,7 +1650,7 @@
       "archivo": "scripts/historia.py (digesto --para investigador)",
       "problema": "Al relanzar un solo eje (aer), el investigador reusó aer-h23 y aer-c16, que el verificador ya había creado en verificacion_aer.json con otro contenido; hubo que renumerar a mano antes de verificar.",
       "propuesta": "Que el digesto del investigador y del verificador imprima el siguiente id libre por clase contando hallazgos_<eje>.json y verificacion_<eje>.json, y que hechos --check falle si un id de hallazgos choca con uno distinto de verificacion.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m151",
@@ -1672,7 +1672,7 @@
       "archivo": "referencias/roles/historia-verificador.md · scripts/historia.py (guion --check)",
       "problema": "«cerca del 10 % del PIB» (Plan Maestro) no dice de qué PIB; el golpe de la Parte 2 decía «Lo pierde todo el país» y pasó todos los gates; solo lo atrapó el crítico de serie completa.",
       "propuesta": "Que el verificador registre `alcance` (nacional, departamental, metropolitano, sin_dato) en cifras de % del PIB, población o vehículos, y que guion --check avise cuando el titular/golpe de la escena dice «país» o «nacional» y la cifra no es de alcance nacional.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m153",
@@ -1683,7 +1683,7 @@
       "archivo": "scripts/serie.py (SE14)",
       "problema": "El resumen de la Parte 6 decía «Aerómetro, 5,500 por hora»: el id aer-h09 sí se contó en la Parte 4, pero esa cifra nunca se dijo en voz (solo 374,000). SE14 lo dejó pasar porque compara ids, no números dichos.",
       "propuesta": "SE14 coteja cada número de la voz del resumen contra los números dichos en la voz de las partes anteriores (locucion.json), no solo los ids.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m154",
@@ -1782,7 +1782,7 @@
       "archivo": "video/animaciones/cronologia.js (filas con overflow:hidden)",
       "problema": "En el resumen SE14 de la Parte 6, la fecha «AERÓMETRO» (74 px, line-height 1) se recortó 4 px arriba por la tilde de la Ó mayúscula: la fila tiene overflow:hidden y V13 detuvo grabar dos veces; acortar el texto no sirvió, hubo que pasar «Aerómetro» al texto del paso («374 mil · Aerómetro al día»), y V9 rechaza quitar la palabra que dice la voz.",
       "propuesta": "En la fila de cronologia, overflow-x:hidden con padding vertical (o line-height 1.15 en la fecha) para que las tildes de mayúsculas quepan; y que animaciones.py --check pruebe un paso con mayúscula acentuada.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m163",
@@ -1837,7 +1837,7 @@
       "archivo": "scripts/youtube.py segmentos",
       "problema": "Cuando no hay coma ni cláusula, la oración se parte en la palabra más cercana a la mitad («desde 1995 Bancafé le | pedía préstamos»): el cambio de imagen cae a media frase.",
       "propuesta": "Preferir partir antes de un sustantivo o verbo, nunca tras un artículo o pronombre átono («le», «la», «el», «de»).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m168",
@@ -1892,7 +1892,7 @@
       "archivo": "scripts/youtube_hf.py colocar · medida",
       "problema": "La colocación automática todavía deja piezas que tapan parte de una anterior en mesas de 7 o más piezas, y tres documentos en una mesa quedan con letra chica (escala 0.68).",
       "propuesta": "Medir el alto real de cada pieza con el navegador en vez de estimarlo, limitar a un documento grande por mesa y partir en dos la mesa que no quepa a escala ≥ 0.8.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m173",
@@ -1903,7 +1903,7 @@
       "archivo": "referencias/roles/youtube-realizador.md · scripts/historia.py foto",
       "problema": "Bancafé no tiene ningún retrato (0 de 48 fotos): las personas van en ficha de texto. Las únicas fotos de los exdirectivos son de audiencias.",
       "propuesta": "Un paso de retratos al preparar el largo: por cada persona del elenco, buscar un retrato neutral con pie que la nombre (H21) y dejarlo marcado antes del plano.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m174",
@@ -1914,7 +1914,7 @@
       "archivo": "scripts/historia.py leer",
       "problema": "Para elegir el extracto de un recorte, `leer --buscar` solo confirma que la frase está; el agente abrió la nota guardada a mano.",
       "propuesta": "`historia.py leer <url> --contexto \"término\"`: imprime las oraciones completas que contienen el término.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m175",
@@ -1925,7 +1925,7 @@
       "archivo": "scripts/youtube_hf.py borrador · hoja_de",
       "problema": "El borrador propone la misma foto en dos escenas a menos de 180 s y duplica fechas; la hoja repite una pieza cuando cae en el borde entre dos oraciones; el RETORNO por capítulo cuenta las piezas de todo el video.",
       "propuesta": "Que el borrador respete YT15 al asignar la foto de la escena, que la hoja asigne cada pieza a una sola oración y que el RETORNO con --capitulo cuente solo ese capítulo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m176",
@@ -1936,7 +1936,7 @@
       "archivo": ".claude/workflows/youtube.js (desde: plano)",
       "problema": "El paso Plano de Bancafé (5 capítulos + cierre) gastó 1.14 millones de tokens en 13 minutos.",
       "propuesta": "Probar el realizador en sonnet con el digesto ya enriquecido, o que el borrador traiga los recortes y documentos de cada hecho para que el agente solo elija.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m177",
@@ -1969,7 +1969,7 @@
       "archivo": "scripts/video_hf.py (dibujar: documento con pagina)",
       "problema": "La página de un documento queda con letra de ≈ 24 px en el cuadro vertical: se entiende por el subrayado y los subtítulos, pero no se lee sola.",
       "propuesta": "Una variante de la pieza que muestre la frase compuesta en grande (con el marcador) junto a una miniatura de la página real, y elegir entre las dos según el largo de la frase.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m180",
@@ -1991,7 +1991,7 @@
       "archivo": "scripts/historia.py (H23) · scripts/video_hf.py (dibujar_red, MV4)",
       "problema": "H23 admite una red de 3–8 nodos sin tope por nivel; la jerarquía de la mesa dibuja ≤ 3 niveles, ≤ 2 por nivel y ≤ 2 acusadores. Una red más grande pasa el guion y falla después en el plano.",
       "propuesta": "Que H23 avise ya en el guion cuando el TRABAJO va en mesa y la red pasa esos topes (partirla en dos escenas), o que la pieza `red` se parta sola en dos mesas.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m182",
@@ -2024,7 +2024,7 @@
       "archivo": "scripts/serie.py (SE19)",
       "problema": "SE19 (una foto en ≤ 2 partes de la serie) cuenta solo las fotos del guion; las que añade el plano de cada parte no se cuentan entre partes.",
       "propuesta": "Que SE19 lea también los plano.json de las partes ya producidas.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m185",
@@ -2101,7 +2101,7 @@
       "archivo": "scripts/historia.py · scripts/explica.py · scripts/youtube.py (entregar → fuentes.md)",
       "problema": "Cuando un video de /historia, /serie, /explica o /youtube-long aloja una maqueta, la atribución de los geodatos (relieve, OpenStreetMap, GEM) solo sale en pantalla; `fuentes.md` y `caption.md` no la listan.",
       "propuesta": "Que `entregar` de cada flujo sume a `fuentes.md` una línea «Geodatos: …» con `mesa.credito_maqueta` de cada maqueta del plano.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m192",
@@ -2387,7 +2387,7 @@
       "archivo": "scripts/video.py:82 (COLA_CIERRE)",
       "problema": "«Sígueme en» se queda 2.8 s tras la frase final y el cierre pierde 3–5 veces la mediana en 6 piezas medidas. Es una decisión de formato del usuario.",
       "propuesta": "Decidir con el usuario si la cola baja (por ejemplo a 1.8 s) y medir AN4.",
-      "estado": "pendiente"
+      "estado": "descartada"
     },
     {
       "id": "m218",
@@ -2398,7 +2398,7 @@
       "archivo": "scripts/video.py:2747 (V19)",
       "problema": "La palabra clave SEO (V19) es opcional y 0 de 49 guiones entregados la declaran; la búsqueda de TikTok pesa en los primeros ≈ 100 caracteres.",
       "propuesta": "Decidir con el usuario si V19 pasa a obligatoria.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m219",
@@ -2431,7 +2431,7 @@
       "archivo": "referencias/analisis/captura.md:62,80",
       "problema": "La captura de YouTube solo lee Shorts (los largos no se podrían medir) y la de TikTok solo saca el tráfico de «Para ti», no el de «Buscar».",
       "propuesta": "Capturar los videos largos y el tráfico de búsqueda.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m222",
@@ -2475,7 +2475,7 @@
       "archivo": "referencias/flujo-mesa.md:250 · referencias/analisis/benchmarks.md:22-24",
       "problema": "La mesa de archivo apaga la foto a sangre del protagonista en el cuadro 0, que es el visual con menos abandono en el primer segundo según lo medido (11–17 % contra 39–45 %); no hay ninguna pieza en mesa medida.",
       "propuesta": "Decidir con el usuario: foto a sangre en el cuadro 0 de la mesa, o una A/B mesa contra motor viejo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m226",
@@ -2563,7 +2563,7 @@
       "archivo": "scripts/mesa.py:534 (MV1 / YT13)",
       "problema": "MV1/YT13 no mira si la pieza que muestra un número sigue en pantalla: el rótulo de acto cuenta como pieza que muestra el año aunque desaparezca al primer repliegue, 2 s antes de que la voz lo diga. Leído del código al escribir las pruebas congeladas; no se vio un video malo.",
       "propuesta": "Que el respaldo en pantalla exija que la pieza siga al frente (o compacta) cuando la voz dice el número.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m234",
@@ -2585,7 +2585,7 @@
       "archivo": "video/noticia.html",
       "problema": "Tras retirar /noticias y /semana, `video/noticia.html` (la escena `foto` y el gancho con foto del motor propio) quedó sin cobertura automática: solo se comprobó a mano grabando tres escenas de la maqueta de historia.",
       "propuesta": "Un caso en `escena_prueba.py` (sesiones/_fixture_escenas/foto.json) que grabe una escena `foto` y un gancho con foto.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m236",
@@ -2596,7 +2596,7 @@
       "archivo": "referencias/roles/historia-guionista.md (6,285 palabras)",
       "problema": "Solo se sacó «Modo serie» a su archivo: las secciones que describen el dibujo del motor propio (foto a sangre, chips, tarjeta de persona, pantalla dividida) mezclan reglas que los gates siguen pidiendo y no se pudieron separar sin reescribir.",
       "propuesta": "Reescribir la guía en dos capas: lo que el gate pide (siempre) y cómo se veía en el motor propio (archivo aparte).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m237",
@@ -2607,7 +2607,7 @@
       "archivo": "scripts/mesa.py (acento_compite) · scripts/youtube_hf.py",
       "problema": "MV13 quedó en dos niveles (FALLA si un dato coincide al frente con otro dato o con un bloque; AVISO en lo demás) porque con la regla estricta los dos pilotos aprobados darían 9 fallas; y el 16:9 no lo tiene (no dibuja `crema`).",
       "propuesta": "Decidir con el usuario si MV13 pasa a FALLA pura y llevar `crema` y el gate al 16:9.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m238",
@@ -2629,7 +2629,7 @@
       "archivo": "memoria/costos.json (no existe todavía)",
       "problema": "Las 43 corridas históricas de 19 piezas (13 historias, 6 videos) se pueden registrar para que /agenda use minutos medidos (historia: 65 min de mediana frente a 45 fijos), pero escribe en la memoria real: quedó preparado y sin correr.",
       "propuesta": "Si el usuario quiere, registrar el histórico con `costo.py --registrar` por pieza (las corridas están en ~/.claude/projects).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m240",
@@ -2640,7 +2640,7 @@
       "archivo": "scripts/historia.py",
       "problema": "`historia.py voz` imprime «ERROR: no encuentro serie.json» en una historia suelta (no es serie) aunque luego sale bien.",
       "propuesta": "Buscar serie.json solo si video.json trae formato historia-serie/caso; si no, callar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m241",
@@ -2651,7 +2651,7 @@
       "archivo": "scripts/historia.py (pronunciación)",
       "problema": "V11 avisa que la voz dice «tweet» por «tuit» (E10).",
       "propuesta": "Añadir «tuit» al diccionario de reemplazos de la locución (p. ej. «tuit» → «publicación en X») o evitarlo en el guionista.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m242",
@@ -2662,7 +2662,7 @@
       "archivo": "referencias/roles/historia-guionista.md",
       "problema": "Narración de 403 palabras y 167 s estimados (H5 avisa >165 s); el crítico tuvo que aceptar el tope.",
       "propuesta": "Que el gate H15 falle con > 400 palabras en lugar de avisar, o que el guionista recorte antes de la crítica.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m243",
@@ -2673,7 +2673,7 @@
       "archivo": "scripts/historia.py preparar / encuadre",
       "problema": "El realizador no pudo bajar la og:image de pinulitogt.com porque el encuadre no declaraba el dominio propio de la marca; el video quedó con una sola foto de un local de Pinulito.",
       "propuesta": "Que el editor declare dominios_propios cuando el protagonista es una marca, o que `preparar` lo infiera del sitio oficial encontrado.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m244",
@@ -2684,7 +2684,7 @@
       "archivo": "scripts/video_hf.py",
       "problema": "El rótulo de acto de e10 sale como pieza `institucion` («Un video viral») junto a la fecha: dos fichas que dicen lo mismo.",
       "propuesta": "No duplicar como ficha el texto del rótulo de acto cuando la mesa ya lo muestra.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m245",
@@ -2695,7 +2695,7 @@
       "archivo": "referencias/diseno/maqueta3d.md · video/maqueta/motor.js · scripts/maqueta3d.py",
       "problema": "No hay pieza para un tramo de frontera o una línea cualquiera que se dibuje con un evento: la frontera recta se armó como `falla` con `puntos` y `suave: false`, y su trazo con un evento `ruptura` (destello de origen y color «caliente» de sismo). En el estilo papel (Blender) esa pieza ni siquiera se encendió.",
       "propuesta": "Tipo de pieza `linea` (puntos, sin semántica de falla) con un evento `trazar` (desde, hacia, km, dur) que la dibuje en los dos motores; o `frontera` con `tramo: [[lon, lat], …]`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m246",
@@ -2706,7 +2706,7 @@
       "archivo": "scripts/video3d.py (cmd_preparar)",
       "problema": "Sin --paleta, preparar creó audio/ y base/ y luego falló con «paleta None no existe».",
       "propuesta": "Validar la paleta antes de crear nada, o elegirla sola por el tinte del tema (H8p) como /historia.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m247",
@@ -2717,7 +2717,7 @@
       "archivo": "scripts/historia.py (hechos --check, lista de fuentes)",
       "problema": "El gate de hechos de /historia, usado por /video-3d, exige fotos (H7) que un video 3D no lleva, y no cuenta gob.mx, sre.gob.mx ni revistas.inah.gob.mx (SRE/CILA y el artículo de Jan de Vos) como fuentes válidas.",
       "propuesta": "`hechos --check --sin-fotos` (o detectar TRABAJO video3d) y sumar los dominios oficiales y académicos mexicanos a la lista.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m248",
@@ -2728,7 +2728,7 @@
       "archivo": "scripts/video3d.py (cmd_entregar → fuentes.md)",
       "problema": "fuentes.md solo lista las cifras que dice la voz; quedan fuera los hechos sin número que el video afirma (la opinión atribuida a Jan de Vos, la brecha que limpia la CILA, Chiapas y el Soconusco) y la fuente de la latitud 17°49′.",
       "propuesta": "Una lista `hechos_voz` en el guion (ids de verificacion_*.json) que entregar vuelque a fuentes.md con su cita, como las cifras.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m249",
@@ -2739,7 +2739,7 @@
       "archivo": "referencias/flujo-video3d.md (paso 3)",
       "problema": "Los agentes de /historia esperan un encuadre.json y ids `<eje>-cNN`; sin un brief explícito, el verificador inventó ids que fallan H1 y tuvo que renumerar.",
       "propuesta": "En la guía del paso 3: plantilla del brief para investigador y verificador en /video-3d (ids `<eje>-cNN`, sin fotos, formato de cifras de `datos --sumar`).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m250",
@@ -2904,7 +2904,7 @@
       "archivo": "scripts/video3d.py (storyboard)",
       "problema": "storyboard no limpia los PNG de una corrida anterior: la hoja mezcló cuadros viejos (la tostadora sola) con los nuevos.",
       "propuesta": "Vaciar storyboard/ antes de escribir los cuadros nuevos.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m265",
@@ -2915,7 +2915,7 @@
       "archivo": "design/sets3d/estilos.json (dia) · video/maqueta/motor.js (TONOS)",
       "problema": "En `dia` los edificios del fondo de una ciudad salen pálidos y la mitad baja del cuadro es asfalto liso.",
       "propuesta": "Algo más de contraste en los muros lejanos de `dia` y textura (juntas, manchas) en el asfalto y las aceras.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m266",
@@ -3069,7 +3069,7 @@
       "archivo": "scripts/maqueta_modulo.py (maqueta mínima, hojas)",
       "problema": "La hoja del banco de pruebas no sirve para juzgar una pieza: la cámara de la maqueta base no la encuadra (la de beneficioseco sale vacía, el barco del muelle se ve diminuto) y la hoja de «otra hora» sale «dia · dia», así que no prueba la noche ni el atardecer. Los dos agentes que hicieron m271 y m272 armaron sus propias maquetas de cerca.",
       "propuesta": "Que la maqueta mínima encuadre la pieza con su `distancia_m` y su `centro` (la cámara mira el ejemplo, a media distancia de lectura) y que la otra hora sea de verdad otra (noche si el estilo la tiene).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m280",
@@ -3080,7 +3080,7 @@
       "archivo": "scripts/maqueta_modulo.py (maqueta mínima) · video/maqueta/eventos/encender.json · parpadear.json",
       "problema": "La maqueta mínima de los eventos encender y parpadear no se resuelve: su ejemplo nombra luces de una pieza `luces` que la maqueta mínima no trae (solo añade las piezas de los parámetros de tipo `pieza`).",
       "propuesta": "Una clave de ficha `necesita` (tipos de pieza cuyo ejemplo entra en la maqueta mínima), o que el banco añada `luces` cuando el evento lleva `lugares`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m281",
@@ -3091,7 +3091,7 @@
       "archivo": "video/maqueta/piezas/beneficioseco.js · video/maqueta/objetos/persona.js",
       "problema": "Detalles que quedaron aproximados al sumar las poses: quien descarga junto al camión flota unos 8 cm (va con el `lev` de la galera estando en el patio); en `descargar` el costal del suelo se encoge al final del ciclo y los costales apilados del camión no bajan; el paso de `caminar` va por reloj y los pies resbalan un poco.",
       "propuesta": "`lev` por persona en la flota del beneficio seco; que el costal descargado se quede en una pila que crece; el paso de `caminar` ligado a la distancia recorrida cuando hay `vel`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m282",
@@ -3102,7 +3102,7 @@
       "archivo": "video/maqueta/piezas/ambiente.js · scripts/maqueta3d.py (evitar)",
       "problema": "El ambiente no esquiva las piezas que van sobre un polígono (el cafetal): siembra cosas dentro y quedan enterradas en la ladera (se dejó así para no cambiar el video aprobado).",
       "propuesta": "Que `evitar` incluya el polígono de esas piezas, o que el ambiente suba sus cosas al relieve de la pieza.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m283",
@@ -3113,7 +3113,7 @@
       "archivo": "scripts/video_hf.py · scripts/mesa.py (plano --check)",
       "problema": "La ficha del rótulo de acto 2 («Llega PepsiCo») la pone el motor al abrir la mesa de e6 y nombra a PepsiCo 13 s antes que la voz; el realizador tuvo que fusionar e5+e6 y el rótulo del acto 2 desapareció del video.",
       "propuesta": "Que el plano pueda mover o callar la ficha del rótulo de acto (anclarla a la palabra de la voz que la nombra) y que plano --check avise (MV nuevo) cuando un rótulo de acto nombra algo que la voz dice después.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m284",
@@ -3124,7 +3124,7 @@
       "archivo": "scripts/video.py (escuchar, V11) · referencias/roles/historia-guionista.md",
       "problema": "«E&N» se lee «ene»: escuchar avisa «esperaba n, oyó ene» en 6 escenas (falso aviso) y V16 marca E8 apretado dentro de la sigla.",
       "propuesta": "En escuchar, normalizar siglas con & a su lectura («E&N» → «e ene») antes de comparar; en el guionista, preferir el nombre completo o «E y N» la primera vez y luego «la revista».",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m285",
@@ -3135,7 +3135,7 @@
       "archivo": "scripts/video.py (voz)",
       "problema": "historia.py voz imprime «ERROR: no encuentro serie.json … corre serie.py preparar» en un TRABAJO de /historia sin serie; asusta y no aplica.",
       "propuesta": "Buscar serie.json solo si video.json trae flujo serie; si no, callar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m286",
@@ -3146,7 +3146,7 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "El MCP local «elevenlabs» pidió volver a iniciar sesión; la voz salió por el conector claude.ai ElevenLabs (mismas herramientas).",
       "propuesta": "Anotar en voz-mcp.md que, si el MCP local pide reautenticar, se usa el conector mcp__claude_ai_ElevenLabs__* con el mismo protocolo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m287",
@@ -3157,7 +3157,7 @@
       "archivo": "referencias/roles/video-gancho.md · historia.py ganchos --check",
       "problema": "El gancho g1 y la promesa narran llano «nació para los escolares», un alegato de los gerentes que la escena 4 atribuye (el crítico lo dejó como mejora H-C5 porque el gancho lo eligió el usuario).",
       "propuesta": "Que ganchos --check rechace un candidato cuya voz narre llano un hecho en_disputa/alegato, antes de que llegue al usuario.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m288",
@@ -3168,7 +3168,7 @@
       "archivo": "referencias/roles/video-realizador.md",
       "problema": "MV5: 38 % de archivo real (meta 50 %), y de 0:15 a 0:25 la voz nombra a René Menéndez, los hermanos Misshan y la compañía con solo la animación genérica en pantalla (juez: vacío).",
       "propuesta": "Cuando una escena explica nombra personas o empresas, que el realizador ponga sus fichas (persona/institución) sobre la animación o en su lugar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m289",
@@ -3179,7 +3179,7 @@
       "archivo": "scripts/historia.py (guion --check) y scripts/mesa.py (MV2/MV6)",
       "problema": "MV2 falló en la escena deptos E11: la oración «En dos mil diecisiete, la empresa dijo…» no tenía capa, y el plano no puede meter golpes en un tablero antes de su último paso (MV6). El Workflow plano corrió 2 veces con 2 reparaciones cada una (≈ 11 min, 5.5M tokens) y no lo pudo cerrar; lo resolvió a mano una capa nueva con historia.py aplicar.",
       "propuesta": "Que guion --check avise (aviso con la misma cuenta de MV2) cuando una escena tablero tiene una oración de > 4 s sin capa ni paso, para que el guionista ponga la capa antes de la voz; o que el plano pueda declarar pasos extra de un tablero (dice → capa repetida) sin tocar guion.json.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m290",
@@ -3190,7 +3190,7 @@
       "archivo": ".claude/workflows/plano.js",
       "problema": "Con veredicto plano_pendiente devolvió nota vacía y la falla «el realizador no terminó», aunque el realizador sí terminó y en su nota explicó el cambio exacto que hacía falta en guion.json.",
       "propuesta": "Propagar al retorno la nota del último intento del realizador cuando el gate queda en falla, en lugar de «no terminó».",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m291",
@@ -3201,7 +3201,7 @@
       "archivo": "scripts/historia.py (H12) y referencias/flujo-historia.md",
       "problema": "No hay foto publicada del fundador. H12 aceptó como foto del protagonista un anuncio de la marca con un modelo (muestra: protagonista, retrato_de: null), con la etiqueta «Saúl E. Méndez · 2017» sobre la voz «El sastre Saúl Méndez…»: el espectador podía creer que el modelo era él. Se corrigió con el pie en el plano.",
       "propuesta": "Cuando el protagonista es una persona y la foto del gancho no tiene retrato_de igual a esa persona, H12 exige un pie que diga lo que es («Anuncio de la marca…»), o avisa para que se use la foto como marca y no como persona.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m292",
@@ -3212,7 +3212,7 @@
       "archivo": "referencias/roles/video-critico (modo historia)",
       "problema": "La mejora 5 cambió la voz de E10 de «el apellido» a «el nombre de Saúl», pero el título en pantalla siguió como «El apellido en el menú» (el crítico solo lo sugirió).",
       "propuesta": "Cuando un arreglo cambia una palabra de la voz que también está en la pantalla o el título, el arreglo incluye el cambio de pantalla en sus `cambios`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m293",
@@ -3223,7 +3223,7 @@
       "archivo": "scripts/video.py (voz)",
       "problema": "`historia.py voz` imprime «ERROR: no encuentro serie.json … (corre serie.py preparar)» en una historia que no es serie, aunque sale bien.",
       "propuesta": "Buscar serie.json solo si video.json dice que el trabajo es parte de una serie.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m294",
@@ -3234,7 +3234,7 @@
       "archivo": "scripts/video3d.py (cmd_montar, V8)",
       "problema": "La mezcla en WAV queda en -1.5 dBTP pero al codificarla en AAC 192k el mp4 midió +1.44 dBTP: V8 falló en 9:16 y 4:5 y producir se detuvo en montar. video.py ya rehace la pista con alimiter cuando el AAC pasa el pico; video3d.py no. Se arregló a mano (alimiter=limit=0.79 sobre mezcla_final.wav y remux: -14.07 LUFS, -1.58 dBTP).",
       "propuesta": "En montar de video3d.py (o en youtube.pista_final): si el mp4 mide TP > TP_MAX, rehacer mezcla_final.wav con alimiter=limit=0.79:level=false y volver a muxear, como video.py líneas ~5922-5926.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m295",
@@ -3245,7 +3245,7 @@
       "archivo": "scripts/historia.py (hechos --check) · referencias/roles/historia-verificador.md",
       "problema": "En /video-3d sin encuadre, `historia.py hechos --check` no sirve: exige ids <eje>-cNN, `estado` en cifras y 2 fotos por eje, y el video 3D no usa fotos. Los verificadores lo saltaron y comprobaron las citas por su cuenta.",
       "propuesta": "Un modo `hechos --check --3d` (sin fotos ni encuadre) o un `video3d.py hechos --check` que revise citas literales, veredictos y lugares con lat/lon.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m296",
@@ -3256,7 +3256,7 @@
       "archivo": "video/maqueta/piezas/volcanes.js (tras-arco)",
       "problema": "Tras el retoque, los conos tras-arco siguen como abanicos naranjas con rayos que a tamaño de teléfono pueden leerse como penacho (no_afirmar: sin humo).",
       "propuesta": "Brief al constructor: cada cono tras-arco como cono con un cráter-punto, sin rayos; solo se enciende del todo el que la voz nombra.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m297",
@@ -3267,7 +3267,7 @@
       "archivo": "referencias/roles/video-critico/3d.md",
       "problema": "El crítico marcó que las marcas de la lista de la escena 9 entraban un nombre antes de la voz; medido contra palabras_9.json entran 0.25 s antes (ADELANTO) con la voz al 110 %: falso positivo.",
       "propuesta": "Que el crítico mida el ancla con maqueta.json (t de la marca) contra la palabra en tiempos/palabras divididos por VELOCIDAD antes de reportar un desfase, en vez de juzgar un cuadro suelto.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m298",
@@ -3278,7 +3278,7 @@
       "archivo": "video/maqueta/motor.js · scripts/maqueta3d.py",
       "problema": "NÚCLEO del constructor: (a) un lugar que publica una pieza es solo (x, y) y la marca toma la altura del relieve (corte.placa necesitó un descanso falso); (b) el mundo esquema no tiene suelo liso (la pieza subduccion dibuja su propio disco); (c) el fondo del mar es plano bajo el agua: la fosa es una banda oscura, no un valle; (d) cumbres no tiene `solo` para bajar las bocas anteriores.",
       "propuesta": "Lugares publicados con `lev`; `mundo.suelo: \"liso\"` en esquema; batimetría visible o mar transparente en pais; `solo: true` en cumbres.js.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m299",
@@ -3289,7 +3289,7 @@
       "archivo": "scripts/maqueta_modulo.py (check)",
       "problema": "check sin --maqueta borra sesiones/_modulos/<tipo>/ (se pierde una maqueta de prueba) y solo saca hojas 9:16 y 4:5 de una hora: no hay hoja de la otra hora para revisar día/noche.",
       "propuesta": "No borrar maquetas ajenas en _modulos/<tipo>/ y sacar también la hoja de la otra hora cuando el estilo declara `horas`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m300",
@@ -3366,7 +3366,7 @@
       "archivo": "video/maqueta/piezas/faldavolcan.js · eventos/alud.js",
       "problema": "Queda de m305: faldavolcan no publica sus casas ni sus ventanas, así que el alud no puede hundirlas, inclinarlas ni apagarlas por zona; las tapa con lodo opaco (que también tapa su luz). El suelo exacto ya se comparte (MAQ.FALDA).",
       "propuesta": "Que faldavolcan publique en MAQ.FALDA (o en ctx) las posiciones de sus casas y un uniforme o atributo de hundimiento por instancia, y que alud lo use con el frente del lodo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m307",
@@ -3377,7 +3377,7 @@
       "archivo": "scripts/historia.py (H17) y .claude/agents/historia-editor.md",
       "problema": "El gate rechazó el arreglo del crítico: los hilos h4 y h5 (la mujer de la etiqueta y el apodo «la Indita») siguen en el encuadre aunque la verificación descartó sus hechos. El guionista tuvo que dejarlos con un sin_respuesta de relleno, y el clímax del encuadre se perdió.",
       "propuesta": "Que H17 no exija los hilos cuyos hechos están todos descartados, o que consolidar los quite del encuadre y avise que la espina pierde su clímax.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m308",
@@ -3388,7 +3388,7 @@
       "archivo": "scripts/historia.py voz",
       "problema": "`historia.py voz` imprime «ERROR: no encuentro serie.json» en una historia suelta, aunque luego da los nodos bien.",
       "propuesta": "Buscar serie.json solo si el TRABAJO pertenece a una serie, o callar el mensaje cuando no existe.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m309",
@@ -3399,7 +3399,7 @@
       "archivo": "Makefile (whisper) y scripts/doctor",
       "problema": "No estaba el modelo de whisper, así que la escucha V11 se saltó en silencio con un AVISO. Al bajarlo con `make whisper`, el primer intento se cortó (ContentTooShortError) y hubo que relanzarlo.",
       "propuesta": "Que `make doctor` falle o avise fuerte si falta ggml-small.bin, y que `make whisper` reintente y compruebe el tamaño.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m310",
@@ -3410,7 +3410,7 @@
       "archivo": "referencias/ganchos.md / guionista",
       "problema": "Whisper oye la letra suelta «la t» como «late» y «t de» como «tede» (E4, E14). Al oído, la letra sola es ambigua.",
       "propuesta": "Cuando la voz nombre una letra, escribirla como se pronuncia («la te») en locucion, igual que las cifras en palabras.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m311",
@@ -3421,7 +3421,7 @@
       "archivo": "scripts/video_hf.py (rótulo de acto) · referencias/flujo-mesa.md",
       "problema": "El rótulo de acto del guion entra en la mesa como ficha de institución («La masa madre · Ciudad de Guatemala · 1989–2018»): se lee como si el periodo fuera de la masa madre y repite el título del golpe de arriba. El realizador intentó apagarlo con `rotulo: false` en la mesa y el motor lo ignora.",
       "propuesta": "Dar al plano una opción por mesa para apagar o reubicar el rótulo de acto (o dibujarlo como chip de acto distinto de la ficha de institución), y que `plano --check` avise cuando el título del rótulo repite el golpe de arriba.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m312",
@@ -3432,7 +3432,7 @@
       "archivo": "scripts/historia.py voz (reenvío a video.py)",
       "problema": "`historia.py voz <TRABAJO>` imprime «ERROR: no encuentro serie.json … (corre serie.py preparar)» en una historia suelta, aunque luego imprime los nodos bien: falso error que asusta antes de gastar créditos.",
       "propuesta": "Buscar serie.json solo si video.json dice que el trabajo es parte de una serie; si no, callar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m313",
@@ -3443,7 +3443,7 @@
       "archivo": "scripts/doctor.py (o Makefile doctor)",
       "problema": "V11 se saltó en una corrida con voz real porque falta whisper-cli o el modelo ggml-small.bin; `make doctor` salió 0 sin avisarlo.",
       "propuesta": "Que `make doctor` lo marque como aviso visible (o error con --voz) y sugiera `brew install whisper-cpp && make whisper`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m314",
@@ -3454,7 +3454,7 @@
       "archivo": "scripts/historia.py (guion --check) · scripts/mesa.py",
       "problema": "MV2 en la escena explica (tablero solo): 6.6 s entre dos pasos de la animación (máx. 6 s). El realizador no puede arreglarlo en el plano (el tablero va solo) y falló tras 2 reparaciones; se resolvió a mano con `aplicar` sumando un paso («Hoy: Progreso»).",
       "propuesta": "Que guion --check estime el tiempo de cada paso de una escena explica y avise cuando dos pasos quedan a > 6 s, para que el guionista lo resuelva antes de la voz; y que el Workflow plano, ante un MV2 dentro de un tablero, devuelva el arreglo `aplicar` con un paso más en vez de gastar reparaciones.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m315",
@@ -3465,7 +3465,7 @@
       "archivo": "scripts/video.py (voz)",
       "problema": "`historia.py voz` imprime «ERROR: no encuentro serie.json … (corre serie.py preparar)» en una historia que no es serie; la salida es correcta pero el ERROR confunde.",
       "propuesta": "Buscar serie.json solo cuando video.json marca la parte de una serie, o callar el mensaje si no existe.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m316",
@@ -3476,7 +3476,7 @@
       "archivo": "scripts/historia.py (preparar) · workflow historia (editor)",
       "problema": "La música quedó en cielo-2, la provisional de preparar, aunque el editor eligió la paleta obsidiana por tema (H8m: música por tema).",
       "propuesta": "Que el editor fije también la música por tema en video.json (o que consolidar la reelija con la paleta) y que guion --check avise si sigue la provisional.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m317",
@@ -3487,7 +3487,7 @@
       "archivo": "scripts/historia.py (guion --check, conteo de «según») · referencias/flujo-historia.md",
       "problema": "El usuario se quejó de «dice mucho según la prensa, dice la prensa, según Prensa Libre»: el gate cuenta solo «según» (≤ 4) y dejó pasar 4 atribuciones habladas seguidas en E10–E13 con otras fórmulas («cuenta la prensa», «afirmaba la prensa», «según ella»). Costó un retoque y 1,214 créditos de voz.",
       "propuesta": "Contar como atribución toda fórmula de «la prensa/la revista/según/cuenta/afirmaba/dijo» y fallar con más de una por cada 3 escenas seguidas; los hechos una_fuente van llanos con la fuente solo en pantalla; el crítico lo marca como bloquea antes de la voz.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m318",
@@ -3498,7 +3498,7 @@
       "archivo": "referencias/roles/historia-guionista.md + scripts/historia.py (guion --check)",
       "problema": "Dos escenas `tarjeta` (E6 sin dato animable, E11 barras-h) rompieron la mesa: E6 dejó 7.6 s sin paso de animación (MV2, irreparable desde el plano: el realizador falló 2 veces con el mismo error) y E11 se grabó diminuta e ilegible dentro del marco de tablero. Hubo que hacer dos retoques sin voz para cambiarlas a foto/golpe.",
       "propuesta": "Con realizacion=mesa, que el gate del guion avise o prohíba `tarjeta` cuando cada oración de la escena no tiene un paso de animación (hueco > 4 s) y que el guionista prefiera golpe/foto: la mesa ya dibuja cifras y barras como piezas.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m319",
@@ -3509,7 +3509,7 @@
       "archivo": ".claude/workflows/plano.js",
       "problema": "Cuando la falla MV2 está dentro de un tablero (entre dos pasos de su animación), el realizador no puede arreglarla y gasta 2 reparaciones; el Workflow devuelve «el realizador no terminó» sin decir que la causa está en el guion.",
       "propuesta": "Si la falla MV2/MV8 cae dentro de una mesa de clase tablero, devolver plano_pendiente con `requiere: retoque_guion` y la escena, sin gastar reparaciones.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m320",
@@ -3520,7 +3520,7 @@
       "archivo": "scripts/video_hf.py (tableros) / scripts/video_grabar.js",
       "problema": "El tablero `tarjeta` barras-h se graba a escala de tarjeta 1080 dentro del marco de 950×1040: textos y números quedan diminutos, y a mitad de animación se ve un «6» en la fila de Guatemala.",
       "propuesta": "Escalar el clip de tarjeta al marco o pasar barras-h a pieza `barra` en la mesa; revisar el contador del valor durante el crecimiento.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m321",
@@ -3531,7 +3531,7 @@
       "archivo": "scripts/mesa.py (rótulo de acto)",
       "problema": "El rótulo de acto del guion («Restaurante del Año», E9) aparece ~8 s antes de que la voz diga el premio; el juez lo marca como «adelanta» y el realizador no puede quitarlo (unir mesas rompe MV6).",
       "propuesta": "Que el gate del guion compare el rótulo de acto con la voz de su primera escena (no adelantar un nombre que la voz dice después) o que el plano pueda posponer la ficha de acto a una palabra (`acto_dice`).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m322",
@@ -3542,7 +3542,7 @@
       "archivo": "scripts/historia.py voz (reenvío a video.py)",
       "problema": "`historia.py voz` imprime «ERROR: no encuentro serie.json … (corre serie.py preparar)» en una historia que no es serie, aunque luego da los nodos bien.",
       "propuesta": "Buscar serie.json solo si video.json tiene `serie`; si no, callar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m323",
@@ -3553,7 +3553,7 @@
       "archivo": "scripts/mesa.py (plano.md)",
       "problema": "La hoja de golpes muestra una `barra` como «barra:» vacía y sin fila por cada barra que crece; el juez la marcó «cortada».",
       "propuesta": "Imprimir el rótulo y cada valor de la barra con su `dice`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m324",
@@ -3575,7 +3575,7 @@
       "archivo": "scripts/video3d.py (cmd_datos)",
       "problema": "`datos --sumar` solo acepta cifras con veredicto verificada|ajustada, pero historia-verificador escribe `estado` confirmado|una_fuente: 27 de 29 cifras del eje plástico quedaron fuera y hubo que normalizarlas a mano.",
       "propuesta": "En cmd_datos, mapear estado confirmado → veredicto verificada y una_fuente → verificada con `una_fuente: true` (como ya hace anios_de_hechos); en_disputa queda fuera; y usar `texto` como `concepto` si falta.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m326",
@@ -3586,7 +3586,7 @@
       "archivo": "scripts/video3d.py (cmd_aplicar)",
       "problema": "`aplicar` corre `tiempos` si existe tiempos.json, aunque sea el estimado (real: false) que deja el storyboard: antes de la voz, todo ajuste se deshace (falta palabras_1.json).",
       "propuesta": "Correr `tiempos` solo si tiempos.json trae real: true.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m327",
@@ -3597,7 +3597,7 @@
       "archivo": "referencias/flujo-video3d.md (paso 3)",
       "problema": "Las cifras de una cita compuesta (68 de 70 peces dentro del 97.14 %) no se suman sueltas y el Workflow se detuvo con faltan_datos a mitad del guion.",
       "propuesta": "Pedir al verificador en el brief 3D que separe en cifras propias cada número que la voz pueda decir de una misma cita (numerador, denominador, porcentaje).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m328",
@@ -3608,7 +3608,7 @@
       "archivo": "video/maqueta/objetos/volteo.js",
       "problema": "La carga de los volteos parece fruta o verdura (esferas rojas, domos morados y blancos), no basura mezclada (crítico, 3C11).",
       "propuesta": "Material `basura` igual al de la pieza pila: bolsas negras y blancas, botellas y cartón, sin esferas de color.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m329",
@@ -3619,7 +3619,7 @@
       "archivo": "video/maqueta/piezas/lagocorte.js",
       "problema": "Los 70 peces van en filas de rejilla, la marca es un punto blanco y los 2 peces limpios no se distinguen (crítico, 3C11).",
       "propuesta": "Cardumen suelto que bate la cola; fibra del tracto en el color de acento legible a 40 m; los 2 sin marca grises y en primer plano.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m330",
@@ -3630,7 +3630,7 @@
       "archivo": "video/maqueta/eventos/arrastrar.js",
       "problema": "A escala país el abanico de la desembocadura se dibuja con objetos de cientos de metros y tapa la punta del lago: el dibujo afirma una cantidad (crítico, 3C5).",
       "propuesta": "En escala país, la basura como una mancha fina y clara contra la barda, sin objetos de tamaño legible.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m331",
@@ -3641,7 +3641,7 @@
       "archivo": "video/maqueta/motor.js · piezas/edificios",
       "problema": "Avisos NÚCLEO del constructor: `edificios` no puede excluir un edificio (la huella OSM del Palacio quedaría dentro del cristal); una pose de actor no puede empezar en un segundo elegido (volcar arranca a 0.5 s); la fórmula de cámara «azimut = 90 − rumbo» de maqueta-constructor.md solo vale con rumbo 0.",
       "propuesta": "`evitar`/`quitar` (polígono o radio) en `edificios`; `pose_desde` en actor; corregir la fórmula a azimut ≈ rumbo + 90 en referencias/roles/maqueta-constructor.md.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m332",
@@ -3652,7 +3652,7 @@
       "archivo": "scripts/video_hf.py (MV6) + scripts/mesa.py (HUECO_TABLERO_S)",
       "problema": "Una escena explica con 2 pasos separados 9.4 s queda atrapada entre MV2 (hueco > 6 s) y MV6 (ninguna pieza antes del último paso + 1 s): el realizador falló 4 reparaciones y hubo que añadir un paso al guion con aplicar.",
       "propuesta": "Que guion --check (o el animador) avise cuando dos pasos de una escena explica quedan a más de HUECO_TABLERO_S según la estimación de la voz, y pida un paso intermedio antes de grabar la voz.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m333",
@@ -3663,7 +3663,7 @@
       "archivo": "scripts/historia.py (pagina) y el motor de la mesa",
       "problema": "El boletín USAC trae pliegos de dos páginas por hoja del PDF; el motor volvía a sacar la página entera del PDF de la url y el encuadre caía en el margen en blanco (se vio solo en la hoja de contacto).",
       "propuesta": "Detectar un pliego (ancho > alto) y recortar la media página que contiene la frase subrayada; y que el motor use la imagen pl-pNN ya guardada en vez de volver a rasterizar la url.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m334",
@@ -3674,7 +3674,7 @@
       "archivo": "scripts/video_hf.py (hoja plano.md)",
       "problema": "La hoja escribe «un paso de la animación ya hecha» y el juez marcó como vacío un tablero que en pantalla sí trae fecha, nombre e institución.",
       "propuesta": "Copiar en plano.md el rótulo de cada paso del tablero (P.pasos) en la fila de su palabra.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m335",
@@ -3685,7 +3685,7 @@
       "archivo": "scripts/video.py (tiempos, V16)",
       "problema": "«S.A.» la voz la lee «sociedad anónima» (correcto) y V16 avisa que «SA» suena alargada; falso positivo.",
       "propuesta": "Tratar como expansión válida las siglas que Scribe transcribe por su forma larga (S.A. → sociedad anónima) antes de medir V16.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m336",
@@ -3696,7 +3696,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "La portada es por contrato el cuadro cero, pero con un evento que crece (florecer) el cuadro cero muestra el lago todavía azul bajo el titular «Atitlán se puso verde»: la miniatura contradice su titular.",
       "propuesta": "Que guion.json pueda declarar portada_t (o que portada() use el final del primer evento del gancho cuando el evento es de crecimiento) y que C3D6 avise si el evento del gancho no se ve a t=0.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m337",
@@ -3707,7 +3707,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "`datos --sumar` solo acepta cifras con veredicto verificada|ajustada y url/cita en la raíz; los verificacion_<eje>.json de historia-verificador traen estado confirmado|una_fuente y la evidencia en fuentes[]. Hubo que escribir un conversor a mano (incluida una cifra derivada 100 − 28).",
       "propuesta": "Que `datos --sumar` acepte directamente verificacion_<eje>.json: confirmado/una_fuente → verificada (una_fuente: true), url/cita de la primera fuente que cuente (ignorar las marcadas NO CUENTA), y salte en_disputa con aviso.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m338",
@@ -3718,7 +3718,7 @@
       "archivo": "scripts/costo.py",
       "problema": "`costo.py --registrar` sin --run tomó el Workflow más reciente del proyecto, que era de otra sesión en paralelo (wf_29768c56-e9b: garita/obra/nudo), y lo registró como de esta pieza.",
       "propuesta": "Sin --run, buscar la corrida cuyo args.trabajo coincida con el TRABAJO de la pieza (o fallar si hay más de una sesión activa) en vez de tomar la última.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m339",
@@ -3729,7 +3729,7 @@
       "archivo": "referencias/roles/video3d-director.md",
       "problema": "El director escribió «según Cornell» dos veces (E6 y E8) aunque E8 era una_fuente; se corrigió a mano antes de la voz con la regla del 2026-11-17 (atribución hablada solo para en_disputa, alegatos y citas).",
       "propuesta": "Llevar la regla al rol del director y un aviso en `guion --check` cuando una cifra una_fuente va atribuida en voz o la misma fórmula de atribución se repite.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m340",
@@ -3740,7 +3740,7 @@
       "archivo": "video/maqueta (tramo pais del cierre)",
       "problema": "El tramo final «lago-6» (7.6 s, mundo pais) tardó 267 s en 9:16 y 274 s en 4:5 (≈ 35 s por segundo de video), contra 1.6–2.2 s/s del resto.",
       "propuesta": "Medir qué cuesta en ese tramo (la placa de cierre sobre el relieve, el resaltar de lagos) y cachear o simplificar; documentar en Costos de flujo-video3d.md.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m341",
@@ -3751,7 +3751,7 @@
       "archivo": "video/maqueta/piezas/orillalago.js",
       "problema": "Con tul 0.3 la pieza dibuja muy pocos juncos y no publica dónde están, así que el pin «Tul · A trozos en la orilla» quedó casi sin juncos debajo; además C3D3 no reconoce los lugares que publica una pieza (orilla-hoy.tular).",
       "propuesta": "Que orillalago publique el lugar de cada manchón de tul y que C3D3 acepte los lugares publicados por piezas (<id>.<lugar>).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m342",
@@ -3762,7 +3762,7 @@
       "archivo": "scripts/historia.py (guion --check)",
       "problema": "guion.json usaba ori-f03 en las escenas 3 y 9, pero fotos/ori-f03.jpg no existía (solo el .json); guion --check pasó igual y hubo que bajarla a mano.",
       "propuesta": "Que guion --check falle si una foto citada por una escena no tiene su archivo en fotos/.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m343",
@@ -3773,7 +3773,7 @@
       "archivo": "scripts/video.py (tiempos, pasos de explica)",
       "problema": "Un paso de una sola palabra corta («BI») seguido de «El Salvador» se alineó con «BI, el grupo…» seis segundos después: el par BI+El calzó con BI+el. Con «2011 · El Salvador» alineó bien.",
       "propuesta": "Alinear cada paso por separado y en orden (cada uno desde donde terminó el anterior), o que guion --check avise si un paso queda > 3 s después de la primera vez que la voz dice su primera palabra.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m344",
@@ -3784,7 +3784,7 @@
       "archivo": "referencias/flujo-mesa.md + scripts/historia.py (MV2)",
       "problema": "MV2 falló dentro de un tablero explica (6.9 s entre dos pasos) y el plano no puede meter golpes dentro de un tablero; el realizador agotó sus 2 reparaciones sin salida y hubo que cambiar los pasos del guion.",
       "propuesta": "Que guion --check (o tiempos) avise ya en el guion cuando dos pasos de un tablero quedan > 4 s separados en la voz, para que el guionista añada el paso intermedio antes del plano.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m345",
@@ -3795,7 +3795,7 @@
       "archivo": "scripts/historia.py aplicar / probar",
       "problema": "H35 (nueva el 2026-11-17) tumbó un guion ya aprobado por los captions y aplicar no sabe cambiar captions: hizo falta un retoque del Workflow entero solo para hashtags.",
       "propuesta": "Admitir {\"caption\": {\"tiktok\": …}} en aplicar/probar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m346",
@@ -3806,7 +3806,7 @@
       "archivo": "scripts/video_hf.py + agentes video-realizador",
       "problema": "El rótulo de acto de la escena 6 («Abierto de noche») adelantaba el hecho 11 s; el realizador no lo controla y el juez lo marcó como pieza del plano.",
       "propuesta": "Que el plano pueda anular el rótulo de acto, o que el gate del guion avise si el título del rótulo contiene el hecho que la voz cuenta después en la misma escena.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m347",
@@ -3817,7 +3817,7 @@
       "archivo": "scripts/maqueta_escena.py + maqueta_tipos/bulevar1890.py, avenidareforma.py",
       "problema": "M3D15–M3D16 medían 0 % en las piezas armadas sobre un trazo (sin x/y ni poligono): el Workflow rechazó el guion dos veces aunque la hoja se veía llena.",
       "propuesta": "HECHA en la sesión para desbloquear: una pieza publica `_cosas` (maqueta_escena.cosas_pieza / agrupar) y cosas() las mide; documentado en maqueta3d.md y en el rol del constructor. Falta: un negativo en scripts/pruebas/maqueta_escena.py y que maqueta_modulo.py check avise si una pieza sin x/y/poligono no publica `_cosas`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m348",
@@ -3828,7 +3828,7 @@
       "archivo": "scripts/video3d.py (cmd_aplicar)",
       "problema": "Con voz real, `aplicar` corría guion --check con los tiempos estimados y deshacía ajustes que con la voz real pasaban; y dos claves de cámara que solo pasan juntas no se podían ajustar (cada una sola rompe el paneo).",
       "propuesta": "HECHA en la sesión: con voz real, las fallas M3D de guion --check no deshacen (decide `tiempos`); --set acepta ELEMENTO@CLAVE=VALOR para tocar otro elemento de la escena en el mismo ajuste. Falta documentarlo en flujo-video3d.md paso 9 y una prueba.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m349",
@@ -3839,7 +3839,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "El usuario eligió contorno (1890) → día (hoy), la propuesta_por_mundo del director; al reanudar, args.estilo solo acepta un id y el director puso «dia» en los dos mundos. Se corrigió a mano en guion.json (rastro en ajustes).",
       "propuesta": "args.estilo acepta {mundo: estilo} (o «porMundo»), y el director lo copia a mundos.<id>.estilo; elegir_estilo devuelve propuesta_por_mundo para que la sesión lo pase tal cual.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m350",
@@ -3850,7 +3850,7 @@
       "archivo": "scripts/video3d.py (cmd_datos)",
       "problema": "`datos --sumar verificacion_<eje>.json` solo sumó los años: las cifras de /historia traen estado (confirmado|una_fuente) y fuentes[], no veredicto/url/cita, y no entraron. Hubo que convertirlas con un script aparte (datos_verificados.json), como en atitlan.",
       "propuesta": "cmd_datos traduce estado confirmado|una_fuente → veredicto verificada (una_fuente: true), valor_final = valor, url/cita/archivo de fuentes[0]; en_disputa y no_confirmado no entran.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m351",
@@ -3861,7 +3861,7 @@
       "archivo": "scripts/costo.py + scripts/memoria.py",
       "problema": "`costo.py --registrar` sin --run tomó la última corrida de OTRA sesión (wf_0b7b0fe3-68d, 13 min) y la ligó a esta pieza; memoria.py no tiene cómo quitar un costo, así que quedó junto a la buena (wf_63ca6842-321).",
       "propuesta": "Sin --run, elegir la corrida cuyo args.trabajo es el de la pieza (o fallar si hay varias sesiones); memoria.py --quitar-costo RUN. Quitar ahora wf_0b7b0fe3-68d de video3d-avenida-reforma.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m352",
@@ -3872,7 +3872,7 @@
       "archivo": "design/sets3d/estilos.json (contorno)",
       "problema": "En un mundo de cerca, contorno se lee como papel crema pero casi sin línea de tinta: de lejos se confunde con un día apagado.",
       "propuesta": "Grosor de arista por distancia de cámara en contorno (o un mínimo en px) para que el grabado se note a 100–300 m.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m353",
@@ -3883,7 +3883,7 @@
       "archivo": "video/maqueta/motor.js, objetos/persona.js, design/sets3d/capital, maqueta_modulo.py",
       "problema": "Avisos del constructor: sin marca pública para que una pieza diga qué no rompe el terremoto; la Avenida Reforma no está en calles.json → arterias; falta muestrear el suelo visto en ciudad (sueloVisto); persona sin poses pedalear/patinar y sin objeto bicicleta; `maqueta_modulo.py registrar` no acepta --maqueta y pisa las hojas buenas de un objeto.",
       "propuesta": "Una por una en motor.js / persona.js / build_set3d.py (arteria «Avenida Reforma») / maqueta_modulo.py registrar --maqueta.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m354",
@@ -3894,7 +3894,7 @@
       "archivo": "scripts/maqueta3d.py (M3D4)",
       "problema": "El contador de año de `correranios` es un div de la capa que ningún gate mide: tapó la marca Laguna del Tigre en la escena 6 y solo se vio en la hoja del mp4; se arregló a mano con 2 `aplicar` de cámara.",
       "propuesta": "Que un evento declare sus textos 2D (`textos(e)` en sus reglas) y que M3D4 los cuente como tarjetas: dos tarjetas no se pisan.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m355",
@@ -3905,7 +3905,7 @@
       "archivo": "scripts/video3d.py (C3D5)",
       "problema": "C3D5 no revisa los años que corre el contador (`de`/`a` son enteros); `cifra_por_anio` no la consulta ningún gate.",
       "propuesta": "C3D5 exige la cifra <prefijo><AAAA> verificada para cada año entre `de` y `a` de un correranios con contador.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m356",
@@ -3916,7 +3916,7 @@
       "archivo": "scripts/video3d.py datos / historia.py",
       "problema": "`datos --sumar` no acepta el formato de verificacion_<eje>.json (estado + fuentes): solo entraron los años; la sesión convirtió las cifras a mano (veredicto, url, cita, valor_final).",
       "propuesta": "Que `datos --sumar` lea también verificacion_<eje>.json: confirmado/una_fuente → verificada, url/cita/archivo de fuentes[0], una_fuente.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m357",
@@ -3927,7 +3927,7 @@
       "archivo": "scripts/ (nuevo: hansen.py)",
       "problema": "No había cómo leer la pérdida de bosque de Hansen: la sesión escribió un lector LZW de GeoTIFF en Python puro (≈ 25 min para reserva + Petén) y lo dejó en sesiones/video3d-biosfera-maya-satelite/geodatos/.",
       "propuesta": "Llevar geodatos/hansen.py (+ tiff.py, lzwmod.py) a scripts/ como `geodatos_hansen.py <poligono> --celda 0.02` con caché en sesiones/_descargas/hansen-v1.12, para la Laguna del Tigre, Sierra del Lacandón, el bosque de Petén y otros de «Antes y ahora».",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m358",
@@ -3938,7 +3938,7 @@
       "archivo": "scripts/fuentes.py (clases)",
       "problema": "globalforestwatch.org, gfr.wri.org, mongabay.com, rainforest-alliance.org y las páginas de los autores de Hansen no cuentan; hubo que declarar dominios_propios en un encuadre mínimo.",
       "propuesta": "Sumar WRI/GFW (academica) y storage.googleapis.com/earthenginepartners-hansen como fuente de datos; Mongabay como medio.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m359",
@@ -3949,7 +3949,7 @@
       "archivo": "scripts/costo.py --registrar",
       "problema": "Sin --run tomó la corrida más reciente del proyecto (wf_848f6965-2c0, 1 agente, de otra sesión en paralelo) y la registró a esta pieza en memoria/costos.json; la buena (wf_12dd5388-177) se registró después.",
       "propuesta": "Que --registrar exija --run o elija la corrida cuyo `trabajo` en args coincide con la pieza; y que memoria.py --costo pueda quitar una corrida mal asignada.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m360",
@@ -3960,7 +3960,7 @@
       "archivo": "video/maqueta/piezas/doselcuadricula.js",
       "problema": "El crítico (3C11): tala, fuego y tormenta se ven como tres parches cafés iguales y caen después de que la voz los nombra; el rebrote casi no se ve.",
       "propuesta": "Tala con tocones en filas, fuego como cicatriz negra, viento con troncos tendidos; cada cuadro con su `dice`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m361",
@@ -3971,7 +3971,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "`datos --sumar` solo acepta cifras con veredicto verificada/ajustada y url/cita en la raíz; el historia-verificador escribe estado confirmado/una_fuente con fuentes[]: hubo que convertirlas con un script aparte.",
       "propuesta": "En cmd_datos, aceptar el formato de historia.py hechos: estado confirmado|una_fuente → verificada (una_fuente: true), url/cita/archivo de fuentes[0], valor_final = valor; en_disputa no entra.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m362",
@@ -3982,7 +3982,7 @@
       "archivo": "scripts/costo.py",
       "problema": "Sin --run, `costo.py --registrar` tomó el último Workflow del proyecto (el de otra sesión en paralelo, serie Rosenberg) y lo reasignó a esta pieza (reemplaza por run).",
       "propuesta": "Sin --run ni --ultimo, fallar; o elegir la corrida cuyo journal menciona el TRABAJO de la entrega; y avisar antes de reemplazar una corrida registrada con otra pieza.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m363",
@@ -3993,7 +3993,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Con veredicto corregir tras la crítica, el Workflow no ofrece cómo seguir: reanudar devuelve lo mismo; hubo que lanzar al director a mano para aplicar las faltas probadas y escribir los cierres.",
       "propuesta": "Aceptar args.correcciones_aprobadas (o desde: 'cierres') para aplicar las faltas probadas que el usuario aprobó y seguir a los 5 cierres.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m364",
@@ -4004,7 +4004,7 @@
       "archivo": "referencias/roles/video3d-director.md",
       "problema": "La receta de copia para probar cierres (base/, guion.json, video3d.json) no basta: sin los verificacion_*.json el gate falla en C3D15.",
       "propuesta": "Copiar todos los <TRABAJO>/*.json a la copia de prueba.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m365",
@@ -4015,7 +4015,7 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "NÚCLEO (constructores): el relieve en escala pais no se puede hundir (la barranca va sobre el suelo); donde dos campos de relieve se cruzan gana el más alto (el flujo salta al tablero del puente); las piezas no publican su gente y vehículos para que un evento los retire.",
       "propuesta": "Campo de relieve negativo («hundir») respetado por la malla pais; campos con solo_caminos; MAQ.ALDEA con flotas y geo para ctx.ocultar(pieza, zona, t).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m366",
@@ -4026,6 +4026,1986 @@
       "archivo": "video/maqueta/piezas/actor.js",
       "problema": "Los cosechadores (actor) no se leen a tamaño de teléfono en una escena de 5.5 s: acercar la cámara rompe M3D3.",
       "propuesta": "Escala de figura (`escala`) en actor para planos medios, o un cafetal con cosechadores incluidos en la pieza.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m367",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "datos",
+      "archivo": "scripts/video3d.py",
+      "problema": "`datos --sumar` espera cifras con veredicto/url/cita/valor_final, pero los historia-verificador escriben verificacion_<eje>.json con estado/fuentes[]: hubo que convertir a mano (datos_verificados.json).",
+      "propuesta": "Que `datos --sumar` acepte el formato del verificador de /historia: estado confirmado|una_fuente → verificada, url/cita/archivo de fuentes[0], una_fuente, valor_final = valor; en_disputa y descartados fuera.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m368",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "verificacion",
+      "archivo": "scripts/historia.py",
+      "problema": "RE_NUMERO no lee montos con separadores de la época («Q5.294,911.44»): H2 falla aunque la cita traiga el número; el verificador lo salvó con `calculo`.",
+      "propuesta": "Aceptar puntos de miles y coma decimal mezclados, o un campo `transcripcion` en la cifra.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m369",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "workflow",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Tras un guion rechazado por M3D que solo arregla el constructor, no hay forma de pasarle al director lo que se midió fuera del retoque (correcciones/notas solo existen en retoque_visual); se añadió `args.pistas` a mano a la copia del script.",
+      "propuesta": "Un `args.pistas` en directivaGuion (o que `correcciones` llegue también al MODO GUION) y que el Workflow, al fallar por M3D de piezas, devuelva veredicto `construir` con los briefs en vez de un error.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m370",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "render",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "El render del tramo garita-2 se colgó en el arranque del navegador (sin capturar ningún cuadro) y esperó todo el límite de 1261 s; al reintentar, el mismo tramo tardó 27 s.",
+      "propuesta": "Un vigía de progreso: si no sale ningún cuadro en ≈ 90 s, matar y reintentar el tramo una vez antes de fallar.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m371",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "cierre",
+      "archivo": "scripts/video3d.py",
+      "problema": "El velo del cierre entra en off + min(fin_voz × 0.35, 1.2) s (línea ≈ 919): lo que el cierre construye (el nudo de 1959) nunca se ve limpio y el bucle con el gancho apenas cabe.",
+      "propuesta": "Campo opcional `velo_desde_s` (o `velo_dice`) en la escena de cierre, siempre ≥ 3 s antes del final.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m372",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "motor",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "flota.poner no acepta altura por vehículo y los caminos no llevan z: flujo/actor no pueden subir a un tablero o rampa; trebol, transformar y pasodesnivel dibujan sus propios carros para lograrlo.",
+      "propuesta": "poner(i, x, y, dx, dy, k, freno, vel, {z}) o un `lev` por punto de camino (a[4]) que lean flujo, actor y pegar.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m373",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "escena",
+      "archivo": "scripts/maqueta_escena.py",
+      "problema": "cosas() mide la unión de todo el tramo sin leer desde/hasta de cada parte de `_cosas`, y un evento no puede publicar `_cosas` propias (transformar las cuelga de su pieza en `cerrar`).",
+      "propuesta": "Respetar la ventana desde/hasta de cada cosa y permitir `_cosas` de evento con su ventana.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m374",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "`check` vacía sesiones/_modulos/<tipo>/ antes de dibujar y borró maquetas de prueba de otro constructor; además la base fixture/ciudad_capital no resuelve la pieza trebol (M3D2 carril-1) y transformar solo pasa con --maqueta.",
+      "propuesta": "Que la limpieza borre solo lo que escribe el check, y un fixture de ciudad que traiga el trébol.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m375",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "datos",
+      "archivo": "design/sets3d/capital/calles.json",
+      "problema": "La capa de calles no trae bridge/layer de OSM: los niveles del nudo del Trébol se deducen de los cruces y son ilustrativos.",
+      "propuesta": "Guardar bridge y layer en build_set3d.py para que los tableros salgan de la fuente.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m376",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "maqueta",
+      "archivo": "video/maqueta/piezas/trebol.js",
+      "problema": "trebol no declara `epocas`: transformar dibujaba una segunda fábrica y siguen dobles las callecitas y casas entre trebol y transformar (C3D18).",
+      "propuesta": "Declarar `epocas: true` en trebol.js y trebol.json para que transformar no repita lo que la pieza ya dibuja por época.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m377",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "maqueta",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "Las piezas viales (carretera, trebol, pasodesnivel) arman a mano los quads de bordillos y separadores porque ctx.malla no tiene paredes ni cajas.",
+      "propuesta": "Agregar malla.pared(acc, pts, lev0, lev1, color) y malla.caja(...) al núcleo.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m378",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "maqueta",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "flujo y actor ignoran la altura por punto del camino: los carros de los ramales elevados del trébol corren al nivel del suelo.",
+      "propuesta": "Usar el cuarto valor de la cadena [x,y,s,z] como altura en flujo y actor.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m379",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "maqueta",
+      "archivo": "video/maqueta/piezas/calles.js",
+      "problema": "calles dibuja las vías de OSM debajo de piezas que traen sus propias vías; el trébol las tapa con un manto de pasto y las sombras de tableros no se pueden hacer opacas.",
+      "propuesta": "Que una pieza publique `_recorte` (su huella) y calles no dibuje dentro; parámetro de intensidad de sombra por pieza en el núcleo.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m380",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "maqueta",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "check arma la maqueta mínima del `ejemplo` cambiando `pieza` por un actor y no resuelve (M3D2); tampoco deja forzar la hoja de otra hora/estilo ni una cámara mira:[lon,lat].",
+      "propuesta": "Respetar la pieza del ejemplo, y agregar --estilo/--hora y --mira lon,lat a check.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m381",
+      "fecha": "2026-11-17",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-17-el-trebol",
+      "area": "guion",
+      "archivo": "scripts/video3d.py",
+      "problema": "aplicar sobre la cámara de una escena con varias marcas casi siempre choca con M3D4/M3D6; quitar el prisma de OSM del cuadro (escenas 6–7) no se pudo sin rehacer el encuadre completo.",
+      "propuesta": "Que aplicar sugiera el rango de azimut/elevación que deja pasar M3D4–M3D6 para esa escena.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m382",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "guion",
+      "archivo": "scripts/serie.py",
+      "problema": "Un hecho que el plan saca de la serie (serie.fuera: fosas y testamento) volvió a entrar en el guion por el crítico (P4 escena 8 y su caption); ningún gate lo detectó.",
+      "propuesta": "Gate SE20: un id de serie.fuera en los hechos de una escena o un término suyo en la voz o el caption falla.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m383",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "guion",
+      "archivo": "scripts/historia.py",
+      "problema": "aplicar no puede editar captions; hubo que corregirlos a mano en P1 y P4 (H35 y fosas en el caption).",
+      "propuesta": "Aceptar {caption: plataforma, texto} en probar/aplicar con el mismo gate.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m384",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "guion",
+      "archivo": ".claude/workflows/historia.js",
+      "problema": "desde: retoque no devuelve los 5 cierres (P5): hubo que lanzar un guionista aparte.",
+      "propuesta": "Que retoque termine con los cierres si el guion aún no tiene cierre elegido.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m385",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "gancho",
+      "archivo": "scripts/historia.py",
+      "problema": "La voz real del gancho pasó de 6 s en P1 (6.21), P3 (6.08) y P5 (6.18) y solo salió como aviso.",
+      "propuesta": "Medir el gancho con la voz real antes de grabar el resto (un nodo aparte primero) y, si pasa de 6 s, pedir un recorte.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m386",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "mesa",
+      "archivo": "scripts/video_hf.py",
+      "problema": "El rótulo del acto «Los discos» (P1) aparece antes de que la voz lo nombre.",
+      "propuesta": "El rótulo de acto entra con la primera palabra suya que dice la voz, o queda genérico.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m387",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "plano",
+      "archivo": ".claude/workflows/plano.js",
+      "problema": "Cuando el gate falla dentro de un tablero (P5 e14), el workflow devuelve plano_pendiente sin juez, aunque el arreglo fue solo reordenar y sumar pasos con aplicar.",
+      "propuesta": "Proponer el arreglo de pasos (orden de la voz y un paso por oración larga) con probar y, si pasa, seguir al juez.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m388",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "plano",
+      "archivo": "referencias/roles/video-realizador.md",
+      "problema": "El realizador usó recortes de una nota retrospectiva de 2018 (Prensa Libre hemeroteca) para hechos de 2009; el juez lo marca como contradicción.",
+      "propuesta": "Preferir notas fechadas en el año del hecho; un recorte retrospectivo solo si su fecha no contradice la voz (gate: aviso si la fecha del recorte es > 2 años después del año que dice la voz).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m389",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "plano",
+      "archivo": "scripts/video_hf.py",
+      "problema": "En la parte 1 con la mesa con oficio, el realizador usó la `luz` 5 veces (dos seguidas sobre la misma foto) para llenar huecos MV2: deja de sorprender.",
+      "propuesta": "Aviso MV en `plano --check`: más de 2 `luz` por video o dos seguidas sobre la misma pieza; la guía del realizador dice que la luz es para volver a una pieza, no para tapar un hueco.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m390",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "transicion",
+      "archivo": "scripts/video_hf.py",
+      "problema": "La portada aterriza en la pieza de la foto y 0.3 s después la siguiente pieza (con `limpia`) la repliega: el aterrizaje se ve y enseguida salta a la compacta.",
+      "propuesta": "Si la primera pieza con dice repliega la mesa en < 1.2 s tras el corte, que la portada aterrice directo en la compacta (o MV22 avisa al realizador que deje ≥ 1.2 s de mesa antes del primer `limpia`).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m391",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "plano",
+      "archivo": "scripts/mesa.py",
+      "problema": "La cara de Rosenberg sale tres veces (portada, ficha a los 0:45 y ficha a los 1:36): el retrato de una ficha no cuenta en YT15/H7b aunque es la misma imagen que la foto del cuadro 0.",
+      "propuesta": "YT15/MV3 cuenta también el retrato de una ficha `persona` (por archivo) y avisa si la misma imagen sale > 2 veces en el video.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m392",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "constructor",
+      "archivo": "referencias/roles/video-realizador.md",
+      "problema": "En la primera corrida con el constructor de la mesa el realizador no pidió ningún módulo (solo usó la semilla `disco`): el camino del brief → mesa-constructor → plano queda sin probar con un caso real.",
+      "propuesta": "En la próxima parte, que las notas del plano pidan al menos un brief si una oración nombra un objeto (el cheque de la parte 4) y medir el ciclo completo; luego decidir si un brief por video es obligatorio cuando hay un objeto nombrado.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m393",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "constructor",
+      "archivo": "scripts/mesa.py",
+      "problema": "Los sonidos de un módulo no pueden depender de sus datos: un «tic» por cada copia de `cuantasveces`, por cada tramo que exista en `rutadinero` o por la hora que entra escalonada en `reloj` (sin su _dice) no se pueden declarar en la ficha; hoy esos sonidos solo suenan si el plano trae el _dice.",
+      "propuesta": "Que la ficha acepte `sonidos` con `por` (un parámetro lista o número) y `paso` ({id, por: \"veces\", desde: 0.8, paso: 0.25}) y que mesa.py los expanda con los datos del golpe; o que el módulo exporte una función pura `MESA_SONIDOS[id](datos)` que el motor corra en node al armar.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m394",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "constructor",
+      "archivo": "scripts/mesa_modulo_hoja.js",
+      "problema": "La prueba de pureza compara bytes exactos y Chrome no rasteriza igual las líneas SVG finas ni las sombras con desenfoque: el reloj falló de forma intermitente (10–33 px, ≤ 11 niveles) hasta quitarlas.",
+      "propuesta": "Comparar con una tolerancia mínima (≤ 0.05 % de píxeles con diferencia ≤ 12) o lanzar Chromium con --disable-gpu-rasterization; anotar en mesa-constructor.md `lazy:false, force3D:false` para los tweens.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m395",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "constructor",
+      "archivo": "scripts/mesa_modulo.py",
+      "problema": "La hoja de `check` dibuja un solo `ejemplo`: las variantes de un módulo (las formas `estadio` y `cuadra` de `cuantasveces`) nunca se han visto.",
+      "propuesta": "Aceptar `ejemplos` (lista) en la ficha y dibujar una fila de la hoja por ejemplo.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m396",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "mesa",
+      "archivo": "video/mesa/modulos/cuantasveces.js",
+      "problema": "La silueta `atitlan` se ve como una mancha con goteras a tamaño de hoja; el constructor la rehízo sin poder mirarla otra vez.",
+      "propuesta": "Revisarla en el primer video que la use (o trazarla desde el contorno OSM del lago simplificado, guardado en el módulo como path fijo).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m397",
+      "fecha": "2026-11-18",
+      "flujo": "serie",
+      "pieza": "series/2026-11-16-el-caso-rosenberg",
+      "area": "mesa",
+      "archivo": "design/sfx/catalogo.json",
+      "problema": "Tres sonidos de la segunda tanda (billetes para `rutadinero`, impresora para `ticket`, tictac para `reloj`) no se generaron: el MCP de ElevenLabs estaba bloqueado; los módulos usan papel, teclas y tic.",
+      "propuesta": "Cuando el MCP vuelva y el usuario lo pida, generarlos con sfx.py y cambiar el `sonido` de las tres fichas.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m398",
+      "fecha": "2026-11-18",
+      "flujo": "historia",
+      "pieza": "historias/2026-11-16-panaderia-san-martin",
+      "area": "constructor",
+      "archivo": "video/mesa/modulos/minitiendas.js",
+      "problema": "La base de minitiendas entra como una losa enorme y plana que domina la pieza antes de que caigan las tiendas; las tiendas se ven chatas y el contador «0» queda tapado por la primera que cae.",
+      "propuesta": "Base más angosta (que ocupe solo la rejilla), tiendas con más altura y el contador fuera del área donde caen.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m399",
+      "fecha": "2026-11-18",
+      "flujo": "historia",
+      "pieza": "historias/2026-11-16-panaderia-san-martin",
+      "area": "mesa",
+      "archivo": "video/mesa/miniatura.js",
+      "problema": "Las miniaturas con interiores (el garaje de Saúl E. Méndez) se ven pequeñas con la cámara isométrica fija.",
+      "propuesta": "Una opción `foco` {x, z, ancho} en MESA_3D que encuadre una zona del mundo sin mover la cámara después del giro único.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m400",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "investigacion",
+      "archivo": "scripts/historia.py",
+      "problema": "iom.int (OIM), undp.org (PNUD), dhs.gov y cbp.gov salían «NO CUENTA» en historia.py leer: las encuestas de migración de la OIM y la estadística de la frontera de EE. UU. quedaban no_confirmado.",
+      "propuesta": "HECHO en la corrida: los cuatro dominios en OTROS_OFICIALES. Falta decidir si migrationpolicy.org (MPI) cuenta como academia.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m401",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "produccion",
+      "archivo": "scripts/video3d.py",
+      "problema": "aplicar con voz real deshacía cualquier ajuste mientras tiempos fallara, aunque la falla restante fuera de OTRA escena: dos fallas M3D3 en escenas 6 y 11 no se podían arreglar una por una.",
+      "propuesta": "HECHO en la corrida: con voz real, el ajuste se queda si solo quedan fallas que ya estaban (y al menos una menos). Falta una prueba en scripts/pruebas/ola1_video3d.py.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m402",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "render",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "La placa encadenada se colgó en el último cuadro (3966 de 3967) en 9:16 y en 4:5; el vigía la detuvo a los 90 s y el reintento pasó (≈ +90 s por formato).",
+      "propuesta": "Investigar el último cuadro de la placa encadenada (¿un cuadro de más en la duración?) para no depender del vigía.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m403",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "montaje",
+      "archivo": "scripts/video3d.py",
+      "problema": "El montaje salió con 0 efectos de sonido (efectos.json vacío) en un video de 132 s con cruce, valla y bus.",
+      "propuesta": "Que el director declare sfx en los eventos del gancho y de los cambios de mundo, o que guion --check avise si un video 3D de más de 60 s no trae ninguno.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m404",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "maqueta",
+      "archivo": "video/maqueta/objetos/persona.js",
+      "problema": "Avisos NÚCLEO del constructor: sin pose «empujar_vara» para el balsero, sin accesorio mochila, la pose de una flota no depende de t, y el actor no pasa parámetros de pose (carga, botella) al objeto.",
+      "propuesta": "Pose empujar_vara y accesorio mochila en persona.js; op.pose(i, t) en la flota; pasar un objeto pose desde el actor.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m405",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "maqueta",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "Las piezas de cerca suben su piso 0.14 m para tapar las parcelas de la receta campo (vallafrontera), y el bus es una caja sola.",
+      "propuesta": "Un recorte de suelo de pieza (como calles con ctx.recortes) y un objeto furgon con más detalle.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m406",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "geodatos",
+      "archivo": "scripts/build_set3d.py",
+      "problema": "El set guatemala no llega a la frontera de EE. UU.: el viaje por México tuvo que ir como esquema sin nombres reales.",
+      "propuesta": "Un set «norte» (Guatemala + México + la franja sur de EE. UU.) a menor zoom, para rutas migratorias y de comercio.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m407",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-18-migrante-san-marcos",
+      "area": "guion",
+      "archivo": "referencias/roles/video3d-director.md",
+      "problema": "El rechequeo de la sesión encontró 4 frases que decían más que su fuente (a pie, el 55 % regional atribuido a Guatemala, la Patrulla Fronteriza sin resolver, el 73.8 % de una población distinta) después de que el crítico aprobara.",
+      "propuesta": "Que el crítico en Modo 3D lea la nota de cada cifra (alcance, población, región) y no solo su estado.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m408",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-corredor-seco-sombra",
+      "area": "render",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "La placa encadenada se colgó en el último cuadro (2633 de 2634) en 9:16 y en 4:5; el vigía esperó 90 s y reintentó cada vez (≈ 3 min perdidos).",
+      "propuesta": "Si la captura se detiene a 1 cuadro del final, tomar el último cuadro capturado como fin (o duplicarlo) en vez de esperar al vigía y reintentar.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m409",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-corredor-seco-sombra",
+      "area": "estimacion",
+      "archivo": "scripts/video.py",
+      "problema": "Se estimaron unos 74 s y la voz real duró 87.8 s (+18 %, cerca del tope C3D9). Las pausas en las enumeraciones («Estanzuela, …; Morazán, …») y los dos puntos alargan la locución.",
+      "propuesta": "segundos_voz suma ≈ 0.4 s por punto y coma o dos puntos y ≈ 0.3 s por coma de enumeración, y C3D9 avisa con la estimación ya corregida.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m410",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-corredor-seco-sombra",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "La ficha no admite parámetros de tipo lista de objetos ({nombre, puntos}); sombralluvia tuvo que partirlo en cresta_1…cresta_4 más nombres.",
+      "propuesta": "Agregar el tipo 'lista_objetos' con su esquema de campos al validador de fichas.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m411",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-corredor-seco-sombra",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "A escala pais, check dibuja solo una hoja en estilo noche; una pieza para el estilo color no se pudo revisar de día.",
+      "propuesta": "Con --estilo o según la ficha, dibujar también la hoja pais en un estilo claro (color).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m412",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-corredor-seco-sombra",
+      "area": "motor",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "El evento sombrear le pasa el avance de sus fases a la pieza sombralluvia por ctx.cuadro.sombrear, un canal no documentado.",
+      "propuesta": "Declarar en el contrato un canal oficial (ctx.cuadro.fases[pieza]) para que un evento le diga a su pieza en qué fase va.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m413",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-corredor-seco-sombra",
+      "area": "sonido",
+      "archivo": "referencias/roles/video3d-director.md",
+      "problema": "El video salió con 0 efectos: ningún evento llevó sfx, ni la lluvia ni el viento ni la milpa que se agrieta.",
+      "propuesta": "Que guion --check avise cuando un video 3D no tiene ningún sfx, y que el director lleve al menos el del evento del gancho.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m414",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-reclamo-de-belice",
+      "area": "fuentes",
+      "archivo": "scripts/historia.py",
+      "problema": "`historia.py leer` no cuenta icj-cij.org, pressoffice.gov.bz, api.parliament.uk (Hansard), oas.org ni asil.org: documentos primarios del caso (Acuerdo Especial 2008, carta de 1999, comunicados de la CIJ, retiro de tropas 1994) quedaron no_confirmado o una_fuente.",
+      "propuesta": "Sumar esos dominios a la lista de oficiales/academia de `leer` (icj-cij.org y oas.org como organismo internacional; pressoffice.gov.bz como gobierno de la parte, que cuenta solo para la postura de Belice).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m415",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-reclamo-de-belice",
+      "area": "portada",
+      "archivo": "scripts/video3d.py",
+      "problema": "La portada (cuadro 0) sale sin la flecha ni los rótulos de Guatemala y Belice, que entran hacia 1–2 s; C3D6 avisa pero `aplicar` no puede fijar `portada_t` (no es un elemento de escena), y el guion no se edita a mano.",
+      "propuesta": "`video3d.py aplicar <TRABAJO> --elemento portada_t --set valor=1.8` (o `portada --t S`) con rastro en guion.ajustes, y que el director declare portada_t cuando el gancho tenga marcas que entran después del cuadro 0.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m416",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-reclamo-de-belice",
+      "area": "geodatos",
+      "archivo": "design/sets3d/guatemala/rios.json",
+      "problema": "El set no trae los ríos Hondo, Belice ni Sibún y su caja llega a 18.2 N; el director tuvo que renunciar a dibujar la concesión de 1783/1786 sobre el mapa.",
+      "propuesta": "Capa de ríos de Belice (Overpass waterway=river, verificada con su fuente en fuente.json) y caja del set hasta ≈ 18.6 N.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m417",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-reclamo-de-belice",
+      "area": "render",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "En 9:16 y en 4:5 el VIGÍA cortó el encadenado final con los 3227 cuadros ya capturados (90 s sin cuadro nuevo en la fase de unión) y reintentó: el render final costó ≈ 2× lo necesario.",
+      "propuesta": "Que el vigía no cuente la fase posterior a la captura (codificar/encadenar), o que mida progreso de ffmpeg en esa fase.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m418",
+      "fecha": "2026-11-19",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-19-reclamo-de-belice",
+      "area": "nucleo",
+      "archivo": "video/maqueta/objetos/persona.js",
+      "problema": "NÚCLEO de los constructores: faltan poses `hachar`, `empujar`, `hablar/gesticular` y `sentado_escribir`; cortepalotinte y salaaudiencia dibujaron las suyas o dejaron a la gente quieta. Además ctx.suave(a,b,x) y ctx.cuadro.pxKm no están documentados (NaN silencioso en limite1859) y el check no avisa de una pieza que no pinta píxeles.",
+      "propuesta": "Añadir esas poses a persona.js, documentar la firma de ctx.suave y pxKm en maqueta3d.md § Añadir vocabulario, y un aviso en maqueta_modulo.py check cuando la hoja de la pieza sale vacía.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m419",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954/parte-1",
+      "area": "workflow historia",
+      "archivo": ".claude/workflows/historia.js",
+      "problema": "La validación de las preguntas del oyente compara solo los primeros 24 caracteres; rechazó 3 veces una crítica correcta porque el crítico cambió «¿cuál fue…» por «¿quién fue…».",
+      "propuesta": "Aceptar también la coincidencia en los últimos 24 caracteres (o una cita contenida en la otra).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m420",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954/parte-1",
+      "area": "serie plan",
+      "archivo": "scripts/serie.py",
+      "problema": "En modo serie el editor escribió títulos de acto de 5 palabras y H8 los rechazó recién en `serie.py parte`, después de aprobar el plan.",
+      "propuesta": "Que `serie.py plan --check` valide H8 sobre los actos de cada parte.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m421",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954/parte-1",
+      "area": "cita con audio real",
+      "archivo": "scripts/historia.py",
+      "problema": "Desde TM0 (2026-11-07) no hay forma de usar audio de archivo en una escena `cita`; la serie Árbenz lo pidió para la renuncia por radio.",
+      "propuesta": "Una opción `audio` en la escena `cita` (recorte, normalización a −18 LUFS, crédito, transcripción literal en pantalla) que la voz del narrador no lea.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m422",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954/parte-1",
+      "area": "costo",
+      "archivo": "scripts/costo.py",
+      "problema": "`--registrar` falla con la corrida de investigación compartida de una serie porque pertenece al TRABAJO raíz y no al de la parte.",
+      "propuesta": "Aceptar corridas del TRABAJO padre de la serie (o repartir su costo entre las partes).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m423",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "voz",
+      "archivo": "referencias/fragmentos/voz-mcp.md",
+      "problema": "Una retoma con el mismo texto sale idéntica (eleven_multilingual_v2 es determinista): la retoma de P2 E8 por V16 costó 239 créditos y dio el mismo audio.",
+      "propuesta": "El protocolo de retoma debe exigir cambiar el texto (o la grafía de la sigla) antes de regrabar; V16 y V9 lo dicen en su mensaje.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m424",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "voz",
+      "archivo": "scripts/video.py",
+      "problema": "La voz deletrea siglas pegadas como «PBSUCCESS» (2.6 s) en 3 de 4 apariciones; «PB Success» sale bien (1.2 s).",
+      "propuesta": "Un diccionario de grafías para la voz (pantalla PBSUCCESS → voz «PB Success») aplicado al prompt, sin tocar el texto en pantalla ni los gates.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m425",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "mesa",
+      "archivo": "scripts/mesa.py",
+      "problema": "En la rama `cita` de dibujar(), `for j, w in enumerate(pal)` pisa el ancho `w`; una cita con `sello` revienta en sello_sobre (TypeError) y detiene grabar.",
+      "propuesta": "Renombrar la variable del bucle (p. ej. `pal_j`) y sumar un caso cita+sello a make test.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m426",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "escucha",
+      "archivo": "scripts/video.py",
+      "problema": "V11 falló en P4 E3 porque whisper escribió «el 1º de mayo» y la normalización lo leyó «uno o»; el audio decía «primero».",
+      "propuesta": "Normalizar ordinales con º/ª («1º» → primero, «2ª» → segunda) antes de comparar, y ofrecer `escuchar --oido N` para dar por buena una escena revisada a mano.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m427",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "audio real",
+      "archivo": "scripts/video.py",
+      "problema": "tiempos acelera toda la voz con atempo 1.1, también un tramo de archivo real (el discurso de Árbenz sonaba 10 % más rápido); hubo que precompensarlo a 0.909×.",
+      "propuesta": "Si se adopta la cita con audio real (m421), marcar sus tramos para que atempo y V16 no los toquen.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m428",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "plano",
+      "archivo": "scripts/historia.py",
+      "problema": "MV4 rechaza una fecha `estilo: calendario` cuando `desde` e `iso` caen en el mismo mes (1954-06-20 → 1954-06-27).",
+      "propuesta": "Comparar la fecha completa, no solo el mes.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m429",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-arbenz-1954",
+      "area": "guion",
+      "archivo": ".claude/agents/historia-guionista.md",
+      "problema": "H36 en tableros explica (P4 E4, P5 E10, P6 E7/E8/E14) no se puede arreglar en el plano; llegó hasta el render con huecos > 4 s.",
+      "propuesta": "Que serie.py completa --check falle con H36 antes de grabar, para que el guionista agregue pasos.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m430",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "serie · preparar parte",
+      "archivo": "scripts/serie.py",
+      "problema": "serie.py parte 6 dejó el punto medio de la espina en el acto 1 y el gate H8 la rechazó; hubo que re-encuadrar la parte.",
+      "propuesta": "Que `parte` reparta la espina por los actos de la parte (punto_medio en el acto 2) antes de escribir el encuadre.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m431",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "workflow historia · desde encuadre",
+      "archivo": ".claude/workflows/historia.js",
+      "problema": "Con desde: \"encuadre\" en una parte sin gancho elegido, el Workflow saltó los ganchos y el guionista escribió su propio gancho (rompe la regla 11).",
+      "propuesta": "Si args.gancho falta y el guion no tiene gancho elegido, detenerse en elegir_gancho aunque se reanude desde encuadre.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m432",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "serie · trabajo nulo",
+      "archivo": "scripts/serie.py",
+      "problema": "Cuando `serie.py parte` falla, serie.json queda con trabajo: null y `completa` reporta la parte como sin guion.",
+      "propuesta": "Escribir `trabajo` en serie.json antes de los gates de la parte (o al reintentar).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m433",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "serie · eje nuevo",
+      "archivo": "scripts/serie.py",
+      "problema": "Sumar un eje (la actualidad 2026) a una serie ya planeada se hizo a mano: encuadre, reparto de hechos y serie.fuera.",
+      "propuesta": "Un `serie.py eje <TRABAJO> <eje>` que agregue el eje al encuadre, consolide y proponga el reparto por parte.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m434",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "probar / aplicar",
+      "archivo": "scripts/historia.py",
+      "problema": "`probar`/`aplicar` no documentan en --help qué campos se pueden cambiar; H19 cuenta «cuenta» (bancaria) como atribución hablada; no hay forma de probar un arreglo de puente sobre copias para SE17.",
+      "propuesta": "Listar los campos en --help, excluir «cuenta» como sustantivo en H19 y añadir `serie.py completa --cambios`.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m435",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "mesa · sello sobre término",
+      "archivo": "scripts/mesa.py",
+      "problema": "El golpe `termino` con `sello` hizo fallar `revisar` (text_occluded en m5: el sello SIN NOMBRE tapa la tarjeta «Un nombre»); la superposición es a propósito pero no lleva data-layout-allow-occlusion. Se quitó el sello del plano a mano.",
+      "propuesta": "Marcar el sello y su tarjeta con data-layout-allow-occlusion (como la pila y las hojas de fecha).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m436",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "escucha · número pegado",
+      "archivo": "scripts/video.py",
+      "problema": "V11 falló en E10 porque whisper oyó «S24» por «Ese veinticuatro»: el número sí está, la palabra anterior se pegó a los dígitos. El usuario lo dio por bueno sin regrabar.",
+      "propuesta": "En tokens_escucha, separar letras pegadas a dígitos («s24» → «s 24») antes de comparar.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m437",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "plano · MV13 frente a MV8",
+      "archivo": "scripts/mesa.py",
+      "problema": "El arreglo que sugiere MV13 (\"limpia\": true en la cifra) hizo fallar MV8 del documento anterior (queda 0.3 s al frente).",
+      "propuesta": "Que el aviso MV13 no proponga `limpia` cuando eso deja a la pieza desplazada por debajo de MV8, o proponga `crema`.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m438",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "voz · cifras en palabras",
+      "archivo": "scripts/video.py",
+      "problema": "«Q250 mil» se convirtió en «doscientos cincuenta quetzales mil» en la locución de P2 (la unidad quedó antes de «mil»); el gate del guion no lo detectó y se arregló a mano antes de grabar.",
+      "propuesta": "Que el convertidor junte «Q<n> mil/millones» como una sola cifra (unidad al final) o que V3 falle cuando la locución deja «quetzales mil|millones».",
+      "estado": "hecha"
+    },
+    {
+      "id": "m439",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "explica · pasos que adelantan",
+      "archivo": "scripts/historia.py",
+      "problema": "En P2 (e5) y P5 (e11) un paso de la animación explica entraba segundos antes de que la voz lo dijera («Uno, con condición», «14 años», «Florido»); el juez del plano lo marca pero el realizador no puede tocar el tablero y hubo que aplicar cambios al guion después de grabar.",
+      "propuesta": "Un gate antes de la voz (H36 o nuevo) que avise cuando un paso no comparte su primera palabra con la voz y caería por interpolación antes de su oración.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m440",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "escucha · CA-dos",
+      "archivo": "scripts/video.py",
+      "problema": "V11 falló en P3 E4 y P4 E3 porque whisper oyó «ca2» por «CA-dos» (mismo caso que «S24»); los dos se rendereaban con `producir --desde plano`.",
+      "propuesta": "Normalizar letras pegadas a dígitos en tokens_escucha (ver m436) y aceptar «ca2» ≡ «ca dos».",
+      "estado": "hecha"
+    },
+    {
+      "id": "m441",
+      "fecha": "2026-11-19",
+      "flujo": "serie",
+      "pieza": "series/2026-11-18-el-caso-odebrecht-en-guatemala",
+      "area": "voz · protocolo MCP",
+      "archivo": "referencias/fragmentos/voz-mcp.md",
+      "problema": "Grabar 7 partes exigió ~120 llamadas al MCP (crear nodo, correr, sondear, transcribir, sondear) y copiar a mano 14 URL firmadas por parte en nodos.json.",
+      "propuesta": "Que `voz` acepte la salida de creative_get_flow_run_status guardada en archivo por parte (descargar --estado) como camino principal, y documentar el lote de transcripciones en una sola pasada.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m442",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "area": "motor",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "Una pieza no ve los eventos al resolverse; pueblo.py publica «<pieza>.barrio-N» desde con_eventos escribiendo directo en X.publicados, algo que el contrato no documenta.",
+      "propuesta": "Que con_eventos pueda devolver `_lugares` (vía formal) y documentarlo en maqueta3d.md «Añadir vocabulario».",
+      "estado": "hecha"
+    },
+    {
+      "id": "m443",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "area": "motor",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "Un lugar no cambia con t: con dos repartos, «pueblo.barrio-N» es ambiguo y se usa «pueblo.<k>.barrio-N».",
+      "propuesta": "Lugares con tramos por tiempo en `_lugares` ({tramos: [{desde_t, x, y}]}) que lugar() resuelva con el t de quien los nombra.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m444",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "area": "pueblo",
+      "archivo": "referencias/roles/video3d-director/pueblo.md",
+      "problema": "El video salió con 0 efectos: ningún evento gente lleva sfx.",
+      "propuesta": "Que la guía pida un sfx en marcar (paso) y en repartir (pasos de gente), del catálogo design/sfx.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m445",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "area": "pueblo",
+      "archivo": "video/maqueta/piezas/pueblo.js",
+      "problema": "En la acción `tu` la persona señalada apenas se distingue (camisa crema entre camisas tenues, rótulo chico).",
+      "propuesta": "Que `tu` le ponga un aro en el suelo y la suba un poco de escala, como el paso al frente.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m446",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "area": "pruebas",
+      "archivo": "scripts/pruebas/maqueta_registro.py",
+      "problema": "El catálogo legible del crítico (escala pais) tiene 46 líneas y el tope es 40 (ya fallaba con 44 antes de mapadato y mapear).",
+      "propuesta": "Subir el tope o compactar el catálogo del crítico (una línea por clase con los tipos).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m447",
+      "fecha": "2026-11-20",
+      "flujo": "youtube",
+      "pieza": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "area": "gate",
+      "archivo": "scripts/youtube_hf.py",
+      "problema": "YT16 aceptó una cifra que la voz no dice («11 sicarios») sacada de un hecho sin veredicto (inv-h14, una sola nota de TIME en inglés), solo porque el golpe trae «fuente». La quité a mano: rompía la regla de oro 1.",
+      "propuesta": "En plano --check, una cifra cuyo valor no dice la voz debe venir de un hecho verificada|ajustada del digesto (o de los datos); si no, falla YT16.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m448",
+      "fecha": "2026-11-20",
+      "flujo": "youtube",
+      "pieza": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "area": "producir",
+      "archivo": "scripts/youtube.py",
+      "problema": "Tras editar plano_N.json, `producir` reanudó en «proyecto» con el plano.json viejo (el sello que había quitado seguía y el render volvió a caer).",
+      "propuesta": "producir repite `plano --check` si algún plano_N.json es más nuevo que plano.json antes de reanudar en proyecto.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m449",
+      "fecha": "2026-11-20",
+      "flujo": "youtube",
+      "pieza": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "area": "plano",
+      "archivo": "scripts/youtube_hf.py",
+      "problema": "cmd_plano toma glob plano_*.json y se cae con IndexError ante un respaldo como plano_4.antes_11.json.",
+      "propuesta": "Filtrar con la regex plano_(\\d+)\\.json antes de ordenar (ignorar lo demás).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m450",
+      "fecha": "2026-11-20",
+      "flujo": "youtube",
+      "pieza": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "area": "revisar",
+      "archivo": "scripts/youtube_hf.py",
+      "problema": "Al pasar un capítulo de una hoja a dos (hf_cap-3.jpg → hf_cap-3_1/_2.jpg), revisar dejó la hoja vieja y la revisé creyéndola nueva.",
+      "propuesta": "revisar borra revision/hf_cap-N*.jpg antes de escribir las de ese capítulo.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m451",
+      "fecha": "2026-11-20",
+      "flujo": "youtube",
+      "pieza": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "area": "mesa",
+      "archivo": "scripts/youtube_hf.py",
+      "problema": "Fijar x/y en un solo golpe apaga la colocación automática de toda la mesa y YT18 falla; para despejar una pieza tuve que partir mesas por escena o fijar todas a mano.",
+      "propuesta": "Que x/y de un golpe solo fije esa pieza y `colocar` siga acomodando las demás alrededor.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m452",
+      "fecha": "2026-11-20",
+      "flujo": "youtube",
+      "pieza": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "area": "mesa",
+      "archivo": "scripts/mesa.py",
+      "problema": "Otra vez m425: una cita con sello tumba `proyecto` (TypeError en sello_sobre, el `for j, w in enumerate(pal)` de la rama cita pisa w). Quité el sello de la cita en el plano.",
+      "propuesta": "Aplicar m425: renombrar la variable del bucle (p. ej. `pw`) en la rama cita de dibujar.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m453",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "framework (mejoras 2026-11-20)",
+      "area": "modulos",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "Resto de m418: `check` no avisa cuando la hoja de una pieza sale vacía (su cuadro igual al de la maqueta sin la pieza).",
+      "propuesta": "En check, renderizar un cuadro sin la pieza y avisar si la hoja no cambia.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m454",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "framework (mejoras 2026-11-20)",
+      "area": "set",
+      "archivo": "scripts/maqueta_tipos/trebol.py",
+      "problema": "m375 dejó bridge/nivel de OSM marcados en calles.json (49 puentes, 105 niveles), pero trebol.py aún deduce los niveles de los cruces.",
+      "propuesta": "Que trebol.py lea `puente` y `nivel` de calles.json.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m455",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "maqueta",
+      "archivo": "video/maqueta/piezas/pueblo.js",
+      "problema": "pueblo.js calcula dónde está y de qué tono es cada casa en cada cuadro, pero no lo publica; cocinas.py copia la cuenta en Python (con el hash de motor.js) y las dos copias ya no coinciden en marcar con casas. La señal (humo, cilindro) se apaga cuando las casas se mueven.",
+      "propuesta": "Que pueblo publique su estado (p. ej. MAQ.PUEBLO.estado(id, t) → [{x, y, tono, k, barrio}] en JS y X.m3.reglas('pueblo') en Python) y que cocinas lo lea en vez de copiar la cuenta.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m456",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "maqueta",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "Una flota no puede llevar objetos pegados a una instancia de otra pieza: el cilindro de gas junto a cada casa es una malla propia por casa, sin sombra de contacto del núcleo.",
+      "propuesta": "flota.adjunto(i, partes): un evento cuelga partes de una instancia del pueblo y el núcleo pone su sombra.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m457",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "maqueta",
+      "archivo": "scripts/maqueta_escena.py",
+      "problema": "La distancia de lectura (M3D18) se hereda de la ficha de la pieza; pueblo declara la unión [20, 260] para personas y casas y las personas quedan con una tolerancia más amplia que la suya (20–90 m).",
+      "propuesta": "Que cada parte de `_cosas` traiga su propia distancia_m y que M3D18 use esa.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m458",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "guion",
+      "archivo": "referencias/roles/video3d-director/pueblo.md",
+      "problema": "El director dejó la cifra 15 con dura 2.7 s cuando la voz dice 66 a 2.6 s, y el 84 con su rótulo largo en una escena de 4.8 s: M3D5 lo vio solo con la voz real y producir se detuvo en tiempos.",
+      "propuesta": "En pueblo.md: con dos cifras en una oración, la primera lleva hasta_dice de la segunda (no dura); rótulo ≤ 5 palabras cuando la escena dura < 6 s.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m459",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "guion",
+      "archivo": "referencias/roles/video3d-director/pueblo.md",
+      "problema": "Con cuatro porcentajes con decimal en voz (54.4, 43.7, 32.7, 15.4…) la voz salió en 55.6 s para un objetivo de 50.",
+      "propuesta": "En pueblo.md: en la voz, la cifra del pueblo redondeada («cincuenta y cuatro de cada cien») y el decimal solo en pantalla o en una cifra; ahorra ≈ 1 s por cifra.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m460",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "guion",
+      "archivo": "scripts/video3d.py",
+      "problema": "C3D10 avisa que el cierre no mira el mismo lugar que el gancho (pueblo.1.barrio-1 frente a pueblo.centro); el crítico propuso arreglarlo y M3D3/M3D6 lo rechazaron en la vuelta 1.",
+      "propuesta": "Que guion --check proponga la clave de cámara de vuelta (último lugar = el del gancho) que pase M3D3/M3D6, como aplicar --sugerir.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m461",
+      "fecha": "2026-11-20",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "area": "maqueta",
+      "archivo": "video/maqueta/eventos/cocinas.js",
+      "problema": "El crítico vio que el humo sale por encima de los techos mientras la marca dice «el humo se queda dentro» (visual-plaza-h01): lo dibujado contradice la frase.",
+      "propuesta": "Una pieza «casa en corte» (fogón abierto con el humo bajo el techo, sin gente ni material) para la escena del fogón, o bajar la intensidad del humo exterior en esa escena.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m462",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-mirador-lidar",
+      "area": "fuentes",
+      "archivo": "scripts/historia.py",
+      "problema": "leer no contaba cambridge.org (Ancient Mesoamerica), science.org, par.nsf.gov ni las actas del Simposio en mesoweb.com/Simposio: las cifras primarias de Hansen 2022 y Canuto 2018 caían a no_confirmado y el eje geodatos daba 53 fallas",
+      "propuesta": "Sumados a ACADEMICAS y a RUTAS_FUENTE (mesoweb.com/Simposio) durante la corrida; falta que el usuario lo confirme y anotarlo en la guía de fuentes",
+      "estado": "hecha"
+    },
+    {
+      "id": "m463",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-mirador-lidar",
+      "area": "motor 3D",
+      "archivo": "video/maqueta/eventos/ (nuevo evento fase)",
+      "problema": "Ningún evento genérico cambia la fase de una pieza con la voz; selvaruinas lo resolvió con su parámetro desnudar_s",
+      "propuesta": "Evento «fase» de uso general {pieza, nombre, de, a, dur} que escriba ctx.fase",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m464",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-mirador-lidar",
+      "area": "motor 3D",
+      "archivo": "video/maqueta/piezas/selvaruinas.js",
+      "problema": "El frente con que se borra el dosel no sigue la franja de la avioneta del evento lidar (cada uno tiene su frente)",
+      "propuesta": "Que selvaruinas lea ctx.cuadro.lidar[pieza] y use lagDe(s, j) de lidar.js para apagar las copas justo detrás del avión",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m465",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-mirador-lidar",
+      "area": "motor 3D",
+      "archivo": "video/maqueta/eventos/lidar.js",
+      "problema": "La avioneta casi no se ve a tamaño de teléfono en la escena 2 (el crítico lo marcó; quedó sin arreglar)",
+      "propuesta": "Tamaño mínimo del avión ≈ 4 % del ancho del cuadro en 9:16, o escala en pantalla constante",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m466",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-mirador-lidar",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "registrar falló porque otro constructor en paralelo dejó una ficha (danta.json) con «cuando» de más de 160 caracteres: el catálogo valida todas las fichas",
+      "propuesta": "registrar valida y escribe solo la ficha propia; las ajenas inválidas, como aviso",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m467",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-mirador-lidar",
+      "area": "guion",
+      "archivo": "scripts/video3d.py (aplicar)",
+      "problema": "aplicar no admite el caption: la corrección del crítico al caption (TikTok y Shorts, 3C5) se hizo con un script fuera de aplicar",
+      "propuesta": "aplicar --elemento caption --set tiktok=… con rastro en guion.ajustes y revisar_caption",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m468",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-acuifero-capital",
+      "area": "render",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "El render de la placa 9:16 (3,096 cuadros, 5 tramos) falló en el cuadro 745 con CAPTURE_PROTOCOL_TIMEOUT (Page.captureScreenshot > 300 s); se rehízo a mano con PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS=1200000.",
+      "propuesta": "Que maqueta3d.py render pase --protocol-timeout (o la variable) escalado por el número de cuadros de la placa, y que producir lo reintente una vez con el doble antes de fallar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m469",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-acuifero-capital",
+      "area": "orquestacion",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Con veredicto pasa, las mejoras NO probadas del crítico (texto de la escena 6, subtítulo) no tienen camino en el Workflow antes de la voz: se aplicaron lanzando al video3d-director suelto.",
+      "propuesta": "args.mejoras_aprobadas (ids o texto) que, al reanudar tras elegir_cierre, haga una pasada de MODO CORRECCIÓN del director con guion --check y storyboard.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m470",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-acuifero-capital",
+      "area": "subtitulos",
+      "archivo": "video/maqueta/capa.js",
+      "problema": "La capa corta los subtítulos cada 26 caracteres sin respetar nombres de varias palabras: «la San Carlos» dejaba «Carlos.» solo; hubo que cambiar la voz («el mismo» → «ese»).",
+      "propuesta": "No partir entre palabras de un nombre propio o sigla (lista de V16 / grafías) o aceptar un espacio duro (U+00A0) en el texto, como hace video.texto_srt con las cifras.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m471",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-acuifero-capital",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "M3D4 con la voz real (marcas Mixco y Santa Catarina Pinula de la escena 7 en 4:5): el `alto` sugerido (190) empeoraba; se probó a mano 190/260/220/20 hasta que 20 pasó.",
+      "propuesta": "Extender `aplicar --sugerir` a las marcas: probar un barrido de `alto` y ventanas y decir qué valor pasa M3D4 en 9:16 y 4:5.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m472",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-acuifero-capital",
+      "area": "nucleo",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "NÚCLEO (constructor): fosavalle y recargar dibujan el corte con depthTest false porque el mundo pais no tiene un campo hundir animado ni un corte de la malla; abatir e infiltrar copian la cuenta interna de acuiferocorte porque la pieza no publica su estado.",
+      "propuesta": "Un uniforme de hundimiento por campo en mundos/pais.js (corte animado del relieve) y un MAQ.ACUIFEROCORTE.piezas[id] con zN(t,u,v), pozos y edificios, como MAQ.ALDEA.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m473",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-carreteras-capital",
+      "area": "verificacion",
+      "archivo": "scripts/historia.py",
+      "problema": "hechos --check no admite un geodato medido sobre un set de OSM (design/sets3d/<set>/*.json) como fuente: la CA-2 que no entra a la capital (48.5 km del Palacio) quedó descartada aunque el video la dibuja.",
+      "propuesta": "Clase de fuente geodato: un set de design/sets3d con su calculo entra como una_fuente de tipo estimacion.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m474",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-carreteras-capital",
+      "area": "verificacion",
+      "archivo": "scripts/historia.py",
+      "problema": "hechos --check falla H1 con un rango [min, max] (1.3–1.7 millones de vehículos) y una cita corta falla sin decir que es por la longitud mínima.",
+      "propuesta": "Aceptar valor [min, max] y nombrar el mínimo de caracteres en el mensaje de la cita.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m475",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-carreteras-capital",
+      "area": "nucleo",
+      "archivo": "video/maqueta/piezas/edificios.js",
+      "problema": "NÚCLEO (constructor): edificios.quitar no se puede usar desde una maqueta (el validador trata tipo lista como lista de textos) y el mundo ciudad no dibuja el relieve de pieza (_alturas); palaciokmcero copia constantes de palacionacional.",
+      "propuesta": "Tipo lista_objetos en la ficha (o respetar ctx.recortes como calles), que ciudad.js dibuje _alturas, y que palacionacional publique sus constantes.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m476",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-carreteras-capital",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "C3D19 obliga a pasar por oscuro al cambiar de hora entre mundos de cerca; para quitar el cuadro negro que el crítico marcó (3C10) hubo que cambiar la hora del acceso de atardecer a día y se perdieron los faros de la hora pico.",
+      "propuesta": "Permitir un fundido con cambio de hora cuando el mundo también cambia (otra escala o lugar), o que el director elija la hora pensando en la transición.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m477",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-por-que-tiembla",
+      "area": "orquestación",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "El crítico aprobó el guion pero dejó mejoras sin probar (cámara del valle, «donde vivimos», 2012 repetido) y el usuario pidió corregir antes de grabar: no hay camino para aplicarlas antes de la voz (correcciones_aprobadas solo corre si la crítica no pasa, y retoque_visual exige tiempos con la voz real). Se grabó primero y se corrigió con retoque_visual.",
+      "propuesta": "Que args.correcciones_aprobadas también aplique las mejoras no probadas cuando la crítica pasa, o que retoque_visual sin audio use los tiempos estimados (tiempos --estimado) en vez de exigir la voz.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m478",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-por-que-tiembla",
+      "area": "constructor",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Los briefs b1 (pieza cortecorteza) y b2 (evento focos que corre sobre ella) se construyeron en paralelo: focos se probó con las medidas de subduccion y hubo que rehacerlo (b3) cuando cortecorteza ya existía.",
+      "propuesta": "Si un brief de evento nombra una pieza de otro brief de la misma tanda, construir la pieza primero y el evento después (orden por dependencia).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m479",
+      "fecha": "2026-11-24",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-24-por-que-tiembla",
+      "area": "voz",
+      "archivo": "referencias/fragmentos/voz-mcp.md",
+      "problema": "El estado del MCP (voz + Scribe, 10 sesiones) llegó en el chat y no en un archivo; se armó audio/nodos.json a mano copiando 10 URL.",
+      "propuesta": "Un `video.py descargar --estado-chat` que lea el estado pegado desde stdin sin tener que guardarlo, o recomendar get_flow_run_status por lote de ≤ 4 ids para que la respuesta se guarde en archivo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m480",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "catalogo",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "`registrar` valida el catálogo entero: un módulo a medias de otra sesión (piezas/hidroelectrica, eventos/turbinar) bloqueó el registro de embarazada, casaparto y hospitalemergencia; uno quedó sin registrar y hubo que reintentarlo a mano",
+      "propuesta": "Que `catalogo --registrar` acepte la entrada propia cuando las fallas son solo de otros tipos (aviso), o espere y reintente",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m481",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "motor",
+      "archivo": "video/maqueta/objetos/persona.js",
+      "problema": "persona no tiene poses acostado ni hincado/cuclillas: la embarazada recostada y la comadrona se dibujaron dentro del módulo como figuras quietas",
+      "propuesta": "Sumar poses 'acostado' y 'cuclillas' a persona.js",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m482",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "motor",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "Dos actores que caminan juntos (la embarazada apoyada y su acompañante) son sueltos y duplican claves",
+      "propuesta": "Un actor `junto_a: <actor>, lado_m: 0.5` que siga a otro con desfase lateral fijo",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m483",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "fichas",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "El tipo `lista` de una ficha solo valida textos; demoras pasa conteos como textos",
+      "propuesta": "Un tipo `lista_numeros` con min/max por elemento",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m484",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "workflow",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Con correcciones_aprobadas el director devolvió faltan_datos por un cartel final que ya estaba corregido (no faltaba ninguna cifra); hubo que reanudar a mano",
+      "propuesta": "Antes de devolver faltan_datos, comprobar que `faltan` nombre cifras ausentes de base/datos.json; si es otra cosa (texto ya aplicado), seguir a los cierres",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m485",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "Con la voz real M3D5 falló en 4 escenas por dos cifras seguidas (dura fija del guion estimado); hubo que medir los huecos a mano y probar duraciones (una no cabía: 2.9 s de lectura en 3.1 s)",
+      "propuesta": "Que `tiempos` sugiera la `dura` que cabe entre las dos cifras (o que `aplicar --sugerir` lo haga también para cifras y marcas)",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m486",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "investigacion",
+      "archivo": "scripts/historia.py",
+      "problema": "El informe de mortalidad materna 2019 del MSPAS solo se pudo leer en la copia de guatemala.unfpa.org (el MSPAS bloquea con Cloudflare); hubo que crear un encuadre.json en un TRABAJO 3D solo para declarar dominios_propios",
+      "propuesta": "Permitir `dominios_propios` en video3d.json (o un `--dominio` en datos/hechos) sin encuadre; o aceptar agencias de la ONU que alojan documentos oficiales como copia de oficial",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m487",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "guion",
+      "archivo": "scripts/video3d.py",
+      "problema": "Tras la voz, `guion --check` reescribe maqueta.json con tiempos estimados y `entregar` falla («se montó con tiempos estimados») aunque solo se haya cambiado el caption; hubo que correr `tiempos` otra vez.",
+      "propuesta": "Si existe tiempos.json con voz real, `guion --check` valida sin reescribir maqueta.json (o vuelve a aplicar los tiempos reales); y un `aplicar --elemento caption` para tocar el texto de publicación sin pasar por el guion.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m488",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "caption",
+      "archivo": "scripts/video3d.py",
+      "problema": "El caption dijo «La cobertura eléctrica del país es de 90.55 %» en presente con una cifra de 2023 (la voz sí decía «era»); se corrigió a mano antes de entregar.",
+      "propuesta": "Que el gate del caption exija el año (o un verbo en pasado) junto a cada cifra cuyo periodo no es el actual, como 3C12 en la pantalla.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m489",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "vocabulario",
+      "archivo": "video/maqueta/piezas/hidroelectrica.js",
+      "problema": "`turbinar` avisa que la pieza hidroelectrica no publica `subestacion` ni `salida-linea` (el camino del agua los salta) y la pieza no lee ctx.fase: sus rodetes quedan quietos y solo giran los aros que dibuja el evento.",
+      "propuesta": "Publicar `subestacion` y `salida-linea` cuando `subestacion: true` y leer ctx.fase(id, 'unidad-N') para girar los rodetes propios (aviso NÚCLEO del constructor).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m490",
+      "fecha": "2026-11-25",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "ritmo",
+      "archivo": "sesiones/video3d-chixoy-hasta-tu-casa/guion.json",
+      "problema": "C3D7: unos 6 s sin nada nuevo en el 3D al final del pago (escena 12); la mejora del crítico (apagar las luces de Alta Verapaz con el embalse encendido) no se aplicó.",
+      "propuesta": "Que el Workflow aplique las mejoras C3D7 probadas antes de devolver los cierres, o un evento `apagar` sobre las luces de un departamento en el catálogo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m491",
+      "fecha": "2026-11-27",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "crítico",
+      "archivo": "referencias/roles/video-critico/3d.md",
+      "problema": "El crítico 3D aprobó una comadrona y un conteo de muertes maternas dibujados con `persona` (figura masculina); lo vio el usuario después de entregar y hubo que rehacer el render",
+      "propuesta": "Una regla 3C: si la voz habla de mujeres (madres, comadronas, muertes maternas), las figuras que las representan usan el objeto `mujer`; y un aviso en `guion --check` cuando una pieza con gente aparece en una escena cuya voz nombra mujeres",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m492",
+      "fecha": "2026-11-27",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-embarazada-al-hospital",
+      "area": "render",
+      "archivo": "scripts/video3d.py",
+      "problema": "La placa 9:16 (3,121 cuadros) falló con CAPTURE_PROTOCOL_TIMEOUT a 48 % con el protocolTimeout de 300 s; repetir con PRODUCER_PUPPETEER_PROTOCOL_TIMEOUT_MS=1200000 la sacó",
+      "propuesta": "Que `render` fije un protocolTimeout mayor por defecto para videos de más de 90 s, o reintente una vez con el doble ante CAPTURE_PROTOCOL_TIMEOUT",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m493",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "area": "investigacion",
+      "archivo": "scripts/historia.py",
+      "problema": "El geo-investigador guardó Nominatim y Overpass como evidencia y el verificador tuvo que bajarlos a no_confirmado (leer da 404 con esas URL y la puerta no los admite como fuente).",
+      "propuesta": "Que `hechos --check` avise en el investigador que OSM/Nominatim/Overpass solo sirven como `lugares` aproximados, nunca como fuente; y que el brief de geo en flujo-video3d.md lo diga.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m494",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "area": "voz",
+      "archivo": "referencias/fragmentos/voz-mcp.md",
+      "problema": "El estado de get_flow_run_status (5 voces + 5 Scribe) llegó en el chat, no a archivo: hubo que usar el respaldo nodos.json copiando 10 URL a mano.",
+      "propuesta": "Pedir el estado en dos llamadas (voces y Scribe por separado) o que `descargar` acepte la lista de session_ids y baje el estado él mismo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m495",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "area": "caption",
+      "archivo": "scripts/video3d.py",
+      "problema": "Los captions generalizan una cifra acotada: TikTok y Facebook dicen «cerros de hasta 70 m, a 75 grados» cuando la voz dice «en un tramo, a 75 grados»; y el de Facebook termina con el cierre c1 («el corte cede») aunque el usuario eligió c5.",
+      "propuesta": "Que revisar_caption coteje el alcance de cada cifra con su `nota` (como 3C12) y que el caption se regenere desde el cierre elegido tras elegir_cierre.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m496",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "area": "cierre",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Tras elegir_cierre y las mejoras aprobadas, la sesión tuvo que lanzar a mano al director y al constructor (no hay reanudación del Workflow para aplicar cierre + mejoras sin probar).",
+      "propuesta": "Un `args.cierre` + `args.mejoras_aprobadas` que aplique el cierre, mande los briefs al constructor una vez y corra storyboard.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m497",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "area": "nucleo",
+      "archivo": "design/sets3d/estilos.json",
+      "problema": "El estilo plano no trae ningún tono de tierra (todos los tierra_* son el fondo): el constructor tuvo que mezclar un ocre en deslave.js; además taludcorte no publica su estado (meseta, zw) y saturar duplica esa cuenta.",
+      "propuesta": "Variable `tierra` en plano; MAQ.TALUDCORTE expone meseta y zw (o ctx.estadoPieza(id)).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m498",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "area": "retoque_visual antes de la voz",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Aplicar las mejoras del crítico antes de grabar obliga a usar desde: retoque_visual, que exige `tiempos` con la voz real. Sin audio/palabras_N.json falla tras 2 reparaciones, aunque guion --check ya estaba en 0 y los cambios quedaron aplicados.",
+      "propuesta": "Sin audio/ en el TRABAJO, el retoque se cierra con guion --check y storyboard (sin tiempos), o se suma un modo desde: 'mejoras' para la etapa previa a la voz.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m499",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "area": "retoque: briefs al constructor",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "La mejora del techo de lámina (cambio de una pieza, no del guion) no llegó al constructor en el retoque. Hubo que lanzar un maqueta-constructor a mano.",
+      "propuesta": "En el retoque, una mejora que nombra una pieza o un lugar publicado por una pieza pasa al constructor como brief, como ya ocurre en la fase de guion.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m500",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "area": "ficha barrancopuente",
+      "archivo": "video/maqueta/piezas/barrancopuente.json",
+      "problema": "La ficha recomienda azimut rumbo+100 para ver de cerca techo-bajo-viga; con esa cámara el tablero tapa la casa (lo midió el constructor). Las que funcionan son azimut 120–150 a 32–45 m.",
+      "propuesta": "Corregir la cámara sugerida de la ficha a azimut 120–150 y 32–45 m.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m501",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "area": "NÚCLEO: acento por elemento de una pieza",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "resaltar con `elemento` solo sirve para edificios y calles. Para pintar la casa bajo la viga hubo que resaltar la pieza entera, y eso aviva todo lo demás.",
+      "propuesta": "Un canal ctx.cuadro.elementos[pieza] con el lugar pedido, que la pieza lea.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m502",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "area": "NÚCLEO: contrato de casas y tipo de móvil",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "agrietar adivina las casas buscando vértices en celdas de 1.5 m, y la pieza lee ctx.M.piezas para saber qué vehículos pesados cruzan.",
+      "propuesta": "Que cada pieza publique ctx.casas[pieza_id] = [{x, y, la, lb, rumbo, alto, grupo}] y que ctx.moviles devuelva el tipo de cada móvil.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m503",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "area": "set de la capital",
+      "archivo": "scripts/build_set3d.py",
+      "problema": "El set capital termina en lon -90.49 y deja fuera el puente Belice (zona 6, -90.485). El lugar real tuvo que ir como esquema.",
+      "propuesta": "Ampliar la caja hacia el este (zonas 6, 17 y 18) o sumar un set de barrancos del norte de la ciudad, para poder dibujar el lugar real.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m504",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "verdad",
+      "archivo": "scripts/video3d.py · referencias/roles/video-critico/3d.md",
+      "problema": "El guion pasó guion --check y la crítica 3D con hechos sin verificar en la voz: «se tragó una casa» (2010), «la causa sigue en disputa… otros, a la erosión» (la erosión era del estudio de 2007). El gate solo coteja cifras (V2), no las cláusulas de hechos, y 3C12 tampoco.",
+      "propuesta": "guion --check: cada frase con verbo de hecho debe apuntar a un hecho verificado (hechos_voz) o fallar; vetar «sigue en disputa / no se sabe» (regla 2026-11-21) también en video3d; que el crítico en modo 3D coteje hechos, no solo cifras.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m505",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "orquestación",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Con la crítica en «pasa» no hay forma de pedir correcciones de texto que la sesión o el usuario ven después (correcciones_aprobadas solo corre si el veredicto es corregir); hubo que lanzar al director suelto.",
+      "propuesta": "args.correcciones_texto: el director las aplica en una pasada (con guion --check y storyboard) aunque la crítica haya pasado, antes de los cierres.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m506",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "cierres",
+      "archivo": "referencias/roles/video3d-director.md",
+      "problema": "Uno de los 5 cierres (c3) declaraba lo no verificado: «lo que abrió el cráter… sigue en disputa».",
+      "propuesta": "El modo cierres prueba cada cierre contra el veto de lo no verificado (H37 de historia.py) además de guion --check.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m507",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "investigación",
+      "archivo": "scripts/video3d.py preparar",
+      "problema": "En un TRABAJO 3D el informe anual de EEGSA (fuente primaria de su propia red) salía «NO CUENTA» en historia.py leer: hubo que crear un encuadre.json mínimo con dominios_propios.",
+      "propuesta": "preparar --dominios-propios eegsa.com (o datos.json → dominios_propios) que historia.py lea en un TRABAJO 3D.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m508",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "tiempos",
+      "archivo": "scripts/video3d.py guion --check",
+      "problema": "M3D5 (titular del gancho 4.2 s < 4.7 s de lectura) solo falló con la voz real y detuvo producir.",
+      "propuesta": "Con tiempos estimados, guion --check avisa cuando el titular queda a < 15 % de su tiempo de lectura y sugiere hasta: N.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m509",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "gates",
+      "archivo": "scripts/video3d.py (V2 en rótulos)",
+      "problema": "El rótulo «muertos en 2007, zona 6» se rechazó porque el «6» de «zona 6» cuenta como cifra sin respaldo.",
+      "propuesta": "Exentar «zona N» (y avenida/calle N) del cotejo de cifras.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m510",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "núcleo 3D",
+      "archivo": "video/maqueta/piezas/callecorte.js · scripts/maqueta_modulo.py",
+      "problema": "Avisos NÚCLEO de los constructores: callecorte no tiene fases por capa (abrircapa y fugar copian su geometría; aviso «corte cerrado» en tiempos), la ficha no puede declarar cámara de prueba, el fixture de esquema trae una autopista encima, no hay ctx.foco ni tinte por instancia en ctx.flota.",
+      "propuesta": "Fases abrir_agua/abrir_colector y R_AGUA/Z_SUBE publicados en MAQ.CALLECORTE; campo camara_prueba en la ficha; fixture esquema_liso; ctx.foco(pos, dir, cono, alcance).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m511",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "orquestación",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "catalogo --registrar falla entero si una entrada de otro constructor en paralelo está a medio escribir (casaconfinada.py sin su módulo): aisladorbase pasó su check y no quedó registrado; se registró a mano tras la corrida.",
+      "propuesta": "Que catalogo --registrar escriba las entradas sanas y avise de las rotas, en vez de abortar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m512",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "check sale en ok aunque el módulo lance una excepción en la página (un ReferenceError dejó amplificar sin dibujar y pasó la vuelta 1 con la hoja vacía).",
+      "propuesta": "Recoger pageerror/console.error del navegador y marcarlos como FALLA.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m513",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "La maqueta mínima del check usa siempre azimut 0 y elevación 40; piezas de corte o de frente (edificiosperiodo, aisladorbase) salen ilegibles en la hoja y el constructor tuvo que pasar --maqueta a mano.",
+      "propuesta": "Permitir camara_ejemplo en la ficha y que check la use.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m514",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "guion",
+      "archivo": "scripts/video3d.py",
+      "problema": "aplicar no puede AGREGAR un elemento (marcas:0 en una escena sin marcas → «no tiene marcas:0»); para sumar el rótulo de los aisladores hubo que lanzar al director.",
+      "propuesta": "aplicar --agregar CLASE con --set, con el mismo rastro en guion.ajustes y el mismo deshacer si guion --check falla.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m515",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "piezas",
+      "archivo": "video/maqueta/piezas/edificiosperiodo.js",
+      "problema": "La fase vaiven mueve los tres edificios a la vez y el ritmo no lo puede cambiar un evento; oscilar copió constantes (TS, HZ, A) de la pieza.",
+      "propuesta": "Fases por edificio (vaiven-bajo/medio/alto, resuena-<edificio>) y publicar MAQ.EDIFICIOSPERIODO con sus constantes.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m516",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "piezas",
+      "archivo": "video/maqueta/piezas/casaconfinada.js",
+      "problema": "Crea su flota sin {pieza: id} (ctx.ocultar no retira a los albañiles mientras tiembla) y publica un solo lugar 'adobe', así que las casas de adobe vecinas no se pueden agrietar.",
+      "propuesta": "Pasar {pieza: p.id} a ctx.flota y publicar adobe-N por casa.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m517",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "piezas",
+      "archivo": "video/maqueta/piezas/estructuraobra.js",
+      "problema": "Hornea sus estructuras en mallas compartidas y no lee fases: cargar escribe 'inclinar' pero el edificio no se inclina (se inclina un contorno fantasma del evento).",
+      "propuesta": "Separar marcos y muros en grupos propios con cizalla por z al leer la fase 'inclinar', y publicar MAQ.OBRA.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m518",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-edificios-que-aguantan",
+      "area": "investigación",
+      "archivo": "referencias/flujo-video3d.md",
+      "problema": "El gate de fuentes rechaza agies.org (la asociación autora de las NSE) sin un encuadre.json; en un TRABAJO 3D no hay encuadre y hubo que crearlo a mano con dominios_propios.",
+      "propuesta": "Documentar en «El brief de la investigación» que el verificador puede pedir dominios_propios y que la sesión crea encuadre.json solo con esa clave, o una opción video3d.py preparar --dominio-propio.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m519",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "dirección",
+      "archivo": "referencias/roles/video3d-director.md",
+      "problema": "El director llevó la cámara a un lugar sin suelo (borde del mundo) en la última frase de la escena 9 y el crítico no lo vio; lo detectó el usuario en el video entregado.",
+      "propuesta": "M3D nuevo: ningún cuadro con borde del mundo o vacío visible (fracción de cielo/fondo bajo el horizonte) y que 3C revise el último cuadro de cada tramo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m520",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "verdad",
+      "archivo": "referencias/roles/video3d-director.md",
+      "problema": "En «se tragó a 3 personas» el director movió a dos vecinos hacia el borde del hueco y un carro frenaba en el borde roto: se leía como víctimas o como un carro a punto de caer.",
+      "propuesta": "Regla del director: con una frase de víctimas, ningún actor se acerca al peligro; los movimientos van lejos del hueco.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m521",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "núcleo 3D",
+      "archivo": "video/maqueta/eventos/mover.js",
+      "problema": "mover solo acepta un lugar destino (el punto más cercano del camino): no se puede pedir «2 m antes del borde» y hubo que buscar otro lugar con aplicar.",
+      "propuesta": "Parámetro antes_m (o s: '40%') en mover para frenar antes del lugar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m522",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-debajo-de-la-calle",
+      "area": "núcleo 3D",
+      "archivo": "video/maqueta/piezas/socavon.js",
+      "problema": "Avisos NÚCLEO del retoque: la boca del socavón usa un tapón de profundidad propio porque el núcleo no recorta el suelo del mundo; contornear copia perfil y rad de socavon.js porque MAQ.SOCAVON no los publica.",
+      "propuesta": "Recorte del suelo de esquema/ciudad desde el núcleo (zona hueco); exportar perfil y rad en MAQ.SOCAVON o ctx.borde(pieza, t); resaltar modo contorno.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m523",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "verificación",
+      "archivo": "scripts/historia.py (clases de fuente de `leer`)",
+      "problema": "El reporte GAIN del USDA (apps.fas.usda.gov) y el sitio de Asazgua (guatecana.com) no cuentan como fuente: 29 cifras del eje cifras (40 % de consumo interno, 52 mil empleos, 992.4 MW, hectáreas) quedaron no_confirmado aunque el USDA es oficial.",
+      "propuesta": "Sumar apps.fas.usda.gov a la clase oficial (y decidir si el sitio gremial cuenta como una_fuente); así esas cifras pasan a una_fuente sin más cambios.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m524",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "gates",
+      "archivo": "scripts/video3d.py (C3D4, bloque m339)",
+      "problema": "C3D4 avisa por la atribución hablada «según Asazgua» del +11 %, aunque la verificación lo dejó en disputa (otra fuente da ≈ 7 %); una cifra en_disputa en base/datos.json se queda fuera, así que no hay forma de declararlo.",
+      "propuesta": "Que una cifra del guion pueda llevar \"disputa\": true (exige la segunda fuente en verificacion_*.json) y apague C3D4 en esa escena.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m525",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "maqueta",
+      "archivo": "video/maqueta/piezas/ingeniocorte.js",
+      "problema": "La pieza no lee las fases por tramo ni «lamparas» que le manda el evento procesaringenio: rodillos, cuchillas, canastas y humo se mueven siempre (contra A1, quieta entre pasos), y un `cerrar` no baja la carcasa si la pieza se abrió por parámetro.",
+      "propuesta": "Que ingeniocorte lea ctx.fase(id, <tramo>) y ctx.fase(id, 'lamparas') y tome la fase «abrir» del evento cuando exista.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m526",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "maqueta",
+      "archivo": "video/maqueta/motor.js (núcleo)",
+      "problema": "Las ventanas encendidas se ven tenues de noche: no hay forma de que una parte de una malla compartida emita luz.",
+      "propuesta": "Un malla.emisivo(acc) o un atributo de brillo por vértice en el núcleo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m527",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "catálogo",
+      "archivo": "scripts/maqueta3d.py (catalogo --registrar --ignorar-a-medias)",
+      "problema": "El registro falló porque otra sesión dejó a medias eventos/geotermizar.js con un `usa` a una pieza sin ficha; --ignorar-a-medias no lo salta.",
+      "propuesta": "Que --ignorar-a-medias deje fuera, con un aviso, el módulo cuyo `usa` apunta a un tipo a medio hacer.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m528",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "maqueta",
+      "archivo": "video/maqueta/objetos/camioncana.js",
+      "problema": "Los remolques van rígidos con el cabezal: un tren de 22 m no dobla en una curva.",
+      "propuesta": "Que actor/flujo pasen al pose el rumbo del camino unos metros atrás (est.rumbo_atras(m)) para girar cada remolque.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m529",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-ingenio-por-dentro",
+      "area": "voz",
+      "archivo": "referencias/fragmentos/voz-mcp.md",
+      "problema": "El estado de creative_get_flow_run_status llegó en el chat (no se guardó a archivo) y hubo que armar audio/nodos.json a mano con 10 URL.",
+      "propuesta": "Nada que cambiar en el script; anotar en la guía que con ≤ 5 nodos el respaldo nodos.json es lo más corto.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m530",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "verificación",
+      "archivo": "scripts/verificacion.py",
+      "problema": "En Stan/Panabaj muchos hechos quedaron no_confirmado solo porque el gate no reconoce como fuente books.ed.ac.uk, link.springer.com ni cooperativa.cl (cable de EFE): libros académicos y agencias quedan fuera",
+      "propuesta": "Sumar editoriales académicas (books.ed.ac.uk, link.springer.com) a la lista de fuentes y reconocer un cable de agencia (EFE, AP, AFP) por la firma en el texto, no solo por el dominio",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m531",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "voz",
+      "archivo": "scripts/video3d.py",
+      "problema": "Una retoma por V23 (voz trabada en E3) exige cambiar el texto, pero `aplicar` no puede tocar la narración: hubo que lanzar un agente director a mano para cambiar «volvió a entrar» por «entró de nuevo»",
+      "propuesta": "Un `aplicar --voz N --texto` (o modo `retoma_voz` del Workflow) que cambie la frase de una escena en narración, escena y anclas dice, y corra guion --check",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m532",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "constructor",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Dos constructores en paralelo hicieron dos piezas de la misma ladera (faldalago y faldalodo) y luego una tercera copia (faldacanton)",
+      "propuesta": "Antes de lanzar constructores en paralelo, agrupar los briefs que tocan el mismo objeto en un solo constructor; fundir faldacanton en faldalago",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m533",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "maqueta",
+      "archivo": "video/maqueta/eventos/llover.js",
+      "problema": "`llover` no acepta el área como 'frontera' ni como lista de departamentos y no tiene control para espesar; el evento `alud` solo acepta faldavolcan",
+      "propuesta": "Área por frontera/departamentos y parámetro `espesar` en llover; una interfaz común MAQ.LADERAS para que alud corra sobre cualquier ladera; publicar ctx.rejillaRelieve en el núcleo",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m534",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "maqueta",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "El fixture por defecto de `maqueta_modulo.py check` falla con M3D2 «_ambiente»",
+      "propuesta": "Que el fixture por defecto declare su _ambiente o que M3D2 lo exima",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m535",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "guion",
+      "archivo": "scripts/video3d.py",
+      "problema": "Los mundos llevan parámetros que el catálogo ignora (nota, aviso, sostiene_trazo, solo_blender, nota_hora): 8 avisos por corrida",
+      "propuesta": "Que guion --check los rechace al escribirse (el director los usa como notas) o abrir un campo `notas` libre en el mundo",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m536",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-stan-panabaj",
+      "area": "guion",
+      "archivo": "scripts/video3d.py",
+      "problema": "C3D10 (el bucle gancho→cierre no cierra) siguió como aviso hasta la entrega y M3D18 avisó que faldacanton queda fuera de su distancia de lectura en el camposanto",
+      "propuesta": "Que el crítico 3D vea C3D10 y M3D18 entre sus faltas para que el director los resuelva antes de la voz",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m537",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-geotermica-zunil",
+      "area": "fuentes",
+      "archivo": "scripts/historia.py",
+      "problema": "Los papers técnicos de geotermia (GRC/mygeoenergynow.org, UNU-GTP/orkustofnun.is) y las fichas de IFC y MIGA salían «NO CUENTA»: el verificador descartó todo el mecanismo de Zunil.",
+      "propuesta": "Añadidos a ACADEMICAS (mygeoenergynow.org, orkustofnun.is) y OTROS_OFICIALES (ifc.org, miga.org) con aprobación del usuario (2026-11-29).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m538",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-geotermica-zunil",
+      "area": "estilo",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Las pruebas de estilo se dibujaron antes de que el constructor hiciera la pieza geotermica: el sustituto (acuiferocorte, receta campo) salió como una ciudad de edificios y no servía para comparar.",
+      "propuesta": "Dibujar las pruebas de estilo (elegir_estilo) después del paso Constructor, con las piezas construidas; o rehacer los cuadros de estilos/ con el ejemplo del brief cuando la pieza era PENDIENTE.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m539",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-geotermica-zunil",
+      "area": "pieza",
+      "archivo": "video/maqueta/piezas/geotermica.js",
+      "problema": "Los pulsos (geo, rein, org, elec, yac) y el giro de la turbina corren desde t=0 sin leer ctx.fase (A2); el corte es fijo y el evento tapa la cara con una lámina propia; la pieza no exporta las rutas de pozos y tuberías y geotermizar.js las copia.",
+      "propuesta": "Que la pieza congele cada circuito mientras ctx.fase(id, tipo)=0 con un geotermizar encima, lea ctx.fase(id,'abrir') para descubrir el corte y exporte sus rutas en MAQ.GEOTERMICA.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m540",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-geotermica-zunil",
+      "area": "voz",
+      "archivo": "referencias/fragmentos/voz-mcp.md",
+      "problema": "El estado del MCP llegó en el chat y hubo que copiar ocho URL a mano a audio/nodos.json.",
+      "propuesta": "Que `descargar --estado -` acepte el JSON pegado tal cual desde el chat en un solo paso (ya lo dice la guía; usarlo por defecto en vez de nodos.json).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m541",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-mitch-1998",
+      "area": "render",
+      "archivo": "scripts/maqueta3d.py",
+      "problema": "El render encadenado del 9:16 se colgó en el cuadro 2239 (Runtime.callFunctionOn timed out) y el límite de 4675 s tardó ~5.7 h de reloj en cortarlo: el reloj del límite no cuenta el reposo de la Mac.",
+      "propuesta": "Correr el render bajo `caffeinate -dimsu` en macOS desde maqueta3d.py, y un vigía de progreso: si `framesCompleted` no avanza en 120 s, cortar y reintentar una vez.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m542",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-mitch-1998",
+      "area": "tiempos",
+      "archivo": "scripts/video3d.py",
+      "problema": "Las `claves[].t` de una pieza de mundo (ciclon) van en segundos absolutos del video estimado: con la voz real quedan corridas (el ciclón tocaba tierra 3 s antes que la voz) y una clave del cierre cayó antes de su tramo (M3D2). `aplicar` no toca piezas de mundo, así que hizo falta un retoque_visual del Workflow (28 min, 6 agentes).",
+      "propuesta": "Que una clave de pieza acepte `dice` (como las de cámara) y `tiempos` la ancle a la voz real; mientras, que `aplicar` acepte `--elemento mundos.<mundo>.<pieza>`.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m543",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-mitch-1998",
+      "area": "catalogo",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "`catalogo --registrar` falló por módulos a medio escribir de otra sesión en paralelo (eventos/procesaringenio.js, eventos/geotermizar.js).",
+      "propuesta": "Que registrar valide solo el módulo que registra y avise (no falle) por los demás.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m544",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-mitch-1998",
+      "area": "retoque",
+      "archivo": ".claude/workflows/video3d.js",
+      "problema": "Con `mundos: [caribe, regreso]` el retoque_visual también corrigió rio-hondo (escenas 7 y 8) por la crítica.",
+      "propuesta": "Limitar crítica y correcciones del retoque a los mundos de `args.mundos`; lo demás va a `mejoras` sin aplicar.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m545",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-mitch-1998",
+      "area": "maqueta",
+      "archivo": "video/maqueta/piezas/puentecrecida.js",
+      "problema": "En «arrasó la casa de un vecino» la casa que se va queda al borde del cuadro y las personas no se distinguen en el teléfono.",
+      "propuesta": "Publicar el lugar `casa_arrastrada` para encuadrarla al centro y subir el tamaño mínimo de `vecinos` a escala legible en 9:16.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m546",
+      "fecha": "2026-11-29",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-29-mitch-1998",
+      "area": "fuentes",
+      "archivo": "scripts/fuentes.py",
+      "problema": "eird.org tuvo el informe de Mitch que sostuvo varias cifras y no está en la lista de fuentes.",
+      "propuesta": "Sumar eird.org (UNDRR Américas) a desastres.",
       "estado": "pendiente"
     }
   ]

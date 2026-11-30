@@ -88,7 +88,16 @@ og:image de las fuentes leídas del eje). **≤ 8 búsquedas y ≤ 10 `leer`**, 
 ```
 
 Antes de devolver, `python3 scripts/historia.py hechos <TRABAJO> --check --eje <eje>` hasta 0 fallas (o marca
-`no_confirmado` lo que no se sostiene).
+`no_confirmado` lo que no se sostiene). En /video-3d (o una investigación sin fotos) va con `--sin-fotos`: sin H7 ni
+H12 (m247, m295).
+
+- **Alcance (m152).** Una cifra de % del PIB, población o vehículos lleva `alcance`: `nacional`, `departamental`,
+  `municipal`, `metropolitano` o `sin_dato` (la fuente no dice de qué territorio es). «Cerca del 10 % del PIB» del Plan
+  Maestro de la metrópoli es `metropolitano`, no del país: `guion --check` avisa si el golpe dice «el país» con ella.
+- **Ids.** Un hecho o una cifra nueva toma el id libre que imprime el digesto («Ids libres desde…»); nunca reuses uno de
+  `hallazgos_<eje>.json` o `verificacion_<eje>.json` con otro contenido: `hechos --check` falla (m150).
+- **Números en palabras.** El cotejo lee «dos mil 300», «tres mil quinientos» y los separadores de la época
+  («Q5.294,911.44»); no hace falta `calculo` para eso (m069, m368).
 
 ## Retratos, caras y relaciones (2026-11-06)
 - **Un retrato por persona.** Cada persona del encuadre que tu eje cuenta tiene retrato (H22).

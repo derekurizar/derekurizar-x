@@ -1,0 +1,137 @@
+{
+ "tipo": "estructuraobra",
+ "clase": "pieza",
+ "cuando": "obra con dos estructuras sin fachada: marcos (columnas, vigas, losas) y muros (cajón), cimiento en corte (zapatas, placa), grúa torre y obreros",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en una receta con suelo liso y sin ambiente en 100 m × tamano a la redonda. Publica los lugares marcos, muros (en la azotea de cada una), cimiento-marcos, cimiento-muros (en la cara del corte, bajo cada una), losa-1 … losa-N (el borde de cada losa de la de marcos; de la de muros si no hay marcos), grua y mezcladora, con su lev"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la de muros desde la de marcos (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo; elevación 10–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = bloque de 96 m de largo, 52 m de fondo y 8 m de corte; cada estructura de 14 × 12 m: una maqueta, no a escala). Entera en 9:16: dist_m ≈ 170 × tamano con mira_lev_m ≈ 18 × tamano; de cerca a un cimiento, mira «<id>.cimiento-marcos» a 30–50 m"
+  },
+  "pisos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "pisos de cada estructura (3.2 m por piso; la de muros lleva el último piso dentro de su formaleta). Ilustrativo: no es la altura de ningún edificio real"
+  },
+  "sistemas": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "marcos",
+    "muros"
+   ],
+   "descripcion": "qué estructuras se dibujan: «marcos» (columnas y vigas unidas por losas, abiertas, sobre zapatas aisladas con pedestal y viga de amarre), «muros» (cajón de muros de concreto con vanos y sus losas, sobre una placa corrida) o las dos lado a lado. Tipos genéricos: no dice cuál se usa más ni el de ninguna obra concreta"
+  },
+  "obreros": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "obreros sin rostro, en este orden: 1 en la mezcladora, 2 extiende el concreto en la última losa de los marcos, 3 carga formaleta hacia los muros, 4 corta y arma varilla en la mesa, 5 empuja una carretilla, 6 en el andamio, 7 en la formaleta de los muros, 8 carga sacos a la mezcladora, 9 conversa junto a la caseta, 10 segundo en la losa, 11 junto a una columna, 12 camina junto a la valla. Ilustrativo: no es un conteo; de noche quedan dos de pie junto a la caseta"
+  },
+  "grua": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la grúa torre genérica de celosía entre las dos: gira, baja el bote de concreto junto a la mezcladora y lo sube a la losa de los marcos o a la formaleta de los muros, donde lo vacía (genérica: no dice que sea típica de una obra en Guatemala)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: grano del corte y de la tierra, tono de cada tabla y panel, y la fase de cada ciclo"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "obra",
+  "tipo": "estructuraobra",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "pisos": 6,
+  "sistemas": [
+   "marcos",
+   "muros"
+  ],
+  "obreros": 8,
+  "grua": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el corte del terreno: capa de arriba y suelo firme en bandas con grava, la cara de frente",
+  "la estructura de marcos: columnas, vigas en los dos sentidos y losas piso por piso, abierta, con puntales bajo la última losa y varillas que asoman de las columnas",
+  "la estructura de muros: un cajón de muros de concreto con vanos y un muro interior, sus losas, y el último piso dentro de la formaleta con largueros y puntales inclinados",
+  "el cimiento a la vista en el corte: zapatas aisladas con pedestal, viga de amarre y varillas bajo los marcos; placa corrida con vigas de borde bajo los muros",
+  "grúa torre de celosía con base, pluma, contrapluma con contrapesos, cabina, carro, cable y bote de concreto",
+  "andamio de marcos con diagonales y tablones en la cara de los muros que da a la obra",
+  "mezcladora de tambor que gira, montón de arena, tarima de sacos, carretilla",
+  "mesa de armado con varillas, atado de varillas sobre durmientes y pila de paneles de formaleta",
+  "caseta de obra, valla de lámina con postes y reflectores",
+  "obreros sin rostro que cargan, extienden el concreto, arman varilla y empujan la carretilla"
+ ],
+ "animado": "la grúa gira, baja el bote junto a la mezcladora, lo sube y lo vacía sobre la losa de los marcos o en la formaleta de los muros (ciclo de 28 s, puro de t); el tambor de la mezcladora gira; los obreros cargan formaleta y sacos, empujan la carretilla, extienden el concreto y arman varilla; de noche la obra queda quieta con reflectores, la caseta encendida y la luz roja de la grúa",
+ "gente": true,
+ "poses": [
+  "atender",
+  "rastrillar",
+  "cargar",
+  "empujar",
+  "hablar",
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  60,
+  240
+ ],
+ "caja_m": [
+  96,
+  52,
+  40
+ ]
+}

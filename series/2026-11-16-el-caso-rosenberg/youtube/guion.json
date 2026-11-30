@@ -1,0 +1,77 @@
+{
+ "tipo": "youtube",
+ "id": "youtube-el-caso-rosenberg",
+ "slug": "el-caso-rosenberg",
+ "tema": "el caso Rosenberg",
+ "serie": "series/2026-11-16-el-caso-rosenberg/serie.json",
+ "fecha": "2026-11-20",
+ "duracion_s": 619.3,
+ "titulo": "El caso Rosenberg: el abogado que acusó al presidente de Guatemala de su propio asesinato",
+ "descripcion": "En mayo de 2009, el abogado Rodrigo Rosenberg fue asesinado en la capital y un video grabado días antes acusaba al presidente Álvaro Colom de su muerte. El país casi se parte en dos. Este documental sigue el caso desde la muerte de los Musa hasta la investigación de la CICIG y lo que decidieron los tribunales.",
+ "capitulos": [
+  {
+   "numero": 1,
+   "titulo": "El muerto que acusó al presidente",
+   "parte": 1,
+   "t": 0.0,
+   "dur": 118.9
+  },
+  {
+   "numero": 2,
+   "titulo": "Los Musa y el banco",
+   "parte": 2,
+   "t": 118.9,
+   "dur": 110.1
+  },
+  {
+   "numero": 3,
+   "titulo": "Un gobierno contra las cuerdas",
+   "parte": 3,
+   "t": 229.07,
+   "dur": 115.7
+  },
+  {
+   "numero": 4,
+   "titulo": "La tesis de la CICIG",
+   "parte": 4,
+   "t": 344.8,
+   "dur": 126.0
+  },
+  {
+   "numero": 5,
+   "titulo": "Lo que dijeron los tribunales",
+   "parte": 5,
+   "t": 470.83,
+   "dur": 148.5
+  }
+ ],
+ "paleta": "obsidiana",
+ "musica": [
+  "corrupcion-judicial",
+  "corrupcion-investigacion",
+  "corrupcion-intriga",
+  "corrupcion-poder",
+  "corrupcion-colapso"
+ ],
+ "creditos_voz": 682,
+ "promesa": {
+  "texto": "Pero quién lo mandó matar se escondía en un cheque que llegó a su oficina cuando él ya estaba muerto.",
+  "forma": "secreto",
+  "hechos": [
+   "inv-h11",
+   "vid-h01"
+  ],
+  "foto": "jui-f01",
+  "titular": "Un cheque para un muerto",
+  "pregunta": "¿Quién mandó matar a Rodrigo Rosenberg?",
+  "pago": "P4.e10"
+ },
+ "partes": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "fixture": false
+}

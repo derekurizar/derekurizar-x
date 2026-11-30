@@ -1,0 +1,330 @@
+{
+ "id": "2026-11-18-arbenz-1954-parte-1",
+ "tipo": "historia",
+ "slug": "arbenz-1954-parte-1",
+ "tema": "Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Por qué a la United Fruit le dolió la reforma agraria de Árbenz?",
+ "arco": "caída: el mecanismo de un derrocamiento, del motivo a la renuncia y a los archivos que lo confesaron",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "1952",
+   "titulo": "El Decreto 900",
+   "escena": 4
+  },
+  {
+   "numero": 3,
+   "anio": "1953",
+   "titulo": "El pago en bonos",
+   "escena": 8
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Árbenz firmó un decreto en Guatemala. Una frutera lo peleó hasta la Corte. ¿Cuánto valía la tierra de la frutera, y quién ponía el precio? Jacobo Árbenz asumió la presidencia en 1951, cuatro meses después de ganar las elecciones. Pero el país que recibía era desigual. El censo de 1950 lo midió: el 2 % de los propietarios tenía el 70 % de la tierra. Y la United Fruit Company, la frutera estadounidense, tenía enormes extensiones de tierra."
+  },
+  {
+   "acto": 2,
+   "texto": "Contra ese país desigual, en junio de 1952 Árbenz sancionó el Decreto {900:m}, la Ley de Reforma Agraria de Guatemala. Para entender la ley, un concepto: tierra ociosa, la que no se sembraba, en fincas de más de 223 acres. Esa tierra se repartía entre campesinos, en parcelas de 8 a 33 acres. Por eso la United Fruit, con tanta tierra, supo que la ley la golpearía más que a nadie. Entonces el gobierno fue a Tiquisate, en Escuintla, por la tierra de la frutera. En febrero de 1953 le expropió unos 234,000 acres. A cambio, le ofreció bonos."
+  },
+  {
+   "acto": 3,
+   "texto": "Para pagar la tierra, la ley usaba el precio que la propia frutera había puesto: el valor que declaró al fisco para sus impuestos. El pago iba en bonos a 25 años, con 3 % de interés, no en efectivo. Y con ese valor declarado, el gobierno tasó la tierra de Tiquisate en poco más de US$1 millón. La frutera pidió amparo a la justicia contra la expropiación, y en marzo de 1953 la Corte Suprema se lo negó. Un año después, el gobierno le expropió otros 172,532 acres cerca de Bananera, otra vez con bonos. Pero la United Fruit no aceptaba el millón de Tiquisate: decía que esa tierra valía cerca de US$20 millones. La pelea por el precio ya no se iba a decidir en Guatemala. ¿Cómo llegó la queja de la United Fruit hasta la Casa Blanca?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p1h1",
+   "escena": 7
+  },
+  {
+   "id": "p1h2",
+   "escena": 9
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   5,
+   6
+  ],
+  [
+   8,
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "maiz",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2100,
+ "duracion_s": 139.5,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "Un decreto, una frutera",
+  "linea": "La frutera lo peleó hasta la Corte",
+  "id": "g4",
+  "elegido_por": "usuario",
+  "recomendado": "g4"
+ },
+ "promesa": {
+  "texto": "¿Cuánto valía la tierra de la frutera, y quién ponía el precio?",
+  "pregunta": "¿Cuánto valía la tierra que expropió Árbenz?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 11,
+  "revela": 2
+ },
+ "bisagra": {
+  "texto": "Por eso la United Fruit, con tanta tierra, supo que la ley la golpearía más que a nadie.",
+  "forma": "presagio",
+  "en": 6,
+  "pago": 7
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Árbenz firmó un decreto en Guatemala. Una frutera lo peleó hasta la Corte.",
+   "voz": "Árbenz firmó un decreto en Guatemala. Una frutera lo peleó hasta la Corte.",
+   "dur": 5.727,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "¿Cuánto valía la tierra de la frutera, y quién ponía el precio? Jacobo Árbenz asumió la presidencia en 1951, cuatro meses después de ganar las elecciones.",
+   "voz": "¿Cuánto valía la tierra de la frutera, y quién ponía el precio? Jacobo Árbenz asumió la presidencia en mil novecientos cincuenta y uno, cuatro meses después de ganar las elecciones.",
+   "dur": 11.807,
+   "hechos": [
+    "tie-h21",
+    "tie-h20"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "explica",
+   "pantalla": "Pero el país que recibía era desigual. El censo de 1950 lo midió: el 2 % de los propietarios tenía el 70 % de la tierra. Y la United Fruit Company, la frutera estadounidense, tenía enormes extensiones de tierra.",
+   "voz": "Pero el país que recibía era desigual. El censo de mil novecientos cincuenta lo midió: el dos por ciento de los propietarios tenía el setenta por ciento de la tierra. Y la United Fruit Company, la frutera estadounidense, tenía enormes extensiones de tierra.",
+   "dur": 17.322,
+   "hechos": [
+    "leg-h01",
+    "was-h04"
+   ],
+   "fotos": [],
+   "animacion": "parcelas-concentradas",
+   "mecanismo": "proporcion"
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Contra ese país desigual, en junio de 1952 Árbenz sancionó el Decreto 900, la Ley de Reforma Agraria de Guatemala.",
+   "voz": "Contra ese país desigual, en junio de mil novecientos cincuenta y dos Árbenz sancionó el Decreto novecientos, la Ley de Reforma Agraria de Guatemala.",
+   "dur": 10.204,
+   "hechos": [
+    "leg-h03",
+    "tie-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "definicion",
+   "pantalla": "Para entender la ley, un concepto: tierra ociosa, la que no se sembraba, en fincas de más de 223 acres.",
+   "voz": "Para entender la ley, un concepto: tierra ociosa, la que no se sembraba, en fincas de más de doscientos veintitrés acres.",
+   "dur": 8.434,
+   "hechos": [
+    "was-h01"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Esa tierra se repartía entre campesinos, en parcelas de 8 a 33 acres. Por eso la United Fruit, con tanta tierra, supo que la ley la golpearía más que a nadie.",
+   "voz": "Esa tierra se repartía entre campesinos, en parcelas de ocho a treinta y tres acres. Por eso la United Fruit, con tanta tierra, supo que la ley la golpearía más que a nadie.",
+   "dur": 11.317,
+   "hechos": [
+    "leg-h04",
+    "was-h04"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Nick Cullather · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "deptos",
+   "pantalla": "Entonces el gobierno fue a Tiquisate, en Escuintla, por la tierra de la frutera. En febrero de 1953 le expropió unos 234,000 acres. A cambio, le ofreció bonos.",
+   "voz": "Entonces el gobierno fue a Tiquisate, en Escuintla, por la tierra de la frutera. En febrero de mil novecientos cincuenta y tres le expropió unos doscientos treinta y cuatro mil acres. A cambio, le ofreció bonos.",
+   "dur": 13.963,
+   "hechos": [
+    "tie-h03"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "Para pagar la tierra, la ley usaba el precio que la propia frutera había puesto: el valor que declaró al fisco para sus impuestos.",
+   "voz": "Para pagar la tierra, la ley usaba el precio que la propia frutera había puesto: el valor que declaró al fisco para sus impuestos.",
+   "dur": 7.853,
+   "hechos": [
+    "was-h02"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "El pago iba en bonos a 25 años, con 3 % de interés, no en efectivo. Y con ese valor declarado, el gobierno tasó la tierra de Tiquisate en poco más de US$1 millón.",
+   "voz": "El pago iba en bonos a veinticinco años, con tres por ciento de interés, no en efectivo. Y con ese valor declarado, el gobierno tasó la tierra de Tiquisate en poco más de un millón de dólares.",
+   "dur": 13.216,
+   "hechos": [
+    "tie-h02",
+    "leg-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Nick Cullather · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "La frutera pidió amparo a la justicia contra la expropiación, y en marzo de 1953 la Corte Suprema se lo negó. Un año después, el gobierno le expropió otros 172,532 acres cerca de Bananera, otra vez con bonos.",
+   "voz": "La frutera pidió amparo a la justicia contra la expropiación, y en marzo de mil novecientos cincuenta y tres la Corte Suprema se lo negó. Un año después, el gobierno le expropió otros ciento setenta y dos mil quinientos treinta y dos acres cerca de Bananera, otra vez con bonos.",
+   "dur": 18.177,
+   "hechos": [
+    "tie-h04",
+    "tie-h06"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "Pero la United Fruit no aceptaba el millón de Tiquisate: decía que esa tierra valía cerca de US$20 millones.",
+   "voz": "Pero la United Fruit no aceptaba el millón de Tiquisate: decía que esa tierra valía cerca de veinte millones de dólares.",
+   "dur": 8.629,
+   "hechos": [
+    "leg-h06"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "La pelea por el precio ya no se iba a decidir en Guatemala. ¿Cómo llegó la queja de la United Fruit hasta la Casa Blanca? Sígueme: en la segunda parte te cuento quiénes eran los hermanos Dulles en Washington.",
+   "voz": "La pelea por el precio ya no se iba a decidir en Guatemala. ¿Cómo llegó la queja de la United Fruit hasta la Casa Blanca? Sígueme: en la segunda parte te cuento quiénes eran los hermanos Dulles en Washington.",
+   "dur": 15.566,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Decreto 900, junio de 1952",
+   "Tiquisate y Bananera",
+   "Bonos al valor del fisco"
+  ],
+  "texto": "La pelea por el precio ya no se iba a decidir en Guatemala. ¿Cómo llegó la queja de la United Fruit hasta la Casa Blanca?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Cómo llegó la queja de la United Fruit hasta la Casa Blanca?",
+  "invitacion": "Sígueme: en la segunda parte te cuento quiénes eran los hermanos Dulles en Washington.",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 1 de 6: La tierra de la frutera · Árbenz y la United Fruit\nEl Decreto 900 le quitó tierra ociosa a la United Fruit. ¿Cuánto valía esa tierra y quién ponía el precio?\n#Guatemala #Arbenz #UnitedFruit #historia",
+  "instagram": "Serie · Parte 1 de 6: La tierra de la frutera · Árbenz y la United Fruit\nEl Decreto 900, Tiquisate y Bananera: ¿cuánto valía esa tierra y quién ponía el precio?\n#Guatemala #Arbenz #UnitedFruit #historia",
+  "facebook": "Serie · Parte 1 de 6: La tierra de la frutera · Árbenz y la United Fruit\nEl Decreto 900 y por qué la reforma agraria le dolió a la frutera. Fuentes en el primer comentario.",
+  "shorts": "Árbenz y la tierra de la United Fruit (1/6) #Shorts\nSerie · Parte 1 de 6: La tierra de la frutera. El Decreto 900 de 1952. #Guatemala"
+ }
+}

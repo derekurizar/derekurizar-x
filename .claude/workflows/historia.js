@@ -1,7 +1,7 @@
 export const meta = {
   name: 'historia',
   description: 'Guion de /historia y de cada parte de /serie: editor → investigador ⇢ verificador por eje → consolidar → ganchos → selección → guionista (narración de corrido, luego escenas) → oyente → crítico (≤ 2 pasadas) → animador. 0 créditos.',
-  whenToUse: 'Sin args.gancho se detiene con veredicto elegir_gancho (el usuario elige; la sesión corre `ganchos --elegir` y reanuda con resumeFromRunId y args.gancho o args.gancho_usuario); con el guion aprobado devuelve 5 cierres para el usuario. args.auto deja la recomendación del crítico. Tras `historia.py preparar`. args: {trabajo, tema, angulo, desde: encuadre|ganchos|guion|retoque, notas, hasta: consolidar, serie, permitir_fallback}. Si el crítico no aprueba tras 2 pasadas devuelve veredicto corregir + faltas_pendientes (no falla). La voz, los tiempos, el plano y el render los hace la sesión después. Detalle: .claude/commands/historia.md y serie.md.',
+  whenToUse: 'Sin args.gancho se detiene con veredicto elegir_gancho (el usuario elige; la sesión corre `ganchos --elegir` y reanuda con resumeFromRunId y args.gancho o args.gancho_usuario); con el guion aprobado devuelve 5 cierres para el usuario (también en retoque si el guion aún no tiene cierre elegido). Con desde: encuadre y sin gancho elegido por el usuario corre Ganchos y Selección y se detiene en elegir_gancho. args.auto deja la recomendación del crítico. Tras `historia.py preparar`. args: {trabajo, tema, angulo, desde: encuadre|ganchos|guion|retoque, notas, hasta: consolidar, serie, permitir_fallback}. Si el crítico no aprueba tras 2 pasadas devuelve veredicto corregir + faltas_pendientes (no falla). La voz, los tiempos, el plano y el render los hace la sesión después. Detalle: .claude/commands/historia.md y serie.md.',
   phases: [
     { title: 'Encuadre', detail: 'historia-editor: encuadre.json con la pregunta central, el protagonista, las revelaciones (lo que el video paga y el gancho no dice), fotos_clave (la primera es la imagen del protagonista), el arco, tres actos (planteamiento, nudo, desenlace) con la espina (detonante, punto medio, clímax, resolución), 2–6 hilos (lo que la historia abre), personajes con su presentación, 2–5 periodos que reparten 2–3 ejes de investigación, paleta, no_afirma y lo sensible (justicia); gate historia.py encuadre --check. En desde: encuadre, re-encuadra una cronología ya verificada' },
     { title: 'Investigación', detail: 'un historia-investigador por eje en paralelo: hechos con fecha y cita literal del texto guardado (historia.py leer: HTML, PDF o Wayback), cifras, frases literales y fotos candidatas → hallazgos_<eje>.json' },
@@ -75,6 +75,10 @@ if (RETOQUE && !notas) throw new Error('args.notas: en modo retoque, lo que pidi
 const VUELTAS = VUELTAS_CRITICA - 1
 
 const ELIGE_USUARIO = !(A.auto || !!A.fixture)   // sin args.auto, el usuario elige gancho y cierre
+// Quién eligió el gancho o el cierre del TRABAJO (video.eleccion_gancho / eleccion_cierre: guion.json o ganchos/cierres.json):
+// imprime {id, elegido_por, recomendado} o {} si nadie eligió. Lo corre el agente; el Workflow no lee archivos.
+const ELECCION = (que) => `python3 -c "import sys, json; sys.path.insert(0, 'scripts'); import video; print(json.dumps(video.eleccion_${que}('${trabajo}')))"`
+const ELEGIDO_USUARIO = ['usuario', 'propio']   // con args.auto queda «critico»: sin auto, eso no cuenta como elección del usuario
 
 // <comun> generado por scripts/armar_workflows.py desde scripts/workflow_comun.js: no editar aquí
 // Código común de los workflows hilo.js, dato.js, investigacion.js y video.js (el sandbox de Workflow no importa módulos).
@@ -185,6 +189,7 @@ const S = {
       personajes: { type: 'array', items: { type: 'string' } },                 // los nombres
       periodos: { type: 'array', items: { type: 'string' } }, ejes: { type: 'array', items: { type: 'string', pattern: '^[a-z]{2,6}$' } },
       paleta: { type: 'string' }, justicia: { type: 'boolean' },
+      gancho_elegido_por: { type: ['string', 'null'] },   // solo en re-encuadre (m431)
     },
   },
   hallazgos: {
@@ -227,15 +232,16 @@ const S = {
     },
   },
   guion: {
-    type: 'object', required: ['archivo', 'gate', 'escenas', 'tipos', 'actos', 'rotulos', 'palabras', 'segun', 'hilos_pagados', 'hilos_sin_respuesta', 'estimado_s', 'explica_sin_animacion'],
+    type: 'object', required: ['archivo', 'gate', 'escenas', 'tipos', 'actos', 'rotulos', 'palabras', 'segun', 'hilos_pagados', 'hilos_fuera', 'estimado_s', 'explica_sin_animacion'],
     properties: {
       archivo: { type: 'string', pattern: 'guion\\.json$' }, gate: { type: 'string', enum: ['ok', 'falla'] },
       fallas: { type: 'array', items: { type: 'string' } }, escenas: { type: 'integer' },
       tipos: { type: 'array', items: { type: 'string', enum: TIPOS } }, capitulos: { type: 'integer' }, estimado_s: { type: 'number' },
       actos: { type: 'integer' }, rotulos: { type: 'integer' }, palabras: { type: 'integer' }, segun: { type: 'integer' },
-      hilos_pagados: { type: 'integer' }, hilos_sin_respuesta: { type: 'integer' }, secuencias: { type: 'integer' },
+      hilos_pagados: { type: 'integer' }, hilos_fuera: { type: 'integer' }, secuencias: { type: 'integer' },
       explica_sin_animacion: { type: 'array', items: { type: 'integer' } },
       voces_cambiadas: { type: 'array', items: { type: 'integer' } },
+      cierre_elegido_por: { type: ['string', 'null'] },   // solo en retoque (m384): sin cierre elegido, el retoque termina con los 5
       // un arreglo del crítico que el gate rechaza: se aplica lo más cercano que pasa y se devuelve aquí (no en silencio)
       arreglos_rechazados: { type: 'array', items: { type: 'object', required: ['n', 'falla'], properties: { n: { type: 'integer' }, falla: { type: 'string' } } } },
     },
@@ -247,7 +253,7 @@ const S = {
       fallas: { type: 'array', items: { type: 'string' } }, escenas: { type: 'integer' },
       tipos: { type: 'array', items: { type: 'string', enum: TIPOS } }, capitulos: { type: 'integer' }, estimado_s: { type: 'number' },
       actos: { type: 'integer' }, rotulos: { type: 'integer' }, palabras: { type: 'integer' }, segun: { type: 'integer' },
-      hilos_pagados: { type: 'integer' }, hilos_sin_respuesta: { type: 'integer' }, secuencias: { type: 'integer' },
+      hilos_pagados: { type: 'integer' }, hilos_fuera: { type: 'integer' }, secuencias: { type: 'integer' },
       explica_sin_animacion: { type: 'array', items: { type: 'integer' } },
       voces_cambiadas: { type: 'array', items: { type: 'integer' } },
       aplicadas: { type: 'array', items: { type: 'integer' } },
@@ -299,7 +305,8 @@ const fallasDe = (r, gate) => (r.fallas && r.fallas.length) ? r.fallas : [`el ga
 let ENC = null, ver = [], K = { candidatos: [] }, SEL = { ganador: null, segundo: null, por_que: `${DESDE}: el gancho ya estaba elegido (seleccion.json)`, faltas: [] }
 const directivaEncuadre = REENCUADRE
   ? `RE-ENCUADRE (lee «Re-encuadre» en referencias/roles/historia-editor.md): ${trabajo}/encuadre.json ya existe y la cronología está verificada: lee SOLO python3 scripts/historia.py digesto ${trabajo} --para editor. ` +
-    `Conserva tema, slug, pregunta, protagonista, revelaciones, fotos_clave, arco, ejes, paleta, dominios_propios, sensibles y no_afirma; renombra capitulos → periodos (y ejes[].capitulos → ejes[].periodos) y AÑADE actos, espina, hilos y personajes. Lo que el digesto lista en «Premisas que la verificación tumbó» NO se conserva: quita ese nombre de donde aparezca (H34; python3 scripts/historia.py premisas ${trabajo} --check en 0). `
+    `Conserva tema, slug, pregunta, protagonista, revelaciones, fotos_clave, arco, ejes, paleta, dominios_propios, sensibles y no_afirma; renombra capitulos → periodos (y ejes[].capitulos → ejes[].periodos) y AÑADE actos, espina, hilos y personajes. Lo que el digesto lista en «Premisas que la verificación tumbó» NO se conserva: quita ese nombre de donde aparezca (H34; python3 scripts/historia.py premisas ${trabajo} --check en 0). ` +
+    `Al final corre ${ELECCION('gancho')} y añade a tu retorno gancho_elegido_por = su elegido_por (null si imprime {}): sin gancho elegido el Workflow se detiene a que el usuario elija (m431). `
   : (angulo ? `${ANGULO} El encuadre (pregunta, actos, ejes, revelaciones) sigue ese ángulo; una cifra que el usuario pide para el gancho NO va en revelaciones (H13 vetaría sus dígitos). ` : '') +
     `Escribe ${trabajo}/encuadre.json: pregunta central, protagonista (1–3 nombres con que se nombra a quien protagoniza: la marca, la persona, la empresa; el gancho lo nombra), ` +
     `revelaciones (3–5 frases: lo que el video revela y el gancho NO puede decir —la respuesta a la pregunta, de qué está hecho, quién lo hizo, cómo terminó— con sus números tal cual: el gate veta esos dígitos en el gancho), ` +
@@ -335,8 +342,13 @@ ENC = await conReparacion('Encuadre', (fallos) => agentRol(
 ], 1)
 log(`Encuadre: «${ENC.pregunta}» · arco ${ENC.arco} · actos ${ENC.actos.join(' / ')} · espina ${ENC.espina.detonante} → ${ENC.espina.punto_medio} → ${ENC.espina.climax} → ${ENC.espina.resolucion} · hilos ${ENC.hilos.join(', ')} · ejes ${ENC.ejes.join(', ')} · paleta ${ENC.paleta}${ENC.justicia ? ' · justicia' : ''}`)
 }
-if (!RETOQUE && !DESDE_GUION && !REENCUADRE) {
-if (!DESDE_GANCHOS) {   // una parte de /serie usa la investigación compartida (ya verificada)
+// m431: un re-encuadre de una parte sin gancho elegido por el usuario (ni args.gancho) NO salta los ganchos: corre
+// Ganchos y Selección y se detiene en elegir_gancho (antes el guionista escribía su propio gancho: rompía la regla 11).
+// La investigación no se repite. Al reanudar (resumeFromRunId + args.gancho) sigue de largo como siempre.
+const SIN_GANCHO = REENCUADRE && ELIGE_USUARIO && !!ENC && !ELEGIDO_USUARIO.includes(ENC.gancho_elegido_por)
+if (SIN_GANCHO) avisar(`Re-encuadre sin gancho elegido por el usuario (${ENC.gancho_elegido_por || 'ninguno'}): corren Ganchos y Selección y el usuario elige (m431).`)
+if (!RETOQUE && !DESDE_GUION && (!REENCUADRE || SIN_GANCHO)) {
+if (!DESDE_GANCHOS && !REENCUADRE) {   // una parte de /serie usa la investigación compartida (ya verificada); el re-encuadre, la suya
 
 // ── 2–3. Investigación ⇢ Verificación (pipeline por eje) ─────────────────────
 const verificaciones = await pipeline(ENC.ejes,
@@ -503,14 +515,14 @@ const directivaGuion = RETOQUE
     `(si piden otro gancho: python3 scripts/historia.py ganchos ${trabajo} --usar <id> y relee el hilo entero, H11). Conserva palabra por palabra la voz ` +
     `(texto) de toda escena que no necesite cambiar (y su narracion): cada voz cambiada se vuelve a generar y cuesta créditos (con voz de corrido, la secuencia entera); lo que las notas piden conservar (el cierre, ` +
     `una escena, «ninguna voz») NO se toca ni por una falta del crítico. Si el gate te obliga a cambiar una voz (H11…), el cambio mínimo. Añade al RETORNO ` +
-    `voces_cambiadas: [n de cada escena cuya voz cambió; el cierre es la escena N+1, como en locucion.json]. `
+    `voces_cambiadas: [n de cada escena cuya voz cambió; el cierre es la escena N+1, como en locucion.json] y cierre_elegido_por: al terminar corre ${ELECCION('cierre')} y copia su elegido_por (null si imprime {}). `
   : directivaBase + `PRIMERO python3 scripts/historia.py ganchos ${trabajo} --usar (el gancho ${SEL.ganador || 'elegido en seleccion.json'} pasa a la escena 1 y NO lo cambias). ` +
     `DESPUÉS escribe la NARRACIÓN: guion.narracion = [{acto: 1, texto}, {acto: 2, texto}, {acto: 3, texto}], el texto corrido de cada acto como lo diría una sola voz ` +
     `(${P_MIN}–${P_MAX} palabras en total ≈ ${OBJ_S} s a 145 por minuto; empieza con la voz del gancho tal cual; cada oración sigue de la anterior con un porque, un pero o un entonces; ` +
     `los saltos de tiempo se dicen; cada personaje se presenta la primera vez; cada hilo se paga o se declara sin respuesta; ≤ ${SEGUN_MAX} «según»); mídela con python3 scripts/historia.py narracion ${trabajo} --check hasta 0 fallas. ` +
     `SOLO ENTONCES repártela en escenas SIN cambiar una palabra (H15): acto en cada escena, rotulo {anio, titulo, lugar?} en la primera escena de los actos 2 y 3, ` +
     `secuencias de 2–5 escenas consecutivas del mismo acto (la voz se graba de corrido), escenas foto, cita, tarjeta con grafico, golpe, explica y, cuando el archivo ES la prueba, las escenas con archivos reales (vias, lupa, deptos, pagina, cortina, archivo, bandos: su forma y sus ids están en el digesto; H27–H33; casi nunca más de dos o tres), un giro en el acto 2, ` +
-    `guion.hilos (escena que paga o sin_respuesta), promesa {texto, forma, en, pago, revela} que abre una pregunta de la historia SIN anunciar el video (nada de «al final», «vas a ver», «quédate», «falta saber»: P2) con una forma de referencias/promesas.md que no repita las «Promesas recientes» (P3), ` +
+    `guion.hilos (escena que paga o fuera: el hilo sin pagar queda fuera sin mencionarlo; la voz nunca declara lo que no se verificó, H37), promesa {texto, forma, en, pago, revela} que abre una pregunta de la historia SIN anunciar el video (nada de «al final», «vas a ver», «quédate», «falta saber»: P2) con una forma de referencias/promesas.md que no repita las «Promesas recientes» (P3), ` +
     `bisagra {texto, forma (otra), en, pago}: el segundo enganche justo antes del giro, dentro de la narración de corrido (P4), cierre legado (o consecuencia si termina mal) y captions; apunta a 150 s (135–165). `
 const voces = new Set()
 const sumaVoces = (r) => { if (r) (r.voces_cambiadas || []).forEach((n) => voces.add(n)); return r }
@@ -528,7 +540,10 @@ const validarGuion = (r) => {
   ]
 }
 let G = sumaVoces(await conReparacion('Guion', (fallos) => agentRol(directivaGuion + (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
-  { agentType: 'historia-guionista', schema: S.guion, phase: 'Guion', label: 'guionista' }), validarGuion, 2))
+  { agentType: 'historia-guionista', schema: S.guion, phase: 'Guion', label: 'guionista' }),
+  (r) => [...validarGuion(r), ...(RETOQUE && r.cierre_elegido_por === undefined ? [`falta cierre_elegido_por en el retorno: corre ${ELECCION('cierre')} y copia su elegido_por (null si imprime {})`] : [])], 2))
+const CIERRE_RETOQUE = RETOQUE ? (G.cierre_elegido_por || null) : null   // m384
+if (RETOQUE && !ELEGIDO_USUARIO.includes(CIERRE_RETOQUE)) avisar(`Retoque sin cierre elegido por el usuario (${CIERRE_RETOQUE || 'ninguno'}): termina con los ${CIERRES_N} cierres.`)
 log(`Guion: ${G.escenas} escenas · ${G.actos} actos · ${G.rotulos} rótulos · ${G.palabras} palabras · ${G.segun} «según» · ${G.secuencias || 0} secuencias · ${G.estimado_s} s estimados${RETOQUE ? ` · voces cambiadas ${[...voces].join(', ') || 'ninguna'}` : ''}`)
 
 // ── 6b. Oyente ingenuo: solo oye la voz y lee la pantalla; lo que no entiende va al crítico ─────────────────────────
@@ -575,7 +590,12 @@ const validarCritica = (r, O, cambiadas = null, previas = []) => {
   for (const s of (O ? O.saltos : [])) if (toca(s.a) && !atendida(s.a)) f.push(`el salto ${s.de}→${s.a} del oyente no tiene falta en la escena ${s.a} ni entrada en oyente_descartadas`)
   // cada pregunta sin responder del oyente: una falta H-C3 (escena null) que la cite, o una descartada con la pregunta literal
   const plano = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
-  const cita = (texto, q) => { const p = plano(q); return p.length >= 8 && plano(texto).includes(p.slice(0, Math.min(p.length, 24))) }
+  // m419: el crítico a veces cambia el arranque («¿cuál fue…» → «¿quién fue…»): vale también la coincidencia en los
+  // últimos 24 caracteres, o que una de las dos esté contenida en la otra
+  const cita = (texto, q) => {
+    const p = plano(q), t = plano(texto), n = Math.min(p.length, 24)
+    return p.length >= 8 && (t.includes(p.slice(0, n)) || t.includes(p.slice(-n)) || (t.length >= 8 && p.includes(t)))
+  }
   for (const q of (O && !acotada ? O.pregunta_sin_responder : [])) {
     const ok = r.faltas.some((x) => x.escena === null && x.regla === 'H-C3' && cita(x.problema, q)) ||
       (r.oyente_descartadas || []).some((d) => d.escena === null && d.pregunta && (plano(d.pregunta) === plano(q) || cita(d.pregunta, q) || cita(q, d.pregunta)))
@@ -710,7 +730,10 @@ phase('Cierres')
 let CIERRES = null
 const CIERRE_FORMA = PARTE && PARTE.de && PARTE.parte < PARTE.de ? 'puente' : null   // la forma que el gate obliga (scripts/video.py forma_obligatoria)
 const CIERRES_MIN = 3   // con menos opciones elegibles se avisa (video.CIERRES_ELEGIBLES_MIN)
-if (critica.veredicto === 'pasa' && !RETOQUE && ELIGE_USUARIO) {
+// m384: un retoque cuyo guion aún no tiene cierre elegido por el usuario (P5 de una serie) también termina con los 5
+// (antes hubo que lanzar un guionista aparte); si ya lo eligió, el retoque no lo vuelve a preguntar.
+const CIERRE_PENDIENTE = !RETOQUE || !ELEGIDO_USUARIO.includes(CIERRE_RETOQUE)
+if (critica.veredicto === 'pasa' && CIERRE_PENDIENTE && ELIGE_USUARIO) {
   let vueltaCierres = 0
   const eleg = (r) => (r.candidatos || []).filter((c) => (r.elegibles || []).includes(c.id) && (!CIERRE_FORMA || c.forma === CIERRE_FORMA))
   const fuera = (r) => (r.candidatos || []).filter((c) => !eleg(r).includes(c))
@@ -775,7 +798,7 @@ return {
   verificacion: ver.map((v) => ({ eje: v.eje, confirmados: v.confirmados, una_fuente: v.una_fuente || 0, en_disputa: v.en_disputa, descartados: v.descartados, fotos: v.fotos, protagonista: v.protagonista || 0, casos: v.casos || 0 })),
   gancho: { ganador: SEL.ganador, segundo: SEL.segundo, recomendado: SEL.recomendado || SEL.ganador, por_que: SEL.por_que },
   cierres: CIERRES ? CIERRES.candidatos : null,
-  guion: { escenas: G.escenas, actos: G.actos, rotulos: G.rotulos, palabras: G.palabras, segun: G.segun, secuencias: G.secuencias || 0, hilos_pagados: G.hilos_pagados, hilos_sin_respuesta: G.hilos_sin_respuesta, estimado_s: G.estimado_s, explica_sin_animacion: (G.explica_sin_animacion || []).filter((n) => !animaciones.some((x) => x.escena === n)) },
+  guion: { escenas: G.escenas, actos: G.actos, rotulos: G.rotulos, palabras: G.palabras, segun: G.segun, secuencias: G.secuencias || 0, hilos_pagados: G.hilos_pagados, hilos_fuera: G.hilos_fuera, estimado_s: G.estimado_s, explica_sin_animacion: (G.explica_sin_animacion || []).filter((n) => !animaciones.some((x) => x.escena === n)) },
   desde: DESDE, retoque: RETOQUE, voces_cambiadas: [...voces].sort((a, b) => a - b),
   oyente: O ? { de_que: O.de_que, promesa: O.promesa, confusiones: O.confusiones.length, saltos: O.saltos.length, repeticiones: O.repeticiones, pregunta_sin_responder: O.pregunta_sin_responder } : null,
   animaciones, avisos: AVISOS_WF,

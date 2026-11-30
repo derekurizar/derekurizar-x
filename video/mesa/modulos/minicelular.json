@@ -1,0 +1,45 @@
+{
+ "id": "minicelular",
+ "clase": "miniatura",
+ "descripcion": "Un celular genérico low poly (ilustración, sin marca) cae boca arriba sobre la mesa y rebota; con la voz su pantalla se enciende en el acento y sale un aviso con el texto corto de «pantalla».",
+ "cuando": "La voz nombra un teléfono o lo que entró en él (una llamada, un mensaje, un número, la hora de un aviso): el objeto que empieza la historia o la prueba de un caso.",
+ "parametros": {
+  "pantalla": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "lo que dice la pantalla, corto (≤ 22 caracteres): «Llamada entrante», «23:58», un número"
+  },
+  "enciende_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "las palabras de la voz con que la pantalla se enciende (si no, 1.8 s después de caer)"
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "qué es, arriba a la izquierda: «El celular del alcalde» (≤ 28 caracteres)"
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "pantalla": "Llamada entrante",
+   "rotulo": "El teléfono del despacho"
+  }
+ },
+ "tamano": [
+  760,
+  640
+ ],
+ "fondo": "ninguno",
+ "sonido": "disco",
+ "sonidos": [
+  {
+   "id": "lampara",
+   "en": "enciende",
+   "si_no": 1.8
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

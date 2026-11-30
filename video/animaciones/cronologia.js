@@ -17,7 +17,8 @@ ANIM.registrar('cronologia', {
     mecanismo: 'cronologia',
     temas: ['historia', 'cronología', 'línea de tiempo', 'caso', 'fechas', 'etapas'],
     pasos: [2, 6],
-    ejemplo: { titulo: '¿Cómo pasó?', pasos: ['1952 · Abre el horno', '1976 · El terremoto', '1990 · 25 sucursales', '2010 · Cierra la última'] },
+    // «Década» en la fecha sale en mayúsculas («DÉCADA»): la prueba ve que la tilde cabe en la fila (m162)
+    ejemplo: { titulo: '¿Cómo pasó?', pasos: ['1952 · Abre el horno', '1976 · El terremoto', 'Década · 25 sucursales', '2010 · Cierra la última'] },
   },
   pintar(lienzo, P, ctx) {
     const { V } = ctx, n = P.pasos.length;
@@ -52,11 +53,14 @@ ANIM.registrar('cronologia', {
     this.filas = P.pasos.map((txt, i) => {
       const m = String(txt).match(/^\s*([^·:]{1,14}?)\s*[·:]\s*(.+)$/);
       const el = document.createElement('div');
+      // m162: la fila corta lo que se pasa de ancho, pero deja aire arriba y abajo para la tilde de una mayúscula
+      // («AERÓMETRO» perdía 4 px de la Ó con line-height 1 y overflow:hidden; tráfico P6, 2026-11-13)
       el.style.cssText = `position:absolute;left:${x + 52}px;right:0;top:${this.ys[i]}px;transform-origin:0 50%;` +
-        'display:flex;align-items:baseline;gap:22px;white-space:nowrap;overflow:hidden';
+        `display:flex;align-items:baseline;gap:22px;white-space:nowrap;overflow:hidden;padding:${Math.round(fsF * 0.12)}px 0`;
+      el.setAttribute('data-paso', i);   // A2 (m103): la fila entera es el paso
       const fecha = document.createElement('span');
       // el shorthand font resetea font-stretch: el ancho condensado va después
-      fecha.style.cssText = `font:900 ${fsF}px/1 Archivo,sans-serif;font-stretch:62.5%;text-transform:uppercase;` +
+      fecha.style.cssText = `font:900 ${fsF}px/1.15 Archivo,sans-serif;font-stretch:62.5%;text-transform:uppercase;` +
         'letter-spacing:-.01em;color:var(--ink)';
       fecha.textContent = m ? m[1] : '';
       const texto = document.createElement('span');

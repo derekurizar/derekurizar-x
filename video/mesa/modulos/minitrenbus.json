@@ -1,0 +1,72 @@
+{
+ "id": "minitrenbus",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: carretera y vía de tren paralelas bajan a una franja de mar con pasajeros esperando entre las dos; el bus y el tren ruedan a la par con la voz y los pasajeros pasan al acento.",
+ "cuando": "La voz pone a dos transportes a competir por la misma gente o la misma ruta (el bus contra el tren, la carretera contra la vía); ilustración genérica, sin marcas ni la ruta real.",
+ "parametros": {
+  "bus": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El rótulo del bus, ≤ 14 caracteres (por defecto «El bus»)."
+  },
+  "tren": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El rótulo del tren, ≤ 14 caracteres (por defecto «El tren»)."
+  },
+  "texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Lo que se disputan, arriba a la izquierda (≤ 28 caracteres; p. ej. «Los mismos pasajeros»); entra cuando los pasajeros se encienden."
+  },
+  "destino": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Un rótulo pequeño junto al mar (≤ 12 caracteres; p. ej. «Al mar»)."
+  },
+  "bus_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que el bus cae en su carril y arranca (si no viene, a los 1.2 s)."
+  },
+  "tren_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que el tren cae en la vía y arranca (si no viene, 0.8 s después del bus)."
+  },
+  "pasajeros_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que los pasajeros pasan al acento y entra el texto (si no viene, cuando los dos se detienen)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "bus": "El bus",
+   "tren": "El tren",
+   "texto": "Los mismos pasajeros",
+   "destino": "Al mar"
+  }
+ },
+ "tamano": [
+  700,
+  500
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "whoosh",
+   "en": "tren",
+   "si_no": 2.0
+  },
+  {
+   "id": "pulso",
+   "en": "pasajeros",
+   "si_no": 4.8
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

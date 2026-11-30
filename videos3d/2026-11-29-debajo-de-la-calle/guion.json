@@ -1,0 +1,1069 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "corte",
+      "secuencia": 1,
+      "texto": "En la capital de Guatemala, parte del agua potable se escapa bajo la calle.",
+      "titular": {
+        "kicker": "ESQUEMA DE UNA CALLE",
+        "texto": "El agua que se va antes de llegar a casa",
+        "hasta": 2
+      },
+      "camara": [
+        {
+          "mira": "calle.tubo-agua",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 55,
+          "mira_lev_m": 0
+        },
+        {
+          "al": "fin",
+          "mira": "calle.fuga",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 42,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.2,
+          "tipo": "abrircapa",
+          "pieza": "calle",
+          "capa": "agua",
+          "modo": "abrir",
+          "acento": true,
+          "queda": true,
+          "sfx": "whoosh"
+        },
+        {
+          "t": 0,
+          "dur": 5.5,
+          "tipo": "fugar",
+          "pieza": "calle",
+          "donde": "ambas",
+          "intensidad": 0.7,
+          "vel": 1,
+          "queda": true
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "corte",
+      "secuencia": 1,
+      "texto": "En 2019, Empagua calculaba que se perdía el 35 %: la mayor parte, por conexiones ilegales; el resto, por fugas.",
+      "camara": [
+        {
+          "dice": "Empagua calculaba",
+          "mira": "calle.toma",
+          "azimut": 0,
+          "elevacion": 9,
+          "dist_m": 40,
+          "mira_lev_m": 0
+        },
+        {
+          "dice": "el resto, por fugas",
+          "mira": "calle.fuga",
+          "azimut": 6,
+          "elevacion": 9,
+          "dist_m": 40,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "conexiones ilegales",
+          "dur": 1.6,
+          "tipo": "fugar",
+          "pieza": "calle",
+          "donde": "clandestina",
+          "intensidad": 1,
+          "vel": 1.2,
+          "queda": true
+        },
+        {
+          "dice": "conexiones ilegales",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "calle",
+          "elemento": "calle.toma"
+        }
+      ],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "35 %",
+          "valor": "35 %",
+          "rotulo": "del agua entubada se perdía",
+          "cifra": "agua-c02",
+          "fuente": "Vocero de Empagua · Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "mundo": "corte",
+      "secuencia": 1,
+      "texto": "Arriba cuelga la maraña: en 2024, el 84.82 % de las conexiones nuevas de EEGSA fue aérea.",
+      "camara": [
+        {
+          "mira": "calle.cables",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "84.82 %",
+          "valor": "84.82 %",
+          "rotulo": "de las conexiones nuevas, aéreas",
+          "cifra": "cables-c10",
+          "fuente": "EEGSA"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "corte",
+      "secuencia": 1,
+      "texto": "La Municipalidad retira unos 350 kilómetros de cables en desuso al año.",
+      "camara": [
+        {
+          "mira": "calle.cuadrilla",
+          "azimut": -6,
+          "elevacion": 10,
+          "dist_m": 42,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "350 kilómetros",
+          "valor": "350 km",
+          "rotulo": "de cables en desuso retirados al año",
+          "cifra": "cables-c01",
+          "fuente": "Municipalidad de Guatemala"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "corte",
+      "secuencia": 1,
+      "texto": "Más hondo, bajo las zonas 2 y 6, colectores gigantes llevan juntas la lluvia y las aguas negras.",
+      "camara": [
+        {
+          "dice": "bajo las zonas",
+          "mira": "calle.colector",
+          "azimut": 0,
+          "elevacion": 8,
+          "dist_m": 50,
+          "mira_lev_m": 0
+        },
+        {
+          "al": "fin",
+          "mira": "calle.colector",
+          "azimut": 6,
+          "elevacion": 8,
+          "dist_m": 44,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Más hondo",
+          "dur": 2.5,
+          "tipo": "abrircapa",
+          "pieza": "calle",
+          "capa": "colector",
+          "modo": "abrir",
+          "acento": true,
+          "queda": true,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "colectores gigantes",
+          "dur": 3,
+          "tipo": "resaltar",
+          "pieza": "calle",
+          "elemento": "calle.colector"
+        }
+      ],
+      "marcas": []
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "mundo": "colector",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "secuencia": 2,
+      "texto": "Según expertos, los colectores tienen más de 50 años y se tapan: en una tubería aparecieron zapatos y ropa. Para revisar los drenajes, Empagua usaba 3 robots con cámara.",
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "Dentro de un colector"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 270,
+          "elevacion": 8,
+          "dist_m": 10,
+          "mira_lev_m": 1.5
+        },
+        {
+          "dice": "zapatos y ropa",
+          "mira": "tunel.basura",
+          "azimut": 270,
+          "elevacion": 8,
+          "dist_m": 8,
+          "mira_lev_m": 0.8
+        },
+        {
+          "dice": "Para revisar",
+          "mira": "tunel.robot",
+          "azimut": 270,
+          "elevacion": 8,
+          "dist_m": 13,
+          "mira_lev_m": 1
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "zapatos y ropa",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "tunel.basura",
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [],
+      "cifras": [
+        {
+          "dice": "50 años",
+          "valor": "50",
+          "rotulo": "años tienen los colectores, según expertos",
+          "cifra": "dren-c17",
+          "fuente": "Expertos en Prensa Libre",
+          "dura": 3
+        },
+        {
+          "dice": "3 robots",
+          "valor": "3",
+          "rotulo": "robots con cámara de Empagua",
+          "cifra": "dren-c11",
+          "fuente": "Prensa Libre",
+          "dura": 2.4
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "socavon",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "secuencia": 3,
+      "texto": "Si un colector se agrieta, el agua puede llevarse la tierra y abrir un hueco bajo la calle.",
+      "titular": {
+        "kicker": "ESQUEMA",
+        "texto": "Cuando un colector falla"
+      },
+      "camara": [
+        {
+          "mira": "hundimiento.grieta",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 50,
+          "mira_lev_m": 0
+        },
+        {
+          "al": "fin",
+          "mira": "hundimiento.caverna",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 40,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se agrieta",
+          "dur": 2,
+          "tipo": "socavar",
+          "pieza": "hundimiento",
+          "fase": "grieta",
+          "sfx": "grave"
+        },
+        {
+          "dice": "llevarse la tierra",
+          "hasta_dice": "bajo la calle",
+          "tipo": "socavar",
+          "pieza": "hundimiento",
+          "fase": "caverna"
+        }
+      ],
+      "marcas": []
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "socavon",
+      "secuencia": 3,
+      "texto": "A fines de mayo de 2010, en la zona 2, la calle se hundió en un cráter de 30 metros de hondo y 20 de ancho.",
+      "titular": {
+        "kicker": "FINES DE MAYO DE 2010",
+        "texto": "La calle se hundió"
+      },
+      "camara": [
+        {
+          "dice": "en la zona 2",
+          "mira": "hundimiento.crater",
+          "azimut": 0,
+          "elevacion": 20.0,
+          "dist_m": 62.0,
+          "mira_lev_m": 0
+        },
+        {
+          "dice": "20 de ancho",
+          "mira": "hundimiento.crater",
+          "azimut": -10,
+          "elevacion": 22,
+          "dist_m": 52,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se hundió",
+          "hasta_dice": "20 de ancho",
+          "tipo": "socavar",
+          "pieza": "hundimiento",
+          "fase": "colapso",
+          "polvo": true,
+          "gente_huye": true,
+          "gente": 6,
+          "sfx": "impacto",
+          "casa_cae": false
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "un cráter de 30 metros",
+          "valor": "30",
+          "rotulo": "metros de hondo",
+          "cifra": "dren-c06",
+          "fuente": "Autoridades, vía AFP",
+          "dura": 2.3
+        },
+        {
+          "dice": "20 de ancho",
+          "valor": "20",
+          "rotulo": "metros de ancho",
+          "cifra": "dren-c07",
+          "fuente": "Autoridades, vía AFP",
+          "dura": 2.0
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "mundo": "socavon",
+      "secuencia": 3,
+      "texto": "La Sociedad de Geólogos lo atribuyó a la falla de los colectores. En 2007, otro hundimiento en la zona 6 se tragó a 3 personas.",
+      "camara": [
+        {
+          "mira": "hundimiento.crater",
+          "azimut": -15,
+          "elevacion": 24,
+          "dist_m": 50,
+          "mira_lev_m": 0
+        },
+        {
+          "mira": "hundimiento.crater",
+          "azimut": -15,
+          "elevacion": 24,
+          "dist_m": 50,
+          "mira_lev_m": 0,
+          "dice": "colectores"
+        },
+        {
+          "dice": "En 2007",
+          "mira": "otro.crater",
+          "azimut": 110,
+          "elevacion": 40,
+          "dist_m": 42,
+          "mira_lev_m": 0
+        },
+        {
+          "dice": "3 personas",
+          "mira": "otro.crater",
+          "azimut": 110,
+          "elevacion": 40,
+          "dist_m": 37,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Sociedad de Geólogos",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "hundimiento",
+          "elemento": "hundimiento.grieta"
+        },
+        {
+          "dice": "otro hundimiento",
+          "dur": 2.4,
+          "tipo": "contornear",
+          "pieza": "otro",
+          "sfx": "grave"
+        },
+        {
+          "dice": "En 2007",
+          "dur": 1.6,
+          "tipo": "mover",
+          "actor": "carro-2007",
+          "a": "otro.crater-borde-der"
+        },
+        {
+          "dice": "se tragó",
+          "dur": 1.8,
+          "tipo": "mover",
+          "actor": "vecino-1",
+          "a": "otro.crater-borde-der"
+        },
+        {
+          "dice": "se tragó",
+          "dur": 1.8,
+          "tipo": "mover",
+          "actor": "vecina-1",
+          "a": "otro.acera"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En 2007",
+          "lugar": "otro.crater",
+          "texto": "Otro hundimiento",
+          "sub": "Otra calle",
+          "hasta_dice": "se tragó"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "se tragó a 3 personas",
+          "valor": "3",
+          "rotulo": "muertos en 2007, en otro hundimiento",
+          "cifra": "dren-c03",
+          "fuente": "Prensa Libre",
+          "dura": 2.6
+        }
+      ],
+      "cambios": [
+        {
+          "dice": "En 2007",
+          "mundo": "otrohueco",
+          "transicion": "corte"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "cierre",
+      "acto": 3,
+      "mundo": "corte",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "secuencia": 4,
+      "texto": "Lo que sostiene la calle no se ve, hasta el día en que deja de sostenerla.",
+      "final": "Lo que sostiene la calle no se ve hasta que deja de sostenerla.",
+      "camara": [
+        {
+          "mira": "calle.colector",
+          "azimut": 0,
+          "elevacion": 10,
+          "dist_m": 70,
+          "mira_lev_m": 0
+        },
+        {
+          "al": "fin",
+          "mira": "calle.tubo-agua",
+          "azimut": 0,
+          "elevacion": 12,
+          "dist_m": 55,
+          "mira_lev_m": 0
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Lo que sostiene la calle",
+          "dur": 2.5,
+          "tipo": "abrircapa",
+          "pieza": "calle",
+          "capa": "todo",
+          "modo": "abrir",
+          "acento": true,
+          "queda": true,
+          "sfx": "resolucion"
+        },
+        {
+          "dice": "hasta el día",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "calle",
+          "elemento": "calle.tubo-agua"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "plano",
+    "razon": "La idea visual es un corte técnico de infraestructura (lo que hay debajo, por capas): es exactamente lo que `plano` dibuja (línea clara sobre azul, por dentro, de cerca). El segundo mejor es `dia` (gente y carros con sombra en la superficie), pero de día el corte se lee como una obra real y no como un esquema, y `dia` ya es el estilo de 42 mundos; `noche` domina los últimos videos y aquí nada se enciende salvo dentro del colector. Por mundo: el corte y el socavón en `plano` (los dos son cortes de un mecanismo); el colector en `noche`, porque es un túnel sin luz donde lo único que se ve es lo que alumbra el robot (segundo mejor, `plano`, perdería la oscuridad que explica por qué hace falta una cámara). Capas: el esquema no trae curvas ni batimetría; se pregunta solo por la retícula.",
+    "confianza": "alta",
+    "candidatos": [
+      "plano",
+      "dia"
+    ],
+    "propuesta_por_mundo": {
+      "corte": "plano",
+      "colector": "noche",
+      "socavon": "plano"
+    },
+    "por_mundo": {
+      "corte": "plano",
+      "colector": "noche",
+      "socavon": "plano"
+    }
+  },
+  "idea_visual": "Una calle de la capital partida en corte como un pastel: arriba la maraña de cables en los postes, bajo el asfalto el agua potable que se escapa y, al fondo, el colector que un día cede y se traga la calle.",
+  "protagonista": "calle",
+  "mundos": {
+    "corte": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 21,
+      "tamano_m": 600,
+      "horizonte": "montanas",
+      "suelo": "liso",
+      "estilo": "plano",
+      "lugares": {},
+      "protagonista": "calle",
+      "escena": {
+        "que_pasa": "Una calle cualquiera de la capital con su tráfico y su gente; arriba, postes con una maraña de cables y una cuadrilla en canasta que retira cables en desuso; debajo (el corte), el tubo de agua potable con acometidas a las casas, una toma clandestina y una fuga, y más hondo el colector donde caen los tragantes y los drenajes de las casas.",
+        "quien": "peatones, conductores y una cuadrilla genérica (sin rótulo) que baja un cable en desuso",
+        "con_que": "postes, cables, un camión con canasta genérico, carros, tubo de agua potable con acometidas, colector de concreto genérico, tragantes",
+        "se_mueve": "el corte que se abre capa por capa, el tráfico, la cuadrilla que baja un tramo de cable, el agua que corre por el tubo y se escapa por la toma y la fuga, la lluvia y las aguas negras que caen al colector",
+        "ilustrativa": "Esquema de una calle típica, no una calle real: no afirma profundidades, diámetros ni el orden de las capas bajo una calle concreta de la capital.",
+        "sostiene": [
+          {
+            "que": "cables aéreos en postes en la ciudad",
+            "hecho": "cables-h03"
+          },
+          {
+            "que": "el retiro municipal de cables aéreos en desuso",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "las conexiones nuevas casi todas en poste y muy pocas bajo tierra",
+            "hecho": "cables-h14"
+          },
+          {
+            "que": "toma ilícita, tubo roto y fuga (vocero de Empagua)",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "agua entubada que se pierde, sobre todo por conexiones ilegales y el resto por fugas",
+            "hecho": "agua-h02"
+          },
+          {
+            "que": "colector que recibe aguas servidas y pluviales juntas (zonas 2 y 6)",
+            "hecho": "visual-corte-h07"
+          },
+          {
+            "que": "tragantes en las calles",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "camión con canasta, trabajadores y postes de concreto (sin rótulo)",
+            "generico": true
+          },
+          {
+            "que": "orden de las capas, profundidades y forma del colector y del tubo",
+            "generico": true
+          },
+          {
+            "que": "cantidad de cables por poste",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "calle",
+          "tipo": "callecorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 90,
+          "cables": 0.8,
+          "postes": 4,
+          "cuadrilla": true,
+          "retiro_desde": 27.6,
+          "personas": 8,
+          "casas": 8,
+          "acometida_subterranea": true,
+          "abierto": 0,
+          "colector_agua": "ambas",
+          "lluvia": 0,
+          "semilla": 1
+        }
+      ]
+    },
+    "colector": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 22,
+      "tamano_m": 600,
+      "horizonte": "ciudad",
+      "suelo": "liso",
+      "estilo": "noche",
+      "lugares": {},
+      "protagonista": "tunel",
+      "escena": {
+        "que_pasa": "Dentro de un colector corre agua turbia; por arriba caen el chorro de un tragante (lluvia) y el tubo de una casa (aguas negras) al mismo cauce; contra un recodo hay basura atorada (zapatos, ropa, bolsas) y el agua pasa; un robot con cámara avanza y revisa.",
+        "quien": "nadie",
+        "con_que": "colector de concreto genérico, tragante, tubo de descarga, basura, robot genérico con cámara",
+        "se_mueve": "el agua que corre, los chorros que caen, la prenda que se mece en la basura, el robot que avanza y gira su cámara",
+        "ilustrativa": "Interior genérico de un colector: no dibuja un colector concreto ni su tamaño real.",
+        "sostiene": [
+          {
+            "que": "lluvia y aguas negras en el mismo colector (zonas 2 y 6)",
+            "hecho": "dren-h11"
+          },
+          {
+            "que": "zapatos y ropa en una tubería; drenajes colapsados por usarse como basureros",
+            "hecho": "dren-h15"
+          },
+          {
+            "que": "basura que bloquea la salida del colector",
+            "hecho": "visual-colector-h06"
+          },
+          {
+            "que": "robot con cámara que recorre alcantarillas y tuberías",
+            "hecho": "visual-colector-h01"
+          },
+          {
+            "que": "colectores de más de 50 años no diseñados para la carga de hoy (expertos)",
+            "hecho": "dren-h19"
+          },
+          {
+            "que": "forma, material y tamaño del colector; aspecto del robot (sin orugas, luz ni cable); bolsas, cartón y llanta junto a los zapatos y la ropa",
+            "generico": true
+          },
+          {
+            "que": "el robot como cámara móvil que revisa la condición y la basura de las tuberías",
+            "hecho": "visual-colector-h02"
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "tunel",
+          "tipo": "colectortunel",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "vista": "dentro",
+          "largo_m": 40,
+          "descargas": 1,
+          "lluvia": 0.8,
+          "basura": 0.8,
+          "represa": false,
+          "robot": true,
+          "robot_aspecto": "generico",
+          "robot_desde": 5.0,
+          "robot_hasta": 1,
+          "robot_vel": 4,
+          "grietas": 0.7,
+          "personas": 0,
+          "carros": 0,
+          "semilla": 1
+        }
+      ]
+    },
+    "socavon": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 23,
+      "tamano_m": 600,
+      "horizonte": "montanas",
+      "suelo": "liso",
+      "estilo": "plano",
+      "lugares": {},
+      "protagonista": "hundimiento",
+      "escena": {
+        "que_pasa": "Una cuadra sobre un colector: el colector se agrieta, el agua se lleva la tierra y la calzada cae en un cráter; los vecinos se alejan.",
+        "quien": "vecinos que se alejan del borde",
+        "con_que": "colector agrietado, tierra, asfalto, casas",
+        "se_mueve": "el agua que sale por la grieta, la tierra que se va, la caverna que crece, la calle que cae, la gente que se aleja",
+        "ilustrativa": "Mecanismo del hundimiento por un colector dañado; las medidas del cráter son las de zona 2 (2010) y se dicen en la capa, no a escala en el dibujo.",
+        "sostiene": [
+          {
+            "que": "el colector agrietado, la infiltración y el hueco bajo la calle (esquema atribuido)",
+            "hecho": "visual-socavon-h04"
+          },
+          {
+            "que": "un drenaje con grietas que forma una caverna que cede (mecanismo municipal de 2007)",
+            "hecho": "dren-h03"
+          },
+          {
+            "que": "el cráter de 30 m de hondo y 20 de ancho (autoridades)",
+            "hecho": "dren-h09"
+          },
+          {
+            "que": "la causa atribuida a los colectores por la Sociedad de Geólogos; el de 2007 a unos 2,000 m",
+            "hecho": "dren-h10"
+          },
+          {
+            "que": "vecinos que se alejan del borde, sin cifra",
+            "hecho": "dren-h06"
+          },
+          {
+            "que": "forma de las casas, de la calle y del cráter; paredes y fondo",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "hundimiento",
+          "tipo": "socavon",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 8,
+          "personas": 8,
+          "proporcion_hondo_ancho": 1.5,
+          "casas_caen": false,
+          "etapa": "intacta",
+          "hasta": "crater",
+          "semilla": 1
+        }
+      ]
+    },
+    "otrohueco": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "semilla": 24,
+      "tamano_m": 600,
+      "horizonte": "ciudad",
+      "suelo": "liso",
+      "estilo": "plano",
+      "lugares": {},
+      "protagonista": "otro",
+      "escena": {
+        "que_pasa": "Otra cuadra de la ciudad, en otra calle, con un hueco ya abierto en la calzada y los vecinos alrededor: el hundimiento de 2007, dibujado como un hueco genérico.",
+        "quien": "vecinos que miran desde la acera, lejos del borde",
+        "con_que": "casas, calle, carros, el hueco en la calzada",
+        "se_mueve": "la cámara que llega en corte a la otra calle, vista desde arriba; el borde del hueco que pulsa; un carro que frena antes del hueco; dos vecinos que caminan por la acera y se detienen lejos del borde",
+        "ilustrativa": "El hueco de 2007 es genérico: su profundidad y su diámetro están en disputa y no se dibujan medidos ni se comparan con el de 2010; otra calle para que no se lea como el mismo cráter (los separan unos 2,000 m).",
+        "sostiene": [
+          {
+            "que": "un hundimiento en 2007 en un barrio de la zona 6 que se tragó casas y a tres personas",
+            "hecho": "dren-h01"
+          },
+          {
+            "que": "el de 2007 en otro lugar, a unos 2,000 m del de 2010",
+            "hecho": "dren-h10"
+          },
+          {
+            "que": "vecinos del sector (evacuados al día siguiente), sin cifra",
+            "hecho": "dren-h06"
+          },
+          {
+            "que": "forma y tamaño del hueco, casas, calle y carros",
+            "generico": true
+          }
+        ]
+      },
+      "piezas": [
+        {
+          "id": "otro",
+          "tipo": "socavon",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 10,
+          "personas": 10,
+          "casas_caen": false,
+          "etapa": "boca",
+          "hasta": "boca",
+          "semilla": 31
+        },
+        {
+          "id": "carro-2007",
+          "tipo": "actor",
+          "objeto": "carro",
+          "camino": "otro.carril-2",
+          "claves": [
+            {
+              "t": 0,
+              "s": "66%"
+            }
+          ]
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "otro.acera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "36%"
+            }
+          ],
+          "tamano": 1.5
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "camino": "otro.acera",
+          "claves": [
+            {
+              "t": 0,
+              "s": "64%"
+            }
+          ],
+          "tamano": 1.5
+        }
+      ]
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g4",
+    "familia": "recorrido",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En la capital de Guatemala, parte del agua potable se escapa bajo la calle. En 2019, Empagua calculaba que se perdía el 35 %: la mayor parte, por conexiones ilegales; el resto, por fugas. Arriba cuelga la maraña: en 2024, el 84.82 % de las conexiones nuevas de EEGSA fue aérea. La Municipalidad retira unos 350 kilómetros de cables en desuso al año. Más hondo, bajo las zonas 2 y 6, colectores gigantes llevan juntas la lluvia y las aguas negras. Según expertos, los colectores tienen más de 50 años y se tapan: en una tubería aparecieron zapatos y ropa. Para revisar los drenajes, Empagua usaba 3 robots con cámara. Si un colector se agrieta, el agua puede llevarse la tierra y abrir un hueco bajo la calle. A fines de mayo de 2010, en la zona 2, la calle se hundió en un cráter de 30 metros de hondo y 20 de ancho. La Sociedad de Geólogos lo atribuyó a la falla de los colectores. En 2007, otro hundimiento en la zona 6 se tragó a 3 personas. Lo que sostiene la calle no se ve, hasta el día en que deja de sostenerla.",
+  "no_afirmar": [
+    "Profundidades ni orden de las capas bajo una calle de la capital (no hay norma de Empagua con fuente; la de la tesis UVG es rural).",
+    "La profundidad y el diámetro del hundimiento de zona 6 de 2007 (en disputa): solo el año, las 3 víctimas y los ~2,000 m.",
+    "Que toda la red sea combinada: solo los colectores de las zonas 2 y 6 (y el Periférico).",
+    "Que los cables se estén soterrando: la Municipalidad retira cables en desuso (~350 km al año).",
+    "Kilómetros de la red de agua o drenaje ni su edad exacta (solo «más de 50 años», atribuido a expertos).",
+    "Datos de Mixco como si fueran de la capital.",
+    "Otra cifra de pérdida de agua que no sea el 35 % de 2019 (vocero de Empagua).",
+    "El día exacto del hundimiento de 2010 (en disputa): solo «fines de mayo».",
+    "La causa del hundimiento de 2010 como hecho: en disputa (Sociedad de Geólogos: colectores; Conred: erosión o terreno kárstico; Municipalidad 2021: ajenos a los colectores).",
+    "Que en 2010 se formó una caverna: la caverna es el mecanismo municipal de 2007 y una hipótesis para 2010.",
+    "Víctimas en 2010, ni que no las hubo; evacuados de 2010 (los 720 son de 2007).",
+    "Camión con canasta, dos trabajadores o postes de concreto como hechos de la cuadrilla municipal: genéricos y sin rótulo.",
+    "Forma, material o diámetro del colector; aspecto del robot (orugas, luz, cable); que el robot entre a los colectores de zonas 2 y 6.",
+    "Personas dentro del colector; que el agua se represe tras la basura.",
+    "Cantidad de cables por poste; dónde se pincha una toma clandestina.",
+    "Hora del día: el corte es atemporal.",
+    "Que en 2010 cayó una casa o un edificio al cráter: no se dibuja ni se dice.",
+    "Que el hundimiento de 2007 fue en el mismo cráter de 2010: la cifra de 2007 entra cuando la cámara ya dejó el cráter."
+  ],
+  "hechos_voz": [
+    "agua-h02",
+    "cables-h02",
+    "dren-h11",
+    "dren-h15",
+    "dren-h19",
+    "dren-h14",
+    "dren-h03",
+    "dren-h09",
+    "dren-h10",
+    "dren-h01"
+  ],
+  "palabra_clave": "drenajes Guatemala",
+  "caption": {
+    "tiktok": "Drenajes Guatemala: lo que hay debajo de una calle de la capital. Empagua calculaba en 2019 que se perdía el 35 % del agua entubada; en 2024, el 84.82 % de las conexiones nuevas de EEGSA fue aérea. Y a fines de mayo de 2010, en la zona 2, la calle se hundió en un cráter de 30 m de hondo y 20 de ancho. Esquema, no una calle real. #Guatemala #drenajes #agua #ciudaddeguatemala",
+    "instagram": "Debajo de una calle de la capital corre otra ciudad: cables arriba, agua potable que se pierde y colectores más hondo.\n\nEn 2019, Empagua calculaba que se perdía el 35 % del agua entubada, sobre todo por conexiones ilegales. En 2024, el 84.82 % de las conexiones nuevas de EEGSA fue aérea y solo el 3.26 %, subterránea. Bajo las zonas 2 y 6, colectores gigantes llevan juntas la lluvia y las aguas negras.\n\nA fines de mayo de 2010, en la zona 2, la calle se hundió en un cráter de 30 m de hondo y 20 de ancho.\n\nEsquema de una calle típica, no una calle real.\n\n#Guatemala #drenajes #agua #Empagua #ciudaddeguatemala",
+    "facebook": "Debajo de una calle de la capital: cables, agua potable y colectores.\n\nEn 2019, Empagua calculaba que se perdía el 35 % del agua entubada. En 2024, el 84.82 % de las conexiones nuevas de EEGSA se colgó de un poste. Y a fines de mayo de 2010, en la zona 2, la calle se hundió en un cráter de 30 m de hondo y 20 de ancho; en 2007, a unos 2,000 m, otro hundimiento en la zona 6 se tragó a 3 personas.\n\n¿Qué hay debajo de la calle donde vives?",
+    "shorts": "Lo que hay debajo de una calle de la capital de Guatemala\nEn 2019 se perdía el 35 % del agua entubada; en 2010 la zona 2 se hundió en un cráter de 30 m de hondo. Esquema, no una calle real. #Shorts #Guatemala #drenajes"
+  },
+  "portada_t": "evento",
+  "pie": "Fuentes: Empagua, EEGSA, Municipalidad de Guatemala, Prensa Libre, AFP",
+  "ajustes": [
+    {
+      "fecha": "2026-11-28",
+      "escena": 6,
+      "elemento": "camara:1",
+      "antes": {
+        "dist_m": 28
+      },
+      "cambios": {
+        "dist_m": 26
+      },
+      "quita": [],
+      "por": "crítico 3C11 escena 6"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 6,
+      "elemento": "camara:2",
+      "antes": {
+        "dist_m": 26
+      },
+      "cambios": {
+        "dist_m": 22
+      },
+      "quita": [],
+      "por": "crítico 3C11 escena 6"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 7,
+      "elemento": "camara:0",
+      "antes": {
+        "elevacion": 18.0,
+        "dist_m": 58.0
+      },
+      "cambios": {
+        "elevacion": 12,
+        "dist_m": 50
+      },
+      "quita": [],
+      "por": "crítico 3C11 escena 7"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 7,
+      "elemento": "camara:1",
+      "antes": {
+        "elevacion": 16.0,
+        "dist_m": 45.0
+      },
+      "cambios": {
+        "elevacion": 10,
+        "dist_m": 40
+      },
+      "quita": [],
+      "por": "crítico 3C11 escena 7"
+    },
+    {
+      "por": "corrección del usuario (lo no verificado no se dice): escenas 6, 8 y 9; sin casa que cae; 2007 fuera del cráter de 2010"
+    },
+    {
+      "fecha": "2026-11-28",
+      "escena": 1,
+      "elemento": "titular",
+      "antes": {
+        "hasta": null
+      },
+      "cambios": {
+        "hasta": 2
+      },
+      "quita": [],
+      "por": "M3D5 titular del gancho dura 4.2 s y se lee en 4.7 s: vive hasta la escena 2"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 9,
+      "por": "pedido del usuario: el «3» de 2007 caía sobre el vacío; ahora un corte a otra calle (mundo otrohueco) con un hueco genérico, sin medidas"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 9,
+      "por": "retoque visual (3C5, 3C9, 3C10, 3C11): otrohueco visto desde arriba con la calle a lo largo del cuadro (rumbo 90, otra semilla), sin la sección de corte de frente y con suelo hasta el pie; resaltar en anillo sobre el lugar del hueco, no relleno; un carro frena antes del hueco y dos vecinos se acercan por la acera sin llegar al borde"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 9,
+      "elemento": "eventos:4",
+      "antes": {
+        "a": "otro.crater-borde-der"
+      },
+      "cambios": {
+        "a": "otro.acera"
+      },
+      "quita": [],
+      "por": "3C5: en «se tragó» los vecinos caminaban al borde del hueco y podía leerse como víctimas (el usuario pidió sin víctimas)"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 9,
+      "elemento": "eventos:2",
+      "antes": {
+        "a": "otro.crater-borde-izq"
+      },
+      "cambios": {
+        "a": "otro.crater-borde-der"
+      },
+      "quita": [],
+      "por": "3C5 crítico: el carro frenaba sobre el borde roto del hueco (izq) y parecía a punto de caer"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 9,
+      "elemento": "eventos:3",
+      "antes": {
+        "a": "otro.crater-borde-izq"
+      },
+      "cambios": {
+        "a": "otro.crater-borde-der"
+      },
+      "quita": [],
+      "por": "3C5: el vecino caminaba hacia el borde del hueco en «se tragó»"
+    }
+  ],
+  "id": "video3d-debajo-de-la-calle",
+  "slug": "debajo-de-la-calle",
+  "tema": "Debajo de una calle de la capital: tuberías, drenajes y cables.",
+  "fecha": "2026-11-29",
+  "paleta": "atitlan",
+  "musica": "atitlan-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 78.3,
+  "creditos_voz": 1175
+}

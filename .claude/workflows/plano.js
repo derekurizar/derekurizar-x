@@ -1,10 +1,11 @@
 export const meta = {
   name: 'plano',
   description: 'El paso «Plano» de la mesa de archivo vertical: el video-realizador escribe plano.json (qué pieza entra con cada oración) y deja `plano --check` en 0.',
-  whenToUse: 'Tras `<flujo>.py tiempos` con la voz real y antes de `grabar`, en todo video con "realizacion": "mesa". args: {trabajo, notas, sin_juez, sin_constructor, permitir_fallback}. Devuelve plano_listo o plano_pendiente + fallas, y juez (lo que unos ojos frescos vieron en la hoja de golpes).',
+  whenToUse: 'Tras `<flujo>.py tiempos` con la voz real y antes de `grabar`, en todo video con "realizacion": "mesa". args: {trabajo, notas, sin_juez, sin_constructor, sin_pasos, permitir_fallback}. Si la falla está solo dentro de un tablero, prueba el arreglo de pasos (probar → aplicar → tiempos) y, si pasa, sigue al juez (pasos en el retorno). Devuelve plano_listo o plano_pendiente + fallas y la nota del último intento (con requiere: \"retoque_guion\" y escenas si la falla dentro del tablero sigue), y juez (lo que unos ojos frescos vieron en la hoja de golpes).',
   phases: [
-    { title: 'Plano', detail: 'video-realizador: plano.json desde el digesto (video.py plano --digesto): el cuadro 0 con sujeto, una pieza por oración con su `dice`, mesas con `titulo`, los tableros solos, la jerarquía de personas con sus alegatos atribuidos; baja los recursos que falten; gate video.py plano --check --hoja (MV1–MV14) y su RETORNO; ≤ 2 reparaciones' },
-    { title: 'Constructor', detail: 'OPCIONAL y acotado: si el realizador dejó un brief (la maqueta 3D necesita algo que su catálogo no tiene), un maqueta-constructor lo escribe y lo registra (maqueta_modulo.py check → registrar) UNA vez, y el realizador lo usa en esa mesa (una vuelta). args.sin_constructor lo salta' },
+    { title: 'Plano', detail: 'video-realizador: plano.json desde el digesto (video.py plano --digesto): el cuadro 0 con sujeto, una pieza por oración con su `dice`, mesas con `titulo`, los tableros solos, la jerarquía de personas con sus alegatos atribuidos; baja los recursos que falten; gate video.py plano --check --hoja (MV1–MV22; el cuadro 0 a sangre con la foto del gancho, MV22) y su RETORNO; ≤ 2 reparaciones' },
+    { title: 'Pasos', detail: 'm387: si lo único que falla está dentro de un tablero (requiere retoque_guion), el realizador propone el arreglo de pasos (orden de la voz, un paso por oración larga, sin tocar ninguna voz), lo prueba con <flujo>.py probar y, si pasa, aplicar + tiempos + plano --check en 0, y sigue al juez; si no, plano_pendiente con requiere: retoque_guion. args.sin_pasos lo salta' },
+    { title: 'Constructor', detail: 'OPCIONAL y acotado: si el realizador dejó briefs (≤ 2) —la mesa necesita una pieza que su catálogo no tiene (motor «mesa»: un objeto, una animación, una cifra, una gráfica) o la maqueta 3D algo de su vocabulario—, un mesa-constructor (mesa_modulo.py check → registrar) o un maqueta-constructor (maqueta_modulo.py) lo escribe UNA vez, y el realizador lo usa (una vuelta). args.sin_constructor lo salta' },
     { title: 'Juez', detail: 'historia-oyente en modo plano (sonnet): lee SOLO plano.md, la hoja de golpes, como quien ve el video por primera vez, y anota dónde la pantalla adelanta, contradice o no acompaña a la voz; lo que bloquea vuelve al realizador UNA vez (m183). args.sin_juez lo salta' },
   ],
 }
@@ -17,7 +18,7 @@ const A = typeof args === 'string' ? { trabajo: args } : (args || {})
 const trabajo = String(A.trabajo || '').replace(/\/+$/, '')
 if (!/^sesiones\/[a-z0-9_-]+(\/[a-z0-9_-]+){0,2}$/.test(trabajo)) throw new Error('args.trabajo debe ser el TRABAJO del video (sesiones/<slug> o sesiones/<serie>/parte-N), ya con su voz y sus tiempos.')
 const notas = String(A.notas || '').trim()
-const BRIEFS_MAX = 1   // la fase del constructor: a lo más un brief por video, una sola vez
+const BRIEFS_MAX = 2   // la fase del constructor: a lo más dos briefs por video (mesa o maqueta), una sola vez cada uno
 
 // <comun> generado por scripts/armar_workflows.py desde scripts/workflow_comun.js: no editar aquí
 // Código común de los workflows hilo.js, dato.js, investigacion.js y video.js (el sandbox de Workflow no importa módulos).
@@ -107,7 +108,7 @@ const S = {
     properties: { archivo: { type: 'string', pattern: 'plano\\.json$' }, gate: { type: 'string', enum: ['ok', 'falla'] },
       fallas: { type: 'array', items: { type: 'string' } }, piezas: { type: 'integer' }, archivo_real: { type: 'integer' },
       recursos: { type: 'array', items: { type: 'string' } }, nota: { type: 'string' },
-      // lo que la maqueta 3D no sabe dibujar (maqueta3d.py catalogo --para realizador): {tipo_sugerido, clase, escala, que_se_ve, parametros, frase}
+      // lo que la mesa o la maqueta 3D no saben dibujar: {motor: "mesa"|"maqueta", tipo_sugerido, clase, que_se_ve, datos|parametros, frase (, escala)}
       briefs: { type: 'array', items: { type: 'object' } } },
   },
   modulo: {
@@ -115,6 +116,14 @@ const S = {
     properties: { tipo: { type: 'string' }, clase: { type: 'string' }, modulo: { type: 'string' }, check: { type: 'string', enum: ['ok', 'falla'] },
       registrado: { type: 'boolean' }, reutilizado: { type: 'boolean' }, fallas: { type: 'array', items: { type: 'string' } },
       ejemplo: { type: 'object' }, nucleo: { type: 'array', items: { type: 'string' } } },
+  },
+  pasos: {
+    type: 'object', required: ['archivo', 'gate', 'fallas', 'piezas', 'recursos', 'pasos'],
+    properties: { archivo: { type: 'string', pattern: 'plano\\.json$' }, gate: { type: 'string', enum: ['ok', 'falla'] },
+      fallas: { type: 'array', items: { type: 'string' } }, piezas: { type: 'integer' }, archivo_real: { type: 'integer' },
+      recursos: { type: 'array', items: { type: 'string' } }, nota: { type: 'string' },
+      pasos: { type: 'object', required: ['probado', 'aplicado'], properties: { probado: { type: 'boolean' }, aplicado: { type: 'boolean' },
+        cambios: { type: 'array' }, escenas_cambiadas: { type: 'array', items: { type: 'integer' } }, voces_cambiadas: { type: 'integer' } } } },
   },
   juez: {
     type: 'object', required: ['archivo', 'entendi', 'desajustes'],
@@ -134,35 +143,90 @@ const directiva = (fallos) => `Eres el REALIZADOR del video vertical (lee refere
     ? `RETOQUE: ${trabajo}/plano.json ya existe y el usuario pidió esto: ${notas}. Cambia solo lo que piden esas notas y lo que el gate exija por ellas. `
     : `Escribe ${trabajo}/plano.json (si ya existe, consérvalo y arregla solo lo que el gate marque). `) +
   `Corre python3 scripts/video.py plano ${trabajo} --check --hoja hasta que no quede ninguna falla. No edites código ni cambies el guion ni la voz. ` +
-  `Devuelve el RETORNO del gate, recursos (los ids que bajaste), nota y briefs (≤ ${BRIEFS_MAX}: lo que una maqueta necesitaría y su catálogo no tiene; vacío si nada).` +
+  `Devuelve el RETORNO del gate, recursos (los ids que bajaste), nota y briefs (≤ ${BRIEFS_MAX}: {motor: "mesa"} una pieza que la mesa no sabe dibujar y su catálogo no tiene —python3 scripts/mesa_modulo.py catalogo --para realizador—, o {motor: "maqueta"} lo que una maqueta 3D necesitaría; vacío si nada).` +
   (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : '')
-let r = await conReparacion('plano', (fallos) => agentRol(directiva(fallos),
-  { agentType: 'video-realizador', schema: S.plano, phase: 'Plano', label: 'plano' }),
-(x) => [...(rel(x.archivo) !== `${trabajo}/plano.json` ? [`archivo debe ser ${trabajo}/plano.json`] : []), ...(x.gate !== 'ok' ? (x.fallas.length ? x.fallas : ['el gate falló sin detalle: corre video.py plano --check y copia sus líneas FALLA']) : [])], 2)
-  .catch((e) => { avisar(`AVISO: el plano no dejó el gate en 0 (${String(e.message).split('\n')[0]})`); return null })
-
 const validarPlano = (x) => [...(rel(x.archivo) !== `${trabajo}/plano.json` ? [`archivo debe ser ${trabajo}/plano.json`] : []), ...(x.gate !== 'ok' ? (x.fallas.length ? x.fallas : ['el gate falló sin detalle: corre video.py plano --check y copia sus líneas FALLA']) : [])]
-// ── Constructor (opcional, acotado): el brief del realizador → un módulo del vocabulario de la maqueta, UNA vez ──
-let construido = null
+// m319: una falla MV2/MV8 dentro de una mesa de tablero (entre dos pasos de su animación ya aprobada) la marca el gate con
+// «[tablero E<n>: requiere retoque_guion]» (video_hf.TABLERO_GUION): el realizador no la arregla; no se gastan reparaciones
+const MARCA_GUION = /\[tablero E(\d+): requiere retoque_guion\]/
+const delGuion = (x) => (x && x.gate !== 'ok' ? (x.fallas || []).filter((f) => MARCA_GUION.test(f)) : [])
+// m290: el bucle de reparación propio (no conReparacion): guarda el ÚLTIMO intento del realizador, que sí terminó, para
+// devolver su nota y sus fallas reales en vez de «el realizador no terminó»
+let ultimo = null
+let r = null
+for (let intento = 0, fallos = []; intento <= 2; intento++) {
+  const x = await agentRol(directiva(fallos), { agentType: 'video-realizador', schema: S.plano, phase: 'Plano', label: intento ? `plano-reparacion-${intento}` : 'plano' })
+    .catch((e) => { avisar(`AVISO: el realizador no terminó (${String(e.message).split('\n')[0]})`); return null })
+  if (!x) break
+  ultimo = x
+  fallos = validarPlano(x)
+  if (!fallos.length) { r = x; break }
+  if (delGuion(x).length) { avisar(`plano: ${delGuion(x).length} falla(s) dentro de un tablero: las arregla el guion, no el plano (sin gastar reparaciones).`); break }
+  avisar(`plano: ${fallos.length} fallo(s)${intento < 2 ? ` → reparación ${intento + 1}/2` : ''}:\n - ${fallos.join('\n - ')}`)
+}
+// ── Pasos del tablero (m387): si lo único que falla está dentro de un tablero (m319) y el arreglo es de pasos —ponerlos en
+// el orden en que la voz los dice y uno por oración larga—, el realizador lo propone, lo prueba con `probar` (en una copia)
+// y, si pasa, lo aplica con `aplicar`, rehace `tiempos` y deja el plano en 0; entonces sigue al juez. Ninguna voz cambia.
+// Si probar lo rechaza o el arreglo tocaría una voz, no aplica nada y queda requiere: "retoque_guion" como antes.
+let pasos = null
+const soloTablero = (x) => x && x.gate !== 'ok' && delGuion(x).length && validarPlano(x).every((f) => MARCA_GUION.test(f))
+if (!r && soloTablero(ultimo) && !A.sin_pasos) {
+  phase('Pasos')
+  const fallasTab = delGuion(ultimo)
+  const escenasTab = [...new Set(fallasTab.map((f) => Number(f.match(MARCA_GUION)[1])))]
+  const x = await agentRol(
+    `Eres el REALIZADOR del video vertical (lee referencias/roles/video-realizador.md y «Tablero» en referencias/flujo-mesa.md). TRABAJO = ${trabajo}. ` +
+      `ARREGLO DE PASOS DEL TABLERO (m387): ${trabajo}/plano.json ya existe y solo falla dentro del tablero de ${escenasTab.map((n) => 'E' + n).join(', ')}: ${fallasTab.join(' · ')}. ` +
+      `Eso no se arregla en el plano sino en los pasos de la animación de esa escena del guion. Propón el cambio MÍNIMO de sus pasos: en el orden en que la voz los dice y un paso por cada oración larga que hoy no tiene el suyo; ` +
+      `NUNCA cambies una voz (texto, narración, promesa, cierre): la voz ya está grabada. El script es el del flujo con probar (el «tipo» de ${trabajo}/video.json: historia o serie → historia.py, explica → explica.py, los demás → video.py; el formato de --cambios en su probar --help). ` +
+      `1) python3 scripts/<flujo>.py probar ${trabajo} --cambios '<cambios>' (una copia: el TRABAJO no se toca). 2) Solo si sale 0: python3 scripts/<flujo>.py aplicar ${trabajo} --cambios '<los mismos>' y python3 scripts/<flujo>.py tiempos ${trabajo}. ` +
+      `3) python3 scripts/video.py plano ${trabajo} --check --hoja hasta 0 fallas (arregla en el plano solo lo que el cambio movió). Si probar lo rechaza dos veces o el arreglo pide cambiar una voz, NO apliques nada y explícalo en nota. ` +
+      'Devuelve el RETORNO del gate, recursos, nota y pasos {probado (probar salió 0), aplicado, cambios (los que diste a probar), escenas_cambiadas, voces_cambiadas (deben ser 0)}.',
+    { agentType: 'video-realizador', schema: S.pasos, phase: 'Pasos', label: 'plano-pasos' })
+    .catch((e) => { avisar(`AVISO: el arreglo de pasos no terminó (${String(e.message).split('\n')[0]}).`); return null })
+  if (x) {
+    pasos = x.pasos || null
+    if (pasos && pasos.aplicado && (pasos.voces_cambiadas || 0) > 0) avisar(`AVISO: el arreglo de pasos cambió ${pasos.voces_cambiadas} voz(ces): revisa con <flujo>.py voz --pendientes antes de grabar.`)
+    if (pasos && pasos.aplicado && !validarPlano(x).length) { r = x; ultimo = x; avisar(`plano: arreglo de pasos probado y aplicado en ${escenasTab.map((n) => 'E' + n).join(', ')} (${(pasos.escenas_cambiadas || []).join(', ') || '—'}); plano en 0 → juez.`) }
+    else { if (x.archivo) ultimo = x; avisar(`plano: el arreglo de pasos no dejó el plano en 0 (${pasos && pasos.probado ? 'probar pasó' : 'probar no pasó'}${pasos && pasos.aplicado ? ', aplicado' : ''}): ${x.nota || 'sin nota'}`) }
+  }
+}
+if (!r && ultimo) avisar('AVISO: el plano no dejó el gate en 0; queda el último intento del realizador (su nota y sus fallas van en el retorno).')
+// ── Constructor (opcional, acotado): cada brief del realizador (≤ BRIEFS_MAX) → un módulo de la mesa (mesa-constructor) o
+// del vocabulario de la maqueta 3D (maqueta-constructor), UNA vez; luego el realizador los usa en una sola vuelta ──
+let construidos = []
 if (r && (r.briefs || []).length && !A.sin_constructor) {
   phase('Constructor')
-  const b = r.briefs.slice(0, BRIEFS_MAX)[0]
-  if (r.briefs.length > BRIEFS_MAX) avisar(`AVISO: ${r.briefs.length} briefs del realizador; se construye solo el primero.`)
-  construido = await agentRol(
-    `Eres el CONSTRUCTOR de la maqueta 3D (lee referencias/roles/maqueta-constructor.md). BRIEF del realizador de ${trabajo}: ${JSON.stringify(b)}. ` +
-      'Mira primero si el catálogo ya lo tiene (python3 scripts/maqueta3d.py catalogo --para realizador --escala <escala>); si no, escribe el módulo y su ficha, deja python3 scripts/maqueta_modulo.py check <clase>/<tipo> en 0, mira UNA vez su hoja y regístralo con maqueta_modulo.py registrar. ' +
-      'Retorno: {tipo, clase, modulo, check, registrado, reutilizado, fallas[], ejemplo, nucleo[]}.',
-    { agentType: 'maqueta-constructor', schema: S.modulo, phase: 'Constructor', label: 'constructor' })
-    .catch((e) => { avisar(`AVISO: el constructor no terminó (${String(e.message).split('\n')[0]}); el plano queda sin esa maqueta.`); return null })
-  if (construido && (construido.nucleo || []).length) avisar(`NÚCLEO (tipo ${construido.tipo}): ${construido.nucleo.join(' · ')}`)
-  if (construido && construido.check === 'ok' && (construido.registrado || construido.reutilizado)) {
+  const briefs = r.briefs.slice(0, BRIEFS_MAX)
+  if (r.briefs.length > BRIEFS_MAX) avisar(`AVISO: ${r.briefs.length} briefs del realizador; se construyen solo los ${BRIEFS_MAX} primeros.`)
+  const hechos = await parallel(briefs.map((b, j) => () => {
+    const mesa = String(b.motor || '').toLowerCase() !== 'maqueta' && !b.escala
+    const prompt = mesa
+      ? `Eres el CONSTRUCTOR de la mesa de archivo (lee referencias/roles/mesa-constructor.md). BRIEF del realizador de ${trabajo}: ${JSON.stringify(b)}. ` +
+        'Mira primero si el catálogo ya lo tiene (python3 scripts/mesa_modulo.py catalogo) o si el motor ya lo hace con una opción de las piezas de siempre (referencias/flujo-mesa.md § 3c); si no, escribe el módulo y su ficha en video/mesa/modulos/, deja python3 scripts/mesa_modulo.py check <id> en 0, mira UNA vez su hoja y regístralo con mesa_modulo.py registrar <id>. ' +
+        'Retorno: {tipo (el id), clase, modulo, check, registrado, reutilizado, fallas[], ejemplo (el golpe listo: {tipo: "modulo", modulo, datos}), nucleo[]}.'
+      : `Eres el CONSTRUCTOR de la maqueta 3D (lee referencias/roles/maqueta-constructor.md). BRIEF del realizador de ${trabajo}: ${JSON.stringify(b)}. ` +
+        'Mira primero si el catálogo ya lo tiene (python3 scripts/maqueta3d.py catalogo --para realizador --escala <escala>); si no, escribe el módulo y su ficha, deja python3 scripts/maqueta_modulo.py check <clase>/<tipo> en 0, mira UNA vez su hoja y regístralo con maqueta_modulo.py registrar. ' +
+        'Retorno: {tipo, clase, modulo, check, registrado, reutilizado, fallas[], ejemplo, nucleo[]}.'
+    return agentRol(prompt, { agentType: mesa ? 'mesa-constructor' : 'maqueta-constructor', schema: S.modulo, phase: 'Constructor', label: `constructor-${j + 1}` })
+      .then((x) => (x ? { ...x, brief: b } : null))
+      .catch((e) => { avisar(`AVISO: el constructor ${j + 1} no terminó (${String(e.message).split('\n')[0]}); el plano queda sin esa pieza.`); return null })
+  }))
+  for (const c of hechos.filter(Boolean)) {
+    if ((c.nucleo || []).length) avisar(`NÚCLEO (${c.tipo}): ${c.nucleo.join(' · ')}`)
+    if (c.check === 'ok' && (c.registrado || c.reutilizado)) construidos.push(c)
+    else avisar(`AVISO: el constructor no dejó un tipo usable para «${(c.brief || {}).frase || c.tipo}» (${(c.fallas || []).join('; ') || c.check}).`)
+  }
+  if (construidos.length) {
+    const lista = construidos.map((c) => `«${c.tipo}» (${c.clase}; ejemplo ${JSON.stringify(c.ejemplo || {})}) para la frase «${(c.brief || {}).frase || ''}»`).join('; ')
     const r3 = await conReparacion('plano (constructor)', (fallos) => agentRol(directiva(fallos) +
-      ` CONSTRUCTOR: tu brief ya existe en el catálogo como «${construido.tipo}» (${construido.clase}; ejemplo ${JSON.stringify(construido.ejemplo || {})}). Úsalo en la mesa de la frase «${b.frase || ''}» si de verdad la cuenta mejor; cambia solo esa mesa y deja el gate en 0. No pidas más briefs.`,
+      ` CONSTRUCTOR: tus briefs ya existen en el catálogo: ${lista}. Úsalos en las mesas de esas frases si de verdad las cuentan mejor; cambia solo esas mesas y deja el gate en 0. No pidas más briefs.`,
     { agentType: 'video-realizador', schema: S.plano, phase: 'Constructor', label: 'plano-construido' }), validarPlano, 1)
-      .catch((e) => { avisar(`AVISO: el realizador no dejó el gate en 0 con el tipo nuevo (${String(e.message).split('\n')[0]}); queda el plano anterior.`); return null })
+      .catch((e) => { avisar(`AVISO: el realizador no dejó el gate en 0 con lo construido (${String(e.message).split('\n')[0]}); queda el plano anterior.`); return null })
     if (r3) r = r3
-  } else if (construido) avisar(`AVISO: el constructor no dejó un tipo usable (${(construido.fallas || []).join('; ') || construido.check}).`)
+  }
 }
+const construido = construidos[0] || null
 
 // ── Juez del plano (m183): el oyente y el crítico juzgaron el guion ANTES de la voz, con la pantalla de las escenas;
 // el dibujo final es este plano y nadie lo había visto con ojos frescos. Un oyente (sonnet) lee la hoja de golpes y lo
@@ -188,16 +252,25 @@ if (r && r.gate === 'ok' && !A.sin_juez) {
   }
 }
 
+// m319: lo que solo arregla el guion (un hueco o un texto sin tiempo dentro de un tablero): la escena y el pedido
+const guion = delGuion(r ? null : ultimo)
+const escenasGuion = [...new Set(guion.map((f) => Number(f.match(MARCA_GUION)[1])))]
 return {
+  ...(escenasGuion.length ? { requiere: 'retoque_guion', escenas: escenasGuion,
+    retoque: `Dentro del tablero de ${escenasGuion.map((n) => 'E' + n).join(', ')} queda un hueco o un texto sin tiempo entre dos pasos de su animación: ` +
+      'el guion acerca los pasos a la voz (o parte la escena) con un retoque; luego `tiempos` y otra vez este Workflow.' } : {}),
+  pasos: pasos ? { probado: !!pasos.probado, aplicado: !!pasos.aplicado, escenas_cambiadas: pasos.escenas_cambiadas || [], cambios: pasos.cambios || [] } : null,
   juez: juez ? { archivo: `${trabajo}/juez_plano.json`, entendi: juez.entendi, desajustes: juez.desajustes, corregidos } : null,
   veredicto: r && r.gate === 'ok' ? 'plano_listo' : 'plano_pendiente',
   archivo: `${trabajo}/plano.json`,
   hoja: `${trabajo}/plano.md`,
-  piezas: r ? r.piezas : null,
-  archivo_real: r ? r.archivo_real : null,
-  recursos: r ? (r.recursos || []) : [],
+  piezas: (r || ultimo) ? (r || ultimo).piezas : null,
+  archivo_real: (r || ultimo) ? (r || ultimo).archivo_real : null,
+  recursos: (r || ultimo) ? ((r || ultimo).recursos || []) : [],
   construido: construido ? { tipo: construido.tipo, clase: construido.clase, check: construido.check, registrado: !!construido.registrado, reutilizado: !!construido.reutilizado, nucleo: construido.nucleo || [] } : null,
-  nota: r ? (r.nota || '') : '',
-  fallas: r ? r.fallas : ['el realizador no terminó: corre python3 scripts/video.py plano <TRABAJO> --check'],
+  construidos: construidos.map((c) => ({ tipo: c.tipo, clase: c.clase, registrado: !!c.registrado, reutilizado: !!c.reutilizado, motor: String((c.brief || {}).motor || 'mesa') })),
+  // m290: sin plano en 0, la nota y las fallas del último intento (el realizador explica ahí qué cambio hace falta)
+  nota: (r || ultimo) ? ((r || ultimo).nota || '') : '',
+  fallas: r ? r.fallas : ultimo ? validarPlano(ultimo) : ['el realizador no terminó: corre python3 scripts/video.py plano <TRABAJO> --check'],
   avisos: AVISOS_WF,
 }

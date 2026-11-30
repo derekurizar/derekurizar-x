@@ -24,7 +24,7 @@
  "narracion": [
   {
    "acto": 1,
-   "texto": "El sastre Saúl Méndez dejó Patulul a los 13 años. Buscaba trabajo en Guatemala. ¿Dónde se cortan hoy los trajes que empezaron en un garaje? En 1953, don Saúl abrió una tienda de casimires en el garaje de su casa, en la capital. Antes, cuenta su hijo menor, Emilio Méndez, don Saúl vendía casimir inglés de puerta en puerta; en la tienda lo ayudaban sus cinco hijos. Años después, Emilio lo resumió así: Mi papá era un emprendedor que tenía la convicción de cambiar las condiciones en las que había crecido. Don Saúl murió en un año que nunca se publicó. Entonces, cuenta Emilio, sus cinco hijos tomaron la dirección."
+   "texto": "El sastre Saúl Méndez dejó Patulul a los 13 años. Buscaba trabajo en Guatemala. ¿Dónde se cortan hoy los trajes que empezaron en un garaje? En 1953, don Saúl abrió una tienda de casimires en el garaje de su casa, en la capital. Antes, cuenta su hijo menor, Emilio Méndez, don Saúl vendía casimir inglés de puerta en puerta; en la tienda lo ayudaban sus cinco hijos. Años después, Emilio lo resumió así: Mi papá era un emprendedor que tenía la convicción de cambiar las condiciones en las que había crecido. Don Saúl murió. Entonces, cuenta Emilio, sus cinco hijos tomaron la dirección."
   },
   {
    "acto": 2,
@@ -32,13 +32,13 @@
   },
   {
    "acto": 3,
-   "texto": "Para 2015, el nombre de Saúl ya estaba en 4 bistrós, 7 cafés y 7 quioscos de café exprés en Guatemala. Los trajes, en cambio, se cortan hoy en una fábrica propia en San Lucas Sacatepéquez. En 2017, la empresa dijo que ahí trabajaban 250 operarios y salían cerca de 10 mil prendas al mes. Emilio no se queda con el mérito; en 2013 lo dijo así: La marca Saúl E. Méndez, que creó mi papá, no se debe solo a mi trabajo, sino al de toda la familia. Diez años después, la marca dijo que celebraba sus 70 años con la colección Reserva 53. Setenta años con su nombre en la marca, y qué significa la E. de su nombre, ninguna fuente lo dice. Todo empezó con casimir inglés en el garaje de una casa. Hoy, sus clientes piden café con el nombre de un sastre."
+   "texto": "Para 2015, el nombre de Saúl ya estaba en 4 bistrós, 7 cafés y 7 quioscos de café exprés en Guatemala. Los trajes, en cambio, se cortan hoy en una fábrica propia en San Lucas Sacatepéquez. En 2017, la empresa dijo que ahí trabajaban 250 operarios y salían cerca de 10 mil prendas al mes. Emilio no se queda con el mérito; en 2013 lo dijo así: La marca Saúl E. Méndez, que creó mi papá, no se debe solo a mi trabajo, sino al de toda la familia. Diez años después, la marca dijo que celebraba sus 70 años con la colección Reserva 53. Setenta años después de la primera tienda, la marca todavía llevaba su nombre. Todo empezó con casimir inglés en el garaje de una casa. Hoy, sus clientes piden café con el nombre de un sastre."
   }
  ],
  "hilos": [
   {
    "id": "h1",
-   "sin_respuesta": "qué significa la E. de su nombre, ninguna fuente lo dice"
+   "fuera": "qué significa la E. del nombre: ninguna fuente leída lo dice (descartado por la verificación)"
   },
   {
    "id": "h2",
@@ -85,8 +85,8 @@
   "idioma": "es"
  },
  "velocidad": 1.1,
- "creditos_voz": 2199,
- "duracion_s": 147.5,
+ "creditos_voz": 2354.98,
+ "duracion_s": 144.5,
  "critica": {
   "veredicto": "corregir",
   "vuelta": 2,
@@ -183,9 +183,9 @@
   {
    "n": 4,
    "tipo": "golpe",
-   "pantalla": "Don Saúl murió en un año que nunca se publicó. Entonces, cuenta Emilio, sus cinco hijos tomaron la dirección.",
-   "voz": "Don Saúl murió en un año que nunca se publicó. Entonces, cuenta Emilio, sus cinco hijos tomaron la dirección.",
-   "dur": 7.619,
+   "pantalla": "Don Saúl murió. Entonces, cuenta Emilio, sus cinco hijos tomaron la dirección.",
+   "voz": "Don Saúl murió. Entonces, cuenta Emilio, sus cinco hijos tomaron la dirección.",
+   "dur": 6.571,
    "hechos": [
     "ori-h04"
    ],
@@ -342,9 +342,9 @@
   {
    "n": 14,
    "tipo": "golpe",
-   "pantalla": "Setenta años con su nombre en la marca, y qué significa la E. de su nombre, ninguna fuente lo dice.",
-   "voz": "Setenta años con su nombre en la marca, y qué significa la E. de su nombre, ninguna fuente lo dice.",
-   "dur": 7.446,
+   "pantalla": "Setenta años después de la primera tienda, la marca todavía llevaba su nombre.",
+   "voz": "Setenta años después de la primera tienda, la marca todavía llevaba su nombre.",
+   "dur": 5.528,
    "hechos": [],
    "fotos": [],
    "animacion": null,

@@ -39,7 +39,8 @@
   "pais"
  ],
  "motores": [
-  "three"
+  "three",
+  "blender"
  ],
  "ejemplo": {
   "t": 1,

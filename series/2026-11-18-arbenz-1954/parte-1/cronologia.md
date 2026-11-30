@@ -1,0 +1,19 @@
+# Cronología verificada · Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno
+
+La línea de tiempo de lo que cuenta el video (2026-11-18).
+
+- **1950** · El censo agropecuario de 1950 mostró la tierra concentrada: el 72 % de los productores, pequeños campesinos, tenía solo el 9 % de la tierra; el 2 % de los propietarios, el 70 %. · una fuente (Prensa Libre) · Prensa Libre (Revista D)
+- **1950-11** · Árbenz gana las elecciones de noviembre de 1950, según la hemeroteca de Prensa Libre. · una fuente (Prensa Libre) · Prensa Libre
+- **1951-03-15** · El 15 de marzo de 1951 Árbenz es proclamado presidente tras ganar las elecciones de noviembre de 1950. · una fuente (Prensa Libre) · Prensa Libre
+- **1952** · La reforma agraria de Árbenz expropiaba tierra ociosa y la repartía en parcelas de 8 a 33 acres a campesinos que pagarían al Estado del 3 al 5 % del valor tasado cada año. · una fuente (CIA History Staff) · CIA History Staff (Cullather), Operation PBSUCCESS (copia en Internet Archive)
+- **1952** · La reforma pagaba las tierras expropiadas con bonos a 25 años y 3 % de interés, sobre el valor que el dueño había declarado para los impuestos. · una fuente (Office of the Historian · FRUS 1952-1954 Guatemala) · Office of the Historian · FRUS 1952-1954 Guatemala
+- **1952** · La United Fruit supo de inmediato que, por su enorme extensión de tierras, la reforma la golpearía más que a cualquier otro en el país. · una fuente (Office of the Historian · FRUS 1952-1954 Guatemala) · Office of the Historian · FRUS 1952-1954 Guatemala
+- **1952-06-17** · El 17 de junio de 1952 Árbenz sancionó el Decreto 900, la Ley de Reforma Agraria. · confirmado · Prensa Libre (Revista D), CIA History Staff (Cullather), Operation PBSUCCESS (copia en Internet Archive)
+- **1952-06-17** · En 1952 Árbenz promulga el Decreto 900, la Ley de Reforma Agraria: manda redistribuir tierras ociosas. · confirmado · FRUS 1952-1954 Guatemala (Departamento de Estado), College of Wooster, Guatemala United Fruit voices
+- **1952-06-17** · La ley pagaba lo expropiado con bonos a 25 años con 3 % de interés. · confirmado · FRUS 1952-1954 Guatemala (Departamento de Estado), CIA History Staff, Operation PBSUCCESS (Cullather, 1994; desclasificada 1997), copia en Internet Archive
+- **1952-06-17** · Árbenz promulgó el Decreto 900, la Ley de Reforma Agraria, aprobada ese día por el Congreso: ordenaba repartir tierras ociosas de más de 223 acres. · una fuente (Office of the Historian · FRUS 1952-1954 Guatemala) · Office of the Historian · FRUS 1952-1954 Guatemala
+- **1953** · La United Fruit sostuvo que la tierra confiscada valía cerca de 20 millones de dólares, no el millón de la tasación del gobierno. · una fuente (CIA History Staff) · CIA History Staff (Cullather), Operation PBSUCCESS (copia en Internet Archive)
+- **1953-02** · En febrero de 1953 el gobierno confiscó un cuarto de millón de acres de la United Fruit, tasados en poco más de un millón de dólares. · una fuente (CIA History Staff) · CIA History Staff (Cullather), Operation PBSUCCESS (copia en Internet Archive)
+- **1953-02** · En febrero de 1953 el gobierno de Árbenz expropia unos 234,000 acres de la United Fruit cerca de Tiquisate y ofrece bonos como pago. · confirmado · FRUS 1952-1954 vol. IV (Departamento de Estado), CIA History Staff, Operation PBSUCCESS (Cullather, 1994; desclasificada 1997), copia en Internet Archive
+- **1953-03-18** · La Corte Suprema de Guatemala rechazó el amparo de la United Fruit contra la expropiación de Tiquisate. · una fuente (FRUS 1952-1954 vol. IV) · FRUS 1952-1954 vol. IV (Departamento de Estado)
+- **1954-02-24** · Guatemala anuncia la expropiación final de otros 172,532 acres de la United Fruit cerca de Bananera, otra vez con bonos. · una fuente (FRUS 1952-1954 vol. IV) · FRUS 1952-1954 vol. IV (Departamento de Estado)

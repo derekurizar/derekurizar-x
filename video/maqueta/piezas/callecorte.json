@@ -1,0 +1,206 @@
+{
+ "tipo": "callecorte",
+ "clase": "pieza",
+ "cuando": "cuadra cortada de frente: maraña de cables, cuadrilla, acometidas; bajo tierra, tubo de agua con toma y fuga, colector con tragantes",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la calle (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema con suelo liso y sin ambiente en 120 m × tamano a la redonda. Publica los lugares calle, acera-frente, acera-fondo, cables, cuadrilla, tubo-agua, toma, fuga, colector, acometidas, acometida-subterranea, poste-1…n, tragante-1…m y casa-1…n (con su lev), y los caminos <id>.carril-1, <id>.carril-2, <id>.acera-frente y <id>.acera-fondo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre la calle (grados; 0 = este, 90 = norte). La cara del corte queda del lado derecho de ese sentido y se ve de frente con azimut = rumbo; elevación 10–25°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = metros de maqueta: calle de 12 m, bloque de 12 m de hondo; sin escala ni profundidades reales). Para ver la cuadra entera en 9:16: dist_m ≈ 1.1 × largo_m × tamano con mira_lev_m ≈ 9 × tamano; de cerca al corte: 25–50 m"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    60,
+    200
+   ],
+   "defecto": 120,
+   "descripcion": "largo de la cuadra a lo largo de la calle (metros de maqueta)"
+  },
+  "cables": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánta maraña cuelga de los postes además de las líneas eléctricas (0 = solo media y baja; 1 = maraña densa con rollos y cajas de empalme; ilustrativo, sin cantidad por poste)"
+  },
+  "postes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "cuántos postes genéricos en la acera del frente (cruceta, aisladores, bastidor, luminaria; uno con transformador; retenidas en los extremos)"
+  },
+  "cuadrilla": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un camión genérico con canasta, estabilizadores y conos, sin rótulo; un trabajador en la canasta junto al cable medio caído y otro abajo en la acera"
+  },
+  "retiro_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que la cuadrilla baja el cable en desuso: se suelta del poste, baja hasta el de abajo y queda enrollado (≈ 8 s); sin él, el cable sigue medio caído"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "peatones genéricos: dos que platican frente a un comercio, uno que mira desde la acera del frente y el resto camina por las aceras"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    16
+   ],
+   "defecto": 10,
+   "descripcion": "casas y comercios genéricos en la acera del fondo (uno de cada tres es comercio con persiana y toldo); cada una con acometida aérea, de agua y drenaje"
+  },
+  "acometida_subterranea": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "una sola casa (la penúltima) recibe la luz bajo tierra: tubo que baja por el poste, registro en la acera y ducto en el corte; las demás, aéreas"
+  },
+  "abierto": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "cuánto del corte se ve, de izquierda a derecha (0 = la tierra tapa los tubos; 1 = el corte entero). Un evento lo anima escribiendo la fase «abrir» de la pieza (0–1)"
+  },
+  "colector_agua": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "lluvia",
+    "negras",
+    "ambas"
+   ],
+   "defecto": "ambas",
+   "descripcion": "qué lleva el colector: lluvia (le bajan solo los tragantes; agua clara), negras (solo los drenajes de las casas; agua turbia) o ambas (los dos, mezclados)"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "lluvia que cae sobre la cuadra y baja por los tragantes al colector; sube el nivel del colector hasta llenarlo (ilustrativo; 0 = seco)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, colores, cables, gente y carros"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "calle",
+  "tipo": "callecorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "largo_m": 90,
+  "cables": 0.8,
+  "postes": 4,
+  "cuadrilla": true,
+  "retiro_desde": 2.0,
+  "personas": 8,
+  "casas": 8,
+  "acometida_subterranea": true,
+  "abierto": 1,
+  "colector_agua": "ambas",
+  "lluvia": 0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "calzada de asfalto con raya de centro y de orilla, bordillos, aceras con juntas, tapas de registro y árboles en arriate",
+  "casas genéricas de block con zócalo, puerta con marco, ventanas con barrotes y alféizar, losa con pretil y tinaco o lámina a dos aguas, muros de patio; comercios con persiana a medio subir, mostrador y toldo a rayas",
+  "postes de concreto con cruceta, aisladores, bastidor de baja, luminaria, un transformador y retenidas; tres conductores de media, tres de baja y la maraña de cables con rollos y cajas de empalme; uno medio caído",
+  "acometidas aéreas del bastidor al mástil de cada casa con su medidor; una subterránea por el poste, registro en la acera y ducto en el corte",
+  "cuadrilla genérica sin rótulo: camión con cabina, caja de herramientas, llantas, estabilizadores, torreta, pluma y canasta, baliza y conos; un trabajador en la canasta y otro en la acera",
+  "el corte: losa y base bajo la calle, relleno y tierra con su grano, la mancha húmeda de la fuga",
+  "el tubo de agua potable con juntas, acometidas con abrazadera y contador frente a cada casa; una toma clandestina (abrazadera improvisada y manguera) y la grieta de la fuga con su chorro",
+  "el colector de concreto genérico partido a la mitad, con juntas, su agua que corre con espuma o basura chica, las bocas de los drenajes de las casas y los pozos de los tragantes (uno con cartón, plástico y una llanta atorados)",
+  "peatones que caminan y platican, carros que pasan y estacionados"
+ ],
+ "animado": "la cuadrilla baja el cable en desuso desde retiro_desde (se suelta, baja y queda enrollado); el chorro de la fuga, el goteo de los drenajes y el agua del colector corren; la lluvia cae y baja por los tragantes; peatones y carros circulan; la tapa del corte se corre con abierto o la fase «abrir» (todo función de t); de noche, ventanas, interiores de comercio, luminarias con su charco y la baliza del camión",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "hablar",
+  "gesticular",
+  "de_pie",
+  "empujar"
+ ],
+ "distancia_m": [
+  30,
+  200
+ ],
+ "caja_m": [
+  120,
+  34,
+  24
+ ]
+}

@@ -26,7 +26,8 @@
     const { THREE, scene } = ctx, out = [], I = new THREE.Matrix4();
     scene.updateMatrixWorld(true);
     scene.traverse((o) => {
-      if (!(o.isMesh || o.isPoints || o.isLineSegments) || o.isInstancedMesh || o.userData.cielo || o.userData.terremoto) return;
+      // userData.firme (m353, ctx.firme(malla)): la pieza dice que eso no se rompe (el asfalto, un monumento que quedó en pie)
+      if (!(o.isMesh || o.isPoints || o.isLineSegments) || o.isInstancedMesh || o.userData.cielo || o.userData.terremoto || o.userData.firme) return;
       const m = o.material, g = o.geometry;
       if (!g || !g.attributes || !g.attributes.position || g.attributes.position.isInterleavedBufferAttribute) return;
       if (Array.isArray(m) || (m && m.uniforms && (m.uniforms.uAncho || m.uniforms.uS))) return;

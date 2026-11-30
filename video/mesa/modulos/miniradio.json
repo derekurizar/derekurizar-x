@@ -1,0 +1,45 @@
+{
+ "id": "miniradio",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Un radio de onda corta de los años cincuenta (ilustración low poly, sin marca) cae sobre la mesa; con la voz el dial se enciende en el acento y la aguja corre hasta la emisora de la etiqueta.",
+ "cuando": "La voz nombra una radio o una emisora (una transmisión clandestina, un discurso por radio, la estación que todos oían): el aparato que lleva la voz de la historia; ilustración genérica, nunca el aparato real.",
+ "parametros": {
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "el nombre de la emisora o lo que se oía, en la etiqueta de papel (≤ 28 caracteres): «Voz de la Liberación»"
+  },
+  "enciende_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "las palabras de la voz con que el dial se enciende y la aguja busca la estación (si no, 1.8 s después de caer)"
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "rotulo": "Voz de la Liberación"
+  }
+ },
+ "tamano": [
+  760,
+  600
+ ],
+ "fondo": "ninguno",
+ "sonido": "disco",
+ "sonidos": [
+  {
+   "id": "lampara",
+   "en": "enciende",
+   "si_no": 1.8
+  },
+  {
+   "id": "tic",
+   "en": "enciende",
+   "si_no": 1.8,
+   "desfase": 1.4
+  }
+ ],
+ "creado": "2026-11-19",
+ "autor": "mesa-constructor"
+}

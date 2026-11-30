@@ -1,0 +1,1666 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "caribe",
+      "secuencia": 1,
+      "texto": "A Guatemala, Mitch no llegó como huracán: llegó como lluvia.",
+      "titular": {
+        "kicker": "OCTUBRE DE 1998",
+        "texto": "Mitch no llegó a Guatemala como huracán"
+      },
+      "camara": [
+        {
+          "mira": [
+            -88.0,
+            15.5
+          ],
+          "dist_km": 980,
+          "azimut": 0,
+          "elevacion": 72
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.6,
+            15.15
+          ],
+          "dist_km": 330,
+          "azimut": -15,
+          "elevacion": 48
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6,
+          "tipo": "llover",
+          "area": [
+            [
+              -90.45,
+              15.38
+            ],
+            [
+              -89.9,
+              15.45
+            ],
+            [
+              -89.35,
+              15.5
+            ],
+            [
+              -89.0,
+              15.35
+            ],
+            [
+              -88.85,
+              15.1
+            ],
+            [
+              -89.3,
+              14.85
+            ],
+            [
+              -89.8,
+              14.82
+            ],
+            [
+              -90.3,
+              14.9
+            ]
+          ],
+          "area_max": [
+            [
+              -90.25,
+              15.35
+            ],
+            [
+              -89.8,
+              15.38
+            ],
+            [
+              -89.55,
+              15.2
+            ],
+            [
+              -89.6,
+              15.05
+            ],
+            [
+              -90.0,
+              15.05
+            ],
+            [
+              -90.3,
+              15.2
+            ]
+          ],
+          "intensidad": 0.7,
+          "tinte": "agua",
+          "nubes": 0.6,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "whoosh"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "caribe",
+      "texto": "Hora cero: 27 de octubre, 6 de la tarde. Frente a Honduras, Mitch sopla a 140 nudos.",
+      "titular": {
+        "kicker": "HORA CERO",
+        "texto": "27 de octubre, 6 de la tarde"
+      },
+      "camara": [
+        {
+          "dice": "Frente a Honduras",
+          "mira": [
+            -86.4,
+            16.3
+          ],
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": "mitch.centro",
+          "dist_km": 430,
+          "azimut": 10,
+          "elevacion": 55
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Frente a Honduras",
+          "lugar": "mitch-27",
+          "texto": "Mitch",
+          "sub": "Frente a Honduras"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "140 nudos",
+          "valor": "140",
+          "rotulo": "nudos de viento",
+          "cifra": "ruta-c19",
+          "fuente": "NHC",
+          "dura": 2.4
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "caribe",
+      "texto": "29 de octubre, 6 de la mañana: toca tierra en Honduras, ya con 70. Esa tarde, la costa caribe de Guatemala queda en aviso de tormenta.",
+      "titular": {
+        "kicker": "29 DE OCTUBRE",
+        "texto": "6 de la mañana"
+      },
+      "camara": [
+        {
+          "dice": "toca tierra en Honduras",
+          "mira": [
+            -86.1,
+            16.1
+          ],
+          "dist_km": 420,
+          "azimut": 10,
+          "elevacion": 56
+        },
+        {
+          "dice": "ya con 70",
+          "al": "fin",
+          "mira": [
+            -86.5,
+            16.0
+          ],
+          "dist_km": 450,
+          "azimut": 8,
+          "elevacion": 56
+        },
+        {
+          "dice": "Guatemala queda",
+          "mira": [
+            -88.55,
+            15.72
+          ],
+          "dist_km": 340,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -88.45,
+            15.72
+          ],
+          "dist_km": 360,
+          "azimut": 2,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "toca tierra en Honduras",
+          "tipo": "trazar",
+          "trazo": "trayectoria",
+          "hasta": "toca-tierra",
+          "dur": 1.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "toca tierra en Honduras",
+          "lugar": "toca-tierra",
+          "texto": "Toca tierra",
+          "sub": "Honduras",
+          "dura": 2.2
+        },
+        {
+          "dice": "la costa caribe",
+          "lugar": "costa-caribe",
+          "texto": "Costa caribe de Guatemala",
+          "sub": "Aviso de tormenta"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Guatemala queda",
+          "tipo": "pulso",
+          "sobre": [
+            "puerto-barrios",
+            "livingston"
+          ],
+          "radio_m": 25000
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "ya con 70",
+          "valor": "70",
+          "rotulo": "nudos al tocar tierra",
+          "cifra": "ruta-c20",
+          "fuente": "NHC"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "escena",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "caribe",
+      "texto": "Y se arrastra, a menos de 4 nudos. {31:m} de octubre, mediodía: ya es solo una depresión.",
+      "titular": {
+        "kicker": "31 DE OCTUBRE",
+        "texto": "Mediodía"
+      },
+      "camara": [
+        {
+          "dice": "Y se arrastra",
+          "mira": [
+            -86.6,
+            15.45
+          ],
+          "dist_km": 540,
+          "azimut": 8,
+          "elevacion": 57,
+          "al": "fin"
+        },
+        {
+          "dice": "{31:m} de octubre",
+          "mira": [
+            -87.3,
+            15.1
+          ],
+          "dist_km": 560,
+          "azimut": 10,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -87.8,
+            14.8
+          ],
+          "dist_km": 560,
+          "azimut": 5,
+          "elevacion": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Y se arrastra",
+          "tipo": "trazar",
+          "trazo": "trayectoria",
+          "desde": "toca-tierra",
+          "hasta_dice": "una depresión"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "ya es solo",
+          "lugar": "mitch-31",
+          "texto": "Depresión tropical"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "menos de 4 nudos",
+          "valor": "< 4",
+          "rotulo": "nudos de avance",
+          "cifra": "ruta-c07",
+          "fuente": "NHC"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "cuenca",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Pero la lluvia no se fue con el viento. 13 días de agua sobre las cuencas del Motagua y el Polochic, del 25 de octubre al 6 de noviembre. Entre {200:m} y 600 milímetros; lo peor, en el alto Polochic y la Sierra de las Minas.",
+      "camara": [
+        {
+          "mira": [
+            -89.55,
+            15.1
+          ],
+          "dist_km": 300,
+          "azimut": -10,
+          "elevacion": 52
+        },
+        {
+          "dice": "6 de noviembre",
+          "al": "fin",
+          "mira": [
+            -89.65,
+            15.15
+          ],
+          "dist_km": 230,
+          "azimut": -20,
+          "elevacion": 46
+        },
+        {
+          "dice": "lo peor",
+          "al": "fin",
+          "mira": [
+            -89.95,
+            15.2
+          ],
+          "dist_km": 170,
+          "azimut": -25,
+          "elevacion": 48
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Pero la lluvia",
+          "tipo": "llover",
+          "area": [
+            [
+              -90.45,
+              15.38
+            ],
+            [
+              -89.9,
+              15.45
+            ],
+            [
+              -89.35,
+              15.5
+            ],
+            [
+              -89.0,
+              15.35
+            ],
+            [
+              -88.85,
+              15.1
+            ],
+            [
+              -89.3,
+              14.85
+            ],
+            [
+              -89.8,
+              14.82
+            ],
+            [
+              -90.3,
+              14.9
+            ]
+          ],
+          "area_max": [
+            [
+              -90.25,
+              15.35
+            ],
+            [
+              -89.8,
+              15.38
+            ],
+            [
+              -89.55,
+              15.2
+            ],
+            [
+              -89.6,
+              15.05
+            ],
+            [
+              -90.0,
+              15.05
+            ],
+            [
+              -90.3,
+              15.2
+            ]
+          ],
+          "intensidad": 0.75,
+          "tinte": "agua",
+          "nubes": 0.6,
+          "queda": true,
+          "semilla": 2,
+          "hasta_dice": "6 de noviembre",
+          "sfx": "grave"
+        },
+        {
+          "dice": "cuencas del Motagua",
+          "tipo": "resaltar",
+          "pieza": "rios",
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "alto Polochic",
+          "lugar": "alto-polochic",
+          "texto": "Alto Polochic"
+        },
+        {
+          "dice": "Sierra de las Minas",
+          "lugar": "sierra-de-las-minas",
+          "texto": "Sierra de las Minas",
+          "dura": 2.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "lo peor",
+          "tipo": "pulso",
+          "sobre": [
+            "alto-polochic",
+            "sierra-de-las-minas"
+          ],
+          "radio_m": 14000
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "13 días",
+          "valor": "13",
+          "rotulo": "días de lluvia",
+          "cifra": "agua-c03",
+          "fuente": "USGS",
+          "dura": 3.0
+        },
+        {
+          "dice": "600 milímetros",
+          "valor": "600",
+          "rotulo": "mm de lluvia, donde fue peor",
+          "cifra": "agua-c02",
+          "fuente": "USGS"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "cuenca",
+      "texto": "Las laderas del Motagua y del Polochic cedieron: unos 11,500 deslizamientos.",
+      "camara": [
+        {
+          "dice": "cedieron",
+          "al": "fin",
+          "mira": [
+            -89.7,
+            15.1
+          ],
+          "dist_km": 140,
+          "azimut": -35,
+          "elevacion": 40
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Motagua",
+          "lugar": "deslizamientos.rio-motagua",
+          "texto": "Río Motagua"
+        },
+        {
+          "dice": "Polochic",
+          "lugar": "deslizamientos.rio-polochic",
+          "texto": "Río Polochic"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "11,500 deslizamientos",
+          "valor": "11,500",
+          "rotulo": "deslizamientos mapeados",
+          "cifra": "agua-c04",
+          "fuente": "USGS"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "cuenca",
+      "texto": "En Río Hondo, Zacapa, la noche del {31:m} de octubre, la gente despertó con el estruendo del río.",
+      "cambios": [
+        {
+          "dice": "la noche del {31:m} de octubre",
+          "mundo": "rio-hondo",
+          "transicion": "fundido",
+          "fundido_s": 0.3
+        }
+      ],
+      "camara": [
+        {
+          "dice": "En Río Hondo",
+          "mira": "rio-hondo",
+          "dist_km": 70,
+          "azimut": -20,
+          "elevacion": 45
+        },
+        {
+          "dice": "Zacapa",
+          "al": "fin",
+          "mira": "rio-hondo",
+          "dist_km": 30,
+          "azimut": -20,
+          "elevacion": 42
+        },
+        {
+          "dice": "la noche del {31:m} de octubre",
+          "mira": "crecida.barrio",
+          "dist_m": 110,
+          "azimut": 300,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "estruendo del río",
+          "tipo": "resaltar",
+          "lugar": "crecida.barrio",
+          "dur": 1.2,
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En Río Hondo",
+          "lugar": "rio-hondo",
+          "texto": "Río Hondo, Zacapa",
+          "hasta_dice": "la noche del {31:m} de octubre"
+        },
+        {
+          "dice": "la noche del {31:m} de octubre",
+          "lugar": "crecida.barrio",
+          "texto": "La orilla del río",
+          "sub": "Noche del 31 de octubre"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "escena",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "rio-hondo",
+      "texto": "La creciente arrasó la casa de un vecino. En la CA-9, cayó el puente Jones.",
+      "camara": [
+        {
+          "dice": "La creciente",
+          "mira": "crecida.barrio",
+          "dist_m": 70,
+          "azimut": 320,
+          "elevacion": 18
+        },
+        {
+          "dice": "arrasó la casa",
+          "mira": "crecida.orilla",
+          "dist_m": 85,
+          "azimut": 325,
+          "elevacion": 20
+        },
+        {
+          "dice": "En la CA-9",
+          "mira": "crecida.hueco",
+          "dist_m": 60,
+          "azimut": 340,
+          "elevacion": 16
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "cayó el puente",
+          "lugar": "crecida.hueco",
+          "texto": "El puente de la carretera"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El nororiente quedó aislado de la capital. El 6.3 % de los guatemaltecos resultó afectado.",
+      "camara": [
+        {
+          "mira": [
+            -89.55,
+            15.15
+          ],
+          "dist_km": 560,
+          "azimut": -40,
+          "elevacion": 64
+        },
+        {
+          "dice": "El 6.3 %",
+          "al": "fin",
+          "mira": [
+            -90.2,
+            15.5
+          ],
+          "dist_km": 600,
+          "azimut": -20,
+          "elevacion": 66
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "rios",
+          "dur": 2.0,
+          "sfx": "papel"
+        },
+        {
+          "dice": "El nororiente",
+          "tipo": "trazar",
+          "trazo": "lado-nororiente",
+          "dur": 1.4
+        },
+        {
+          "dice": "aislado",
+          "tipo": "trazar",
+          "trazo": "lado-capital",
+          "dur": 1.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "El nororiente",
+          "lugar": "zacapa",
+          "texto": "Zacapa",
+          "dura": 2.4
+        },
+        {
+          "dice": "El nororiente",
+          "lugar": "puerto-barrios",
+          "texto": "Puerto Barrios",
+          "dura": 2.4
+        },
+        {
+          "dice": "aislado",
+          "lugar": "guatemala",
+          "texto": "Capital",
+          "dura": 1.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "El nororiente",
+          "tipo": "pulso",
+          "sobre": [
+            "zacapa",
+            "puerto-barrios"
+          ],
+          "radio_m": 18000
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "El 6.3 %",
+          "valor": "6.3 %",
+          "rotulo": "de los guatemaltecos, afectados",
+          "cifra": "saldo-c14",
+          "fuente": "ONU"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "texto": "50,000 personas en albergues; 121 desaparecidos. El agua tapó los bananales de Izabal; el país perdió el 56 % del banano que esperaba.",
+      "camara": [
+        {
+          "dice": "El agua tapó",
+          "al": "fin",
+          "mira": [
+            -88.9,
+            15.45
+          ],
+          "dist_km": 260,
+          "azimut": 15,
+          "elevacion": 55
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Izabal",
+          "lugar": "morales",
+          "texto": "Izabal",
+          "sub": "Bananales bajo el agua"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Izabal",
+          "tipo": "pulso",
+          "sobre": [
+            "morales"
+          ],
+          "radio_m": 16000
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "50,000 personas",
+          "valor": "50,000",
+          "rotulo": "personas en albergues",
+          "cifra": "saldo-c11",
+          "fuente": "ONU",
+          "dura": 1.9
+        },
+        {
+          "dice": "121 desaparecidos",
+          "valor": "121",
+          "rotulo": "desaparecidos",
+          "cifra": "saldo-c08",
+          "fuente": "ONU",
+          "hasta_dice": "El agua tapó"
+        },
+        {
+          "dice": "el 56 %",
+          "valor": "56 %",
+          "rotulo": "del banano previsto, perdido",
+          "cifra": "saldo-c27",
+          "fuente": "FAO"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "escena",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "texto": "El daño: {748:m} millones de dólares. En Washington, el mundo comprometió más de 6 mil millones para reconstruir Centroamérica.",
+      "camara": [
+        {
+          "dice": "En Washington",
+          "al": "fin",
+          "mira": [
+            -88.0,
+            14.8
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "dice": "reconstruir Centroamérica",
+          "al": "fin",
+          "mira": [
+            -87.0,
+            14.0
+          ],
+          "dist_km": 1400,
+          "azimut": 0,
+          "elevacion": 70
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "{748:m} millones",
+          "valor": "748 millones",
+          "rotulo": "de dólares de daño en Guatemala",
+          "cifra": "saldo-c17",
+          "fuente": "CEPAL",
+          "hasta_dice": "En Washington"
+        },
+        {
+          "dice": "más de 6 mil millones",
+          "valor": "6 mil",
+          "rotulo": "millones de US$ o más, para Centroamérica",
+          "cifra": "saldo-c32",
+          "fuente": "BID"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "regreso",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El ojo se quedó en Honduras: a Guatemala la rompió el agua.",
+      "final": "El ojo se quedó en Honduras. A Guatemala la rompió el agua.",
+      "camara": [
+        {
+          "mira": [
+            -87.4,
+            15.6
+          ],
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 70
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -89.6,
+            15.15
+          ],
+          "dist_km": 380,
+          "azimut": -15,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "a Guatemala",
+          "tipo": "llover",
+          "area": [
+            [
+              -90.45,
+              15.38
+            ],
+            [
+              -89.9,
+              15.45
+            ],
+            [
+              -89.35,
+              15.5
+            ],
+            [
+              -89.0,
+              15.35
+            ],
+            [
+              -88.85,
+              15.1
+            ],
+            [
+              -89.3,
+              14.85
+            ],
+            [
+              -89.8,
+              14.82
+            ],
+            [
+              -90.3,
+              14.9
+            ]
+          ],
+          "area_max": [
+            [
+              -90.25,
+              15.35
+            ],
+            [
+              -89.8,
+              15.38
+            ],
+            [
+              -89.55,
+              15.2
+            ],
+            [
+              -89.6,
+              15.05
+            ],
+            [
+              -90.0,
+              15.05
+            ],
+            [
+              -90.3,
+              15.2
+            ]
+          ],
+          "intensidad": 0.7,
+          "tinte": "agua",
+          "nubes": 0.5,
+          "queda": true,
+          "semilla": 1,
+          "dur": 3.0,
+          "sfx": "resolucion"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "El video es una efeméride de 1998 contada como reconstrucción: el mundo del gancho (caribe) en contorno se lee como lámina de época, con la tinta del relieve y la frontera, y deja el remolino y la trayectoria como lo único vivo; además contorno es siempre de día y las marcas de tiempo saltan entre la tarde, la mañana y el mediodía sin fingir una hora. El segundo mejor es noche: separa muy bien Guatemala encendida de Honduras a oscuras y el remolino brillaría, pero noche es el global de 3 de los últimos 6 videos y su oscuridad diría «de noche» en marcas que pasan a las 6 de la mañana y al mediodía. Por mundo: cuenca en color (el relieve con tinta por altura hace leer la Sierra de las Minas entre los dos valles; no plano, cuyas curvas se amontonan en la sierra vista de lejos), rio-hondo en dia con hora noche (una escena de cerca con ventanas y faros encendidos; no noche, que es el país a oscuras con luces puntuales y no una escena con sombras), saldo en papel (Blender: el mapa de época de una efeméride, solo con ríos, frontera, lagos, resaltar y pulsos sobre lugares fijos; no contorno para no repetir el lenguaje del gancho en el saldo).",
+    "confianza": "alta",
+    "elegido_por_usuario": true,
+    "candidatos": [
+      "contorno",
+      "noche"
+    ]
+  },
+  "idea_visual": "Un remolino blanco se queda trabado sobre Honduras y nunca cruza como huracán; lo que entra a Guatemala es el agua: el Motagua y el Polochic se encienden y sus laderas se derrumban.",
+  "protagonista": "mitch",
+  "mundos": {
+    "caribe": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "contorno",
+      "lugares": {
+        "mitch-27": {
+          "lon": -85.6,
+          "lat": 16.6,
+          "nombre": "27 oct, 18:00"
+        },
+        "toca-tierra": {
+          "lon": -85.7,
+          "lat": 15.9,
+          "nombre": "Toca tierra en Honduras"
+        },
+        "mitch-31": {
+          "lon": -88.5,
+          "lat": 14.5,
+          "nombre": "31 oct, 06:00"
+        },
+        "costa-caribe": {
+          "lon": -88.6,
+          "lat": 15.72,
+          "nombre": "Costa caribe de Guatemala"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Motagua",
+            "Río Polochic"
+          ]
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "trayectoria",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -85.6,
+              16.6
+            ],
+            [
+              -85.7,
+              15.9
+            ],
+            [
+              -85.6,
+              15.8
+            ],
+            [
+              -85.7,
+              15.6
+            ],
+            [
+              -85.9,
+              15.4
+            ],
+            [
+              -86.1,
+              15.2
+            ],
+            [
+              -86.5,
+              14.9
+            ],
+            [
+              -87.0,
+              14.7
+            ],
+            [
+              -87.7,
+              14.5
+            ],
+            [
+              -88.5,
+              14.5
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 4
+        },
+        {
+          "id": "mitch",
+          "tipo": "ciclon",
+          "claves": [
+            {
+              "t": 0.0,
+              "en": [
+                -85.6,
+                16.6
+              ],
+              "kt": 140
+            },
+            {
+              "t": 12.8,
+              "en": [
+                -85.6,
+                16.6
+              ],
+              "kt": 140
+            },
+            {
+              "t": 16.4,
+              "en": [
+                -85.7,
+                15.9
+              ],
+              "kt": 70
+            },
+            {
+              "t": 23.1,
+              "en": [
+                -85.6,
+                15.8
+              ],
+              "kt": 60
+            },
+            {
+              "t": 24.4,
+              "en": [
+                -85.9,
+                15.4
+              ],
+              "kt": 50
+            },
+            {
+              "t": 25.8,
+              "en": [
+                -86.5,
+                14.9
+              ],
+              "kt": 45
+            },
+            {
+              "t": 27.8,
+              "en": [
+                -87.7,
+                14.5
+              ],
+              "kt": 40
+            },
+            {
+              "t": 29.4,
+              "en": [
+                -88.5,
+                14.5
+              ],
+              "kt": 30
+            }
+          ],
+          "radio_km": 250,
+          "giro_s": 20,
+          "lluvia": 0.4,
+          "nubes": 0.85,
+          "semilla": 3,
+          "_sostiene": "claves = puntos best track NHC: ruta-c19 (27 oct 18:00), ruta-c20 (29 oct 06:00, toca tierra), ruta-c21, c23, c25, c27 y c28 (31 oct 06:00, 14.5N 88.5W); a 30 kt se dibuja como depresión (ruta-h09: depresión a las 12:00 del 31). Ninguna clave dentro de Guatemala. La última clave devuelve el remolino al punto donde tocó tierra para el cierre (el bucle), fuera de cuadro.",
+          "_tiempos": "claves en segundos de la voz real (tiempos.json, real: true): quieto en mitch-27 hasta «Veintinueve» (12.8), llega a toca-tierra tras «toca tierra» (16.4), arrastre desde «Y se arrastra» (23.1) hasta el último punto antes de «depresión» (29.4)"
+        }
+      ],
+      "protagonista": "mitch",
+      "sostiene_trazo": "Los puntos de la trayectoria son los del best track del NHC (ruta-c19 a ruta-c28, 27 oct 18:00 a 31 oct 06:00 hora de Guatemala), todos sobre el mar o Honduras; ningún punto dentro de Guatemala (no_afirmar).",
+      "nota_camara": "El set termina en lon −85.4: el remolino y el toque de tierra (−85.7) quedan a ~30 km del borde; la cámara mira desde el oeste-suroeste para dejar el borde fuera del cuadro."
+    },
+    "cuenca": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "estilo": "color",
+      "lugares": {
+        "sierra-de-las-minas": {
+          "lon": -89.75,
+          "lat": 15.12,
+          "nombre": "Sierra de las Minas"
+        },
+        "alto-polochic": {
+          "lon": -90.07,
+          "lat": 15.29,
+          "nombre": "Alto Polochic"
+        }
+      },
+      "piezas": [
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Motagua",
+            "Río Polochic"
+          ],
+          "grosor": 1.6
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Izabal"
+          ]
+        },
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "deslizamientos",
+          "tipo": "deslizamientos",
+          "area": [
+            [
+              -90.45,
+              15.38
+            ],
+            [
+              -89.9,
+              15.45
+            ],
+            [
+              -89.35,
+              15.5
+            ],
+            [
+              -89.0,
+              15.35
+            ],
+            [
+              -88.85,
+              15.1
+            ],
+            [
+              -89.3,
+              14.85
+            ],
+            [
+              -89.8,
+              14.82
+            ],
+            [
+              -90.3,
+              14.9
+            ]
+          ],
+          "rios": [
+            "motagua",
+            "polochic"
+          ],
+          "pendiente_min": 20,
+          "densidad": 0.6,
+          "cerca_km": 10,
+          "largo_km": 2.2,
+          "oleadas": 3,
+          "aparecer_desde": 46.13,
+          "aparecer_s": 4,
+          "tono": "tierra",
+          "semilla": 3,
+          "_sostiene": "agua-h04 (USGS): miles de deslizamientos en las laderas del Motagua y el Polochic; cantidad dibujada ilustrativa."
+        }
+      ],
+      "protagonista": "rios"
+    },
+    "rio-hondo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "noche",
+      "hora_razon": "La creciente llegó la noche del 31 de octubre y la madrugada del 1 de noviembre: la gente despertó con el estruendo (visual-rio-hondo-h01, agua-h08).",
+      "aviso": "Esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 4
+        },
+        {
+          "id": "crecida",
+          "tipo": "puentecrecida",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "nivel": 0.3,
+          "nivel_final": 0.85,
+          "crece_desde": 4.3,
+          "crece_s": 6,
+          "casas": 12,
+          "arrastra_casas": 1,
+          "arrastra_s": 4.8,
+          "cae_puente_s": 9.1,
+          "vecinos": 10,
+          "salen_s": 4.1,
+          "linternas": true,
+          "carros": 0,
+          "semilla": 3,
+          "ventanas": true,
+          "ventanas_s": 2.9,
+          "gente_tamano": 2.5
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "puntos": [
+            [
+              110,
+              -55
+            ],
+            [
+              175,
+              -62
+            ]
+          ],
+          "claves": [
+            {
+              "t": 54.23,
+              "s": 0
+            },
+            {
+              "t": 63.23,
+              "s": "100%"
+            }
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "puntos": [
+            [
+              118,
+              -80
+            ],
+            [
+              185,
+              -90
+            ]
+          ],
+          "claves": [
+            {
+              "t": 54.83,
+              "s": 0
+            },
+            {
+              "t": 63.83,
+              "s": "100%"
+            }
+          ],
+          "tamano": 1.4
+        }
+      ],
+      "protagonista": "crecida",
+      "escena": {
+        "que_pasa": "De noche, la creciente del río despierta a la gente con su estruendo; el agua turbia, cargada de arena, junta sus cauces, arrasa una casa de la orilla y cae un puente de la carretera.",
+        "quien": "vecinos de la orilla que despiertan y se alejan del río",
+        "con_que": "nada: casas sencillas sin material afirmado y un puente genérico de carretera",
+        "se_mueve": "el río sube turbio y junta sus cauces; una casa de la orilla se va con el agua; cae el tramo de un puente; los vecinos salen y se alejan hacia lo alto",
+        "sostiene": [
+          {
+            "que": "la creciente de noche que despierta a la gente con su ruido",
+            "hecho": "visual-rio-hondo-h01"
+          },
+          {
+            "que": "la corriente crecida, turbia y cargada de arena, en varios cauces",
+            "hecho": "visual-rio-hondo-h02"
+          },
+          {
+            "que": "una casa de la orilla arrasada por el Motagua (una vivienda)",
+            "hecho": "visual-rio-hondo-h03"
+          },
+          {
+            "que": "un puente de la carretera destruido (Jones, CA-9)",
+            "hecho": "visual-rio-hondo-h04"
+          },
+          {
+            "que": "varios puentes destruidos en el municipio",
+            "hecho": "visual-rio-hondo-h05"
+          },
+          {
+            "que": "vecinos que quieren salir y apenas ven en la noche",
+            "hecho": "visual-rio-hondo-h06"
+          },
+          {
+            "que": "la forma del puente, su caída y el material de las casas",
+            "generico": true
+          },
+          {
+            "que": "el monte y los cerros del fondo (sin luces: ninguna fuente habla de ellas)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "saldo": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "papel",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Motagua",
+            "Río Polochic"
+          ]
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "lado-nororiente",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -88.595,
+              15.728
+            ],
+            [
+              -89.53,
+              14.971
+            ],
+            [
+              -89.825,
+              14.872
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 4,
+          "lev_m": 400
+        },
+        {
+          "id": "lado-capital",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.513,
+              14.642
+            ],
+            [
+              -89.972,
+              14.823
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 4,
+          "lev_m": 400
+        }
+      ],
+      "protagonista": "rios"
+    },
+    "regreso": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "contorno",
+      "lugares": {
+        "mitch-27": {
+          "lon": -85.6,
+          "lat": 16.6,
+          "nombre": "27 oct, 18:00"
+        },
+        "toca-tierra": {
+          "lon": -85.7,
+          "lat": 15.9,
+          "nombre": "Toca tierra en Honduras"
+        },
+        "mitch-31": {
+          "lon": -88.5,
+          "lat": 14.5,
+          "nombre": "31 oct, 06:00"
+        },
+        "costa-caribe": {
+          "lon": -88.6,
+          "lat": 15.72,
+          "nombre": "Costa caribe de Guatemala"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Motagua",
+            "Río Polochic"
+          ]
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "mitch",
+          "tipo": "ciclon",
+          "claves": [
+            {
+              "t": 95.6,
+              "en": [
+                -85.7,
+                15.9
+              ],
+              "kt": 70
+            }
+          ],
+          "radio_km": 250,
+          "giro_s": 20,
+          "lluvia": 0.4,
+          "nubes": 0.85,
+          "semilla": 3,
+          "_sostiene": "el remolino donde tocó tierra (ruta-c20, 29 oct 06:00, Honduras): el bucle del cierre."
+        }
+      ],
+      "protagonista": "mitch",
+      "nota_camara": "El set termina en lon −85.4: el remolino y el toque de tierra (−85.7) quedan a ~30 km del borde; la cámara mira desde el oeste-suroeste para dejar el borde fuera del cuadro."
+    }
+  },
+  "pie": "Relieve: Mapzen · Lugares: © OpenStreetMap · Frontera: Natural Earth · Trayectoria: NHC · Lluvia y deslizamientos: USGS",
+  "gancho": {
+    "id": "g3",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "A Guatemala, Mitch no llegó como huracán: llegó como lluvia. Hora cero: 27 de octubre, 6 de la tarde. Frente a Honduras, Mitch sopla a 140 nudos. 29 de octubre, 6 de la mañana: toca tierra en Honduras, ya con 70. Esa tarde, la costa caribe de Guatemala queda en aviso de tormenta. Y se arrastra, a menos de 4 nudos. {31:m} de octubre, mediodía: ya es solo una depresión. Pero la lluvia no se fue con el viento. 13 días de agua sobre las cuencas del Motagua y el Polochic, del 25 de octubre al 6 de noviembre. Entre {200:m} y 600 milímetros; lo peor, en el alto Polochic y la Sierra de las Minas. Las laderas del Motagua y del Polochic cedieron: unos 11,500 deslizamientos. En Río Hondo, Zacapa, la noche del {31:m} de octubre, la gente despertó con el estruendo del río. La creciente arrasó la casa de un vecino. En la CA-9, cayó el puente Jones. El nororiente quedó aislado de la capital. El 6.3 % de los guatemaltecos resultó afectado. 50,000 personas en albergues; 121 desaparecidos. El agua tapó los bananales de Izabal; el país perdió el 56 % del banano que esperaba. El daño: {748:m} millones de dólares. En Washington, el mundo comprometió más de 6 mil millones para reconstruir Centroamérica. El ojo se quedó en Honduras: a Guatemala la rompió el agua.",
+  "palabra_clave": "huracán Mitch",
+  "no_afirmar": [
+    "Que Mitch tocó tierra o entró a Guatemala, o que llegó como huracán o como tormenta tropical: tocó tierra en Honduras el 29 de octubre; a Guatemala llegó como depresión y lo que hizo el daño fue la lluvia. Por eso la trayectoria no se dibuja dentro de Guatemala.",
+    "Por qué departamento pasó el centro, o la hora de cruce de la frontera: ninguna línea, marca ni pin del centro dentro de Guatemala.",
+    "Minuto a minuto: el best track es cada 6 horas; las marcas de tiempo son esas posiciones en hora de Guatemala.",
+    "«El huracán de octubre más fuerte de la historia» (ruta-h05 en disputa).",
+    "Ninguna cifra de muertos de Guatemala ni de la región (258/263/268 en disputa): fuera del video, también en pantalla y captions.",
+    "Que el Michatoya inundó Amatitlán (JICA: fue el río Seco): no se usa agua-c09 ni agua-c10 ni se dibuja la mancha.",
+    "Que La Palmilla y Teculután están sobre la CA-9: en la CA-9 solo Jones y Santiago.",
+    "Que Mitch creó o reformó la CONRED o trajo sistemas de alerta nuevos.",
+    "Que la hidroeléctrica de Río Hondo está sobre el Motagua (está junto al río Colorado): no se dibuja ni se dice.",
+    "Que los 200–600 mm son de todo el país: son del área de estudio del Motagua y el Polochic; ni mm en Puerto Barrios o Zacapa; los 35 pulgadas son de Honduras/Nicaragua.",
+    "Cuántos puentes cayeron en total (25 dañados vs 37 destruidos): no se suman ni se dice un total.",
+    "Que 734,198 afectados, 108,594 evacuados y 105,000 damnificados son lo mismo.",
+    "Qué recibió Guatemala del Grupo Consultivo: la cifra de más de US$6,000 millones es regional.",
+    "La fecha exacta de entrada de Mitch a Guatemala (27 vs 31 de octubre) y la hora del estado de calamidad.",
+    "La cantidad de cicatrices dibujadas y de gotas de lluvia es ilustrativa: el número solo se lee en la capa.",
+    "Que el puente Jones cruzaba el Motagua: el Motagua arrasó una casa en Los Marines; bajo el puente Jones corría el río Jones. El río del esquema no se rotula.",
+    "Material, tramos o forma de caer del puente Jones, y material de las casas: dibujo genérico. Una sola casa arrasada, no un barrio.",
+    "Luz, ventanas encendidas, linternas, tráfico o un conductor que frena en la CA-9 esa noche: sin fuente (la pieza va sin linternas ni vehículos).",
+    "Hora exacta de la creciente o de la caída del puente; muertos en Río Hondo o cuántas casas cayeron en Los Marines.",
+    "El alto Polochic y la Sierra de las Minas se marcan como la zona del máximo (USGS: 400–600 mm); los polígonos de lluvia son aproximados al área de estudio.",
+    "Escena 9: las dos líneas son la conexión del nororiente con la capital en recta, no el trazo de la CA-9; el hueco entre ellas dice que quedó cortada (agua-h11), no marca un puente ni el punto exacto del corte."
+  ],
+  "hechos_voz": [
+    "ruta-h08",
+    "ruta-h09",
+    "ruta-h10",
+    "ruta-h11",
+    "agua-h01",
+    "agua-h02",
+    "agua-h04",
+    "agua-h08",
+    "visual-rio-hondo-h03",
+    "visual-rio-hondo-h04",
+    "agua-h11",
+    "agua-h09",
+    "saldo-h03",
+    "saldo-h04",
+    "saldo-h06",
+    "saldo-h09",
+    "saldo-h16"
+  ],
+  "caption": {
+    "tiktok": "El huracán Mitch no llegó a Guatemala como huracán: llegó como lluvia. Octubre de 1998, hora por hora: tocó tierra en Honduras con 70 nudos, se arrastró a menos de 4 nudos y sobre el Motagua y el Polochic cayeron de 200 a 600 mm en 13 días. 11,500 deslizamientos en el Motagua y el Polochic. #Guatemala #Mitch #huracán #historia",
+    "instagram": "Mitch nunca cruzó a Guatemala como huracán. Tocó tierra en Honduras el 29 de octubre de 1998 con 70 nudos y se arrastró a menos de 4 nudos. Lo que llegó fue el agua: de 200 a 600 mm en 13 días sobre las cuencas del Motagua y el Polochic y unos 11,500 deslizamientos en las laderas del Motagua y el Polochic (USGS). El 6.3 % de los guatemaltecos resultó afectado (ONU) y el daño llegó a US$748 millones (CEPAL).\n\n#Guatemala #HuracánMitch #Mitch1998 #historia #Zacapa",
+    "facebook": "Lo que pocos recuerdan: Mitch no llegó a Guatemala como huracán. Tocó tierra en Honduras el 29 de octubre de 1998 y se arrastró a menos de 4 nudos. Lo que cayó aquí fue el agua: de 200 a 600 mm en 13 días sobre las cuencas del Motagua y el Polochic y unos 11,500 deslizamientos en el Motagua y el Polochic. En Río Hondo, Zacapa, la gente despertó con el estruendo del río. 50,000 personas en albergues, 121 desaparecidos y US$748 millones de daño. ¿Dónde estabas tú o tu familia en esos días?",
+    "shorts": "Mitch no llegó a Guatemala como huracán: llegó como lluvia\nOctubre de 1998: tocó tierra en Honduras y en las cuencas del Motagua y el Polochic cayeron de 200 a 600 mm en 13 días, con 11,500 deslizamientos en el Motagua y el Polochic. #Shorts #Guatemala #Mitch"
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-11-29",
+      "escena": 3,
+      "elemento": "marcas:1",
+      "antes": {
+        "dice": "Guatemala queda"
+      },
+      "cambios": {
+        "dice": "la costa caribe"
+      },
+      "quita": [],
+      "por": "M3D4 marca Costa caribe de Guatemala dura 2.5 s, se lee en 2.6 s"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 4,
+      "elemento": "camara:0",
+      "antes": {
+        "mira": "mitch.centro",
+        "dist_km": 420
+      },
+      "cambios": {
+        "mira": [
+          -87.3,
+          15.1
+        ],
+        "dist_km": 560
+      },
+      "quita": [],
+      "por": "M3D6 trazar escena 4: centro en cámara 56 %; la cámara abre al recorrido entero"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 4,
+      "elemento": "camara:+0",
+      "antes": null,
+      "cambios": {
+        "dice": "Y se arrastra",
+        "al": "fin",
+        "mira": [
+          -86.6,
+          15.45
+        ],
+        "dist_km": 540,
+        "azimut": 8,
+        "elevacion": 57
+      },
+      "quita": [],
+      "por": "3C2 retoque: el remolino y el trazo desde toca-tierra en cuadro con «Y se arrastra» (la cámara 0 congelada queda igual, ahora camara:1); mira y dist ajustadas por M3D3"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 8,
+      "elemento": "camara:1",
+      "antes": null,
+      "cambios": {
+        "dice": "arrasó la casa",
+        "mira": "crecida.orilla",
+        "dist_m": 85,
+        "azimut": 325,
+        "elevacion": 20
+      },
+      "quita": [],
+      "por": "3C11 retoque: la casa que se va en cuadro con «arrasó la casa» antes de pasar al puente"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 7,
+      "elemento": "mundos.rio-hondo.crecida",
+      "antes": {
+        "ventanas": false,
+        "gente_tamano": 2.2,
+        "salen_s": 3.3,
+        "vecinos": 8,
+        "arrastra_s": 6.2
+      },
+      "cambios": {
+        "ventanas": true,
+        "gente_tamano": 2.5,
+        "salen_s": 2.3,
+        "vecinos": 10,
+        "arrastra_s": 4.8
+      },
+      "quita": [],
+      "por": "3C11 retoque: ventanas encendidas y vecinos que salen con «despertó…estruendo»; la casa se va con «arrasó»"
+    }
+  ],
+  "id": "video3d-mitch-1998",
+  "slug": "mitch-1998",
+  "tema": "El día que: Mitch, octubre de 1998, minuto a minuto en Guatemala",
+  "fecha": "2026-11-29",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 101.9,
+  "creditos_voz": 1445
+}

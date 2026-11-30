@@ -1,0 +1,1105 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "cielo",
+  "fps": 30,
+  "duracion_s": 50.6667,
+  "protagonista": "pueblo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "EL PUEBLO DE 100 · 1",
+        "texto": "La pobreza parte a Guatemala en dos. ¿Y tú?",
+        "hasta": 5.6
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "56",
+        "rotulo": "de cada 100 viven en pobreza",
+        "t": 9.3333,
+        "hasta": 13.2667
+      },
+      {
+        "valor": "44",
+        "rotulo": "de cada 100 no son pobres",
+        "t": 24.6667,
+        "hasta": 28.0333
+      },
+      {
+        "valor": "40",
+        "rotulo": "de cada 100 en pobreza no extrema",
+        "fuente": "INE, ENCOVI 2023 (vía La Hora)",
+        "t": 28.5667,
+        "hasta": 35.0333
+      },
+      {
+        "valor": "16",
+        "rotulo": "de cada 100 en pobreza extrema",
+        "fuente": "INE, ENCOVI 2023 (vía La Hora)",
+        "t": 35.7667,
+        "hasta": 41.1333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Si",
+        "start": 0.0,
+        "end": 0.254
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.285,
+        "end": 0.686
+      },
+      {
+        "text": "fuera",
+        "start": 0.739,
+        "end": 0.939
+      },
+      {
+        "text": "un",
+        "start": 0.982,
+        "end": 1.024
+      },
+      {
+        "text": "pueblo",
+        "start": 1.087,
+        "end": 1.404
+      },
+      {
+        "text": "de",
+        "start": 1.446,
+        "end": 1.52
+      },
+      {
+        "text": "cien,",
+        "start": 1.562,
+        "end": 2.058
+      },
+      {
+        "text": "la",
+        "start": 2.195,
+        "end": 2.28
+      },
+      {
+        "text": "pobreza",
+        "start": 2.333,
+        "end": 2.775
+      },
+      {
+        "text": "lo",
+        "start": 2.828,
+        "end": 2.903
+      },
+      {
+        "text": "partiría",
+        "start": 2.955,
+        "end": 3.441
+      },
+      {
+        "text": "así.",
+        "start": 3.473,
+        "end": 3.947
+      },
+      {
+        "text": "Que",
+        "start": 4.247,
+        "end": 4.375
+      },
+      {
+        "text": "vuelvan",
+        "start": 4.395,
+        "end": 4.712
+      },
+      {
+        "text": "todos",
+        "start": 4.775,
+        "end": 5.071
+      },
+      {
+        "text": "a",
+        "start": 5.134,
+        "end": 5.155
+      },
+      {
+        "text": "la",
+        "start": 5.197,
+        "end": 5.25
+      },
+      {
+        "text": "plaza",
+        "start": 5.303,
+        "end": 5.735
+      },
+      {
+        "text": "y",
+        "start": 5.841,
+        "end": 5.905
+      },
+      {
+        "text": "den",
+        "start": 5.978,
+        "end": 6.126
+      },
+      {
+        "text": "un",
+        "start": 6.232,
+        "end": 6.348
+      },
+      {
+        "text": "paso",
+        "start": 6.422,
+        "end": 6.685
+      },
+      {
+        "text": "al",
+        "start": 6.717,
+        "end": 6.781
+      },
+      {
+        "text": "frente",
+        "start": 6.855,
+        "end": 7.203
+      },
+      {
+        "text": "quienes",
+        "start": 7.266,
+        "end": 7.509
+      },
+      {
+        "text": "viven",
+        "start": 7.583,
+        "end": 7.867
+      },
+      {
+        "text": "en",
+        "start": 7.91,
+        "end": 7.952
+      },
+      {
+        "text": "pobreza.",
+        "start": 8.005,
+        "end": 8.744
+      },
+      {
+        "text": "Son",
+        "start": 9.145,
+        "end": 9.355
+      },
+      {
+        "text": "el",
+        "start": 9.43,
+        "end": 9.525
+      },
+      {
+        "text": "56 %:",
+        "start": 9.598,
+        "end": 11.383
+      },
+      {
+        "text": "más",
+        "start": 11.604,
+        "end": 11.815
+      },
+      {
+        "text": "de",
+        "start": 11.857,
+        "end": 11.91
+      },
+      {
+        "text": "la",
+        "start": 11.942,
+        "end": 11.995
+      },
+      {
+        "text": "mitad",
+        "start": 12.036,
+        "end": 12.364
+      },
+      {
+        "text": "del",
+        "start": 12.395,
+        "end": 12.501
+      },
+      {
+        "text": "pueblo.",
+        "start": 12.554,
+        "end": 13.114
+      },
+      {
+        "text": "Es",
+        "start": 13.393,
+        "end": 13.583
+      },
+      {
+        "text": "la",
+        "start": 13.647,
+        "end": 13.71
+      },
+      {
+        "text": "primera",
+        "start": 13.752,
+        "end": 14.1
+      },
+      {
+        "text": "medición",
+        "start": 14.142,
+        "end": 14.596
+      },
+      {
+        "text": "oficial",
+        "start": 14.639,
+        "end": 15.124
+      },
+      {
+        "text": "en",
+        "start": 15.177,
+        "end": 15.219
+      },
+      {
+        "text": "una",
+        "start": 15.293,
+        "end": 15.419
+      },
+      {
+        "text": "década.",
+        "start": 15.462,
+        "end": 16.085
+      },
+      {
+        "text": "Y",
+        "start": 16.433,
+        "end": 16.486
+      },
+      {
+        "text": "uno",
+        "start": 16.591,
+        "end": 16.739
+      },
+      {
+        "text": "de",
+        "start": 16.791,
+        "end": 16.866
+      },
+      {
+        "text": "estos",
+        "start": 16.929,
+        "end": 17.256
+      },
+      {
+        "text": "cien",
+        "start": 17.277,
+        "end": 17.583
+      },
+      {
+        "text": "eres",
+        "start": 17.668,
+        "end": 17.91
+      },
+      {
+        "text": "tú.",
+        "start": 17.963,
+        "end": 18.322
+      },
+      {
+        "text": "Pero",
+        "start": 18.799,
+        "end": 18.989
+      },
+      {
+        "text": "la",
+        "start": 19.03,
+        "end": 19.083
+      },
+      {
+        "text": "pobreza",
+        "start": 19.126,
+        "end": 19.548
+      },
+      {
+        "text": "no",
+        "start": 19.632,
+        "end": 19.738
+      },
+      {
+        "text": "pesa",
+        "start": 19.79,
+        "end": 20.065
+      },
+      {
+        "text": "igual",
+        "start": 20.118,
+        "end": 20.392
+      },
+      {
+        "text": "para",
+        "start": 20.455,
+        "end": 20.614
+      },
+      {
+        "text": "todos.",
+        "start": 20.667,
+        "end": 21.141
+      },
+      {
+        "text": "Que",
+        "start": 21.331,
+        "end": 21.448
+      },
+      {
+        "text": "cada",
+        "start": 21.5,
+        "end": 21.711
+      },
+      {
+        "text": "quien",
+        "start": 21.764,
+        "end": 21.943
+      },
+      {
+        "text": "camine",
+        "start": 21.996,
+        "end": 22.376
+      },
+      {
+        "text": "a",
+        "start": 22.419,
+        "end": 22.439
+      },
+      {
+        "text": "su",
+        "start": 22.482,
+        "end": 22.577
+      },
+      {
+        "text": "rincón",
+        "start": 22.661,
+        "end": 23.073
+      },
+      {
+        "text": "de",
+        "start": 23.126,
+        "end": 23.179
+      },
+      {
+        "text": "la",
+        "start": 23.231,
+        "end": 23.295
+      },
+      {
+        "text": "plaza.",
+        "start": 23.337,
+        "end": 23.928
+      },
+      {
+        "text": "Aquí,",
+        "start": 24.248,
+        "end": 24.681
+      },
+      {
+        "text": "el",
+        "start": 24.713,
+        "end": 24.85
+      },
+      {
+        "text": "44 %,",
+        "start": 24.914,
+        "end": 26.592
+      },
+      {
+        "text": "que",
+        "start": 26.729,
+        "end": 26.835
+      },
+      {
+        "text": "no",
+        "start": 26.94,
+        "end": 27.098
+      },
+      {
+        "text": "es",
+        "start": 27.162,
+        "end": 27.235
+      },
+      {
+        "text": "pobre.",
+        "start": 27.309,
+        "end": 27.805
+      },
+      {
+        "text": "Aquí,",
+        "start": 28.233,
+        "end": 28.623
+      },
+      {
+        "text": "el",
+        "start": 28.666,
+        "end": 28.782
+      },
+      {
+        "text": "39.8 %:",
+        "start": 28.824,
+        "end": 31.072
+      },
+      {
+        "text": "le",
+        "start": 31.325,
+        "end": 31.4
+      },
+      {
+        "text": "alcanza",
+        "start": 31.431,
+        "end": 31.863
+      },
+      {
+        "text": "la",
+        "start": 31.906,
+        "end": 31.969
+      },
+      {
+        "text": "comida,",
+        "start": 32.011,
+        "end": 32.433
+      },
+      {
+        "text": "pero",
+        "start": 32.476,
+        "end": 32.74
+      },
+      {
+        "text": "no",
+        "start": 32.877,
+        "end": 33.035
+      },
+      {
+        "text": "la",
+        "start": 33.088,
+        "end": 33.161
+      },
+      {
+        "text": "salud",
+        "start": 33.214,
+        "end": 33.658
+      },
+      {
+        "text": "ni",
+        "start": 33.795,
+        "end": 33.921
+      },
+      {
+        "text": "la",
+        "start": 33.974,
+        "end": 34.038
+      },
+      {
+        "text": "educación.",
+        "start": 34.08,
+        "end": 34.84
+      },
+      {
+        "text": "Y",
+        "start": 35.234,
+        "end": 35.297
+      },
+      {
+        "text": "aquí,",
+        "start": 35.381,
+        "end": 35.761
+      },
+      {
+        "text": "el",
+        "start": 35.804,
+        "end": 35.941
+      },
+      {
+        "text": "16.2 %:",
+        "start": 36.015,
+        "end": 38.13
+      },
+      {
+        "text": "lo",
+        "start": 38.382,
+        "end": 38.467
+      },
+      {
+        "text": "que",
+        "start": 38.51,
+        "end": 38.572
+      },
+      {
+        "text": "consume",
+        "start": 38.615,
+        "end": 39.069
+      },
+      {
+        "text": "no",
+        "start": 39.153,
+        "end": 39.27
+      },
+      {
+        "text": "cubre",
+        "start": 39.322,
+        "end": 39.565
+      },
+      {
+        "text": "ni",
+        "start": 39.607,
+        "end": 39.671
+      },
+      {
+        "text": "la",
+        "start": 39.712,
+        "end": 39.776
+      },
+      {
+        "text": "comida",
+        "start": 39.818,
+        "end": 40.145
+      },
+      {
+        "text": "básica.",
+        "start": 40.188,
+        "end": 40.821
+      },
+      {
+        "text": "Ahora",
+        "start": 41.45,
+        "end": 41.84
+      },
+      {
+        "text": "piensa",
+        "start": 41.914,
+        "end": 42.22
+      },
+      {
+        "text": "en",
+        "start": 42.241,
+        "end": 42.294
+      },
+      {
+        "text": "tu",
+        "start": 42.347,
+        "end": 42.421
+      },
+      {
+        "text": "cuadra.",
+        "start": 42.473,
+        "end": 43.054
+      },
+      {
+        "text": "Más",
+        "start": 43.275,
+        "end": 43.476
+      },
+      {
+        "text": "de",
+        "start": 43.508,
+        "end": 43.55
+      },
+      {
+        "text": "la",
+        "start": 43.592,
+        "end": 43.645
+      },
+      {
+        "text": "mitad",
+        "start": 43.698,
+        "end": 44.057
+      },
+      {
+        "text": "de",
+        "start": 44.162,
+        "end": 44.236
+      },
+      {
+        "text": "tus",
+        "start": 44.278,
+        "end": 44.405
+      },
+      {
+        "text": "vecinos",
+        "start": 44.447,
+        "end": 44.922
+      },
+      {
+        "text": "no",
+        "start": 45.028,
+        "end": 45.133
+      },
+      {
+        "text": "alcanza",
+        "start": 45.175,
+        "end": 45.608
+      },
+      {
+        "text": "a",
+        "start": 45.64,
+        "end": 45.661
+      },
+      {
+        "text": "cubrir",
+        "start": 45.713,
+        "end": 46.041
+      },
+      {
+        "text": "salud",
+        "start": 46.114,
+        "end": 46.59
+      },
+      {
+        "text": "ni",
+        "start": 46.695,
+        "end": 46.832
+      },
+      {
+        "text": "educación.",
+        "start": 46.885,
+        "end": 47.867
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        13.2667,
+        35.0333
+      ]
+    },
+    "seguir": {
+      "t": 25.3333,
+      "dur": 3.0
+    },
+    "pie": "INE, ENCOVI 2023",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema",
+    "cierre": {
+      "t": 42.3333,
+      "frase": "Más de la mitad de tus vecinos no alcanza a cubrir salud ni educación.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 1,
+      "horizonte": "colinas",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            0
+          ],
+          "n": 100
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 45,
+          "centro": "centro",
+          "semilla": 4,
+          "evitar": [
+            [
+              0,
+              0,
+              12
+            ]
+          ]
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -20,
+            12
+          ],
+          "variante": 0
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -15,
+            14
+          ],
+          "variante": 1
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -10,
+            12
+          ],
+          "variante": 2
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -5,
+            14
+          ],
+          "variante": 3
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            0,
+            12
+          ],
+          "variante": 4
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            5,
+            14
+          ],
+          "variante": 5
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            10,
+            12
+          ],
+          "variante": 6
+        },
+        {
+          "id": "arbol-8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            15,
+            14
+          ],
+          "variante": 7
+        },
+        {
+          "id": "arbol-9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            20,
+            12
+          ],
+          "variante": 8
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "El país dibujado como un pueblo de 100 personas reunidas en su plaza: quienes viven en pobreza dan un paso al frente; luego cada quien camina al barrio de su nivel (no pobre, pobreza no extrema, pobreza extrema) y al final todos vuelven a la plaza.",
+        "quien": "cien personas genéricas, muñecos sin rostro (la pieza pueblo)",
+        "con_que": "nada en las manos: la plaza de losas con sus bancas, faroles y jardineras",
+        "se_mueve": "las personas: un paso al frente con la camisa encendida, la caminata a tres barrios, el regreso; la cámara baja a «tú» y se abre cuando el pueblo se reparte",
+        "sostiene": [
+          {
+            "que": "56 de cada 100 dan el paso: la pobreza total",
+            "hecho": "pob-h03"
+          },
+          {
+            "que": "los grupos de 40 y de 16: pobreza no extrema (cubre la comida, no salud ni educación) y extrema (no cubre la comida básica)",
+            "hecho": "pob-h06"
+          },
+          {
+            "que": "la plaza ordenada en cuadrícula, como convención de esquema",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "el suelo liso de losas y una fuente o elemento sencillo, como referencia genérica",
+            "hecho": "visual-plaza-h02"
+          },
+          {
+            "que": "las bancas, los faroles y las jardineras",
+            "generico": true
+          },
+          {
+            "que": "los muñecos sin rostro, su ropa y su orden en cuadrícula",
+            "generico": true
+          },
+          {
+            "que": "los tres grupos como rincones de la plaza (categorías de consumo, no barrios donde vive alguien)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El pueblo es una metáfora estadística (la población en 100): la plaza no es un lugar real y la gente no representa a nadie; lo único que afirma son los números de cada grupo."
+      },
+      "hora": "dia"
+    }
+  },
+  "tramos": [
+    {
+      "id": "plaza-1",
+      "mundo": "plaza",
+      "desde": 0.0,
+      "hasta": 50.6667,
+      "camara": [
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 44,
+          "azimut": 0,
+          "elevacion": 42,
+          "t": 0.0
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 48,
+          "azimut": 0,
+          "elevacion": 40,
+          "t": 3.9333
+        },
+        {
+          "mira": "plaza",
+          "dist_m": 46,
+          "azimut": 0,
+          "elevacion": 42,
+          "t": 5.1333
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 32,
+          "azimut": 35,
+          "elevacion": 26,
+          "t": 7.2
+        },
+        {
+          "mira": "pueblo.tu",
+          "dist_m": 32,
+          "azimut": -12,
+          "elevacion": 36,
+          "t": 13.2667
+        },
+        {
+          "mira": "pueblo.tu",
+          "dist_m": 16,
+          "azimut": 0,
+          "elevacion": 30,
+          "t": 18.3333
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 40,
+          "azimut": 0,
+          "elevacion": 40,
+          "t": 21.1333
+        },
+        {
+          "mira": "plaza",
+          "dist_m": 48,
+          "azimut": 0,
+          "elevacion": 40,
+          "t": 23.9333
+        },
+        {
+          "mira": "pueblo.2.barrio-1",
+          "dist_m": 32,
+          "azimut": -10,
+          "elevacion": 35,
+          "t": 26.6
+        },
+        {
+          "mira": "pueblo.2.barrio-1",
+          "dist_m": 28,
+          "azimut": -14,
+          "elevacion": 33,
+          "t": 27.8
+        },
+        {
+          "mira": "pueblo.2.barrio-2",
+          "dist_m": 30,
+          "azimut": 0,
+          "elevacion": 34,
+          "t": 31.0667
+        },
+        {
+          "mira": "pueblo.2.barrio-2",
+          "dist_m": 26,
+          "azimut": 8,
+          "elevacion": 31,
+          "t": 33.6667
+        },
+        {
+          "mira": "pueblo.2.barrio-3",
+          "dist_m": 30,
+          "azimut": 12,
+          "elevacion": 34,
+          "t": 38.1333
+        },
+        {
+          "mira": "pueblo.2.barrio-3",
+          "dist_m": 25,
+          "azimut": 18,
+          "elevacion": 30,
+          "t": 39.5667
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 46,
+          "azimut": 0,
+          "elevacion": 42,
+          "t": 42.3333
+        },
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 34,
+          "azimut": 35,
+          "elevacion": 28,
+          "t": 44.0667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "repartir",
+          "grupos": [
+            "56:acento",
+            "44:gris"
+          ],
+          "dur": 3.0,
+          "t": 0.0
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "volver",
+          "dur": 2.0,
+          "t": 4.1
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 56,
+          "tono": "acento",
+          "dur": 2.5,
+          "t": 5.9667
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "tu",
+          "dur": 1.8,
+          "t": 16.4333
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "volver",
+          "dur": 1.6,
+          "t": 19.0333
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "repartir",
+          "grupos": [
+            "44:gris",
+            "40:crema",
+            "16:acento"
+          ],
+          "dur": 3.0,
+          "t": 21.3333
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": [
+            10.05,
+            0
+          ],
+          "dur": 2.0,
+          "t": 39.1667
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "volver",
+          "dur": 2.0,
+          "t": 41.1333
+        },
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 56,
+          "tono": "acento",
+          "dur": 2.0,
+          "t": 43.2667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pueblo.1.barrio-1",
+          "texto": "56",
+          "sub": "en pobreza",
+          "t": 1.9333,
+          "hasta": 4.1
+        },
+        {
+          "lugar": "pueblo.tu",
+          "texto": "Tú",
+          "t": 16.1667,
+          "hasta": 18.1667
+        },
+        {
+          "lugar": "pueblo.2.barrio-1",
+          "texto": "No pobre",
+          "t": 24.1,
+          "hasta": 28.0333
+        },
+        {
+          "lugar": "pueblo.2.barrio-2",
+          "texto": "Sin salud ni educación",
+          "t": 32.2333,
+          "hasta": 35.0333
+        },
+        {
+          "lugar": "pueblo.2.barrio-3",
+          "texto": "Pobreza extrema",
+          "t": 35.0333,
+          "hasta": 41.1333
+        }
+      ]
+    }
+  ]
+}

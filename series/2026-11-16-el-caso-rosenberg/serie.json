@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 11,
  "slug": "el-caso-rosenberg",
  "tema": "el caso Rosenberg",
  "motor": "historia",
@@ -10,7 +10,7 @@
  "paleta": "obsidiana",
  "musica": "corrupcion-judicial",
  "plan_aprobado": true,
- "estado": "en_produccion",
+ "estado": "completa",
  "partes": [
   {
    "n": 1,
@@ -57,8 +57,10 @@
     "vid-h16"
    ],
    "en_juego": "la vida de un abogado y la palabra de un presidente",
-   "estado": "guion",
-   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-1"
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-1",
+   "ruta": "series/2026-11-16-el-caso-rosenberg/parte-1",
+   "duracion_s": 129.7
   },
   {
    "n": 2,
@@ -106,8 +108,10 @@
     "mus-h02"
    ],
    "en_juego": "una familia y los ahorros de un banco del Estado",
-   "estado": "guion",
-   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-2"
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-2",
+   "ruta": "series/2026-11-16-el-caso-rosenberg/parte-2",
+   "duracion_s": 134.1
   },
   {
    "n": 3,
@@ -156,8 +160,10 @@
     "inv-h09"
    ],
    "en_juego": "un gobierno electo y la calle",
-   "estado": "guion",
-   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-3"
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-3",
+   "ruta": "series/2026-11-16-el-caso-rosenberg/parte-3",
+   "duracion_s": 146.2
   },
   {
    "n": 4,
@@ -208,8 +214,10 @@
     "inv-h14"
    ],
    "en_juego": "la verdad sobre un presidente y la credibilidad de la CICIG",
-   "estado": "guion",
-   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-4"
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-4",
+   "ruta": "series/2026-11-16-el-caso-rosenberg/parte-4",
+   "duracion_s": 140.1
   },
   {
    "n": 5,
@@ -276,8 +284,10 @@
     "nov-h06"
    ],
    "en_juego": "la confianza del país en su justicia",
-   "estado": "lista",
-   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-5"
+   "estado": "entregada",
+   "trabajo": "sesiones/serie-el-caso-rosenberg/parte-5",
+   "ruta": "series/2026-11-16-el-caso-rosenberg/parte-5",
+   "duracion_s": 148.3
   }
  ],
  "historial": [
@@ -714,9 +724,261 @@
      "puente": null
     }
    ]
+  },
+  {
+   "version": 8,
+   "fecha": "2026-11-17",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "El muerto que acusó al presidente",
+     "pregunta": "¿Por qué un abogado grabó un video acusando al presidente de su propio asesinato?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-05"
+     },
+     "mecanismo": null,
+     "puente": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Musa y el banco",
+     "pregunta": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?",
+     "periodo": {
+      "desde": "2008",
+      "hasta": "2009-04"
+     },
+     "mecanismo": null,
+     "puente": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?"
+    },
+    {
+     "n": 3,
+     "titulo": "Un gobierno contra las cuerdas",
+     "pregunta": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-09"
+     },
+     "mecanismo": null,
+     "puente": "Si ya estaban presos los que dispararon, ¿quién les pagó?"
+    },
+    {
+     "n": 4,
+     "titulo": "La tesis de la CICIG",
+     "pregunta": "Si ya estaban presos los que dispararon, ¿quién les pagó?",
+     "periodo": {
+      "desde": "2009-06",
+      "hasta": "2010-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?"
+    },
+    {
+     "n": 5,
+     "titulo": "Lo que dijeron los tribunales",
+     "pregunta": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?",
+     "periodo": {
+      "desde": "2010-02",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 9,
+   "fecha": "2026-11-17",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "El muerto que acusó al presidente",
+     "pregunta": "¿Por qué un abogado grabó un video acusando al presidente de su propio asesinato?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-05"
+     },
+     "mecanismo": null,
+     "puente": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Musa y el banco",
+     "pregunta": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?",
+     "periodo": {
+      "desde": "2008",
+      "hasta": "2009-04"
+     },
+     "mecanismo": null,
+     "puente": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?"
+    },
+    {
+     "n": 3,
+     "titulo": "Un gobierno contra las cuerdas",
+     "pregunta": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-09"
+     },
+     "mecanismo": null,
+     "puente": "Si ya estaban presos los que dispararon, ¿quién les pagó?"
+    },
+    {
+     "n": 4,
+     "titulo": "La tesis de la CICIG",
+     "pregunta": "Si ya estaban presos los que dispararon, ¿quién les pagó?",
+     "periodo": {
+      "desde": "2009-06",
+      "hasta": "2010-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?"
+    },
+    {
+     "n": 5,
+     "titulo": "Lo que dijeron los tribunales",
+     "pregunta": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?",
+     "periodo": {
+      "desde": "2010-02",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 10,
+   "fecha": "2026-11-18",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "El muerto que acusó al presidente",
+     "pregunta": "¿Por qué un abogado grabó un video acusando al presidente de su propio asesinato?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-05"
+     },
+     "mecanismo": null,
+     "puente": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Musa y el banco",
+     "pregunta": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?",
+     "periodo": {
+      "desde": "2008",
+      "hasta": "2009-04"
+     },
+     "mecanismo": null,
+     "puente": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?"
+    },
+    {
+     "n": 3,
+     "titulo": "Un gobierno contra las cuerdas",
+     "pregunta": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-09"
+     },
+     "mecanismo": null,
+     "puente": "Si ya estaban presos los que dispararon, ¿quién les pagó?"
+    },
+    {
+     "n": 4,
+     "titulo": "La tesis de la CICIG",
+     "pregunta": "Si ya estaban presos los que dispararon, ¿quién les pagó?",
+     "periodo": {
+      "desde": "2009-06",
+      "hasta": "2010-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?"
+    },
+    {
+     "n": 5,
+     "titulo": "Lo que dijeron los tribunales",
+     "pregunta": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?",
+     "periodo": {
+      "desde": "2010-02",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
+  },
+  {
+   "version": 11,
+   "fecha": "2026-11-18",
+   "nota": "serie completa revisada (SE17)",
+   "partes": [
+    {
+     "n": 1,
+     "titulo": "El muerto que acusó al presidente",
+     "pregunta": "¿Por qué un abogado grabó un video acusando al presidente de su propio asesinato?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-05"
+     },
+     "mecanismo": null,
+     "puente": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?"
+    },
+    {
+     "n": 2,
+     "titulo": "Los Musa y el banco",
+     "pregunta": "¿Quiénes eran los dos clientes cuya muerte, según Rosenberg, lo explicaba todo?",
+     "periodo": {
+      "desde": "2008",
+      "hasta": "2009-04"
+     },
+     "mecanismo": null,
+     "puente": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?"
+    },
+    {
+     "n": 3,
+     "titulo": "Un gobierno contra las cuerdas",
+     "pregunta": "Con un muerto acusando al presidente, ¿iba a caer el gobierno?",
+     "periodo": {
+      "desde": "2009-05",
+      "hasta": "2009-09"
+     },
+     "mecanismo": null,
+     "puente": "Si ya estaban presos los que dispararon, ¿quién les pagó?"
+    },
+    {
+     "n": 4,
+     "titulo": "La tesis de la CICIG",
+     "pregunta": "Si ya estaban presos los que dispararon, ¿quién les pagó?",
+     "periodo": {
+      "desde": "2009-06",
+      "hasta": "2010-01"
+     },
+     "mecanismo": null,
+     "puente": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?"
+    },
+    {
+     "n": 5,
+     "titulo": "Lo que dijeron los tribunales",
+     "pregunta": "¿Pagó alguien en un tribunal por la muerte de Rosenberg?",
+     "periodo": {
+      "desde": "2010-02",
+      "hasta": "2026"
+     },
+     "mecanismo": null,
+     "puente": null
+    }
+   ]
   }
  ],
  "fixture": false,
  "modo": "caso",
- "promesa": "¿Quién mató de verdad a Rodrigo Rosenberg?"
+ "promesa": "¿Quién mató de verdad a Rodrigo Rosenberg?",
+ "guiones_revisados": {
+  "fecha": "2026-11-18",
+  "huella": "bcb685949dbc"
+ }
 }

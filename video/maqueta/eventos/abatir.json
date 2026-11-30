@@ -1,0 +1,87 @@
+{
+ "tipo": "abatir",
+ "clase": "evento",
+ "cuando": "los pozos de una acuiferocorte bombean: el nivel se hunde en cono junto a cada pozo y luego entero; con alargar, un tubo baja tras el agua",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "acuiferocorte"
+   ],
+   "requerido": true,
+   "descripcion": "la acuiferocorte cuyo nivel se hunde; sin baja_desde (el nivel entero lo mueve este evento por la fase «bajar» de la pieza). Con nivel_final, el evento puede bajar hasta él; sin él, hasta 0.3 × nivel"
+  },
+  "de": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "el nivel al empezar (0–1, como el `nivel` de la pieza; ilustrativo). Sin él, el `nivel` de la pieza o donde dejó el abatir anterior"
+  },
+  "a": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "el nivel al terminar (≤ de; acotado a lo que la pieza puede dibujar). Bajo ≈ 0.3 los pozos someros quedan secos (su agua deja de subir) y los hondos siguen. Sin él, lo más bajo que la pieza dibuja"
+  },
+  "conos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el primer 45 % del evento el embudo junto a cada pozo que bombea se ahonda (el nivel general quieto) y luego baja el nivel entero mientras el embudo se abre; false: solo baja el nivel entero"
+  },
+  "alargar": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "el id de un pozo somero de la pieza («pozo-1» … «pozo-n», los lugares que publica): su tubo baja tanto como baja el nivel (el tramo nuevo en el acento, la bomba al fondo nuevo, el cable que la sigue) y el agua vuelve a subir por él cuando los demás se secan"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el embudo ahondado se queda (quieto) hasta el final; false: se cierra en 1.2 s al terminar (el nivel y el tubo alargado se quedan siempre: el agua no vuelve)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "el embudo del nivel que se ahonda junto a cada pozo que bombea, en la cara del corte",
+  "la franja de capa porosa ya escurrida (más clara) entre el nivel de antes y el nuevo",
+  "la línea del agua en el nivel nuevo",
+  "el nivel entero que baja (lo dibuja la pieza con su fase «bajar»; los pozos someros se secan)",
+  "con alargar: el tramo nuevo del tubo con sus coples, la bomba sumergible que baja al fondo nuevo, el cable que la sigue y el manguito sobre el sitio de la bomba de antes",
+  "el agua que vuelve a subir en pulsos por el tubo alargado"
+ ],
+ "animado": "los embudos se ahondan, luego el nivel entero baja y los embudos se abren; el tubo alargado baja con el nivel y su agua sube en pulsos; al terminar todo queda quieto en el nivel nuevo (A1); todo función de t",
+ "gente": false,
+ "distancia_m": [
+  350,
+  1200
+ ],
+ "caja_m": [
+  500,
+  300,
+  330
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "abatir",
+  "pieza": "acuifero",
+  "de": 0.8,
+  "a": 0.35,
+  "conos": true,
+  "alargar": "pozo-1",
+  "queda": true
+ }
+}

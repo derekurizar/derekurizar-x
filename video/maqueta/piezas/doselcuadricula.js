@@ -6,10 +6,12 @@
 // la cuadrícula, de borde irregular. Encima de las copas, la cuadrícula: líneas finas (cinta con su propio shader) que se
 // trazan una tras otra desde `cuadricula_desde`; «resaltar» la pieza las aviva y «resaltar» con `elemento` enciende el
 // borde de UN cuadro en el acento. Cada cuadro de `cuadros` cambia en su segundo:
-//   tala     los árboles se tumban uno a uno y desaparecen; queda la tierra limpia con tocones (sin máquina ni persona)
-//   fuego    llamas y humo genéricos; las copas se encogen y se carbonizan; queda la cicatriz oscura con troncos quemados
+//   tala     los árboles se tumban a lo largo de las filas y desaparecen; queda la tierra limpia con tocones EN FILAS y
+//            troncos apilados en hileras (sin máquina ni persona)
+//   fuego    llamas y humo genéricos; las copas se encogen y se carbonizan; queda la cicatriz NEGRA con troncos quemados
 //   quemado  la cicatriz ya hecha
-//   viento   los árboles caen volcados hacia un mismo lado y se quedan en el suelo
+//   viento   los árboles caen volcados hacia un mismo lado y se quedan TENDIDOS (copa que se seca, tronco claro)
+// Con «@resaltar» en vez del segundo, el cuadro cambia en el `t` del resaltar de su `elemento` (la frase que lo nombra).
 //   rebrote  plantas jóvenes que empiezan a crecer (sin pérdida antes, el cuadro arranca talado)
 //   bosque   solo el tinte
 // y se tiñe (un velo a la altura de la cuadrícula): bosque en `bien`, pérdida en `mal`, rebrote en `medio`, nunca el acento.
@@ -102,7 +104,7 @@
       const cArbusto = tonos.verde.clone().lerp(tonos.linea, 0.3).multiplyScalar(noche ? 1.05 : 0.6);
       const cTronco = tonos.linea.clone().lerp(lin(COL.tierra_media), noche ? 0.55 : 0.45);
       const cTierra = noche ? lin(COL.tierra_media).lerp(tonos.suelo, 0.5) : lin(COL.tierra_media).lerp(tonos.calle, 0.25);
-      const cBrote = tonos.bien.clone().lerp(tonos.verde, 0.35).multiplyScalar(noche ? 1.15 : 1.0);
+      const cBrote = tonos.bien.clone().lerp(tonos.verde, 0.2).lerp(lin(COL.luces), 0.12).multiplyScalar(noche ? 1.25 : 1.1);   // verde tierno, más claro que el dosel
       const cLlama = lin(COL.luces), cLlama2 = tonos.mal.clone().lerp(lin(COL.luces), 0.25);
       const cHumo = lin(COL.costa).lerp(tonos.linea, noche ? 0.35 : 0.3);
       const cRed = lin(COL.secundario), cAcento = lin(COL.acento);
@@ -114,7 +116,7 @@
         const r = p.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const W = (u, v) => [p.x + u * ux - v * uy, p.y + u * uy + v * ux];                 // (u, v) locales → (x, y) de la escena
-        const base0 = ctx.suelo(p.x, p.y), suelo = (x, y) => ctx.suelo(x, y);
+        const base0 = ctx.suelo(p.x, p.y), suelo = (x, y) => ctx.suelo(x, y), PL = metros(0.5);   // PL: el piso de la selva
         const ruido = (x, y, cel, k) => {
           const fx = x / cel, fy = y / cel, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy;
           const v = (a, b) => hz((a & 4095) * 4099 + (b & 4095), k), sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
@@ -130,7 +132,12 @@
         // ---- la historia de cada cuadro: su pérdida (tipo y segundo), su rebrote y su tinte (una secuencia de colores)
         const est = [];
         for (let i = 0; i < n * n; i++) est.push({ perdida: null, tp: 0, rebrote: null, tintes: [] });
-        for (const [i, e, t] of p.cambios) {
+        // m360: un cuadro «f-c:estado@resaltar» cambia cuando la voz lo nombra: en el `t` del primer «resaltar» de esta pieza
+        // con `elemento` en ese cuadro (el guion le pone su `dice` a ese evento); sin uno, el cambio no ocurre
+        const resEl = ((ctx.M && ctx.M.eventos) || []).filter((e) => e && e.tipo === "resaltar" && e.pieza === p.id && e.indice !== undefined);
+        const tDe = (i, t, ancla) => { if (!ancla) return t; const r0 = resEl.filter((e) => e.indice === i).sort((a, b) => a.t - b.t)[0]; return r0 ? Math.max(0.01, r0.t) : 1e9; };
+        for (const [i, e, t0, ancla] of p.cambios) {
+          const t = tDe(i, t0, ancla);
           const s = est[i];
           if (e === "bosque") s.tintes.push({ col: "bosque", t: t > 0 ? t : -1 });
           else if (e === "rebrote") {
@@ -148,7 +155,7 @@
         const pisoFijo = nuevo(), arbFijo = nuevo(), pisos = {}, arbs = {};
         const pisoDe = (i) => (i >= 0 && anim(i) ? (pisos[i] = pisos[i] || nuevo()) : pisoFijo);
         const arbDe = (i) => (i >= 0 && anim(i) ? (arbs[i] = arbs[i] || nuevo()) : arbFijo);
-        const g = Math.max(metros(3), 2 * E / 64), NG = Math.ceil(2 * E / g), LEV = metros(0.06);
+        const g = Math.max(metros(3), 2 * E / 64), NG = Math.ceil(2 * E / g), LEV = PL;   // sobre el grano del suelo del mundo: de lejos no se pelean
         for (let a = 0; a < NG; a++) for (let b = 0; b < NG; b++) {
           const u0 = -E + a * g, v0 = -E + b * g, um = u0 + g / 2, vm = v0 + g / 2;
           if (!dentro(um, vm)) continue;
@@ -230,20 +237,31 @@
           // el orden en que se va cada árbol, y hacia dónde cae
           S.arboles.forEach((a, k) => {
             a.d = s.perdida === "viento" ? 1.1 * hz(a.t.q, 80) : 1.8 * hz(a.t.q, 81);
-            a.cae = s.perdida === "viento" ? hz(a.t.q, 82) < 0.86 : true;
-            const az = s.perdida === "viento" ? dirV + (hz(a.t.q, 83) - 0.5) * 0.7 : hz(a.t.q, 84) * TAU;
+            a.cae = s.perdida === "viento" ? hz(a.t.q, 82) < 0.96 : true;
+            // viento: todos hacia el mismo lado (poco desvío); tala: a lo largo de las filas de la tala
+            const az = s.perdida === "viento" ? dirV + (hz(a.t.q, 83) - 0.5) * 0.35 : r + (hz(a.t.q, 84) < 0.5 ? 0 : Math.PI) + (hz(a.t.q, 85) - 0.5) * 0.2;
             const dx = Math.cos(az), dz = -Math.sin(az);
             a.eje = new THREE.Vector3(dz, 0, -dx).normalize();
           });
-          if (s.perdida === "tala") {                                        // los tocones y unos troncos cortados en la tierra
-            const A = nuevo();
-            for (const a of S.arboles) {
-              const rt = radioTronco(a.t) * 1.05, hh = metros(0.5 + 0.4 * hz(a.t.q, 86));
-              tronco(A, a.t.x, a.t.h - metros(0.1), -a.t.y, a.t.x, a.t.h + hh, -a.t.y, rt, rt, cTronco.clone().lerp(lin(COL.costa), 0.25), 8, 0);
-              c.copy(lin(COL.costa)).lerp(cTierra, 0.35);                 // la cara del corte, clara
-              const q = A.pos.length / 3;
-              for (let k = 0; k < 8; k++) { const an = TAU * k / 8; A.pos.push(a.t.x + Math.cos(an) * rt, a.t.h + hh + metros(0.01), -a.t.y + Math.sin(an) * rt); A.col.push(c.r, c.g, c.b); A.mec.push(0); }
-              for (let k = 1; k < 7; k++) A.idx.push(q, q + k, q + k + 1);
+          if (s.perdida === "tala") {                                        // m360: los tocones EN FILAS y los troncos apilados en hileras
+            const A = nuevo(), NF = 5, NCo = 6, du = K / NCo, dv = K / NF;
+            const cCorte = lin(COL.costa).lerp(cTierra, 0.2), cTocon = cTronco.clone().lerp(cTierra, 0.3);   // madera: café, no el gris de la costa
+            for (let f = 0; f < NF; f++) for (let co = 0; co < NCo; co++) {
+              const q = i * 3001 + f * 37 + co;
+              if (f === 1 || f === 3) continue;                                // en esas filas van las hileras de troncos
+              const u = uc - K / 2 + (co + 0.5 + 0.12 * (hz(q, 87) - 0.5)) * du, v = vc - K / 2 + (f + 0.5 + 0.12 * (hz(q, 88) - 0.5)) * dv, [x, y] = W(u, v);
+              const h0 = suelo(x, y) + PL, rt = metros(0.45 + 0.25 * hz(q, 89)), hh = metros(0.6 + 0.35 * hz(q, 86));
+              tronco(A, x, h0 - metros(0.1), -y, x, h0 + hh, -y, rt * 1.12, rt, cTocon, 10, 0);
+              const qq = A.pos.length / 3;                                     // la cara del corte, clara (se lee desde arriba)
+              for (let k = 0; k < 10; k++) { const an = TAU * k / 10; A.pos.push(x + Math.cos(an) * rt, h0 + hh + metros(0.02), -y + Math.sin(an) * rt); A.col.push(cCorte.r, cCorte.g, cCorte.b); A.mec.push(0); }
+              for (let k = 1; k < 9; k++) A.idx.push(qq, qq + k, qq + k + 1);
+            }
+            for (const f of [1, 3]) for (let tramo = 0; tramo < 2; tramo++) for (let cap = 0; cap < 3; cap++) {
+              const q = i * 5003 + f * 41 + tramo * 7 + cap, rl = metros(0.42 + 0.12 * hz(q, 120));
+              const v = vc - K / 2 + (f + 0.5) * dv + (cap - 1) * rl * 1.9 * (cap === 2 ? 0 : 1), alto = cap === 2 ? rl * 2.6 : rl;
+              const u0 = uc - K / 2 + (tramo * 0.5 + 0.04 + 0.04 * hz(q, 121)) * K, u1 = u0 + K * (0.4 + 0.04 * hz(q, 122));
+              const [x0, y0] = W(u0, v), [x1, y1] = W(u1, v);
+              tronco(A, x0, suelo(x0, y0) + PL + alto, -y0, x1, suelo(x1, y1) + PL + alto, -y1, rl, rl * 0.92, cTocon.clone().multiplyScalar(0.92 + 0.15 * hz(q, 123)), 10, 0);
             }
             ent.tocones = poner(A, matVeg(0), 3);
           }
@@ -251,13 +269,13 @@
             const pb = Math.max(metros(2.6), K / 9), nb = Math.floor(K / pb);
             for (let a = 0; a < nb; a++) for (let b = 0; b < nb; b++) {
               const q = i * 4099 + a * 31 + b;
-              if (hz(q, 90) > 0.8) continue;
+              if (hz(q, 90) > 0.92) continue;
               const u = uc - K / 2 + (a + 0.2 + 0.6 * hz(q, 91)) * pb, v = vc - K / 2 + (b + 0.2 + 0.6 * hz(q, 92)) * pb, [x, y] = W(u, v);
-              const A = nuevo(), hh = metros(1.6 + 2.2 * hz(q, 93)), rr = metros(0.7 + 0.7 * hz(q, 94));
+              const A = nuevo(), hh = metros(2.6 + 2.6 * hz(q, 93)), rr = metros(1.1 + 0.9 * hz(q, 94));   // se leen desde arriba
               tronco(A, 0, 0, 0, 0, hh * 0.7, 0, metros(0.06), metros(0.04), cTronco, 5, 0.3);
               grumo(A, 0, hh * 0.72, 0, rr, rr * 0.8, rr, hz(q, 95) * TAU, cBrote.clone().multiplyScalar(0.85 + 0.3 * hz(q, 96)), sem + q, 0.3, 0.9, 0.3);
               grumo(A, rr * 0.4, hh * 0.45, -rr * 0.3, rr * 0.6, rr * 0.5, rr * 0.6, hz(q, 97) * TAU, cBrote.clone().multiplyScalar(0.8), sem + q + 3, 0.2, 0.6, 0.3);
-              const m = poner(A, matVeg(metros(0.08)), 3); m.position.set(x, suelo(x, y), -y);
+              const m = poner(A, matVeg(metros(0.08)), 3); m.position.set(x, suelo(x, y) + PL, -y);
               ent.brotes.push({ m, d: 0.1 + 1.8 * hz(q, 98) });
             }
           }
@@ -347,13 +365,15 @@
           A.idx.push(0, 1, 2, 0, 2, 3);
           const mat = malla.material({ alfa: 0.5 }); mat.uniforms.uTinte.value = 1;
           const m = malla.poner(A, mat, 8);
-          velos.push({ i, m, mat, tintes: est[i].tintes.slice().sort((a, b) => a.t - b.t) });
+          const tintes = est[i].tintes.slice().sort((a, b) => a.t - b.t);
+          velos.push({ i, m, mat, tintes, perdidaSola: (t) => { let u = null; for (const ti of tintes) if (ti.t < 0 || t >= ti.t) u = ti.col; return u === "perdida"; } });
         }
         return { id: p.id, p, CAMB, humo, halo, red, SMAX, marcos, velos, W, centroCelda, HB, K, HG };
       });
     },
     en(t, lista, ctx) {
       const { clamp, suave, tonos, ES } = ctx, noche = !!ES.noche;
+      const cTroncoV = tonos.linea.clone().lerp(ctx.lin(ctx.COL.tierra_media), 0.5);
       const liso = (a, b, x) => { const u = clamp((x - a) / (b - a), 0, 1); return u * u * (3 - 2 * u); };
       for (const P of lista) {
         const p = P.p, br = ctx.cuadro.brillo[P.id], kb = br ? clamp((br - 1) / 0.9, 0, 1.2) : 0;
@@ -364,20 +384,28 @@
           // el piso: tierra (tala), ceniza (fuego), igual (viento)
           const kp = tipo === "tala" ? liso(0.3, PERDIDA.tala, L) : tipo === "fuego" ? liso(0.6, 3.2, L) : tipo === "quemado" ? liso(0, 0.6, L) : 0;
           if (tipo === "tala") e.matPiso.uniforms.cTinte.value.copy(ctx.lin(ctx.COL.tierra_media)).lerp(tonos.calle, noche ? 0 : 0.25).multiplyScalar(noche ? 0.55 : 0.92);
-          else e.matPiso.uniforms.cTinte.value.copy(tonos.linea).lerp(ctx.lin(ctx.COL.tierra_media), 0.15).multiplyScalar(noche ? 1.6 : 1);
-          e.matPiso.uniforms.uTinte.value = kp * (tipo === "tala" ? 0.85 : 0.8);
+          else e.matPiso.uniforms.cTinte.value.copy(tonos.linea).multiplyScalar(noche ? 0.9 : 0.35);   // la cicatriz NEGRA del fuego
+          e.matPiso.uniforms.uTinte.value = kp * (tipo === "tala" ? 0.9 : 0.96);
           if (e.mArb) {                                                  // los arbustos: se van (tala) o se queman
             const ka = tipo === "tala" ? 1 - liso(0.2, 1.4, L) : 1;
             e.mArb.visible = ka > 0.01; e.mArb.scale.set(1, Math.max(0.01, ka), 1);
-            e.matArb.uniforms.cTinte.value.copy(tonos.linea);
+            e.matArb.uniforms.cTinte.value.copy(tonos.linea).multiplyScalar(noche ? 1 : 0.4);
             e.matArb.uniforms.uTinte.value = tipo === "fuego" ? 0.85 * liso(0.4, 2.6, L) : tipo === "quemado" ? 0.85 * liso(0, 0.6, L) : 0;
           }
           // los árboles
           const S = e.S, kc = tipo === "fuego" ? liso(0.4, 3.0, L) : tipo === "quemado" ? liso(0, 0.6, L) : 0;
-          S.matCopa.uniforms.cTinte.value.copy(tonos.linea).lerp(ctx.lin(ctx.COL.tierra_media), 0.12);
-          S.matCopa.uniforms.uTinte.value = 0.88 * kc;
-          S.matTronco.uniforms.cTinte.value.copy(tonos.linea);
-          S.matTronco.uniforms.uTinte.value = 0.75 * kc;
+          if (tipo === "viento") {                                       // los tendidos: copa que se seca, tronco claro que se lee en el suelo
+            const kv = liso(0.6, PERDIDA.viento + 1.2, L);
+            S.matCopa.uniforms.cTinte.value.copy(tonos.medio).lerp(ctx.lin(ctx.COL.tierra_media), 0.45);
+            S.matCopa.uniforms.uTinte.value = 0.5 * kv;
+            S.matTronco.uniforms.cTinte.value.copy(ctx.lin(ctx.COL.costa)).lerp(cTroncoV, 0.35);
+            S.matTronco.uniforms.uTinte.value = 0.75 * kv;
+          } else {
+            S.matCopa.uniforms.cTinte.value.copy(tonos.linea).lerp(ctx.lin(ctx.COL.tierra_media), 0.08).multiplyScalar(noche ? 1 : 0.6);
+            S.matCopa.uniforms.uTinte.value = 0.92 * kc;
+            S.matTronco.uniforms.cTinte.value.copy(tonos.linea).multiplyScalar(noche ? 1 : 0.5);
+            S.matTronco.uniforms.uTinte.value = 0.85 * kc;
+          }
           for (const a of S.arboles) {
             a.grp.visible = true; a.grp.quaternion.identity(); a.grp.scale.set(1, 1, 1); a.mc.scale.set(1, 1, 1); a.mc.visible = true;
             if (tipo === "tala") {
@@ -387,6 +415,7 @@
             } else if (tipo === "viento" && a.cae) {
               const u = clamp((L - a.d) / 0.7, 0, 1), th = u * u * (Math.PI / 2 - 0.12) + Math.sin(Math.min(1, Math.max(0, (L - a.d - 0.7) / 0.35)) * Math.PI) * 0.05;
               a.grp.quaternion.setFromAxisAngle(a.eje, th);
+              const ap = 1 - 0.35 * u; a.mc.scale.set(ap, ap * 0.75 + 0.25, ap);   // la copa tendida se aplasta: el tronco se ve
             } else if (tipo === "fuego" || tipo === "quemado") {
               const kk = tipo === "quemado" ? liso(0, 0.6, L) : liso(0.8 + 0.4 * a.d, 3.6 + 0.4 * a.d, L);
               const f = 1 - 0.78 * kk; a.mc.scale.set(f, f * 0.8 + 0.2 * (1 - kk), f); a.mc.visible = f > 0.05;
@@ -411,7 +440,7 @@
               AL.position.setXYZ(iL, cx, ctx.suelo(cx, cy) + P.HB * 0.45, -cy);
               AL.aTam.setX(iL, P.K * (noche ? 1.3 : 1.2)); AL.aA.setX(iL, env * (noche ? 0.38 : 0.35) * (0.85 + 0.15 * Math.sin(t * 7.3 + e.i))); iL++;
             }
-            const kh = liso(0.2, 1.2, L) * (1 - liso(4.6, 8.5, L));
+            const kh = liso(0.2, 1.2, L) * (1 - liso(3.4, 5.4, L));   // el humo se va pronto: queda a la vista la cicatriz negra
             for (const h of e.humo) {
               const a = ((t - s.tp) / h.per + h.ph) % 1, age = a < 0 ? a + 1 : a;
               const deriva = ctx.metros(4 + 26 * age), [x, y] = P.W(h.u + Math.cos(e.dirV) * deriva, h.v + Math.sin(e.dirV) * deriva);
@@ -438,7 +467,9 @@
             if (primero) { col.copy(cc); alfa = k; primero = false; } else { col.lerp(cc, k); alfa = 1; }
           }
           v.m.visible = alfa > 0.01 && p.tinte > 0;
-          v.mat.uniforms.uAlfa.value = p.tinte * alfa * (1 + 0.4 * kb);
+          // la pérdida tiñe menos que el bosque o el rebrote: lo que se ve debajo (tierra con tocones, cicatriz negra, troncos
+          // tendidos) es lo que distingue una causa de otra
+          v.mat.uniforms.uAlfa.value = p.tinte * alfa * (1 + 0.4 * kb) * (v.perdidaSola(t) ? 0.5 : 1);
         }
         // el borde de los cuadros resaltados con `elemento`
         const el = ctx.cuadro.elementos[P.id] || [];

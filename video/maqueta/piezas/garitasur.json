@@ -16,7 +16,7 @@
     360
    ],
    "defecto": 0,
-   "descripcion": "hacia dónde entra el camino a la ciudad (grados; 0 = este, 90 = norte). El cantón queda adentro a la IZQUIERDA del camino y el potrero abierto a la derecha. Para ver la fila de frente desde afuera: mira el lugar «<id>.tranca», dist_m 90–220, elevación 14–25°, azimut = 90 − rumbo; desde arriba, elevación 60–80°"
+   "descripcion": "hacia dónde entra el camino a la ciudad (grados; 0 = este, 90 = norte). El cantón queda adentro a la IZQUIERDA del camino y el potrero abierto a la derecha. Para ver la fila de frente desde afuera: mira el lugar «<id>.tranca», dist_m 90–220, elevación 14–25°, azimut = rumbo + 90; desde arriba, elevación 60–80°"
   },
   "tamano": {
    "tipo": "numero",

@@ -1,0 +1,1117 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "cuenca",
+      "secuencia": 1,
+      "texto": "Este lago de Alta Verapaz mueve la mayor hidroeléctrica de Guatemala.",
+      "titular": {
+        "kicker": "CHIXOY · ALTA VERAPAZ",
+        "texto": "Un lago que se vuelve electricidad"
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.45,
+            15.45
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo-viejo",
+          "dist_km": 90,
+          "azimut": -15,
+          "elevacion": 42
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.2,
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Alta Verapaz",
+          "lugar": "pueblo-viejo",
+          "texto": "Embalse Pueblo Viejo",
+          "sub": "Chixoy · Alta Verapaz"
+        }
+      ],
+      "hechos_voz": [
+        "planta-h09"
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cuenca",
+      "texto": "Es Pueblo Viejo, el embalse de Chixoy, y su agua termina convertida en luz. ¿Pero en la luz de quién?",
+      "camara": [
+        {
+          "dice": "termina convertida",
+          "mira": "pueblo-viejo",
+          "dist_km": 70,
+          "azimut": -8,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo-viejo",
+          "dist_km": 55,
+          "azimut": 0,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "termina convertida en luz",
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 2.4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Pueblo Viejo",
+          "lugar": "pueblo-viejo",
+          "texto": "Embalse Pueblo Viejo",
+          "sub": "Chixoy"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "¿Pero en la luz de quién?",
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo-viejo"
+          ],
+          "radio_m": 6000,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "n": 2,
+      "tipo": "toma"
+    },
+    {
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "cuenca",
+      "texto": "Su historia duele: en 2012, la Corte Interamericana declaró responsable al Estado por las masacres de Río Negro, y desde 2014 una política busca reparar a las comunidades afectadas por Chixoy.",
+      "camara": [
+        {
+          "dice": "en 2012",
+          "mira": "pueblo-viejo",
+          "dist_km": 45,
+          "azimut": 20,
+          "elevacion": 30
+        },
+        {
+          "dice": "una política",
+          "mira": "pueblo-viejo",
+          "dist_km": 34,
+          "azimut": 45,
+          "elevacion": 24
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "las masacres de Río Negro",
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 3.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2012",
+          "valor": "2012",
+          "rotulo": "Corte IDH: el Estado, responsable",
+          "cifra": "anio-2012",
+          "dura": 4.5
+        },
+        {
+          "dice": "2014",
+          "valor": "2014",
+          "rotulo": "Política de reparación",
+          "cifra": "anio-2014"
+        }
+      ],
+      "n": 3,
+      "tipo": "toma"
+    },
+    {
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "cuenca",
+      "texto": "El agua sale del embalse y recorre, por dentro de la montaña, un túnel de 26 kilómetros hasta Quixal.",
+      "camara": [
+        {
+          "mira": [
+            -90.55,
+            15.39
+          ],
+          "dist_km": 75,
+          "azimut": 0,
+          "elevacion": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.56,
+            15.4
+          ],
+          "dist_km": 68,
+          "azimut": -10,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "recorre",
+          "tipo": "tunelmapa",
+          "desde": "pueblo-viejo",
+          "hacia": "quixal",
+          "pulso": true,
+          "traza": 0.4,
+          "queda": true,
+          "dur": 4.5,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "un túnel de",
+          "lugar": "quixal",
+          "texto": "Quixal",
+          "sub": "Casa de máquinas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "26 kilómetros",
+          "valor": "26",
+          "rotulo": "km de túnel",
+          "cifra": "planta-c05"
+        }
+      ],
+      "n": 4,
+      "tipo": "toma"
+    },
+    {
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "planta",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "titular": {
+        "kicker": "ESQUEMA · LA CENTRAL",
+        "texto": "Del túnel a la casa de máquinas"
+      },
+      "texto": "Entra por una bocatoma, pasa por una chimenea de equilibrio que libera la presión y cae a la casa de máquinas.",
+      "camara": [
+        {
+          "mira": "central.bocatoma",
+          "dist_m": 520,
+          "azimut": -46,
+          "elevacion": 31
+        },
+        {
+          "dice": "pasa por una",
+          "mira": "central.bocatoma",
+          "dist_m": 470,
+          "azimut": -44,
+          "elevacion": 31
+        },
+        {
+          "dice": "chimenea de equilibrio",
+          "mira": "central.chimenea",
+          "dist_m": 430,
+          "azimut": -38,
+          "elevacion": 34,
+          "al": "fin"
+        },
+        {
+          "dice": "que libera la presión",
+          "mira": "central.chimenea",
+          "dist_m": 410,
+          "azimut": -38,
+          "elevacion": 34,
+          "al": "fin"
+        },
+        {
+          "dice": "casa de máquinas",
+          "mira": "central.tuberia",
+          "dist_m": 280,
+          "azimut": -26,
+          "elevacion": 26
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "entrar",
+          "dur": 2.6,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "pasa por una chimenea",
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "equilibrio",
+          "dur": 2.2
+        },
+        {
+          "dice": "y cae",
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "caer",
+          "dur": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "bocatoma",
+          "lugar": "central.bocatoma",
+          "texto": "Bocatoma",
+          "hasta_dice": "pasa por una"
+        },
+        {
+          "dice": "chimenea de equilibrio",
+          "lugar": "central.chimenea",
+          "texto": "Chimenea de equilibrio",
+          "hasta_dice": "y cae",
+          "alto": 40
+        },
+        {
+          "dice": "casa de máquinas",
+          "lugar": "central.casa-maquinas",
+          "texto": "Casa de máquinas",
+          "hasta": 6
+        }
+      ],
+      "n": 5,
+      "tipo": "toma"
+    },
+    {
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "planta",
+      "texto": "Ahí hace girar 5 turbinas. Entre todas suman 300 megavatios de diseño, y cada generador convierte ese giro en electricidad.",
+      "camara": [
+        {
+          "mira": "central.casa-maquinas",
+          "dist_m": 150,
+          "azimut": -10,
+          "elevacion": 20
+        },
+        {
+          "dice": "cada generador",
+          "mira": "central.casa-maquinas",
+          "dist_m": 125,
+          "azimut": 8,
+          "elevacion": 19
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "hace girar",
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "girar",
+          "unidades": 5,
+          "orden": "uno-a-uno",
+          "dur": 3.6
+        },
+        {
+          "dice": "cada generador",
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "generar",
+          "unidades": 5,
+          "dur": 3.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "5 turbinas",
+          "valor": "5",
+          "rotulo": "unidades generadoras",
+          "cifra": "planta-c02",
+          "dura": 1.5
+        },
+        {
+          "dice": "300 megavatios",
+          "valor": "300",
+          "rotulo": "megavatios de diseño",
+          "cifra": "planta-c04"
+        }
+      ],
+      "n": 6,
+      "tipo": "toma"
+    },
+    {
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "red",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Desde la subestación Chixoy Dos, una línea de 230 kilovoltios va a San Agustín, en El Progreso, y otra sigue a Guatemala Norte.",
+      "camara": [
+        {
+          "mira": "san-cristobal-verapaz",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "va a San Agustín",
+          "mira": [
+            -90.2,
+            15.15
+          ],
+          "dist_km": 200,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "y otra sigue",
+          "mira": [
+            -90.3,
+            14.6
+          ],
+          "dist_km": 240,
+          "azimut": 0,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "una línea de",
+          "tipo": "energizar",
+          "pieza": "l230",
+          "desde": "san-cristobal-verapaz",
+          "hasta": "san-agustin-acasaguastlan",
+          "pulsos": 3,
+          "queda": true,
+          "dur": 3.4,
+          "sfx": "foco"
+        },
+        {
+          "dice": "y otra sigue",
+          "tipo": "energizar",
+          "pieza": "l230",
+          "desde": "san-agustin-acasaguastlan",
+          "hasta": "guatemala",
+          "pulsos": 3,
+          "queda": true,
+          "dur": 2.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Chixoy Dos",
+          "lugar": "san-cristobal-verapaz",
+          "texto": "Subestación Chixoy II",
+          "sub": "San Cristóbal Verapaz",
+          "alto": 28
+        },
+        {
+          "dice": "San Agustín",
+          "lugar": "san-agustin-acasaguastlan",
+          "texto": "San Agustín",
+          "sub": "El Progreso"
+        },
+        {
+          "dice": "Guatemala Norte",
+          "lugar": "guatemala",
+          "texto": "Guatemala Norte",
+          "sub": "Subestación",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "230 kilovoltios",
+          "valor": "230",
+          "rotulo": "kilovoltios",
+          "cifra": "red-c21",
+          "fuente": "CNEE",
+          "dura": 2.4
+        }
+      ],
+      "n": 7,
+      "tipo": "toma"
+    },
+    {
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "red",
+      "texto": "En la red, esa energía se junta con la de otras plantas: cada hora, el operador llama a generar según el costo.",
+      "camara": [
+        {
+          "dice": "otras plantas",
+          "mira": [
+            -90.3,
+            14.9
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.35,
+            15.05
+          ],
+          "dist_km": 400,
+          "azimut": 0,
+          "elevacion": 62
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "se junta con la de otras plantas",
+          "tipo": "encender",
+          "lugares": "todos",
+          "dur": 3.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "cada hora",
+          "tipo": "pulso",
+          "sobre": [
+            "san-agustin-acasaguastlan",
+            "guatemala"
+          ],
+          "radio_m": 9000,
+          "periodo_s": 1.2,
+          "anillos": 2
+        }
+      ],
+      "n": 8,
+      "tipo": "toma"
+    },
+    {
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "barrio",
+      "transicion": "oscuro",
+      "fundido_s": 0.8,
+      "titular": {
+        "kicker": "ESQUEMA · LA DISTRIBUCIÓN",
+        "texto": "De la subestación a tu casa"
+      },
+      "texto": "Un transformador baja la tensión y la entrega a la red de distribución.",
+      "camara": [
+        {
+          "mira": "reparto.transformador-at",
+          "dist_m": 95,
+          "azimut": 0,
+          "elevacion": 30
+        },
+        {
+          "al": "fin",
+          "mira": "reparto.transformador-at",
+          "dist_m": 100,
+          "azimut": 5,
+          "elevacion": 30
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.3,
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "subestacion",
+          "dur": 3.0,
+          "sfx": "foco"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "transformador",
+          "lugar": "reparto.transformador-at",
+          "texto": "Transformador",
+          "sub": "de alta a media tensión"
+        }
+      ],
+      "n": 9,
+      "tipo": "toma"
+    },
+    {
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "barrio",
+      "texto": "Por los postes viaja en media tensión, otro transformador la vuelve a bajar y un cable de baja tensión entra a tu casa.",
+      "camara": [
+        {
+          "dice": "en media tensión",
+          "mira": "reparto.linea-media",
+          "dist_m": 78,
+          "azimut": 10,
+          "elevacion": 30
+        },
+        {
+          "dice": "otro transformador",
+          "mira": "reparto.poste-transformador",
+          "dist_m": 45,
+          "azimut": 30,
+          "elevacion": 40
+        },
+        {
+          "dice": "un cable de baja",
+          "mira": "reparto.poste-transformador",
+          "dist_m": 44,
+          "azimut": 28,
+          "elevacion": 38
+        },
+        {
+          "dice": "entra a tu casa",
+          "mira": "reparto.casa",
+          "dist_m": 22,
+          "azimut": 20,
+          "elevacion": 14
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Por los postes",
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "media",
+          "dur": 2.4
+        },
+        {
+          "dice": "otro transformador",
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "poste",
+          "dur": 1.8
+        },
+        {
+          "dice": "un cable de baja tensión",
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "baja",
+          "dur": 1.6
+        },
+        {
+          "dice": "entra a tu casa",
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "casa",
+          "dur": 1.8
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "otro transformador",
+          "lugar": "reparto.poste-transformador",
+          "texto": "Transformador de poste",
+          "sub": "de media a baja tensión",
+          "hasta_dice": "un cable de baja",
+          "alto": 30
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "entra a tu casa",
+          "tipo": "etiqueta",
+          "sigue": "reparto.casa",
+          "texto": "Tu casa"
+        }
+      ],
+      "n": 10,
+      "tipo": "toma"
+    },
+    {
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "barrio",
+      "texto": "En 2023, así llegaba la electricidad a 4.1 millones de usuarios, y la cobertura del país era de 90.55 %.",
+      "camara": [
+        {
+          "mira": "reparto.casa",
+          "dist_m": 40,
+          "azimut": 10,
+          "elevacion": 24
+        },
+        {
+          "al": "fin",
+          "mira": "reparto.linea-media",
+          "dist_m": 150,
+          "azimut": 25,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.2,
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "cuadra",
+          "orden": "cerca-lejos",
+          "dur": 3.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "4.1 millones",
+          "valor": "4.1 millones",
+          "rotulo": "usuarios del servicio · 2023",
+          "cifra": "red-c05",
+          "dura": 2.6
+        },
+        {
+          "dice": "90.55 %",
+          "valor": "90.55",
+          "rotulo": "% cobertura · país · 2023",
+          "cifra": "red-c02"
+        }
+      ],
+      "n": 11,
+      "tipo": "toma"
+    },
+    {
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "cuenca",
+      "transicion": "corte",
+      "texto": "Pero en Alta Verapaz era de 52.25 %, la más baja del país, y ahí está el lago que mueve su mayor hidroeléctrica.",
+      "velo_dice": "y ahí está",
+      "final": "El agua sale de Alta Verapaz. La luz le llegaba menos que a nadie.",
+      "camara": [
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 60,
+          "azimut": -15,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.45,
+            15.45
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 3.0,
+          "sfx": "grave"
+        },
+        {
+          "dice": "el lago que mueve",
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 6.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "y ahí está",
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo-viejo"
+          ],
+          "radio_m": 8000,
+          "periodo_s": 1.4,
+          "anillos": 2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "52.25 %",
+          "valor": "52.25",
+          "rotulo": "% cobertura · Alta Verapaz · 2023",
+          "cifra": "red-c04",
+          "fuente": "CNEE",
+          "dura": 3.6
+        }
+      ],
+      "n": 12
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es luz que viaja: en noche el embalse, el túnel, la línea y la ventana son lo único encendido sobre un país a oscuras, y la casa del final necesita la noche para que la luz se note. La central en corte va en «dia»: es un mecanismo de cerca que se lee mejor con sol y sombras (agua, túnel, turbinas).",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "plano"
+    ],
+    "por_mundo": {
+      "cuenca": "noche",
+      "planta": "dia",
+      "red": "noche",
+      "barrio": "noche"
+    }
+  },
+  "idea_visual": "Un hilo de luz que nace en el agua: el embalse de Chixoy se enciende en una Guatemala a oscuras, el agua corre por dentro de la montaña, hace girar cinco turbinas y sale como pulsos por las líneas hasta la ventana de una casa que se enciende.",
+  "protagonista": "embalse",
+  "mundos": {
+    "cuenca": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "noche",
+      "lugares": {
+        "pueblo-viejo": {
+          "lon": -90.491,
+          "lat": 15.2815,
+          "nombre": "Presa Pueblo Viejo",
+          "precision": "aproximada: solo ubica la maqueta"
+        },
+        "quixal": {
+          "lon": -90.6099,
+          "lat": 15.4937,
+          "nombre": "Quixal",
+          "hecho": "planta-h01",
+          "precision": "aproximada: solo ubica la maqueta"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "chixoy",
+            "negro"
+          ]
+        },
+        {
+          "id": "embalse",
+          "tipo": "lagos",
+          "nombres": [
+            "embalse-chixoy"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        }
+      ],
+      "protagonista": "embalse"
+    },
+    "planta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "central",
+          "tipo": "hidroelectrica",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "unidades": 5,
+          "corte": true,
+          "subestacion": false,
+          "personas": 0,
+          "vehiculos": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "central",
+      "escena": {
+        "que_pasa": "El agua del embalse entra por la bocatoma, recorre el túnel de aducción hasta la chimenea de equilibrio, que libera la presión, y llega a la casa de máquinas, donde se reparte a los generadores.",
+        "quien": "nadie",
+        "con_que": "presa de enrocamiento, bocatoma, túnel de aducción, chimenea de equilibrio, tubería que baja, casa de máquinas con cinco unidades",
+        "se_mueve": "el agua que entra y avanza por el túnel, el nivel que oscila en la chimenea, el agua que baja por la tubería, las cinco unidades que giran una a una y los generadores que se encienden",
+        "sostiene": [
+          {
+            "que": "bocatoma, túnel de aducción, chimenea de equilibrio, casa de máquinas y generadores, en ese orden",
+            "hecho": "visual-planta-h01"
+          },
+          {
+            "que": "tubería de bajada y cinco rodetes que mueven cinco generadores (dibujo genérico)",
+            "hecho": "visual-planta-h02"
+          },
+          {
+            "que": "la presa como terraplén, sin altura ni material",
+            "generico": true
+          },
+          {
+            "que": "el lago grande tras la presa",
+            "hecho": "visual-planta-h04"
+          },
+          {
+            "que": "bocatoma con acceso por tierra (forma genérica)",
+            "hecho": "visual-planta-h07"
+          },
+          {
+            "que": "la sierra, la vegetación y la forma de la chimenea",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un corte del mecanismo, no el plano de Chixoy: proporciones y formas genéricas; el aviso dice «Esquema»."
+      }
+    },
+    "red": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "estilo": "noche",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos",
+          "encendidas": false
+        },
+        {
+          "id": "l230",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.47775,
+              15.36584
+            ],
+            [
+              -89.9699,
+              14.94476
+            ],
+            [
+              -90.51328,
+              14.64161
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 2.6
+        }
+      ],
+      "protagonista": "l230"
+    },
+    "barrio": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "estilo": "noche",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "reparto",
+          "tipo": "redbarrio",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 14,
+          "postes": 8,
+          "personas": 6,
+          "encendidas": 0,
+          "encendidas_final": 0.8,
+          "viaje_desde": 69.8,
+          "viaje_s": 8.0,
+          "semilla": 1,
+          "porche": true,
+          "familia_tamano": 1.35,
+          "despejar": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 2
+        },
+        {
+          "id": "moto-barrio",
+          "tipo": "actor",
+          "objeto": "moto",
+          "camino": "reparto.calle",
+          "claves": [
+            {
+              "t": 69.8,
+              "s": "10%"
+            },
+            {
+              "t": 74.0,
+              "s": "70%"
+            }
+          ],
+          "tamano": 1.2
+        },
+        {
+          "id": "vecino-acera",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "reparto.acera",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 69.8,
+              "s": "35%"
+            },
+            {
+              "t": 77.5,
+              "s": "55%"
+            }
+          ],
+          "tamano": 1.3,
+          "variante": 2
+        }
+      ],
+      "protagonista": "reparto",
+      "escena": {
+        "que_pasa": "La energía llega a una subestación, un transformador la baja de alta a media tensión, viaja por la línea de media en los postes, un transformador de poste la baja a baja tensión y la acometida la entrega a la casa por su medidor: las ventanas se encienden.",
+        "quien": "vecinos en la calle y en sus casas (muñecos sin rostro)",
+        "con_que": "subestación con transformador alta/media, postes con la línea de media, transformador de poste, cable de baja, acometida aérea con gancho y caja del medidor",
+        "se_mueve": "pulsos de luz por la cadena, los transformadores y el medidor que brillan al pasar, ventanas que se encienden de cerca a lejos y la gente en la acera",
+        "sostiene": [
+          {
+            "que": "la cadena subestación → media en postes → transformador de poste → baja → usuario, en ese orden y sin tensiones",
+            "hecho": "visual-barrio-h01"
+          },
+          {
+            "que": "acometida aérea desde el poste con gancho y caja del medidor de frente a la calle",
+            "hecho": "visual-barrio-h03"
+          },
+          {
+            "que": "el servicio se toma de un poste de distribución",
+            "hecho": "visual-barrio-h04"
+          },
+          {
+            "que": "la subestación que entrega la energía al centro de consumo",
+            "hecho": "red-h17"
+          },
+          {
+            "que": "el aspecto de postes, transformadores, casas y gente",
+            "generico": true
+          }
+        ]
+      },
+      "horizonte": "colinas"
+    }
+  },
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Este lago de Alta Verapaz mueve la mayor hidroeléctrica de Guatemala. Es Pueblo Viejo, el embalse de Chixoy, y su agua termina convertida en luz. ¿Pero en la luz de quién? Su historia duele: en 2012, la Corte Interamericana declaró responsable al Estado por las masacres de Río Negro, y desde 2014 una política busca reparar a las comunidades afectadas por Chixoy. El agua sale del embalse y recorre, por dentro de la montaña, un túnel de 26 kilómetros hasta Quixal. Entra por una bocatoma, pasa por una chimenea de equilibrio que libera la presión y cae a la casa de máquinas. Ahí hace girar 5 turbinas. Entre todas suman 300 megavatios de diseño, y cada generador convierte ese giro en electricidad. Desde la subestación Chixoy Dos, una línea de 230 kilovoltios va a San Agustín, en El Progreso, y otra sigue a Guatemala Norte. En la red, esa energía se junta con la de otras plantas: cada hora, el operador llama a generar según el costo. Un transformador baja la tensión y la entrega a la red de distribución. Por los postes viaja en media tensión, otro transformador la vuelve a bajar y un cable de baja tensión entra a tu casa. En 2023, así llegaba la electricidad a 4.1 millones de usuarios, y la cobertura del país era de 90.55 %. Pero en Alta Verapaz era de 52.25 %, la más baja del país, y ahí está el lago que mueve su mayor hidroeléctrica.",
+  "no_afirmar": [
+    "Que la luz de una casa concreta (o de la capital) viene de Chixoy: la red es un sistema mezclado y el despacho es por lista de mérito (CNEE); nada se enciende en la capital «por» Chixoy.",
+    "La cadena 13.8 kV / 120–240 V: ni en la voz ni en pantalla; solo «alta, media y baja tensión» (red-h13).",
+    "275 MW: solo 300 MW de diseño (5 × 60 MW).",
+    "El porcentaje nacional de Chixoy (15, 19, 21 o 25 %, en disputa) ni el 10.3 / 11.9 % ilustrativo.",
+    "El trazado de la línea por Baja Verapaz o por Guatemala: solo los nodos, con traza esquemática y aviso.",
+    "Las coordenadas de la presa y de la casa de máquinas: solo ubican la maqueta; nunca se rotulan ni se dicen.",
+    "Que hay un transformador elevador o el voltaje de salida de la casa de máquinas: el 230 kV es de la subestación Chixoy II y su línea a San Agustín.",
+    "El tipo de turbina (Pelton) y el largo de la tubería forzada (1 km): una sola fuente de 1983; la tubería se dibuja genérica.",
+    "Cifras de víctimas de Río Negro (444 / 434) y el número de comunidades desplazadas (23 / 33): en disputa.",
+    "El año de entrada en operación (1983 frente a 1985/1986).",
+    "El tercer río que llena el embalse (Chicruz, Carchelá o Salamá).",
+    "Que la red de 400 kV es el camino de Chixoy (obra futura).",
+    "Que la casa de máquinas es una caverna o está en superficie; forma, posición y tamaño de la chimenea y de la bocatoma.",
+    "Altura o material de la presa; patio de transformadores, elevador o voltaje en la casa de máquinas.",
+    "Operadores, vehículos o personas en la planta; hora del día de su funcionamiento.",
+    "Que el barrio dibujado es uno real o que su luz viene de Chixoy; forma, color y material de postes y transformadores.",
+    "Que la mayoría de acometidas sean aéreas; distancia de la acometida y altura del medidor.",
+    "Que el agua turbinada vuelve al río (no se dice en la voz).",
+    "Dónde está Río Negro: no se marca en el mapa; los ríos que se resaltan son los del set.",
+    "Que las luces que se encienden en el país son otras centrales: ilustran que la energía se junta en la red."
+  ],
+  "promesa": {
+    "forma": "pregunta",
+    "texto": "¿Pero en la luz de quién?",
+    "en": 2,
+    "pago": 12,
+    "pregunta": "¿En la luz de quién?"
+  },
+  "hechos_voz": [
+    "planta-h09",
+    "planta-h01",
+    "planta-h03",
+    "red-h02",
+    "planta-h15",
+    "planta-h16",
+    "red-h04",
+    "red-h05",
+    "red-h11",
+    "red-h12",
+    "planta-h11",
+    "red-h13",
+    "red-h17"
+  ],
+  "palabra_clave": "hidroeléctrica Chixoy",
+  "aviso": "Esquema · no a escala",
+  "caption": {
+    "tiktok": "Hidroeléctrica Chixoy: del lago de Alta Verapaz a la luz de una casa en Guatemala.\nEl agua del embalse Pueblo Viejo recorre un túnel de 26 km hasta Quixal y hace girar 5 turbinas: 300 MW de diseño. Sale por líneas de 230 kV hacia San Agustín (El Progreso) y Guatemala Norte, se junta en la red con la de otras plantas y baja de tensión hasta 4.1 millones de usuarios (CNEE).\nEn 2023, la cobertura eléctrica del país era de 90.55 %; en Alta Verapaz, donde está el lago, de 52.25 %, la más baja (CNEE).\n#Guatemala #Chixoy #Electricidad #AltaVerapaz",
+    "instagram": "Hidroeléctrica Chixoy: del lago de Alta Verapaz a la luz de una casa en Guatemala.\nEl agua del embalse Pueblo Viejo recorre un túnel de 26 km hasta Quixal y hace girar 5 turbinas: 300 MW de diseño. Sale por líneas de 230 kV hacia San Agustín (El Progreso) y Guatemala Norte, se junta en la red con la de otras plantas y baja de tensión hasta 4.1 millones de usuarios (CNEE).\nEn 2023, la cobertura eléctrica del país era de 90.55 %; en Alta Verapaz, donde está el lago, de 52.25 %, la más baja (CNEE).\nMaqueta 3D: la central y el barrio son esquemas; la línea es una traza esquemática entre sus subestaciones.\n#Guatemala #Chixoy #Electricidad #AltaVerapaz #INDE",
+    "facebook": "Hidroeléctrica Chixoy: del lago de Alta Verapaz a la luz de una casa en Guatemala.\nEl agua del embalse Pueblo Viejo recorre un túnel de 26 km hasta Quixal y hace girar 5 turbinas: 300 MW de diseño. Sale por líneas de 230 kV hacia San Agustín (El Progreso) y Guatemala Norte, se junta en la red con la de otras plantas y baja de tensión hasta 4.1 millones de usuarios (CNEE).\nEn 2023, la cobertura eléctrica del país era de 90.55 %; en Alta Verapaz, donde está el lago, de 52.25 %, la más baja (CNEE).\nEn 2012, la Corte Interamericana declaró responsable al Estado por las masacres de Río Negro; desde 2014 hay una política de reparación para las comunidades afectadas por Chixoy.",
+    "shorts": "Chixoy: del lago de Alta Verapaz a la luz de una casa\nEl agua del embalse Pueblo Viejo recorre un túnel de 26 km hasta Quixal y hace girar 5 turbinas: 300 MW de diseño. Sale por líneas de 230 kV hacia San Agustín (El Progreso) y Guatemala Norte, se junta en la red con la de otras plantas y baja de tensión hasta 4.1 millones de usuarios (CNEE).\nEn 2023, la cobertura eléctrica del país era de 90.55 %; en Alta Verapaz, donde está el lago, de 52.25 %, la más baja (CNEE).\n#Shorts #Guatemala #Chixoy #Electricidad"
+  },
+  "portada_t": "evento",
+  "id": "video3d-chixoy-hasta-tu-casa",
+  "slug": "chixoy-hasta-tu-casa",
+  "tema": "La electricidad de Chixoy hasta tu casa",
+  "fecha": "2026-11-25",
+  "paleta": "atitlan",
+  "musica": "atitlan-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 100.9,
+  "creditos_voz": 1495
+}

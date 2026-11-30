@@ -1,0 +1,100 @@
+{
+ "id": "minihemiciclo",
+ "clase": "miniatura",
+ "descripcion": "El pleno del Congreso en 3D: 160 curules en seis gradas; los votos se encienden con la voz (a favor en el acento, ausentes en gris, en contra en tinta), una línea marca el umbral y cae el sello del resultado.",
+ "cuando": "La voz cuenta una votación del Congreso frente a su umbral (81 mayoría absoluta, 107 dos tercios): cuántos a favor, cuántos en contra y si alcanzó; las cifras salen de votos_ley.csv con respaldo.",
+ "parametros": {
+  "total": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "Las curules del pleno (160 por defecto)."
+  },
+  "a_favor": {
+   "tipo": "numero",
+   "requerido": true,
+   "descripcion": "Votos a favor (con respaldo): se encienden en el acento desde la izquierda, por tandas, y el contador los cuenta."
+  },
+  "en_contra": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "Votos en contra (con respaldo): se encienden en tinta desde el extremo derecho."
+  },
+  "ausentes": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "Ausentes (con respaldo), en gris junto a los de a favor; lo que falte hasta el total queda sin voto (claro)."
+  },
+  "umbral": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "Los votos que hacían falta: 81 (mayoría absoluta, por defecto) o 107 (dos tercios). Una línea radial y su rótulo marcan esa curul."
+  },
+  "resultado": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El sello al final, ≤ 14 caracteres: «Aprobada» o «No alcanzó». Sin él, no hay sello."
+  },
+  "umbral_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz dice el umbral («hacían falta 81»): la línea crece."
+  },
+  "a_favor_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz dice los votos a favor: las curules se encienden y el contador corre."
+  },
+  "en_contra_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz dice los votos en contra."
+  },
+  "ausentes_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz dice los ausentes (si no viene, junto con los de en contra)."
+  },
+  "resultado_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras con que la voz dice el resultado: cae el sello."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "total": 160,
+   "a_favor": 92,
+   "en_contra": 10,
+   "ausentes": 58,
+   "umbral": 81,
+   "resultado": "Aprobada"
+  }
+ },
+ "tamano": [
+  780,
+  620
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "voto",
+   "en": "a_favor",
+   "si_no": 1.0
+  },
+  {
+   "id": "voto",
+   "en": "en_contra",
+   "si_no": 2.9
+  },
+  {
+   "id": "mazo",
+   "en": "resultado",
+   "si_no": 4.0,
+   "si": "resultado"
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

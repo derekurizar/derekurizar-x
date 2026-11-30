@@ -115,18 +115,21 @@ def _cosas(e, X, pz):
         pu0, pu1, pv0, pv1 = -0.88 * R, su[0] - aC, sv[1] + aC, 0.82 * R
         fu, fv = 0.02 * R, -0.18 * R
         fL, fW = min(56, 0.62 * (su[1] - su[0]) - 6), min(24, 0.4 * (sv[1] - sv[0]))
-        x, y = W(fu, fv)
-        co.append(ME.cosas_pieza("fábrica", x, y, fL + 0.6, fW + 0.6, 10.1, cr, sr, desde=0.0, hasta=vh(math.hypot(fu, fv) / R, "fabrica"),
-                                 contiene=["techo de dientes de sierra"]))
-        x, y = W(fu + fL / 2 - 3, fv - fW / 2 - 4)
-        co.append(ME.cosas_pieza("chimenea", x, y, 4, 4, 22.6, desde=0.0, hasta=vh(math.hypot(fu, fv) / R, "fabrica"), animado=True))
+        # si la pieza ya dibuja su nave (trebol con `fabrica` en callecitas u obra), transformar.js no dibuja otra (C3D18)
+        nave_ajena = bool(pz.get("fabrica") and pz.get("nave") and pz.get("epoca") in ("callecitas", "obra"))
+        if not nave_ajena:
+            x, y = W(fu, fv)
+            co.append(ME.cosas_pieza("fábrica", x, y, fL + 0.6, fW + 0.6, 10.1, cr, sr, desde=0.0, hasta=vh(math.hypot(fu, fv) / R, "fabrica"),
+                                     contiene=["techo de dientes de sierra"]))
+            x, y = W(fu + fL / 2 - 3, fv - fW / 2 - 4)
+            co.append(ME.cosas_pieza("chimenea", x, y, 4, 4, 22.6, desde=0.0, hasta=vh(math.hypot(fu, fv) / R, "fabrica"), animado=True))
 
         def fuera(u, v, a, b):
             if math.hypot(u, v) > 0.88 * R:
                 return True
             if any(abs(v - c) < aC / 2 + b + 2 for c in sv) or any(abs(u - c) < aC / 2 + a + 2 for c in su):
                 return True
-            if abs(u - fu) < fL / 2 + a + 5 and abs(v - fv) < fW / 2 + b + 8:
+            if not nave_ajena and abs(u - fu) < fL / 2 + a + 5 and abs(v - fv) < fW / 2 + b + 8:
                 return True
             return pu0 - a - 3 < u < pu1 + a + 3 and pv0 - b - 3 < v < pv1 + b + 3
         nc, gu = 0, -0.9 * R

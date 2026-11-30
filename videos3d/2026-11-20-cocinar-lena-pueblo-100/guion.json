@@ -1,0 +1,1486 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "plaza",
+      "secuencia": 1,
+      "texto": "Si Guatemala fuera un pueblo de cien casas, más de la mitad cocinaría con leña.",
+      "titular": {
+        "kicker": "EL PUEBLO DE 100 · DOS",
+        "texto": "De cada 100 hogares de Guatemala, 54 cocinan con leña",
+        "dura": 5.8
+      },
+      "camara": [
+        {
+          "mira": "pueblo.centro",
+          "dist_m": 200,
+          "azimut": 0,
+          "elevacion": 42
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo.centro",
+          "dist_m": 180,
+          "azimut": 8,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "marcar",
+          "cuantos": 54,
+          "tono": "acento",
+          "dur": 2.4,
+          "sfx": "pulso"
+        },
+        {
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "acento",
+          "senal": "humo",
+          "intensidad": 0.9,
+          "tamano": 3.2,
+          "dur": 4.7,
+          "t": 0.3
+        }
+      ],
+      "cifras": null,
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Cada casa a su calle, según con qué cocina. Leña: el 54.4 % de los hogares.",
+      "camara": [
+        {
+          "dice": "según con qué cocina",
+          "mira": "pueblo.centro",
+          "dist_m": 240,
+          "azimut": 0,
+          "elevacion": 40
+        },
+        {
+          "dice": "Leña",
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 150,
+          "azimut": -6,
+          "elevacion": 32
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Cada casa",
+          "tipo": "gente",
+          "pieza": "pueblo",
+          "accion": "repartir",
+          "grupos": [
+            "54:acento",
+            "44:crema",
+            "1:gris",
+            "1:tenue"
+          ],
+          "dur": 1.9,
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "a su calle",
+          "al": "fin",
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-1",
+          "senal": "humo",
+          "intensidad": 0.8,
+          "tamano": 3.0,
+          "dur": 8.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Leña",
+          "lugar": "pueblo.1.barrio-1",
+          "texto": "Leña"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "54.4 %",
+          "valor": "54",
+          "rotulo": "de cada 100 hogares cocinan con leña",
+          "cifra": "coc-c01"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "En invierno, el humo del fogón se encierra en la casa.",
+      "camara": [
+        {
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 120,
+          "azimut": -12,
+          "elevacion": 25
+        },
+        {
+          "dice": "se encierra en la casa",
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 95,
+          "azimut": -6,
+          "elevacion": 22
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En invierno",
+          "lugar": "pueblo.1.barrio-1",
+          "texto": "Fogón abierto",
+          "sub": "el humo se queda dentro",
+          "dura": 2.6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "del fogón",
+          "tipo": "resaltar",
+          "lugar": [
+            -64,
+            -1
+          ],
+          "dur": 1.8,
+          "sfx": "pulso"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Gas propano: el 43.7 %, con su cilindro.",
+      "camara": [
+        {
+          "mira": "pueblo.1.barrio-2",
+          "dist_m": 115,
+          "azimut": 0,
+          "elevacion": 28
+        },
+        {
+          "al": "fin",
+          "mira": "pueblo.1.barrio-2",
+          "dist_m": 105,
+          "azimut": 4,
+          "elevacion": 27
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Gas propano",
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-2",
+          "senal": "cilindro",
+          "tamano": 4.0,
+          "dur": 3.0,
+          "sfx": "tic"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Gas propano",
+          "lugar": "pueblo.1.barrio-2",
+          "texto": "Gas propano"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "43.7 %",
+          "valor": "44",
+          "rotulo": "de cada 100 hogares cocinan con gas propano",
+          "cifra": "coc-c02"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Electricidad, apenas el 1.1 %; y todo lo demás, el 0.8 %.",
+      "camara": [
+        {
+          "dice": "1.1 %",
+          "mira": "pueblo.1.barrio-3",
+          "dist_m": 190,
+          "azimut": -12,
+          "elevacion": 34
+        },
+        {
+          "dice": "0.8 %",
+          "al": "fin",
+          "mira": "pueblo.1.barrio-4",
+          "dist_m": 185,
+          "azimut": -8,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Electricidad",
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-3",
+          "senal": "nada",
+          "dur": 2.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Electricidad",
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo.1.barrio-3"
+          ],
+          "radio_m": 14,
+          "hasta_dice": "y todo lo demás"
+        },
+        {
+          "dice": "y todo lo demás",
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo.1.barrio-4"
+          ],
+          "radio_m": 14,
+          "dura": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Electricidad",
+          "lugar": "pueblo.1.barrio-3",
+          "texto": "Electricidad",
+          "hasta_dice": "y todo lo demás"
+        },
+        {
+          "dice": "y todo lo demás",
+          "lugar": "pueblo.1.barrio-4",
+          "texto": "Gas corriente, carbón y otros",
+          "alto": 190
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "1.1 %",
+          "valor": "1",
+          "rotulo": "de cada 100 con electricidad",
+          "cifra": "coc-c03",
+          "dura": 2.8
+        },
+        {
+          "dice": "0.8 %",
+          "valor": "1",
+          "rotulo": "de cada 100 con lo demás",
+          "cifra": "coc-c04",
+          "dura": 2.7
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "Pero en el campo, el 84 % cocina con leña y carbón.",
+      "camara": [
+        {
+          "dice": "84 %",
+          "mira": [
+            276,
+            0
+          ],
+          "dist_m": 385,
+          "azimut": -2,
+          "elevacion": 37
+        },
+        {
+          "dice": "leña y carbón",
+          "al": "fin",
+          "mira": [
+            284,
+            0
+          ],
+          "dist_m": 370,
+          "azimut": -2,
+          "elevacion": 37
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "84 %",
+          "tipo": "gente",
+          "pieza": "campo",
+          "accion": "marcar",
+          "cuantos": 84,
+          "tono": "acento",
+          "dur": 2.0,
+          "sfx": "pulso"
+        },
+        {
+          "dice": "leña y carbón",
+          "tipo": "cocinas",
+          "pieza": "campo",
+          "grupo": "acento",
+          "senal": "humo",
+          "intensidad": 0.8,
+          "tamano": 3.0,
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "84 %",
+          "lugar": "campo.centro",
+          "texto": "Campo",
+          "alto": 190
+        },
+        {
+          "dice": "84 %",
+          "lugar": "ciudad.centro",
+          "texto": "Ciudad",
+          "alto": 190
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "campo",
+          "valor": "84",
+          "rotulo": "hogares del campo: leña y carbón",
+          "cifra": "coc-c05",
+          "fuente": "CEPAL, con datos del Censo 2018"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "En la ciudad, el 32.7 %. Con gas y electricidad, al revés: 15.4 % en el campo y 66.4 % en la ciudad.",
+      "camara": [
+        {
+          "dice": "32.7 %",
+          "mira": [
+            296,
+            0
+          ],
+          "dist_m": 375,
+          "azimut": 2,
+          "elevacion": 37
+        },
+        {
+          "dice": "Con gas y electricidad",
+          "mira": [
+            290,
+            0
+          ],
+          "dist_m": 390,
+          "azimut": 0,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "32.7 %",
+          "tipo": "gente",
+          "pieza": "ciudad",
+          "accion": "marcar",
+          "cuantos": 33,
+          "tono": "acento",
+          "dur": 1.6,
+          "sfx": "pulso"
+        },
+        {
+          "dice": "32.7 %",
+          "al": "fin",
+          "tipo": "cocinas",
+          "pieza": "ciudad",
+          "grupo": "acento",
+          "senal": "humo",
+          "intensidad": 0.8,
+          "tamano": 3.0,
+          "dur": 2.6
+        },
+        {
+          "dice": "15.4 %",
+          "tipo": "gente",
+          "pieza": "campo",
+          "accion": "marcar",
+          "cuantos": 15,
+          "tono": "crema",
+          "dur": 1.3,
+          "sfx": "pulso"
+        },
+        {
+          "dice": "15.4 %",
+          "al": "fin",
+          "tipo": "cocinas",
+          "pieza": "campo",
+          "grupo": "crema",
+          "senal": "cilindro",
+          "tamano": 3.6,
+          "dur": 1.6
+        },
+        {
+          "dice": "66.4 %",
+          "tipo": "gente",
+          "pieza": "ciudad",
+          "accion": "marcar",
+          "cuantos": 66,
+          "tono": "crema",
+          "dur": 1.5,
+          "sfx": "tic"
+        },
+        {
+          "dice": "66.4 %",
+          "al": "fin",
+          "tipo": "cocinas",
+          "pieza": "ciudad",
+          "grupo": "crema",
+          "senal": "cilindro",
+          "tamano": 3.6,
+          "dur": 2.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "En la ciudad",
+          "lugar": "ciudad.centro",
+          "texto": "Ciudad",
+          "alto": 190
+        },
+        {
+          "dice": "En la ciudad",
+          "lugar": "campo.centro",
+          "texto": "Campo",
+          "alto": 190
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "32.7 %",
+          "valor": "33",
+          "rotulo": "de cada 100 hogares de la ciudad: leña y carbón",
+          "cifra": "coc-c06",
+          "fuente": "CEPAL, con datos del Censo 2018",
+          "hasta_dice": "Con gas y electricidad"
+        },
+        {
+          "dice": "15.4 %",
+          "valor": "15",
+          "rotulo": "campo: gas o electricidad",
+          "cifra": "coc-c07",
+          "fuente": "CEPAL, con datos del Censo 2018",
+          "dura": 2.2
+        },
+        {
+          "dice": "66.4 %",
+          "valor": "66",
+          "rotulo": "ciudad: gas o electricidad",
+          "cifra": "coc-c08",
+          "fuente": "CEPAL, con datos del Censo 2018"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 1,
+      "mundo": "plaza",
+      "texto": "En la ciudad manda el gas; en el campo, el fogón. Guatemala todavía cocina, sobre todo, con leña.",
+      "final": "Guatemala todavía cocina, sobre todo, con leña.",
+      "camara": [
+        {
+          "mira": [
+            298,
+            0
+          ],
+          "dist_m": 385,
+          "azimut": 0,
+          "elevacion": 38
+        },
+        {
+          "dice": "en el campo",
+          "mira": [
+            290,
+            0
+          ],
+          "dist_m": 380,
+          "azimut": 0,
+          "elevacion": 38
+        },
+        {
+          "dice": "Guatemala todavía",
+          "al": "fin",
+          "mira": "pueblo.1.barrio-1",
+          "dist_m": 220,
+          "azimut": 0,
+          "elevacion": 40
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "sobre todo",
+          "tipo": "cocinas",
+          "pieza": "pueblo",
+          "grupo": "barrio-1",
+          "senal": "humo",
+          "intensidad": 0.9,
+          "tamano": 3.2,
+          "dur": 3.0
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "En la ciudad manda",
+          "tipo": "pulso",
+          "sobre": [
+            "ciudad.centro"
+          ],
+          "radio_m": 38,
+          "dura": 1.4
+        },
+        {
+          "dice": "en el campo",
+          "tipo": "pulso",
+          "sobre": [
+            "campo.centro"
+          ],
+          "radio_m": 45,
+          "dura": 1.0
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "dia",
+    "razon": "Canon de la saga (lo fijó el episodio 1): la plaza a pleno día, donde las casas se leen como casas, con sombra en las losas, y los techos en acento se separan del resto; en «noche» el pueblo se vuelve una mancha y el humo de la leña no se ve.",
+    "confianza": "alta",
+    "candidatos": [
+      "dia"
+    ],
+    "cuadros": [
+      "sesiones/video3d-cocinar-lena-pueblo-100/estilos/dia/9x16_t003.500.png",
+      "sesiones/video3d-cocinar-lena-pueblo-100/estilos/dia/dos-pueblos/9x16_t003.000.png"
+    ]
+  },
+  "idea_visual": "Guatemala como un pueblo de 100 casas a pleno día: las 54 que cocinan con leña se encienden y echan un humo tenue; cada casa pasa a la calle de su cocina (leña, gas con su cilindro, una de electricidad, una de lo demás) y, al lado, dos pueblos de 100 casas, campo y ciudad, se encienden casi enteros y apenas un tercio.",
+  "protagonista": "pueblo",
+  "mundos": {
+    "plaza": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "suelo": "liso",
+      "semilla": 1,
+      "horizonte": "colinas",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "pueblo",
+          "tipo": "pueblo",
+          "lugar": [
+            0,
+            0
+          ],
+          "n": 100,
+          "objeto": "casa",
+          "separacion_m": 10
+        },
+        {
+          "id": "campo",
+          "tipo": "pueblo",
+          "lugar": [
+            233,
+            0
+          ],
+          "n": 100,
+          "objeto": "casa",
+          "separacion_m": 10
+        },
+        {
+          "id": "ciudad",
+          "tipo": "pueblo",
+          "lugar": [
+            347,
+            0
+          ],
+          "n": 100,
+          "objeto": "casa",
+          "separacion_m": 10
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 1.0,
+          "radio_m": 520,
+          "centro": "centro",
+          "semilla": 4,
+          "evitar": [
+            [
+              0,
+              0,
+              135
+            ],
+            [
+              290,
+              0,
+              135
+            ]
+          ]
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -170,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -155,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -140,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -125,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -110,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -95,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -80,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -65,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -50,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-10",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -35,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-11",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -20,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-12",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -5,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-13",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            10,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-14",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            25,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-15",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            40,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-16",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            55,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-17",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            70,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-18",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            85,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-19",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            100,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-20",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            115,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-21",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            130,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-22",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            145,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-23",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            160,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-24",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            175,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-25",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            190,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-26",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            205,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-27",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            220,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-28",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            235,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-29",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            250,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-30",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            265,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-31",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            280,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-32",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            295,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-33",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            310,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-34",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            325,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-35",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            340,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-36",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            355,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-37",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            370,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-38",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            385,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-39",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            400,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-40",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            415,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-41",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            430,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-42",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            445,
+            103
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-43",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            460,
+            95
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-44",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -120,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-45",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -60,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-46",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            0,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-47",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            60,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-48",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            120,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-49",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            200,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-50",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            260,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-51",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            320,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-52",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            380,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-53",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            440,
+            -90
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-54",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            -60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-55",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            -60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-56",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            -36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-57",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            -36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-58",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            -12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-59",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            -12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-60",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-61",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            12
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-62",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-63",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            36
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-64",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -165,
+            60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "arbol-65",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            155,
+            60
+          ],
+          "tamano": 1.4
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -30,
+            -62
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            12,
+            -66
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            48,
+            -60
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            255,
+            -62
+          ],
+          "tamano": 3.0
+        },
+        {
+          "id": "vecino-5",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            330,
+            -64
+          ],
+          "tamano": 3.0
+        }
+      ],
+      "protagonista": "pueblo",
+      "escena": {
+        "que_pasa": "El país dibujado como un pueblo de 100 casas, una por hogar: se encienden las 54 que cocinan con leña; cada casa pasa a la calle de lo que usa para cocinar (leña, gas propano, electricidad, lo demás); al lado, dos pueblos de 100 casas, uno del campo y uno de la ciudad, encienden las que cocinan con leña y carbón y luego las de gas y electricidad; al final la cámara vuelve a la calle de la leña.",
+        "quien": "nadie: cien casas genéricas que representan hogares (la pieza pueblo con objeto casa); ninguna persona",
+        "con_que": "las casas de la plaza; el humo tenue de las de leña (señal genérica: el fogón abierto deja el humo dentro) y el cilindro de gas genérico junto a las de gas propano; la losa, hileras de árboles alrededor y el ambiente de plaza (faroles, bancas, fuente)",
+        "se_mueve": "los techos cambian de tono en ola, las casas pasan a su calle; sube un humo tenue de las de leña y brota un cilindro junto a las de gas; anillos que pulsan sobre las dos casas sueltas y sobre cada pueblo; la cámara se arrima a cada calle y se aleja lo justo para ver los dos pueblos",
+        "sostiene": [
+          {
+            "que": "54, 44, 1 y 1 de cada 100 casas según la fuente principal para cocinar",
+            "hecho": "coc-h01"
+          },
+          {
+            "que": "campo 84 y ciudad 33 con leña y carbón; 15 y 66 con gas propano, electricidad y gas corriente",
+            "hecho": "coc-h02"
+          },
+          {
+            "que": "cada casa es un hogar del censo",
+            "hecho": "coc-h03"
+          },
+          {
+            "que": "la casa de leña con fogón abierto y el humo que se queda dentro (fuera, solo un humo tenue y genérico, sin cantidad)",
+            "hecho": "visual-plaza-h01"
+          },
+          {
+            "que": "el cilindro de gas propano genérico de 25 libras, sin marca ni color, junto a la casa de gas y sin humo",
+            "hecho": "visual-plaza-h04"
+          },
+          {
+            "que": "la forma de las casas, sus techos y la plaza de losas con fuente, faroles y bancas",
+            "generico": true
+          },
+          {
+            "que": "las calles del reparto y los dos pueblos lado a lado (agrupaciones del dato, no barrios ni pueblos reales)",
+            "generico": true
+          },
+          {
+            "que": "los árboles alrededor de las plazas (decorado del esquema, no un lugar)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El pueblo es una metáfora estadística (los hogares del país en 100 casas): la plaza no es un lugar real, las casas no representan la vivienda de nadie y lo único que afirman son los números de cada grupo."
+      },
+      "hora": "dia"
+    }
+  },
+  "pie": "INE, Censo 2018 · CEPAL, con datos del Censo 2018",
+  "aviso": "Esquema",
+  "gancho": {
+    "id": "g1",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "Si Guatemala fuera un pueblo de cien casas, más de la mitad cocinaría con leña. Cada casa a su calle, según con qué cocina. Leña: el 54.4 % de los hogares. En invierno, el humo del fogón se encierra en la casa. Gas propano: el 43.7 %, con su cilindro. Electricidad, apenas el 1.1 %; y todo lo demás, el 0.8 %. Pero en el campo, el 84 % cocina con leña y carbón. En la ciudad, el 32.7 %. Con gas y electricidad, al revés: 15.4 % en el campo y 66.4 % en la ciudad. En la ciudad manda el gas; en el campo, el fogón. Guatemala todavía cocina, sobre todo, con leña.",
+  "modo": "pueblo",
+  "saga": {
+    "nombre": "El pueblo de 100",
+    "episodio": 2,
+    "kicker": "EL PUEBLO DE 100 · DOS"
+  },
+  "no_afirmar": [
+    "coc-h04 (OMS, dato mundial, no confirmado): no se usa.",
+    "coc-h05 (BID, salud de mujeres y niños): no se usa; no se dibuja gente enferma.",
+    "En el campo y la ciudad la fuente (CEPAL) agrupa leña con carbón vegetal: la voz dice «leña y carbón» y la fuente va en pantalla.",
+    "Humo gris saliendo por el techo como hecho: solo se sostiene el fogón abierto con el humo dentro; el humo exterior es una señal genérica y tenue.",
+    "Cuánto humo sale o qué tan dañino es.",
+    "Cilindro pegado a la pared, de un color o una marca.",
+    "Leña apilada junto a las casas, o el material de las casas (adobe, block, lámina).",
+    "Que las casas del campo y de la ciudad se vean distintas.",
+    "Que el 60-70 % de las casas de leña no tenga chimenea, o el uso mixto 48/27 % (OPS, no confirmado).",
+    "Que las calles del reparto sean barrios, o que la plaza o el pueblo sean un lugar real.",
+    "La hora del día: pleno día es el canon de la saga, no un dato.",
+    "Una tendencia («bajó», «subió») más allá de coc-c10; el «todavía» del cierre se apoya en coc-h01 y coc-c10 sin decir el número.",
+    "El total de hogares (coc-c09) no va en el pueblo.",
+    "Ningún número en pantalla fuera de 1, 15, 33, 44, 54, 66 y 84 (PB3)."
+  ],
+  "hechos_voz": [
+    "coc-h01",
+    "coc-h02",
+    "visual-plaza-h01",
+    "visual-plaza-h04"
+  ],
+  "palabra_clave": "leña en Guatemala",
+  "caption": {
+    "tiktok": "Leña en Guatemala: si el país fuera un pueblo de 100 casas, 54 cocinarían con leña y 44 con gas propano. En el campo, el 84 % de los hogares cocina con leña y carbón; en la ciudad, el 32.7 %. Censo 2018 del INE y CEPAL.\n\n#Guatemala #leña #Censo2018 #datos",
+    "instagram": "Si Guatemala fuera un pueblo de 100 casas, 54 cocinarían con leña, 44 con gas propano, 1 con electricidad y 1 con gas corriente, carbón u otros (Censo 2018, INE).\n\nEn el campo, el 84 % de los hogares cocina con leña y carbón; en la ciudad, el 32.7 %. Con el gas y la electricidad pasa al revés: 15.4 % en el campo y 66.4 % en la ciudad (CEPAL, con datos del censo).\n\nEl pueblo de 100 · episodio 2.\n\n#Guatemala #leña #Censo2018 #datos #pueblode100",
+    "facebook": "Si Guatemala fuera un pueblo de 100 casas, 54 cocinarían con leña y 44 con gas propano. La electricidad apenas llega a 1.\n\nLa diferencia está entre el campo y la ciudad: en el campo, el 84 % de los hogares cocina con leña y carbón; en la ciudad, el 32.7 %. Con el gas y la electricidad, al revés: 15.4 % frente a 66.4 %.\n\nFuentes: INE, Censo 2018; CEPAL, con datos del Censo 2018.\n\n¿Con qué se cocina en tu casa?",
+    "shorts": "Guatemala en 100 casas: 54 cocinan con leña\n\nSi Guatemala fuera un pueblo de 100 casas, 54 cocinarían con leña y 44 con gas propano. En el campo, el 84 % usa leña y carbón; en la ciudad, el 32.7 %. INE, Censo 2018 y CEPAL.\n\n#Shorts #Guatemala #leña"
+  },
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-11-20",
+      "escena": 7,
+      "elemento": "cifras:1",
+      "antes": {
+        "dura": 2.7
+      },
+      "cambios": {
+        "dura": 2.2
+      },
+      "quita": [],
+      "por": "M3D5 cifras 15 y 66 a la vez"
+    },
+    {
+      "fecha": "2026-11-20",
+      "escena": 6,
+      "elemento": "cifras:0",
+      "antes": {
+        "dice": "84 %",
+        "rotulo": "de cada 100 hogares del campo: leña y carbón"
+      },
+      "cambios": {
+        "dice": "campo",
+        "rotulo": "hogares del campo: leña y carbón"
+      },
+      "quita": [],
+      "por": "M3D5 cifra 84 dura 3.5 s y se lee en 3.5 s"
+    }
+  ],
+  "id": "video3d-cocinar-lena-pueblo-100",
+  "slug": "cocinar-lena-pueblo-100",
+  "tema": "Si Guatemala fuera un pueblo de 100 hogares: con qué se cocina (Censo 2018)",
+  "fecha": "2026-11-20",
+  "paleta": "jade",
+  "musica": "jade-1",
+  "desde": null,
+  "motor": "three",
+  "duracion_s": 55.6,
+  "creditos_voz": 777
+}

@@ -3,6 +3,2749 @@
   "_comentario": "Lo que midió scripts/costo.py de cada corrida de Workflow (tokens, minutos, agentes por rol y por modelo), ligado a su pieza. Lo escribe SOLO scripts/memoria.py --costo ARCHIVO (lo llama `costo.py --registrar --pieza P --flujo F`); registrar la misma corrida reemplaza. scripts/agenda.py lo lee para los minutos de cada orden de producción (la mediana del flujo con ≥ 3 piezas medidas). Los créditos de voz están en el registro de cada pieza (creditos_voz).",
   "costos": [
     {
+      "pieza": "2026-10-19-crimen-organizado-respuesta-estado",
+      "flujo": "video",
+      "run": "wf_6f327f9f-48d",
+      "workflow": "video",
+      "fecha": "2026-10-19",
+      "inicio": "2026-10-20T03:06:26.735000+00:00",
+      "fin": "2026-10-20T03:12:41.675000+00:00",
+      "minutos": 6.2,
+      "agentes": 5,
+      "completados": 5,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 38,
+        "output": 31929,
+        "cache_read": 411227,
+        "cache_create": 196043,
+        "total": 639237
+      },
+      "herramientas": 27,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 2,
+          "tokens": 303390,
+          "salida": 13561,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 335847,
+          "salida": 18368,
+          "minutos": 2.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 639237,
+          "salida": 31929
+        }
+      },
+      "entrega": "hilos/2026-10-19-crimen-organizado-respuesta-estado/video",
+      "minutos_pieza": 122.2,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-19-crimen-organizado-respuesta-estado",
+      "flujo": "video",
+      "run": "wf_79a3b021-0ae",
+      "workflow": "video",
+      "fecha": "2026-10-20",
+      "inicio": "2026-10-20T04:49:06.588000+00:00",
+      "fin": "2026-10-20T05:01:04.324000+00:00",
+      "minutos": 12.0,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 80,
+        "output": 77542,
+        "cache_read": 1183585,
+        "cache_create": 382550,
+        "total": 1643757
+      },
+      "herramientas": 52,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 4,
+          "tokens": 1121946,
+          "salida": 42263,
+          "minutos": 6.6
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 521811,
+          "salida": 35279,
+          "minutos": 5.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 8,
+          "tokens": 1643757,
+          "salida": 77542
+        }
+      },
+      "entrega": "hilos/2026-10-19-crimen-organizado-respuesta-estado/video",
+      "minutos_pieza": 122.2,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-09-29-sequia-guatemala-2026",
+      "flujo": "video",
+      "run": "wf_cfc9af82-c51",
+      "workflow": "video",
+      "fecha": "2026-10-20",
+      "inicio": "2026-10-20T06:49:37.790000+00:00",
+      "fin": "2026-10-20T07:00:23.687000+00:00",
+      "minutos": 10.8,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 66,
+        "output": 61055,
+        "cache_read": 791084,
+        "cache_create": 318949,
+        "total": 1171154
+      },
+      "herramientas": 46,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 4,
+          "tokens": 645386,
+          "salida": 28187,
+          "minutos": 4.7
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 525768,
+          "salida": 32868,
+          "minutos": 6.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 8,
+          "tokens": 1171154,
+          "salida": 61055
+        }
+      },
+      "entrega": "hilos/2026-09-29-sequia-guatemala-2026/video",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-09-29-sequia-guatemala-2026",
+      "flujo": "video",
+      "run": "wf_7e57fb75-62e",
+      "workflow": "video",
+      "fecha": "2026-10-20",
+      "inicio": "2026-10-20T22:15:14.108000+00:00",
+      "fin": "2026-10-20T22:23:05.646000+00:00",
+      "minutos": 7.9,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 46,
+        "output": 49268,
+        "cache_read": 553241,
+        "cache_create": 256935,
+        "total": 859490
+      },
+      "herramientas": 35,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 3,
+          "tokens": 477185,
+          "salida": 17770,
+          "minutos": 2.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 382305,
+          "salida": 31498,
+          "minutos": 4.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 859490,
+          "salida": 49268
+        }
+      },
+      "entrega": "hilos/2026-09-29-sequia-guatemala-2026/video",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-09-29-sequia-guatemala-2026",
+      "flujo": "video",
+      "run": "wf_931b230b-561",
+      "workflow": "video",
+      "fecha": "2026-10-21",
+      "inicio": "2026-10-21T18:59:37.045000+00:00",
+      "fin": "2026-10-21T19:11:00.899000+00:00",
+      "minutos": 11.4,
+      "agentes": 5,
+      "completados": 5,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 38,
+        "output": 72937,
+        "cache_read": 510340,
+        "cache_create": 260086,
+        "total": 843401
+      },
+      "herramientas": 27,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 2,
+          "tokens": 465028,
+          "salida": 30598,
+          "minutos": 4.7
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 378373,
+          "salida": 42339,
+          "minutos": 6.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 843401,
+          "salida": 72937
+        }
+      },
+      "entrega": "hilos/2026-09-29-sequia-guatemala-2026/video",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-09-29-sequia-guatemala-2026",
+      "flujo": "video",
+      "run": "wf_392b4a97-e52",
+      "workflow": "video",
+      "fecha": "2026-10-21",
+      "inicio": "2026-10-21T20:06:57.663000+00:00",
+      "fin": "2026-10-21T20:14:43.095000+00:00",
+      "minutos": 7.8,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 40,
+        "output": 48769,
+        "cache_read": 668400,
+        "cache_create": 223766,
+        "total": 940975
+      },
+      "herramientas": 29,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 2,
+          "tokens": 580869,
+          "salida": 14634,
+          "minutos": 2.5
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 360106,
+          "salida": 34135,
+          "minutos": 5.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 940975,
+          "salida": 48769
+        }
+      },
+      "entrega": "hilos/2026-09-29-sequia-guatemala-2026/video",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-21-trafico-guatemala-2026",
+      "flujo": "video",
+      "run": "wf_b9ced35c-cc9",
+      "workflow": "video",
+      "fecha": "2026-10-22",
+      "inicio": "2026-10-22T05:06:17.022000+00:00",
+      "fin": "2026-10-22T05:22:06.150000+00:00",
+      "minutos": 15.8,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 70,
+        "output": 89118,
+        "cache_read": 1072813,
+        "cache_create": 402615,
+        "total": 1564616
+      },
+      "herramientas": 46,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 3,
+          "tokens": 872974,
+          "salida": 41382,
+          "minutos": 7.4
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 691642,
+          "salida": 47736,
+          "minutos": 8.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 1564616,
+          "salida": 89118
+        }
+      },
+      "entrega": "hilos/2026-10-21-trafico-guatemala-2026/video",
+      "minutos_pieza": 90.6,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-06-carceles-hacinamiento-por-penal",
+      "flujo": "video",
+      "run": "wf_74bf9c54-746",
+      "workflow": "video",
+      "fecha": "2026-10-23",
+      "inicio": "2026-10-23T14:33:35.260000+00:00",
+      "fin": "2026-10-23T14:43:02.899000+00:00",
+      "minutos": 9.5,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 38,
+        "output": 63738,
+        "cache_read": 676054,
+        "cache_create": 255099,
+        "total": 994929
+      },
+      "herramientas": 26,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-guionista": {
+          "agentes": 2,
+          "tokens": 662329,
+          "salida": 27119,
+          "minutos": 4.1
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 332600,
+          "salida": 36619,
+          "minutos": 5.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 994929,
+          "salida": 63738
+        }
+      },
+      "entrega": "hilos/2026-10-06-carceles-hacinamiento-por-penal/video",
+      "minutos_pieza": 130.8,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-06-carceles-hacinamiento-por-penal",
+      "flujo": "video",
+      "run": "wf_63ba5675-f95",
+      "workflow": "video",
+      "fecha": "2026-10-23",
+      "inicio": "2026-10-23T16:21:36.262000+00:00",
+      "fin": "2026-10-23T16:36:21.331000+00:00",
+      "minutos": 14.8,
+      "agentes": 10,
+      "completados": 10,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 94,
+        "output": 92325,
+        "cache_read": 1481760,
+        "cache_create": 481925,
+        "total": 2056104
+      },
+      "herramientas": 61,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 349543,
+          "salida": 15930,
+          "minutos": 2.5
+        },
+        "video-critico": {
+          "agentes": 5,
+          "tokens": 566334,
+          "salida": 45746,
+          "minutos": 6.7
+        },
+        "video-guionista": {
+          "agentes": 3,
+          "tokens": 1140227,
+          "salida": 30649,
+          "minutos": 5.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 2056104,
+          "salida": 92325
+        }
+      },
+      "entrega": "hilos/2026-10-06-carceles-hacinamiento-por-penal/video",
+      "minutos_pieza": 130.8,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-03-desnutricion-aguda-2026",
+      "flujo": "video",
+      "run": "wf_a98c9fc7-f12",
+      "workflow": "video",
+      "fecha": "2026-10-24",
+      "inicio": "2026-10-24T19:58:27.563000+00:00",
+      "fin": "2026-10-24T20:13:56.170000+00:00",
+      "minutos": 15.5,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 70,
+        "output": 87551,
+        "cache_read": 1248529,
+        "cache_create": 443039,
+        "total": 1779189
+      },
+      "herramientas": 47,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 424116,
+          "salida": 16886,
+          "minutos": 3.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 509572,
+          "salida": 47650,
+          "minutos": 8.0
+        },
+        "video-guionista": {
+          "agentes": 2,
+          "tokens": 845501,
+          "salida": 23015,
+          "minutos": 4.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 1779189,
+          "salida": 87551
+        }
+      },
+      "entrega": "hilos/2026-10-03-desnutricion-aguda-2026/video",
+      "minutos_pieza": 60.5,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-24-la-cajita-feliz-se-invento-en-guatemala",
+      "flujo": "historia",
+      "run": "wf_90719d24-d25",
+      "workflow": "historia",
+      "fecha": "2026-10-24",
+      "inicio": "2026-10-25T02:48:46.654000+00:00",
+      "fin": "2026-10-25T03:07:22.892000+00:00",
+      "minutos": 18.6,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 292,
+        "output": 165747,
+        "cache_read": 6234374,
+        "cache_create": 760099,
+        "total": 7160512
+      },
+      "herramientas": 177,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 183303,
+          "salida": 4025,
+          "minutos": 1.0
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 1460459,
+          "salida": 30065,
+          "minutos": 4.7
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3642809,
+          "salida": 54226,
+          "minutos": 8.5
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 262393,
+          "salida": 8728,
+          "minutos": 1.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 895498,
+          "salida": 46449,
+          "minutos": 7.3
+        },
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 716050,
+          "salida": 22254,
+          "minutos": 3.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 2057244,
+          "salida": 81456
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 5103268,
+          "salida": 84291
+        }
+      },
+      "entrega": "historias/2026-10-24-la-cajita-feliz-se-invento-en-guatemala",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-26-incaparina",
+      "flujo": "historia",
+      "run": "wf_aea8db57-bc5",
+      "workflow": "historia",
+      "fecha": "2026-10-26",
+      "inicio": "2026-10-26T16:09:13.481000+00:00",
+      "fin": "2026-10-26T18:12:55.835000+00:00",
+      "minutos": 123.7,
+      "agentes": 32,
+      "completados": 32,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 632,
+        "output": 376532,
+        "cache_read": 13015339,
+        "cache_create": 1771489,
+        "total": 15163992
+      },
+      "herramientas": 373,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 220411,
+          "salida": 5540,
+          "minutos": 1.5
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3375023,
+          "salida": 44983,
+          "minutos": 9.3
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3737836,
+          "salida": 42180,
+          "minutos": 7.9
+        },
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 657775,
+          "salida": 31032,
+          "minutos": 5.4
+        },
+        "video-critico": {
+          "agentes": 7,
+          "tokens": 1852197,
+          "salida": 134438,
+          "minutos": 20.6
+        },
+        "historia-guionista": {
+          "agentes": 15,
+          "tokens": 4938108,
+          "salida": 104802,
+          "minutos": 19.3
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 382642,
+          "salida": 13557,
+          "minutos": 2.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 26,
+          "tokens": 8051133,
+          "salida": 289369
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 6,
+          "tokens": 7112859,
+          "salida": 87163
+        }
+      },
+      "entrega": "historias/2026-10-26-incaparina",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-26-incaparina",
+      "flujo": "historia",
+      "run": "wf_6c043ef9-81d",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T05:38:37.852000+00:00",
+      "fin": "2026-10-27T06:01:27.691000+00:00",
+      "minutos": 22.8,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 122,
+        "output": 146920,
+        "cache_read": 2660874,
+        "cache_create": 603835,
+        "total": 3411751
+      },
+      "herramientas": 69,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 1321719,
+          "salida": 19585,
+          "minutos": 3.7
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 178553,
+          "salida": 9771,
+          "minutos": 1.2
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 1911479,
+          "salida": 117564,
+          "minutos": 18.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 3233198,
+          "salida": 137149
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 178553,
+          "salida": 9771
+        }
+      },
+      "entrega": "historias/2026-10-26-incaparina",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-26-incaparina",
+      "flujo": "historia",
+      "run": "wf_f4661ef8-575",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T06:05:03.152000+00:00",
+      "fin": "2026-10-27T06:23:37.903000+00:00",
+      "minutos": 18.6,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 114,
+        "output": 115146,
+        "cache_read": 2455939,
+        "cache_create": 387124,
+        "total": 2958323
+      },
+      "herramientas": 59,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 1623927,
+          "salida": 38235,
+          "minutos": 6.7
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 178140,
+          "salida": 9564,
+          "minutos": 1.2
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1156256,
+          "salida": 67347,
+          "minutos": 10.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 2780183,
+          "salida": 105582
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 178140,
+          "salida": 9564
+        }
+      },
+      "entrega": "historias/2026-10-26-incaparina",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-26-incaparina",
+      "flujo": "historia",
+      "run": "wf_385986a2-dfb",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T06:24:24.803000+00:00",
+      "fin": "2026-10-27T06:31:34.568000+00:00",
+      "minutos": 7.2,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 86,
+        "output": 43605,
+        "cache_read": 1459189,
+        "cache_create": 220679,
+        "total": 1723559
+      },
+      "herramientas": 46,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 582970,
+          "salida": 9241,
+          "minutos": 1.9
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 179475,
+          "salida": 10304,
+          "minutos": 1.4
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 961114,
+          "salida": 24060,
+          "minutos": 4.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 1544084,
+          "salida": 33301
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 179475,
+          "salida": 10304
+        }
+      },
+      "entrega": "historias/2026-10-26-incaparina",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-27-el-caso-del-lago-de-amatitlan-el-quimico-que-resulto-ser-agu",
+      "flujo": "historia",
+      "run": "wf_a5bd61b0-bb6",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T13:01:42.716000+00:00",
+      "fin": "2026-10-27T13:34:47.298000+00:00",
+      "minutos": 33.1,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 466,
+        "output": 287336,
+        "cache_read": 11677002,
+        "cache_create": 1307377,
+        "total": 13272181
+      },
+      "herramientas": 281,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 234213,
+          "salida": 7634,
+          "minutos": 1.6
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 2773210,
+          "salida": 48517,
+          "minutos": 8.4
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5471871,
+          "salida": 55362,
+          "minutos": 8.8
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 311166,
+          "salida": 10547,
+          "minutos": 1.6
+        },
+        "video-critico": {
+          "agentes": 6,
+          "tokens": 2495264,
+          "salida": 108186,
+          "minutos": 15.7
+        },
+        "historia-guionista": {
+          "agentes": 3,
+          "tokens": 1751760,
+          "salida": 44124,
+          "minutos": 6.6
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 234697,
+          "salida": 12966,
+          "minutos": 1.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 4792403,
+          "salida": 170491
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 9,
+          "tokens": 8479778,
+          "salida": 116845
+        }
+      },
+      "entrega": "historias/2026-10-27-el-caso-del-lago-de-amatitlan-el-quimico-que-resulto-ser-agu",
+      "minutos_pieza": 73.5,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-27-el-caso-del-lago-de-amatitlan-el-quimico-que-resulto-ser-agu",
+      "flujo": "historia",
+      "run": "wf_6220f38d-221",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T13:56:46.342000+00:00",
+      "fin": "2026-10-27T13:59:42.079000+00:00",
+      "minutos": 2.9,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 36,
+        "output": 20585,
+        "cache_read": 576989,
+        "cache_create": 158589,
+        "total": 756199
+      },
+      "herramientas": 21,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 1,
+          "tokens": 311581,
+          "salida": 4500,
+          "minutos": 0.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 56873,
+          "salida": 4805,
+          "minutos": 0.5
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 387745,
+          "salida": 11280,
+          "minutos": 1.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 699326,
+          "salida": 15780
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 56873,
+          "salida": 4805
+        }
+      },
+      "entrega": "historias/2026-10-27-el-caso-del-lago-de-amatitlan-el-quimico-que-resulto-ser-agu",
+      "minutos_pieza": 73.5,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-27-el-caso-del-lago-de-amatitlan-el-quimico-que-resulto-ser-agu",
+      "flujo": "historia",
+      "run": "wf_5d8295f2-f9b",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T18:35:19.049000+00:00",
+      "fin": "2026-10-27T19:18:04.634000+00:00",
+      "minutos": 42.8,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 238,
+        "output": 285222,
+        "cache_read": 5427446,
+        "cache_create": 1106326,
+        "total": 6819232
+      },
+      "herramientas": 129,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 165580,
+          "salida": 5706,
+          "minutos": 0.8
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 3163108,
+          "salida": 59211,
+          "minutos": 9.1
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 371881,
+          "salida": 19093,
+          "minutos": 2.2
+        },
+        "video-critico": {
+          "agentes": 6,
+          "tokens": 3118663,
+          "salida": 201212,
+          "minutos": 29.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 6447351,
+          "salida": 266129
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 371881,
+          "salida": 19093
+        }
+      },
+      "entrega": "historias/2026-10-27-el-caso-del-lago-de-amatitlan-el-quimico-que-resulto-ser-agu",
+      "minutos_pieza": 73.5,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-27-como-se-creo-pollo-campero",
+      "flujo": "historia",
+      "run": "wf_d83746c0-fda",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T21:24:15.862000+00:00",
+      "fin": "2026-10-27T22:08:16.846000+00:00",
+      "minutos": 44.0,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 482,
+        "output": 337364,
+        "cache_read": 12299562,
+        "cache_create": 1462197,
+        "total": 14099605
+      },
+      "herramientas": 285,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 272762,
+          "salida": 9662,
+          "minutos": 1.7
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4762730,
+          "salida": 55038,
+          "minutos": 11.7
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2408313,
+          "salida": 37802,
+          "minutos": 5.6
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 389727,
+          "salida": 12659,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 1774003,
+          "salida": 122496,
+          "minutos": 17.9
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 4202113,
+          "salida": 82877,
+          "minutos": 13.5
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 289957,
+          "salida": 16830,
+          "minutos": 2.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 6638605,
+          "salida": 227694
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 9,
+          "tokens": 7461000,
+          "salida": 109670
+        }
+      },
+      "entrega": "historias/2026-10-27-como-se-creo-pollo-campero",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-27-como-se-creo-pollo-campero",
+      "flujo": "historia",
+      "run": "wf_20e1df2f-064",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T22:09:53.561000+00:00",
+      "fin": "2026-10-27T22:22:40.391000+00:00",
+      "minutos": 12.8,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 140,
+        "output": 80803,
+        "cache_read": 3695329,
+        "cache_create": 406368,
+        "total": 4182640
+      },
+      "herramientas": 74,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 2687367,
+          "salida": 33663,
+          "minutos": 5.8
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 190146,
+          "salida": 9464,
+          "minutos": 1.1
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1305127,
+          "salida": 37676,
+          "minutos": 5.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 3992494,
+          "salida": 71339
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 190146,
+          "salida": 9464
+        }
+      },
+      "entrega": "historias/2026-10-27-como-se-creo-pollo-campero",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-27-como-se-creo-pollo-campero",
+      "flujo": "historia",
+      "run": "wf_9ac7d579-404",
+      "workflow": "historia",
+      "fecha": "2026-10-27",
+      "inicio": "2026-10-27T22:26:06.250000+00:00",
+      "fin": "2026-10-27T22:34:20.412000+00:00",
+      "minutos": 8.2,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 62,
+        "output": 46385,
+        "cache_read": 1052246,
+        "cache_create": 230825,
+        "total": 1329518
+      },
+      "herramientas": 33,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 1,
+          "tokens": 335738,
+          "salida": 4535,
+          "minutos": 0.8
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 131021,
+          "salida": 6980,
+          "minutos": 1.1
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 415973,
+          "salida": 14471,
+          "minutos": 2.2
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 446786,
+          "salida": 20399,
+          "minutos": 4.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 1198497,
+          "salida": 39405
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 131021,
+          "salida": 6980
+        }
+      },
+      "entrega": "historias/2026-10-27-como-se-creo-pollo-campero",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-28-como-nacio-la-cerveza-gallo",
+      "flujo": "historia",
+      "run": "wf_e3f66da6-70f",
+      "workflow": "historia",
+      "fecha": "2026-10-28",
+      "inicio": "2026-10-29T01:58:05.343000+00:00",
+      "fin": "2026-10-29T02:51:09.831000+00:00",
+      "minutos": 53.1,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 480,
+        "output": 346637,
+        "cache_read": 13097268,
+        "cache_create": 1389578,
+        "total": 14833963
+      },
+      "herramientas": 269,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 301483,
+          "salida": 10048,
+          "minutos": 2.1
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 2446251,
+          "salida": 34854,
+          "minutos": 6.3
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 1314628,
+          "salida": 15097,
+          "minutos": 2.8
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 312439,
+          "salida": 13908,
+          "minutos": 2.5
+        },
+        "video-critico": {
+          "agentes": 6,
+          "tokens": 6960040,
+          "salida": 205503,
+          "minutos": 33.4
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 3242977,
+          "salida": 53167,
+          "minutos": 10.2
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 256145,
+          "salida": 14060,
+          "minutos": 1.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 10816939,
+          "salida": 282626
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 9,
+          "tokens": 4017024,
+          "salida": 64011
+        }
+      },
+      "entrega": "historias/2026-10-28-como-nacio-la-cerveza-gallo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-28-como-nacio-la-cerveza-gallo",
+      "flujo": "historia",
+      "run": "wf_ada702dd-29e",
+      "workflow": "historia",
+      "fecha": "2026-10-28",
+      "inicio": "2026-10-29T02:54:04.986000+00:00",
+      "fin": "2026-10-29T03:07:30.052000+00:00",
+      "minutos": 13.4,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 104,
+        "output": 80201,
+        "cache_read": 2563033,
+        "cache_create": 365531,
+        "total": 3008869
+      },
+      "herramientas": 57,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 1067682,
+          "salida": 11584,
+          "minutos": 2.5
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 158369,
+          "salida": 9540,
+          "minutos": 1.0
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1782818,
+          "salida": 59077,
+          "minutos": 9.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 2850500,
+          "salida": 70661
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 158369,
+          "salida": 9540
+        }
+      },
+      "entrega": "historias/2026-10-28-como-nacio-la-cerveza-gallo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-28-como-nacio-la-cerveza-gallo",
+      "flujo": "historia",
+      "run": "wf_dffc7f9e-951",
+      "workflow": "historia",
+      "fecha": "2026-10-28",
+      "inicio": "2026-10-29T03:08:07.023000+00:00",
+      "fin": "2026-10-29T03:21:03.518000+00:00",
+      "minutos": 12.9,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 102,
+        "output": 82433,
+        "cache_read": 2407582,
+        "cache_create": 329423,
+        "total": 2819540
+      },
+      "herramientas": 55,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 495117,
+          "salida": 5585,
+          "minutos": 1.2
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 157760,
+          "salida": 9373,
+          "minutos": 0.9
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 2166663,
+          "salida": 67475,
+          "minutos": 10.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 2661780,
+          "salida": 73060
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 157760,
+          "salida": 9373
+        }
+      },
+      "entrega": "historias/2026-10-28-como-nacio-la-cerveza-gallo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-28-como-nacio-la-cerveza-gallo",
+      "flujo": "historia",
+      "run": "wf_da49fc81-51b",
+      "workflow": "historia",
+      "fecha": "2026-10-28",
+      "inicio": "2026-10-29T03:22:43.710000+00:00",
+      "fin": "2026-10-29T03:32:24.224000+00:00",
+      "minutos": 9.7,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 90,
+        "output": 52732,
+        "cache_read": 1616586,
+        "cache_create": 298968,
+        "total": 1968376
+      },
+      "herramientas": 50,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 3,
+          "tokens": 661486,
+          "salida": 8486,
+          "minutos": 1.9
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 158397,
+          "salida": 9798,
+          "minutos": 1.0
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 699527,
+          "salida": 21659,
+          "minutos": 3.5
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 448966,
+          "salida": 12789,
+          "minutos": 3.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 1809979,
+          "salida": 42934
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 158397,
+          "salida": 9798
+        }
+      },
+      "entrega": "historias/2026-10-28-como-nacio-la-cerveza-gallo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-06-madres-ninas-adolescentes-2026",
+      "flujo": "video",
+      "run": "wf_120f36b6-d7f",
+      "workflow": "video",
+      "fecha": "2026-10-29",
+      "inicio": "2026-10-29T19:29:56.199000+00:00",
+      "fin": "2026-10-29T19:58:19.850000+00:00",
+      "minutos": 28.4,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 136,
+        "output": 163266,
+        "cache_read": 3078121,
+        "cache_create": 765311,
+        "total": 4006834
+      },
+      "herramientas": 86,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 471892,
+          "salida": 23942,
+          "minutos": 4.0
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 1239052,
+          "salida": 73454,
+          "minutos": 12.1
+        },
+        "video-guionista": {
+          "agentes": 3,
+          "tokens": 1562798,
+          "salida": 45426,
+          "minutos": 8.0
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 98323,
+          "salida": 4215,
+          "minutos": 0.5
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 634769,
+          "salida": 16229,
+          "minutos": 3.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 3908511,
+          "salida": 159051
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 98323,
+          "salida": 4215
+        }
+      },
+      "entrega": "hilos/2026-10-06-madres-ninas-adolescentes-2026/video",
+      "minutos_pieza": 42.5,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-30-vacunas-sputnik-v",
+      "flujo": "historia",
+      "run": "wf_08e423a1-bfa",
+      "workflow": "historia",
+      "fecha": "2026-10-30",
+      "inicio": "2026-10-30T16:32:21.455000+00:00",
+      "fin": "2026-10-30T17:22:53.237000+00:00",
+      "minutos": 50.5,
+      "agentes": 24,
+      "completados": 24,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 560,
+        "output": 382541,
+        "cache_read": 18066945,
+        "cache_create": 1709774,
+        "total": 20159820
+      },
+      "herramientas": 332,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 352627,
+          "salida": 11240,
+          "minutos": 2.2
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3182342,
+          "salida": 61766,
+          "minutos": 10.4
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 7679318,
+          "salida": 69234,
+          "minutos": 13.4
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 363786,
+          "salida": 11511,
+          "minutos": 2.0
+        },
+        "video-critico": {
+          "agentes": 5,
+          "tokens": 5658479,
+          "salida": 135186,
+          "minutos": 21.3
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2084937,
+          "salida": 54887,
+          "minutos": 8.9
+        },
+        "historia-oyente": {
+          "agentes": 5,
+          "tokens": 474954,
+          "salida": 25982,
+          "minutos": 3.7
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 363377,
+          "salida": 12735,
+          "minutos": 2.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 8823206,
+          "salida": 225559
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 11,
+          "tokens": 11336614,
+          "salida": 156982
+        }
+      },
+      "entrega": "historias/2026-10-30-vacunas-sputnik-v",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-30-vacunas-sputnik-v",
+      "flujo": "historia",
+      "run": "wf_06805f1f-96c",
+      "workflow": "historia",
+      "fecha": "2026-10-30",
+      "inicio": "2026-10-30T17:23:42.173000+00:00",
+      "fin": "2026-10-30T17:36:18.935000+00:00",
+      "minutos": 12.6,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 148,
+        "output": 80106,
+        "cache_read": 2921881,
+        "cache_create": 466444,
+        "total": 3468579
+      },
+      "herramientas": 78,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 1665946,
+          "salida": 20796,
+          "minutos": 3.7
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 435145,
+          "salida": 17255,
+          "minutos": 2.7
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1367488,
+          "salida": 42055,
+          "minutos": 6.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 3033434,
+          "salida": 62851
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 435145,
+          "salida": 17255
+        }
+      },
+      "entrega": "historias/2026-10-30-vacunas-sputnik-v",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-30-vacunas-sputnik-v",
+      "flujo": "historia",
+      "run": "wf_d7cfbf06-669",
+      "workflow": "historia",
+      "fecha": "2026-10-30",
+      "inicio": "2026-10-30T17:38:32.465000+00:00",
+      "fin": "2026-10-30T17:42:03.157000+00:00",
+      "minutos": 3.5,
+      "agentes": 4,
+      "completados": 4,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 50,
+        "output": 20688,
+        "cache_read": 919065,
+        "cache_create": 164646,
+        "total": 1104449
+      },
+      "herramientas": 27,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 465057,
+          "salida": 5427,
+          "minutos": 1.0
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 107815,
+          "salida": 3759,
+          "minutos": 0.6
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 531577,
+          "salida": 11502,
+          "minutos": 1.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 996634,
+          "salida": 16929
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 107815,
+          "salida": 3759
+        }
+      },
+      "entrega": "historias/2026-10-30-vacunas-sputnik-v",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-30-vacunas-sputnik-v",
+      "flujo": "historia",
+      "run": "wf_a3f63461-bf0",
+      "workflow": "historia",
+      "fecha": "2026-10-30",
+      "inicio": "2026-10-30T18:10:01.878000+00:00",
+      "fin": "2026-10-30T18:12:39.720000+00:00",
+      "minutos": 2.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 36,
+        "output": 14426,
+        "cache_read": 602079,
+        "cache_create": 138618,
+        "total": 755159
+      },
+      "herramientas": 21,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 1,
+          "tokens": 254847,
+          "salida": 2940,
+          "minutos": 0.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 110845,
+          "salida": 5026,
+          "minutos": 0.7
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 389467,
+          "salida": 6460,
+          "minutos": 1.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 644314,
+          "salida": 9400
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 110845,
+          "salida": 5026
+        }
+      },
+      "entrega": "historias/2026-10-30-vacunas-sputnik-v",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-10-31-el-guatemalteco-que-desarrollo-el-cafe-soluble",
+      "flujo": "historia",
+      "run": "wf_050236a5-614",
+      "workflow": "historia",
+      "fecha": "2026-10-31",
+      "inicio": "2026-10-31T06:17:22.355000+00:00",
+      "fin": "2026-10-31T07:04:20.734000+00:00",
+      "minutos": 47.0,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 540,
+        "output": 338605,
+        "cache_read": 16484585,
+        "cache_create": 1498667,
+        "total": 18322397
+      },
+      "herramientas": 309,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 301203,
+          "salida": 11135,
+          "minutos": 2.0
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4617470,
+          "salida": 50255,
+          "minutos": 12.6
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2110409,
+          "salida": 31573,
+          "minutos": 4.4
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 392500,
+          "salida": 8651,
+          "minutos": 1.4
+        },
+        "video-critico": {
+          "agentes": 5,
+          "tokens": 7055994,
+          "salida": 153112,
+          "minutos": 23.4
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 3084096,
+          "salida": 55237,
+          "minutos": 8.6
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 401415,
+          "salida": 19705,
+          "minutos": 2.1
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 359310,
+          "salida": 8937,
+          "minutos": 1.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 11193103,
+          "salida": 237072
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 10,
+          "tokens": 7129294,
+          "salida": 101533
+        }
+      },
+      "entrega": "historias/2026-10-31-el-guatemalteco-que-desarrollo-el-cafe-soluble",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-01-la-erupcion-del-volcan-de-fuego-de-2018",
+      "flujo": "historia",
+      "run": "wf_6dbf0afe-417",
+      "workflow": "historia",
+      "fecha": "2026-11-01",
+      "inicio": "2026-11-01T06:30:09.192000+00:00",
+      "fin": "2026-11-01T07:21:48.760000+00:00",
+      "minutos": 51.7,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 574,
+        "output": 398799,
+        "cache_read": 19104750,
+        "cache_create": 1640776,
+        "total": 21144899
+      },
+      "herramientas": 339,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 317803,
+          "salida": 11040,
+          "minutos": 2.0
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5465779,
+          "salida": 66299,
+          "minutos": 11.0
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 6412711,
+          "salida": 64902,
+          "minutos": 10.0
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 531127,
+          "salida": 12943,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 4555333,
+          "salida": 140496,
+          "minutos": 22.2
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 3299728,
+          "salida": 73837,
+          "minutos": 11.9
+        },
+        "historia-oyente": {
+          "agentes": 5,
+          "tokens": 562418,
+          "salida": 29282,
+          "minutos": 3.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 8703991,
+          "salida": 238316
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 11,
+          "tokens": 12440908,
+          "salida": 160483
+        }
+      },
+      "entrega": "historias/2026-11-01-la-erupcion-del-volcan-de-fuego-de-2018",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-01-la-erupcion-del-volcan-de-fuego-de-2018",
+      "flujo": "historia",
+      "run": "wf_75c0ed7d-4f5",
+      "workflow": "historia",
+      "fecha": "2026-11-01",
+      "inicio": "2026-11-01T07:22:41.469000+00:00",
+      "fin": "2026-11-01T07:35:44.940000+00:00",
+      "minutos": 13.1,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 156,
+        "output": 85467,
+        "cache_read": 3794370,
+        "cache_create": 514095,
+        "total": 4394088
+      },
+      "herramientas": 81,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 3,
+          "tokens": 1486731,
+          "salida": 13646,
+          "minutos": 2.7
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 223864,
+          "salida": 11780,
+          "minutos": 1.2
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2683493,
+          "salida": 60041,
+          "minutos": 9.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 4170224,
+          "salida": 73687
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 223864,
+          "salida": 11780
+        }
+      },
+      "entrega": "historias/2026-11-01-la-erupcion-del-volcan-de-fuego-de-2018",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-01-volcan-de-fuego-hora-a-hora",
+      "flujo": "historia",
+      "run": "wf_037c8bba-de8",
+      "workflow": "historia",
+      "fecha": "2026-11-01",
+      "inicio": "2026-11-01T15:26:57.297000+00:00",
+      "fin": "2026-11-01T16:27:55.885000+00:00",
+      "minutos": 61.0,
+      "agentes": 25,
+      "completados": 25,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 708,
+        "output": 478305,
+        "cache_read": 25377660,
+        "cache_create": 1975289,
+        "total": 27831962
+      },
+      "herramientas": 407,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 272898,
+          "salida": 10681,
+          "minutos": 1.8
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 5066133,
+          "salida": 64543,
+          "minutos": 12.2
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 10086954,
+          "salida": 92516,
+          "minutos": 15.9
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 539402,
+          "salida": 16260,
+          "minutos": 2.7
+        },
+        "video-critico": {
+          "agentes": 6,
+          "tokens": 8157782,
+          "salida": 192748,
+          "minutos": 30.7
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2708071,
+          "salida": 60592,
+          "minutos": 9.7
+        },
+        "historia-oyente": {
+          "agentes": 5,
+          "tokens": 549920,
+          "salida": 24218,
+          "minutos": 2.8
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 450802,
+          "salida": 16747,
+          "minutos": 3.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 14,
+          "tokens": 12128955,
+          "salida": 297028
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 11,
+          "tokens": 15703007,
+          "salida": 181277
+        }
+      },
+      "entrega": "historias/2026-11-01-volcan-de-fuego-hora-a-hora",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-01-volcan-de-fuego-hora-a-hora",
+      "flujo": "historia",
+      "run": "wf_3b9ecb3d-038",
+      "workflow": "historia",
+      "fecha": "2026-11-01",
+      "inicio": "2026-11-01T16:32:45.737000+00:00",
+      "fin": "2026-11-01T16:44:03.051000+00:00",
+      "minutos": 11.3,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 124,
+        "output": 66927,
+        "cache_read": 3326418,
+        "cache_create": 378637,
+        "total": 3772106
+      },
+      "herramientas": 65,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 3,
+          "tokens": 2038586,
+          "salida": 20530,
+          "minutos": 4.0
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 223926,
+          "salida": 11556,
+          "minutos": 1.4
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1509594,
+          "salida": 34841,
+          "minutos": 5.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 3548180,
+          "salida": 55371
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 223926,
+          "salida": 11556
+        }
+      },
+      "entrega": "historias/2026-11-01-volcan-de-fuego-hora-a-hora",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-01-el-inventor-de-duolingo",
+      "flujo": "historia",
+      "run": "wf_e473c438-f36",
+      "workflow": "historia",
+      "fecha": "2026-11-02",
+      "inicio": "2026-11-02T05:03:07.455000+00:00",
+      "fin": "2026-11-02T05:48:54.609000+00:00",
+      "minutos": 45.8,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 462,
+        "output": 329009,
+        "cache_read": 12558669,
+        "cache_create": 1484345,
+        "total": 14372485
+      },
+      "herramientas": 274,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 300112,
+          "salida": 8861,
+          "minutos": 1.7
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3185915,
+          "salida": 46435,
+          "minutos": 10.3
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2006880,
+          "salida": 27488,
+          "minutos": 4.4
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 482751,
+          "salida": 12925,
+          "minutos": 2.0
+        },
+        "video-critico": {
+          "agentes": 5,
+          "tokens": 5005395,
+          "salida": 145917,
+          "minutos": 22.2
+        },
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 2414341,
+          "salida": 47227,
+          "minutos": 7.4
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 436646,
+          "salida": 18431,
+          "minutos": 2.1
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 540445,
+          "salida": 21725,
+          "minutos": 4.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 8743044,
+          "salida": 236655
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 10,
+          "tokens": 5629441,
+          "salida": 92354
+        }
+      },
+      "entrega": "historias/2026-11-01-el-inventor-de-duolingo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-01-el-inventor-de-duolingo",
+      "flujo": "historia",
+      "run": "wf_e9e9325b-b6b",
+      "workflow": "historia",
+      "fecha": "2026-11-02",
+      "inicio": "2026-11-02T15:57:49.199000+00:00",
+      "fin": "2026-11-02T16:14:49.585000+00:00",
+      "minutos": 17.0,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 166,
+        "output": 109781,
+        "cache_read": 4276217,
+        "cache_create": 644772,
+        "total": 5030936
+      },
+      "herramientas": 90,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 1667260,
+          "salida": 14213,
+          "minutos": 2.9
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 443554,
+          "salida": 19498,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2920122,
+          "salida": 76070,
+          "minutos": 11.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 4587382,
+          "salida": 90283
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 443554,
+          "salida": 19498
+        }
+      },
+      "entrega": "historias/2026-11-01-el-inventor-de-duolingo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-03-por-que-en-la-ciudad-capital-hay-tanto-trafico",
+      "flujo": "historia",
+      "run": "wf_45d629c6-0f5",
+      "workflow": "historia",
+      "fecha": "2026-11-03",
+      "inicio": "2026-11-03T18:36:57.403000+00:00",
+      "fin": "2026-11-03T19:11:56.783000+00:00",
+      "minutos": 35.0,
+      "agentes": 22,
+      "completados": 22,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 466,
+        "output": 257341,
+        "cache_read": 13669640,
+        "cache_create": 1425298,
+        "total": 15352745
+      },
+      "herramientas": 269,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 356374,
+          "salida": 8434,
+          "minutos": 1.9
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4259552,
+          "salida": 54771,
+          "minutos": 10.5
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 3906996,
+          "salida": 37895,
+          "minutos": 6.9
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 428401,
+          "salida": 7893,
+          "minutos": 1.5
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3144062,
+          "salida": 69890,
+          "minutos": 11.7
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2702828,
+          "salida": 54649,
+          "minutos": 9.4
+        },
+        "historia-oyente": {
+          "agentes": 5,
+          "tokens": 554532,
+          "salida": 23809,
+          "minutos": 3.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 6631665,
+          "salida": 140866
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 11,
+          "tokens": 8721080,
+          "salida": 116475
+        }
+      },
+      "entrega": "historias/2026-11-03-por-que-en-la-ciudad-capital-hay-tanto-trafico",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-03-por-que-en-la-ciudad-capital-hay-tanto-trafico",
+      "flujo": "historia",
+      "run": "wf_637fa487-20e",
+      "workflow": "historia",
+      "fecha": "2026-11-03",
+      "inicio": "2026-11-03T19:13:12.955000+00:00",
+      "fin": "2026-11-03T19:29:14.934000+00:00",
+      "minutos": 16.0,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 148,
+        "output": 94083,
+        "cache_read": 3406141,
+        "cache_create": 534140,
+        "total": 4034512
+      },
+      "herramientas": 79,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 4,
+          "tokens": 1374317,
+          "salida": 16880,
+          "minutos": 3.8
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 477863,
+          "salida": 20597,
+          "minutos": 2.6
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2182332,
+          "salida": 56606,
+          "minutos": 9.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 3556649,
+          "salida": 73486
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 477863,
+          "salida": 20597
+        }
+      },
+      "entrega": "historias/2026-11-03-por-que-en-la-ciudad-capital-hay-tanto-trafico",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-03-por-que-en-la-ciudad-capital-hay-tanto-trafico",
+      "flujo": "historia",
+      "run": "wf_626ff29e-773",
+      "workflow": "historia",
+      "fecha": "2026-11-03",
+      "inicio": "2026-11-03T19:49:16.739000+00:00",
+      "fin": "2026-11-03T19:52:43.523000+00:00",
+      "minutos": 3.4,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 56,
+        "output": 23495,
+        "cache_read": 983010,
+        "cache_create": 240300,
+        "total": 1246861
+      },
+      "herramientas": 30,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-guionista": {
+          "agentes": 2,
+          "tokens": 394103,
+          "salida": 3896,
+          "minutos": 0.7
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 237892,
+          "salida": 8948,
+          "minutos": 1.2
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 614866,
+          "salida": 10651,
+          "minutos": 1.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 1008969,
+          "salida": 14547
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 237892,
+          "salida": 8948
+        }
+      },
+      "entrega": "historias/2026-11-03-por-que-en-la-ciudad-capital-hay-tanto-trafico",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-03-el-fiambre-de-donde-viene-el-plato-del-dia-de-todos-los-sant",
+      "flujo": "historia",
+      "run": "wf_9b8ab8d0-242",
+      "workflow": "historia",
+      "fecha": "2026-11-04",
+      "inicio": "2026-11-04T05:04:26.451000+00:00",
+      "fin": "2026-11-04T05:58:37.686000+00:00",
+      "minutos": 54.2,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 402,
+        "output": 213074,
+        "cache_read": 12573073,
+        "cache_create": 1410033,
+        "total": 14196582
+      },
+      "herramientas": 230,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 309677,
+          "salida": 7601,
+          "minutos": 1.7
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 2827293,
+          "salida": 35427,
+          "minutos": 5.4
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4549264,
+          "salida": 41617,
+          "minutos": 6.2
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 461718,
+          "salida": 6630,
+          "minutos": 1.1
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3438751,
+          "salida": 68238,
+          "minutos": 11.0
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2093345,
+          "salida": 36041,
+          "minutos": 6.8
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 516534,
+          "salida": 17520,
+          "minutos": 1.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 6303491,
+          "salida": 118510
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 10,
+          "tokens": 7893091,
+          "salida": 94564
+        }
+      },
+      "entrega": "historias/2026-11-03-el-fiambre-de-donde-viene-el-plato-del-dia-de-todos-los-sant",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-04-ron-zacapa-como-un-ron-guatemalteco-gano-el-mundo",
+      "flujo": "historia",
+      "run": "wf_c18ee5b1-1a8",
+      "workflow": "historia",
+      "fecha": "2026-11-04",
+      "inicio": "2026-11-05T04:06:58.920000+00:00",
+      "fin": "2026-11-05T04:36:03.169000+00:00",
+      "minutos": 29.1,
+      "agentes": 23,
+      "completados": 23,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 428,
+        "output": 221694,
+        "cache_read": 13109531,
+        "cache_create": 1529236,
+        "total": 14860889
+      },
+      "herramientas": 252,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 321834,
+          "salida": 6331,
+          "minutos": 1.3
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 3389122,
+          "salida": 38124,
+          "minutos": 7.7
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 4348957,
+          "salida": 35630,
+          "minutos": 6.2
+        },
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 828468,
+          "salida": 13676,
+          "minutos": 2.5
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 2929812,
+          "salida": 61083,
+          "minutos": 9.7
+        },
+        "historia-guionista": {
+          "agentes": 6,
+          "tokens": 2444199,
+          "salida": 46018,
+          "minutos": 7.4
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 598497,
+          "salida": 20832,
+          "minutos": 2.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 6524313,
+          "salida": 127108
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 10,
+          "tokens": 8336576,
+          "salida": 94586
+        }
+      },
+      "entrega": "historias/2026-11-04-ron-zacapa-como-un-ron-guatemalteco-gano-el-mundo",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-15-pollo-pinulito",
+      "flujo": "historia",
+      "run": "wf_96a87354-c71",
+      "workflow": "historia",
+      "fecha": "2026-11-15",
+      "inicio": "2026-11-15T18:33:30.230000+00:00",
+      "fin": "2026-11-15T19:04:18.214000+00:00",
+      "minutos": 30.8,
+      "agentes": 23,
+      "completados": 23,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 452,
+        "output": 231138,
+        "cache_read": 17152182,
+        "cache_create": 1832110,
+        "total": 19215882
+      },
+      "herramientas": 263,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 1,
+          "tokens": 741768,
+          "salida": 7462,
+          "minutos": 1.5
+        },
+        "historia-investigador": {
+          "agentes": 3,
+          "tokens": 4576709,
+          "salida": 37369,
+          "minutos": 7.7
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 5262808,
+          "salida": 34112,
+          "minutos": 5.3
+        },
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 554432,
+          "salida": 6934,
+          "minutos": 1.1
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3387131,
+          "salida": 65029,
+          "minutos": 9.4
+        },
+        "historia-guionista": {
+          "agentes": 6,
+          "tokens": 3730030,
+          "salida": 54480,
+          "minutos": 8.3
+        },
+        "historia-oyente": {
+          "agentes": 5,
+          "tokens": 963004,
+          "salida": 25752,
+          "minutos": 2.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 8413361,
+          "salida": 133905
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 11,
+          "tokens": 10802521,
+          "salida": 97233
+        }
+      },
+      "entrega": "historias/2026-11-15-pollo-pinulito",
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "2026-11-15-pollo-pinulito",
+      "flujo": "historia",
+      "run": "wf_ea7bb48f-d27",
+      "workflow": "plano",
+      "fecha": "2026-11-15",
+      "inicio": "2026-11-15T19:20:25.986000+00:00",
+      "fin": "2026-11-15T19:23:12.344000+00:00",
+      "minutos": 2.8,
+      "agentes": 1,
+      "completados": 1,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 30,
+        "output": 17699,
+        "cache_read": 1255817,
+        "cache_create": 109206,
+        "total": 1382752
+      },
+      "herramientas": 15,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 1,
+          "tokens": 1382752,
+          "salida": 17699,
+          "minutos": 2.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 1382752,
+          "salida": 17699
+        }
+      },
+      "entrega": "historias/2026-11-15-pollo-pinulito",
+      "registrado": "2026-11-20"
+    },
+    {
       "pieza": "video3d-cafe-huehuetenango-taza",
       "flujo": "video3d",
       "run": "wf_66be3807-ad4",
@@ -1827,69 +4570,6 @@
       "registrado": "2026-11-17"
     },
     {
-      "pieza": "video3d-atitlan-antes-de-los-hoteles",
-      "flujo": "video3d",
-      "run": "wf_29768c56-e9b",
-      "workflow": "video3d",
-      "fecha": "2026-11-17",
-      "inicio": "2026-11-17T15:16:15.212000+00:00",
-      "fin": "2026-11-17T16:29:52.128000+00:00",
-      "minutos": 73.6,
-      "agentes": 14,
-      "completados": 13,
-      "fallbacks": 0,
-      "tokens": {
-        "input": 740,
-        "output": 530798,
-        "cache_read": 39092588,
-        "cache_create": 1795027,
-        "total": 41419153
-      },
-      "herramientas": 400,
-      "pico_alto": 6,
-      "por_rol": {
-        "video3d-director": {
-          "agentes": 4,
-          "tokens": 18975438,
-          "salida": 147207,
-          "minutos": 37.5
-        },
-        "historia-verificador": {
-          "agentes": 4,
-          "tokens": 3012500,
-          "salida": 44384,
-          "minutos": 8.1
-        },
-        "maqueta-constructor": {
-          "agentes": 5,
-          "tokens": 19020299,
-          "salida": 329465,
-          "minutos": 57.3
-        },
-        "video-critico": {
-          "agentes": 1,
-          "tokens": 410916,
-          "salida": 9742,
-          "minutos": 1.6
-        }
-      },
-      "por_modelo": {
-        "claude-opus-5-5": {
-          "agentes": 10,
-          "tokens": 38406653,
-          "salida": 486414
-        },
-        "claude-sonnet-5-5": {
-          "agentes": 4,
-          "tokens": 3012500,
-          "salida": 44384
-        }
-      },
-      "entrega": "videos3d/2026-11-17-atitlan-antes-de-los-hoteles",
-      "minutos_pieza": 73.6,
-      "registrado": "2026-11-17"
-    },
-    {
       "pieza": "2026-11-17-litegua",
       "flujo": "historia",
       "run": "wf_49875a74-666",
@@ -2283,96 +4963,3179 @@
       "registrado": "2026-11-17"
     },
     {
-      "pieza": "video3d-avenida-reforma",
+      "pieza": "video3d-el-trebol",
       "flujo": "video3d",
-      "run": "wf_0b7b0fe3-68d",
-      "workflow": "historia",
+      "run": "wf_da0d66e4-316",
+      "workflow": "video3d",
       "fecha": "2026-11-17",
-      "inicio": "2026-11-17T16:48:16.119000+00:00",
-      "fin": "2026-11-17T17:01:14.972000+00:00",
-      "minutos": 13.0,
-      "agentes": 4,
+      "inicio": "2026-11-18T02:25:35.690000+00:00",
+      "fin": "2026-11-18T02:55:45.440000+00:00",
+      "minutos": 30.2,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 360,
+        "output": 98023,
+        "cache_read": 11049942,
+        "cache_create": 602616,
+        "total": 11750941
+      },
+      "herramientas": 183,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 4,
+          "tokens": 4308032,
+          "salida": 34983,
+          "minutos": 16.2
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 6765041,
+          "salida": 48503,
+          "minutos": 11.5
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 677868,
+          "salida": 14537,
+          "minutos": 2.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 8,
+          "tokens": 11750941,
+          "salida": 98023
+        }
+      },
+      "entrega": "videos3d/2026-11-17-el-trebol",
+      "minutos_pieza": 41.7,
+      "registrado": "2026-11-17"
+    },
+    {
+      "pieza": "video3d-el-trebol",
+      "flujo": "video3d",
+      "run": "wf_255e3842-439",
+      "workflow": "video3d",
+      "fecha": "2026-11-17",
+      "inicio": "2026-11-18T03:10:00.398000+00:00",
+      "fin": "2026-11-18T04:06:49.485000+00:00",
+      "minutos": 56.8,
+      "agentes": 11,
+      "completados": 11,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 762,
+        "output": 247491,
+        "cache_read": 31839599,
+        "cache_create": 1146948,
+        "total": 33234800
+      },
+      "herramientas": 383,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 4,
+          "tokens": 16216693,
+          "salida": 103118,
+          "minutos": 38.9
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 16269624,
+          "salida": 125711,
+          "minutos": 29.3
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 748483,
+          "salida": 18662,
+          "minutos": 2.9
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 33234800,
+          "salida": 247491
+        }
+      },
+      "entrega": "videos3d/2026-11-17-el-trebol",
+      "minutos_pieza": 70.7,
+      "registrado": "2026-11-17"
+    },
+    {
+      "pieza": "2026-11-16-el-caso-rosenberg-parte-1",
+      "flujo": "serie",
+      "run": "wf_07386648-b70",
+      "workflow": "plano",
+      "fecha": "2026-11-17",
+      "inicio": "2026-11-18T03:14:54.586000+00:00",
+      "fin": "2026-11-18T03:24:18.524000+00:00",
+      "minutos": 9.4,
+      "agentes": 3,
       "completados": 3,
       "fallbacks": 0,
       "tokens": {
-        "input": 132,
-        "output": 76126,
-        "cache_read": 4681420,
-        "cache_create": 355433,
-        "total": 5113111
+        "input": 112,
+        "output": 52298,
+        "cache_read": 3640019,
+        "cache_create": 251420,
+        "total": 3943849
       },
-      "herramientas": 70,
+      "herramientas": 60,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 3,
+          "tokens": 3943849,
+          "salida": 52298,
+          "minutos": 9.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 3943849,
+          "salida": 52298
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/parte-1",
+      "minutos_pieza": 152.6,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "2026-11-16-el-caso-rosenberg-parte-1",
+      "flujo": "serie",
+      "run": "wf_65f4fed4-df2",
+      "workflow": "plano",
+      "fecha": "2026-11-17",
+      "inicio": "2026-11-18T03:45:55.985000+00:00",
+      "fin": "2026-11-18T03:51:32.569000+00:00",
+      "minutos": 5.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 82,
+        "output": 33555,
+        "cache_read": 2631619,
+        "cache_create": 232107,
+        "total": 2897363
+      },
+      "herramientas": 44,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2807678,
+          "salida": 29046,
+          "minutos": 5.2
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 89685,
+          "salida": 4509,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2807678,
+          "salida": 29046
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 89685,
+          "salida": 4509
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/parte-1",
+      "minutos_pieza": 152.6,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "2026-11-16-el-caso-rosenberg-parte-2",
+      "flujo": "serie",
+      "run": "wf_1fcc8ec5-e8c",
+      "workflow": "plano",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-18T06:36:41.652000+00:00",
+      "fin": "2026-11-18T06:42:19.122000+00:00",
+      "minutos": 5.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 42,
+        "output": 35993,
+        "cache_read": 1270602,
+        "cache_create": 187046,
+        "total": 1493683
+      },
+      "herramientas": 24,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1401546,
+          "salida": 31424,
+          "minutos": 5.1
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 92137,
+          "salida": 4569,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1401546,
+          "salida": 31424
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 92137,
+          "salida": 4569
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/parte-2",
+      "minutos_pieza": 75.6,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "2026-11-16-el-caso-rosenberg-parte-3",
+      "flujo": "serie",
+      "run": "wf_f2b9d3a7-1e8",
+      "workflow": "plano",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-18T06:38:10.233000+00:00",
+      "fin": "2026-11-18T06:47:12.785000+00:00",
+      "minutos": 9.0,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 86,
+        "output": 54852,
+        "cache_read": 2845472,
+        "cache_create": 226658,
+        "total": 3127068
+      },
+      "herramientas": 47,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 3042382,
+          "salida": 50744,
+          "minutos": 8.6
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 84686,
+          "salida": 4108,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 3042382,
+          "salida": 50744
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 84686,
+          "salida": 4108
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/parte-3",
+      "minutos_pieza": 74.1,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "2026-11-16-el-caso-rosenberg-parte-4",
+      "flujo": "serie",
+      "run": "wf_b8ce61d9-626",
+      "workflow": "plano",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-18T06:39:34.705000+00:00",
+      "fin": "2026-11-18T06:46:25.893000+00:00",
+      "minutos": 6.9,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 84,
+        "output": 40374,
+        "cache_read": 3000100,
+        "cache_create": 208409,
+        "total": 3248967
+      },
+      "herramientas": 45,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 3155417,
+          "salida": 35174,
+          "minutos": 6.3
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 93550,
+          "salida": 5200,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 3155417,
+          "salida": 35174
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 93550,
+          "salida": 5200
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/parte-4",
+      "minutos_pieza": 45.7,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "2026-11-16-el-caso-rosenberg-parte-5",
+      "flujo": "serie",
+      "run": "wf_b2b19667-441",
+      "workflow": "plano",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-18T06:41:14.493000+00:00",
+      "fin": "2026-11-18T06:45:20.871000+00:00",
+      "minutos": 4.1,
+      "agentes": 1,
+      "completados": 1,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 30,
+        "output": 26518,
+        "cache_read": 1307849,
+        "cache_create": 130698,
+        "total": 1465095
+      },
+      "herramientas": 17,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 1,
+          "tokens": 1465095,
+          "salida": 26518,
+          "minutos": 4.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 1,
+          "tokens": 1465095,
+          "salida": 26518
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/parte-5",
+      "minutos_pieza": 71.1,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "video3d-migrante-san-marcos",
+      "flujo": "video3d",
+      "run": "wf_1490aa80-af7",
+      "workflow": "video3d",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-19T03:32:53.906000+00:00",
+      "fin": "2026-11-19T05:06:45.421000+00:00",
+      "minutos": 93.9,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 822,
+        "output": 425577,
+        "cache_read": 38179130,
+        "cache_create": 1780508,
+        "total": 40386037
+      },
+      "herramientas": 423,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 27533576,
+          "salida": 200928,
+          "minutos": 52.8
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 858217,
+          "salida": 11915,
+          "minutos": 2.0
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 10651844,
+          "salida": 184431,
+          "minutos": 33.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1342400,
+          "salida": 28303,
+          "minutos": 4.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 39527820,
+          "salida": 413662
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 858217,
+          "salida": 11915
+        }
+      },
+      "entrega": "videos3d/2026-11-18-migrante-san-marcos",
+      "minutos_pieza": 142.6,
+      "registrado": "2026-11-18"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-1",
+      "flujo": "serie",
+      "run": "wf_852e5e58-df8",
+      "workflow": "historia",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-19T04:13:05.924000+00:00",
+      "fin": "2026-11-19T04:44:38.245000+00:00",
+      "minutos": 31.5,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 230,
+        "output": 176335,
+        "cache_read": 6936389,
+        "cache_create": 717624,
+        "total": 7830578
+      },
+      "herramientas": 129,
       "pico_alto": 1,
       "por_rol": {
         "video-gancho": {
           "agentes": 1,
-          "tokens": 494800,
-          "salida": 8029,
-          "minutos": 1.3
+          "tokens": 480714,
+          "salida": 16025,
+          "minutos": 2.6
         },
         "video-critico": {
-          "agentes": 1,
-          "tokens": 445650,
-          "salida": 9160,
-          "minutos": 1.5
+          "agentes": 3,
+          "tokens": 1896428,
+          "salida": 47145,
+          "minutos": 7.2
         },
         "historia-guionista": {
-          "agentes": 2,
-          "tokens": 4172661,
-          "salida": 58937,
-          "minutos": 9.5
+          "agentes": 5,
+          "tokens": 4558194,
+          "salida": 82592,
+          "minutos": 13.2
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 321870,
+          "salida": 17309,
+          "minutos": 1.9
+        },
+        "video-animador": {
+          "agentes": 1,
+          "tokens": 573372,
+          "salida": 13264,
+          "minutos": 6.0
         }
       },
       "por_modelo": {
         "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 7508708,
+          "salida": 159026
+        },
+        "claude-sonnet-5-5": {
           "agentes": 4,
-          "tokens": 5113111,
-          "salida": 76126
+          "tokens": 321870,
+          "salida": 17309
         }
       },
-      "entrega": "videos3d/2026-11-17-avenida-reforma",
-      "minutos_pieza": 12.9,
-      "registrado": "2026-11-17"
+      "entrega": "series/2026-11-18-arbenz-1954/parte-1",
+      "minutos_pieza": 246.1,
+      "registrado": "2026-11-19"
     },
     {
-      "pieza": "video3d-fuego-antes-despues-2018",
-      "flujo": "video3d",
-      "run": "wf_848f6965-2c0",
-      "workflow": null,
-      "fecha": "2026-11-17",
-      "inicio": "2026-11-17T17:19:00.111000+00:00",
-      "fin": "2026-11-17T17:23:45.967000+00:00",
-      "minutos": 4.8,
-      "agentes": 1,
-      "completados": 0,
+      "pieza": "el-caso-odebrecht-en-guatemala-parte-1",
+      "flujo": "serie",
+      "run": "wf_d80b8165-ab5",
+      "workflow": "historia",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-19T04:13:14.385000+00:00",
+      "fin": "2026-11-19T04:29:10.801000+00:00",
+      "minutos": 15.9,
+      "agentes": 13,
+      "completados": 13,
       "fallbacks": 0,
       "tokens": {
-        "input": 40,
-        "output": 29799,
-        "cache_read": 1108986,
-        "cache_create": 89591,
-        "total": 1228416
+        "input": 178,
+        "output": 101563,
+        "cache_read": 4103651,
+        "cache_create": 588689,
+        "total": 4794081
       },
-      "herramientas": 20,
+      "herramientas": 94,
       "pico_alto": 0,
       "por_rol": {
-        "historia-guionista": {
+        "video-gancho": {
           "agentes": 1,
-          "tokens": 1228416,
-          "salida": 29799,
+          "tokens": 658371,
+          "salida": 10199,
+          "minutos": 1.8
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1435758,
+          "salida": 40207,
+          "minutos": 5.9
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2344811,
+          "salida": 35025,
+          "minutos": 5.9
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 355141,
+          "salida": 16132,
+          "minutos": 1.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 9,
+          "tokens": 4438940,
+          "salida": 85431
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 355141,
+          "salida": 16132
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-1",
+      "minutos_pieza": 715.9,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-2",
+      "flujo": "serie",
+      "run": "wf_c1e89962-15f",
+      "workflow": "historia",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-19T04:29:56.310000+00:00",
+      "fin": "2026-11-19T04:54:57.285000+00:00",
+      "minutos": 25.0,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 230,
+        "output": 156106,
+        "cache_read": 6439310,
+        "cache_create": 704392,
+        "total": 7300038
+      },
+      "herramientas": 127,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 384142,
+          "salida": 8912,
+          "minutos": 1.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2892722,
+          "salida": 60799,
+          "minutos": 10.0
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 3699220,
+          "salida": 67658,
+          "minutos": 11.1
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 323954,
+          "salida": 18737,
+          "minutos": 2.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 9,
+          "tokens": 6976084,
+          "salida": 137369
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 323954,
+          "salida": 18737
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-2",
+      "minutos_pieza": 723.7,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-3",
+      "flujo": "serie",
+      "run": "wf_f8fa43e0-dd6",
+      "workflow": "historia",
+      "fecha": "2026-11-18",
+      "inicio": "2026-11-19T05:00:59.398000+00:00",
+      "fin": "2026-11-19T05:25:06.840000+00:00",
+      "minutos": 24.1,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 194,
+        "output": 160321,
+        "cache_read": 4963212,
+        "cache_create": 756362,
+        "total": 5880089
+      },
+      "herramientas": 110,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 404184,
+          "salida": 12736,
+          "minutos": 2.0
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 2758047,
+          "salida": 67729,
+          "minutos": 10.0
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2356575,
+          "salida": 59142,
+          "minutos": 9.4
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 361283,
+          "salida": 20714,
+          "minutos": 2.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 5518806,
+          "salida": 139607
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 361283,
+          "salida": 20714
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-3",
+      "minutos_pieza": 701.8,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-4",
+      "flujo": "serie",
+      "run": "wf_1ba7c74e-07c",
+      "workflow": "historia",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T06:00:29.021000+00:00",
+      "fin": "2026-11-19T06:28:40.561000+00:00",
+      "minutos": 28.2,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 218,
+        "output": 145172,
+        "cache_read": 5970790,
+        "cache_create": 686464,
+        "total": 6802644
+      },
+      "herramientas": 118,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 2,
+          "tokens": 581393,
+          "salida": 12710,
+          "minutos": 2.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2383581,
+          "salida": 53202,
+          "minutos": 8.1
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 3507220,
+          "salida": 56265,
+          "minutos": 9.2
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 330450,
+          "salida": 22995,
+          "minutos": 2.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 6472194,
+          "salida": 122177
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 330450,
+          "salida": 22995
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-4",
+      "minutos_pieza": 672.1,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-5",
+      "flujo": "serie",
+      "run": "wf_756edf92-0c8",
+      "workflow": "historia",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T06:29:22.702000+00:00",
+      "fin": "2026-11-19T06:50:12.221000+00:00",
+      "minutos": 20.8,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 186,
+        "output": 124420,
+        "cache_read": 4613882,
+        "cache_create": 708477,
+        "total": 5446965
+      },
+      "herramientas": 99,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 501415,
+          "salida": 10076,
+          "minutos": 1.6
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 1973090,
+          "salida": 50452,
+          "minutos": 7.5
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2702805,
+          "salida": 49332,
+          "minutos": 7.6
+        },
+        "historia-oyente": {
+          "agentes": 3,
+          "tokens": 269655,
+          "salida": 14560,
+          "minutos": 1.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 5177310,
+          "salida": 109860
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 269655,
+          "salida": 14560
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-5",
+      "minutos_pieza": 643.2,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-6",
+      "flujo": "serie",
+      "run": "wf_b32364b8-fff",
+      "workflow": "historia",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T06:50:42.814000+00:00",
+      "fin": "2026-11-19T07:15:26.354000+00:00",
+      "minutos": 24.7,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 264,
+        "output": 160640,
+        "cache_read": 9488593,
+        "cache_create": 720282,
+        "total": 10369779
+      },
+      "herramientas": 138,
+      "pico_alto": 1,
+      "por_rol": {
+        "historia-editor": {
+          "agentes": 2,
+          "tokens": 738033,
+          "salida": 11197,
+          "minutos": 1.8
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 7051333,
+          "salida": 82337,
+          "minutos": 13.7
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 363297,
+          "salida": 21982,
+          "minutos": 2.5
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 2217116,
+          "salida": 45124,
+          "minutos": 6.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 9,
+          "tokens": 10006482,
+          "salida": 138658
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 363297,
+          "salida": 21982
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-6",
+      "minutos_pieza": 621.9,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "video3d-corredor-seco-sombra",
+      "flujo": "video3d",
+      "run": "wf_328522ef-1a0",
+      "workflow": "video3d",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T07:21:42.641000+00:00",
+      "fin": "2026-11-19T08:18:31.188000+00:00",
+      "minutos": 56.8,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 722,
+        "output": 410171,
+        "cache_read": 28755839,
+        "cache_create": 1567277,
+        "total": 30734009
+      },
+      "herramientas": 378,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 5,
+          "tokens": 13789021,
+          "salida": 135073,
+          "minutos": 33.6
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1232446,
+          "salida": 15905,
+          "minutos": 4.3
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 14689369,
+          "salida": 238722,
+          "minutos": 42.2
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1023173,
+          "salida": 20471,
+          "minutos": 3.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 29501563,
+          "salida": 394266
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1232446,
+          "salida": 15905
+        }
+      },
+      "entrega": "videos3d/2026-11-19-corredor-seco-sombra",
+      "minutos_pieza": 76.5,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-6",
+      "flujo": "serie",
+      "run": "wf_f7d4703a-742",
+      "workflow": "historia",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T07:21:53.298000+00:00",
+      "fin": "2026-11-19T07:43:27.220000+00:00",
+      "minutos": 21.6,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 234,
+        "output": 136752,
+        "cache_read": 5702216,
+        "cache_create": 751128,
+        "total": 6590330
+      },
+      "herramientas": 130,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 632795,
+          "salida": 15738,
+          "minutos": 2.7
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3009105,
+          "salida": 65651,
+          "minutos": 10.3
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 2584800,
+          "salida": 33760,
+          "minutos": 5.7
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 363630,
+          "salida": 21603,
+          "minutos": 2.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 6226700,
+          "salida": 115149
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 363630,
+          "salida": 21603
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-6",
+      "minutos_pieza": 621.9,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "video3d-reclamo-de-belice",
+      "flujo": "video3d",
+      "run": "wf_839ff3d8-628",
+      "workflow": "video3d",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T07:30:35.461000+00:00",
+      "fin": "2026-11-19T09:13:37.052000+00:00",
+      "minutos": 103.0,
+      "agentes": 23,
+      "completados": 23,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 932,
+        "output": 564400,
+        "cache_read": 34651453,
+        "cache_create": 2309491,
+        "total": 37526276
+      },
+      "herramientas": 491,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 16228124,
+          "salida": 181989,
+          "minutos": 52.9
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 3599058,
+          "salida": 45164,
+          "minutos": 11.5
+        },
+        "maqueta-constructor": {
+          "agentes": 8,
+          "tokens": 16630537,
+          "salida": 313088,
+          "minutos": 56.2
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1068557,
+          "salida": 24159,
+          "minutos": 4.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 33927218,
+          "salida": 519236
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 3599058,
+          "salida": 45164
+        }
+      },
+      "entrega": "videos3d/2026-11-19-reclamo-de-belice",
+      "minutos_pieza": 369.0,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-7",
+      "flujo": "serie",
+      "run": "wf_e68ee599-455",
+      "workflow": "historia",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T07:55:18.537000+00:00",
+      "fin": "2026-11-19T08:42:55.367000+00:00",
+      "minutos": 47.6,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 290,
+        "output": 212330,
+        "cache_read": 9362904,
+        "cache_create": 885725,
+        "total": 10461249
+      },
+      "herramientas": 158,
+      "pico_alto": 1,
+      "por_rol": {
+        "video-gancho": {
+          "agentes": 1,
+          "tokens": 896947,
+          "salida": 15872,
+          "minutos": 2.6
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 4147830,
+          "salida": 95050,
+          "minutos": 14.7
+        },
+        "historia-guionista": {
+          "agentes": 5,
+          "tokens": 5046393,
+          "salida": 78238,
+          "minutos": 12.4
+        },
+        "historia-oyente": {
+          "agentes": 4,
+          "tokens": 370079,
+          "salida": 23170,
+          "minutos": 2.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 10091170,
+          "salida": 189160
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 370079,
+          "salida": 23170
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-7",
+      "minutos_pieza": 569.3,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-1",
+      "flujo": "serie",
+      "run": "wf_1f22cc09-889",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T07:56:41.482000+00:00",
+      "fin": "2026-11-19T08:09:04.345000+00:00",
+      "minutos": 12.4,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 118,
+        "output": 73135,
+        "cache_read": 4707854,
+        "cache_create": 260590,
+        "total": 5041697
+      },
+      "herramientas": 62,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 4949621,
+          "salida": 68682,
+          "minutos": 11.8
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 92076,
+          "salida": 4453,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 4949621,
+          "salida": 68682
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 92076,
+          "salida": 4453
+        }
+      },
+      "entrega": "series/2026-11-18-arbenz-1954/parte-1",
+      "minutos_pieza": 246.1,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-2",
+      "flujo": "serie",
+      "run": "wf_6a397bd6-3ab",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T14:03:57.702000+00:00",
+      "fin": "2026-11-19T14:10:21.215000+00:00",
+      "minutos": 6.4,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 76,
+        "output": 35906,
+        "cache_read": 2534046,
+        "cache_create": 200792,
+        "total": 2770820
+      },
+      "herramientas": 42,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2713272,
+          "salida": 32525,
+          "minutos": 6.0
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 57548,
+          "salida": 3381,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2713272,
+          "salida": 32525
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 57548,
+          "salida": 3381
+        }
+      },
+      "entrega": "series/2026-11-18-arbenz-1954/parte-2",
+      "minutos_pieza": 16.3,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-3",
+      "flujo": "serie",
+      "run": "wf_21a6d0ac-649",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T14:11:38.318000+00:00",
+      "fin": "2026-11-19T14:18:56.724000+00:00",
+      "minutos": 7.3,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 92,
+        "output": 36134,
+        "cache_read": 2644627,
+        "cache_create": 205765,
+        "total": 2886618
+      },
+      "herramientas": 48,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2792659,
+          "salida": 31916,
+          "minutos": 6.9
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 93959,
+          "salida": 4218,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2792659,
+          "salida": 31916
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 93959,
+          "salida": 4218
+        }
+      },
+      "entrega": "series/2026-11-18-arbenz-1954/parte-3",
+      "minutos_pieza": 18.4,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-4",
+      "flujo": "serie",
+      "run": "wf_9d028099-ae2",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T14:18:06.676000+00:00",
+      "fin": "2026-11-19T14:31:17.736000+00:00",
+      "minutos": 13.2,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 184,
+        "output": 87472,
+        "cache_read": 5562518,
+        "cache_create": 454654,
+        "total": 6104828
+      },
+      "herramientas": 98,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 3,
+          "tokens": 4411740,
+          "salida": 56101,
+          "minutos": 9.9
+        },
+        "mesa-constructor": {
+          "agentes": 2,
+          "tokens": 1600500,
+          "salida": 28294,
           "minutos": 4.8
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 92588,
+          "salida": 3077,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 5,
+          "tokens": 6012240,
+          "salida": 84395
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 92588,
+          "salida": 3077
+        }
+      },
+      "entrega": "series/2026-11-18-arbenz-1954/parte-4",
+      "minutos_pieza": 41.6,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-5",
+      "flujo": "serie",
+      "run": "wf_4de83e76-205",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T14:21:57.203000+00:00",
+      "fin": "2026-11-19T14:27:41.107000+00:00",
+      "minutos": 5.7,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 58,
+        "output": 32963,
+        "cache_read": 1805158,
+        "cache_create": 134577,
+        "total": 1972756
+      },
+      "herramientas": 32,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 1,
+          "tokens": 1915427,
+          "salida": 29569,
+          "minutos": 4.9
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 57329,
+          "salida": 3394,
+          "minutos": 0.8
         }
       },
       "por_modelo": {
         "claude-opus-5-5": {
           "agentes": 1,
-          "tokens": 1228416,
-          "salida": 29799
+          "tokens": 1915427,
+          "salida": 29569
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 57329,
+          "salida": 3394
         }
       },
-      "entrega": "videos3d/2026-11-17-fuego-antes-despues-2018",
-      "minutos_pieza": 4.8,
-      "registrado": "2026-11-17"
+      "entrega": "series/2026-11-18-arbenz-1954/parte-5",
+      "minutos_pieza": 17.1,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-arbenz-1954-parte-6",
+      "flujo": "serie",
+      "run": "wf_915360e5-465",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T14:27:59.231000+00:00",
+      "fin": "2026-11-19T14:35:51.914000+00:00",
+      "minutos": 7.9,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 104,
+        "output": 46328,
+        "cache_read": 3848267,
+        "cache_create": 250308,
+        "total": 4145007
+      },
+      "herramientas": 56,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 4050033,
+          "salida": 42117,
+          "minutos": 7.5
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 94974,
+          "salida": 4211,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 4050033,
+          "salida": 42117
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 94974,
+          "salida": 4211
+        }
+      },
+      "entrega": "series/2026-11-18-arbenz-1954/parte-6",
+      "minutos_pieza": 41.8,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "el-caso-odebrecht-en-guatemala-parte-1",
+      "flujo": "serie",
+      "run": "wf_307d0a61-234",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T15:37:58.283000+00:00",
+      "fin": "2026-11-19T15:44:07.199000+00:00",
+      "minutos": 6.1,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 58,
+        "output": 37212,
+        "cache_read": 2251351,
+        "cache_create": 202883,
+        "total": 2491504
+      },
+      "herramientas": 32,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2398500,
+          "salida": 34041,
+          "minutos": 5.8
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 93004,
+          "salida": 3171,
+          "minutos": 0.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2398500,
+          "salida": 34041
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 93004,
+          "salida": 3171
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-1",
+      "minutos_pieza": 715.9,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-2",
+      "flujo": "serie",
+      "run": "wf_5df8d818-38e",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T16:19:16.266000+00:00",
+      "fin": "2026-11-19T16:23:20.814000+00:00",
+      "minutos": 4.1,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 48,
+        "output": 25387,
+        "cache_read": 1186432,
+        "cache_create": 198079,
+        "total": 1409946
+      },
+      "herramientas": 27,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1317766,
+          "salida": 22300,
+          "minutos": 3.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 92180,
+          "salida": 3087,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1317766,
+          "salida": 22300
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 92180,
+          "salida": 3087
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-2",
+      "minutos_pieza": 723.7,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-3",
+      "flujo": "serie",
+      "run": "wf_bd68987e-23f",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T16:21:05.610000+00:00",
+      "fin": "2026-11-19T16:26:58.350000+00:00",
+      "minutos": 5.9,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 72,
+        "output": 36908,
+        "cache_read": 1828236,
+        "cache_create": 175194,
+        "total": 2040410
+      },
+      "herramientas": 38,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1953820,
+          "salida": 33134,
+          "minutos": 5.4
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 86590,
+          "salida": 3774,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1953820,
+          "salida": 33134
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 86590,
+          "salida": 3774
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-3",
+      "minutos_pieza": 701.8,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-4",
+      "flujo": "serie",
+      "run": "wf_0e9be502-84d",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T16:28:42.812000+00:00",
+      "fin": "2026-11-19T16:32:32.914000+00:00",
+      "minutos": 3.8,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 54,
+        "output": 23772,
+        "cache_read": 1515511,
+        "cache_create": 178170,
+        "total": 1717507
+      },
+      "herramientas": 31,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1623475,
+          "salida": 19811,
+          "minutos": 3.4
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 94032,
+          "salida": 3961,
+          "minutos": 0.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1623475,
+          "salida": 19811
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 94032,
+          "salida": 3961
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-4",
+      "minutos_pieza": 672.1,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-5",
+      "flujo": "serie",
+      "run": "wf_09cfbdbb-a5e",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T16:34:46.010000+00:00",
+      "fin": "2026-11-19T16:40:57.864000+00:00",
+      "minutos": 6.2,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 86,
+        "output": 36588,
+        "cache_read": 2509547,
+        "cache_create": 207123,
+        "total": 2753344
+      },
+      "herramientas": 46,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2657298,
+          "salida": 31419,
+          "minutos": 5.7
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 96046,
+          "salida": 5169,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2657298,
+          "salida": 31419
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 96046,
+          "salida": 5169
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-5",
+      "minutos_pieza": 643.2,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-6",
+      "flujo": "serie",
+      "run": "wf_af0263fb-c33",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T16:36:43.791000+00:00",
+      "fin": "2026-11-19T16:41:23.610000+00:00",
+      "minutos": 4.7,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 50,
+        "output": 29624,
+        "cache_read": 1301477,
+        "cache_create": 183031,
+        "total": 1514182
+      },
+      "herramientas": 27,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 1417624,
+          "salida": 24759,
+          "minutos": 4.1
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 96558,
+          "salida": 4865,
+          "minutos": 0.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 1417624,
+          "salida": 24759
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 96558,
+          "salida": 4865
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-6",
+      "minutos_pieza": 621.9,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-7",
+      "flujo": "serie",
+      "run": "wf_f9b45dd5-6ec",
+      "workflow": "plano",
+      "fecha": "2026-11-19",
+      "inicio": "2026-11-19T16:38:48.299000+00:00",
+      "fin": "2026-11-19T16:45:22.357000+00:00",
+      "minutos": 6.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 76,
+        "output": 40212,
+        "cache_read": 2480144,
+        "cache_create": 220328,
+        "total": 2740760
+      },
+      "herramientas": 41,
+      "pico_alto": 0,
+      "por_rol": {
+        "video-realizador": {
+          "agentes": 2,
+          "tokens": 2643081,
+          "salida": 34945,
+          "minutos": 6.0
+        },
+        "historia-oyente": {
+          "agentes": 1,
+          "tokens": 97679,
+          "salida": 5267,
+          "minutos": 0.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 2643081,
+          "salida": 34945
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 97679,
+          "salida": 5267
+        }
+      },
+      "entrega": "series/2026-11-18-el-caso-odebrecht-en-guatemala/parte-7",
+      "minutos_pieza": 569.3,
+      "registrado": "2026-11-19"
+    },
+    {
+      "pieza": "video3d-pobreza-pueblo-100",
+      "flujo": "video3d",
+      "run": "wf_a2bad892-479",
+      "workflow": "video3d",
+      "fecha": "2026-11-20",
+      "inicio": "2026-11-20T15:33:04.956000+00:00",
+      "fin": "2026-11-20T16:21:47.074000+00:00",
+      "minutos": 48.7,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 512,
+        "output": 208270,
+        "cache_read": 16765666,
+        "cache_create": 1109159,
+        "total": 18083607
+      },
+      "herramientas": 271,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 14021252,
+          "salida": 144570,
+          "minutos": 31.5
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 467903,
+          "salida": 5631,
+          "minutos": 1.4
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 2374236,
+          "salida": 31500,
+          "minutos": 6.4
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1220216,
+          "salida": 26569,
+          "minutos": 4.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 17615704,
+          "salida": 202639
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 467903,
+          "salida": 5631
+        }
+      },
+      "entrega": "videos3d/2026-11-20-pobreza-pueblo-100",
+      "minutos_pieza": 63.1,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "youtube-el-caso-rosenberg",
+      "flujo": "youtube",
+      "run": "wf_03a65668-0da",
+      "workflow": "youtube",
+      "fecha": "2026-11-20",
+      "inicio": "2026-11-20T16:31:12.508000+00:00",
+      "fin": "2026-11-20T16:39:57.725000+00:00",
+      "minutos": 8.8,
+      "agentes": 8,
+      "completados": 8,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 94,
+        "output": 61861,
+        "cache_read": 1693064,
+        "cache_create": 367252,
+        "total": 2122271
+      },
+      "herramientas": 51,
+      "pico_alto": 0,
+      "por_rol": {
+        "youtube-editor": {
+          "agentes": 3,
+          "tokens": 504737,
+          "salida": 13032,
+          "minutos": 2.0
+        },
+        "historia-oyente": {
+          "agentes": 2,
+          "tokens": 207088,
+          "salida": 16156,
+          "minutos": 1.6
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1410446,
+          "salida": 32673,
+          "minutos": 5.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 1915183,
+          "salida": 45705
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 207088,
+          "salida": 16156
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "minutos_pieza": 48.2,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "youtube-el-caso-rosenberg",
+      "flujo": "youtube",
+      "run": "wf_06390e46-dd4",
+      "workflow": "youtube",
+      "fecha": "2026-11-20",
+      "inicio": "2026-11-20T16:42:59.119000+00:00",
+      "fin": "2026-11-20T16:49:35.156000+00:00",
+      "minutos": 6.6,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 238,
+        "output": 141549,
+        "cache_read": 8217053,
+        "cache_create": 574021,
+        "total": 8932861
+      },
+      "herramientas": 124,
+      "pico_alto": 0,
+      "por_rol": {
+        "youtube-realizador": {
+          "agentes": 6,
+          "tokens": 8932861,
+          "salida": 141549,
+          "minutos": 22.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 8932861,
+          "salida": 141549
+        }
+      },
+      "entrega": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "minutos_pieza": 48.2,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "video3d-cocinar-lena-pueblo-100",
+      "flujo": "video3d",
+      "run": "wf_6c22023f-3df",
+      "workflow": "video3d",
+      "fecha": "2026-11-20",
+      "inicio": "2026-11-20T17:14:05.411000+00:00",
+      "fin": "2026-11-20T20:25:09.180000+00:00",
+      "minutos": 191.1,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 906,
+        "output": 453602,
+        "cache_read": 40757165,
+        "cache_create": 2143384,
+        "total": 43355057
+      },
+      "herramientas": 475,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 26808566,
+          "salida": 268578,
+          "minutos": 99.4
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 439029,
+          "salida": 6510,
+          "minutos": 1.0
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 12314742,
+          "salida": 115777,
+          "minutos": 22.8
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3792720,
+          "salida": 62737,
+          "minutos": 12.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 42916028,
+          "salida": 447092
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 439029,
+          "salida": 6510
+        }
+      },
+      "entrega": "videos3d/2026-11-20-cocinar-lena-pueblo-100",
+      "minutos_pieza": 204.0,
+      "registrado": "2026-11-20"
+    },
+    {
+      "pieza": "video3d-carreteras-capital",
+      "flujo": "video3d",
+      "run": "wf_d0cda046-339",
+      "workflow": "video3d",
+      "fecha": "2026-11-23",
+      "inicio": "2026-11-24T04:37:58.407000+00:00",
+      "fin": "2026-11-24T06:12:22.186000+00:00",
+      "minutos": 94.4,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 798,
+        "output": 333435,
+        "cache_read": 37610654,
+        "cache_create": 1558357,
+        "total": 39503244
+      },
+      "herramientas": 422,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 25532580,
+          "salida": 172454,
+          "minutos": 57.7
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 4086288,
+          "salida": 41571,
+          "minutos": 9.1
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 7925691,
+          "salida": 86219,
+          "minutos": 15.1
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1958685,
+          "salida": 33191,
+          "minutos": 5.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 35416956,
+          "salida": 291864
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 4086288,
+          "salida": 41571
+        }
+      },
+      "entrega": "videos3d/2026-11-24-carreteras-capital",
+      "minutos_pieza": 1435.3,
+      "registrado": "2026-11-24"
+    },
+    {
+      "pieza": "video3d-acuifero-capital",
+      "flujo": "video3d",
+      "run": "wf_640fd8ca-a5d",
+      "workflow": "video3d",
+      "fecha": "2026-11-23",
+      "inicio": "2026-11-24T04:39:56.568000+00:00",
+      "fin": "2026-11-24T05:57:08.751000+00:00",
+      "minutos": 77.2,
+      "agentes": 20,
+      "completados": 20,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 854,
+        "output": 511678,
+        "cache_read": 35458177,
+        "cache_create": 1986369,
+        "total": 37957078
+      },
+      "herramientas": 455,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 19205836,
+          "salida": 175624,
+          "minutos": 40.2
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2498562,
+          "salida": 35442,
+          "minutos": 7.9
+        },
+        "maqueta-constructor": {
+          "agentes": 6,
+          "tokens": 11119868,
+          "salida": 232275,
+          "minutos": 38.7
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 5132812,
+          "salida": 68337,
+          "minutos": 11.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 17,
+          "tokens": 35458516,
+          "salida": 476236
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 2498562,
+          "salida": 35442
+        }
+      },
+      "entrega": "videos3d/2026-11-24-acuifero-capital",
+      "minutos_pieza": 514.7,
+      "registrado": "2026-11-24"
+    },
+    {
+      "pieza": "video3d-mirador-lidar",
+      "flujo": "video3d",
+      "run": "wf_5e301ecc-6a8",
+      "workflow": "video3d",
+      "fecha": "2026-11-23",
+      "inicio": "2026-11-24T04:41:07.727000+00:00",
+      "fin": "2026-11-24T05:39:03.155000+00:00",
+      "minutos": 57.9,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 656,
+        "output": 361383,
+        "cache_read": 25612804,
+        "cache_create": 1330154,
+        "total": 27304997
+      },
+      "herramientas": 349,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 6,
+          "tokens": 13651255,
+          "salida": 125179,
+          "minutos": 29.6
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1487188,
+          "salida": 24860,
+          "minutos": 3.2
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 10344277,
+          "salida": 172971,
+          "minutos": 29.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1822277,
+          "salida": 38373,
+          "minutos": 5.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 25817809,
+          "salida": 336523
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1487188,
+          "salida": 24860
+        }
+      },
+      "entrega": "videos3d/2026-11-24-mirador-lidar",
+      "minutos_pieza": 80.1,
+      "registrado": "2026-11-24"
+    },
+    {
+      "pieza": "video3d-por-que-tiembla",
+      "flujo": "video3d",
+      "run": "wf_62ffd33a-a96",
+      "workflow": "video3d",
+      "fecha": "2026-11-23",
+      "inicio": "2026-11-24T04:41:32.864000+00:00",
+      "fin": "2026-11-24T05:36:19.065000+00:00",
+      "minutos": 54.8,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 602,
+        "output": 283140,
+        "cache_read": 23857737,
+        "cache_create": 1251391,
+        "total": 25392870
+      },
+      "herramientas": 323,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 16069796,
+          "salida": 132922,
+          "minutos": 30.7
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 1080271,
+          "salida": 16436,
+          "minutos": 2.3
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 6350175,
+          "salida": 95454,
+          "minutos": 16.5
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1892628,
+          "salida": 38328,
+          "minutos": 5.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 24312599,
+          "salida": 266704
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 1080271,
+          "salida": 16436
+        }
+      },
+      "entrega": "videos3d/2026-11-24-por-que-tiembla",
+      "registrado": "2026-11-24"
+    },
+    {
+      "pieza": "video3d-por-que-tiembla",
+      "flujo": "video3d",
+      "run": "wf_70788e4c-12c",
+      "workflow": "video3d",
+      "fecha": "2026-11-24",
+      "inicio": "2026-11-25T04:16:04.791000+00:00",
+      "fin": "2026-11-25T04:30:10.756000+00:00",
+      "minutos": 14.1,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 158,
+        "output": 39999,
+        "cache_read": 3195978,
+        "cache_create": 338104,
+        "total": 3574239
+      },
+      "herramientas": 88,
+      "pico_alto": 0,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1109179,
+          "salida": 15924,
+          "minutos": 4.1
+        },
+        "video3d-director": {
+          "agentes": 2,
+          "tokens": 1676372,
+          "salida": 14276,
+          "minutos": 8.8
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 788688,
+          "salida": 9799,
+          "minutos": 1.6
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1109179,
+          "salida": 15924
+        },
+        "claude-opus-5-5": {
+          "agentes": 4,
+          "tokens": 2465060,
+          "salida": 24075
+        }
+      },
+      "entrega": "videos3d/2026-11-24-por-que-tiembla",
+      "registrado": "2026-11-24"
+    },
+    {
+      "pieza": "video3d-embarazada-al-hospital",
+      "flujo": "video3d",
+      "run": "wf_27eb8331-364",
+      "workflow": "video3d",
+      "fecha": "2026-11-24",
+      "inicio": "2026-11-25T04:28:10.330000+00:00",
+      "fin": "2026-11-25T11:33:57.541000+00:00",
+      "minutos": 425.8,
+      "agentes": 25,
+      "completados": 25,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1084,
+        "output": 533612,
+        "cache_read": 40275453,
+        "cache_create": 2329325,
+        "total": 43139474
+      },
+      "herramientas": 571,
+      "pico_alto": 4,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 10,
+          "tokens": 20756029,
+          "salida": 181619,
+          "minutos": 63.3
+        },
+        "historia-verificador": {
+          "agentes": 4,
+          "tokens": 3766449,
+          "salida": 43165,
+          "minutos": 8.4
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 15377790,
+          "salida": 249155,
+          "minutos": 48.8
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3239206,
+          "salida": 59673,
+          "minutos": 9.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 21,
+          "tokens": 39373025,
+          "salida": 490447
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 4,
+          "tokens": 3766449,
+          "salida": 43165
+        }
+      },
+      "entrega": "videos3d/2026-11-25-embarazada-al-hospital",
+      "minutos_pieza": 455.9,
+      "registrado": "2026-11-25"
+    },
+    {
+      "pieza": "video3d-chixoy-hasta-tu-casa",
+      "flujo": "video3d",
+      "run": "wf_ff047bf7-d2b",
+      "workflow": "video3d",
+      "fecha": "2026-11-24",
+      "inicio": "2026-11-25T04:29:01.215000+00:00",
+      "fin": "2026-11-25T05:57:28.456000+00:00",
+      "minutos": 88.5,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1010,
+        "output": 507013,
+        "cache_read": 38953482,
+        "cache_create": 2267895,
+        "total": 41729400
+      },
+      "herramientas": 522,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 19422450,
+          "salida": 168837,
+          "minutos": 45.4
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2103311,
+          "salida": 21882,
+          "minutos": 4.0
+        },
+        "maqueta-constructor": {
+          "agentes": 8,
+          "tokens": 17354977,
+          "salida": 275546,
+          "minutos": 66.6
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 2848662,
+          "salida": 40748,
+          "minutos": 6.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 19,
+          "tokens": 39626089,
+          "salida": 485131
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2103311,
+          "salida": 21882
+        }
+      },
+      "entrega": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "minutos_pieza": 1414.6,
+      "registrado": "2026-11-25"
+    },
+    {
+      "pieza": "video3d-debajo-del-puente-belice",
+      "flujo": "video3d",
+      "run": "wf_582783ea-624",
+      "workflow": "video3d",
+      "fecha": "2026-11-28",
+      "inicio": "2026-11-29T02:55:23.715000+00:00",
+      "fin": "2026-11-29T04:24:35.098000+00:00",
+      "minutos": 89.2,
+      "agentes": 21,
+      "completados": 21,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 978,
+        "output": 602493,
+        "cache_read": 38247986,
+        "cache_create": 2317965,
+        "total": 41169422
+      },
+      "herramientas": 517,
+      "pico_alto": 7,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 6,
+          "tokens": 14444750,
+          "salida": 138956,
+          "minutos": 36.9
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 4185169,
+          "salida": 57805,
+          "minutos": 15.0
+        },
+        "maqueta-constructor": {
+          "agentes": 7,
+          "tokens": 20597188,
+          "salida": 369733,
+          "minutos": 65.8
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1942315,
+          "salida": 35999,
+          "minutos": 6.3
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 16,
+          "tokens": 36984253,
+          "salida": 544688
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 4185169,
+          "salida": 57805
+        }
+      },
+      "entrega": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "minutos_pieza": 153.8,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-debajo-de-la-calle",
+      "flujo": "video3d",
+      "run": "wf_7ac2dde6-4de",
+      "workflow": "video3d",
+      "fecha": "2026-11-28",
+      "inicio": "2026-11-29T02:56:17.520000+00:00",
+      "fin": "2026-11-29T04:39:06.332000+00:00",
+      "minutos": 102.8,
+      "agentes": 25,
+      "completados": 25,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1236,
+        "output": 679914,
+        "cache_read": 51605564,
+        "cache_create": 2872816,
+        "total": 55159530
+      },
+      "herramientas": 638,
+      "pico_alto": 5,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 24861908,
+          "salida": 173697,
+          "minutos": 49.5
+        },
+        "historia-verificador": {
+          "agentes": 3,
+          "tokens": 2221901,
+          "salida": 33671,
+          "minutos": 4.9
+        },
+        "maqueta-constructor": {
+          "agentes": 10,
+          "tokens": 25347279,
+          "salida": 423568,
+          "minutos": 97.7
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 2728442,
+          "salida": 48978,
+          "minutos": 8.7
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 22,
+          "tokens": 52937629,
+          "salida": 646243
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 3,
+          "tokens": 2221901,
+          "salida": 33671
+        }
+      },
+      "entrega": "videos3d/2026-11-29-debajo-de-la-calle",
+      "minutos_pieza": 570.1,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-libramiento-chimaltenango",
+      "flujo": "video3d",
+      "run": "wf_02e7d472-a82",
+      "workflow": "video3d",
+      "fecha": "2026-11-28",
+      "inicio": "2026-11-29T02:58:27.271000+00:00",
+      "fin": "2026-11-29T04:25:00.295000+00:00",
+      "minutos": 86.6,
+      "agentes": 18,
+      "completados": 18,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 812,
+        "output": 401850,
+        "cache_read": 31211915,
+        "cache_create": 1827632,
+        "total": 33442209
+      },
+      "herramientas": 421,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 16662182,
+          "salida": 142243,
+          "minutos": 36.4
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 1183696,
+          "salida": 20647,
+          "minutos": 2.5
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 11896442,
+          "salida": 173171,
+          "minutos": 40.4
+        },
+        "video-critico": {
+          "agentes": 4,
+          "tokens": 3699889,
+          "salida": 65789,
+          "minutos": 11.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 16,
+          "tokens": 32258513,
+          "salida": 381203
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 1183696,
+          "salida": 20647
+        }
+      },
+      "entrega": "videos3d/2026-11-29-libramiento-chimaltenango",
+      "minutos_pieza": 134.9,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-edificios-que-aguantan",
+      "flujo": "video3d",
+      "run": "wf_37c9f49c-017",
+      "workflow": "video3d",
+      "fecha": "2026-11-28",
+      "inicio": "2026-11-29T03:02:40.647000+00:00",
+      "fin": "2026-11-29T05:15:28.806000+00:00",
+      "minutos": 132.8,
+      "agentes": 27,
+      "completados": 27,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 1236,
+        "output": 704715,
+        "cache_read": 49211274,
+        "cache_create": 2837813,
+        "total": 52755038
+      },
+      "herramientas": 645,
+      "pico_alto": 5,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 8,
+          "tokens": 16801246,
+          "salida": 153960,
+          "minutos": 51.0
+        },
+        "historia-verificador": {
+          "agentes": 5,
+          "tokens": 4298011,
+          "salida": 50468,
+          "minutos": 11.7
+        },
+        "maqueta-constructor": {
+          "agentes": 11,
+          "tokens": 28415654,
+          "salida": 456462,
+          "minutos": 99.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 3240127,
+          "salida": 43825,
+          "minutos": 8.1
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 22,
+          "tokens": 48457027,
+          "salida": 654247
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 5,
+          "tokens": 4298011,
+          "salida": 50468
+        }
+      },
+      "entrega": "videos3d/2026-11-29-edificios-que-aguantan",
+      "minutos_pieza": 514.3,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-debajo-del-puente-belice",
+      "flujo": "video3d",
+      "run": "wf_764ed28f-1e6",
+      "workflow": "video3d",
+      "fecha": "2026-11-28",
+      "inicio": "2026-11-29T04:43:28.283000+00:00",
+      "fin": "2026-11-29T05:07:02.397000+00:00",
+      "minutos": 23.6,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 152,
+        "output": 29316,
+        "cache_read": 3573794,
+        "cache_create": 218314,
+        "total": 3821576
+      },
+      "herramientas": 72,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 3821576,
+          "salida": 29316,
+          "minutos": 23.6
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 3821576,
+          "salida": 29316
+        }
+      },
+      "entrega": "videos3d/2026-11-29-debajo-del-puente-belice",
+      "minutos_pieza": 153.8,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-mitch-1998",
+      "flujo": "video3d",
+      "run": "wf_f12e3ce3-97b",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T11:05:13.373000+00:00",
+      "fin": "2026-11-29T12:40:44.670000+00:00",
+      "minutos": 95.5,
+      "agentes": 16,
+      "completados": 16,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 764,
+        "output": 382798,
+        "cache_read": 30956930,
+        "cache_create": 1689014,
+        "total": 33029506
+      },
+      "herramientas": 398,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 18445942,
+          "salida": 166889,
+          "minutos": 50.8
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 709225,
+          "salida": 11227,
+          "minutos": 1.6
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 11785036,
+          "salida": 158451,
+          "minutos": 30.9
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2089303,
+          "salida": 46231,
+          "minutos": 8.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 15,
+          "tokens": 32320281,
+          "salida": 371571
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 709225,
+          "salida": 11227
+        }
+      },
+      "entrega": "videos3d/2026-11-29-mitch-1998",
+      "minutos_pieza": 1015.3,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-ingenio-por-dentro",
+      "flujo": "video3d",
+      "run": "wf_b216f904-4f0",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T11:09:10.145000+00:00",
+      "fin": "2026-11-29T12:47:09.156000+00:00",
+      "minutos": 98.0,
+      "agentes": 15,
+      "completados": 15,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 692,
+        "output": 377615,
+        "cache_read": 27272600,
+        "cache_create": 1673746,
+        "total": 29324653
+      },
+      "herramientas": 367,
+      "pico_alto": 3,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 6,
+          "tokens": 12997882,
+          "salida": 112445,
+          "minutos": 29.6
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2498960,
+          "salida": 27645,
+          "minutos": 10.9
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 11664651,
+          "salida": 202547,
+          "minutos": 44.7
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 2163160,
+          "salida": 34978,
+          "minutos": 6.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 26825693,
+          "salida": 349970
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2498960,
+          "salida": 27645
+        }
+      },
+      "entrega": "videos3d/2026-11-29-ingenio-por-dentro",
+      "minutos_pieza": 545.3,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-stan-panabaj",
+      "flujo": "video3d",
+      "run": "wf_9614b29b-be6",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T11:10:01.145000+00:00",
+      "fin": "2026-11-29T12:51:09.487000+00:00",
+      "minutos": 101.1,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 590,
+        "output": 316401,
+        "cache_read": 23708117,
+        "cache_create": 1318026,
+        "total": 25343134
+      },
+      "herramientas": 309,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 6,
+          "tokens": 14220201,
+          "salida": 131224,
+          "minutos": 38.8
+        },
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2242045,
+          "salida": 30661,
+          "minutos": 6.5
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 7314776,
+          "salida": 124118,
+          "minutos": 28.4
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1566112,
+          "salida": 30398,
+          "minutos": 5.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 12,
+          "tokens": 23101089,
+          "salida": 285740
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2242045,
+          "salida": 30661
+        }
+      },
+      "entrega": "videos3d/2026-11-29-stan-panabaj",
+      "minutos_pieza": 599.9,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-geotermica-zunil",
+      "flujo": "video3d",
+      "run": "wf_bbd244d6-491",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T11:20:58.402000+00:00",
+      "fin": "2026-11-29T19:48:35.315000+00:00",
+      "minutos": 507.6,
+      "agentes": 14,
+      "completados": 14,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 598,
+        "output": 294779,
+        "cache_read": 20873584,
+        "cache_create": 1370529,
+        "total": 22539490
+      },
+      "herramientas": 320,
+      "pico_alto": 2,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 7,
+          "tokens": 13923898,
+          "salida": 121803,
+          "minutos": 32.9
+        },
+        "historia-verificador": {
+          "agentes": 1,
+          "tokens": 1107538,
+          "salida": 13314,
+          "minutos": 2.5
+        },
+        "maqueta-constructor": {
+          "agentes": 3,
+          "tokens": 5846346,
+          "salida": 127671,
+          "minutos": 27.0
+        },
+        "video-critico": {
+          "agentes": 3,
+          "tokens": 1661708,
+          "salida": 31991,
+          "minutos": 5.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 13,
+          "tokens": 21431952,
+          "salida": 281465
+        },
+        "claude-sonnet-5-5": {
+          "agentes": 1,
+          "tokens": 1107538,
+          "salida": 13314
+        }
+      },
+      "entrega": "videos3d/2026-11-29-geotermica-zunil",
+      "minutos_pieza": 596.9,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-debajo-de-la-calle",
+      "flujo": "video3d",
+      "run": "wf_10445104-f21",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T11:40:45.797000+00:00",
+      "fin": "2026-11-29T12:13:41.566000+00:00",
+      "minutos": 32.9,
+      "agentes": 7,
+      "completados": 7,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 348,
+        "output": 125686,
+        "cache_read": 11205091,
+        "cache_create": 589765,
+        "total": 11920890
+      },
+      "herramientas": 168,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 6525700,
+          "salida": 43026,
+          "minutos": 20.1
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 914757,
+          "salida": 15714,
+          "minutos": 3.2
+        },
+        "maqueta-constructor": {
+          "agentes": 2,
+          "tokens": 4480433,
+          "salida": 66946,
+          "minutos": 13.0
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 7,
+          "tokens": 11920890,
+          "salida": 125686
+        }
+      },
+      "entrega": "videos3d/2026-11-29-debajo-de-la-calle",
+      "minutos_pieza": 570.1,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-stan-panabaj",
+      "flujo": "video3d",
+      "run": "wf_829e72ac-27b",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T19:22:00.461000+00:00",
+      "fin": "2026-11-29T19:51:43.491000+00:00",
+      "minutos": 29.7,
+      "agentes": 10,
+      "completados": 10,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 348,
+        "output": 83693,
+        "cache_read": 9264806,
+        "cache_create": 670331,
+        "total": 10019178
+      },
+      "herramientas": 171,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 4,
+          "tokens": 6107810,
+          "salida": 34565,
+          "minutos": 24.5
+        },
+        "maqueta-constructor": {
+          "agentes": 4,
+          "tokens": 3344240,
+          "salida": 39971,
+          "minutos": 7.6
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 567128,
+          "salida": 9157,
+          "minutos": 1.4
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 10,
+          "tokens": 10019178,
+          "salida": 83693
+        }
+      },
+      "entrega": "videos3d/2026-11-29-stan-panabaj",
+      "minutos_pieza": 599.9,
+      "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-mitch-1998",
+      "flujo": "video3d",
+      "run": "wf_ac59da6b-9a3",
+      "workflow": "video3d",
+      "fecha": "2026-11-29",
+      "inicio": "2026-11-29T20:53:54.331000+00:00",
+      "fin": "2026-11-29T21:21:53.623000+00:00",
+      "minutos": 28.0,
+      "agentes": 6,
+      "completados": 6,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 238,
+        "output": 66682,
+        "cache_read": 5906906,
+        "cache_create": 395741,
+        "total": 6369567
+      },
+      "herramientas": 117,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 4669233,
+          "salida": 44793,
+          "minutos": 23.5
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 811288,
+          "salida": 14049,
+          "minutos": 2.5
+        },
+        "maqueta-constructor": {
+          "agentes": 1,
+          "tokens": 889046,
+          "salida": 7840,
+          "minutos": 1.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 6,
+          "tokens": 6369567,
+          "salida": 66682
+        }
+      },
+      "entrega": "videos3d/2026-11-29-mitch-1998",
+      "minutos_pieza": 1015.3,
+      "registrado": "2026-11-29"
     }
   ]
 }

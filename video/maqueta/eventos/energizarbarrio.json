@@ -1,0 +1,74 @@
+{
+ "tipo": "energizarbarrio",
+ "clase": "evento",
+ "cuando": "la luz llega a un barrio por tramos: subestación, media en los postes, transformador del poste, acometida, la casa y la cuadra",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "redbarrio"
+   ],
+   "requerido": true,
+   "descripcion": "la redbarrio por la que corre la luz (usa los lugares que publica: subestacion, transformador-at, linea-media, poste-N, poste-transformador, linea-baja, acometida, casa, casa-N). Cámara: mira = «<pieza>.subestacion» para subestacion; la pieza entera para media y todo; «<pieza>.poste-transformador» para poste y baja; «<pieza>.casa», dist_m corta, para casa; «<pieza>.acera» o la pieza para cuadra"
+  },
+  "tramo": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "subestacion",
+    "media",
+    "poste",
+    "baja",
+    "casa",
+    "cuadra",
+    "todo"
+   ],
+   "descripcion": "qué tramo se ve en `dur`: subestacion (el transformador alta/media zumba y se enciende), media (un pulso corre por la línea de los postes y la deja viva), poste (destello y onda en el transformador del poste), baja (el pulso baja por el conductor y la acometida hasta el contador), casa (la ventana protagonista se enciende; la pieza mueve a la gente de adentro), cuadra (las demás ventanas, una tras otra) o todo (los seis seguidos). Lo cumplido se queda; varios eventos de la misma pieza se encadenan"
+  },
+  "orden": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "cerca-lejos",
+    "azar"
+   ],
+   "defecto": "cerca-lejos",
+   "descripcion": "en qué orden se encienden las ventanas de la cuadra: de la más cercana al poste a la más lejana, o en un orden fijo de azar (no es una hora real)"
+  },
+  "previas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "si al empezar un tramo los anteriores ya se ven cumplidos (la línea viva, el transformador encendido) aunque no tengan evento propio"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "redbarrio"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "el transformador de la subestación late con chispas cortas y una onda; un frente de luz con pulsos corre por la línea de media sobre los postes y la deja encendida con bandas que corren; el transformador del poste destella con un aro que se abre; el pulso baja por el conductor de baja y la acometida hasta el contador; la ventana protagonista se enciende cálida y después las de la cuadra una tras otra; lo cumplido sigue vivo",
+ "contiene": [
+  "el halo y las chispas del transformador alta/media",
+  "la línea de media viva (tubo de luz con su frente y bandas que corren)",
+  "el destello y la onda del transformador del poste",
+  "el conductor de baja y la acometida vivos hasta el contador",
+  "el brillo cálido de la ventana protagonista",
+  "las ventanas de la cuadra que se encienden en orden"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "energizarbarrio",
+  "pieza": "barrio",
+  "tramo": "todo",
+  "orden": "cerca-lejos"
+ }
+}

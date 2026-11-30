@@ -1,0 +1,2193 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 100.9333,
+  "protagonista": "embalse",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CHIXOY · ALTA VERAPAZ",
+        "texto": "Un lago que se vuelve electricidad",
+        "hasta": 4.0333
+      },
+      {
+        "t": 32.9333,
+        "kicker": "ESQUEMA · LA CENTRAL",
+        "texto": "Del túnel a la casa de máquinas",
+        "hasta": 40.1667
+      },
+      {
+        "t": 67.2,
+        "kicker": "ESQUEMA · LA DISTRIBUCIÓN",
+        "texto": "De la subestación a tu casa",
+        "hasta": 71.4667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "2012",
+        "rotulo": "Corte IDH: el Estado, responsable",
+        "t": 13.5,
+        "hasta": 18.0
+      },
+      {
+        "valor": "2014",
+        "rotulo": "Política de reparación",
+        "t": 20.1,
+        "hasta": 25.9667
+      },
+      {
+        "valor": "26",
+        "rotulo": "km de túnel",
+        "t": 29.8667,
+        "hasta": 32.9333
+      },
+      {
+        "valor": "5",
+        "rotulo": "unidades generadoras",
+        "t": 41.3,
+        "hasta": 42.8
+      },
+      {
+        "valor": "300",
+        "rotulo": "megavatios de diseño",
+        "t": 43.8667,
+        "hasta": 49.8667
+      },
+      {
+        "valor": "230",
+        "rotulo": "kilovoltios",
+        "fuente": "CNEE",
+        "t": 52.5667,
+        "hasta": 54.9667
+      },
+      {
+        "valor": "4.1 millones",
+        "rotulo": "usuarios del servicio · 2023",
+        "t": 82.0333,
+        "hasta": 84.6333
+      },
+      {
+        "valor": "90.55",
+        "rotulo": "% cobertura · país · 2023",
+        "t": 85.6333,
+        "hasta": 89.2667
+      },
+      {
+        "valor": "52.25",
+        "rotulo": "% cobertura · Alta Verapaz · 2023",
+        "fuente": "CNEE",
+        "t": 90.6333,
+        "hasta": 94.2333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Este",
+        "start": 0.0,
+        "end": 0.232
+      },
+      {
+        "text": "lago",
+        "start": 0.275,
+        "end": 0.485
+      },
+      {
+        "text": "de",
+        "start": 0.538,
+        "end": 0.602
+      },
+      {
+        "text": "Alta",
+        "start": 0.665,
+        "end": 0.876
+      },
+      {
+        "text": "Verapaz",
+        "start": 0.907,
+        "end": 1.351
+      },
+      {
+        "text": "mueve",
+        "start": 1.425,
+        "end": 1.699
+      },
+      {
+        "text": "la",
+        "start": 1.731,
+        "end": 1.795
+      },
+      {
+        "text": "mayor",
+        "start": 1.847,
+        "end": 2.132
+      },
+      {
+        "text": "hidroeléctrica",
+        "start": 2.164,
+        "end": 2.892
+      },
+      {
+        "text": "de",
+        "start": 2.945,
+        "end": 3.008
+      },
+      {
+        "text": "Guatemala.",
+        "start": 3.05,
+        "end": 3.821
+      },
+      {
+        "text": "Es",
+        "start": 4.233,
+        "end": 4.444
+      },
+      {
+        "text": "Pueblo",
+        "start": 4.523,
+        "end": 4.826
+      },
+      {
+        "text": "Viejo,",
+        "start": 4.868,
+        "end": 5.406
+      },
+      {
+        "text": "el",
+        "start": 5.543,
+        "end": 5.67
+      },
+      {
+        "text": "embalse",
+        "start": 5.722,
+        "end": 6.113
+      },
+      {
+        "text": "de",
+        "start": 6.166,
+        "end": 6.23
+      },
+      {
+        "text": "Chixoy,",
+        "start": 6.271,
+        "end": 6.958
+      },
+      {
+        "text": "y",
+        "start": 7.148,
+        "end": 7.221
+      },
+      {
+        "text": "su",
+        "start": 7.295,
+        "end": 7.411
+      },
+      {
+        "text": "agua",
+        "start": 7.475,
+        "end": 7.707
+      },
+      {
+        "text": "termina",
+        "start": 7.76,
+        "end": 8.098
+      },
+      {
+        "text": "convertida",
+        "start": 8.14,
+        "end": 8.794
+      },
+      {
+        "text": "en",
+        "start": 8.847,
+        "end": 8.9
+      },
+      {
+        "text": "luz.",
+        "start": 8.963,
+        "end": 9.449
+      },
+      {
+        "text": "¿Pero",
+        "start": 9.797,
+        "end": 10.092
+      },
+      {
+        "text": "en",
+        "start": 10.134,
+        "end": 10.177
+      },
+      {
+        "text": "la",
+        "start": 10.23,
+        "end": 10.293
+      },
+      {
+        "text": "luz",
+        "start": 10.335,
+        "end": 10.525
+      },
+      {
+        "text": "de",
+        "start": 10.567,
+        "end": 10.641
+      },
+      {
+        "text": "quién?",
+        "start": 10.694,
+        "end": 11.211
+      },
+      {
+        "text": "Su",
+        "start": 11.969,
+        "end": 12.106
+      },
+      {
+        "text": "historia",
+        "start": 12.149,
+        "end": 12.719
+      },
+      {
+        "text": "duele:",
+        "start": 12.782,
+        "end": 13.342
+      },
+      {
+        "text": "en",
+        "start": 13.532,
+        "end": 13.669
+      },
+      {
+        "text": "2012,",
+        "start": 13.743,
+        "end": 14.808
+      },
+      {
+        "text": "la",
+        "start": 14.967,
+        "end": 15.062
+      },
+      {
+        "text": "Corte",
+        "start": 15.115,
+        "end": 15.379
+      },
+      {
+        "text": "Interamericana",
+        "start": 15.4,
+        "end": 16.149
+      },
+      {
+        "text": "declaró",
+        "start": 16.192,
+        "end": 16.529
+      },
+      {
+        "text": "responsable",
+        "start": 16.593,
+        "end": 17.289
+      },
+      {
+        "text": "al",
+        "start": 17.332,
+        "end": 17.395
+      },
+      {
+        "text": "Estado",
+        "start": 17.447,
+        "end": 17.87
+      },
+      {
+        "text": "por",
+        "start": 17.923,
+        "end": 18.028
+      },
+      {
+        "text": "las",
+        "start": 18.06,
+        "end": 18.155
+      },
+      {
+        "text": "masacres",
+        "start": 18.207,
+        "end": 18.693
+      },
+      {
+        "text": "de",
+        "start": 18.725,
+        "end": 18.788
+      },
+      {
+        "text": "Río",
+        "start": 18.852,
+        "end": 19.052
+      },
+      {
+        "text": "Negro,",
+        "start": 19.105,
+        "end": 19.537
+      },
+      {
+        "text": "y",
+        "start": 19.791,
+        "end": 19.907
+      },
+      {
+        "text": "desde",
+        "start": 20.013,
+        "end": 20.286
+      },
+      {
+        "text": "2014",
+        "start": 20.35,
+        "end": 21.543
+      },
+      {
+        "text": "una",
+        "start": 21.765,
+        "end": 21.934
+      },
+      {
+        "text": "política",
+        "start": 21.975,
+        "end": 22.376
+      },
+      {
+        "text": "busca",
+        "start": 22.419,
+        "end": 22.662
+      },
+      {
+        "text": "reparar",
+        "start": 22.715,
+        "end": 23.063
+      },
+      {
+        "text": "a",
+        "start": 23.095,
+        "end": 23.115
+      },
+      {
+        "text": "las",
+        "start": 23.147,
+        "end": 23.242
+      },
+      {
+        "text": "comunidades",
+        "start": 23.285,
+        "end": 23.855
+      },
+      {
+        "text": "afectadas",
+        "start": 23.907,
+        "end": 24.477
+      },
+      {
+        "text": "por",
+        "start": 24.53,
+        "end": 24.645
+      },
+      {
+        "text": "Chixoy.",
+        "start": 24.698,
+        "end": 25.522
+      },
+      {
+        "text": "El",
+        "start": 25.967,
+        "end": 26.104
+      },
+      {
+        "text": "agua",
+        "start": 26.168,
+        "end": 26.441
+      },
+      {
+        "text": "sale",
+        "start": 26.494,
+        "end": 26.727
+      },
+      {
+        "text": "del",
+        "start": 26.769,
+        "end": 26.874
+      },
+      {
+        "text": "embalse",
+        "start": 26.917,
+        "end": 27.36
+      },
+      {
+        "text": "y",
+        "start": 27.402,
+        "end": 27.423
+      },
+      {
+        "text": "recorre,",
+        "start": 27.529,
+        "end": 28.046
+      },
+      {
+        "text": "por",
+        "start": 28.078,
+        "end": 28.226
+      },
+      {
+        "text": "dentro",
+        "start": 28.289,
+        "end": 28.584
+      },
+      {
+        "text": "de",
+        "start": 28.616,
+        "end": 28.669
+      },
+      {
+        "text": "la",
+        "start": 28.7,
+        "end": 28.764
+      },
+      {
+        "text": "montaña,",
+        "start": 28.806,
+        "end": 29.408
+      },
+      {
+        "text": "un",
+        "start": 29.545,
+        "end": 29.66
+      },
+      {
+        "text": "túnel",
+        "start": 29.714,
+        "end": 29.967
+      },
+      {
+        "text": "de",
+        "start": 30.019,
+        "end": 30.083
+      },
+      {
+        "text": "26",
+        "start": 30.125,
+        "end": 30.779
+      },
+      {
+        "text": "kilómetros",
+        "start": 30.832,
+        "end": 31.402
+      },
+      {
+        "text": "hasta",
+        "start": 31.455,
+        "end": 31.635
+      },
+      {
+        "text": "Quixal.",
+        "start": 31.698,
+        "end": 32.469
+      },
+      {
+        "text": "Entra",
+        "start": 32.933,
+        "end": 33.24
+      },
+      {
+        "text": "por",
+        "start": 33.271,
+        "end": 33.398
+      },
+      {
+        "text": "una",
+        "start": 33.451,
+        "end": 33.588
+      },
+      {
+        "text": "bocatoma,",
+        "start": 33.63,
+        "end": 34.401
+      },
+      {
+        "text": "pasa",
+        "start": 34.801,
+        "end": 35.15
+      },
+      {
+        "text": "por",
+        "start": 35.213,
+        "end": 35.34
+      },
+      {
+        "text": "una",
+        "start": 35.392,
+        "end": 35.509
+      },
+      {
+        "text": "chimenea",
+        "start": 35.551,
+        "end": 36.026
+      },
+      {
+        "text": "de",
+        "start": 36.079,
+        "end": 36.152
+      },
+      {
+        "text": "equilibrio",
+        "start": 36.194,
+        "end": 36.817
+      },
+      {
+        "text": "que",
+        "start": 36.871,
+        "end": 36.933
+      },
+      {
+        "text": "libera",
+        "start": 36.976,
+        "end": 37.261
+      },
+      {
+        "text": "la",
+        "start": 37.292,
+        "end": 37.356
+      },
+      {
+        "text": "presión",
+        "start": 37.398,
+        "end": 37.947
+      },
+      {
+        "text": "y",
+        "start": 38.137,
+        "end": 38.242
+      },
+      {
+        "text": "cae",
+        "start": 38.327,
+        "end": 38.601
+      },
+      {
+        "text": "a",
+        "start": 38.622,
+        "end": 38.643
+      },
+      {
+        "text": "la",
+        "start": 38.685,
+        "end": 38.77
+      },
+      {
+        "text": "casa",
+        "start": 38.833,
+        "end": 39.129
+      },
+      {
+        "text": "de",
+        "start": 39.171,
+        "end": 39.234
+      },
+      {
+        "text": "máquinas.",
+        "start": 39.277,
+        "end": 39.889
+      },
+      {
+        "text": "Ahí",
+        "start": 40.441,
+        "end": 40.789
+      },
+      {
+        "text": "hace",
+        "start": 40.895,
+        "end": 41.149
+      },
+      {
+        "text": "girar",
+        "start": 41.19,
+        "end": 41.475
+      },
+      {
+        "text": "5",
+        "start": 41.549,
+        "end": 41.929
+      },
+      {
+        "text": "turbinas.",
+        "start": 41.971,
+        "end": 42.689
+      },
+      {
+        "text": "Entre",
+        "start": 43.153,
+        "end": 43.459
+      },
+      {
+        "text": "todas",
+        "start": 43.502,
+        "end": 43.798
+      },
+      {
+        "text": "suman",
+        "start": 43.829,
+        "end": 44.093
+      },
+      {
+        "text": "300",
+        "start": 44.125,
+        "end": 44.737
+      },
+      {
+        "text": "megavatios",
+        "start": 44.789,
+        "end": 45.349
+      },
+      {
+        "text": "de",
+        "start": 45.38,
+        "end": 45.433
+      },
+      {
+        "text": "diseño,",
+        "start": 45.476,
+        "end": 46.14
+      },
+      {
+        "text": "y",
+        "start": 46.299,
+        "end": 46.372
+      },
+      {
+        "text": "cada",
+        "start": 46.447,
+        "end": 46.647
+      },
+      {
+        "text": "generador",
+        "start": 46.689,
+        "end": 47.207
+      },
+      {
+        "text": "convierte",
+        "start": 47.28,
+        "end": 47.755
+      },
+      {
+        "text": "ese",
+        "start": 47.798,
+        "end": 47.956
+      },
+      {
+        "text": "giro",
+        "start": 48.019,
+        "end": 48.272
+      },
+      {
+        "text": "en",
+        "start": 48.294,
+        "end": 48.347
+      },
+      {
+        "text": "electricidad.",
+        "start": 48.389,
+        "end": 49.402
+      },
+      {
+        "text": "Desde",
+        "start": 49.867,
+        "end": 50.215
+      },
+      {
+        "text": "la",
+        "start": 50.247,
+        "end": 50.299
+      },
+      {
+        "text": "subestación",
+        "start": 50.341,
+        "end": 51.039
+      },
+      {
+        "text": "Chixoy",
+        "start": 51.123,
+        "end": 51.577
+      },
+      {
+        "text": "Dos,",
+        "start": 51.65,
+        "end": 52.083
+      },
+      {
+        "text": "una",
+        "start": 52.199,
+        "end": 52.389
+      },
+      {
+        "text": "línea",
+        "start": 52.421,
+        "end": 52.685
+      },
+      {
+        "text": "de",
+        "start": 52.727,
+        "end": 52.79
+      },
+      {
+        "text": "230",
+        "start": 52.832,
+        "end": 53.804
+      },
+      {
+        "text": "kilovoltios",
+        "start": 53.846,
+        "end": 54.479
+      },
+      {
+        "text": "va",
+        "start": 54.585,
+        "end": 54.753
+      },
+      {
+        "text": "a",
+        "start": 54.796,
+        "end": 54.817
+      },
+      {
+        "text": "San",
+        "start": 54.869,
+        "end": 55.007
+      },
+      {
+        "text": "Agustín,",
+        "start": 55.049,
+        "end": 55.671
+      },
+      {
+        "text": "en",
+        "start": 55.809,
+        "end": 55.957
+      },
+      {
+        "text": "El",
+        "start": 56.009,
+        "end": 56.062
+      },
+      {
+        "text": "Progreso,",
+        "start": 56.126,
+        "end": 56.811
+      },
+      {
+        "text": "y",
+        "start": 56.949,
+        "end": 57.012
+      },
+      {
+        "text": "otra",
+        "start": 57.065,
+        "end": 57.276
+      },
+      {
+        "text": "sigue",
+        "start": 57.329,
+        "end": 57.624
+      },
+      {
+        "text": "a",
+        "start": 57.677,
+        "end": 57.699
+      },
+      {
+        "text": "Guatemala",
+        "start": 57.74,
+        "end": 58.279
+      },
+      {
+        "text": "Norte.",
+        "start": 58.342,
+        "end": 58.88
+      },
+      {
+        "text": "En",
+        "start": 59.332,
+        "end": 59.447
+      },
+      {
+        "text": "la",
+        "start": 59.49,
+        "end": 59.554
+      },
+      {
+        "text": "red,",
+        "start": 59.627,
+        "end": 59.996
+      },
+      {
+        "text": "esa",
+        "start": 60.102,
+        "end": 60.313
+      },
+      {
+        "text": "energía",
+        "start": 60.345,
+        "end": 60.777
+      },
+      {
+        "text": "se",
+        "start": 60.83,
+        "end": 60.925
+      },
+      {
+        "text": "junta",
+        "start": 60.999,
+        "end": 61.368
+      },
+      {
+        "text": "con",
+        "start": 61.432,
+        "end": 61.548
+      },
+      {
+        "text": "la",
+        "start": 61.59,
+        "end": 61.643
+      },
+      {
+        "text": "de",
+        "start": 61.685,
+        "end": 61.748
+      },
+      {
+        "text": "otras",
+        "start": 61.812,
+        "end": 62.107
+      },
+      {
+        "text": "plantas:",
+        "start": 62.16,
+        "end": 62.773
+      },
+      {
+        "text": "cada",
+        "start": 63.068,
+        "end": 63.343
+      },
+      {
+        "text": "hora,",
+        "start": 63.385,
+        "end": 63.616
+      },
+      {
+        "text": "el",
+        "start": 63.638,
+        "end": 63.712
+      },
+      {
+        "text": "operador",
+        "start": 63.775,
+        "end": 64.271
+      },
+      {
+        "text": "llama",
+        "start": 64.292,
+        "end": 64.651
+      },
+      {
+        "text": "a",
+        "start": 64.683,
+        "end": 64.704
+      },
+      {
+        "text": "generar",
+        "start": 64.746,
+        "end": 65.168
+      },
+      {
+        "text": "según",
+        "start": 65.274,
+        "end": 65.622
+      },
+      {
+        "text": "el",
+        "start": 65.675,
+        "end": 65.738
+      },
+      {
+        "text": "costo.",
+        "start": 65.802,
+        "end": 66.741
+      },
+      {
+        "text": "Un",
+        "start": 67.2,
+        "end": 67.337
+      },
+      {
+        "text": "transformador",
+        "start": 67.369,
+        "end": 68.118
+      },
+      {
+        "text": "baja",
+        "start": 68.203,
+        "end": 68.456
+      },
+      {
+        "text": "la",
+        "start": 68.498,
+        "end": 68.562
+      },
+      {
+        "text": "tensión",
+        "start": 68.604,
+        "end": 69.132
+      },
+      {
+        "text": "y",
+        "start": 69.185,
+        "end": 69.205
+      },
+      {
+        "text": "la",
+        "start": 69.247,
+        "end": 69.3
+      },
+      {
+        "text": "entrega",
+        "start": 69.332,
+        "end": 69.775
+      },
+      {
+        "text": "a",
+        "start": 69.817,
+        "end": 69.838
+      },
+      {
+        "text": "la",
+        "start": 69.892,
+        "end": 69.965
+      },
+      {
+        "text": "red",
+        "start": 70.071,
+        "end": 70.261
+      },
+      {
+        "text": "de",
+        "start": 70.282,
+        "end": 70.335
+      },
+      {
+        "text": "distribución.",
+        "start": 70.377,
+        "end": 71.253
+      },
+      {
+        "text": "Por",
+        "start": 71.668,
+        "end": 71.816
+      },
+      {
+        "text": "los",
+        "start": 71.837,
+        "end": 71.942
+      },
+      {
+        "text": "postes",
+        "start": 71.995,
+        "end": 72.354
+      },
+      {
+        "text": "viaja",
+        "start": 72.396,
+        "end": 72.681
+      },
+      {
+        "text": "en",
+        "start": 72.713,
+        "end": 72.755
+      },
+      {
+        "text": "media",
+        "start": 72.808,
+        "end": 73.04
+      },
+      {
+        "text": "tensión,",
+        "start": 73.082,
+        "end": 73.758
+      },
+      {
+        "text": "otro",
+        "start": 73.948,
+        "end": 74.211
+      },
+      {
+        "text": "transformador",
+        "start": 74.243,
+        "end": 74.982
+      },
+      {
+        "text": "la",
+        "start": 75.046,
+        "end": 75.119
+      },
+      {
+        "text": "vuelve",
+        "start": 75.161,
+        "end": 75.404
+      },
+      {
+        "text": "a",
+        "start": 75.426,
+        "end": 75.447
+      },
+      {
+        "text": "bajar",
+        "start": 75.479,
+        "end": 75.837
+      },
+      {
+        "text": "y",
+        "start": 76.059,
+        "end": 76.122
+      },
+      {
+        "text": "un",
+        "start": 76.196,
+        "end": 76.259
+      },
+      {
+        "text": "cable",
+        "start": 76.301,
+        "end": 76.523
+      },
+      {
+        "text": "de",
+        "start": 76.565,
+        "end": 76.618
+      },
+      {
+        "text": "baja",
+        "start": 76.66,
+        "end": 76.871
+      },
+      {
+        "text": "tensión",
+        "start": 76.914,
+        "end": 77.42
+      },
+      {
+        "text": "entra",
+        "start": 77.473,
+        "end": 77.737
+      },
+      {
+        "text": "a",
+        "start": 77.769,
+        "end": 77.789
+      },
+      {
+        "text": "tu",
+        "start": 77.832,
+        "end": 77.917
+      },
+      {
+        "text": "casa.",
+        "start": 77.969,
+        "end": 78.476
+      },
+      {
+        "text": "En",
+        "start": 79.041,
+        "end": 79.168
+      },
+      {
+        "text": "2023,",
+        "start": 79.209,
+        "end": 80.36
+      },
+      {
+        "text": "así",
+        "start": 80.519,
+        "end": 80.814
+      },
+      {
+        "text": "llegaba",
+        "start": 80.846,
+        "end": 81.236
+      },
+      {
+        "text": "la",
+        "start": 81.279,
+        "end": 81.331
+      },
+      {
+        "text": "electricidad",
+        "start": 81.363,
+        "end": 82.091
+      },
+      {
+        "text": "a",
+        "start": 82.165,
+        "end": 82.229
+      },
+      {
+        "text": "4.1 millones de",
+        "start": 82.291,
+        "end": 83.579
+      },
+      {
+        "text": "usuarios,",
+        "start": 83.643,
+        "end": 84.244
+      },
+      {
+        "text": "y",
+        "start": 84.402,
+        "end": 84.455
+      },
+      {
+        "text": "la",
+        "start": 84.519,
+        "end": 84.571
+      },
+      {
+        "text": "cobertura",
+        "start": 84.603,
+        "end": 84.972
+      },
+      {
+        "text": "del",
+        "start": 85.004,
+        "end": 85.109
+      },
+      {
+        "text": "país",
+        "start": 85.162,
+        "end": 85.489
+      },
+      {
+        "text": "era",
+        "start": 85.553,
+        "end": 85.679
+      },
+      {
+        "text": "de",
+        "start": 85.732,
+        "end": 85.807
+      },
+      {
+        "text": "90.55 %.",
+        "start": 85.88,
+        "end": 88.804
+      },
+      {
+        "text": "Pero",
+        "start": 89.267,
+        "end": 89.541
+      },
+      {
+        "text": "en",
+        "start": 89.626,
+        "end": 89.731
+      },
+      {
+        "text": "Alta",
+        "start": 89.794,
+        "end": 89.974
+      },
+      {
+        "text": "Verapaz",
+        "start": 90.006,
+        "end": 90.47
+      },
+      {
+        "text": "era",
+        "start": 90.544,
+        "end": 90.734
+      },
+      {
+        "text": "de",
+        "start": 90.776,
+        "end": 90.849
+      },
+      {
+        "text": "52.25 %,",
+        "start": 90.881,
+        "end": 93.501
+      },
+      {
+        "text": "la",
+        "start": 93.691,
+        "end": 93.776
+      },
+      {
+        "text": "más",
+        "start": 93.818,
+        "end": 93.965
+      },
+      {
+        "text": "baja",
+        "start": 94.029,
+        "end": 94.282
+      },
+      {
+        "text": "del",
+        "start": 94.324,
+        "end": 94.44
+      },
+      {
+        "text": "país,",
+        "start": 94.493,
+        "end": 94.958
+      },
+      {
+        "text": "y",
+        "start": 95.21,
+        "end": 95.264
+      },
+      {
+        "text": "ahí",
+        "start": 95.306,
+        "end": 95.432
+      },
+      {
+        "text": "está",
+        "start": 95.475,
+        "end": 95.654
+      },
+      {
+        "text": "el",
+        "start": 95.697,
+        "end": 95.749
+      },
+      {
+        "text": "lago",
+        "start": 95.833,
+        "end": 96.098
+      },
+      {
+        "text": "que",
+        "start": 96.139,
+        "end": 96.213
+      },
+      {
+        "text": "mueve",
+        "start": 96.256,
+        "end": 96.478
+      },
+      {
+        "text": "su",
+        "start": 96.519,
+        "end": 96.625
+      },
+      {
+        "text": "mayor",
+        "start": 96.678,
+        "end": 97.026
+      },
+      {
+        "text": "hidroeléctrica.",
+        "start": 97.048,
+        "end": 98.124
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        32.9333,
+        67.2
+      ]
+    },
+    "seguir": {
+      "t": 50.4667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares, ríos y lagos: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 95.2,
+      "frase": "El agua sale de Alta Verapaz. La luz le llegaba menos que a nadie.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "cuenca": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "noche",
+      "lugares": {
+        "pueblo-viejo": {
+          "lon": -90.491,
+          "lat": 15.2815,
+          "nombre": "Presa Pueblo Viejo",
+          "precision": "aproximada: solo ubica la maqueta"
+        },
+        "quixal": {
+          "lon": -90.6099,
+          "lat": 15.4937,
+          "nombre": "Quixal",
+          "hecho": "planta-h01",
+          "precision": "aproximada: solo ubica la maqueta"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "chixoy",
+            "negro"
+          ]
+        },
+        {
+          "id": "embalse",
+          "tipo": "lagos",
+          "nombres": [
+            "embalse-chixoy"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        }
+      ],
+      "protagonista": "embalse"
+    },
+    "planta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "central",
+          "tipo": "hidroelectrica",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "unidades": 5,
+          "corte": true,
+          "subestacion": false,
+          "personas": 0,
+          "vehiculos": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "central",
+      "escena": {
+        "que_pasa": "El agua del embalse entra por la bocatoma, recorre el túnel de aducción hasta la chimenea de equilibrio, que libera la presión, y llega a la casa de máquinas, donde se reparte a los generadores.",
+        "quien": "nadie",
+        "con_que": "presa de enrocamiento, bocatoma, túnel de aducción, chimenea de equilibrio, tubería que baja, casa de máquinas con cinco unidades",
+        "se_mueve": "el agua que entra y avanza por el túnel, el nivel que oscila en la chimenea, el agua que baja por la tubería, las cinco unidades que giran una a una y los generadores que se encienden",
+        "sostiene": [
+          {
+            "que": "bocatoma, túnel de aducción, chimenea de equilibrio, casa de máquinas y generadores, en ese orden",
+            "hecho": "visual-planta-h01"
+          },
+          {
+            "que": "tubería de bajada y cinco rodetes que mueven cinco generadores (dibujo genérico)",
+            "hecho": "visual-planta-h02"
+          },
+          {
+            "que": "la presa como terraplén, sin altura ni material",
+            "generico": true
+          },
+          {
+            "que": "el lago grande tras la presa",
+            "hecho": "visual-planta-h04"
+          },
+          {
+            "que": "bocatoma con acceso por tierra (forma genérica)",
+            "hecho": "visual-planta-h07"
+          },
+          {
+            "que": "la sierra, la vegetación y la forma de la chimenea",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un corte del mecanismo, no el plano de Chixoy: proporciones y formas genéricas; el aviso dice «Esquema»."
+      }
+    },
+    "red": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "estilo": "noche",
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos",
+          "encendidas": false
+        },
+        {
+          "id": "l230",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -90.47775,
+              15.36584
+            ],
+            [
+              -89.9699,
+              14.94476
+            ],
+            [
+              -90.51328,
+              14.64161
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 2.6
+        }
+      ],
+      "protagonista": "l230"
+    },
+    "barrio": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "estilo": "noche",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "reparto",
+          "tipo": "redbarrio",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 14,
+          "postes": 8,
+          "personas": 6,
+          "encendidas": 0,
+          "encendidas_final": 0.8,
+          "viaje_desde": 69.8,
+          "viaje_s": 8.0,
+          "semilla": 1,
+          "porche": true,
+          "familia_tamano": 1.35,
+          "despejar": true
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.5,
+          "radio_m": 300,
+          "semilla": 2
+        },
+        {
+          "id": "moto-barrio",
+          "tipo": "actor",
+          "objeto": "moto",
+          "camino": "reparto.calle",
+          "claves": [
+            {
+              "t": 69.8,
+              "s": "10%"
+            },
+            {
+              "t": 74.0,
+              "s": "70%"
+            }
+          ],
+          "tamano": 1.2
+        },
+        {
+          "id": "vecino-acera",
+          "tipo": "actor",
+          "objeto": "persona",
+          "camino": "reparto.acera",
+          "pose": "caminar",
+          "claves": [
+            {
+              "t": 69.8,
+              "s": "35%"
+            },
+            {
+              "t": 77.5,
+              "s": "55%"
+            }
+          ],
+          "tamano": 1.3,
+          "variante": 2
+        }
+      ],
+      "protagonista": "reparto",
+      "escena": {
+        "que_pasa": "La energía llega a una subestación, un transformador la baja de alta a media tensión, viaja por la línea de media en los postes, un transformador de poste la baja a baja tensión y la acometida la entrega a la casa por su medidor: las ventanas se encienden.",
+        "quien": "vecinos en la calle y en sus casas (muñecos sin rostro)",
+        "con_que": "subestación con transformador alta/media, postes con la línea de media, transformador de poste, cable de baja, acometida aérea con gancho y caja del medidor",
+        "se_mueve": "pulsos de luz por la cadena, los transformadores y el medidor que brillan al pasar, ventanas que se encienden de cerca a lejos y la gente en la acera",
+        "sostiene": [
+          {
+            "que": "la cadena subestación → media en postes → transformador de poste → baja → usuario, en ese orden y sin tensiones",
+            "hecho": "visual-barrio-h01"
+          },
+          {
+            "que": "acometida aérea desde el poste con gancho y caja del medidor de frente a la calle",
+            "hecho": "visual-barrio-h03"
+          },
+          {
+            "que": "el servicio se toma de un poste de distribución",
+            "hecho": "visual-barrio-h04"
+          },
+          {
+            "que": "la subestación que entrega la energía al centro de consumo",
+            "hecho": "red-h17"
+          },
+          {
+            "que": "el aspecto de postes, transformadores, casas y gente",
+            "generico": true
+          }
+        ]
+      },
+      "horizonte": "colinas"
+    }
+  },
+  "tramos": [
+    {
+      "id": "cuenca-1",
+      "mundo": "cuenca",
+      "desde": 0.0,
+      "hasta": 32.9333,
+      "camara": [
+        {
+          "mira": [
+            -90.45,
+            15.45
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 50,
+          "t": 0.0
+        },
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 90,
+          "azimut": -15,
+          "elevacion": 42,
+          "t": 3.8333
+        },
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 70,
+          "azimut": -8,
+          "elevacion": 40,
+          "t": 7.7667
+        },
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 55,
+          "azimut": 0,
+          "elevacion": 38,
+          "t": 11.2
+        },
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 45,
+          "azimut": 20,
+          "elevacion": 30,
+          "t": 13.5333
+        },
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 34,
+          "azimut": 45,
+          "elevacion": 24,
+          "t": 21.7667
+        },
+        {
+          "mira": [
+            -90.55,
+            15.39
+          ],
+          "dist_km": 75,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 25.9667
+        },
+        {
+          "mira": [
+            -90.56,
+            15.4
+          ],
+          "dist_km": 68,
+          "azimut": -10,
+          "elevacion": 50,
+          "t": 32.4667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.2,
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "sfx": "foco"
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 2.4,
+          "t": 7.7667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 3.0,
+          "t": 18.0667
+        },
+        {
+          "tipo": "tunelmapa",
+          "desde": "pueblo-viejo",
+          "hacia": "quixal",
+          "pulso": true,
+          "traza": 0.4,
+          "queda": true,
+          "dur": 4.5,
+          "sfx": "whoosh",
+          "t": 27.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "pueblo-viejo",
+          "texto": "Embalse Pueblo Viejo",
+          "sub": "Chixoy · Alta Verapaz",
+          "t": 0.4,
+          "hasta": 4.0333
+        },
+        {
+          "lugar": "pueblo-viejo",
+          "texto": "Embalse Pueblo Viejo",
+          "sub": "Chixoy",
+          "t": 4.2667,
+          "hasta": 11.6
+        },
+        {
+          "lugar": "quixal",
+          "texto": "Quixal",
+          "sub": "Casa de máquinas",
+          "t": 29.3,
+          "hasta": 32.9333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo-viejo"
+          ],
+          "radio_m": 6000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 9.5333,
+          "hasta": 11.6
+        }
+      ]
+    },
+    {
+      "id": "planta-2",
+      "mundo": "planta",
+      "desde": 32.9333,
+      "hasta": 49.8667,
+      "camara": [
+        {
+          "mira": "central.bocatoma",
+          "dist_m": 520,
+          "azimut": -46,
+          "elevacion": 31,
+          "t": 32.9333
+        },
+        {
+          "mira": "central.bocatoma",
+          "dist_m": 470,
+          "azimut": -44,
+          "elevacion": 31,
+          "t": 34.8
+        },
+        {
+          "mira": "central.chimenea",
+          "dist_m": 430,
+          "azimut": -38,
+          "elevacion": 34,
+          "t": 36.8333
+        },
+        {
+          "mira": "central.chimenea",
+          "dist_m": 410,
+          "azimut": -38,
+          "elevacion": 34,
+          "t": 37.9333
+        },
+        {
+          "mira": "central.tuberia",
+          "dist_m": 280,
+          "azimut": -26,
+          "elevacion": 26,
+          "t": 38.8333
+        },
+        {
+          "mira": "central.casa-maquinas",
+          "dist_m": 150,
+          "azimut": -10,
+          "elevacion": 20,
+          "t": 40.1667
+        },
+        {
+          "mira": "central.casa-maquinas",
+          "dist_m": 125,
+          "azimut": 8,
+          "elevacion": 19,
+          "t": 46.4333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 32.9333,
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "entrar",
+          "dur": 2.6,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "equilibrio",
+          "dur": 2.2,
+          "t": 34.8
+        },
+        {
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "caer",
+          "dur": 1.8,
+          "t": 38.1333
+        },
+        {
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "girar",
+          "unidades": 5,
+          "orden": "uno-a-uno",
+          "dur": 3.6,
+          "t": 40.9
+        },
+        {
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "generar",
+          "unidades": 5,
+          "dur": 3.0,
+          "t": 46.4333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "central.bocatoma",
+          "texto": "Bocatoma",
+          "t": 33.3667,
+          "hasta": 35.9
+        },
+        {
+          "lugar": "central.chimenea",
+          "texto": "Chimenea de equilibrio",
+          "alto": 40,
+          "t": 35.3,
+          "hasta": 39.0
+        },
+        {
+          "lugar": "central.casa-maquinas",
+          "texto": "Casa de máquinas",
+          "t": 38.5667,
+          "hasta": 49.8667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "red-3",
+      "mundo": "red",
+      "desde": 49.8667,
+      "hasta": 67.2,
+      "camara": [
+        {
+          "mira": "san-cristobal-verapaz",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 49.8667
+        },
+        {
+          "mira": [
+            -90.2,
+            15.15
+          ],
+          "dist_km": 200,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 54.6
+        },
+        {
+          "mira": [
+            -90.3,
+            14.6
+          ],
+          "dist_km": 240,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 56.9333
+        },
+        {
+          "mira": [
+            -90.3,
+            14.9
+          ],
+          "dist_km": 300,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 61.8
+        },
+        {
+          "mira": [
+            -90.35,
+            15.05
+          ],
+          "dist_km": 400,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 66.7333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "energizar",
+          "pieza": "l230",
+          "desde": "san-cristobal-verapaz",
+          "hasta": "san-agustin-acasaguastlan",
+          "pulsos": 3,
+          "queda": true,
+          "dur": 3.4,
+          "sfx": "foco",
+          "t": 52.2
+        },
+        {
+          "tipo": "energizar",
+          "pieza": "l230",
+          "desde": "san-agustin-acasaguastlan",
+          "hasta": "guatemala",
+          "pulsos": 3,
+          "queda": true,
+          "dur": 2.8,
+          "t": 56.9333
+        },
+        {
+          "tipo": "encender",
+          "lugares": "todos",
+          "dur": 3.0,
+          "t": 60.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "san-cristobal-verapaz",
+          "texto": "Subestación Chixoy II",
+          "sub": "San Cristóbal Verapaz",
+          "alto": 28,
+          "t": 50.8667,
+          "hasta": 59.1
+        },
+        {
+          "lugar": "san-agustin-acasaguastlan",
+          "texto": "San Agustín",
+          "sub": "El Progreso",
+          "t": 54.6333,
+          "hasta": 59.1
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Guatemala Norte",
+          "sub": "Subestación",
+          "t": 57.5,
+          "hasta": 59.5
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "san-agustin-acasaguastlan",
+            "guatemala"
+          ],
+          "radio_m": 9000,
+          "periodo_s": 1.2,
+          "anillos": 2,
+          "t": 62.8333,
+          "hasta": 67.2
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "barrio-4",
+      "mundo": "barrio",
+      "desde": 67.2,
+      "hasta": 89.2667,
+      "camara": [
+        {
+          "mira": "reparto.transformador-at",
+          "dist_m": 95,
+          "azimut": 0,
+          "elevacion": 30,
+          "t": 67.2
+        },
+        {
+          "mira": "reparto.transformador-at",
+          "dist_m": 100,
+          "azimut": 5,
+          "elevacion": 30,
+          "t": 71.2667
+        },
+        {
+          "mira": "reparto.linea-media",
+          "dist_m": 78,
+          "azimut": 10,
+          "elevacion": 30,
+          "t": 72.7
+        },
+        {
+          "mira": "reparto.poste-transformador",
+          "dist_m": 45,
+          "azimut": 30,
+          "elevacion": 40,
+          "t": 73.9333
+        },
+        {
+          "mira": "reparto.poste-transformador",
+          "dist_m": 44,
+          "azimut": 28,
+          "elevacion": 38,
+          "t": 76.2
+        },
+        {
+          "mira": "reparto.casa",
+          "dist_m": 22,
+          "azimut": 20,
+          "elevacion": 14,
+          "t": 77.4667
+        },
+        {
+          "mira": "reparto.casa",
+          "dist_m": 40,
+          "azimut": 10,
+          "elevacion": 24,
+          "t": 78.7667
+        },
+        {
+          "mira": "reparto.linea-media",
+          "dist_m": 150,
+          "azimut": 25,
+          "elevacion": 38,
+          "t": 88.8
+        }
+      ],
+      "eventos": [
+        {
+          "t": 67.2,
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "subestacion",
+          "dur": 3.0,
+          "sfx": "foco"
+        },
+        {
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "media",
+          "dur": 2.4,
+          "t": 71.6667
+        },
+        {
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "poste",
+          "dur": 1.8,
+          "t": 73.9333
+        },
+        {
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "baja",
+          "dur": 1.6,
+          "t": 76.2
+        },
+        {
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "casa",
+          "dur": 1.8,
+          "t": 77.4667
+        },
+        {
+          "t": 78.7667,
+          "tipo": "energizarbarrio",
+          "pieza": "reparto",
+          "tramo": "cuadra",
+          "orden": "cerca-lejos",
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "reparto.transformador-at",
+          "texto": "Transformador",
+          "sub": "de alta a media tensión",
+          "t": 67.2,
+          "hasta": 71.4667
+        },
+        {
+          "lugar": "reparto.poste-transformador",
+          "texto": "Transformador de poste",
+          "sub": "de media a baja tensión",
+          "alto": 30,
+          "t": 73.7,
+          "hasta": 77.2667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "sigue": "reparto.casa",
+          "texto": "Tu casa",
+          "t": 77.2333,
+          "hasta": 78.7667
+        }
+      ],
+      "transicion": "oscuro",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "cuenca-5",
+      "mundo": "cuenca",
+      "desde": 89.2667,
+      "hasta": 100.9333,
+      "camara": [
+        {
+          "mira": "pueblo-viejo",
+          "dist_km": 60,
+          "azimut": -15,
+          "elevacion": 40,
+          "t": 89.2667
+        },
+        {
+          "mira": [
+            -90.45,
+            15.45
+          ],
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 50,
+          "t": 98.1333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 89.2667,
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 3.0,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "embalse",
+          "dur": 5.233,
+          "t": 95.7
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "pueblo-viejo"
+          ],
+          "radio_m": 8000,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 94.9667,
+          "hasta": 100.9333
+        }
+      ],
+      "transicion": "corte"
+    }
+  ]
+}

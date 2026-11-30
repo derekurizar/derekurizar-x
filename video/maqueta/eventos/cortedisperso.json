@@ -1,0 +1,72 @@
+{
+ "tipo": "cortedisperso",
+ "clase": "evento",
+ "cuando": "corte de carga repartido por todo el país: una fracción dispersa de las luces parpadea y se apaga en N tandas; el resto sigue encendido",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "luces"
+   ],
+   "requerido": true,
+   "descripcion": "la pieza `luces` cuyas luces se cortan (con lugares «todos» se reparte por todo el país)"
+  },
+  "fraccion": {
+   "tipo": "numero",
+   "requerido": true,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "qué parte de las luces de la pieza se apaga al final (ilustra la carga cortada; la cifra que se diga lleva respaldo)"
+  },
+  "etapas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 1,
+   "descripcion": "en cuántas tandas cae, una tras otra dentro de `dur`; cada tanda también va dispersa por todo el territorio"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "desde qué luz arranca el reparto de mayor dispersión (cambia cuáles caen, nunca cuántas)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "si lo apagado queda apagado al terminar (false: vuelve a encenderse justo después de `dur`)"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "necesita": [
+  "luces"
+ ],
+ "adelanto": {
+  "s": 0.2
+ },
+ "animado": "cada tanda parpadea, da un destello (licencia gráfica) y se apaga; las tandas caen una tras otra y lo apagado queda apagado; el reparto sale de la semilla con la mayor dispersión geográfica (todo función de t)",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 6.0,
+  "tipo": "cortedisperso",
+  "pieza": "pueblos",
+  "fraccion": 0.424,
+  "etapas": 6,
+  "semilla": 1
+ }
+}

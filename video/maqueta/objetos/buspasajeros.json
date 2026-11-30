@@ -1,0 +1,47 @@
+{
+ "tipo": "buspasajeros",
+ "clase": "objeto",
+ "cuando": "bus de pasajeros de carretera que se lee de cerca (ventanas, puerta, llantas): el que llega a la frontera o a la terminal, el viaje largo por tierra",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 11.6,
+  "ancho_m": 2.5,
+  "alto_m": 3.4
+ },
+ "ejemplo": {
+  "objeto": "buspasajeros"
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "hilera de ventanas con marco y corredera, y sus parales",
+  "parabrisas partido con limpiadores y letrero de ruta sin texto",
+  "puerta de pasajeros de vidrio en dos hojas, adelante a la derecha, con su escalón",
+  "seis llantas a la vista (doble atrás) con rin, cubo y tuercas, bajo sus guardafangos",
+  "parrilla, faros, direccionales, defensas y espejos de oreja",
+  "bodegas de equipaje, franja de cintura, aire acondicionado y escotillas en el techo",
+  "cola con ventana trasera, rejilla del motor y pilotos"
+ ],
+ "animado": "las llantas giran según la marcha (recorrido / radio; las tuercas lo delatan) y la carrocería se mece apenas sobre la suspensión; quieto (≤ 0.3 m/s), todo en reposo",
+ "gente": false,
+ "distancia_m": [
+  8,
+  200
+ ],
+ "caja_m": [
+  11.6,
+  2.66,
+  3.5
+ ],
+ "poses": [
+  "marcha",
+  "quieto"
+ ],
+ "notas": "Genérico: ninguna empresa, línea, librea ni texto; el letrero de ruta va en blanco (de noche, encendido). La `variante` elige el color de la carrocería; el protagonista va en el acento. No afirma que sea el medio de todos los que viajan."
+}

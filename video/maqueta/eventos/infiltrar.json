@@ -1,0 +1,94 @@
+{
+ "tipo": "infiltrar",
+ "clase": "evento",
+ "cuando": "llueve sobre una acuiferocorte: en el cerro el agua entra hasta el nivel; en la ciudad el asfalto y los techos la escurren a un tragante sin entrar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "acuiferocorte"
+   ],
+   "requerido": true,
+   "descripcion": "la acuiferocorte sobre la que llueve (dale lluvia: 0 a la pieza para que llueva solo con el evento). Cámara: mira = «<pieza>.ciudad» o el centro del bloque, azimut = rumbo, elevación 14–28°, dist_m ≈ 950 × tamano con mira_lev_m ≈ 120 × tamano para ver cerro y ciudad; de cerca al frente del cerro (mira «<pieza>.cerro», dist_m 350–500) o al tragante y el colector (mira «<pieza>.ciudad», dist_m 250–400)"
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto llueve: rayas y salpicaduras, y cuántas gotas bajan por el corte del cerro y corren por las calles (ilustrativo, no una medida de lluvia)"
+  },
+  "donde": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "cerro",
+    "ciudad",
+    "ambos"
+   ],
+   "defecto": "ambos",
+   "descripcion": "dónde llueve: cerro (el agua entra y el frente mojado baja hasta el nivel), ciudad (se moja y escurre al tragante y al colector; el corte bajo el asfalto queda seco) o ambos, para el contraste"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "al escampar, el frente mojado del cerro y el brillo de la ciudad se quedan (el agua que ya iba termina su camino); false: se secan en ≈ 2 s"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de la lluvia y de las gotas (las calles, los edificios y el nivel son los de la pieza)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "acuiferocorte"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "lluvia en rayas sobre el cerro, las azoteas y las calles, con salpicaduras donde cae",
+  "el frente mojado que baja con dedos por las dos caras del corte del cerro, de la superficie al nivel freático, con gotas que descienden",
+  "el brillo mojado del asfalto y de cada azotea, con su textura que corre",
+  "el agua de los techos que llega al borde, baja por la pared y sale a la cuneta",
+  "el agua que corre por las cunetas hacia el frente del bloque",
+  "un tragante con su reja y su marco al pie de cada calle que baja al frente, con su bajada en el corte",
+  "el colector bajo la calle, en el corte, con su boca en el costado del bloque por donde el agua se va"
+ ],
+ "animado": "la lluvia cae y salpica (función de t), entra en 0.6 s y escampa al terminar; en el cerro el frente mojado baja hasta el nivel (sigue al nivel si la pieza lo baja) y las gotas descienden por él; en la ciudad el asfalto y las azoteas se mojan y brillan, el agua corre de los techos a la cuneta, al tragante, baja y se va por el colector; al escampar el agua que ya iba termina su camino y, con queda, lo mojado se queda",
+ "gente": false,
+ "distancia_m": [
+  250,
+  1500
+ ],
+ "caja_m": [
+  500,
+  300,
+  330
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "infiltrar",
+  "pieza": "acuifero",
+  "lluvia": 0.8,
+  "donde": "ambos",
+  "queda": true
+ }
+}

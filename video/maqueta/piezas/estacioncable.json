@@ -16,7 +16,7 @@
     360
    ],
    "defecto": 0,
-   "descripcion": "hacia dónde sale el cable (grados; 0 = este, 90 = norte). El acceso a pie queda del lado contrario. Para verla de tres cuartos: mira «<id>.estacion», dist_m 90–160, elevación 18–30°, azimut ≈ 90 − rumbo + 35"
+   "descripcion": "hacia dónde sale el cable (grados; 0 = este, 90 = norte). El acceso a pie queda del lado contrario. Para verla de tres cuartos: mira «<id>.estacion», dist_m 90–160, elevación 18–30°, azimut ≈ rumbo + 125"
   },
   "tamano": {
    "tipo": "numero",

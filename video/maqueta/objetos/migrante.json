@@ -1,0 +1,47 @@
+{
+ "tipo": "migrante",
+ "clase": "objeto",
+ "cuando": "quien viaja a pie con mochila grande (sin rostro, gorra o sombrero): camina cansado, espera, se sienta en la mochila o carga un niño o un bulto",
+ "parametros": {},
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "medidas": {
+  "largo_m": 0.75,
+  "ancho_m": 0.6,
+  "alto_m": 1.78
+ },
+ "ejemplo": {
+  "objeto": "migrante"
+ },
+ "notas": "Articulado con esqueleto anidado (cuerpo → torso → cabeza, brazos con codo, piernas con rodilla; IK de dos huesos). La pose la pide el actor con `pose` (caminar, de_pie, sentado, cargar) o una pieza con ctx.flota(\"migrante\", n, {pose: nombre | {nombre, carga: \"nino\"|\"bulto\", botella: bool}}). Sin pose: caminar si vel > 0.3 m/s (o si nadie la da), de_pie si no. Por instancia (la semilla del actor, su id): talla 0.93–1.05, gorra o sombrero de ala, botella de agua en la mano izquierda (≈ 60 %), y en `cargar` un niño a la cadera izquierda o un bulto de tela al hombro derecho; la camisa toma el color de `variante` y la mochila un segundo color por instancia. caminar: paso cansado de 1.15–1.4 s, torso inclinado, mano en la correa, la mochila se mece de lado con cada paso. de_pie: respira, cambia el peso, mira alrededor; con botella bebe cada 7–10 s. sentado: sobre la mochila tumbada en el suelo, codos en las rodillas, cabeza baja; bebe si trae botella. cargar: camina con la carga si avanza; quieto si vel = 0. Genérico: ninguna vestimenta de un pueblo, ninguna marca, ningún rostro. El grupo ilustra, no cuenta gente.",
+ "nivel": "objeto",
+ "contiene": [
+  "mochila grande con colchoneta enrollada",
+  "gorra o sombrero",
+  "botella de agua",
+  "niño a la cadera",
+  "bulto de tela"
+ ],
+ "animado": "según la pose: camina con paso cansado y la mochila se mece, de pie respira y mira alrededor y bebe de la botella, sentado sobre la mochila baja la cabeza y bebe, carga un niño o un bulto mientras camina",
+ "gente": true,
+ "distancia_m": [
+  5,
+  40
+ ],
+ "caja_m": [
+  0.75,
+  0.6,
+  1.78
+ ],
+ "poses": [
+  "caminar",
+  "de_pie",
+  "sentado",
+  "cargar"
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "id": "2026-11-18-arbenz-1954-parte-2",
+ "tipo": "historia",
+ "slug": "arbenz-1954-parte-2",
+ "tema": "Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Cómo llegó la queja de una frutera hasta la Casa Blanca?",
+ "arco": "caída: el mecanismo de un derrocamiento, del motivo a la renuncia y a los archivos que lo confesaron",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "1953",
+   "titulo": "Con Eisenhower",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "Agosto 1953",
+   "titulo": "La orden",
+   "escena": 9
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Dos hermanos ligados a la frutera mandaban en Washington. En Guatemala, Árbenz le expropió. La orden llegaría el mismo día de otra expropiación. Pero antes, hubo una campaña de prensa. Edward Bernays, publicista de la United Fruit, montó una campaña que llevó a corresponsales de Time, Newsweek, el New York Times y el Chicago Tribune a informar sobre «comunistas» en Guatemala. Pero la CIA, la agencia de espionaje de Estados Unidos, ya tenía su plan: entre 1951 y 1952 preparó PBFORTUNE, para sacar a Árbenz con el dictador nicaragüense Somoza, y el presidente Truman lo autorizó."
+  },
+  {
+   "acto": 2,
+   "texto": "En 1953, con Dwight Eisenhower como nuevo presidente, los dos hermanos llegaron al poder: John Foster Dulles, secretario de Estado, y Allen Dulles, director de la CIA. Los dos hermanos tenían vínculos financieros con la frutera United Fruit. Ese mismo año, en marzo, Washington le dijo al gobierno de Árbenz, en una nota, que los bonos con que pagaba la tierra expropiada a la frutera no eran pago pronto y efectivo. En junio, Guatemala respondió que esa tierra era ociosa y que expropiarla era soberanía nacional. Guatemala contestaba con cartas, pero Washington ya no iba a responder con cartas. Por órdenes del Departamento de Estado de Foster Dulles, el plan de contingencia PBFORTUNE fue sustituido por PB Success, un plan activo para sacar a Árbenz."
+  },
+  {
+   "acto": 3,
+   "texto": "La orden llegó el 12 de agosto de 1953: la Junta Coordinadora de Operaciones autorizó a la CIA a avanzar «con alta prioridad». Ese mismo día, en Guatemala, una nueva expropiación golpeaba a la United Fruit. Pero no fue solo la Junta: ese agosto, el presidente Eisenhower autorizó la Operación PBSUCCESS, con US$2.7 millones para guerra psicológica, acción política y subversión. La decisión era de Washington, y la operación quedó a cargo de Allen Dulles. Washington ya había puesto la orden y el dinero. ¿Con quién y con qué iba a tumbar la CIA a Árbenz?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p2h1",
+   "escena": 6
+  },
+  {
+   "id": "p2h2",
+   "escena": 8
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "maiz",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2579,
+ "duracion_s": 140.3,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "personaje",
+  "visual": "foto",
+  "pantalla": "Árbenz y dos hermanos",
+  "linea": "ligados a la frutera",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "La orden llegaría el mismo día de otra expropiación.",
+  "pregunta": "¿Qué día dieron luz verde contra Árbenz?",
+  "forma": "presagio",
+  "en": 2,
+  "pago": 9,
+  "revela": 1
+ },
+ "bisagra": {
+  "texto": "Guatemala contestaba con cartas, pero Washington ya no iba a responder con cartas.",
+  "forma": "contradiccion",
+  "en": 8,
+  "pago": 8
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Dos hermanos ligados a la frutera mandaban en Washington. En Guatemala, Árbenz le expropió.",
+   "voz": "Dos hermanos ligados a la frutera mandaban en Washington. En Guatemala, Árbenz le expropió.",
+   "dur": 6.196,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "La orden llegaría el mismo día de otra expropiación. Pero antes, hubo una campaña de prensa.",
+   "voz": "La orden llegaría el mismo día de otra expropiación. Pero antes, hubo una campaña de prensa.",
+   "dur": 6.254,
+   "hechos": [
+    "leg-h09"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Edward Bernays, publicista de la United Fruit, montó una campaña que llevó a corresponsales de Time, Newsweek, el New York Times y el Chicago Tribune a informar sobre «comunistas» en Guatemala.",
+   "voz": "Edward Bernays, publicista de la United Fruit, montó una campaña que llevó a corresponsales de Time, Newsweek, el New York Times y el Chicago Tribune a informar sobre «comunistas» en Guatemala.",
+   "dur": 12.766,
+   "hechos": [
+    "leg-h07",
+    "tie-h23"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Edward Bernays · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Pero la CIA, la agencia de espionaje de Estados Unidos, ya tenía su plan: entre 1951 y 1952 preparó PBFORTUNE, para sacar a Árbenz con el dictador nicaragüense Somoza, y el presidente Truman lo autorizó.",
+   "voz": "Pero la CIA, la agencia de espionaje de Estados Unidos, ya tenía su plan: entre mil novecientos cincuenta y uno y mil novecientos cincuenta y dos preparó PBFORTUNE, para sacar a Árbenz con el dictador nicaragüense Somoza, y el presidente Truman lo autorizó.",
+   "dur": 17.643,
+   "hechos": [
+    "was-h10",
+    "cai-h07",
+    "ope-h03"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Nick Cullather · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "En 1953, con Dwight Eisenhower como nuevo presidente, los dos hermanos llegaron al poder: John Foster Dulles, secretario de Estado, y Allen Dulles, director de la CIA.",
+   "voz": "En mil novecientos cincuenta y tres, con Dwight Eisenhower como nuevo presidente, los dos hermanos llegaron al poder: John Foster Dulles, secretario de Estado, y Allen Dulles, director de la CIA.",
+   "dur": 12.631,
+   "hechos": [
+    "was-h08"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: CIA · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    },
+    {
+     "credito": "Foto: CIA · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    },
+    {
+     "credito": "Foto: US Government · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Los dos hermanos tenían vínculos financieros con la frutera United Fruit.",
+   "voz": "Los dos hermanos tenían vínculos financieros con la frutera United Fruit.",
+   "dur": 4.926,
+   "hechos": [
+    "tie-h22"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Ese mismo año, en marzo, Washington le dijo al gobierno de Árbenz, en una nota, que los bonos con que pagaba la tierra expropiada a la frutera no eran pago pronto y efectivo. En junio, Guatemala respondió que esa tierra era ociosa y que expropiarla era soberanía nacional.",
+   "voz": "Ese mismo año, en marzo, Washington le dijo al gobierno de Árbenz, en una nota, que los bonos con que pagaba la tierra expropiada a la frutera no eran pago pronto y efectivo. En junio, Guatemala respondió que esa tierra era ociosa y que expropiarla era soberanía nacional.",
+   "dur": 17.204,
+   "hechos": [
+    "tie-h05",
+    "tie-h07"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Guatemala contestaba con cartas, pero Washington ya no iba a responder con cartas. Por órdenes del Departamento de Estado de Foster Dulles, el plan de contingencia PBFORTUNE fue sustituido por PB Success, un plan activo para sacar a Árbenz.",
+   "voz": "Guatemala contestaba con cartas, pero Washington ya no iba a responder con cartas. Por órdenes del Departamento de Estado de Foster Dulles, el plan de contingencia PBFORTUNE fue sustituido por PB Success, un plan activo para sacar a Árbenz.",
+   "dur": 16.218,
+   "hechos": [
+    "was-h13"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Nick Cullather · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "explica",
+   "pantalla": "La orden llegó el 12 de agosto de 1953: la Junta Coordinadora de Operaciones autorizó a la CIA a avanzar «con alta prioridad». Ese mismo día, en Guatemala, una nueva expropiación golpeaba a la United Fruit.",
+   "voz": "La orden llegó el doce de agosto de mil novecientos cincuenta y tres: la Junta Coordinadora de Operaciones autorizó a la CIA a avanzar «con alta prioridad». Ese mismo día, en Guatemala, una nueva expropiación golpeaba a la United Fruit.",
+   "dur": 15.718,
+   "hechos": [
+    "leg-h09",
+    "ope-h20"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 10,
+   "tipo": "foto",
+   "pantalla": "Pero no fue solo la Junta: ese agosto, el presidente Eisenhower autorizó la Operación PBSUCCESS, con US$2.7 millones para guerra psicológica, acción política y subversión.",
+   "voz": "Pero no fue solo la Junta: ese agosto, el presidente Eisenhower autorizó la Operación PBSUCCESS, con dos millones setecientos mil dólares para guerra psicológica, acción política y subversión.",
+   "dur": 13.005,
+   "hechos": [
+    "was-h12",
+    "ope-h01",
+    "tie-h08"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: White House · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "La decisión era de Washington, y la operación quedó a cargo de Allen Dulles.",
+   "voz": "La decisión era de Washington, y la operación quedó a cargo de Allen Dulles.",
+   "dur": 5.733,
+   "hechos": [
+    "was-h13",
+    "was-h08"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "Washington ya había puesto la orden y el dinero. ¿Con quién y con qué iba a tumbar la CIA a Árbenz? Sígueme: en la tercera parte te cuento quién era el coronel que respaldaba la CIA.",
+   "voz": "Washington ya había puesto la orden y el dinero. ¿Con quién y con qué iba a tumbar la CIA a Árbenz? Sígueme: en la tercera parte te cuento quién era el coronel que respaldaba la CIA.",
+   "dur": 14.717,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Bernays y los «comunistas»",
+   "Los hermanos Dulles",
+   "PBSUCCESS, agosto de 1953"
+  ],
+  "texto": "Washington ya había puesto la orden y el dinero. ¿Con quién y con qué iba a tumbar la CIA a Árbenz?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Con quién y con qué iba a tumbar la CIA a Árbenz?",
+  "invitacion": "Sígueme: en la tercera parte te cuento quién era el coronel que respaldaba la CIA.",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 2 de 6: Los hermanos Dulles · Árbenz y la United Fruit\nÁrbenz y la United Fruit: un publicista, dos hermanos en Washington y una operación de la CIA autorizada en 1953.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #UnitedFruit #historia",
+  "instagram": "Serie · Parte 2 de 6: Los hermanos Dulles · Árbenz y la United Fruit\nÁrbenz, Bernays y los hermanos Dulles: cómo la queja de una frutera llegó a la Casa Blanca.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #UnitedFruit #historia",
+  "facebook": "Serie · Parte 2 de 6: Los hermanos Dulles · Árbenz y la United Fruit\nÁrbenz y la United Fruit: la campaña de prensa, los hermanos Dulles y la Operación PBSUCCESS. Fuentes en el primer comentario.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.",
+  "shorts": "Árbenz y los hermanos Dulles (2/6) #Shorts\nSerie · Parte 2 de 6: Los hermanos Dulles. La CIA y la United Fruit en 1953. #Guatemala"
+ }
+}

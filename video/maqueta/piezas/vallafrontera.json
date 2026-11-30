@@ -1,0 +1,175 @@
+{
+ "tipo": "vallafrontera",
+ "clase": "pieza",
+ "cuando": "una frontera genérica en un llano: valla de barrotes con camino de patrulla, luces y cámaras; un grupo espera y llegan patrullas con agentes",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el punto de la valla junto al grupo (un lugar del mundo o [lon, lat]; en un esquema, [x, y] en metros): la valla corre largo_m centrada aquí; el llano llega 160 m a cada lado"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre la valla (grados; 0 = este, 90 = norte). El camino de patrulla, el grupo y las patrullas quedan a la DERECHA de ese rumbo (con 0, al sur). Para ver al grupo con la valla detrás: mira el lugar «<id>.grupo», dist_m 25–60, elevación 10–20°, azimut = rumbo; la llegada de las patrullas: mira «<id>.patrulla», dist_m 60–120, azimut = rumbo − 30; toda la valla: dist_m 300–600, elevación 30–45°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: barrotes de 16 cm cada 31 cm, camionetas de 5.6 m; la gente va ×1.2 para leerse)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    2000
+   ],
+   "defecto": 600,
+   "descripcion": "cuánto mide el tramo de valla dibujado (de cerca barrote por barrote; a más de 170 m del centro, más ralos)"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "alto de la valla en metros (la referencia verificada habla de 18 a 30 pies: 5.5 a 9 m; genérica, no toda la frontera)"
+  },
+  "patrullas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "camionetas pick-up blancas genéricas (sin logos, insignias ni barra de luces) que llegan por el camino de patrulla y se detienen junto al grupo; la primera en llegada_s, las demás cada 2.5 s (la tercera llega del otro lado)"
+  },
+  "agentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "agentes sin rostro de uniforme liso de un solo tono: bajan de las patrullas ≈ 1 s después de que se detienen, caminan hasta el grupo y se quedan de pie frente a él (sin patrullas, ya están ahí). No afirma qué hacen después"
+  },
+  "grupo": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "ILUSTRATIVO: personas genéricas que esperan junto a la valla, de pie y algunas sentadas en piedras; se voltean hacia los agentes cuando llegan. No cuenta a nadie ni dice qué llevan"
+  },
+  "llegada_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 3,
+   "descripcion": "segundo en que la primera patrulla se detiene junto al grupo (llega frenando por el camino los 5 s anteriores, con su polvo; 0 = ya estaban ahí)"
+  },
+  "suelo": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "arido",
+    "pasto"
+   ],
+   "defecto": "arido",
+   "descripcion": "el llano: árido (tierra clara, matorral bajo, cauce seco) o de pasto"
+  },
+  "bus": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un furgón blanco sin rótulos estacionado aparte, en una explanada de grava a 60 m (no afirma que sea el medio de todos)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono del llano, matorrales y piedras, quién del grupo se sienta y hacia dónde mira, el giro de las cámaras"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "frontera",
+  "tipo": "vallafrontera",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "largo_m": 600,
+  "alto_m": 6,
+  "patrullas": 2,
+  "agentes": 3,
+  "grupo": 6,
+  "llegada_s": 3,
+  "suelo": "arido",
+  "bus": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "llano árido (o de pasto) con matorral, piedras y un cauce seco a cada lado",
+  "valla de barrotes verticales de acero sobre zapata de concreto, con travesaño, juntas y contrafuertes",
+  "franja raspada junto a la valla y camino de patrulla de tierra con roderas",
+  "postes de luz cada 60 m con su lámpara hacia la valla (encendidos de noche, con charco de luz)",
+  "torres de cámara cada 240 m con la cabeza que gira",
+  "grupo de personas genéricas que espera junto a la valla, de pie y sentadas en piedras",
+  "camionetas pick-up blancas sin logos con ruedas, ventanas, espejos, faros y pilotos",
+  "agentes sin rostro de uniforme liso",
+  "furgón blanco sin rótulos en una explanada de grava"
+ ],
+ "animado": "las patrullas llegan por el camino frenando (ruedas que giran, polvo detrás) y se detienen en llegada_s; los agentes bajan, caminan hasta el grupo y se quedan de pie; el grupo espera mirando a los lados y se voltea hacia ellos; la cabeza de cada cámara gira despacio; de noche, lámparas, faros y pilotos encendidos y la luz de las cámaras parpadea",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "sentado"
+ ],
+ "distancia_m": [
+  25,
+  600
+ ],
+ "caja_m": [
+  740,
+  320,
+  13
+ ]
+}

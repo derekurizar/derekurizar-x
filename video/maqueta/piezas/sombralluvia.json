@@ -1,0 +1,278 @@
+{
+ "tipo": "sombralluvia",
+ "clase": "pieza",
+ "cuando": "sombra de lluvia: aire húmedo del mar sube por crestas con nombre (nubes y lluvia) y baja cálido y sin nube a un valle que se tiñe pardo",
+ "parametros": {
+  "entrada": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el punto del MAR donde arranca el aire húmedo (id o [lon, lat]); publica «<id>.mar»"
+  },
+  "rumbo_grados": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "DE DÓNDE viene el viento, en grados de brújula (0 = norte, 90 = este; 45 = del nordeste, los alisios); el aire va hacia el lado opuesto",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 45
+  },
+  "cresta_1": {
+   "tipo": "puntos",
+   "requerido": true,
+   "descripcion": "la primera cresta que se nombra: [[lon, lat], …] a lo largo de su filo (geodatos verificados como una cifra); publica «<id>.cumbre-1»",
+   "min": 2
+  },
+  "cresta_2": {
+   "tipo": "puntos",
+   "requerido": false,
+   "descripcion": "la segunda cresta (o nada): publica «<id>.cumbre-2»",
+   "min": 2
+  },
+  "cresta_3": {
+   "tipo": "puntos",
+   "requerido": false,
+   "descripcion": "la tercera cresta (o nada): publica «<id>.cumbre-3»",
+   "min": 2
+  },
+  "cresta_4": {
+   "tipo": "puntos",
+   "requerido": false,
+   "descripcion": "la cuarta cresta (o nada): publica «<id>.cumbre-4»",
+   "min": 2
+  },
+  "nombres": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "los nombres de las crestas en el mismo orden (no se dibujan: nombran sus lugares «<id>.cumbre-<n>» para la capa 2D)"
+  },
+  "valle": {
+   "tipo": "puntos",
+   "requerido": true,
+   "descripcion": "el polígono del valle seco a sotavento [[lon, lat], …] (≥ 3 puntos, del lado opuesto al viento); se tiñe pardo cuando llega el aire que baja; publica «<id>.valle»",
+   "min": 3
+  },
+  "ancho_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "el ancho de la corriente de aire, de lado a lado (km)",
+   "rango": [
+    10,
+    200
+   ],
+   "defecto": 80
+  },
+  "densidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántos carriles de aire (0 = 3, 1 = 11); ilustrativo, no un caudal",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6
+  },
+  "nubes": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántas nubes del lado del viento (0 = ninguna, 1 = la ladera cubierta)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántas de esas nubes llueven (nunca todas: la lluvia no cae pareja); 0 = sin lluvia",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7
+  },
+  "tono_valle": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "el tinte del valle: pardo (tierra seca) o el acento (si el valle es el protagonista)",
+   "valores": [
+    "pardo",
+    "acento"
+   ],
+   "defecto": "pardo"
+  },
+  "estado_inicial": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "vacio: el aire, las nubes, la lluvia y el valle aparecen con el frente del aire (corre con el primer «resaltar» de la pieza, o con corre_desde/corre_hasta); lleno: todo ya está desde el cuadro 0",
+   "valores": [
+    "vacio",
+    "lleno"
+   ],
+   "defecto": "vacio"
+  },
+  "corre_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "segundo en que el aire sale del mar (sin él: el primer «resaltar» de toda la pieza; sin ninguno, 0.6)",
+   "rango": [
+    0,
+    600
+   ]
+  },
+  "corre_hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "segundo en que el aire llega al fondo del valle (sin él: corre_desde + la duración del resaltar, ≥ 3 s)",
+   "rango": [
+    0,
+    600
+   ]
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo de las nubes, la lluvia y los carriles",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "sombra",
+  "tipo": "sombralluvia",
+  "entrada": [
+   -88.55,
+   15.92
+  ],
+  "rumbo_grados": 45,
+  "cresta_1": [
+   [
+    -90.75,
+    15.05
+   ],
+   [
+    -90.55,
+    15.12
+   ],
+   [
+    -90.3,
+    15.13
+   ],
+   [
+    -90.1,
+    15.1
+   ]
+  ],
+  "cresta_2": [
+   [
+    -90.0,
+    15.12
+   ],
+   [
+    -89.7,
+    15.17
+   ],
+   [
+    -89.45,
+    15.2
+   ],
+   [
+    -89.2,
+    15.24
+   ]
+  ],
+  "cresta_3": [
+   [
+    -89.05,
+    15.33
+   ],
+   [
+    -88.9,
+    15.45
+   ],
+   [
+    -88.72,
+    15.58
+   ]
+  ],
+  "nombres": [
+   "Cresta A",
+   "Cresta B",
+   "Cresta C"
+  ],
+  "valle": [
+   [
+    -90.12,
+    14.82
+   ],
+   [
+    -89.95,
+    14.95
+   ],
+   [
+    -89.65,
+    15.0
+   ],
+   [
+    -89.35,
+    14.98
+   ],
+   [
+    -89.3,
+    14.86
+   ],
+   [
+    -89.6,
+    14.86
+   ],
+   [
+    -89.95,
+    14.76
+   ]
+  ],
+  "ancho_km": 160,
+  "densidad": 0.6,
+  "nubes": 0.85,
+  "lluvia": 0.7,
+  "tono_valle": "pardo",
+  "estado_inicial": "vacio",
+  "corre_desde": 0.3,
+  "corre_hasta": 5.0,
+  "semilla": 3
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "carriles de aire húmedo (en el acento) que salen del mar y suben por la ladera",
+  "crestas con nombre que se encienden una por una",
+  "ladera de barlovento verde (bosque, más oscuro arriba: bosque nuboso)",
+  "nubes sobre las alturas del lado del viento",
+  "cortinas de lluvia que caen de algunas nubes (no parejo)",
+  "aire que baja a sotavento en un tono cálido, sin nube",
+  "valle seco pardo con manchas de monte bajo genérico"
+ ],
+ "animado": "galones de aire que avanzan con el viento; el frente del aire sale del mar y, al pasar, forma las nubes, suelta la lluvia (gotas que caen) y tiñe el valle; las nubes derivan apenas; «resaltar» con `elemento: \"<id>.cumbre-<n>\"` enciende esa cresta y la deja encendida",
+ "gente": false,
+ "distancia_m": [
+  90000,
+  260000
+ ],
+ "publica": [
+  "mar",
+  "cumbre-1",
+  "cumbre-2",
+  "cumbre-3",
+  "cumbre-4",
+  "valle"
+ ]
+}

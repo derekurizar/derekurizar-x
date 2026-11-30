@@ -40,7 +40,8 @@ La guía es `referencias/flujo-congreso.md`. Nunca publiques. Nunca generes mús
      → qué buscaba (`afirma`) → hemiciclo `foco` con los nombres (`diputados` declarados) → por eso (`estado`) → cierre de
      una pantalla. Frases cortas, «pero / por eso», cifras en dígitos y solo las del digesto.
    - **El usuario elige gancho y cierre** (2026-11-03): propón 5 ganchos de familias distintas (contraste del umbral,
-     paradoja, la cifra a escala, quién decidió, qué cambia para ti) y, con el guion armado, 5 cierres de una pantalla
+     paradoja, la cifra a escala, quién decidió, qué cambia para ti) en `<TRABAJO>/ganchos.json` y déjalos en 0 con
+     `python3 scripts/congreso.py ganchos <TRABAJO> --check` (los 5 de una vez, m067) antes de mostrarlos; con el guion armado, 5 cierres de una pantalla
      (`referencias/cierres.md`); AskUserQuestion (4 botones, la quinta en el texto; en «Otro» dicta el suyo).
      Deja en `guion.json` quién eligió, para medirlo: `"gancho": {"id", "elegido_por": "usuario|critico|propio",
      "recomendado": "<el que tú recomendabas>"}` y, dentro de `cierre`, `elegido_por` y `recomendado`.

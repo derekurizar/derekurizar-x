@@ -1,0 +1,127 @@
+{
+ "tipo": "deslave",
+ "clase": "evento",
+ "cuando": "el cerro cae sobre la carretera: de una berma de un taludcorte cae tierra con concreto, tapa N carriles del pie y deja la cicatriz",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "taludcorte"
+   ],
+   "requerido": false,
+   "descripcion": "el taludcorte por cuya cara cae (sus lugares `desde` y `pie`, su alto, sus bermas y su ángulo); sin él, `desde`, `pie` y `alto_m` sueltos sobre el suelo que haya"
+  },
+  "desde": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "berma-2",
+   "descripcion": "de dónde se desprende: un lugar de la pieza (berma-1…N, cima) o [x, y]; la caída es K/(N+1) del alto del corte para berma-K de N"
+  },
+  "pie": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "pie",
+   "descripcion": "el pie de la cara, donde empiezan los carriles (un lugar de la pieza o [x, y]); la masa cae de `desde` hacia aquí y sigue de frente sobre la vía"
+  },
+  "cubre_carriles": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos carriles tapa, contados desde la pared: la masa llega al borde exterior de ese carril (con `flujo`, sus carriles ordenados por distancia al pie; sin él, de 3.6 m tras 1 m de acotamiento). Ilustrativo si la fuente no los cuenta"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    120
+   ],
+   "defecto": 40,
+   "descripcion": "ancho del deslave a lo largo de la vía (metros de la maqueta, ilustrativo); en lo alto de la cara va a 0.62 de eso"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    3,
+    100
+   ],
+   "descripcion": "cuánto cae (m) si no hay pieza o para forzarlo; con pieza, sale de su alto y de la berma"
+  },
+  "flujo": {
+   "tipo": "pieza",
+   "piezas": [
+    "flujo"
+   ],
+   "requerido": false,
+   "descripcion": "el tráfico de la vía: sus carriles cubiertos frenan hasta parar 6 m antes del material (el deslave les agrega un `frenar` a vel 0 justo antes de que la masa llegue al pie) y lo que quedó debajo se esconde mientras la masa lo cubre"
+  },
+  "frena": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "cubiertos",
+    "todos",
+    "no"
+   ],
+   "defecto": "cubiertos",
+   "descripcion": "qué carriles del flujo se detienen: los cubiertos, todos o ninguno (sin afirmar nada que la fuente no diga)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo de la forma del borde, los trozos y el polvo"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "usa": [],
+ "nivel": "evento",
+ "contiene": [
+  "la masa de tierra (un solo suelo arenoso y húmedo, sin estratos) que cae por la cara con la cabeza revuelta y más clara",
+  "la cuña contra el pie y el lóbulo sobre los carriles que se adelgaza hasta el borde del último carril cubierto, con las orillas atrasadas",
+  "losas rotas del revestimiento de concreto de la berma que caen dando tumbos y quedan medio enterradas",
+  "terrones del mismo suelo que ruedan y se asientan",
+  "la cicatriz de tierra fresca en la pared, con surcos de lo que escurrió, y el borde roto del concreto colgando arriba",
+  "bocanadas de polvo donde pasa el frente",
+  "los carros de los carriles cubiertos detenidos antes del material (frenar de flujo.py)"
+ ],
+ "animado": "la masa se suelta en la berma, cae acelerando por la cara (la capa pasa y escurre), choca al pie y se extiende frenando sobre los carriles con ondas en la superficie; losas y terrones caen dando tumbos y se quedan; el polvo sube y se va; la cicatriz queda en la pared; el tráfico de esos carriles frena hasta parar antes del material",
+ "gente": "ninguna (no se afirma quién iba en la vía)",
+ "distancia_m": [
+  40,
+  260
+ ],
+ "caja_m": [
+  40,
+  40,
+  20
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "deslave",
+  "pieza": "talud",
+  "desde": "berma-2",
+  "cubre_carriles": 3,
+  "ancho_m": 40,
+  "flujo": "trafico",
+  "semilla": 1
+ }
+}

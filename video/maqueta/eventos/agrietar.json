@@ -1,0 +1,166 @@
+{
+ "tipo": "agrietar",
+ "clase": "evento",
+ "cuando": "una fuga de tubería abre una grieta entre las casas de un barrio y parte un muro: casas marcadas en el acento, algunas vacías, pocos salen con bultos",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "barrancopuente",
+    "redbarrio",
+    "aldeabarranca"
+   ],
+   "requerido": true,
+   "descripcion": "la pieza con casas sobre la que corre la grieta (pensado para `barrancopuente`; sirve cualquiera con casas): sus casas se encuentran por lo que dibujó en pie cerca del trazo"
+  },
+  "sector": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "el sector donde nace la fuga: el lugar «<pieza>.sector-N» que publique la pieza (sin él, su centro, con un aviso); `lugar` manda sobre esto"
+  },
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "dónde está la fuga (el origen de la grieta), si no se toma del sector"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "hacia dónde corre la grieta desde la fuga (0 = este, 90 = norte); sin él, el rumbo de la pieza + 70°. El trazo se aparta del eje para esquivar las casas (genérico: no afirma por dónde pasó)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    5,
+    200
+   ],
+   "defecto": 50,
+   "descripcion": "el largo de la grieta en metros, medido sobre su trazo (con respaldo si se dice en voz o en pantalla)"
+  },
+  "ancho_cm": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    30
+   ],
+   "defecto": 10,
+   "descripcion": "el ancho de la grieta en centímetros; se dibuja EXAGERADO (× 5, entre 0.22 y 1.4 m) para que se lea a la distancia: ilustra, no mide"
+  },
+  "fuga": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la fuga a la vista: zanja corta con el tubo, un collarín que gotea, agua en la zanja y la mancha húmeda que crece hacia donde va la grieta"
+  },
+  "marcadas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 10,
+   "descripcion": "cuántas casas, las más cercanas al trazo (a menos de 22 m), se contornean en el acento cuando el frente pasa junto a ellas (ilustrativo: no cuenta viviendas; quedan las que haya)"
+  },
+  "vacias": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 4,
+   "descripcion": "cuántas de las marcadas se apagan (sus colores se oscurecen; de noche, también sus ventanas): las casas que quedan vacías (ilustrativo)"
+  },
+  "salen": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas figuras salen, una por casa vacía, con un bulto al hombro: se alejan de la grieta y se quedan quietas; la gente de la pieza sigue en lo suyo"
+  },
+  "muro": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un muro de block de 6.4 m atravesado en la grieta, donde menos casas hay entre el 42 % y el 80 % del trazo: se parte en escalera cuando el frente lo cruza y una mitad baja y se ladea (corrimiento exagerado)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los contornos en el acento se quedan el resto del tramo (false: se apagan 0.8 s después de dur); la grieta, las casas vacías y quien salió se quedan siempre"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el serpenteo y los quiebres del trazo, los ramales, cuáles de las marcadas se vacían, las rutas de quien sale"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "migrante"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "zanja corta con el tubo a la vista, dos collarines y la tierra sacada en montones",
+  "gotas que caen del collarín y agua que se junta en la zanja",
+  "mancha húmeda de borde irregular que crece hacia donde va la grieta",
+  "grieta quebrada con fondo oscuro y labios de tierra removida, mojados cerca de la fuga, con ramales cortos",
+  "muro de block (hiladas trabadas y remate) que se parte en escalera y se ladea",
+  "contornos en el acento de las casas junto al trazo",
+  "casas que se apagan (también sus ventanas de noche)",
+  "figuras sin rostro que salen con un bulto al hombro"
+ ],
+ "animado": "la fuga gotea desde el principio y la mancha crece; la grieta avanza desde la fuga (15–65 % de dur) y se ensancha, sus ramales se abren tras el frente; el muro se parte cuando el frente lo cruza; cada casa se contornea cuando el frente pasa junto a ella, las vacías se apagan después y de ellas salen las figuras (72–90 % de dur), caminan y se quedan; todo queda el resto del tramo",
+ "gente": true,
+ "distancia_m": [
+  25,
+  220
+ ],
+ "caja_m": [
+  80,
+  60,
+  10
+ ],
+ "ejemplo": {
+  "t": 1.0,
+  "dur": 9.0,
+  "tipo": "agrietar",
+  "pieza": "barrio",
+  "sector": 3,
+  "largo_m": 50,
+  "ancho_cm": 10,
+  "fuga": true,
+  "marcadas": 8,
+  "vacias": 3,
+  "salen": 2,
+  "muro": true,
+  "queda": true,
+  "semilla": 1
+ }
+}

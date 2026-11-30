@@ -33,7 +33,17 @@ concreto (antes de la pieza que más importa), ponle `"limpia": true` a esa piez
 Las escenas `explica`, `tarjeta`, `cuenta`, `vias`, `deptos`, `lupa`, `cortina`, `mapa`, `ranking`, `tiempo`, `escala` y
 `hemiciclo` son **tableros**: su animación ya aprobada va sola en su mesa (`{"escenas": ["eN"], "golpes": []}`). Solo si
 la voz sigue hablando ≥ 1 s después del último paso de la animación puedes ponerle golpes: el primero retira la
-animación de un corte. El **cierre** y el **rótulo de acto** los arma el motor: no van en el plano.
+animación de un corte. Un hueco o un texto sin tiempo **dentro** de un tablero (falla marcada `requiere retoque_guion`)
+no es tuyo: no gastes reparaciones; dilo en `nota` con la escena. Una `tarjeta` que en el marco queda chica (barras-h)
+puede ir como piezas: `"tablero": false` en su mesa y una `barra` con sus valores (m320).
+
+El **cierre** lo arma el motor. El **rótulo de acto** (chip de acto: título, lugar · periodo) también, pero lo controlas por
+mesa: `"rotulo": false` lo apaga y `"acto_dice": "<palabras de la voz>"` lo hace entrar cuando la voz las dice. Sin
+`acto_dice`, el motor lo hace entrar con la primera palabra de su título que dice la voz de la mesa, o lo deja genérico al
+abrirla si la voz no dice ninguna (m386); `"rotulo": true` lo deja al abrir la mesa. Úsalos
+cuando el título nombra algo que la voz cuenta después (MV21 falla) o repite el golpe de arriba (MV21 avisa). Si la mesa
+ya lo dice (el golpe de arriba o una pieza con sus palabras), el motor no lo pone; si una `fecha` ya muestra el año, el
+chip va sin fecha. Nunca escribas «Acto N».
 
 ## Qué escribes
 
@@ -56,6 +66,23 @@ animación de un corte. El **cierre** y el **rótulo de acto** los arma el motor
 nada. Son al menos dos y nombran al sujeto: la foto del protagonista (o un recorte con su titular, si no hay foto que se
 pueda usar) y su nombre en una nota (`termino`). Lo demás del gancho entra con su palabra.
 
+**Lo que la pieza hace, antes de irse (MV23; usuario, 2026-11-18).** Una pieza que hace algo con la voz (la pantalla que
+se enciende, la lista que suma, el sello, el piso del edificio) no se repliega antes de hacerlo (+ 1 s): las piezas que
+vienen después no la desplazan hasta entonces. Una miniatura casi siempre pide su mesa sola o `limpia`.
+
+**El cuadro 0: la Portada A (MV22, m225; usuario, 2026-11-18).** Si el gancho trae su foto (la del protagonista:
+/historia, /serie y el gancho con foto de /video), el motor abre el cuadro 0 con esa foto **a sangre, en duotono** (gris
+con el acento), con el **número de la parte** en grande en una serie («01/05») y, si lo pides, un **sello**. Cuando va a
+caer la primera pieza con `dice`, la foto **se encoge, gira y gana su borde de papel hasta su sitio en la mesa**: se vuelve
+la primera pieza (la transición «del cuadro 0 a la mesa», aprobada por el usuario; es la única escala animada del video).
+Tú pones esa foto como **primer golpe, sin `dice`** (el nombre después, también sin `dice`) y haces que la primera pieza
+con `dice` caiga ≥ 1.2 s después del inicio. En el plano, arriba de `mesas`: `"portada": {"sello": "EXPEDIENTE",
+"sello_sub": "MAYO · 2009"}` en un caso (el sello dice qué es, nunca una acusación; `sello_sub`, el mes y el año del
+hecho), `"portada": {}` sin sello, `"portada": false` la deja lisa. Un plano con `"portada"` la lleva aunque el trabajo
+sea anterior al 2026-11-18. La foto donde aterriza la portada **se queda al frente ≥ 1.2 s** tras el corte: si la
+primera pieza con `dice` la repliega (un `limpia` o porque no cabe), el aterrizaje se ve y salta a la compacta (MV22 avisa,
+m390): que esa pieza quepa junto a la foto o caiga más tarde.
+
 ## El catálogo
 
 Las piezas y sus campos son los de `referencias/roles/youtube-realizador.md` («El catálogo» y «Cómo se usa cada una»):
@@ -75,6 +102,75 @@ Reglas de `red` (MV12, y lo que el gate no ve):
 - Quien investiga o acusa va en `acusadores`: aparte y **sin hilos**.
 - `estado` solo si lo trae un hecho verificado con su fecha («Condenados en 2022», «Absuelta»). Nunca lo deduzcas.
 - `clave` es para un apodo que la voz revela después («El Uno» → se voltea a la cara cuando la voz dice el nombre).
+
+## La mesa con oficio (usuario, 2026-11-18: «solo con hojas de papel y el mismo sonido llegando se hace monótono»)
+
+Cada tipo de pieza ya entra a su manera y con **su propio sonido** (foto → obturador, recorte → papel repartido, ficha →
+roce, fecha → máquina de escribir, lugar → alfiler con onda, cifra → odómetro, documento → escáner y marcador, lista →
+teclas, red → cuerda), el motor **nunca repite la entrada** de la pieza anterior y cada tramo tiene su **superficie**
+(noche, corcho, expediente; al cambiar de tramo, una carpeta con su nombre barre la mesa). Eso lo hace solo. Lo que
+**decides tú**, y debes usar para que ninguna mesa sea «hojas que caen» (≥ 1 de estas por mesa de piezas):
+
+| En el golpe | Qué hace | Cuándo |
+|---|---|---|
+| `"revela": true` (foto) | Polaroid que sale en blanco y se revela en 2 s | La voz presenta a una persona clave o un lugar que importa |
+| `"lupa": {"x", "y", "zoom", "dice"}` (foto; x, y de 0 a 1 sobre la foto) | Una lupa se posa sobre ese detalle y lo agranda | La voz señala algo dentro de la foto |
+| `"voltea": true`, `"voltea_dice"` (persona) | La ficha llega boca abajo con el nombre a mano y se voltea a la cara | La voz presenta a alguien y dice su nombre después |
+| `"sello": "SEGÚN SU VIDEO"`, `"sello_dice"` (foto, recorte, persona, institución, documento, cita, término; 1–4 palabras) | Un sello golpea encima y se queda | **Una acusación o un alegato que no se probó**: la atribución se ve, no solo se oye. «NUNCA SE PROBÓ» solo si un hecho verificado lo dice |
+| `"escanea": true` (recorte; el documento lo hace solo) | Una luz de escáner pasa y deja el subrayado | La voz repite lo que dice el papel |
+| `"tapa": true` (cita) | Cada palabra tapada por una barra que se levanta cuando la voz la dice | Una conclusión o una cita que revela algo |
+| `"grabada": "Del video póstumo · mayo de 2009"` (cita) | Tarjeta oscura con la onda que late mientras la voz lee | Lo que alguien dijo **grabado** (video, audio, llamada). No es una toma: la voz lo lee |
+| `"cuenta": "señalados"` (lista) | Un contador sube uno con cada elemento | La voz enumera personas o cosas |
+| `"estilo": "calendario"`, `"desde": "2009-05-10"`, `"iso": "2010-01-12"` (fecha) | El calendario pasa hojas de una fecha a la otra | Un salto de tiempo («ocho meses después») |
+| `"silencio": true` (cualquiera) | La música calla 0.6 s antes y entra un golpe grave | La revelación de la parte (una, a lo más dos por video) |
+| `"entrada": "cae\|desliza\|reparte\|asienta"` | Fuerza cómo entra | Casi nunca: el motor ya alterna |
+
+Una `cifra` corta (≤ 7 dígitos) **rueda como odómetro** sola (`"cuenta": false` la deja quieta) y una `fecha` simple se
+**teclea**. Tipos nuevos:
+
+| Tipo | Campos | Cuándo |
+|---|---|---|
+| `regla` | `dice`, `desde`, `hasta` (años), `marcas` [{`anio`, `texto` (1–4 palabras), `dice`}] (1–5) | La voz recorre años: el año rueda de una marca a la siguiente mientras el cursor corre |
+| `hilo` | `dice`, `de`, `a` (la pieza: su número en la mesa del plano, 1 = el primer golpe, o el id de su foto, el nombre de la persona, el texto de la nota), `texto` (1–4 palabras) | La voz une a dos piezas ya puestas («su amigo», «le recomendó a»). No ocupa lugar |
+| `luz` | `dice`, `a` (la pieza, como en `hilo`) | La mesa ya tiene varias piezas y la voz vuelve a una: se queda encendida y las demás bajan su luz hasta la siguiente pieza. No ocupa lugar. Es para **volver** a una pieza, nunca para tapar un hueco (MV2): ≤ 2 por video y nunca dos seguidas sobre la misma pieza (MV24 avisa, m389) |
+| `modulo` | `dice`, `modulo` (id del catálogo), `datos` {…, `<clave>_dice`}, `pie` | Lo que construyó el `mesa-constructor`: un objeto, una animación, una cifra, una gráfica. El digesto trae el catálogo |
+
+En la mesa: `"superficie": "noche|corcho|expediente"` cambia la del tramo (casi nunca hace falta).
+
+**Para explicar algo** (3b, usuario 2026-11-18: «cosas que ayuden a explicar algo»). Cuando la oración explica (una cifra
+enorme, una proporción, un proceso, una sigla, una idea equivocada, un cambio en una ley, quién es alguien), prefiere
+estas a una nota de texto:
+
+| En el golpe | Qué hace | Cuándo |
+|---|---|---|
+| cifra `"cada100": 60` | Cien figuras; se encienden las que son, fila por fila | Una proporción («seis de cada diez», «60 %»): el número tiene que corresponder a la cifra |
+| cifra `"puntos": {"cada": 1000000, "rotulo": "cada punto, un millón"}` (+ `total` si el valor es texto) | La cifra partida en 10–2,000 puntos que se llenan | Una cifra que nadie se imagina |
+| cifra `"equivale": {"texto", "dice"}` | Una tarjeta «es como…» que aterriza la cifra (1–14 palabras) | La equivalencia la calculas con los datos del digesto (cada número con respaldo) |
+| término `"sigla": ["Comisión", "Internacional", …]` (+ `sigla_sub`) | Cada letra baja y se vuelve su palabra | La voz dice una sigla por primera vez; una palabra por letra |
+| término `"tacha": {"es", "fuente", "dice"}` | La idea equivocada (el `texto`) se tacha y debajo se escribe a mano la que es | El giro de /explica, desmentir una idea. Nunca sobre la palabra de una persona |
+
+| Tipo | Campos | Cuándo |
+|---|---|---|
+| `etapas` | `dice`, `etapas` (si no, las del proceso penal), `hoy`, `hoy_dice`, `rotulo` («El caso»), `sello` | En qué va un proceso. La etapa de hoy la dice la voz o un hecho verificado (el gate lo revisa): nunca se deduce |
+| `cambio` | `dice`, `titulo`, `antes`, `despues` (literal de la nota leída en `url`), `cambio_dice`, `nota` (al margen, ≤ 7 palabras) | Qué cambió en una ley, un contrato o un reglamento: lo quitado se tacha y lo nuevo se teclea |
+| `trayectoria` | `dice`, `persona` (del elenco o que la voz nombra), `kicker`, `cargos` [{`anio`, `cargo`, `dice`}] (2–6; el último es el de hoy) | Quién es alguien por lo que fue antes |
+
+**Miniaturas 3D** (3c, usuario 2026-11-18): un módulo de clase `miniatura` es una pieza 3D low poly entre los papeles
+(la plaza que se arma, el edificio del piso que se nombra, el hemiciclo, las torres de monedas, la balanza…). Úsala
+cuando el lugar o el mecanismo se entiende mejor viéndolo en volumen, **≤ 2 por video**; si la biblioteca no tiene la
+que el video pide, pídela con un brief `{"motor": "mesa", "clase": "miniatura", …}`: el constructor tiene libertad de
+hacerla. La maqueta de mesa entera (bloque `maqueta`) sigue siendo para mapas y mundos. En /congreso, la escena `hemiciclo` lleva el `minihemiciclo`
+con los votos oficiales (el borrador ya lo trae; CG11 compara sus números con `votacion.json`): no lo cambies a mano.
+
+Y los módulos del catálogo (el digesto los lista): `rutadinero` (siga el dinero), `ticket`, `linea` (la serie que se
+dibuja con la voz), `medidor` (un valor frente a su límite), `flujo` (quién elige a quién), `versiones` (dos versiones sin
+decidir por el juez), `reloj` (lo que pasó en unas horas), `cuantasveces` (¿cuántas veces cabe?), `disco`.
+
+**Lo que la mesa no sabe dibujar, pídelo.** Si una oración pide algo que ninguna pieza, opción ni módulo del catálogo
+cuenta (un objeto que la voz nombra —un cheque, un teléfono, un carro, un arma no—, una gráfica de forma propia, el
+mecanismo de algo), deja en tu retorno un brief `{"motor": "mesa", "tipo_sugerido", "clase": "objeto|animacion|cifra|grafica|otro",
+"que_se_ve", "datos", "frase"}` (≤ 2 por video, entre mesa y maqueta): el Workflow lo manda al `mesa-constructor` y te
+devuelve el módulo para que lo uses. Mientras, deja en esa oración la mejor pieza que sí existe (el gate en 0).
 
 ## La maqueta
 
@@ -121,7 +217,7 @@ Cómo se escribe:
   (cada tipo con para qué sirve, sus parámetros y un ejemplo; a mano: `python3 scripts/maqueta3d.py catalogo --para
   realizador`). Lo habitual: `resaltar` un lugar o la pieza protagonista cuando la voz llega a él. Si la historia pide
   algo que no está, no lo inventes: cuenta esa oración con piezas (el plano pasa el gate sin la maqueta nueva) y deja en
-  tu retorno `briefs[]` (≤ 1 por video): `{tipo_sugerido, clase (pieza|evento|objeto), escala, que_se_ve, parametros,
+  tu retorno `briefs[]` (≤ 2 por video, entre mesa y maqueta): `{"motor": "maqueta", tipo_sugerido, clase (pieza|evento|objeto), escala, que_se_ve, parametros,
   frase}` — qué tiene que verse, en qué escala, con qué parámetros y a qué frase literal de la voz responde. El Workflow
   `plano` se lo pasa UNA vez al `maqueta-constructor`; si lo registra, te devuelve el plano para que lo uses en esa mesa.
 - **Golpes encima**: ≤ 3, uno a la vez, abajo a la izquierda del marco: la `cifra` o la `fecha` que la voz dice (MV1 las
@@ -159,6 +255,9 @@ replegarse o barrerse. Lo que la voz dice mientras la pieza está en pantalla no
   ficha lleva el nombre y, como mucho, ese mismo rol: son palabras que se oyen.
 - **Un recorte corto.** El titular **o** un extracto de ≤ 14 palabras; con `resalta` + `resalta_dice`, lo subrayado
   tampoco cuenta.
+- **Un recorte del año del hecho (m388).** Prefiere la nota fechada cuando pasó lo que la voz cuenta; una nota
+  retrospectiva (la hemeroteca de 2018 para un hecho de 2009) solo si su fecha no contradice la voz: el juez la lee como
+  contradicción. MV25 avisa si la fecha del recorte es > 2 años posterior al año que dice la voz de su escena (o de su mesa).
 - **El pie de foto, 2–5 palabras.**
 - Si una pieza importante pide más tiempo, quita la que la desplaza o pon la mesa aparte; no acortes la que importa.
 
@@ -174,6 +273,12 @@ después `python3 scripts/historia.py foto <TRABAJO> --id pl-fNN …`, `historia
   quien sale en ella. Para alguien que la voz menciona por su cargo y no por su nombre, usa la pieza `persona` (su ficha
   con nombre y cargo) y di su situación si un hecho la trae («Absuelta»).
 - **No adelantes.** Ni en una pieza ni en el `titulo`: nada que el video cuente después.
+- **Una animación que nombra personas o empresas** (m288). Si en una escena `explica` (o cualquier tablero) la voz nombra
+  a alguien o a una compañía y la animación es genérica, la pantalla queda vacía para el juez: pon su ficha (`persona` con
+  retrato, `institucion`) en su lugar, tras el último paso, o parte la mesa para que entre con su nombre; si no se puede
+  sin romper la animación, dilo en `nota` (es un retoque del guion).
+- **Un documento con frase corta** se dibuja en grande con la miniatura de la página al lado; `"vista": "pagina"` si lo
+  que importa es ver la página entera.
 - **Que no sea relleno.** Si para una oración solo se te ocurre un `termino`, busca la nota del hecho: casi siempre hay
   un recorte, una fecha o un lugar. Como mucho dos rótulos de texto seguidos.
 - **Lo que no sabes, no lo pongas.** Ningún número, cargo, fecha ni estado que no esté en la voz, en el digesto o en una

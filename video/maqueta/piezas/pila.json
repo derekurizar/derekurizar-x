@@ -40,7 +40,7 @@
     360
    ],
    "defecto": 0,
-   "descripcion": "hacia dónde corre el largo (grados; 0 = este, 90 = norte). Para verla de frente por su largo: azimut ≈ 90 − rumbo"
+   "descripcion": "hacia dónde corre el largo (grados; 0 = este, 90 = norte). Para verla de frente por su largo: azimut ≈ rumbo + 90"
   },
   "alto_m": {
    "tipo": "numero",

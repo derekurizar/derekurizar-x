@@ -1,0 +1,158 @@
+{
+ "tipo": "aisladorbase",
+ "clase": "pieza",
+ "cuando": "edificio cortado hasta el sótano sobre aisladores de caucho laminado y su foso: el suelo se mueve debajo y el edificio, lento, como bloque",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie del corte, al centro de la fachada cortada (un lugar del mundo, o [x, y] en metros en un esquema): el bloque va 32 m hacia atrás (contra `rumbo`) y ±(ancho/2 + 10.3) m a los lados (≈ 32 × 46 m con 6 aisladores) por `tamano`; se levanta 8 m sobre el suelo del mundo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el corte (grados, 0 = este, 90 = norte). De frente: azimut = rumbo + 90, elevación 6–18°, dist_m 45–80, mira en «<id>.aisladores» (el pie de la fila: una marca ahí deja su tarjeta bajo el titular) o en el centro; el edificio entero: mira en «<id>.edificio» bajado, dist_m 70–110"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas en metros; la gente va ×1.15 para leerse)"
+  },
+  "pisos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "los pisos sobre la losa de aislamiento (3.2 m cada uno). Genérico: no es un edificio real"
+  },
+  "aisladores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "los aisladores de la fila del corte (cada 4.6 m, con una columna encima); detrás van dos filas iguales. Genérico: no cuenta aisladores de un edificio real"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: la fachada del frente no va y la fila del frente queda cortada a la mitad (capas de acero y caucho, placas de anclaje, núcleo de plomo con `plomo`); false: fachada de vidrio y aisladores enteros"
+  },
+  "plomo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el núcleo de plomo vertical al centro de cada aislador cortado, en el acento (opcional en el brief: false lo quita)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "la primera es el técnico en el sótano junto a un aislador (figura de escala, sin oficio afirmado); la segunda, otro en el sótano; tercera y cuarta caminan por la acera"
+  },
+  "sismo_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el suelo se sacude: el bloque de tierra, el muro, el cimiento y lo de la calle van y vienen rápido y amplio; los aisladores se tuercen de lado (cortante); el edificio de arriba se mueve poco y lento, todo junto. Exagerado e ilustrativo, sin cifras. Sin él queda quieto; un evento puede encenderlo con la fase «sacudir» (ctx.fase(id, \"sacudir\"))"
+  },
+  "sismo_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto dura la sacudida (entra en 0.7 s y se calma en 1.6 s)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: ventanas encendidas de noche, tonos del concreto, el grano del corte, los carros y el paso de la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "arbol",
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "aislador",
+  "tipo": "aisladorbase",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "pisos": 6,
+  "aisladores": 6,
+  "corte": true,
+  "plomo": true,
+  "personas": 3,
+  "sismo_desde": 1.0,
+  "sismo_s": 8,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque de tierra cortado de frente con dos capas genéricas de borde ondulado, grano y piedras (sin espesores reales)",
+  "cimiento: placa de concreto en el fondo del sótano con un dado ancho bajo cada aislador",
+  "fila de aisladores de caucho laminado legibles a ~48 m: cilindros de 1.7 m de diámetro y 1.75 m de alto, caucho oscuro con láminas claras de acero que asoman en franjas alternas (grosor exagerado), placas de anclaje gruesas con brida y pernos arriba y abajo; la fila del frente cortada a la mitad con el núcleo de plomo en el acento",
+  "foso o junta perimetral: espacio libre entre el edificio y el muro de contención del sótano",
+  "losa de aislamiento con vigas de borde y el edificio de concreto encima: losas, columnas sobre cada aislador, núcleo de escaleras, muros de los costados, fachada de vidrio atrás",
+  "interior a la vista en el corte: escritorios, mamparas y lámparas de techo; azotea con pretil, cuarto de máquinas y tinaco",
+  "el técnico en el sótano junto a un aislador, con su caja de herramientas y una lámpara de inspección",
+  "la calle de atrás con carros, acera con bordillo, árboles, postes de luz y bancas"
+ ],
+ "animado": "los carros pasan por la calle de atrás, la gente camina por la acera y el técnico atiende un aislador; las copas se mecen; con sismo_desde (o la fase «sacudir») el suelo, el muro y el cimiento van y vienen rápido, los aisladores se tuercen de lado y el edificio se mueve lento como bloque; de noche ventanas al azar, lámparas del interior, la del sótano y los postes",
+ "gente": true,
+ "distancia_m": [
+  40,
+  110
+ ],
+ "caja_m": [
+  46,
+  32,
+  31
+ ],
+ "poses": [
+  "atender",
+  "de_pie",
+  "caminar"
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "tipo": "tunelmapa",
+ "clase": "evento",
+ "cuando": "un conducto bajo tierra entre dos lugares (un túnel de agua): recta punteada y tenue que se traza y un pulso de agua la recorre; no afirma el trazado",
+ "parametros": {
+  "desde": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la boca de entrada (id del set o de mundo.lugares, o [lon, lat]): de aquí sale el agua"
+  },
+  "hacia": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la boca de salida (id o [lon, lat]): adonde llega el agua"
+  },
+  "raya_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    50000
+   ],
+   "defecto": 0,
+   "descripcion": "el periodo de las rayas en metros (0 = el largo entre 18: siempre se lee punteado)"
+  },
+  "pulso": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: ya trazado, un pulso de agua lo recorre de desde a hacia una y otra vez; false: solo la línea"
+  },
+  "pulsos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "cuántos pulsos viajan a la vez, espaciados por igual"
+  },
+  "periodo_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    8
+   ],
+   "descripcion": "segundos que tarda un pulso en cruzar (sin él: 0.45 × dur, entre 1.2 y 3)"
+  },
+  "traza": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.05,
+    0.9
+   ],
+   "defecto": 0.4,
+   "descripcion": "qué fracción de `dur` tarda la línea en trazarse; el pulso arranca después"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: la línea y el pulso siguen al terminar `dur`; false: se apagan en 0.6 s"
+  },
+  "ancho_px": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    8
+   ],
+   "defecto": 2.2,
+   "descripcion": "medio ancho de la línea en píxeles"
+  },
+  "lev_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    5000
+   ],
+   "defecto": 0,
+   "descripcion": "metros de más sobre el suelo que se ve"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "animado": "la línea punteada se traza de una boca a la otra; luego un pulso de agua (núcleo claro con estela) la recorre en el sentido del flujo, una y otra vez; las bocas respiran apenas",
+ "distancia_m": 60000,
+ "ejemplo": {
+  "t": 0.4,
+  "dur": 5.0,
+  "tipo": "tunelmapa",
+  "desde": "san-cristobal-verapaz",
+  "hacia": "coban",
+  "pulso": true
+ }
+}

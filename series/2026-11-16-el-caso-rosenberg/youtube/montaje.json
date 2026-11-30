@@ -1,0 +1,401 @@
+{
+ "version": 1,
+ "titulo": "el caso Rosenberg",
+ "promesa": {
+  "texto": "Pero quién lo mandó matar se escondía en un cheque que llegó a su oficina cuando él ya estaba muerto.",
+  "forma": "secreto",
+  "hechos": [
+   "inv-h11",
+   "vid-h01"
+  ],
+  "foto": "jui-f01",
+  "titular": "Un cheque para un muerto",
+  "pregunta": "¿Quién mandó matar a Rodrigo Rosenberg?",
+  "pago": "P4.e10"
+ },
+ "capitulos": [
+  {
+   "parte": 1,
+   "titulo": "El muerto que acusó al presidente",
+   "puente": null,
+   "escenas": [
+    {
+     "ref": "P1.e1",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e2",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e3",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e4",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e5",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e6",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e7",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e8",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e9",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e10",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e11",
+     "op": "usar"
+    },
+    {
+     "ref": "P1.e12",
+     "op": "quitar",
+     "razon": "cierre de la parte 1 (pregunta-puente e invitación): el capítulo siguiente sigue de corrido",
+     "fija": true
+    }
+   ]
+  },
+  {
+   "parte": 2,
+   "titulo": "Los Musa y el banco",
+   "puente": {
+    "texto": "La respuesta empezaba un mes antes, con otras dos muertes.",
+    "foto": "vid-f05",
+    "titular": "Abril de 2009: otras dos muertes",
+    "hechos": [
+     "inv-h04",
+     "mus-h06"
+    ]
+   },
+   "escenas": [
+    {
+     "ref": "P2.e1",
+     "op": "quitar",
+     "razon": "gancho de la parte 2: el video largo abre una sola vez",
+     "fija": true
+    },
+    {
+     "ref": "P2.e2",
+     "op": "quitar",
+     "ancla": true,
+     "razon": "anuncia una culpa sin decir cuál; la culpa se cuenta en P2.e9 y se repite en P4.e13"
+    },
+    {
+     "ref": "P2.e3",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e4",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e5",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e6",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e7",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e8",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e9",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e10",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e11",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e12",
+     "op": "usar"
+    },
+    {
+     "ref": "P2.e13",
+     "op": "quitar",
+     "razon": "cierre de la parte 2 (pregunta-puente e invitación): el capítulo siguiente sigue de corrido",
+     "fija": true
+    }
+   ]
+  },
+  {
+   "parte": 3,
+   "titulo": "Un gobierno contra las cuerdas",
+   "puente": {
+    "texto": "El lunes 11 de mayo de 2009, nada de eso se sabía todavía. Lo único que corría por el país era el video de Rosenberg.",
+    "foto": "jui-f01",
+    "titular": "Mayo de 2009: el video corre",
+    "hechos": [
+     "vid-h06",
+     "vid-h17"
+    ]
+   },
+   "escenas": [
+    {
+     "ref": "P3.e1",
+     "op": "quitar",
+     "razon": "gancho de la parte 3: el video largo abre una sola vez",
+     "fija": true
+    },
+    {
+     "ref": "P3.e2",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e3",
+     "op": "quitar",
+     "razon": "repite la difusión del video y la acusación a Colom (P1.e5–e6); el puente reubica el lunes 11"
+    },
+    {
+     "ref": "P3.e4",
+     "op": "usar",
+     "ancla": true
+    },
+    {
+     "ref": "P3.e5",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e6",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e7",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e8",
+     "op": "usar",
+     "quitar": [
+      "Aun así, mientras nadie investigara, la acusación del video seguía en pie."
+     ]
+    },
+    {
+     "ref": "P3.e9",
+     "op": "usar",
+     "quitar": [
+      ", comisión contra la impunidad,"
+     ]
+    },
+    {
+     "ref": "P3.e10",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e11",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e12",
+     "op": "usar"
+    },
+    {
+     "ref": "P3.e13",
+     "op": "quitar",
+     "razon": "cierre de la parte 3 (pregunta-puente e invitación): el capítulo siguiente sigue de corrido",
+     "fija": true
+    }
+   ]
+  },
+  {
+   "parte": 4,
+   "titulo": "La tesis de la CICIG",
+   "puente": {
+    "texto": "Pero los presos solo habían disparado. Y a la oficina de Rosenberg, ya muerto, había llegado un cheque.",
+    "foto": "pl-f01",
+    "titular": "La pista del cheque",
+    "hechos": [
+     "inv-h09",
+     "inv-h11"
+    ]
+   },
+   "escenas": [
+    {
+     "ref": "P4.e1",
+     "op": "quitar",
+     "razon": "gancho de la parte 4: el video largo abre una sola vez",
+     "fija": true
+    },
+    {
+     "ref": "P4.e2",
+     "op": "usar",
+     "ancla": true
+    },
+    {
+     "ref": "P4.e3",
+     "op": "usar",
+     "quitar": [
+      ", comisión contra la impunidad,"
+     ]
+    },
+    {
+     "ref": "P4.e4",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e5",
+     "op": "usar",
+     "reprise": true,
+     "razon": "el sicario ya preso retoma las capturas de septiembre como punto de partida de la pista telefónica"
+    },
+    {
+     "ref": "P4.e6",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e7",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e8",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e9",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e10",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e11",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e12",
+     "op": "usar"
+    },
+    {
+     "ref": "P4.e13",
+     "op": "usar",
+     "reprise": true,
+     "razon": "callback al capítulo de los Musa: la culpa que la CICIG le atribuía es el único motivo que ofrece su tesis"
+    },
+    {
+     "ref": "P4.e14",
+     "op": "quitar",
+     "razon": "cierre de la parte 4 (pregunta-puente e invitación): el capítulo siguiente sigue de corrido",
+     "fija": true
+    }
+   ]
+  },
+  {
+   "parte": 5,
+   "titulo": "Lo que dijeron los tribunales",
+   "puente": {
+    "texto": "El 12 de enero de 2010, el mismo día de esas conclusiones, se ordenó capturar a los primos Valdés Paiz. Ese año también se ordenó capturar a otro hombre del caso, que estuvo prófugo 15 años: lo detuvieron en octubre de 2025, al volver deportado de Estados Unidos.",
+    "foto": "nov-f04",
+    "titular": "Prófugo 15 años",
+    "hechos": [
+     "inv-h16",
+     "nov-h04",
+     "nov-h01"
+    ]
+   },
+   "escenas": [
+    {
+     "ref": "P5.e1",
+     "op": "quitar",
+     "razon": "gancho de la parte 5: el video largo abre una sola vez",
+     "fija": true
+    },
+    {
+     "ref": "P5.e2",
+     "op": "quitar",
+     "razon": "su pregunta la retoma la promesa global y 'El detenido' queda pegado al puente"
+    },
+    {
+     "ref": "P5.e3",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e4",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e5",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e6",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e7",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e8",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e9",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e10",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e11",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e12",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e13",
+     "op": "usar"
+    },
+    {
+     "ref": "P5.e14",
+     "op": "quitar",
+     "razon": "resumen de la serie (SE14): repasa lo que el espectador acaba de ver",
+     "fija": true
+    },
+    {
+     "ref": "P5.e15",
+     "op": "usar"
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "titulo": "El caso Rosenberg: el abogado que acusó al presidente de Guatemala de su propio asesinato",
+  "descripcion": "En mayo de 2009, el abogado Rodrigo Rosenberg fue asesinado en la capital y un video grabado días antes acusaba al presidente Álvaro Colom de su muerte. El país casi se parte en dos. Este documental sigue el caso desde la muerte de los Musa hasta la investigación de la CICIG y lo que decidieron los tribunales.",
+  "hashtags": [
+   "#Guatemala",
+   "#Rosenberg",
+   "#CICIG",
+   "#historia"
+  ]
+ }
+}

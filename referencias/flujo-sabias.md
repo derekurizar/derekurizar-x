@@ -45,7 +45,8 @@ barra de progreso y la zona segura son los de `/video`.
 - **S3 rotación** (contra `memoria/sabias.json`): el visual del gancho y el apoyo no repiten los del «¿Sabías que…?»
   anterior; F7 rota el cierre.
 - De `/video`: V1 (1 tarjeta, ≤ 1 escena de texto), V2 (cada número con respaldo en datos.json o `calculo`), V3, V4
-  (20–30 s estimados), V5, V9 (golpe, verbo, ritmo ≤ 6 s), F1–F8 del cierre; V6–V8, V10–V13, V16 en tiempos, grabar,
+  (20–30 s estimados), V5, V9 (golpe, verbo, ritmo ≤ 6 s), F1–F8 del cierre, V19 (palabra clave obligatoria desde el
+  2026-11-18, m218); V6–V8, V10–V13, V16 en tiempos, grabar,
   montar y revisar.
 
 ## Costos

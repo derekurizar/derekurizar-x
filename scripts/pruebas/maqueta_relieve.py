@@ -7,10 +7,16 @@ m273, m275, m277; 2026-11-16), sin render ni red (≈ 3 s):
             fuera del camino sigue en 0; un actor en «<id>.carril-1» y la cámara que lo sigue van a esa altura
   cafetal   publica su ladera: 0 fuera del polígono, ≈ pendiente_m en su borde alto; la caja con que se mide la escena
             (M3D15) sigue naciendo en el suelo del mundo
-  lugares   `_lugares`: «curva» y «<id>.curva» existen como lugares del mundo; uno del mismo id en mundo.lugares manda
+  lugares   `_lugares`: «curva» y «<id>.curva» existen como lugares del mundo; uno del mismo id en mundo.lugares manda;
+            con_eventos publica lo que devuelve (m442) y un lugar con `tramos` sigue el t de quien lo nombra (m443)
   flujo     solo viajan los vehículos que alguna vez están en su carril: `n: 0` se ve en t = 0
   M3D20     una marca cuya tarjeta cae sobre el actor junto a su ancla avisa (no falla); con más `alto`, ya no
-  modulo    la maqueta mínima de maqueta_modulo.py se arma sobre una base donde el ejemplo se resuelve (piezas/carretera)
+  modulo    la maqueta mínima de maqueta_modulo.py se arma sobre una base donde el ejemplo se resuelve (piezas/carretera),
+            encuadra el ejemplo a su distancia de lectura (m279), trae lo que `necesita` (m280), respeta la pieza del
+            ejemplo (m380) y su otra hora es de verdad otra (m279)
+  M3D4      el contador de correranios es una tarjeta: tapa una marca → falla (m354)
+  vigía     correr_vigilado detiene un render sin cuadros nuevos en el navegador y deja seguir al que avanza (m370); la
+            captura a un cuadro del final ya terminó y lo que sigue no lo cuenta (m402, m408, m417)
 Exit 0 ok · 1 falla. Uso: python3 scripts/pruebas/maqueta_relieve.py"""
 import copy
 import os
@@ -94,6 +100,25 @@ R2 = M3.resolver(maqueta([CAMINO], lugares={"curva": {"x": 50, "y": -60, "nombre
 L2 = R2["mundo"]["lugares"]
 ok(L2["curva"]["x"] == 50 and L2["camino.curva"]["x"] != 50, "un lugar del mismo id en mundo.lugares manda; el de la pieza queda con su prefijo")
 
+# m442 y m443: con_eventos publica por la vía formal (lo que devuelve) y un lugar con tramos cambia con el t de quien lo nombra
+import types  # noqa: E402
+_rg = M3.reglas("caminomontana")
+M3._REGLAS["caminomontana"] = types.SimpleNamespace(**{k: getattr(_rg, k) for k in dir(_rg) if not k.startswith("__") and k != "con_eventos"},
+                                                     con_eventos=lambda lista, ev, X: {"camino": {"paso": {"nombre": "Paso", "peso": 0.5, "tramos": [
+                                                         {"desde_t": 5.0, "x": 120, "y": 40}, {"desde_t": 0.0, "x": -80, "y": 10}]}}})
+try:
+    R3 = M3.resolver(maqueta([CAMINO], marcas=[{"t": 1.0, "hasta": 3.0, "lugar": "camino.paso", "texto": "Antes"},
+                                               {"t": 6.0, "hasta": 8.0, "lugar": "paso", "texto": "Después"}],
+                             camara=[{"t": 0.0, "mira": "camino.paso", "dist_m": 200, "azimut": 0, "elevacion": 30},
+                                     {"t": 7.0, "mira": "camino.paso", "dist_m": 200, "azimut": 0, "elevacion": 30}]), "9:16", [])
+    mk, ck = R3["marcas"], R3["camara"]
+    ok(mk[0]["x"] == -80 and mk[1]["x"] == 120 and ck[0]["x"] == -80 and ck[1]["x"] == 120,
+       "m443: el lugar con tramos debía resolverse con el t de la marca y de la clave (hay %s · %s)" % ([k["x"] for k in mk], [k["x"] for k in ck]))
+    ok(R3["mundo"]["lugares"]["camino.paso"]["x"] == -80 and len(R3["mundo"]["lugares"]["camino.paso"].get("tramos") or []) == 2,
+       "m442: lo que devuelve con_eventos queda publicado (x, y = el primer tramo; ctx.lugares lleva los tramos)")
+finally:
+    M3._REGLAS["caminomontana"] = _rg
+
 # ---------- el flujo que se ve ----------
 M = R["_moviles"]["bajan"]
 ok(len(M) > 0 and M.en(0.0, 0)[5], "flujo: `n: 0` está en su carril en t = 0")
@@ -117,6 +142,49 @@ try:
     ok("esquema" in mm[3], "maqueta mínima de carretera: debía armarse sobre un esquema (%s)" % mm[3])
 except Exception as e:
     ok(False, "maqueta mínima de piezas/carretera no se resuelve: %s" % str(e)[:120])
+
+# m279 / m280 / m380: la cámara mira el ejemplo a su distancia de lectura; `necesita` trae las luces; la pieza del ejemplo
+# se respeta (transformar sobre «trebol» arma un trébol, no un actor); la otra hora es de verdad otra
+mm = MM.maqueta_minima("pieza", "beneficioseco", V["beneficioseco"])
+k0 = mm[0]["camara"][0]
+d = V["beneficioseco"]["distancia_m"]
+ok(k0.get("dist_m") == (d[0] + d[1]) / 2.0, "m279: la cámara de la mínima debía ir a media distancia de lectura (%s): %s" % (d, k0))
+for t in ("encender", "parpadear", "transformar", "terremoto"):
+    r = MM.maqueta_minima("evento", t, V[t])
+    try:
+        M3.resolver(copy.deepcopy(r[0]), "9:16", [])
+    except Exception as e:
+        ok(False, "maqueta mínima de eventos/%s no se resuelve: %s" % (t, str(e)[:140]))
+ok(any(p["tipo"] == "luces" for p in MM.maqueta_minima("evento", "encender", V["encender"])[0]["mundo"]["piezas"]), "m280: `necesita` debía traer las luces")
+ok([p["tipo"] for p in MM.maqueta_minima("evento", "transformar", V["transformar"])[0]["mundo"]["piezas"]] == ["trebol"], "m380: la pieza «trebol» del ejemplo debía ser un trebol")
+o, nombre = MM.otra_hora({"estilo": "noche", "mundo": {"escala": "esquema"}})
+ok(o and o["mundo"]["hora"] == "noche" and o["estilo"] != "noche", "m279: la otra hora de un estilo sin horas es el estilo con horas DE NOCHE: %s" % nombre)
+o, nombre = MM.otra_hora({"estilo": MM.estilo_con_horas(), "mundo": {"escala": "esquema", "hora": "noche"}})
+ok(o and o["mundo"]["hora"] == "dia", "m279: de noche, la otra hora es de día: %s" % nombre)
+
+# ---------- m354: el texto 2D de un evento (el contador de correranios) cuenta como tarjeta en M3D4 ----------
+mc = MM.maqueta_minima("evento", "correranios", V["correranios"])[0]
+mc["marcas"] = [{"t": 0.6, "hasta": 3.6, "lugar": mc["camara"][0]["mira"], "texto": "Laguna del Tigre y alrededores", "alto": 300}]
+ok(any(x.startswith("M3D4 ") and "correranios" in x for x in M3.revisar_m(copy.deepcopy(mc), ["9:16"])[0]),
+   "m354: el contador de correranios sobre la tarjeta de una marca debía fallar M3D4")
+mc["marcas"][0]["alto"] = 110
+ok(not any(x.startswith("M3D4 ") and "correranios" in x for x in M3.revisar_m(copy.deepcopy(mc), ["9:16"])[0]),
+   "m354: con la marca debajo del contador, M3D4 no debía fallar")
+
+# m411: a escala pais, check dibuja también la hoja en estilo claro cuando el estilo de la maqueta es oscuro
+ok(MM.estilo_oscuro("noche") and not MM.estilo_oscuro(MM.ESTILO_CLARO) and MM.ESTILO_CLARO in M3.catalogo_estilos(),
+   "m411: noche es oscuro y %s es el estilo claro del catálogo" % MM.ESTILO_CLARO)
+
+# ---------- m370: el vigía del render (un render colgado al arrancar el navegador se detiene, uno que avanza no) ----------
+_cuelga = [sys.executable, "-c", "import time; print('@hf-progress ' + '{\"code\": \"start_browsers\"}', flush=True); time.sleep(20)"]
+_anda = [sys.executable, "-c", "import time\nfor i in range(4):\n print('@hf-progress {\"code\": \"capture\", \"done\": %d}' % i, flush=True); time.sleep(0.6)"]
+ok(M3.correr_vigilado(_cuelga, RAIZ, None, 60, 1.5)[0].returncode == M3.VIGIA_RC, "m370: un render sin cuadros en el navegador debía detenerlo el vigía")
+ok(M3.correr_vigilado(_anda, RAIZ, None, 60, 1.5)[0].returncode == 0, "m370: un render que saca cuadros no debía detenerlo el vigía")
+# m402, m408, m417: la captura que llegó a uno del final y se queda codificando no la cuenta el vigía
+_fin = [sys.executable, "-c", "import time; print('@hf-progress ' + '{\"code\": \"capture\", \"done\": 9, \"total\": 10}', flush=True); time.sleep(3)"]
+_medio = [sys.executable, "-c", "import time; print('@hf-progress ' + '{\"code\": \"capture\", \"done\": 5, \"total\": 10}', flush=True); time.sleep(20)"]
+ok(M3.correr_vigilado(_fin, RAIZ, None, 60, 1.5)[0].returncode == 0, "m408: a un cuadro del final la captura ya terminó; el vigía no debía detenerla")
+ok(M3.correr_vigilado(_medio, RAIZ, None, 60, 1.5)[0].returncode == M3.VIGIA_RC, "m408: una captura a la mitad sin cuadros nuevos sí la detiene el vigía")
 
 for x in F:
     print("FALLA", x)

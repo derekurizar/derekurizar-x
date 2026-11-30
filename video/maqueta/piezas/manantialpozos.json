@@ -1,0 +1,132 @@
+{
+ "tipo": "manantialpozos",
+ "clase": "pieza",
+ "cuando": "campo de pozos genérico (casetas, bombas, tanque circular, casa de máquinas, tubería a la ciudad): antes el agua brota sola de un pozo; hoy todos bombean",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del campo (un lugar del mundo o [x, y] en metros en un esquema): ≈ 172 × 102 m a lo largo de `rumbo`; los pozos quedan 8–76 m atrás, el tanque 10 m adelante, la casa de máquinas 38 m adelante y la tubería sale hasta 84 m adelante. Publica los lugares campo, surgente, pozos, tanque, casa, tuberia y camino"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el agua: de los pozos al tanque, la casa de máquinas y la tubería a la ciudad (grados; 0 = este, 90 = norte). El pozo que brotaba de cerca: mira «<id>.surgente», azimut = rumbo − 30, elevación 15–25°, dist_m 18–40; todo el campo: mira el lugar de la pieza, azimut = rumbo − 90, elevación 25–40°, dist_m 150–240"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de dibujo, no de ningún campo real: casetas de 3 × 2.8 × 2.6 m, motores de 0.8–1.2 m de diámetro, tanque de 20 m de diámetro y 4.6 m de alto, casa de máquinas de 16 × 16 × 5.6 m; los tubos agrandados para leerse; la gente ×1.25). Ninguna medida va en pantalla"
+  },
+  "pozos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    13
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas casetas con su pozo se ven (genérico: no afirma el número real de un campo). El primero es el surgente"
+  },
+  "epoca": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "antes",
+    "hoy"
+   ],
+   "defecto": "hoy",
+   "descripcion": "antes = el primer pozo no tiene motor: el agua sube sola por su boca abierta, rebosa, salpica y deja un charco en su base, y corre por su ramal y el colector; los demás pozos quedan quietos (ilustrativo); sin arroyo · hoy = todos con motor, los ventiladores giran y el agua corre por todos los ramales; el primero ya no brota (no se dibuja seco)"
+  },
+  "cambia_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "solo con epoca «antes»: el segundo en que pasa a hoy (el domo de agua se hunde en 1 s, el charco se seca en 1.5 s, aparece el motor del primer pozo y arrancan los ventiladores en 2 s, el agua corre por todos los ramales). Sin él, la época no cambia"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "vecinos que pasan caminando por el camino de terracería de afuera, en los dos sentidos; sin uniforme ni rol (no son operarios)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el lugar exacto y el diámetro del motor de cada pozo, el tono de cada caseta, árboles, grava y pasto"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "campo",
+  "tipo": "manantialpozos",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "pozos": 8,
+  "epoca": "antes",
+  "cambia_desde": 3.0,
+  "personas": 3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "campo de grama con faldón, camino de terracería por dentro y otro por fuera, patios de grava y árboles genéricos por los bordes",
+  "de 4 a 13 pozos: base de concreto, brida del ademe, cabezal, motor vertical con aletas, caja de conexiones y ventilador bajo su tapa (distinto diámetro por pozo), descarga con válvula de volante",
+  "una caseta de block por pozo: zócalo, hiladas, techo de lámina de un agua con costillas, puerta, ventanita con barrotes, tablero afuera, conduit al motor y lámpara",
+  "un poste de concreto con transformador por pozo, la red de postes por el camino de adentro y la línea que llega por el borde",
+  "ramales sobre soportes de concreto a un colector y el colector hasta el tanque",
+  "tanque circular de concreto a ras de suelo con costillas, losa abovedada, escotilla, respiraderos, escalera con baranda y rebose",
+  "casa de máquinas de block con losa y pretil, ventanales altos, portón de lámina, lámparas, y el banco de tres transformadores en su patio cercado",
+  "la tubería de bombeo que sale hacia la ciudad sobre soportes y se entierra en una caja al borde",
+  "en antes: la boca abierta del primer pozo con el agua que sube sola, rebosa, salpica y deja un charco con ondas",
+  "vecinos que pasan por el camino de afuera"
+ ],
+ "animado": "el agua corre en pulsos azules por los tubos (antes: solo del pozo que brota al tanque y del tanque a la ciudad; hoy: por todos los ramales); en antes el domo de agua late sobre la boca, las gotas salpican en arco y las ondas crecen en el charco; en hoy los ventiladores de los motores giran; con cambia_desde el agua se hunde, el charco se seca, aparece el motor del primer pozo y los ventiladores arrancan; de noche, las lámparas de las casetas, la casa de máquinas y el tanque, y los ventanales encendidos; vecinos que caminan por el camino de afuera",
+ "gente": true,
+ "poses": [
+  "caminar"
+ ],
+ "distancia_m": [
+  20,
+  260
+ ],
+ "caja_m": [
+  172,
+  102,
+  11
+ ]
+}

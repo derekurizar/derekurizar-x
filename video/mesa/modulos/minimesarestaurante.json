@@ -1,0 +1,61 @@
+{
+ "id": "minimesarestaurante",
+ "clase": "miniatura",
+ "descripcion": "Mesa de restaurante low poly (ilustración, sin marca) con molcajete, salsas y un pastel con vela; con la voz el mesero muele el guacamol y cae un sombrero de charro sobre la silla.",
+ "cuando": "La voz cuenta la costumbre de la mesa en un restaurante (lo que se prepara frente al cliente, el cumpleañero con su sombrero): una escena de todos los días, genérica, nunca la réplica de un local real.",
+ "parametros": {
+  "guacamol_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "las palabras de la voz con que entra la mano y muele en el molcajete (si no, 1.0 s después de caer)"
+  },
+  "sombrero_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "las palabras de la voz con que cae el sombrero de charro sobre la silla (si no, 3.0 s después de caer)"
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "qué es, arriba a la izquierda: «En la mesa» (≤ 28 caracteres)"
+  },
+  "guacamol_texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "etiqueta junto al molcajete, corta (≤ 18 caracteres): «Guacamol al momento»"
+  },
+  "sombrero_texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "etiqueta junto a la silla, corta (≤ 18 caracteres): «Sombrero de charro»"
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "rotulo": "En la mesa",
+   "guacamol_texto": "Guacamol al momento",
+   "sombrero_texto": "Sombrero de charro"
+  }
+ },
+ "tamano": [
+  620,
+  560
+ ],
+ "fondo": "ninguno",
+ "sonido": "carpeta",
+ "sonidos": [
+  {
+   "id": "roce",
+   "en": "guacamol",
+   "si_no": 1.0
+  },
+  {
+   "id": "whoosh",
+   "en": "sombrero",
+   "si_no": 3.0
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

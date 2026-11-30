@@ -1,0 +1,178 @@
+{
+ "tipo": "orillabalsas",
+ "clase": "pieza",
+ "cuando": "cruce de un río fronterizo sin puente: río café, balsas de tablas sobre dos cámaras de llanta, gente con mochila que cruza y sube la orilla",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el medio del río frente a los embarcaderos (un lugar del mundo, o [x, y] en metros en un esquema): la salida queda a −rumbo y la llegada hacia `rumbo`, cada orilla a ancho_rio_m/2; la tierra entra 180 m y el monte donde se pierde el sendero está a 24–40 m de cada orilla"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde se cruza, de la salida a la llegada (grados; 0 = este, 90 = norte); el agua corre a la izquierda de ese rumbo. Para ver la llegada desde el río: mira = <id>.llegada, azimut = rumbo + 270, elevación 10–25°, dist_m 40–120; todo el cruce: mira = <id>.rio, azimut = rumbo + 180 (de lado), dist_m 120–220"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: balsa de 4 × 2.4 m de ocho tablas sobre dos cámaras de llanta de ≈ 2.3 m, gente de 1.75 m, toldo de 4.4 × 6 m)"
+  },
+  "ancho_rio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    40,
+    150
+   ],
+   "defecto": 80,
+   "descripcion": "el ancho del río de orilla a orilla (m, × tamano; ilustrativo, sin medida)"
+  },
+  "balsas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas balsas cruzan, cada una por su embarcadero (separados 10 m) y desfasadas: unas van, otras vuelven vacías, otras atracan"
+  },
+  "por_balsa": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "gente sentada en cada balsa (en sacos), cada una con su mochila; ilustra, no cuenta"
+  },
+  "balseros": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un balsero por balsa que la empuja; sin él la balsa cruza sola (solo para un esquema)"
+  },
+  "impulso": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "vara",
+    "a_pie"
+   ],
+   "defecto": "vara",
+   "descripcion": "cómo empuja el balsero: vara = de pie atrás, clava una vara en el fondo y empuja; a_pie = en el agua a la cintura, empujando por detrás. Ninguna de las dos afirma cómo se hace en un lugar real"
+  },
+  "gente_orilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 4,
+   "descripcion": "gente en las riberas (en este orden): 1 frente al toldo, 2 sentada en un bulto en la llegada, 3 anda por lo alto de la llegada, 4 de pie en la salida, 5 otra frente al toldo, 6 otra sentada, 7 anda por la salida, 8 mira el río desde el lodo, 9 sentada en la salida, 10 otra que anda en la llegada"
+  },
+  "vendedores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "vendedores detrás de la mesa bajo el toldo de la llegada (mercancía genérica: cajitas, botellas, fruta; sin marcas)"
+  },
+  "ciclo_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    6,
+    30
+   ],
+   "defecto": 14,
+   "descripcion": "cuánto tarda una balsa en cruzar de una orilla a la otra (s; ilustrativo, más rápido que en la realidad); en cada orilla atraca 6–9 s: en la llegada baja la gente y en la salida sube la siguiente tanda"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: matorral, árboles, bultos, charcos, tonos de la gente y desfase de cada balsa"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "cruce",
+  "tipo": "orillabalsas",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "ancho_rio_m": 80,
+  "balsas": 3,
+  "por_balsa": 3,
+  "balseros": true,
+  "impulso": "vara",
+  "gente_orilla": 4,
+  "vendedores": 2,
+  "ciclo_s": 14,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el río ancho y turbio, café verdoso, más oscuro al centro, con manchas que serpentean y vetas cortas y curvas de limo que bajan (sin líneas rectas)",
+  "las dos orillas en rampa de lodo con charcos, huellas, piedras y palos varados",
+  "cañas y zacate alto en el borde del agua, matas, la franja de monte y árboles tierra adentro",
+  "las balsas: ocho tablas a lo largo sobre travesaños amarrados con soga a dos cámaras de llanta negras que asoman por puntas y lados, con sacos de asiento y bultos atrás",
+  "la estela de cada balsa: dos brazos cortos y curvos detrás, espuma en la popa y una ola chica en la proa",
+  "el balsero con su vara clavada en el fondo (o a pie en el agua empujando)",
+  "gente con mochila que espera en la salida, baja a la balsa, cruza sentada, baja en la llegada y sube por el sendero al monte",
+  "los senderos pisoteados de cada embarcadero y el camino que entra al monte en las dos orillas",
+  "pilas de bultos: sacos, fardos envueltos en nylon con su amarra y cajas",
+  "el toldo de lona con sus vientos, la mesa con mercancía genérica, hielera y bancos, y los vendedores",
+  "palos de amarre en cada embarcadero y un farol de palo en cada orilla",
+  "de noche: el foco del toldo y los faroles, con su charco de luz y su reflejo en el agua"
+ ],
+ "animado": "las balsas cruzan con su estela corta y curva, atracan y vuelven vacías, el balsero clava la vara y empuja (o camina en el agua) y cruza la cubierta en cada orilla, la gente baja a la balsa, cruza sentada, desembarca y sube por el sendero hasta perderse en el monte, la gente de la orilla anda, las vetas curvas de la corriente bajan serpenteando y las balsas se mecen",
+ "gente": true,
+ "poses": [
+  "sentado",
+  "caminar",
+  "de_pie",
+  "atender"
+ ],
+ "distancia_m": [
+  30,
+  260
+ ],
+ "caja_m": [
+  440,
+  640,
+  18
+ ]
+}

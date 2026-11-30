@@ -1,0 +1,90 @@
+{
+ "tipo": "geotermizar",
+ "clase": "evento",
+ "cuando": "una geotérmica binaria por fases: se abre la ladera, brilla el yacimiento, el fluido sube, se separa, mueve la turbina y vuelve por la reinyección",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "geotermica"
+   ],
+   "requerido": true,
+   "descripcion": "la geotermica sobre la que corre el fluido, con corte: true (sigue SUS pozos, tuberías y capas; con «abrir» o «todo» el evento tapa la cara del corte con la ladera hasta su t). Cámara: de frente al corte, azimut = rumbo, elevación 12–30°, la pieza entera (dist_m 650–950) para abrir, calentar, subir y reinyectar; mira = «<pieza>.intercambiadores» o «<pieza>.separador», dist_m 90–180, para separar y binario"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "abrir",
+    "calentar",
+    "subir",
+    "separar",
+    "binario",
+    "reinyectar",
+    "todo"
+   ],
+   "descripcion": "qué parte del recorrido se ve en `dur`: abrir (la ladera que tapa la cara del corte se corre como lámina y deja ver las capas), calentar (el yacimiento brilla de abajo hacia arriba), subir (el fluido sube solo por los pozos productores, uno tras otro, en pulsos), separar (entra una corriente al separador y salen dos de colores distintos: vapor y salmuera), binario (el circuito orgánico se llena, la turbina arranca y un pulso de electricidad sale por el borde), reinyectar (salmuera y condensado bajan fríos por los pozos de reinyección) o todo (las seis seguidas y luego el circuito entero a la vez). Lo ya cumplido queda encendido y quieto: solo se mueve la fase más reciente; varios eventos de la misma pieza se encadenan"
+  },
+  "pozos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "descripcion": "cuántos pozos productores se encienden (por defecto, los que dibuja la pieza; nunca más que esos). La cifra que diga la voz va en la capa 2D con su respaldo"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de los pulsos y del giro (didáctica: no es un caudal ni una potencia)"
+  },
+  "previas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "si al empezar una fase las anteriores ya se ven cumplidas, encendidas y quietas (el yacimiento caliente, los pozos llenos) aunque no tengan evento propio"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "geotermica"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "la ladera que tapa el corte se corre como lámina; el yacimiento se enciende de abajo hacia arriba y titila; el fluido sube en pulsos por cada pozo productor, uno tras otro; en el separador una corriente se parte en vapor y salmuera de dos colores; el circuito orgánico se llena, chispea en los intercambiadores y la turbina arranca con rampa; un pulso de electricidad sale por el borde; el fluido frío baja por la reinyección; lo cumplido queda encendido y quieto",
+ "contiene": [
+  "el yacimiento como lente achatada que brilla de abajo hacia arriba",
+  "un tubo en rayos X por pozo productor y por pozo de reinyección, que se llena con su frente claro",
+  "el colector de las cabezas de pozo al separador",
+  "las dos salidas del separador en colores distintos: vapor y salmuera",
+  "el circuito orgánico cerrado entre intercambiadores y turbina, en otro color",
+  "un rotor con álabes en la turbina, que gira",
+  "los pulsos de electricidad por el borde",
+  "la ladera que tapa la cara del corte y se corre como lámina al abrir"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "geotermizar",
+  "pieza": "campo",
+  "fase": "todo",
+  "pozos": 7,
+  "vel": 1
+ },
+ "distancia_m": [
+  90,
+  950
+ ]
+}

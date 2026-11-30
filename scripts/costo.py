@@ -29,7 +29,15 @@ escribe en memoria/). Va al cerrar cada pieza, después de registrarla con memor
              serie es <serie>-parte-N y la investigación compartida de la serie, el id de la serie
   --flujo    hilo | dato | investigacion | ideas | video | departamento | historia | explica | sabias | congreso |
              video3d | serie | youtube | carrusel (memoria.FLUJOS_COSTO)
-  --run      una o varias corridas de la pieza (el Workflow del guion, sus reanudaciones, el «Plano»…); sin --run, la última
+  --run      una o varias corridas de la pieza (el Workflow del guion, sus reanudaciones, el «Plano»…). Sin --run (m338,
+             m351, m359, m362) se registran TODAS las corridas cuyo args.trabajo es el de la pieza (sesiones/video3d-<slug>,
+             sesiones/historia-<slug>, sesiones/serie-<serie>/parte-N…), nunca «la última del proyecto»: con otra sesión
+             en paralelo esa es de otra pieza. Sin ninguna, o si la pieza casa con trabajos distintos, falla (exit 1) y
+             pide --run o --trabajo. Con --run o --ultimo, una corrida cuyo trabajo es de otra pieza falla salvo --forzar;
+             la del TRABAJO padre de una serie (sesiones/serie-x, la investigación compartida) se acepta con una parte
+             (x-parte-N) como pieza (m422)
+  --trabajo  la carpeta de sesión de la pieza (sesiones/<…>) cuando el slug no basta para hallarla
+  --reasignar  deja que una corrida ya registrada con OTRA pieza pase a esta (sin él, memoria.py se niega: m362)
   --entrega  la carpeta entregada: con su guion.json mide `minutos_pieza`, el reloj desde que arrancó la primera
              corrida hasta la entrega (incluye voz, render y esperas; se omite si no cae entre 0 y 24 h). Pásala
              siempre: sin ella la agenda solo sabe cuánto tardaron los agentes («solo agentes» en sus órdenes)
@@ -44,8 +52,11 @@ Cada corrida es una entrada de memoria/costos.json → costos[] (registrar la mi
 van aquí: ya están en el registro de cada pieza como `creditos_voz`. `scripts/agenda.py` lee las dos cosas para que
 cada orden de producción lleve la mediana medida de su flujo (con ≥ 3 mediciones) y no el estimado fijo.
 
+Un costo mal asignado se quita con `python3 scripts/memoria.py --quitar-costo RUN [--pieza P]` (m351).
+
 Uso: python3 scripts/costo.py [--run wf_xxx … | --ultimo] [--json] [--proyecto DIR] [--listar]
-     python3 scripts/costo.py --registrar --pieza P --flujo F [--run wf_xxx … | --ultimo] [--entrega DIR] [--dry-run]
+     python3 scripts/costo.py --registrar --pieza P --flujo F [--run wf_xxx … | --ultimo] [--trabajo sesiones/…]
+                              [--entrega DIR] [--reasignar] [--forzar] [--dry-run]
 Salida: 0 ok · 1 no se encontró el run · 2 uso incorrecto (con --registrar, el código de memoria.py --costo: 2 si
         rechaza la entrada)
 """
@@ -94,6 +105,78 @@ def runs_disponibles(proyecto):
             if os.path.isdir(d) and d not in [x[1] for x in out]:
                 out.append((os.path.getmtime(d), d))
     out.sort(reverse=True)
+    return out
+
+
+# ---------- la pieza de cada corrida (m338, m351, m359, m362) ----------
+# Prefijos de las carpetas de sesión por flujo (sesiones/<prefijo>-<slug>); `video` vive en sesiones/<slug>/video.
+PREFIJOS_TRABAJO = ("video3d", "historia", "serie", "explica", "sabias", "congreso", "departamento", "youtube", "carrusel",
+                    "noticias", "video", "dato", "hilo", "investigacion")
+
+
+def norma_pieza(s):
+    """La forma comparable de una pieza o de un trabajo: sin «sesiones/», sin fecha, sin el prefijo del flujo y con «/»
+    como «-». sesiones/serie-el-caso/parte-5 y 2026-11-16-el-caso-parte-5 dan las dos «el-caso-parte-5»."""
+    s = str(s or "").strip().strip("/")
+    s = re.sub(r"^(\./)?sesiones/", "", s)
+    s = re.sub(r"/video$", "", s)          # /video: sesiones/<slug>/video
+    s = s.replace("/", "-")
+    for _ in range(2):
+        s = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", s)
+        pre = next((x for x in PREFIJOS_TRABAJO if s.startswith(x + "-")), None)
+        if pre:
+            s = s[len(pre) + 1:]
+    return s
+
+
+def trabajo_de_run(run_dir):
+    """El args.trabajo de una corrida: del resumen del runner (<sesión>/workflows/<run>.json) o, si la corrida no ha
+    terminado y aún no lo hay, la carpeta sesiones/… que más nombra su journal. None si no se sabe (p. ej. /hilo)."""
+    run_id = os.path.basename(run_dir)
+    sesion_dir = os.path.dirname(os.path.dirname(os.path.dirname(run_dir)))
+    rj = os.path.join(sesion_dir, "workflows", run_id + ".json")
+    if os.path.exists(rj):
+        try:
+            args = json.load(open(rj, encoding="utf-8")).get("args")
+            if isinstance(args, str):
+                args = json.loads(args)
+            if isinstance(args, dict) and args.get("trabajo"):
+                return str(args["trabajo"]).rstrip("/")
+        except (json.JSONDecodeError, ValueError, OSError):
+            pass
+    journal = os.path.join(run_dir, "journal.jsonl")
+    if not os.path.exists(journal):
+        return None
+    cuenta = {}
+    with open(journal, encoding="utf-8", errors="replace") as fh:
+        for ruta in re.findall(r"sesiones/[A-Za-z0-9_.\-/]+", fh.read()):
+            partes = ruta.rstrip("/.").split("/")
+            if "." in partes[-1]:
+                partes = partes[:-1]
+            # sesiones/<trabajo> o sesiones/serie-x/parte-N (la parte de una serie es su propio trabajo)
+            n = 3 if len(partes) >= 3 and re.match(r"^parte-\d+$", partes[2]) else 2
+            if len(partes) >= 2 and not partes[1].startswith("_"):
+                t = "/".join(partes[:n])
+                cuenta[t] = cuenta.get(t, 0) + 1
+    return max(sorted(cuenta), key=cuenta.get) if cuenta else None
+
+
+def es_de_pieza(trabajo, meta):
+    """¿La corrida de ese trabajo es de la pieza (su forma `meta`, de norma_pieza)? La suya, o (m422) la del TRABAJO padre
+    de una serie cuando la pieza es una parte: la investigación compartida corre en sesiones/serie-x y se registra con
+    la parte que la pagó (x-parte-N)."""
+    t = norma_pieza(trabajo)
+    return t == meta or (bool(t) and re.fullmatch(re.escape(t) + r"-parte-\d+", meta or "") is not None)
+
+
+def corridas_de_pieza(runs, pieza, trabajo=None):
+    """Las corridas cuyo trabajo es el de la pieza: [(run_dir, trabajo)]. Con `trabajo`, las de ese trabajo exacto."""
+    meta = norma_pieza(trabajo or pieza)
+    out = []
+    for _, d in runs:
+        t = trabajo_de_run(d)
+        if t and (t.rstrip("/") == trabajo.rstrip("/") if trabajo else norma_pieza(t) == meta):
+            out.append((d, t))
     return out
 
 
@@ -273,7 +356,7 @@ def minutos_hasta_entrega(regs, entrega):
     return round(m, 1) if 0 < m <= 24 * 60 else None
 
 
-def registrar(runs_dir, pieza, flujo, entrega=None, dry_run=False, memoria_py=None):
+def registrar(runs_dir, pieza, flujo, entrega=None, dry_run=False, memoria_py=None, reasignar=False):
     """--registrar: el resumen de cada corrida → un JSON temporal → memoria.py --costo (que escribe memoria/costos.json)."""
     regs = []
     for run_dir in runs_dir:
@@ -298,7 +381,8 @@ def registrar(runs_dir, pieza, flujo, entrega=None, dry_run=False, memoria_py=No
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump({"costos": regs}, fh, ensure_ascii=False)
-        cmd = [sys.executable, memoria_py or os.path.join(RAIZ, "scripts", "memoria.py"), "--costo", tmp] + (["--dry-run"] if dry_run else [])
+        cmd = [sys.executable, memoria_py or os.path.join(RAIZ, "scripts", "memoria.py"), "--costo", tmp] + (["--dry-run"] if dry_run else []) \
+            + (["--reasignar"] if reasignar else [])
         return subprocess.run(cmd).returncode
     finally:
         os.unlink(tmp)
@@ -361,11 +445,14 @@ def main():
     p.add_argument("--flujo", help="con --registrar: el flujo de la pieza (historia, explica, video, sabias…)")
     p.add_argument("--entrega", help="con --registrar: la carpeta entregada (mide el reloj hasta la entrega)")
     p.add_argument("--dry-run", action="store_true", help="con --registrar: imprime y no escribe")
+    p.add_argument("--trabajo", help="con --registrar: la carpeta de sesión de la pieza (sesiones/…) si el slug no basta (m338)")
+    p.add_argument("--reasignar", action="store_true", help="con --registrar: una corrida ya registrada con otra pieza pasa a esta (m362)")
+    p.add_argument("--forzar", action="store_true", help="con --registrar: registra una corrida aunque su trabajo sea de otra pieza")
     a = p.parse_args()
     if a.registrar and not (a.pieza and a.flujo):
         p.error("--registrar exige --pieza <id o slug> y --flujo <flujo>")
-    if not a.registrar and (a.pieza or a.flujo or a.entrega or a.dry_run):
-        p.error("--pieza, --flujo, --entrega y --dry-run van con --registrar")
+    if not a.registrar and (a.pieza or a.flujo or a.entrega or a.dry_run or a.trabajo or a.reasignar or a.forzar):
+        p.error("--pieza, --flujo, --entrega, --trabajo, --reasignar, --forzar y --dry-run van con --registrar")
 
     runs = runs_disponibles(a.proyecto)
     if a.listar:
@@ -373,7 +460,7 @@ def main():
             print("sin runs en %s" % raiz_proyecto(a.proyecto))
             return 1
         for mt, d in runs:
-            print("%s  %s" % (_dt.datetime.fromtimestamp(mt).strftime("%Y-%m-%d %H:%M"), os.path.basename(d)))
+            print("%s  %s  %s" % (_dt.datetime.fromtimestamp(mt).strftime("%Y-%m-%d %H:%M"), os.path.basename(d), trabajo_de_run(d) or "-"))
         return 0
     dirs = []
     for nombre in a.run or []:
@@ -385,6 +472,22 @@ def main():
             print("ERROR: no se encontró el run %s en %s (usa --listar)" % (nombre, raiz_proyecto(a.proyecto)), file=sys.stderr)
             return 1
         dirs.append(cand[0])
+    if a.registrar and not dirs and not a.ultimo:
+        # m338/m351/m359/m362: sin --run, las corridas cuyo trabajo es el de la pieza (nunca la última del proyecto)
+        cands = corridas_de_pieza(runs, a.pieza, a.trabajo)
+        trabajos = sorted({t for _, t in cands})
+        if not cands:
+            print("ERROR: ninguna corrida de %s tiene el trabajo de la pieza %s%s; pásala con --run wf_xxx (o --trabajo "
+                  "sesiones/…). Las últimas: %s" % (raiz_proyecto(a.proyecto), a.pieza, " (%s)" % a.trabajo if a.trabajo else "",
+                  ", ".join("%s %s" % (os.path.basename(d), trabajo_de_run(d) or "-") for _, d in runs[:5]) or "ninguna"),
+                  file=sys.stderr)
+            return 1
+        if len(trabajos) > 1:
+            print("ERROR: la pieza %s casa con trabajos distintos (%s): elige con --trabajo o --run" % (a.pieza, ", ".join(trabajos)),
+                  file=sys.stderr)
+            return 1
+        print("corridas de %s (%s): %s" % (a.pieza, trabajos[0], ", ".join(os.path.basename(d) for d, _ in cands)))
+        dirs = [d for d, _ in reversed(cands)]   # de la más vieja a la más nueva
     if not dirs:
         if not (a.ultimo or runs):
             p.error("indica --run wf_xxx o --ultimo")
@@ -393,7 +496,14 @@ def main():
             return 1
         dirs.append(runs[0][1])
     if a.registrar:
-        return registrar(dirs, a.pieza, a.flujo, a.entrega, a.dry_run)
+        # con --run o --ultimo: una corrida cuyo trabajo se sabe y es de otra pieza no se registra sin --forzar (m351)
+        meta = norma_pieza(a.trabajo or a.pieza)
+        ajenas = [(os.path.basename(d), t) for d in dirs for t in [trabajo_de_run(d)] if t and not es_de_pieza(t, meta)]
+        if ajenas and not a.forzar:
+            print("ERROR: %s es de otro trabajo, no de la pieza %s; revisa --run (o usa --forzar si de verdad es suya)"
+                  % ("; ".join("%s → %s" % x for x in ajenas), a.pieza), file=sys.stderr)
+            return 1
+        return registrar(dirs, a.pieza, a.flujo, a.entrega, a.dry_run, reasignar=a.reasignar)
     rs = []
     for run_dir in dirs:
         r = analizar_run(run_dir)

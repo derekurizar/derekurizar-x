@@ -1,0 +1,44 @@
+{
+ "id": "minigaraje",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: una casa de ciudad cae; la cortina del garaje se enrolla y adentro hay una tienda (rollos de tela, mostrador, tijera de sastre); con la voz el garaje pasa al acento.",
+ "cuando": "La voz cuenta que un negocio empezó en casa (en el garaje, en la sala, en un cuarto que daba a la calle): la primera tienda de una empresa o de una familia; ilustración genérica, nunca la casa real.",
+ "parametros": {
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Qué es, arriba a la izquierda, ≤ 26 caracteres: «La primera tienda · 1953» (el año con respaldo); la marca «Ilustración» va siempre."
+  },
+  "enciende_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que el garaje se enciende en el acento (si no viene, a los 3 s de entrar)."
+  },
+  "etiqueta": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La etiqueta junto al garaje encendido, ≤ 16 caracteres (por defecto «El garaje»)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "rotulo": "La primera tienda · 1953"
+  }
+ },
+ "tamano": [
+  600,
+  560
+ ],
+ "fondo": "ninguno",
+ "sonido": "carpeta",
+ "sonidos": [
+  {
+   "id": "lampara",
+   "en": "enciende",
+   "si_no": 3.0
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

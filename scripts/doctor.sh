@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Hilos · doctor: comprueba el entorno y reporta OK / AVISO / ERROR.
 #
-# Uso: bash scripts/doctor.sh
+# Uso: bash scripts/doctor.sh [--voz]   (--voz: antes de una corrida con voz real; sin whisper la escucha V11 es ERROR, m313)
 # Salida: 0 si no hay ERROR (los AVISO no fallan) · 1 con algún ERROR
 set -u
+VOZ_DOCTOR=0; [[ "${1:-}" == "--voz" ]] && VOZ_DOCTOR=1
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$RAIZ"
 ERRORES=0; AVISOS=0
@@ -67,7 +68,24 @@ if command -v swiftc >/dev/null; then ok "swiftc (las caras de las fotos con Vis
 # /video: ffmpeg/ffprobe, los agentes, el workflow, el comando, las plantillas verticales, la música y los efectos fijos
 if command -v ffmpeg >/dev/null && command -v ffprobe >/dev/null; then ok "ffmpeg y ffprobe ($(ffmpeg -version | head -1 | cut -d' ' -f1-3))"; else aviso "falta ffmpeg (brew install ffmpeg): /video no funcionará"; fi
 if [[ -s design/iconos/catalogo.json ]]; then ok "design/iconos/: biblioteca fija de iconos ($(python3 -c "import json; print(len(json.load(open('design/iconos/catalogo.json'))['iconos']))") iconos)"; else aviso "falta design/iconos/catalogo.json (make iconos): /video no podrá usar iconos"; fi
-if command -v whisper-cli >/dev/null && [[ -s "${HILOS_WHISPER:-sesiones/_descargas/whisper/ggml-small.bin}" ]]; then ok "whisper-cli y su modelo (escucha V11 de /video)"; else aviso "sin whisper-cli o sin modelo (opcional: brew install whisper-cpp · make whisper): /video salta la escucha V11"; fi
+# m309/m313: la escucha V11 (whisper.cpp) se salta EN SILENCIO si falta el binario o el modelo, así que aquí se avisa
+# fuerte (y se repite al final); con --voz (make doctor VOZ=1, antes de una corrida con voz real) es ERROR. Un modelo
+# cortado (una descarga interrumpida) es siempre ERROR: whisper-cli falla con él.
+WH_MODELO="${HILOS_WHISPER:-sesiones/_descargas/whisper/ggml-small.bin}"; WH_TAM=487601967; WH_FALTA=""; WH_MSG=""
+if ! command -v whisper-cli >/dev/null; then WH_FALTA="whisper-cli"; fi
+if [[ ! -s "$WH_MODELO" ]]; then WH_FALTA="${WH_FALTA:+$WH_FALTA y }el modelo $WH_MODELO"
+else
+  WH_B="$(stat -f%z "$WH_MODELO" 2>/dev/null || stat -c%s "$WH_MODELO" 2>/dev/null || echo 0)"
+  if [[ -z "${HILOS_WHISPER:-}" && "$WH_B" -ne "$WH_TAM" ]] || [[ "$WH_B" -lt 10000000 ]]; then
+    error "el modelo de whisper $WH_MODELO pesa $WH_B bytes (va $WH_TAM): descarga cortada; bórralo y corre make whisper"; WH_FALTA="${WH_FALTA:+$WH_FALTA y }un modelo sano"
+    WH_MSG="el modelo $WH_MODELO está cortado: la escucha V11 fallará (bórralo y corre make whisper)"
+  fi
+fi
+if [[ -z "$WH_FALTA" ]]; then ok "whisper-cli y su modelo (escucha V11 de /video y de toda la mesa)"
+else
+  [[ -n "$WH_MSG" ]] || WH_MSG="FALTA $WH_FALTA: la escucha V11 se SALTARÁ en toda corrida con voz real (brew install whisper-cpp && make whisper)"
+  if [[ "${VOZ_DOCTOR:-0}" == 1 ]]; then error "$WH_MSG"; elif [[ "$WH_FALTA" != *"modelo sano"* ]]; then aviso "$WH_MSG"; fi
+fi
 for f in scripts/video.py scripts/numeros_es.py scripts/video_grabar.js scripts/video_animar.js video/escena.html video/cierre.html video/golpe.html video/gancho.html video/comun.css video/comun.js video/explica.html video/animaciones/catalogo.json video/animaciones/cadena.js scripts/animaciones.py video/animar.js .claude/agents/video-gancho.md referencias/roles/video-gancho.md referencias/ganchos.md referencias/cierres.md .claude/agents/video-guionista.md .claude/agents/video-critico.md .claude/agents/video-animador.md referencias/roles/video-animador.md .claude/workflows/video.js .claude/commands/video.md referencias/roles/video-guionista.md referencias/roles/video-critico.md referencias/flujo-video.md design/musica/catalogo.json design/sfx/catalogo.json sesiones/_fixture_video/guion.json sesiones/_fixture_video/ganchos.json sesiones/_fixture_video/seleccion.json; do
   [[ -s "$f" ]] || aviso "falta $f (/video no estará disponible)"
 done
@@ -106,7 +124,7 @@ for f in scripts/congreso.py video/hemiciclo.html referencias/congreso/captura.j
   [[ -s "$f" ]] || aviso "falta $f (/congreso no estará disponible)"
 done
 [[ -s sesiones/_congreso/base/votos.csv ]] || aviso "falta sesiones/_congreso/base/votos.csv (la base de votaciones de /congreso: se siembra con la de sesiones/como-vota-el-congreso/base y crece con congreso.py importar)"
-for id in whoosh tic pulso impacto grave riser resolucion foco voto mazo sello; do
+for id in whoosh tic pulso impacto grave riser resolucion foco voto mazo sello whip papel marcador obturador polaroid teclas campanilla cuerda hojas carpeta alfiler escaner casete lampara roce disco; do
   [[ -s "design/sfx/$id.wav" ]] || aviso "falta design/sfx/$id.wav (biblioteca FIJA de efectos: se genera UNA vez con scripts/sfx.py --importar; /video montar no funcionará)"
 done
 
@@ -179,6 +197,7 @@ NAJ="$(ls sesiones/*/visuales/*.ajuste.json 2>/dev/null | wc -l | tr -d ' ')"
 
 echo
 echo "Recuerda: si acabas de crear o editar agentes en .claude/agents/, reinicia Claude Code para que los registre."
+[[ -n "$WH_FALTA" ]] && echo "!!! WHISPER: $WH_MSG"
 echo "[doctor] $ERRORES error(es) · $AVISOS aviso(s)"
 [[ $ERRORES -eq 0 ]] || exit 1
 exit 0

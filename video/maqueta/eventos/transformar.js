@@ -150,6 +150,10 @@
         const ordDe = (dist, i) => ajusta(clamp(centroAfuera ? dist * 0.9 + 0.1 * hz(i, 7) : hz(i, 8), 0, 1), i);
         const ob = { pid, e, cuerpo, R, H, D, hD, tU, hz, ajusta, viejo: [], pilas: [], tramos: [], mont: [], carros: [], hc };
         const pc = parte(e.x, e.y, 0, hc);   // la parte del centro (suelos), sin giro
+        // si la pieza ya dibuja SU nave (trebol con `fabrica` en callecitas u obra), aquí no va otra: una fábrica, un papel
+        // (C3D18); la de la pieza se hunde con `ultimo` por ctx.cuadro.epoca[pieza].hunde
+        const pzD = (ctx.M.piezas || []).find((q) => q.id === pid);
+        const naveAjena = !!(pzD && pzD.fabrica && pzD.nave && (pzD.epoca === "callecitas" || pzD.epoca === "obra"));
         const L = (x, y, lev) => [(x - e.x) / M, (gnd(x, y) - hc) / M + lev, -(y - e.y) / M];
         const quad = (acc, a, b, c, d, lev, col) => { cara(pc, [L(...a, lev), L(...b, lev), L(...c, lev), L(...d, lev)], col, UP, acc); };
 
@@ -188,7 +192,7 @@
           });
           // la fábrica de tejidos genérica: nave de dientes de sierra con ventanales, portón y su chimenea aparte
           const fu = 0.02 * R, fv = -0.18 * R, fL = Math.min(56, 0.62 * (su[1] - su[0]) - 6), fW = Math.min(24, 0.4 * (sv[1] - sv[0])), fH = 6.5;
-          {
+          if (!naveAjena) {
             const [x, y] = W(fu, fv), p = parte(x, y, ro), b0 = Math.min(sueloL(p, -fL / 2, -fW / 2), sueloL(p, fL / 2, fW / 2), 0);
             caja(p, -fL / 2 - 0.3, fL / 2 + 0.3, b0 - 0.6, 0.6, -fW / 2 - 0.3, fW / 2 + 0.3, cZoc);
             caja(p, -fL / 2, fL / 2, 0.6, fH, -fW / 2, fW / 2, cMuro, { sinTapa: true });
@@ -222,7 +226,7 @@
             if (Math.hypot(u, v) > 0.88 * R) return true;
             for (const c of sv) if (Math.abs(v - c) < aCalle / 2 + b + 2) return true;
             for (const c of su) if (Math.abs(u - c) < aCalle / 2 + a + 2) return true;
-            if (Math.abs(u - fu) < fL / 2 + a + 5 && Math.abs(v - fv) < fW / 2 + b + 8) return true;
+            if (!naveAjena && Math.abs(u - fu) < fL / 2 + a + 5 && Math.abs(v - fv) < fW / 2 + b + 8) return true;
             if (u > pu0 - a - 3 && u < pu1 + a + 3 && v > pv0 - b - 3 && v < pv1 + b + 3) return true;
             return false;
           };
@@ -360,9 +364,11 @@
             tira([e.x, e.y], [e.x + Math.cos(dk.al) * 1.0 * R * M, e.y + Math.sin(dk.al) * 1.0 * R * M], 14, true);
             for (const sg of [1, -1]) tira(dk.P(sg * (dk.Ld / 2 - 0.5)), dk.P(sg * (dk.Ld / 2 + dk.Ls)), Wd - 0.8, true);
           }
-          const nd = 28;                                         // la plancha del cruce
-          for (let i = 0; i < nd; i++) { const a0 = TAU * i / nd, a1 = TAU * (i + 1) / nd, r = 19;
-            qs.push({ d: 0, q: [[e.x, e.y], [e.x + Math.cos(a0) * r * M, e.y + Math.sin(a0) * r * M], [e.x + Math.cos(a1) * r * M, e.y + Math.sin(a1) * r * M], [e.x, e.y]], col: cAsf.clone().multiplyScalar(0.92), lev: 0.33, acc: "c" }); }
+          // el cruce: las tres calzadas se juntan bajo los puentes; un triángulo chico de asfalto tapa la cuña entre ellas
+          // (sin disco ni anillo: un círculo en el centro se lee como rotonda)
+          { const dks = ob.decks, rc = 7 / Math.sin(Math.PI / 3) + 0.6;
+            const V = dks.map((dk) => [e.x + Math.cos(dk.al + Math.PI / 3) * rc * M, e.y + Math.sin(dk.al + Math.PI / 3) * rc * M]);
+            if (V.length === 3) qs.push({ d: 0, q: [V[0], V[1], V[2], V[2]], col: cAsf.clone().multiplyScalar(0.95), lev: 0.34, acc: "c" }); }
           qs.sort((a, b) => a.d - b.d);
           const aC = malla.nueva(), aR = malla.nueva(), cc = [0], cR = [0];
           for (const q of qs) { quad(q.acc === "c" ? aC : aR, ...q.q, q.lev, q.col); cc.push(aC.idx.length); cR.push(aR.idx.length); }
@@ -392,10 +398,21 @@
         // ================= LA OBRA (siempre): el terreno de tierra, los montículos que se empujan, volteos y obreros
         {
           const NR = 26, NSc = 72, aT = malla.nueva(), cT = [0], Rt = 1.0 * R, ph0 = 6 * hz(0, 71);
-          const rad = (i, j) => Rt * (i / NR) * (1 + (i === NR ? 0.06 * (hz(j % NSc, 70) - 0.5) : 0));
-          // el suelo removido no es plano: ondula hasta ≈ 0.5 m (se apaga en la orilla), y la luz lo dibuja
-          const und = (x, y) => { const u = (x - e.x) / M, v = (y - e.y) / M, r = Math.hypot(u, v) / Rt;
-            return (0.16 * (1 + Math.sin(u * 0.13 + ph0) * Math.cos(v * 0.11 - ph0)) + 0.09 * (1 + Math.sin(u * 0.31 - v * 0.27 + 2 * ph0))) * (1 - ctx.suave(0.86, 1.02, r)); };
+          // la orilla no es un círculo: entra y sale en lóbulos lentos (un parche de obra, no un disco que se lee como meseta)
+          const orilla = (j) => { const a = TAU * (j % NSc) / NSc;
+            return 0.07 * Math.sin(3 * a + ph0) + 0.045 * Math.sin(5 * a - 2 * ph0) + 0.03 * (hz(j % NSc, 70) - 0.5) - 0.04; };
+          // los lóbulos van en TODOS los anillos: el frente que se abre (setDrawRange por anillo) tampoco es un círculo; con
+          // |orilla| ≤ 0.17 el radio crece con i en cada ángulo y los anillos no se cruzan
+          const rad = (i, j) => Rt * (i / NR) * (1 + orilla(j) * Math.sqrt(i / NR));
+          // el suelo removido (y el jardín de después) es una CAPA PLANA pegada al relieve del set: sigue el suelo vértice a
+          // vértice, sin ondular ni levantarse (una meseta con borde se lee como un cerro). Las capas van escalonadas para que
+          // ninguna asome por otra (además del polygonOffset de su material): suelo viejo 0.06–0.08 m · tierra/jardín 0.14 ·
+          // fondo de zanja 0.20 · bordos y montones encima. La orilla se funde: sus dos últimos anillos van hacia el tono del
+          // suelo del mundo y bajan a 0.04 m en el borde mismo (no hay escalón que se lea)
+          const und = () => 0, LT = 0.14, levT = (i) => (i >= NR ? 0.04 : LT);
+          // la tierra va cerca del suelo del set (un tono de tierra removida, no un ámbar que se lea como disco): un 35 % del
+          // suelo en todo el terreno, y la orilla (sus tres últimos anillos) se funde del todo
+          const funde = (i) => (i >= NR - 1 ? 0.75 : i >= NR - 2 ? 0.55 : i >= NR - 3 ? 0.45 : 0.35);
           const quadU = (acc, Q, base, col, ref) => cara(pc, Q.map(([x, y, lv]) => L(x, y, base + und(x, y) + (lv || 0))), col, ref || UP, acc);
           // ---- lo que se lee de lejos en la tierra: ZANJAS (fondo oscuro, paredes, bordos de tierra sacada a los lados) a lo
           // largo de donde van las pilas, y MONTONES de tierra sacada; cada cosa en el anillo de su distancia (se abre con la tierra)
@@ -411,9 +428,9 @@
               if (hz(k * 50 + j, 74) < 0.12) continue;                     // la zanja no es corrida: tiene cortes donde se pasa
               const sa = z.s0 + (z.s1 - z.s0) * j / n, sb = z.s0 + (z.s1 - z.s0) * (j + 1) / n, A = z.P(sa), B = z.P(sb);
               const Q = (P, o) => [P[0] + nx * o * M, P[1] + ny * o * M];
-              const alt = 1.25 + 0.35 * hz(k * 50 + j, 75);
+              const alt = 0.55 + 0.25 * hz(k * 50 + j, 75);                 // bordos bajos: tierra sacada, no un dique
               porAnillo[anillo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)].push(() => {
-                const fo = (P, o) => L(...Q(P, o), 0.24 + und(...Q(P, o)));   // el fondo: apenas sobre la tierra, oscuro; lo hondo lo dicen las paredes
+                const fo = (P, o) => L(...Q(P, o), 0.2 + und(...Q(P, o)));   // el fondo: apenas sobre la tierra, oscuro; lo hondo lo dicen las paredes
                 cara(pc, [fo(A, -1.9), fo(B, -1.9), fo(B, 1.9), fo(A, 1.9)], cFondo, UP, aZ);
                 for (const sg of [-1, 1]) {
                   const o0 = sg * 1.9, o1 = sg * 3.1, o2 = sg * 5.6;
@@ -424,25 +441,31 @@
             }
           });
           const pZ = { ...pc, acc: aZ };
-          for (let i = 0; i < 16; i++) {                                    // montones de tierra sacada: dos o tres lomos cada uno
-            const a = TAU * hz(i, 77), r = (0.18 + 0.68 * hz(i, 78)) * R, x = e.x + Math.cos(a) * r * M, y = e.y + Math.sin(a) * r * M, s = 1 + 0.7 * hz(i, 79);
-            const P0 = [(x - e.x) / M, (gnd(x, y) - hc) / M + 0.18 + und(x, y), -(y - e.y) / M], g = TAU * hz(i, 80);
+          // montones de tierra sacada: CHICOS y BAJOS (≈ 3 m de ancho, ≤ 1.3 m de alto), repartidos por todo el terreno en
+          // anillos (ninguno en el centro del nudo ni sobre las calzadas que van a llegar): «la tierra se mueve» sin un cerro
+          const lineas = ejes.map((z) => [z.P(0), z.ph]).concat(cuerpo && ob.decks ? ob.decks.map((dk) => [[e.x, e.y], dk.al]) : []);
+          const NMo = 30, libre = (x, y) => !lineas.some(([A, ph]) => Math.abs(((x - A[0]) * -Math.sin(ph) + (y - A[1]) * Math.cos(ph)) / M) < 10);
+          for (let i = 0; i < NMo; i++) {
+            const a = TAU * (i + 0.6 * hz(i, 77)) / NMo * 7 % TAU, r = (0.24 + 0.68 * ((i + hz(i, 78)) / NMo)) * R;
+            const x = e.x + Math.cos(a) * r * M, y = e.y + Math.sin(a) * r * M, s = 0.75 + 0.5 * hz(i, 79);
+            if (!libre(x, y)) continue;
+            const P0 = [(x - e.x) / M, (gnd(x, y) - hc) / M + LT, -(y - e.y) / M], g = TAU * hz(i, 80);
             porAnillo[anillo(x, y)].push(() => {
-              gema(pZ, P0, 6.5 * s, 2.6 * s, 5 * s, g, TIE[i % 3].clone().multiplyScalar(0.92 + 0.12 * hz(i, 81)));
-              gema(pZ, [P0[0] + 4.5 * s * Math.cos(g), P0[1], P0[2] + 4.5 * s * Math.sin(g)], 4.2 * s, 1.8 * s, 3.6 * s, g + 0.9, TIE[(i + 1) % 3].clone().multiplyScalar(0.9));
-              if (hz(i, 82) < 0.5) gema(pZ, [P0[0] - 3.8 * s * Math.sin(g), P0[1], P0[2] + 3.8 * s * Math.cos(g)], 3.4 * s, 1.5 * s, 3 * s, g - 0.7, TIE[(i + 2) % 3].clone().multiplyScalar(0.96));
+              gema(pZ, P0, 3.2 * s, 1.05 * s, 2.6 * s, g, TIE[i % 3].clone().multiplyScalar(0.92 + 0.12 * hz(i, 81)));
+              if (hz(i, 82) < 0.6) gema(pZ, [P0[0] + 2.6 * s * Math.cos(g), P0[1], P0[2] + 2.6 * s * Math.sin(g)], 2.1 * s, 0.75 * s, 1.8 * s, g + 0.9, TIE[(i + 1) % 3].clone().multiplyScalar(0.9));
             });
           }
           for (let i = 0; i < NR; i++) {
             for (let j = 0; j < NSc; j++) {
-              const a0 = TAU * j / NSc, a1 = TAU * (j + 1) / NSc, r0 = rad(i, j), r1 = rad(i + 1, j), r1b = rad(i + 1, j + 1);
+              const a0 = TAU * j / NSc, a1 = TAU * (j + 1) / NSc, r0 = rad(i, j), r1 = rad(i + 1, j), r1b = rad(i + 1, j + 1), r0b = rad(i, j + 1);
               const P = (r, a) => [e.x + Math.cos(a) * r * M, e.y + Math.sin(a) * r * M];
               // tierra removida: manchas suaves (dos ondas lentas por radio y ángulo), sin alternar celda a celda (no es un damero)
               const am = (j + 0.5) * TAU / NSc;
               const w1 = 0.5 + 0.5 * Math.sin(am * 3 + i * 0.23 + ph0) * Math.cos(i * 0.17 - am * 2 + ph0);
               const w2 = 0.5 + 0.5 * Math.sin(am * 5 - i * 0.29 + 2 * ph0);
-              const col = TIE[0].clone().lerp(TIE[1].clone().lerp(TIE[2], w2), 0.55 * w1).multiplyScalar(0.97 + 0.03 * hz(i * NSc + j, 72));
-              quadU(aT, [P(r0, a0), P(r1, a0), P(r1b, a1), P(r0, a1)], 0.18, col);
+              const col = TIE[0].clone().lerp(TIE[1].clone().lerp(TIE[2], w2), 0.55 * w1).multiplyScalar(0.97 + 0.03 * hz(i * NSc + j, 72)).lerp(tonos.suelo || tonos.campo, funde(i));
+              const [Pa, Pb, Pc, Pd] = [P(r0, a0), P(r1, a0), P(r1b, a1), P(r0b, a1)];
+              cara(pc, [L(...Pa, levT(i)), L(...Pb, levT(i + 1)), L(...Pc, levT(i + 1)), L(...Pd, levT(i))], col, UP, aT);
             }
             cT.push(aT.idx.length);
             for (const f of porAnillo[i]) f();
@@ -453,9 +476,9 @@
           for (let i = 0; i < 9; i++) {
             const a = TAU * hz(i, 80), r = (0.15 + 0.6 * hz(i, 81)) * R, b = a + (hz(i, 82) - 0.5) * 1.2, r2 = clamp(r + (hz(i, 83) - 0.5) * 0.4 * R, 0.1 * R, 0.8 * R);
             const A = [e.x + Math.cos(a) * r * M, e.y + Math.sin(a) * r * M], B = [e.x + Math.cos(b) * r2 * M, e.y + Math.sin(b) * r2 * M];
-            const p = parte(A[0], A[1], 0), s = 0.9 + 0.6 * hz(i, 84);
-            gema(p, [0, 0, 0], 7 * s, 2.8 * s, 6 * s, TAU * hz(i, 85), TIE[i % 3].clone().multiplyScalar(0.95));
-            gema(p, [3 * s, 0, 2 * s], 4 * s, 1.6 * s, 3.5 * s, TAU * hz(i, 86), TIE[(i + 1) % 3].clone().multiplyScalar(0.9));
+            const p = parte(A[0], A[1], 0), s = 0.8 + 0.4 * hz(i, 84);           // chicos y bajos: ≈ 3.5 m, ≤ 1.4 m
+            gema(p, [0, LT, 0], 3.6 * s, 1.15 * s, 3 * s, TAU * hz(i, 85), TIE[i % 3].clone().multiplyScalar(0.95));
+            gema(p, [2 * s, LT, 1.4 * s], 2.2 * s, 0.75 * s, 1.9 * s, TAU * hz(i, 86), TIE[(i + 1) % 3].clone().multiplyScalar(0.9));
             const u0 = F.mont[0] + (F.mont[1] - F.mont[0] - 0.18) * hz(i, 87);
             const mt = { m: poner(p, mCuerpo, 3), A, B, t0: tU(u0), t1: tU(u0 + 0.18 + 0.06 * hz(i, 88)) };
             ob.mont.push(mt);
@@ -567,7 +590,9 @@
         o.tierra.m.material.uniforms.uTinte.value = o.cuerpo ? 0.9 * ease(ent(F.verde[0], F.verde[1])) : 0;
         // zanjas y montones: se abren con la tierra y se aplanan cuando se asfalta y se siembra
         if (o.tierra.z) { const kz = 1 - ease(ent(F.calles[0], F.verde[1]));
-          o.tierra.z.visible = nr > 0 && kz > 0.01; o.tierra.z.geometry.setDrawRange(0, o.tierra.cZ[nr]); o.tierra.z.scale.set(1, Math.max(1e-3, kz), 1); }
+          // se HUNDEN bajo el jardín (no se aplastan contra el plano del centro: en una ladera, aplastados, asomaban ocre por
+          // encima del verde)
+          o.tierra.z.visible = nr > 0 && kz > 0.01; o.tierra.z.geometry.setDrawRange(0, o.tierra.cZ[nr]); o.tierra.z.position.y = o.hc - (1 - kz) * 1.8 * M; }
         // los montículos: crecen, se empujan de A a B y se aplanan
         for (const mt of o.mont) {
           const k = (t - mt.t0) / Math.max(1e-3, mt.t1 - mt.t0), vis = k > 0 && k < 1;

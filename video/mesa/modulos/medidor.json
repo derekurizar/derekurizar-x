@@ -1,0 +1,33 @@
+{
+ "id": "medidor",
+ "clase": "cifra",
+ "descripcion": "Medidor semicircular con la franja de la meta o del límite en papel: la aguja sube al valor con un leve rebote, lo que se pasa del límite se pinta en el acento y debajo queda el valor en grande.",
+ "cuando": "La voz dice un valor frente a una meta, un rango o un límite (inflación frente a la meta, un contaminante frente a la norma) y lo que importa es si se pasa.",
+ "parametros": {
+  "valor": {"tipo": "numero", "requerido": true, "descripcion": "Dónde queda la aguja, crudo y en la unidad de la escala; con respaldo."},
+  "texto_valor": {"tipo": "texto", "requerido": true, "descripcion": "El valor como se lee en grande debajo («6.5 %»)."},
+  "min": {"tipo": "numero", "requerido": false, "descripcion": "El inicio de la escala (por defecto 0); se lee en el extremo izquierdo."},
+  "max": {"tipo": "numero", "requerido": true, "descripcion": "El final de la escala; se lee en el extremo derecho. Si el valor lo pasa, la aguja queda en el tope."},
+  "meta_desde": {"tipo": "numero", "requerido": false, "descripcion": "Dónde empieza la franja de la meta; sin él, la franja es una raya fina en `meta_hasta` (un límite solo)."},
+  "meta_hasta": {"tipo": "numero", "requerido": true, "descripcion": "Dónde termina la meta o el límite; lo que la aguja pase de aquí se pinta en el acento."},
+  "meta_texto": {"tipo": "texto", "requerido": false, "descripcion": "La meta con quien la fija, en JetBrains Mono («La meta: 4 % ± 1 (Banco de Guatemala)»); ≤ 52 caracteres (dos líneas)."},
+  "valor_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que la aguja cruza la meta y entra el valor."}
+ },
+ "ejemplo": {
+  "datos": {
+   "valor": 6.5,
+   "texto_valor": "6.5 %",
+   "min": 0,
+   "max": 10,
+   "meta_desde": 3,
+   "meta_hasta": 5,
+   "meta_texto": "La meta: 4 % ± 1 (Banco de Guatemala)"
+  }
+ },
+ "tamano": [600, 560],
+ "fondo": "ninguno",
+ "sonido": "riser",
+ "sonidos": [{"id": "impacto", "en": "valor"}],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

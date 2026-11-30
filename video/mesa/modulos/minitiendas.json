@@ -1,0 +1,67 @@
+{
+ "id": "minitiendas",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Tiendas genéricas 3D iguales brotan una a una en filas sobre una losa mientras un contador sube a la cantidad exacta; la última cae aparte, pasa al acento y queda con su etiqueta. Ilustración.",
+ "cuando": "La voz dice cuántas tiendas o locales llegó a tener un negocio y nombra una (la número N); una sola cantidad con respaldo (más de 48, en tandas). Para 2–3 lugares, minisucursales.",
+ "parametros": {
+  "cantidad": {
+   "tipo": "numero",
+   "requerido": true,
+   "descripcion": "Cuántas tiendas (entero, con respaldo); el contador llega a este número."
+  },
+  "cantidad_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que empiezan a levantar las tiendas (si no viene, al entrar)."
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Qué se cuenta, bajo el contador (tiendas, sucursales, locales)."
+  },
+  "destaca_texto": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La etiqueta de la última tienda, la que la voz nombra (≤ 30 caracteres); sin ella, la última solo pasa al acento."
+  },
+  "destaca_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que encienden la última (si no, al caer)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "cantidad": 40,
+   "rotulo": "tiendas",
+   "destaca_texto": "Tienda 40 · Casa Pavón"
+  }
+ },
+ "tamano": [
+  640,
+  560
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "voto",
+   "en": "cantidad",
+   "si_no": 0.3
+  },
+  {
+   "id": "tic",
+   "en": "cantidad",
+   "si_no": 0.3,
+   "desfase": 2.4
+  },
+  {
+   "id": "lampara",
+   "en": "destaca",
+   "si_no": 2.9
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

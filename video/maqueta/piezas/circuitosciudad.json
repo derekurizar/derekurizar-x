@@ -1,0 +1,151 @@
+{
+ "tipo": "circuitosciudad",
+ "clase": "pieza",
+ "cuando": "subestación genérica con circuitos en postes a sectores de ciudad y cargas esenciales aparte: el reparto eléctrico, un corte de carga por circuitos",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "dónde va la subestación (un lugar del mundo o [x, y] en metros en un esquema). Ocupa ≈ 900 m de diámetro (con la torre de control, ≈ 1.3 km): va mejor en la receta campo o con `suelo: \"liso\"`, sin `edificios` ni `ambiente` encima (la pieza trae su ciudad)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el frente del patio (grados; 0 = este, 90 = norte): la línea de llegada entra por detrás, la caseta queda al frente. La subestación de cerca: mira «<id>.subestacion», azimut = rumbo + 90, elevación 18–30°, dist_m 90–160; la ciudad con todos sus circuitos: dist_m 700–1100, elevación 35–55°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = patio de 70 × 52 m, postes de 10.5 m, sectores de 92 m a 255–405 m de la subestación; una maqueta, no a escala)"
+  },
+  "circuitos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos circuitos salen hacia sectores de la ciudad (uno por sector, repartidos alrededor; no es el número real de ninguna subestación)"
+  },
+  "en_esquema": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.45,
+   "descripcion": "qué fracción de los circuitos entra al esquema de corte: esos se tiñen de acento con `resaltar` de la pieza; se eligen lo más repartidos posible (manchas dispersas, no un barrio), sin afirmar cuáles ni en qué orden caen"
+  },
+  "esenciales": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "hospital",
+    "bomberos",
+    "radio",
+    "torre-aeropuerto"
+   ],
+   "descripcion": "las cargas esenciales, cada una con su circuito propio fuera del esquema: hospital (cruz genérica en la azotea, marquesina, planta de emergencia), bomberos (portones, torre de mangueras, camión con sirena), radio (antena de celosía con balizas), torre-aeropuerto (torre de control con faro y un tramo de pista). Formas genéricas: ninguna es como en Guatemala"
+  },
+  "semaforos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un semáforo en el cruce de cada sector: cicla (16 s) y los carros paran en rojo; sin él, los carros pasan sin parar"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    30
+   ],
+   "defecto": 10,
+   "descripcion": "gente por las aceras de los sectores (las dos primeras, de pie a la entrada del hospital si lo hay); figuras genéricas, ningún operador"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el ángulo y la distancia de cada sector, el desvío de su línea, el alto, color y lotes de cada edificio, qué ventanas se encienden, la fase de cada semáforo"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "carro",
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "red",
+  "tipo": "circuitosciudad",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "circuitos": 6,
+  "en_esquema": 0.45,
+  "esenciales": [
+   "hospital",
+   "bomberos",
+   "radio",
+   "torre-aeropuerto"
+  ],
+  "semaforos": true,
+  "personas": 10,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "subestación de distribución genérica: patio de grava con bordillo, malla perimetral con postes, largueros y portón",
+  "pórticos de entrada de celosía con aisladores y la línea de alta que llega por detrás desde dos torres",
+  "dos transformadores de potencia: cuba, radiadores con aletas, tanque conservador, bornes de porcelana con faldones",
+  "barra elevada sobre aisladores de poste y una fila de interruptores (uno por circuito) con bornes, gabinete y la trinchera de cables",
+  "caseta de control con puerta, ventanas, aire acondicionado y reflectores en postes",
+  "postes de salida alrededor del patio y, por circuito, una línea de postes de concreto con cruceta, tres aisladores y tres conductores con catenaria; transformador de poste al llegar",
+  "sectores de ciudad: losa con dos calles que se cruzan, rayas, pasos de cebra, bordillos, edificios de 1–6 pisos con zócalo, cornisas, pretil, ventanas, tinacos y equipos en la azotea",
+  "farolas, árboles de banqueta y un semáforo en cada cruce",
+  "hospital genérico con ala, marquesina de urgencias, cruz en la azotea, planta de emergencia y estacionamiento",
+  "estación de bomberos con tres portones, torre de mangueras y un camión con sirena",
+  "antena de radio de celosía a franjas con vientos, platos y balizas, con su caseta",
+  "torre de control con fuste, cabina de vidrio, faro giratorio, edificio bajo y un tramo de pista con eje, umbral y luces de borde",
+  "carros y gente"
+ ],
+ "animado": "los semáforos ciclan y los carros de cada cruce se detienen en rojo y cruzan en verde (posición = función de t); la gente camina por las aceras; las balizas de la antena y la torre parpadean, la sirena del camión alterna y el faro de la torre gira; de noche ventanas, farolas, portones, la cruz y la cabina de la torre encendidas. Con `resaltar`, los circuitos del esquema (o el de `elemento`) se tiñen de acento: sus postes, sus conductores y la mancha de su sector",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  60,
+  1200
+ ],
+ "caja_m": [
+  1300,
+  1300,
+  70
+ ]
+}

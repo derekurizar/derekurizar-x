@@ -1,0 +1,77 @@
+{
+ "id": "reloj",
+ "clase": "animacion",
+ "descripcion": "Un reloj de pared cuyas agujas corren de una hora a la siguiente cuando la voz la dice (el minutero da las vueltas que pasan); cada hora deja su renglón debajo.",
+ "cuando": "La voz cuenta una noche o un día por sus horas (se abre la sesión, llega el dictamen, se vota): 2 a 4 momentos en orden, con la hora de cada uno respaldada.",
+ "parametros": {
+  "horas": {
+   "tipo": "lista",
+   "requerido": true,
+   "descripcion": "De 2 a 4 {hora: «HH:MM» en 24 h (con respaldo), texto: qué pasó, ≤ 24 caracteres}, en orden; si una pasa de medianoche, el reloj sigue adelante."
+  },
+  "hora1_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que se escribe el primer renglón (el reloj ya marca esa hora)."
+  },
+  "hora2_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que las agujas corren a la segunda hora."
+  },
+  "hora3_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que las agujas corren a la tercera hora."
+  },
+  "hora4_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que las agujas corren a la cuarta hora."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "horas": [
+    {
+     "hora": "21:30",
+     "texto": "se abre la sesión"
+    },
+    {
+     "hora": "23:10",
+     "texto": "llega el dictamen"
+    },
+    {
+     "hora": "23:58",
+     "texto": "se vota"
+    }
+   ]
+  }
+ },
+ "tamano": [
+  600,
+  700
+ ],
+ "fondo": "ninguno",
+ "sonido": "tictac",
+ "sonidos": [
+  {
+   "id": "tic",
+   "en": "hora1"
+  },
+  {
+   "id": "tic",
+   "en": "hora2"
+  },
+  {
+   "id": "tic",
+   "en": "hora3"
+  },
+  {
+   "id": "tic",
+   "en": "hora4"
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

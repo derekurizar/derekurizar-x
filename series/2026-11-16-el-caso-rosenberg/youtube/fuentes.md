@@ -1,0 +1,233 @@
+# Fuentes · el caso Rosenberg
+
+Cada hecho que quedó en el video, con las fuentes que lo respaldan, por capítulo.
+
+## Capítulo 1 · El muerto que acusó al presidente (0:00)
+
+- El abogado Rodrigo Rosenberg fue asesinado a tiros el 10 de mayo de 2009, en la zona 14 de la capital, junto a la Avenida de las Américas, después de andar en bicicleta.
+  - CICIG (sentencia de apelaciones): https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Prensa Libre (hemeroteca): https://www.prensalibre.com/hemeroteca/caso-rosenberg/
+  - CBS News (AP): https://www.cbsnews.com/news/did-guatemalan-pres-order-lawyer-killed-12-05-2009
+- Rodrigo Rosenberg, abogado, es asesinado hacia las 8:10 de la mañana en la Zona 14 de la capital, mientras descansaba tras salir en bicicleta.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Time: https://content.time.com/time/world/article/0,8599,1953486,00.html
+- En el funeral de Rosenberg, el lunes 11 de mayo, se repartieron copias del video.
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Tras el funeral el video se difundió por internet, y la televisión lo pasó una y otra vez.
+  - CBS News (AP): https://www.cbsnews.com/news/did-guatemalan-pres-order-lawyer-killed-12-05-2009
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+  - Prensa Libre (hemeroteca): https://www.prensalibre.com/hemeroteca/caso-rosenberg/
+- En el video Rosenberg señaló como responsables de su muerte al presidente Colom, a su esposa Sandra Torres, al empresario Gregorio Valdez y al secretario privado Gustavo Alejos.
+  - CICIG (sentencia de apelaciones): https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Prensa Libre (hemeroteca): https://www.prensalibre.com/hemeroteca/caso-rosenberg/
+  - Cooperativa (Chile): https://cooperativa.cl/presidente-de-guatemala-no-renunciara-por-video-que-lo-implica-en-crimen-de-abogado/prontus_nots/2009-05-13/100127.html
+- Rosenberg grabó el video en la oficina del periodista Mario David García, en la Avenida La Reforma, días antes de morir.
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+  - CICIG (sentencia de apelaciones): https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Rosenberg graba un video, a inicios de mayo de 2009, en que advierte que, si lo ven, ya estará muerto por culpa del presidente Colom.
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- García dijo a la AP y a TIME que Rosenberg acudió a él en busca de ayuda; a la AP, que era para grabar el video y difundirlo en su programa de radio «Hablando Claro» si le pasaba algo.
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Según la declaración al Ministerio Público que recoge la CICIG, Luis Mendizábal y luego Mario David García le recomendaron a Rosenberg grabar un video; Mendizábal le sugirió a García para hacer la grabación. *(una fuente)*
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Luis Mendizábal, amigo de Rosenberg, dijo que fue él quien repartió el video: «Yo repartí los 150 discos que él había dejado».
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Rosenberg grabó un video en que decía que, si se hacía público, ya estaría muerto, y señalaba a Colom, Sandra Torres, Gregorio Valdez y Gustavo Alejos. *(una fuente)*
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- En el video, Rosenberg señala como responsables de su muerte a Colom, a Sandra Torres, a Gregorio Valdez y a Gustavo Alejos, por los asesinatos de Khalil y Marjorie Musa.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Prensa Libre: https://www.prensalibre.com/?p=253457
+- En su video, Rosenberg dijo que fue abogado de Khalil y Marjorie Musa y acusó de su muerte al presidente Colom, a Sandra Torres, a Gustavo Alejos y a Gregorio Valdez.
+  - Prensa Libre (Hemeroteca): https://www.prensalibre.com/hemeroteca/caso-rosenberg/
+  - CICIG (confirmación de sentencia): https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Time: https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+
+## Capítulo 2 · Los Musa y el banco (1:59)
+
+- Khalil Musa y su hija Marjorie son asesinados a tiros en la capital.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Time: https://content.time.com/time/world/article/0,8599,1953486,00.html
+- Khalil Musa y su hija Marjorie Musa fueron asesinados por un grupo del crimen organizado en la Avenida Petapa y 35 Calle, zona 12 de la capital, al salir de su empresa Lacetex.
+  - CICIG (informe 2012): https://www.cicig.org/history/uploads/documents/2012/0030-20120828-DOC01-EN.pdf
+  - Time: https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+  - CBS News: https://www.cbsnews.com/news/did-guatemalan-pres-order-lawyer-killed-12-05-2009
+- En el video Rosenberg dijo que su cliente Khalil Musa fue asesinado por oponerse a negocios ilícitos en Banrural, banco de capital mixto con el Estado como accionista mayoritario.
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - Reuters (vía Stabroek News): https://www.stabroeknews.com/2009/05/13/news/guyana/video-of-murdered-lawyer-stirs-scandal-in-guatemala/
+  - Cooperativa (Chile): https://cooperativa.cl/presidente-de-guatemala-no-renunciara-por-video-que-lo-implica-en-crimen-de-abogado/prontus_nots/2009-05-13/100127.html
+- Según el video, el asesinato de los Musa estaba ligado a la oferta de ponerlos al frente de las juntas de Banrural y Anacafé.
+  - CICIG (confirmación de sentencia): https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Time: https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Rosenberg cuenta a Luis Mendizábal que Gustavo Alejos le exigió dejar de decir que el gobierno mató a los Musa. *(una fuente)*
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Según un testigo citado por la CICIG, Rosenberg contó que Gustavo Alejos le pidió por teléfono dejar de decir que el gobierno había asesinado a los Musa. *(una fuente)*
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Para la CICIG, Rosenberg se culpaba por la muerte de Marjorie Musa: al parecer, había aconsejado a Khalil no aceptar los cargos en Banrural y Anacafé. *(una fuente)*
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- El 12 de enero de 2010 la CICIG presentó los resultados del caso: en la base de datos del caso Musa había 6.427 documentos; Banrural gestiona 53 cuentas del Consejo de Cohesión Social y la investigación continuaba. *(una fuente)*
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- La CICIG deja abiertas sus pesquisas sobre Banrural, Anacafé y Fedecocagua, señaladas en el video; Banrural gestiona 53 cuentas del Consejo de Cohesión Social. *(una fuente)*
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- El Tribunal Primero de Sentencia condenó a siete hombres por el caso Musa: dos a 48 años, cuatro a 40 años y uno a 8 años por asociación ilícita. *(una fuente)*
+  - CICIG (informe 2012): https://www.cicig.org/history/uploads/documents/2012/0030-20120828-DOC01-EN.pdf
+
+## Capítulo 3 · Un gobierno contra las cuerdas (3:49)
+
+- Colom negó toda relación con el crimen y llamó falso el video; dijo no ser asesino ni narcotraficante.
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - Reuters (vía Stabroek News): https://www.stabroeknews.com/2009/05/13/news/guyana/video-of-murdered-lawyer-stirs-scandal-in-guatemala/
+- Colom negó su participación en la muerte de los Musa y de Rosenberg en entrevistas, entre ellas una en CNN.
+  - Prensa Libre (Hemeroteca): https://www.prensalibre.com/hemeroteca/caso-rosenberg/
+  - Time: https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Tras conocerse el video hubo protestas en la capital: se pidió la renuncia de Colom frente a la Casa Presidencial, entre gritos de «asesino».
+  - Reuters (vía Stabroek News): https://www.stabroeknews.com/2009/05/13/news/guyana/video-of-murdered-lawyer-stirs-scandal-in-guatemala/
+  - Cooperativa (Chile): https://cooperativa.cl/presidente-de-guatemala-no-renunciara-por-video-que-lo-implica-en-crimen-de-abogado/prontus_nots/2009-05-13/100127.html
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Las fuentes difieren sobre cuánta gente salió a protestar contra Colom en los primeros días: varios cientos el 12 de mayo (Reuters), miles al día (TIME, 2009), decenas de miles (TIME, 2010).
+  - Reuters (vía Stabroek News): https://www.stabroeknews.com/2009/05/13/news/guyana/video-of-murdered-lawyer-stirs-scandal-in-guatemala/
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+- Otto Pérez, secretario general del Partido Patriota (principal oposición), pidió que Colom se separe del cargo mientras se investiga. *(una fuente)*
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - Cooperativa (Chile): https://cooperativa.cl/presidente-de-guatemala-no-renunciara-por-video-que-lo-implica-en-crimen-de-abogado/prontus_nots/2009-05-13/100127.html
+- Los gobernadores nombrados por Colom y unos 250 de los 333 alcaldes del país expresaron su respaldo al presidente. *(una fuente)*
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+- El lunes por la noche Colom pidió oficialmente a la CICIG apoyo para esclarecer el asesinato, en un mensaje difundido por televisión e internet.
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- Colom dijo que pidió al embajador de EE. UU., Stephen McFarland, que el FBI participara en la investigación del asesinato y del video.
+  - Agencia AP (vía Telemetro): https://www.telemetro.com/internacionales/2009/05/13/colom-onu-fbi-investigar-acusaciones/2085484.html
+  - TIME (2009): https://time.com/archive/6946673/a-video-from-the-grave-sends-guatemala-into-crisis
+- La investigación pasa a la fiscalía especial adscrita a la CICIG, que recaba las pruebas que llevan a los autores materiales; la CICIG actúa como querellante adhesivo. *(una fuente)*
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- En una acción simultánea de policía, Ejército, MP y CICIG se captura a los autores materiales del asesinato.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+  - Prensa Libre: https://www.prensalibre.com/guatemala/tribunal-emite-condena-caso-rosenberg_0_299370088-html/
+- El caso Rosenberg fue el primero que la CICIG llevó a los tribunales, cuando su titular era Carlos Castresana. *(una fuente)*
+  - Prensa Libre: https://www.prensalibre.com/?p=404144
+
+## Capítulo 4 · La tesis de la CICIG (5:45)
+
+- Según la CICIG, un cheque de US$ 40.000 enviado desde Panamá llegó el 13 de mayo de 2009 a la oficina de Rosenberg y su secretaria lo mandó a Francisco Valdés Paiz; la CICIG dice que cubriría el pago del asesinato. *(una fuente)*
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- En una acción simultánea de policía, Ejército, MP y CICIG se captura a los autores materiales del asesinato.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+  - Prensa Libre: https://www.prensalibre.com/guatemala/tribunal-emite-condena-caso-rosenberg_0_299370088-html/
+- Con el celular de uno de los capturados se llega a Jesús Manuel Cardona Medina, alias Memín, el intermediario que contrató al grupo. *(una fuente)*
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Según la CICIG, Rosenberg planificó su propio asesinato: dijo ser víctima de extorsión y buscó a los hermanos Valdés Paiz, primos de su primera esposa. *(una fuente)*
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+- La CICIG establece que quien compró el celular de las supuestas amenazas fue Luis Eduardo López Florián, piloto y seguridad del propio Rosenberg. *(una fuente)*
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Rosenberg le encarga a su piloto comprar dos celulares de tarjeta, en lugares distintos y con factura a consumidor final, para usarlos y botarlos. *(una fuente)*
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- Pruebas de cobertura de radiofrecuencia muestran que el celular de las amenazas hizo y recibió llamadas desde dentro del apartamento de Rosenberg. *(una fuente)*
+  - CICIG: https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+- En conferencia televisada, Carlos Castresana presenta los resultados de la CICIG: Rosenberg pidió a dos primos de su exesposa contratar a un sicario para un supuesto extorsionista.
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+  - AP (vía NPR): https://www.npr.org/sections/thetwo-way/2010/01/guatemalan_lawyer_planned_own.html
+- Carlos Castresana, español, dirige la CICIG, el órgano investigador respaldado por la ONU.
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+  - ReVista Harvard DRCLAS: https://revista.drclas.harvard.edu/the-international-commission-against-impunity-in-guatemala/page/2
+- Tras ocho meses, la CICIG concluye que Rosenberg ordenó su propia muerte: el extorsionista era ficticio y el blanco era él.
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+  - Revista DRCLAS (Harvard): https://revista.drclas.harvard.edu/the-international-commission-against-impunity-in-guatemala/page/2
+- Tras ocho meses de investigación, la CICIG concluyó que Rosenberg encargó su propia muerte, sin que quienes la ejecutaron supieran que era él, y exoneró a Colom y a los señalados en el video.
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+  - NPR (AP): https://www.npr.org/sections/thetwo-way/2010/01/guatemalan_lawyer_planned_own.html
+- Según los investigadores, los primos contrataron a 11 sicarios sin saber que el blanco era Rosenberg; más de la mitad eran militares o policías, actuales o retirados. *(una fuente)*
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+- Según TIME, la investigación absolvió a Colom y a los acusados de cómplices. *(una fuente)*
+  - TIME: https://content.time.com/time/world/article/0,8599,1953486,00.html
+- Para la CICIG, Rosenberg se culpaba por la muerte de Marjorie Musa: al parecer, había aconsejado a Khalil no aceptar los cargos en Banrural y Anacafé. *(una fuente)*
+  - CICIG (presentación del caso): https://www.cicig.org/history/uploads/documents/2010/presentacion_caso_rosenberg.pdf
+
+## Capítulo 5 · Lo que dijeron los tribunales (7:51)
+
+- Marlon Orlando Barrientos, alias «el Soldado», fue detenido al llegar deportado de Estados Unidos, con orden de captura vigente por el caso Rosenberg.
+  - La Hora: https://lahora.gt/nacionales/sosegueda/2025/10/27/capturan-a-el-soldado-implicado-en-el-caso-rosenberg-quien-permanecio-15-anos-profugo/
+  - Emisoras Unidas: https://emisorasunidas.com/nacional/2026/04/27/alias-el-soldado-condena-asesinato-rodrigo-rosenberg/
+- En 2010 una jueza décima penal, Verónica Galicia, giró la orden de captura contra Barrientos, que estuvo prófugo 15 años. *(una fuente)*
+  - La Hora: https://lahora.gt/nacionales/sosegueda/2025/10/30/caso-rosenberg-15-anos-despues-ligan-a-proceso-a-el-soldado-ultimo-implicado-en-el-caso/
+  - La Hora: https://lahora.gt/nacionales/sosegueda/2025/10/27/capturan-a-el-soldado-implicado-en-el-caso-rosenberg-quien-permanecio-15-anos-profugo/
+- Según el MP, Barrientos sería quien condujo el vehículo en que se transportaron los asesinos del abogado Rosenberg.
+  - Emisoras Unidas: https://emisorasunidas.com/nacional/2025/10/30/caso-rosemberg-ligado-proceso-marlon-barrientos/
+  - La Hora: https://lahora.gt/nacionales/sosegueda/2025/10/30/caso-rosenberg-15-anos-despues-ligan-a-proceso-a-el-soldado-ultimo-implicado-en-el-caso/
+- El Tribunal Primero de Sentencia declara culpables a los nueve acusados del asesinato, con penas de ocho a 48 años; Lucas Santiago, quien disparó, recibe 38.
+  - Prensa Libre: https://www.prensalibre.com/guatemala/tribunal-emite-condena-caso-rosenberg_0_299370088-html/
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- El Tribunal Primero de Sentencia condenó a los autores materiales del asesinato de Rosenberg: 38 años a tres, 48 años a otro y 8 años a tres más por asociación ilícita.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - Prensa Libre: https://www.prensalibre.com/guatemala/tribunal-emite-condena-caso-rosenberg_0_299370088-html/
+- El Tribunal Primero de Sentencia declaró culpables a nueve acusados de ejecutar el asesinato, con condenas de entre ocho y 48 años de cárcel.
+  - Prensa Libre: https://www.prensalibre.com/guatemala/tribunal-emite-condena-caso-rosenberg_0_299370088-html/
+  - CICIG (sentencia de apelaciones): https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- La Sala de Apelaciones confirma por unanimidad la condena; el tribunal acredita que los Valdés Paiz pactaron el pago por matar a un supuesto extorsionador. *(una fuente)*
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- La Sala Primera de la Corte de Apelaciones del Ramo Penal declaró por unanimidad improcedentes los recursos y confirmó las condenas a los autores materiales. *(una fuente)*
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- La UEFAC acusó a los hermanos Francisco José Ramón y José Estuardo Valdés Paiz ante el Juzgado Décimo.
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+  - La Hora: https://lahora.gt/nacionales/wpcomvip/2017/05/15/caso-rosenberg-juez-clausura-provisionalmente-proceso-hermanos-valdes-paiz/
+- La fiscalía especial acusa a los hermanos Valdés Paiz ante el Juzgado Décimo; queda pendiente la audiencia de apertura a juicio. *(una fuente)*
+  - CICIG: https://cicig.org/uploads/documents/0/confirmacion_sentencia_rosenberg.pdf
+- 2017: el juez Mynor Moto cerró el proceso contra los hermanos Valdés Paiz, señalados como autores intelectuales; la Sala Cuarta lo confirmó en noviembre.
+  - Prensa Libre: https://www.prensalibre.com/?p=404144
+  - Prensa Libre: https://www.prensalibre.com/?p=418524
+  - Emisoras Unidas: https://emisorasunidas.com/2019/04/19/muere-estuardo-valde/
+- Luis Mario Paz Mejía, colaborador eficaz, se retractó en una audiencia en el IGSS y dijo que un fiscal lo obligó a declarar contra los Valdés Paiz; murió en enero de 2014. *(una fuente)*
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+- La Corte de Constitucionalidad amparó a los Valdés Paiz y ordenó no usar en su juicio la declaración de un colaborador eficaz, un revés para la CICIG. *(una fuente)*
+  - Prensa Libre: https://www.prensalibre.com/guatemala/justicia/cc-descarta-prueba-en-caso-rosenberg/
+- El juez Mynor Moto clausura provisionalmente el proceso contra los hermanos Valdés Paiz.
+  - La Hora: https://lahora.gt/nacionales/wpcomvip/2017/05/15/caso-rosenberg-juez-clausura-provisionalmente-proceso-hermanos-valdes-paiz/
+  - Prensa Libre: https://www.prensalibre.com/?p=404144
+- El juez Mynor Moto clausuró provisionalmente el proceso contra los Valdés Paiz por contradicciones entre los colaboradores eficaces y dio plazo al MP hasta el 14 de agosto. *(una fuente)*
+  - La Hora: https://lahora.gt/nacionales/wpcomvip/2017/05/15/caso-rosenberg-juez-clausura-provisionalmente-proceso-hermanos-valdes-paiz/
+- El juez Mynor Moto declara el cierre definitivo del proceso contra los hermanos Francisco y Estuardo Valdés Paiz; la Sala Cuarta de Apelaciones lo confirma.
+  - Prensa Libre: https://www.prensalibre.com/?p=404144
+  - Emisoras Unidas: https://emisorasunidas.com/2019/04/19/muere-estuardo-valde/
+- Moto declaró el cierre definitivo del proceso contra los Valdés Paiz: dictó el sobreseimiento por falta de pruebas. *(una fuente)*
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+  - Prensa Libre: https://www.prensalibre.com/?p=418524
+- La Sala Cuarta de Apelaciones confirmó el cierre de la persecución penal contra los Valdés Paiz; el MP y la CICIG habían apelado.
+  - Prensa Libre: https://www.prensalibre.com/?p=418524
+  - Emisoras Unidas: https://emisorasunidas.com/2019/04/19/muere-estuardo-valde/
+- Según Prensa Libre (2018), el gobierno de Colom salió indemne de la crisis y los tribunales apenas condenaron a los autores materiales del asesinato de Rosenberg. *(una fuente)*
+  - Prensa Libre (Hemeroteca): https://www.prensalibre.com/hemeroteca/caso-rosenberg/
+- Una jueza cierra el proceso por financiamiento electoral contra Sandra Torres (caso UNE, otro caso); nunca fue procesada por la muerte de Rosenberg.
+  - EFE (Swissinfo): https://www.swissinfo.ch/spa/exprimera-dama-sandra-torres-queda-libre-en-caso-por-corrupci%c3%b3n-en-guatemala/48096924
+  - Emisoras Unidas: https://emisorasunidas.com/2022/11/29/jueza-cierra-proceso-penal-sandra-torres-2022/
+- 2019: murió José Estuardo Valdés Paiz, de cáncer, según sus abogados.
+  - Emisoras Unidas: https://emisorasunidas.com/2019/04/19/muere-estuardo-valde/
+  - Prensa Libre: https://www.prensalibre.com/?p=418524
+- José Estuardo Valdés Paiz murió, aparentemente por un cáncer terminal.
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+  - Emisoras Unidas: https://emisorasunidas.com/2019/04/19/muere-estuardo-valde/
+- Estuardo Valdés Paiz muere de cáncer de hígado, según sus abogados. *(una fuente)*
+  - Emisoras Unidas: https://emisorasunidas.com/2019/04/19/muere-estuardo-valde/
+- La PNC capturó a Nelson Wilfredo Santos Estrada, guardaespaldas de los hermanos Valdés Paiz, en Malacatán, San Marcos; la orden de captura pedida por la FECI databa de 2010.
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+  - La Hora: https://lahora.gt/nacionales/oscar-canel/2022/04/01/caso-rosenberg-ligan-a-proceso-a-quien-era-guardaespaldas-de-los-hermanos-valdes-paiz/
+- En su primera declaración ante el Juzgado Tercero Penal, Santos Estrada fue ligado a proceso por asesinato y enviado a prisión preventiva.
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+  - La Hora: https://lahora.gt/nacionales/oscar-canel/2022/04/01/caso-rosenberg-ligan-a-proceso-a-quien-era-guardaespaldas-de-los-hermanos-valdes-paiz/
+- La PNC capturó a Nelson Wilfredo Santos Estrada, exguardaespaldas de los Valdés Paiz, y fue ligado a proceso.
+  - La Hora: https://lahora.gt/nacionales/oscar-canel/2022/04/01/garcia-gudiel-busca-que-caso-en-su-contra-no-siga-en-mayor-riesgo/
+  - Prensa Libre: https://www.prensalibre.com/?p=11671483
+- El Juzgado Tercero Penal condenó a Barrientos el 27 de abril de 2026 por su participación en el caso Rosenberg.
+  - Emisoras Unidas: https://emisorasunidas.com/nacional/2026/04/27/alias-el-soldado-condena-asesinato-rodrigo-rosenberg/
+  - TN23: https://www.tn23.tv/condenan-a-ultimo-implicado-en-el-caso-rosenberg/
+- El Juzgado Tercero Penal ligó a proceso a Barrientos por asesinato y asociación ilícita y lo dejó en prisión preventiva.
+  - Emisoras Unidas: https://emisorasunidas.com/nacional/2025/10/30/caso-rosemberg-ligado-proceso-marlon-barrientos/
+  - La Hora: https://lahora.gt/nacionales/sosegueda/2025/10/30/caso-rosenberg-15-anos-despues-ligan-a-proceso-a-el-soldado-ultimo-implicado-en-el-caso/

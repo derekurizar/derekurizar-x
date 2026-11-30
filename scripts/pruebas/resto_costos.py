@@ -10,6 +10,9 @@ comprueba que memoria/costos.json quedó como estaba).
   costo-entrega     costo.py: el reloj hasta la entrega (y una entrega vieja no mide nada)
   costo-cli         costo.py --registrar --dry-run por la línea de comandos: no escribe; sin --pieza o con otro flujo, exit 2
   memoria-costo     memoria.py --costo: resuelve la pieza por slug, la misma corrida reemplaza, --dry-run no escribe
+  costo-pieza       costo.py (m338/m351/m359/m362): la corrida de una pieza por su args.trabajo, nunca la última ajena;
+                    la del TRABAJO padre de una serie vale para sus partes (m422) y no para otra serie
+  memoria-quitar    memoria.py --quitar-costo RUN (m351) y --costo sin --reasignar no pasa una corrida a otra pieza (m362)
   m22               validate.py M22: el registro bueno pasa; run repetido, flujo desconocido y minutos negativos fallan
   medianas          agenda.medidas: mediana con ≥ 3 mediciones, estimado con menos; video ≠ departamento; partes de serie
   plan              agenda.armar: cada orden lleva la mediana o el estimado y dice de dónde sale; agenda.md lo muestra
@@ -225,6 +228,84 @@ def t_memoria_costo():
         ok(rc == 2 and huella(os.path.join(raiz, "memoria/costos.json")) == antes, "--costo aceptó una entrada inválida (%s): exit %s" % (nombre, rc))
     rc, _ = callado(MM.registrar_costo, poner(raiz, "entrada/lista.json", [1, 2]))
     ok(rc == 2, "--costo aceptó un archivo que no es una entrada")
+
+
+def t_costo_pieza():
+    # m338/m351/m359/m362: sin --run se eligen las corridas cuyo trabajo es el de la pieza
+    for a, b in (("sesiones/video3d-avenida-reforma", "video3d-avenida-reforma"), ("sesiones/historia-litegua", "2026-11-17-litegua"),
+                 ("sesiones/serie-el-caso/parte-5", "2026-11-16-el-caso-parte-5"), ("sesiones/mi-hilo/video", "mi-hilo")):
+        ok(CO.norma_pieza(a) == CO.norma_pieza(b), "norma_pieza: %s ≠ %s (%s, %s)" % (a, b, CO.norma_pieza(a), CO.norma_pieza(b)))
+    ok(CO.norma_pieza("sesiones/serie-el-caso/parte-5") != CO.norma_pieza("video3d-avenida-reforma"), "norma_pieza confunde piezas distintas")
+    base = os.path.join(TMP, "proy-pieza")
+    d1 = corrida(base, run="wf_buena-001")
+    d2 = corrida(base, run="wf_ajena-002")
+    d3 = corrida(base, run="wf_viva-003")
+    for d, t in ((d1, "sesiones/video3d-avenida-reforma"), (d2, "sesiones/serie-el-caso/parte-5")):
+        rj = os.path.join(base, "sesion-1", "workflows", os.path.basename(d) + ".json")
+        x = leer(os.path.dirname(rj), os.path.basename(rj))
+        x["args"] = {"trabajo": t}
+        poner(os.path.dirname(rj), os.path.basename(rj), x)
+    # una corrida que no ha terminado (sin args en el runner): el trabajo sale de lo que nombra su journal
+    os.remove(os.path.join(base, "sesion-1", "workflows", "wf_viva-003.json"))
+    with open(os.path.join(d3, "journal.jsonl"), "a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"type": "result", "agentId": "a1", "result": {"archivo": "sesiones/serie-el-caso/parte-5/guion.json"}}) + "\n")
+    ok(CO.trabajo_de_run(d1) == "sesiones/video3d-avenida-reforma" and CO.trabajo_de_run(d3) == "sesiones/serie-el-caso/parte-5",
+       "trabajo_de_run: %s · %s" % (CO.trabajo_de_run(d1), CO.trabajo_de_run(d3)))
+    runs = [(3, d3), (2, d2), (1, d1)]   # la más reciente primero: la ajena va antes que la buena
+    c = CO.corridas_de_pieza(runs, "video3d-avenida-reforma")
+    ok([os.path.basename(d) for d, _ in c] == ["wf_buena-001"], "corridas_de_pieza eligió %s (va solo wf_buena-001)" % c)
+    c = CO.corridas_de_pieza(runs, "2026-11-16-el-caso-parte-5")
+    ok(sorted(os.path.basename(d) for d, _ in c) == ["wf_ajena-002", "wf_viva-003"], "corridas_de_pieza de la parte: %s" % c)
+    ok(CO.corridas_de_pieza(runs, "otra-pieza") == [], "corridas_de_pieza halló corridas de una pieza sin corridas")
+    ok([os.path.basename(d) for d, _ in CO.corridas_de_pieza(runs, "x", trabajo="sesiones/video3d-avenida-reforma")] == ["wf_buena-001"],
+       "corridas_de_pieza con --trabajo")
+    # m422: la corrida de la investigación compartida (el TRABAJO padre de la serie) se registra con una de sus partes
+    meta = CO.norma_pieza("2026-11-16-el-caso-parte-5")
+    ok(CO.es_de_pieza("sesiones/serie-el-caso", meta), "es_de_pieza: la corrida del TRABAJO padre no vale para su parte (m422)")
+    ok(CO.es_de_pieza("sesiones/serie-el-caso/parte-5", meta), "es_de_pieza: la corrida de la parte no vale para ella")
+    for ajeno in ("sesiones/serie-el-caso/parte-4", "sesiones/serie-otro-caso", "sesiones/serie-el", "sesiones/video3d-avenida-reforma"):
+        ok(not CO.es_de_pieza(ajeno, meta), "es_de_pieza: %s pasa por la parte 5 de el-caso" % ajeno)
+    ok(not CO.es_de_pieza("sesiones/serie-el-caso", CO.norma_pieza("video3d-el-caso-reforma")), "es_de_pieza: un padre que no es serie")
+    rj = os.path.join(base, "sesion-1", "workflows", "wf_ajena-002.json")
+    x = leer(os.path.dirname(rj), os.path.basename(rj))
+    x["args"] = {"trabajo": "sesiones/serie-el-caso"}
+    poner(os.path.dirname(rj), os.path.basename(rj), x)
+    real = os.path.join(RAIZ, "memoria", "costos.json")
+    antes = huella(real)
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "costo.py"), "--registrar", "--pieza", "2026-11-16-el-caso-parte-5",
+                        "--flujo", "serie", "--run", d2, "--dry-run"], capture_output=True, text=True, cwd=RAIZ)
+    ok(r.returncode == 0 and "es de otro trabajo" not in r.stderr and huella(real) == antes,
+       "costo.py --registrar --dry-run rechaza la corrida del TRABAJO padre de la serie (m422): exit %s %s" % (r.returncode, r.stderr[-300:]))
+    r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "costo.py"), "--registrar", "--pieza", "2026-11-16-otro-caso-parte-1",
+                        "--flujo", "serie", "--run", d2, "--dry-run"], capture_output=True, text=True, cwd=RAIZ)
+    ok(r.returncode == 1 and "es de otro trabajo" in r.stderr, "costo.py --registrar acepta la corrida de otra serie: exit %s" % r.returncode)
+
+
+def t_memoria_quitar():
+    raiz = raiz_nueva("memoria-quitar")
+    poner(raiz, "memoria/videos3d.json", {"videos3d": [{"id": "video3d-reforma", "slug": "reforma", "fecha": "2026-11-17"}]})
+    poner(raiz, "memoria/costos.json", {"version": 1, "costos": [entrada("wf_buena-1", "video3d-reforma", flujo="video3d"),
+                                                                 entrada("wf_ajena-2", "video3d-reforma", flujo="video3d")]})
+    costos = os.path.join(raiz, "memoria/costos.json")
+    antes = huella(costos)
+    rc, _ = callado(MM.quitar_costo, "wf_ajena-2", "video3d-reforma", True)
+    ok(rc == 0 and huella(costos) == antes, "--quitar-costo --dry-run escribió (exit %s)" % rc)
+    rc, _ = callado(MM.quitar_costo, "wf_ajena-2", "otra-pieza")
+    ok(rc == 1 and huella(costos) == antes, "--quitar-costo con otra --pieza quitó algo (exit %s)" % rc)
+    rc, _ = callado(MM.quitar_costo, "wf_", None)
+    ok(rc == 2 and huella(costos) == antes, "--quitar-costo con un comienzo ambiguo: exit %s (va 2)" % rc)
+    rc, salida = callado(MM.quitar_costo, "wf_ajena", "reforma")
+    ok(rc == 0 and [c["run"] for c in leer(raiz, "memoria/costos.json")["costos"]] == ["wf_buena-1"], "--quitar-costo no quitó la ajena:\n%s" % salida)
+    rc, _ = callado(MM.quitar_costo, "wf_no-existe")
+    ok(rc == 1, "--quitar-costo de una corrida que no está: exit %s (va 1)" % rc)
+    # m362: la misma corrida con otra pieza no se reasigna sin --reasignar
+    antes = huella(costos)
+    a = poner(raiz, "entrada/otra.json", entrada("wf_buena-1", "otra-pieza", flujo="historia"))
+    rc, salida = callado(MM.registrar_costo, a)
+    ok(rc == 2 and "--reasignar" in salida and huella(costos) == antes, "--costo pasó una corrida a otra pieza sin --reasignar: exit %s\n%s" % (rc, salida))
+    rc, salida = callado(MM.registrar_costo, a, False, True)
+    ok(rc == 0 and "pasa de /video3d" in salida and leer(raiz, "memoria/costos.json")["costos"][0]["pieza"] == "otra-pieza",
+       "--costo --reasignar: exit %s\n%s" % (rc, salida))
 
 
 def t_m22():
@@ -519,7 +600,7 @@ def t_maqueta():
 
 
 PRUEBAS = {"costo-resumen": t_costo_resumen, "costo-slug": t_costo_slug, "costo-entrega": t_costo_entrega, "costo-cli": t_costo_cli,
-           "memoria-costo": t_memoria_costo, "m22": t_m22, "medianas": t_medianas, "plan": t_plan, "ligar": t_ligar, "maqueta": t_maqueta}
+           "memoria-costo": t_memoria_costo, "costo-pieza": t_costo_pieza, "memoria-quitar": t_memoria_quitar, "m22": t_m22, "medianas": t_medianas, "plan": t_plan, "ligar": t_ligar, "maqueta": t_maqueta}
 
 
 def main():

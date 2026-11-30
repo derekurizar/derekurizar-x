@@ -1,0 +1,159 @@
+{
+ "tipo": "marchitar",
+ "clase": "evento",
+ "cuando": "la canícula sobre una milpa: nubes sin lluvia, maíz y frijol que amarillean y se doblan, suelo que se agrieta, gente que revisa",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "requerido": false,
+   "descripcion": "la parcela sobre la que pasa (la milpaseca, o cualquier pieza con `x`/`y` o `poligono`): su centro y su rumbo; o `lugar`"
+  },
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "dónde va la parcela si no hay `pieza` (su centro)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "descripcion": "hacia dónde corren los surcos (0 = este); sin él, el de la pieza o 0"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    80
+   ],
+   "defecto": 28,
+   "descripcion": "el ancho de la parcela, a través de los surcos (m)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    100
+   ],
+   "defecto": 36,
+   "descripcion": "el largo de los surcos (m); con una parcela grande las matas se espacian para no pasar de ≈ 60 mil triángulos"
+  },
+  "de": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto va de seco al empezar (0 = verde y suelo húmedo; en la segunda llamada, el `a` de la primera)"
+  },
+  "a": {
+   "tipo": "numero",
+   "requerido": true,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "cuánto queda de seco al terminar (0.5 = amarillas y dobladas a medias, por manchas; 1 = la milpa perdida, paja doblada); ilustrativo, no es un porcentaje"
+  },
+  "grietas": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuánto se agrieta el suelo cuando ya está seco (se abren placa por placa desde k ≈ 0.3; 0 = sin grietas); ilustrativo"
+  },
+  "nubes_sin_lluvia": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "nubes que cruzan la parcela mientras dura la llamada, con su sombra en el suelo, y no llueve"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "personas que recorren los surcos y se detienen a revisar (genéricas; de noche con lámpara); quietas entre llamadas"
+  },
+  "matas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "dibuja las matas (maíz con frijol); false si la pieza ya las tiene: entonces publica ctx.cuadro.marchitar[pieza] = {k, grietas}"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "al terminar, la parcela se queda quieta en su `a` hasta la llamada siguiente (false: desaparece)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: manchas de secado, placas del suelo, nubes y recorridos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "una parcela de surcos de tierra que pasa de húmeda a seca y pálida",
+  "matas de maíz (tallo y hojas, sin espiga) con frijol enredado, por cientos",
+  "hojas que se enrollan, cuelgan y van del verde al amarillo y a la paja, por manchas",
+  "tallos que se doblan",
+  "grietas que parten el suelo en placas, una tras otra",
+  "nubes que cruzan sin llover y su sombra que pasa sobre la milpa",
+  "gente que recorre los surcos y se detiene a revisar; de noche, con su lámpara"
+ ],
+ "animado": "las nubes cruzan y su sombra pasa (función de t), las matas se marchitan y se doblan por manchas, las grietas se abren placa por placa y la gente camina un tramo del surco, se detiene y vuelve; al terminar todo queda quieto en su `a` hasta la llamada siguiente",
+ "gente": true,
+ "distancia_m": [
+  30,
+  160
+ ],
+ "caja_m": [
+  36,
+  28,
+  40
+ ],
+ "ejemplo": {
+  "t": 1.0,
+  "dur": 6.0,
+  "tipo": "marchitar",
+  "lugar": [
+   0,
+   0
+  ],
+  "de": 0.0,
+  "a": 0.85,
+  "grietas": 0.6,
+  "nubes_sin_lluvia": true,
+  "gente": 3,
+  "queda": true,
+  "semilla": 1
+ }
+}

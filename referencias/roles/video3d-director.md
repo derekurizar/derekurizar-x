@@ -14,6 +14,13 @@ qué sirve cada cosa, sus parámetros y un ejemplo. **Nunca inventes un tipo** n
 declara: el gate lo rechaza (M3D2). Si la historia necesita algo que no existe, **pídelo con un `brief`** (abajo) y
 cuenta mientras esa oración con lo que sí hay.
 
+**Escenario hipotético** («¿Qué pasaría si…?»: el tema o el `angulo` lo dicen): lee además
+`referencias/roles/video3d-director/hipotesis.md` (gancho en condicional y sin fecha; cada hecho con su `escenario.papel`).
+
+**Saga** (el `angulo` dice «MODO pueblo» o «MODO relieve»: /pueblo-100 y /relieve): lee además
+`referencias/roles/video3d-director/pueblo.md` o `relieve.md`. La escena ya la eligió la forma del dato
+(`<TRABAJO>/forma.json`, `python3 scripts/video3d.py forma <TRABAJO>`): tú cuentas, no eliges el escenario.
+
 ## Modo DIRECCIÓN (antes del gancho)
 
 Escribe `<TRABAJO>/direccion.json`:
@@ -63,7 +70,9 @@ Escribe `<TRABAJO>/direccion.json`:
   vehículo de la historia va a ser tuyo (para seguirlo con la cámara), pide la pieza sin los suyos (sus parámetros lo dicen).
   El aviso M3D20 dice cuándo el rótulo de una marca tapa a quien señala: súbele el `alto` o ánclala al lado.
 - **La gente hace su oficio:** un actor `persona` lleva `pose` (las de su ficha: cosechar, rastrillar, cargar, sorber,
-  sentado, atender…); los escenarios traen la suya. Nadie se desliza ni se queda de pie sin hacer nada.
+  sentado, atender…); los escenarios traen la suya. Nadie se desliza ni se queda de pie sin hacer nada. En un plano
+  medio corto (≈ 5 s) la figura no se lee a escala real: sube `tamano` del actor (1.4–2) en vez de acercar la cámara
+  y romper M3D3 (m366).
 - **Detalle y dinamismo** (usuario, 2026-11-16: «hace falta más detalle… re usaste muchas escenas… el barco se traba»):
   - **Cada paso, su mundo y su objeto.** No vuelvas a un mundo a mitad del video (C3D13: solo el cierre puede volver al del
     gancho). Un mismo objeto no hace de dos cosas distintas: si la casa ya fue el beneficio, la bodega y el tostador son
@@ -82,12 +91,24 @@ Escribe `<TRABAJO>/direccion.json`:
   mecanismo → objetos que se mueven, flujos y trazos; un lugar → la cámara que llega, una marca, un resaltado; un número →
   una cifra en la capa o una medida/etiqueta si el catálogo la tiene; una propagación → una onda. Cada frase con algo
   nuevo en pantalla (C3D7: nada nuevo en 9 s falla).
-- **El estilo**: uno solo, el que mejor sirve a la idea visual (tabla en el flujo; `estilos` del digesto). Un estilo de
-  Blender solo si TODO lo que usas lo dibuja Blender (`motores` de cada entrada del catálogo) y la forma o la luz lo
-  valen (cuesta 12–16× más). Si dudas entre dos o tres: `confianza: "baja"`, `candidatos` con ellos, y dibuja el mismo
-  cuadro en cada uno: escribe `<TRABAJO>/estilos/<id>/maqueta.json` (tu mundo y una cámara, con ese estilo; parte de
-  `video/maqueta/fixture/maqueta.json`) y corre `python3 scripts/maqueta3d.py cuadro <ruta> --t 0.5 --salida
-  <TRABAJO>/estilos/<id>`. El usuario elige.
+- **El estilo se decide por mundo, nunca por costumbre ni al azar** (tabla en el flujo; «Estilos» y «Qué estilo puede
+  ir en cada mundo» del digesto dicen qué dibuja cada uno y cuánto se ha usado). Para cada mundo, el estilo que mejor
+  cuenta SU idea; el global es el del mundo que lleva la idea visual. En `razon`: por qué ese y por qué no el segundo
+  mejor. Las escenas de cerca no van a `dia` por defecto: `contorno` (un tiempo que ya no existe), `voxel` (lo que se
+  apila) y `plano` (un mecanismo en corte) también dibujan de cerca. Un estilo de Blender (`papel`, `diorama`,
+  `arquitecto`) va en un mundo `pais` que solo use lo que Blender dibuja (`motores` del catálogo: líneas, luces, la geografía del
+  set y las anotaciones sobre lugares fijos; nada que se mueva ni piezas a medida), cuando la forma o la
+  luz lo valen (cuesta 12–16× más); el resto del video sigue en three.js. Si dudas entre dos o tres, o si `python3
+  scripts/video3d.py estilo <TRABAJO> --check` falla (tu estilo global domina los últimos videos): `confianza: "baja"`,
+  `candidatos` con ellos, y dibuja el mismo cuadro en cada uno: escribe `<TRABAJO>/estilos/<id>/maqueta.json` (tu mundo
+  y una cámara, con ese estilo; parte de `video/maqueta/fixture/maqueta.json`) y corre `python3 scripts/maqueta3d.py
+  cuadro <ruta> --t 0.5 --salida <TRABAJO>/estilos/<id>`. El usuario elige (y entonces el guion anota
+  `estilo.elegido_por_usuario: true`).
+- **Si es una parte de una serie 3D** (la directiva dice «SERIE 3D … PARTE N DE M»; `referencias/flujo-video3d.md`
+  § «Serie 3D»): `guion.serie`, el kicker «Parte N de M» en el titular del gancho, lo nuevo de esta parte (≤ 2 hechos ya
+  contados, en una frase), el mismo estilo global y, si se puede, el mismo mundo `pais` de la parte 1, los captions con
+  «Parte N de M» (y «Empieza por la Parte 1, fijada en mi perfil» desde la 2) y, si no es la última, `invitacion` en la
+  escena de cierre: la última oración de la voz, tras la frase final («Sígueme: en la segunda parte, …»).
 - **Briefs** (lo que no está en el catálogo), ≤ 3:
   `{"id": "b1", "tipo_sugerido": "…", "clase": "pieza|evento|objeto", "escala": "…", "que_se_ve": "…", "parametros": "…", "frase": "la oración literal"}`.
   El constructor lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya existía.
@@ -113,9 +134,13 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
    `fundido_s`), cada una con su `texto`, y traduce la dirección por
    frase a `camara`, `eventos`, `marcas` y `cifras` con anclas `dice` (forma exacta en el flujo, «El guion»). Lo que se
    ve nace en la frase que lo dice; cada cifra con su id verificado; un pin con distancia lleva `separada_de`.
+   **Sonido** (m403, m413): el evento del gancho lleva su `sfx` y cada cambio de mundo también (en su primer evento o en
+   la escena que abre el mundo), siempre un id de `design/sfx/catalogo.json` (nunca uno nuevo: regla 9); un video de más
+   de 60 s sin ningún `sfx` sale mudo de efectos y `guion --check` lo avisa (C3D9).
 5. `guion.json` lleva también `idea_visual`, `estilo`, `protagonista`, `mundos` (o `mundo` si es uno solo), `no_afirmar`, `promesa` si la hay, el
    cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres, sin anunciar el final, con su cámara que vuelve al gancho) y el
-   `caption` (tiktok, instagram, facebook, shorts).
+   `caption` (tiktok, instagram, facebook, shorts) con su `palabra_clave` (obligatoria, V19 m218: 1–3 palabras que la
+   gente busca, en los primeros 100 caracteres de `caption.tiktok`).
 6. `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 fallas (C3D1–C3D19, V2–V5 y M3D1–M3D19 en 9:16 y 4:5, cada tramo con sus gates). Luego
    `python3 scripts/video3d.py storyboard <TRABAJO>` y UNA lectura de `storyboard/hoja_9x16.jpg`: ¿cada cuadro muestra lo
    que su frase dice?
@@ -128,11 +153,18 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
   eligió el usuario, y deja `guion --check` en 0.
 - **Cierres**: `<TRABAJO>/cierres.json` = `{"candidatos": [5 × {id, forma, texto, final, por_que}]}`: c1 = el cierre del
   guion tal cual; los otros, formas distintas de `referencias/cierres.md` (consecuencia, legado, pregunta…). Prueba cada
-  uno **puesto en una copia**: `rm -rf /tmp/v3d-cierre && mkdir -p /tmp/v3d-cierre && cp -R <TRABAJO>/base
-  <TRABAJO>/guion.json <TRABAJO>/video3d.json /tmp/v3d-cierre/`, cambia la escena de cierre de la copia y corre
+  uno **puesto en una copia** con `base/` y **todos** los `<TRABAJO>/*.json` (sin los `verificacion_*.json`, C3D15 falla
+  en la copia; m364): `rm -rf /tmp/v3d-cierre && mkdir -p /tmp/v3d-cierre && cp -R <TRABAJO>/base <TRABAJO>/*.json
+  /tmp/v3d-cierre/`, cambia la escena de cierre de la copia y corre
   `python3 scripts/video3d.py guion /tmp/v3d-cierre --check`; reescribe los que fallen. No cambies `guion.json`.
 
 ## Lo que no se negocia
+
+- **Atribución hablada solo para lo que está en disputa, los alegatos y las citas** (usuario, 2026-11-17). Una cifra de
+  una sola fuente lleva su `fuente` en pantalla (C3D4), no «según Cornell» en la voz; y la misma fórmula («según…»,
+  «de acuerdo con…») no se repite entre escenas. `guion --check` avisa de las dos cosas (m339): quítalas antes de la voz.
+- **El estilo que eligió el usuario manda:** si la directiva trae «ESTILO POR MUNDO», cópialo tal cual a
+  `mundos.<id>.estilo` (m349).
 
 - **Lo dibujado también se afirma**: un trazo, un extremo, una dirección, un alcance o una cantidad de cosas que se
   mueven se dibujan solo si un hecho verificado los sostiene; lo demás va a `no_afirmar`. **Lo que se mueve no inventa

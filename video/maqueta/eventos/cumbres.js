@@ -3,6 +3,7 @@
 // es un punto de luz sobre la cumbre (su `top`, el mismo de volcanes.py): un núcleo en la boca, un halo ancho que baña la
 // cima, un aro fino que la ciñe y, al encenderse, un destello y un anillo que se abre una vez. En el acento si la pieza es
 // la protagonista; en crema (la luz del estilo) si no. Sin humo ni lava: solo luz. Seek puro: todo sale de t − e.t.
+// `solo`: al empezar apaga las bocas que encendieron los cumbres anteriores sobre la misma pieza (una a la vez).
 (function (MAQ) {
   const SRGB = "c = mix(c * 12.92, 1.055 * pow(c, vec3(0.41666)) - 0.055, step(0.0031308, c));";
   const LEV = 0.08;   // la luz flota apenas sobre la boca (unidades de la escena)
@@ -43,6 +44,8 @@
     aplicar(t, e, ctx, st) {
       if (!st || t < e.t || !e.cumbres || !e.cumbres.length) return;
       const { suave, clamp } = ctx, D = Math.max(0.3, e.dur), tr = t - e.t, n = e.cumbres.length;
+      // `solo` (m298): al empezar, las bocas que encendieron los cumbres anteriores de esta pieza se apagan (en 0.6 s)
+      if (e.solo) { const k = 1 - suave(0, 0.6, tr); for (const l of st.luces) if (l.pieza === e.pieza) { l.nuc *= k; l.halo *= k; l.an *= k; } }
       const fin = e.queda !== false ? 1 : 1 - suave(D, D + 0.6, tr);
       if (fin <= 0) return;
       const w = clamp(0.9 * D / n, 0.12, 0.55);                   // lo que tarda en prender cada boca
@@ -51,7 +54,7 @@
         if (ign <= 0) return;
         const tl = Math.max(0, tr - s - w), flash = 1 + 0.7 * Math.exp(-tl * 3.5);
         const resp = 0.9 + 0.1 * Math.sin(t * 2.2 + 6.283 * ctx.hash(c[0], 3));   // la boca respira, sin humo
-        st.luces.push({ x: c[1], y: c[2], top: c[3], nuc: ign * flash * resp * fin, halo: ign * (0.85 + 0.15 * resp) * fin,
+        st.luces.push({ pieza: e.pieza, x: c[1], y: c[2], top: c[3], nuc: ign * flash * resp * fin, halo: ign * (0.85 + 0.15 * resp) * fin,
           an: ign * (1 - suave(0.7, 1.0, (tr - s) / 1.3)) * fin, fase: Math.min(0.999, (tr - s) / 1.3), prota: e.prota ? 1 : 0 });
       });
     },

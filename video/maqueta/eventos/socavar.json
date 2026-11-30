@@ -1,0 +1,146 @@
+{
+ "tipo": "socavar",
+ "clase": "evento",
+ "cuando": "socavón en corte por fases (grieta, caverna, colapso): la calle cae al hueco y queda el cráter; sobre una pieza socavon la mueve fase por fase",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "socavon"
+   ],
+   "requerido": false,
+   "descripcion": "la pieza socavon sobre la que pasa (toma su centro, `rumbo` y `tamano`). Con pieza, la pieza dibuja todo y el evento solo la MUEVE: cada cuadro le escribe por ctx.fase su avance «socavar» (grieta → caverna → colapso → cráter), así que cada fase nace en la frase de su evento. Quita entonces `socava_desde` de la pieza (con eventos manda la cadena; antes del primero la pieza queda en su `etapa`). La casa que cae es la de la pieza (`casas_caen: true`): cae entre el 57 % y el 95 % del `dur` del colapso, así que el colapso termina en la palabra que la nombra. Sin pieza, `lugar`: el evento dibuja su propio bloque de calle en corte"
+  },
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "sin pieza: el centro del socavón (un lugar del mundo o [x, y] en metros de un esquema); el bloque mide 56 m a lo largo de la calle, 16 m de fondo y 14 m de alto × tamano, con la calle arriba (sobre el suelo, como un pastel). Va mejor en un esquema con suelo liso y sin ambiente a 40 m × tamano a la redonda"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "sin pieza: hacia dónde corre la calle (grados; 0 = este). El corte pasa por el eje de la calle y el centro del socavón; la cara mira a la derecha de ese sentido y se ve de frente con azimut = rumbo, elevación 8–25°, mirando al lugar con mira_lev_m ≈ 8 × tamano y dist_m ≈ 55–80 × tamano"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "sin pieza: escala de todo (1 = metros de maqueta). Las medidas del cráter son del esquema, no de la fuente: las que se citan van en la capa 2D"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "grieta",
+    "caverna",
+    "colapso",
+    "todo"
+   ],
+   "descripcion": "qué fase cuenta este evento en su `dur`: grieta (el colector se agrieta y el agua sale y moja la tierra), caverna (el agua se lleva la tierra hacia el colector: el hueco crece bajo el asfalto, que queda como costra), colapso (la costra cae al hueco con losas y polvo y queda el cráter), todo (las tres seguidas: 22 % · 36 % · 27 % de `dur`). Varios socavar sobre el mismo lugar o pieza son UNA cadena: el bloque empieza en el estado anterior a la primera fase pedida y cada evento lo lleva a la suya (con pieza, anclar grieta, caverna y colapso a frases distintas: la pieza se mueve en cada una)"
+  },
+  "polvo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "bocanadas de polvo al caer la calzada (ilustrativo)"
+  },
+  "gente_huye": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "vecinos en la calle y la acera, quietos mirando hasta el colapso; cuando cede la calzada se alejan del borde caminando rápido y se detienen lejos (sin cifra: genéricos)"
+  },
+  "gente": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos vecinos se ven (ilustrativo; ninguna fuente cuenta a los vecinos)"
+  },
+  "casa_cae": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "sin pieza: una casa de tres pisos al borde, sin gente, se inclina y cae al cráter en el colapso (el cráter se abre hacia ella; cae entre el 30 % y el 95 % del colapso). Con pieza no se usa: va `casas_caen: true` en la pieza socavon"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el estado de la fase se queda al terminar; con false vuelve al de antes en 1.2 s"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo de la grieta, las losas, el polvo, las casas y los vecinos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "usa": [
+  "persona"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "el bloque de una cuadra en corte por el eje de la calle: calzada, acera con bordillo, postes con cables y una fila de casas de 1–2 plantas con puertas y ventanas (encendidas de noche)",
+  "bajo el asfalto: base, relleno y tierra en capas (orden y hondura de convención, sin cotas) y un colector de concreto genérico cortado a lo largo, con agua que corre por el fondo",
+  "la grieta en la corona del colector, en el acento, con el agua que sale por ella en gotas y la mancha húmeda que crece en la tierra",
+  "la caverna que crece del colector hacia arriba mientras terrones caen al agua y se van corriente abajo; el asfalto encima queda como costra y se pandea",
+  "el colapso: la costra cae al hueco por losas desde el centro, con polvo, y queda el cráter con el colector cortado en su pared y los escombros en el fondo",
+  "vecinos que miran y se alejan del borde al ceder la calzada",
+  "con casa_cae: una casa de tres pisos que se inclina y cae al cráter, sin gente"
+ ],
+ "animado": "la grieta se abre y brilla, las gotas suben por la tierra y la mancha húmeda crece; la caverna se agranda con terrones que caen y se van con el agua; la costra se pandea y cae del centro afuera con losas que dan tumbos y polvo que sube y se va; los vecinos caminan lejos del borde y se quedan; el agua del colector corre siempre. Todo función de t (sin estado entre cuadros)",
+ "gente": "vecinos genéricos (persona): de pie mirando y luego se alejan; ninguno cae ni está en la casa",
+ "distancia_m": [
+  35,
+  110
+ ],
+ "caja_m": [
+  56,
+  16,
+  24
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "socavar",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "fase": "todo",
+  "polvo": true,
+  "gente_huye": true,
+  "gente": 6,
+  "casa_cae": false,
+  "queda": true,
+  "semilla": 1
+ }
+}

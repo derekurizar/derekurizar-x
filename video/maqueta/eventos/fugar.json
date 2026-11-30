@@ -1,0 +1,86 @@
+{
+ "tipo": "fugar",
+ "clase": "evento",
+ "cuando": "agua potable en pulsos por el tubo de una callecorte hacia las casas; una parte se escapa por la toma clandestina (chorro) y la fuga (moja la tierra)",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "callecorte"
+   ],
+   "requerido": true,
+   "descripcion": "la callecorte por cuyo tubo corre el agua (su tubo, las acometidas de sus casas, su toma y su fuga). Cámara: de frente al corte, azimut = rumbo, elevación 6–15°, mira = «<pieza>.toma» o «<pieza>.fuga», dist_m 18–35 para leer los pulsos, el chorro y la mancha; mira = «<pieza>.tubo-agua», dist_m 50–80 para ver el agua recorrer la cuadra. El corte tiene que estar abierto (`abierto` de la pieza o la fase «abrir» de abrircapa)"
+  },
+  "donde": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "clandestina",
+    "fuga",
+    "ambas"
+   ],
+   "defecto": "ambas",
+   "descripcion": "por dónde se escapa el agua: la toma clandestina (chorro seguido por su manguera, en el acento), la fuga (salpica, gotea por la cara del corte y moja la tierra) o las dos"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánta agua se escapa (ilustrativo, no una proporción): el grueso del chorro de la toma, cuánto salpica y gotea la fuga, hasta dónde se moja la tierra (0 ≈ 1.4 m, 1 ≈ 4 m × tamano) y cuánto se achican los pulsos después de la toma y de la fuga"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de los pulsos (1 = ≈ 12 m/s de maqueta: llega a la toma de la cuadra de ejemplo en ≈ 2 s; un pulso cada ≈ 0.45 s). Didáctica: no es la velocidad del agua"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: al terminar el evento el agua sigue corriendo y escapándose y la mancha se queda; false: deja de salir, el agua que ya iba termina su recorrido y la mancha se seca en 2 s"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "callecorte"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "pulsos azules (un trazo de puntos con halo) avanzan por el tubo del corte de un cabo al otro; al pasar por cada casa uno chico sube por su acometida y el contador de la casa destella; en la toma clandestina un chorro seguido y grueso, en el acento, se va por la manguera; en la fuga el agua salpica hacia el frente y gotea por la cara del corte mientras la mancha húmeda crece hacia abajo con un borde vivo; después de la toma y de la fuga los pulsos siguen más chicos y más pálidos; con queda todo sigue corriendo y la mancha se queda; de noche el agua lleva halo",
+ "contiene": [
+  "pulsos de agua potable que corren por el tubo y se achican tras cada pérdida",
+  "el agua que sube por la acometida de cada casa y el destello de su contador",
+  "el chorro de la toma clandestina por su manguera (en el acento)",
+  "la salpicadura y el goteo de la fuga por la cara del corte",
+  "la mancha húmeda que crece en la tierra bajo la fuga y se queda"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 6.0,
+  "tipo": "fugar",
+  "pieza": "calle",
+  "donde": "ambas",
+  "intensidad": 0.7,
+  "vel": 1,
+  "queda": true
+ },
+ "distancia_m": [
+  20,
+  50
+ ]
+}

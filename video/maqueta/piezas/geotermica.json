@@ -1,0 +1,148 @@
+{
+ "tipo": "geotermica",
+ "clase": "pieza",
+ "cuando": "campo geotérmico binario genérico en la falda de un volcán, entero o en corte: pozos, separador, planta binaria y reinyección al mismo yacimiento",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema): ≈ 520 × 260 m a lo largo de `rumbo`; la plataforma de reinyección queda 190 m atrás, la planta en el centro, la plataforma de pozos 100 m adelante y el volcán al fondo a la derecha (225 m adelante, 40 m a la izquierda del eje). Publica los lugares plataforma, separador, intercambiadores, turbina, reinyeccion y yacimiento (en la cara del corte, a media altura del yacimiento)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el eje de la reinyección a los pozos productores y al volcán (grados; 0 = este, 90 = norte). La cara del corte mira a la derecha de ese eje: de frente al corte, azimut = rumbo, elevación 12–30°; todo el bloque: mira el lugar, dist_m 650–950; la planta: mira «<id>.turbina» o «<id>.intercambiadores», dist_m 90–180; el yacimiento y los pozos: mira «<id>.yacimiento», azimut = rumbo, elevación 5–15°, dist_m 400–600"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de dibujo, no de ningún campo real: equipos y tuberías agrandados para leerse; la gente ×1.6). Ninguna medida va en pantalla; las distancias entre pozos, plataformas y planta no son las reales"
+  },
+  "pozos_prod": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos cabezales productores hay en la plataforma (en fila, con su árbol de válvulas y un ramal al colector); en el corte, cada uno baja recto y luego se desvía hacia el lado de los productores del yacimiento, con el fluido caliente subiendo en pulsos"
+  },
+  "pozos_rein": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "cuántos cabezales de reinyección hay en su plataforma; en el corte bajan al mismo yacimiento por el otro lado, con el fluido más frío bajando en pulsos"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "con corte, el bloque baja 150 + 80·hondo m y la cara del frente muestra suelo, roca volcánica en dos estratos, la capa sello, el yacimiento líquido (con grietas y un brillo que respira; se aviva con «resaltar») y el basamento, con los pozos dibujados en la cara. Sin corte, el bloque es una tarima de tierra de 36 m: solo se ve lo de arriba"
+  },
+  "hondo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "cuán hondo se dibuja el bloque en corte (multiplica la parte de 80 m de la profundidad): más hondo, más lejos queda el yacimiento de la superficie. Ilustrativo, sin medida"
+  },
+  "volcan": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el cono del volcán con su cráter y dos domos de roca al fondo, cortados por el borde del bloque; sin él, la ladera sube suave"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "gente que pasa caminando por el camino de terracería, en los dos sentidos; sin uniforme ni rol (no son operadores). 0 = la escena «nadie»"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la ondulación del terreno, las capas, las parcelas, los árboles, las grietas y el tono de cada cara"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "campo",
+  "tipo": "geotermica",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "pozos_prod": 7,
+  "pozos_rein": 2,
+  "corte": true,
+  "hondo": 1,
+  "volcan": true,
+  "personas": 0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque-diagrama con su ladera: pasto, monte en la falda, ceniza hacia la cumbre y, con `volcan`, el cono con cráter y dos domos de roca al fondo",
+  "en el corte: suelo, roca volcánica en dos estratos, la capa sello, el yacimiento líquido con grietas y el basamento",
+  "la plataforma de pozos productores: losa de grava, contrapozos de concreto, cabezales con árbol de válvulas y volantes, ramales y el colector sobre apoyos",
+  "el separador en la plataforma: recipiente vertical genérico sobre su falda, con anillos, tapa, plataforma con barandal y escalera",
+  "tuberías elevadas sobre marcos de concreto y acero: la de vapor (aislada, con bandas y un lazo de dilatación) y la de salmuera",
+  "la planta binaria baja: losa con juntas y cerco con puerta; dos vaporizadores y dos precalentadores de coraza sobre sillas; el condensado que se junta con la salmuera",
+  "la turbina con su acople que gira y el generador con costillas sobre un pedestal; tanques y bomba del fluido orgánico; su circuito cerrado en otro color",
+  "la caseta de control con ventanas, puerta y techo con alero; lámparas en postes",
+  "la línea de reinyección elevada a su plataforma, con sus cabezales; en el corte, los pozos productores y los de reinyección bajan al mismo yacimiento por lados distintos",
+  "un cable bajo en postes cortos hasta el borde del bloque, por donde sale la electricidad (sin subestación ni torres)",
+  "parcelas sin especie con surcos, un camino de terracería con sus ramales a cada plataforma y árboles genéricos"
+ ],
+ "animado": "el fluido geotérmico sube por los productores y corre en pulsos cálidos por el colector, el separador y las tuberías de vapor y salmuera hasta los intercambiadores; la salmuera con el condensado baja más fría a la reinyección; el fluido orgánico circula en otro color por su circuito cerrado; la electricidad sale en pulsos por el cable; en el corte, el fluido se mueve despacio por el yacimiento hacia los productores y el yacimiento respira; el acople de la turbina gira; gente opcional que camina; de noche, lámparas con su charco de luz y la caseta encendida",
+ "gente": true,
+ "poses": [
+  "caminar"
+ ],
+ "distancia_m": [
+  90,
+  950
+ ],
+ "caja_m": [
+  520,
+  260,
+  420
+ ]
+}

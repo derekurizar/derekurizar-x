@@ -1,0 +1,57 @@
+{
+ "id": "minitanque",
+ "clase": "miniatura",
+ "descripcion": "Tanque de vidrio low poly: cae con el agua a «desde» %; con la voz la llave gira y el nivel baja o sube a «hasta» %; la cifra cuenta pegada al nivel y una huella marca dónde estaba.",
+ "cuando": "La voz dice cuánto queda o cuánto se llenó de algo en porcentaje (un presupuesto que se ejecuta o se vacía, un embalse que se llena, una meta cumplida); las dos cifras con respaldo.",
+ "parametros": {
+  "desde": {
+   "tipo": "numero",
+   "requerido": true,
+   "descripcion": "el nivel de partida, en % (0–100)"
+  },
+  "hasta": {
+   "tipo": "numero",
+   "requerido": true,
+   "descripcion": "el nivel al que llega, en % (0–100): la cifra que queda en grande"
+  },
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "qué mide el tanque, corto: «Presupuesto ejecutado», «Nivel del embalse» (≤ 24 caracteres)"
+  },
+  "hasta_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "las palabras de la voz con que el nivel empieza a moverse (si no, 1.1 s después de aterrizar)"
+  },
+  "acento": {
+   "tipo": "booleano",
+   "requerido": false,
+   "descripcion": "true: el agua va en el acento (cuando el líquido es lo que la voz nombra); por defecto, color agua"
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "desde": 100,
+   "hasta": 38,
+   "rotulo": "Presupuesto que queda",
+   "acento": false
+  }
+ },
+ "tamano": [
+  600,
+  560
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "riser",
+   "en": "hasta",
+   "si_no": 1.1
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

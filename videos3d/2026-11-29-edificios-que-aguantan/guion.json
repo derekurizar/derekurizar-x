@@ -1,0 +1,1373 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "casas",
+      "secuencia": 1,
+      "texto": "En Guatemala, el mismo temblor tumba una casa y deja de pie la de al lado.",
+      "titular": {
+        "kicker": "ADOBE FRENTE A BLOCK",
+        "texto": "El mismo temblor, dos casas"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 10,
+          "elevacion": 16,
+          "dist_m": 36,
+          "mira_lev_m": 2
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": -5,
+          "elevacion": 13,
+          "dist_m": 32,
+          "mira_lev_m": 2
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.4,
+          "tipo": "sacudircasas",
+          "pieza": "casas",
+          "intensidad": 0.8,
+          "danos": 0.7,
+          "polvo": true,
+          "personas": 6,
+          "semilla": 1,
+          "sfx": "grave"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "amenaza",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "No es suerte. La norma mide la amenaza sísmica de 2 a 4, y la capital y la costa sur están en lo más alto.",
+      "titular": {
+        "kicker": "NSE 2 · AGIES",
+        "texto": "Donde más tiembla"
+      },
+      "camara": [
+        {
+          "mira": "guatemala",
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 68
+        },
+        {
+          "dice": "la capital y la costa sur",
+          "mira": [
+            -90.75,
+            14.35
+          ],
+          "dist_km": 210,
+          "azimut": -10,
+          "elevacion": 50
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.8,
+            14.3
+          ],
+          "dist_km": 190,
+          "azimut": -15,
+          "elevacion": 46
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "No es suerte",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "la capital y la costa sur",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "guatemala",
+            "escuintla",
+            "champerico"
+          ]
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la capital",
+          "lugar": "guatemala",
+          "texto": "Capital",
+          "hasta": 3
+        },
+        {
+          "dice": "la costa sur",
+          "lugar": "escuintla",
+          "texto": "Escuintla",
+          "sub": "Costa sur"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "de 2 a 4",
+          "valor": "4",
+          "rotulo": "lo más alto de la escala de amenaza (de 2 a 4)",
+          "cifra": "norma-c03",
+          "fuente": "AGIES, NSE 2"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "amenaza",
+      "texto": "En 1976 no había código sísmico: el terremoto dejó más de 22 mil muertos y más de {250:f} mil viviendas destruidas, sobre todo de adobe.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "guatemala",
+          "dist_km": 90,
+          "azimut": 5,
+          "elevacion": 48
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "En 1976",
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "sfx": "grave"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "En 1976",
+          "valor": "1976",
+          "rotulo": "sin código sísmico",
+          "cifra": "anio-1976",
+          "fuente": "USGS",
+          "dura": 2.0
+        },
+        {
+          "dice": "más de 22 mil muertos",
+          "valor": "+22,000",
+          "rotulo": "muertos",
+          "cifra": "lecciones-c02",
+          "dura": 2.6
+        },
+        {
+          "dice": "mil viviendas destruidas",
+          "valor": "+250,000",
+          "rotulo": "viviendas destruidas",
+          "cifra": "lecciones-c05"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "amenaza",
+      "texto": "En el censo de 2018, el 15.3 % de las viviendas seguía siendo de adobe. Hoy, CONRED hace obligatorias las normas de AGIES, y empiezan por abajo.",
+      "camara": [
+        {
+          "dice": "seguía siendo de adobe",
+          "mira": "totonicapan",
+          "dist_km": 230,
+          "azimut": -10,
+          "elevacion": 55
+        },
+        {
+          "al": "fin",
+          "mira": "totonicapan",
+          "dist_km": 260,
+          "azimut": -5,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "seguía siendo de adobe",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "huehuetenango",
+            "santa-cruz-del-quiche",
+            "san-marcos",
+            "totonicapan"
+          ]
+        },
+        {
+          "dice": "Hoy, CONRED",
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "pieza": "frontera"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "seguía siendo de adobe",
+          "lugar": "totonicapan",
+          "texto": "Altiplano y noroccidente",
+          "sub": "Donde está la mayoría del adobe"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "15.3 %",
+          "valor": "15.3 %",
+          "rotulo": "de las viviendas, de adobe (censo 2018)",
+          "cifra": "tecnica-c15",
+          "fuente": "INE"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "suelo",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Primero, el suelo: hay que estudiarlo antes de diseñar.",
+      "titular": {
+        "kicker": "ESQUEMA · NSE 2.1",
+        "texto": "Primero, el suelo"
+      },
+      "camara": [
+        {
+          "mira": [
+            8,
+            -30
+          ],
+          "dist_m": 230,
+          "azimut": 0,
+          "elevacion": 18,
+          "mira_lev_m": 26
+        },
+        {
+          "dice": "hay que estudiarlo",
+          "mira": "suelo.perforadora",
+          "dist_m": 180,
+          "azimut": 4,
+          "elevacion": 16
+        },
+        {
+          "al": "fin",
+          "mira": "suelo.perforadora",
+          "dist_m": 170,
+          "azimut": 8,
+          "elevacion": 15
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Primero, el suelo",
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "pieza": "suelo",
+          "sfx": "foco"
+        },
+        {
+          "dice": "hay que estudiarlo",
+          "dur": 3.2,
+          "tipo": "amplificar",
+          "pieza": "suelo",
+          "fase": "estudio"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Primero, el suelo",
+          "lugar": "suelo.perforadora",
+          "texto": "Estudio de suelo",
+          "sub": "Perforación y muestras",
+          "alto": 70
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "suelo",
+      "texto": "Un suelo blando amplifica la sacudida: en México, en 1985, el lodo de un antiguo lago la hizo más fuerte.",
+      "camara": [
+        {
+          "dice": "amplifica la sacudida",
+          "mira": [
+            8,
+            -30
+          ],
+          "dist_m": 195,
+          "azimut": 2,
+          "elevacion": 16,
+          "mira_lev_m": 6
+        },
+        {
+          "al": "fin",
+          "mira": [
+            12,
+            -30
+          ],
+          "dist_m": 195,
+          "azimut": 6,
+          "elevacion": 15,
+          "mira_lev_m": 6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "amplifica la sacudida",
+          "dur": 6.5,
+          "tipo": "amplificar",
+          "pieza": "suelo",
+          "fase": "sacudida",
+          "intensidad": 0.8,
+          "contraste": 2.5,
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Un suelo blando",
+          "lugar": "suelo.blando",
+          "texto": "Suelo blando",
+          "alto": 70
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "en 1985",
+          "valor": "1985",
+          "rotulo": "México: el lodo de un antiguo lago",
+          "cifra": "anio-1985-mexico",
+          "fuente": "Berkeley · Caltech"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "fuerza",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Luego, la fuerza: un coeficiente por el peso del edificio. Más peso, más empuje.",
+      "titular": {
+        "kicker": "ESQUEMA · NSE 3",
+        "texto": "Fuerza = coeficiente × peso"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 140,
+          "azimut": 90,
+          "elevacion": 8,
+          "mira_lev_m": 28
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 135,
+          "azimut": 84,
+          "elevacion": 9,
+          "mira_lev_m": 28
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Luego, la fuerza",
+          "dur": 3.6,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "peso",
+          "sfx": "impacto"
+        },
+        {
+          "dice": "Más peso, más empuje",
+          "dur": 2.4,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "sumar",
+          "edificio": "medio",
+          "losas": 3
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "fuerza",
+      "texto": "Cada edificio se mece a su ritmo: con la fórmula de la norma, uno de 12 metros va y vuelve en 0.32 segundos; uno de 60, en 1.06.",
+      "camara": [
+        {
+          "dice": "a su ritmo",
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 150,
+          "azimut": 94,
+          "elevacion": 8,
+          "mira_lev_m": 30
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 145,
+          "azimut": 100,
+          "elevacion": 8,
+          "mira_lev_m": 30
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Cada edificio se mece",
+          "dur": 7.5,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "periodo",
+          "amplitud": 0.6
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "uno de 12 metros va y vuelve en 0.32 segundos",
+          "valor": "0.32 s",
+          "rotulo": "ida y vuelta · 12 metros (estimado)",
+          "cifra": "tecnica-c13",
+          "fuente": "AGIES, NSE 3 (fórmula)",
+          "dura": 4.0
+        },
+        {
+          "dice": "uno de 60, en 1.06",
+          "valor": "1.06 s",
+          "rotulo": "ida y vuelta · 60 metros (estimado)",
+          "cifra": "tecnica-c14",
+          "fuente": "AGIES, NSE 3 (fórmula)",
+          "dura": 3.4
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "fuerza",
+      "texto": "Si el suelo vibra a ese mismo ritmo, el edificio entra en resonancia y sufre el mayor daño.",
+      "camara": [
+        {
+          "dice": "entra en resonancia",
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 140,
+          "azimut": 104,
+          "elevacion": 8,
+          "mira_lev_m": 32
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            6
+          ],
+          "dist_m": 135,
+          "azimut": 110,
+          "elevacion": 9,
+          "mira_lev_m": 32
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Si el suelo vibra",
+          "dur": 6.0,
+          "tipo": "oscilar",
+          "pieza": "edificios",
+          "accion": "resonancia",
+          "edificio": "alto",
+          "sfx": "riser"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "entra en resonancia",
+          "lugar": "edificios.base-alto",
+          "texto": "Resonancia"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "sistemas",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Para aguantar, ese empuje baja hasta el cimiento: por muros que toman el 100 % de la fuerza, o por marcos de columnas y vigas.",
+      "titular": {
+        "kicker": "ESQUEMA · NSE 3",
+        "texto": "El empuje baja al cimiento"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 165,
+          "azimut": 0,
+          "elevacion": 16,
+          "mira_lev_m": 20
+        },
+        {
+          "dice": "o por marcos",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 150,
+          "azimut": 10,
+          "elevacion": 14,
+          "mira_lev_m": 18
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "dist_m": 140,
+          "azimut": 16,
+          "elevacion": 13,
+          "mira_lev_m": 17
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Para aguantar",
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "pieza": "obra",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "baja hasta el cimiento",
+          "dur": 4.0,
+          "tipo": "cargar",
+          "pieza": "obra",
+          "sistema": "muros",
+          "intensidad": 0.6
+        },
+        {
+          "dice": "o por marcos",
+          "dur": 3.5,
+          "tipo": "cargar",
+          "pieza": "obra",
+          "sistema": "marcos",
+          "intensidad": 0.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "por muros",
+          "lugar": "obra.muros",
+          "texto": "Muros",
+          "dura": 2.8
+        },
+        {
+          "dice": "o por marcos",
+          "lugar": "obra.marcos",
+          "texto": "Marcos",
+          "sub": "Columnas y vigas"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "100 %",
+          "valor": "100 %",
+          "rotulo": "de la fuerza horizontal en los muros",
+          "cifra": "tecnica-c08"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "aislador",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Otra salida es separar el edificio del suelo: aisladores de acero y caucho dejan que la tierra se mueva debajo, y el edificio responde lento, como un bloque.",
+      "titular": {
+        "kicker": "ESQUEMA · AISLADOR DE BASE",
+        "texto": "Separar el edificio del suelo"
+      },
+      "camara": [
+        {
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 9,
+          "dist_m": 88,
+          "azimut": 90,
+          "elevacion": 8
+        },
+        {
+          "dice": "aisladores de acero y caucho",
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 3,
+          "dist_m": 40,
+          "azimut": 96,
+          "elevacion": 8
+        },
+        {
+          "dice": "y el edificio responde lento",
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 9,
+          "dist_m": 70,
+          "azimut": 86,
+          "elevacion": 8
+        },
+        {
+          "al": "fin",
+          "mira": "aislado.aisladores",
+          "mira_lev_m": 9,
+          "dist_m": 74,
+          "azimut": 84,
+          "elevacion": 8
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Otra salida",
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "pieza": "aislado"
+        },
+        {
+          "dice": "dejan que la tierra se mueva",
+          "dur": 6.5,
+          "tipo": "aislar",
+          "pieza": "aislado",
+          "intensidad": 0.8,
+          "comparar": false,
+          "flechas": true,
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "aisladores de acero y caucho",
+          "lugar": "aislado.aisladores",
+          "texto": "Aisladores",
+          "sub": "Acero y caucho"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "casas",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En una casa, el amarre son mochetas y soleras de concreto y hierro. La que queda en pie no tiene suerte: las tiene bien hechas.",
+      "final": "La que queda en pie no tiene suerte: tiene mochetas y soleras bien hechas.",
+      "camara": [
+        {
+          "mira": "casas.mochetas",
+          "dist_m": 22,
+          "azimut": 20,
+          "elevacion": 16,
+          "mira_lev_m": 1.4
+        },
+        {
+          "dice": "y soleras",
+          "mira": "casas.mochetas",
+          "dist_m": 21,
+          "azimut": 14,
+          "elevacion": 16,
+          "mira_lev_m": 1.4
+        },
+        {
+          "dice": "La que queda en pie",
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 8,
+          "elevacion": 15,
+          "dist_m": 34,
+          "mira_lev_m": 2
+        },
+        {
+          "dice": "no tiene suerte",
+          "mira": "casas.mochetas",
+          "dist_m": 26,
+          "azimut": 2,
+          "elevacion": 14,
+          "mira_lev_m": 1.6
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": -5,
+          "elevacion": 13,
+          "dist_m": 32,
+          "mira_lev_m": 2
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "mochetas",
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "pieza": "casas",
+          "elemento": "casas.mochetas",
+          "sfx": "foco"
+        },
+        {
+          "dice": "y soleras",
+          "dur": 1.8,
+          "tipo": "resaltar",
+          "pieza": "casas",
+          "elemento": "casas.soleras"
+        },
+        {
+          "dice": "La que queda en pie",
+          "dur": 4.0,
+          "tipo": "sacudircasas",
+          "pieza": "casas",
+          "intensidad": 0.8,
+          "danos": 0.7,
+          "polvo": true,
+          "personas": 6,
+          "semilla": 1,
+          "sfx": "grave"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "mochetas",
+          "lugar": "casas.mochetas",
+          "texto": "Mocheta",
+          "hasta_dice": "y soleras"
+        },
+        {
+          "dice": "y soleras",
+          "lugar": "casas.soleras",
+          "texto": "Solera",
+          "hasta_dice": "La que queda en pie",
+          "alto": 190
+        }
+      ],
+      "velo_dice": "las tiene bien hechas",
+      "consecuencia": {
+        "mecanismo": "proteccion",
+        "quien": "la casa",
+        "verbo": "queda en pie"
+      }
+    }
+  ],
+  "estilo": {
+    "id": "plano",
+    "razon": "La idea visual es un corte técnico: lo que hay debajo del edificio y por dentro de sus muros. `plano` (línea clara sobre azul, retícula) es el estilo de «cortes de un mecanismo, por dentro, lo que hay debajo» y hace que el suelo, el cimiento, las columnas y el aislador se lean como lámina de ingeniería y no como foto de un edificio real (los cuatro mundos de mecanismo son genéricos, con aviso «Esquema»). El segundo mejor es `dia`: daría sol y sombra creíbles, pero dibuja la superficie, no las capas del suelo ni el refuerzo dentro del muro, y ya va en 42 mundos. `noche` (global de 5 de los últimos 6) no tiene nada que encender: ningún hecho de la escena pasa de noche. Por mundo: `amenaza` en `color` (el mapa de día: dónde queda la capital, la costa sur y Petén sobre el relieve; no `arquitecto`: su ventaja es UNA línea en color y aquí el protagonista son cuatro puntos con su índice, sería el primer tramo de Blender en un gancho y cuesta 12–16×; no `noche` por dominante y porque nada pasa de noche); `casas` en `dia` (la escena humana: albañiles colando una solera junto a la casa de adobe vecina, al sol, con sombra; no `contorno`, que marca un tiempo que ya no existe, y el adobe sigue en pie en el 15.3 % de los hogares). Con `plano` se pregunta por las capas (en un esquema casi no hay curvas: mostrar con y sin retícula).",
+    "confianza": "alta",
+    "candidatos": [
+      "plano",
+      "dia"
+    ]
+  },
+  "idea_visual": "Un edificio cortado de abajo hacia arriba en línea técnica: la sacudida entra por el suelo y cada capa que la norma pide (el suelo estudiado, el cimiento, los marcos y muros, las mochetas y soleras, el aislador) se enciende cuando le toca aguantarla.",
+  "protagonista": "edificios",
+  "mundos": {
+    "amenaza": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "escuintla",
+            "champerico",
+            "huehuetenango",
+            "santa-cruz-del-quiche",
+            "san-marcos",
+            "totonicapan"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "pueblos"
+    },
+    "suelo": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 400,
+      "altura_max_m": 30,
+      "horizonte": "montanas",
+      "semilla": 11,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "suelo",
+          "tipo": "suelocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pisos": 6,
+          "espesor_blando": 0.5,
+          "perforadora": true,
+          "personas": 4,
+          "cimiento": "zapatas",
+          "semilla": 1,
+          "obra": 2.2
+        }
+      ],
+      "protagonista": "suelo",
+      "escena": {
+        "que_pasa": "Antes de diseñar se estudia el suelo del terreno: se perfora y se sacan muestras para ensayarlas; luego la misma sacudida llega desde abajo: bajo el gemelo sobre roca vibra poco, bajo el gemelo sobre suelo blando las capas se ondulan y el edificio se mece más.",
+        "quien": "cuatro técnicos del estudio de suelo: dos en la torre de perforación y dos en la mesa de muestras",
+        "con_que": "perforadora genérica sobre camión chico, muestras de suelo; dos edificios gemelos genéricos",
+        "se_mueve": "el martillo golpea, la varilla con su muestreador baja por el sondeo, la muestra sube y un técnico la lleva a la mesa; luego los frentes de la sacudida: chicos en la roca, crecientes en el blando, y el gemelo sobre blando que se mece mientras el de roca casi no se mueve",
+        "sostiene": [
+          {
+            "que": "perforación del terreno y toma de muestras antes de diseñar",
+            "hecho": "visual-suelo-h01"
+          },
+          {
+            "que": "muestras llevadas a ensayos de campo y laboratorio",
+            "hecho": "visual-suelo-h02"
+          },
+          {
+            "que": "investigar el suelo es obligatorio antes de diseñar (NSE 2.1)",
+            "hecho": "norma-h14"
+          },
+          {
+            "que": "capas rotuladas como roca y suelo blando",
+            "hecho": "tecnica-h10"
+          },
+          {
+            "que": "la roca vibra a frecuencias más altas que el sedimento blando",
+            "hecho": "tecnica-h18"
+          },
+          {
+            "que": "la misma sacudida: el lecho blando la amplifica (México 1985)",
+            "hecho": "visual-suelo-h05"
+          },
+          {
+            "que": "dos gemelos: lo que se siente depende del suelo bajo cada uno",
+            "hecho": "visual-suelo-h08"
+          },
+          {
+            "que": "escena de día",
+            "hecho": "visual-suelo-h07"
+          },
+          {
+            "que": "la perforadora, su camión y su color",
+            "generico": true
+          },
+          {
+            "que": "espesor de las capas y altura de los gemelos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico: no es Ciudad de México ni un terreno de Guatemala; dos edificios iguales para que solo cambie el suelo."
+      },
+      "lugares": {}
+    },
+    "fuerza": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 500,
+      "altura_max_m": 70,
+      "horizonte": "ciudad",
+      "semilla": 23,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "edificios",
+          "tipo": "edificiosperiodo",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alturas_m": {
+            "bajo": 12,
+            "medio": 30,
+            "alto": 60
+          },
+          "fachadas": "transparente",
+          "personas": 6,
+          "resuena": "alto",
+          "semilla": 1
+        }
+      ],
+      "protagonista": "edificios",
+      "escena": {
+        "que_pasa": "Tres edificios genéricos de muros de concreto (12, 30 y 60 m) sobre el mismo suelo: las losas pesan y en la base crece la flecha de la fuerza; cada uno se mece a su ritmo, el bajo rápido y el alto lento; cuando el suelo vibra al ritmo del alto, ese oscila al máximo.",
+        "quien": "nadie (gente en la acera para dar escala)",
+        "con_que": "edificios con losas visibles; flechas de fuerza; el suelo que vibra",
+        "se_mueve": "las losas como pesos, la flecha que crece, pisos que se suman, el vaivén de cada edificio y el alto en resonancia",
+        "sostiene": [
+          {
+            "que": "losas como pesos y flecha en la base: fuerza = coeficiente × peso",
+            "hecho": "tecnica-h15"
+          },
+          {
+            "que": "flechas de fuerza mayores arriba",
+            "hecho": "visual-fuerza-h01"
+          },
+          {
+            "que": "el bajo oscila rápido y el alto lento",
+            "hecho": "tecnica-h16"
+          },
+          {
+            "que": "12 m: 0.32 s, estimado",
+            "hecho": "tecnica-c13"
+          },
+          {
+            "que": "60 m: 1.06 s, estimado",
+            "hecho": "tecnica-c14"
+          },
+          {
+            "que": "el de 60 m en resonancia con el suelo",
+            "hecho": "tecnica-h17"
+          },
+          {
+            "que": "edificios de muros (no marcos), donde vale la fórmula",
+            "hecho": "visual-fuerza-h04"
+          },
+          {
+            "que": "un edificio de 60 m es posible con la NSE 3",
+            "hecho": "visual-fuerza-h05"
+          },
+          {
+            "que": "gente en la acera, número de pisos, colores y ventanas",
+            "generico": true
+          },
+          {
+            "que": "amplitud del vaivén",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico; la amplitud no es una medida y los edificios no son reales."
+      },
+      "lugares": {}
+    },
+    "sistemas": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 400,
+      "altura_max_m": 40,
+      "horizonte": "ciudad",
+      "semilla": 31,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "obra",
+          "tipo": "estructuraobra",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pisos": 6,
+          "sistemas": [
+            "marcos",
+            "muros"
+          ],
+          "obreros": 6,
+          "grua": false,
+          "semilla": 1
+        },
+        {
+          "id": "obrero-a",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -30,
+            -22
+          ],
+          "rumbo": 30,
+          "pose": "cargar"
+        },
+        {
+          "id": "obrero-b",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            26,
+            -24
+          ],
+          "rumbo": 330,
+          "pose": "cargar"
+        }
+      ],
+      "protagonista": "obra",
+      "escena": {
+        "que_pasa": "Una obra con dos estructuras sin fachada, una de marcos (columnas y vigas unidas por losas) y una de muros (cajón de concreto), con obreros armando acero y colando concreto; el empuje del sismo entra por las losas y baja, por columnas en una y por muros en la otra, hasta el cimiento.",
+        "quien": "obreros de construcción armando acero, cargando formaleta y colando concreto",
+        "con_que": "varillas, formaleta, concreto, columnas, vigas, losas, muros; grúa y mezcladora genéricas",
+        "se_mueve": "los obreros, la grúa y la mezcladora; las flechas en cada losa y los pulsos que bajan hasta el cimiento, que se enciende",
+        "sostiene": [
+          {
+            "que": "obreros armando acero de refuerzo",
+            "hecho": "visual-sistemas-h02"
+          },
+          {
+            "que": "encofrado donde se cuela el concreto",
+            "hecho": "visual-sistemas-h01"
+          },
+          {
+            "que": "orden: armado, encofrado, vaciado",
+            "hecho": "visual-sistemas-h03"
+          },
+          {
+            "que": "marcos de columnas y vigas unidos por losas",
+            "hecho": "tecnica-h01"
+          },
+          {
+            "que": "cajón de muros que toma el 100 % de la fuerza horizontal",
+            "hecho": "tecnica-h03"
+          },
+          {
+            "que": "muros de concreto reforzado",
+            "hecho": "tecnica-h05"
+          },
+          {
+            "que": "la fuerza baja por una trayectoria clara hasta la cimentación",
+            "hecho": "tecnica-h07"
+          },
+          {
+            "que": "zapatas y placa como cimiento",
+            "hecho": "tecnica-h08"
+          },
+          {
+            "que": "grúa torre, mezcladora, material de la formaleta, número de obreros y de pisos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de dos sistemas de la NSE 3; no es un edificio real ni el cronograma de una obra."
+      },
+      "lugares": {}
+    },
+    "casas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "tamano_m": 300,
+      "horizonte": "montanas",
+      "semilla": 5,
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "casas",
+          "tipo": "casaconfinada",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "obra": "en_obra",
+          "refuerzo_visible": true,
+          "casas_alrededor": 8,
+          "albaniles": 2,
+          "vecinos": 4,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 250,
+          "semilla": 5
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            7,
+            -11
+          ],
+          "rumbo": 200,
+          "pose": "cargar"
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": [
+            -5,
+            -12
+          ],
+          "rumbo": 160,
+          "pose": "atender"
+        }
+      ],
+      "protagonista": "casas",
+      "escena": {
+        "que_pasa": "En un lote de pueblo, albañiles levantan una casa de block confinado (mochetas y soleras de concreto con su refuerzo) junto a la casa vecina de adobe con techo de teja; llega la sacudida: el adobe se agrieta, sus muros vuelcan y el techo cae; la confinada se mece y queda en pie.",
+        "quien": "albañiles (uno empuja la carretilla con block, otros cargan y arman la formaleta) y vecinos en la calle",
+        "con_que": "block, varillas y estribos, formaleta de la solera, carretilla; techo de teja sobre vigas de madera en el adobe",
+        "se_mueve": "los albañiles y la carretilla; la sacudida, las grietas y el techo del adobe que cae entre polvo; la confinada que se mece; el refuerzo que se enciende",
+        "sostiene": [
+          {
+            "que": "adobe de bloques de suelo moldeado sin cocer, tono tierra",
+            "hecho": "visual-casas-h01"
+          },
+          {
+            "que": "techo de teja sobre vigas de madera que carga sobre el adobe",
+            "hecho": "visual-casas-h02"
+          },
+          {
+            "que": "grietas en las esquinas, el techo que se separa y muros que vuelcan",
+            "hecho": "visual-casas-h03"
+          },
+          {
+            "que": "adobe sin elementos de borde; techos pesados que se desploman",
+            "hecho": "visual-casas-h04"
+          },
+          {
+            "que": "casa de block confinada: mochetas y soleras rellenas de block",
+            "hecho": "visual-casas-h05"
+          },
+          {
+            "que": "mochetas cada ≤ 2.5 m",
+            "hecho": "visual-casas-h06"
+          },
+          {
+            "que": "block de unos 40 × 20 cm",
+            "hecho": "visual-casas-h07"
+          },
+          {
+            "que": "solera colada con refuerzo y estribos dentro de formaleta, carretilla",
+            "hecho": "visual-casas-h08"
+          },
+          {
+            "que": "tamaño de las casas, colores, puertas, vecinos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de una casa de pueblo; no reproduce un lugar ni una casa de 1976."
+      },
+      "lugares": {}
+    },
+    "aislador": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "tamano_m": 400,
+      "altura_max_m": 40,
+      "horizonte": "ciudad",
+      "semilla": 41,
+      "estilo": "plano",
+      "piezas": [
+        {
+          "id": "aislado",
+          "tipo": "aisladorbase",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pisos": 6,
+          "aisladores": 6,
+          "corte": true,
+          "plomo": true,
+          "personas": 2,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "aislado",
+      "escena": {
+        "que_pasa": "Un edificio genérico apoyado sobre una fila de aisladores de acero y caucho entre la cimentación y la superestructura, con un foso alrededor del sótano: el suelo va y viene, los aisladores se deforman de lado y el edificio de arriba se mueve lento, como un bloque.",
+        "quien": "dos técnicos en el sótano junto a los aisladores (figuras de escala, sin oficio afirmado)",
+        "con_que": "aisladores de caucho laminado con placas de acero, cimentación, foso perimetral",
+        "se_mueve": "el suelo y la cimentación; los aisladores en cortante; el edificio lento como bloque; las flechas de ida y vuelta",
+        "sostiene": [
+          {
+            "que": "aislador en corte: capas finas de acero y caucho, placas arriba y abajo",
+            "hecho": "visual-aislador-h01"
+          },
+          {
+            "que": "pila que aguanta el peso y deja mover la cimentación",
+            "hecho": "tecnica-h20"
+          },
+          {
+            "que": "aisladores en fila en el sótano, entre zapata y superestructura",
+            "hecho": "visual-aislador-h02"
+          },
+          {
+            "que": "foso perimetral para moverse de lado sin chocar",
+            "hecho": "visual-aislador-h03"
+          },
+          {
+            "que": "aisladores en cortante y el edificio que casi no se desplaza",
+            "hecho": "visual-aislador-h04"
+          },
+          {
+            "que": "núcleo de plomo al centro",
+            "hecho": "visual-aislador-h05"
+          },
+          {
+            "que": "el edificio responde como bloque, periodo más largo",
+            "hecho": "tecnica-h35"
+          },
+          {
+            "que": "los dos técnicos, número de aisladores, tamaño del edificio y del foso, amplitud",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Mecanismo genérico; no es un edificio de Guatemala (no se afirma que existan aquí)."
+      },
+      "lugares": {}
+    }
+  },
+  "aviso": "Esquema · no a escala",
+  "gancho": {
+    "id": "g1",
+    "familia": "contraste",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, el mismo temblor tumba una casa y deja de pie la de al lado. No es suerte. La norma mide la amenaza sísmica de 2 a 4, y la capital y la costa sur están en lo más alto. En 1976 no había código sísmico: el terremoto dejó más de 22 mil muertos y más de {250:f} mil viviendas destruidas, sobre todo de adobe. En el censo de 2018, el 15.3 % de las viviendas seguía siendo de adobe. Hoy, CONRED hace obligatorias las normas de AGIES, y empiezan por abajo. Primero, el suelo: hay que estudiarlo antes de diseñar. Un suelo blando amplifica la sacudida: en México, en 1985, el lodo de un antiguo lago la hizo más fuerte. Luego, la fuerza: un coeficiente por el peso del edificio. Más peso, más empuje. Cada edificio se mece a su ritmo: con la fórmula de la norma, uno de 12 metros va y vuelve en 0.32 segundos; uno de 60, en 1.06. Si el suelo vibra a ese mismo ritmo, el edificio entra en resonancia y sufre el mayor daño. Para aguantar, ese empuje baja hasta el cimiento: por muros que toman el 100 % de la fuerza, o por marcos de columnas y vigas. Otra salida es separar el edificio del suelo: aisladores de acero y caucho dejan que la tierra se mueva debajo, y el edificio responde lento, como un bloque. En una casa, el amarre son mochetas y soleras de concreto y hierro. La que queda en pie no tiene suerte: las tiene bien hechas.",
+  "palabra_clave": "construcción sismorresistente",
+  "hechos_voz": [
+    "norma-h06",
+    "norma-h08",
+    "lecciones-h02",
+    "lecciones-h05",
+    "tecnica-h25",
+    "norma-h27",
+    "norma-h28",
+    "norma-h01",
+    "norma-h14",
+    "tecnica-h33",
+    "tecnica-h15",
+    "tecnica-h16",
+    "tecnica-h17",
+    "tecnica-h01",
+    "tecnica-h03",
+    "tecnica-h07",
+    "tecnica-h20",
+    "tecnica-h19",
+    "tecnica-h32",
+    "lecciones-h16"
+  ],
+  "no_afirmar": [
+    "Que existan edificios en Guatemala con aisladores o disipadores (la NSE 3 solo los permite)",
+    "Porcentajes o fracciones de reducción de fuerza o daño por cualquier sistema",
+    "Que todos los edificios o casas cumplen la norma, o que el estudio de suelo evita por sí solo el daño",
+    "Aceleración de diseño en g; valor del coeficiente sísmico o de la flecha",
+    "Hora exacta del terremoto de 1976 (ni la de 1985)",
+    "Magnitud o muertos de San Marcos 2012",
+    "Que los rellenos de barranco amplificaron 1976",
+    "Que el esquema del suelo sea Ciudad de México o un terreno de Guatemala; cifras de amplificación, periodos del suelo o espesores",
+    "Que en México 1985 el daño se concentró en edificios de cierta altura por resonancia (en disputa)",
+    "Que el suelo vibre a 1.06 s o a cualquier periodo en un lugar de Guatemala",
+    "Que los edificios del esquema sean marcos (la fórmula 0.049/0.75 es de muros o sistema general); que 0.32 y 1.06 s sean medidos",
+    "Que el edificio de 30 m tenga un periodo rotulado; que los edificios de 12, 30 y 60 m existan",
+    "Que una obra guatemalteca típica use grúa torre o mezcladora; material de la formaleta",
+    "Qué sistema (marcos o muros) se usa más en Guatemala; reparto de fuerza en duales",
+    "Que el block confinado nunca falla (AGIES documenta mala calidad de block, mochetas y soleras)",
+    "Que la casa dibujada sea real o de 1976; cuántas casas de adobe o block hay en el pueblo dibujado",
+    "Que el edificio aislado no se mueve (se mueve lento, como bloque); que sirva en suelo blando o en edificios chicos",
+    "Dimensiones del foso o de los aisladores (solo ≈ 3 mm de la placa); quién los instala o mantiene",
+    "Límites de las macro-zonas de amenaza (solo los puntos del listado municipal)"
+  ],
+  "pie": "Relieve: Mapzen · Frontera: Natural Earth · Lugares: © OpenStreetMap · Fuente: AGIES (NSE 2024), CONRED, INE, USGS",
+  "caption": {
+    "tiktok": "Construcción sismorresistente en Guatemala: la norma de AGIES mide la amenaza de 2 a 4 y la capital y la costa sur están en lo más alto. Así se construye para aguantar, de abajo hacia arriba: el suelo se estudia antes de diseñar, la fuerza es un coeficiente por el peso, el edificio se mece a su ritmo y el empuje baja por marcos o muros hasta el cimiento. En una casa, block con mochetas y soleras.\n\nEn 1976 no había código sísmico: más de 22,000 muertos y más de 250,000 viviendas destruidas. En el censo de 2018, el 15.3 % de las viviendas seguía siendo de adobe.\n\nFuentes: AGIES (NSE 2024), CONRED, INE, USGS.\n\n#Guatemala #Terremoto #Construccion #Sismos",
+    "instagram": "¿Por qué el mismo temblor tumba una casa y deja de pie la de al lado?\n\nLas Normas de Seguridad Estructural de AGIES miden la amenaza sísmica de 2 a 4: la capital y la costa sur están en lo más alto. Por eso se construye de abajo hacia arriba:\n\n1. El suelo: la norma obliga a estudiarlo antes de diseñar. Un suelo blando amplifica la sacudida (México, 1985).\n2. La fuerza: un coeficiente por el peso del edificio.\n3. El ritmo: con la fórmula de la norma, un edificio de 12 m va y vuelve en 0.32 s; uno de 60 m, en 1.06 s. Si el suelo vibra a ese ritmo, entra en resonancia.\n4. El camino: el empuje baja por marcos de columnas y vigas o por muros (que toman el 100 %) hasta el cimiento.\n5. En casa: block con mochetas y soleras de concreto y hierro.\n\nEn 1976 no había código sísmico: más de 22,000 muertos y más de 250,000 viviendas destruidas. En el censo de 2018, el 15.3 % de las viviendas seguía siendo de adobe. Un acuerdo de CONRED de 2026 hace obligatoria la edición 2024 de las normas.\n\nLos edificios y casas del video son esquemas genéricos.\n\nFuentes: AGIES (NSE 2024), CONRED, INE, USGS.\n\n#Guatemala #Terremoto #Construccion #Sismos #Ingenieria",
+    "facebook": "El mismo temblor tumba una casa y deja de pie la de al lado. No es suerte.\n\nLas normas de AGIES miden la amenaza sísmica de 2 a 4, y la capital y la costa sur están en lo más alto. Por eso un edificio se diseña desde el suelo: primero se estudia el terreno, luego se calcula la fuerza (un coeficiente por el peso), se revisa a qué ritmo se mece y se le da un camino al empuje, por marcos o por muros, hasta el cimiento. En una casa, ese amarre son las mochetas y las soleras.\n\nEn 1976 no había código sísmico: más de 22,000 muertos y más de 250,000 viviendas destruidas. En el censo de 2018, el 15.3 % de las viviendas seguía siendo de adobe. Un acuerdo de CONRED de 2026 hace obligatoria la edición 2024 de las normas de AGIES.\n\nFuentes: AGIES (NSE 2024), CONRED, INE, USGS.",
+    "shorts": "Por qué una casa aguanta un terremoto en Guatemala y la de al lado no\n\nDel suelo al cimiento: lo que piden las normas de AGIES. En 1976 no había código sísmico; en el censo de 2018, el 15.3 % de las viviendas seguía siendo de adobe.\n\nFuentes: AGIES, CONRED, INE, USGS.\n\n#Shorts #Guatemala #Terremoto"
+  },
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-11-29",
+      "escena": 2,
+      "elemento": "marcas:0",
+      "antes": {
+        "sub": "Lo más alto de la escala"
+      },
+      "cambios": {},
+      "quita": [
+        "sub"
+      ],
+      "por": "3C8 crítico: la marca repite la cifra «4 · lo más alto de la escala»"
+    }
+  ],
+  "id": "video3d-edificios-que-aguantan",
+  "slug": "edificios-que-aguantan",
+  "tema": "Debajo de un edificio en zona sísmica: cómo se construye para aguantar",
+  "fecha": "2026-11-29",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 104.2,
+  "creditos_voz": 1504
+}

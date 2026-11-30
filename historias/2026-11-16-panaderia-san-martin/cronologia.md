@@ -21,6 +21,7 @@ La línea de tiempo de lo que cuenta el video (2026-11-16).
 - **2026** · Viviana Luna de Arévalo: «Hoy contamos con 12 tiendas en El Salvador y nos llena de orgullo escuchar que algunos salvadoreños creen que San Martín nació en su país.» · una fuente (Revista E&N) · Revista E&N (E&N Brand Lab)
 - **2026** · San Martín cuenta que el maestro panadero Sergio Giuffra trajo de Italia una porción de masa madre de tradición familiar y la entregó a la empresa. · una fuente (Revista E&N) · Revista E&N (BrandLab)
 - **2026-10** · En octubre de 2026 San Martín abrió su tercera tienda en Estados Unidos, en Plano, Texas. · confirmado · Emisoras Unidas, Revista E&N
+- **2026-10-02** · San Martín anunció su tercera tienda estadounidense, en 5500 Preston Rd., Plano, Texas, con 758 metros cuadrados, capacidad para 192 personas y unos 100 empleos directos. · confirmado · Revista E&N, Emisoras Unidas
 - **2026-10-06** · Con Plano, según la empresa, San Martín reporta más de 70 tiendas en Guatemala, 12 en El Salvador y tres en Estados Unidos, y más de 5,000 colaboradores. · confirmado · Revista E&N, Emisoras Unidas
 - **diciembre de 2018** · Luis Ibarra: «El dueño empezó a venir a Dallas hace 12 años y le gustó mucho Texas» · una fuente (Prensa Libre) · Prensa Libre
 

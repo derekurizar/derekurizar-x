@@ -1,0 +1,140 @@
+{
+ "tipo": "hidroelectrica",
+ "clase": "pieza",
+ "cuando": "central hidroeléctrica de embalse en corte: presa, bocatoma, túnel bajo la sierra, chimenea, tubería, casa de máquinas con N unidades, descarga y línea",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema): ≈ 460 × 190 m a lo largo de `rumbo`; el embalse queda 150–230 m atrás, la sierra en medio (hasta 140 m de alto), la casa de máquinas 128–190 m adelante y el río 204 m adelante. Publica los lugares embalse, presa, bocatoma, tunel, chimenea, tuberia, casa-maquinas, unidad-1…N, descarga, rio, subestacion, salida-linea y camino (con su altura), y los caminos «<id>.camino» (el del valle) y «<id>.acceso» (el de la bocatoma)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el agua: del embalse por el túnel a la casa de máquinas (grados; 0 = este, 90 = norte). La cara del corte mira a la derecha del agua: de frente al corte, azimut = rumbo, elevación 15–35°; todo el bloque: mira el lugar, dist_m 600–900; el túnel: mira «<id>.tunel», dist_m 250–400; las unidades: mira «<id>.casa-maquinas», azimut = rumbo, elevación 10–25°, dist_m 70–130"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de dibujo, no de ninguna central real: túnel de 6.4 m de diámetro dibujado, chimenea con tanque de 9 m de diámetro, tubería de 2.5 m, sala de 20 m de fondo y 16 m de alto con unidades cada 6.5 m; la gente ×1.6 y los vehículos ×1.5 para leerse). Ninguna medida va en pantalla; el túnel real es mucho más largo que el dibujado"
+  },
+  "unidades": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 5,
+   "descripcion": "cuántas unidades (caracol, generador y excitatriz que gira) se ven en la casa de máquinas, cada una con su ramal de la tubería y su boca de descarga. Genérico: no dice el tipo de turbina"
+  },
+  "corte": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "con corte, la cara del frente muestra el túnel con su revestimiento y el agua que corre, y el pozo de la chimenea con el agua adentro; la casa de máquinas va sin la pared del frente ni medio techo (se ven las unidades, el puente grúa y los tableros). Sin corte, el túnel no se ve y la casa va cerrada"
+  },
+  "subestacion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el patio de transformadores genérico detrás de la casa (cerco, tres transformadores, interruptores, pórticos y barras, caseta) y la salida de línea en tres torres de celosía hacia atrás; sin él, el valle queda con pasto"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 2,
+   "descripcion": "gente que pasa caminando por las orillas del camino del valle, en los dos sentidos; sin uniforme ni rol (no son operadores)"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "vehículos genéricos que van y vuelven: el 1.º (carro) y el 3.º (camión) por el camino del valle; el 2.º (camión) por el de tierra a la bocatoma. Ilustrativos, sin rol"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el perfil de la sierra, los árboles, las rocas de la presa y el tono de cada cara"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro",
+  "camion"
+ ],
+ "ejemplo": {
+  "id": "central",
+  "tipo": "hidroelectrica",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "unidades": 5,
+  "corte": true,
+  "subestacion": true,
+  "personas": 2,
+  "vehiculos": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloque-diagrama con su relieve: la cuenca del embalse, la sierra con monte, el valle con pasto; en la cara del corte, estratos de tierra y roca, y el lago, el canal y el río de lado",
+  "el embalse: un lago grande cerrado atrás por una presa de enrocamiento en la garganta (cresta con camino, pretiles y postes de luz, roca suelta en el talud, escalones del aliviadero) y el río que sigue aguas abajo",
+  "la bocatoma: torre genérica en el agua con rejas y compuerta abajo, malacate, caseta arriba y un puente al camino de tierra por la falda",
+  "el túnel de aducción largo por dentro de la sierra, en el corte: revestimiento de concreto y el agua que corre",
+  "la chimenea de equilibrio: el pozo revestido con el agua adentro y su tanque de concreto arriba (cúpula, costillas, baranda y escalera)",
+  "el portal en la ladera y la tubería sobre silletas y anclajes, que dobla en el valle y se reparte en un ramal con válvula por unidad",
+  "la casa de máquinas: losa, pared de block con zócalo, columnas, ventanales, portón, puente grúa, cerchas; adentro N unidades (caracol, generador con costillas, baranda, excitatriz) con su tablero",
+  "la descarga: una boca por unidad a un canal de concreto que corre al río",
+  "la subestación: patio de grava cercado, tres transformadores con radiadores y aisladores, interruptores, seccionadores, pórticos y barras, la bajada desde la casa y una caseta",
+  "la salida de línea: tres torres de celosía con crucetas, aisladores, seis fases y cable de guarda",
+  "caminos: uno asfaltado con raya y postes de luz en el valle, otro de tierra por la falda hasta la bocatoma",
+  "árboles genéricos (monte en la sierra), gente que pasa y vehículos"
+ ],
+ "animado": "el agua corre en pulsos por el túnel del corte, la tubería, los ramales, las bocas de descarga, el canal, el río y aguas abajo de la presa; las excitatrices de las unidades giran; el agua de la chimenea sube y baja un poco (ilustrativo); gente que camina por el camino del valle y vehículos que van y vuelven; de noche, los ventanales y los tableros encendidos, las lámparas de la sala, del portón, de la bocatoma, del puente, del portal, de la chimenea, de la presa, del camino y de la subestación, con sus charcos de luz, y los faros",
+ "gente": true,
+ "poses": [
+  "caminar"
+ ],
+ "distancia_m": [
+  70,
+  900
+ ],
+ "caja_m": [
+  460,
+  190,
+  140
+ ]
+}

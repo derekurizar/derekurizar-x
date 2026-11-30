@@ -1,0 +1,98 @@
+{
+ "tipo": "amplificar",
+ "clase": "evento",
+ "cuando": "la misma sacudida en una suelocorte: frentes chicos y rápidos en la roca, capas blandas que se ondulan más y van al acento; o el sondeo",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "suelocorte"
+   ],
+   "requerido": true,
+   "descripcion": "la suelocorte que sacude; sin sacude_desde (la sacudida la pone este evento por la fase «sacudir» de la pieza: el gemelo de la roca apenas tiembla, el del blando se mece más y más lento)"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "estudio",
+    "sacudida"
+   ],
+   "defecto": "sacudida",
+   "descripcion": "sacudida: los frentes de onda suben desde el fondo del corte (rápidos y chicos en la roca; en el blando se frenan y se ondulan cada vez más hacia arriba), los gemelos se mecen y el lado blando pasa a acento · estudio: una luz baja por el sondeo de la perforadora y deja su estela (las muestras), sin sacudir"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "qué tan fuerte es la sacudida (la misma para los dos lados; escala el vaivén de la pieza y el tamaño de los frentes). Ilustrativo, sin magnitud"
+  },
+  "contraste": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 2.5,
+   "descripcion": "cuánto más crecen las ondas del blando que las de la roca (en los frentes que dibuja el evento; el vaivén de los gemelos lo fija la pieza). Ilustrativo: no es una cifra de amplificación"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el acento del lado blando (o la estela del sondeo) se queda al terminar; false: se apaga en 1 s"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "el azar fijo de la fase de cada frente (sin ella, la de la pieza)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "frentes de onda que nacen en el fondo del corte y suben por la cara, uno cada ≈ 0.6 s mientras dura la sacudida",
+  "en la roca: frentes cortos, chicos y rápidos que llegan enseguida al cimiento",
+  "en el blando: los frentes se frenan al entrar a las capas, se alargan y crecen hacia arriba (× contraste), en el acento",
+  "el lado blando de la cara teñido en acento, que se mece con sus capas",
+  "la fase «sacudir» de la suelocorte con la intensidad: el gemelo de la roca apenas tiembla y el del blando se mece más y más lento",
+  "fase estudio: la luz con su corona que baja por el sondeo y la estela que deja"
+ ],
+ "animado": "los frentes suben y se ondulan, el lado blando se tiñe y se mece con la pieza; al terminar la sacudida se apaga en 1.4 s y todo queda quieto (A1); en estudio la luz baja y la estela queda; todo función de t",
+ "gente": false,
+ "distancia_m": [
+  150,
+  320
+ ],
+ "caja_m": [
+  120,
+  80,
+  60
+ ],
+ "adelanto": {
+  "s": 1.2
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "amplificar",
+  "pieza": "suelo",
+  "fase": "sacudida",
+  "intensidad": 0.8,
+  "contraste": 2.5
+ }
+}

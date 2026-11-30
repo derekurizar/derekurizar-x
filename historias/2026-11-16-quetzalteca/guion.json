@@ -32,13 +32,13 @@
   },
   {
    "acto": 3,
-   "texto": "Y la Quezalteca se fue de Xela, aunque nadie publicó cuándo ni por qué: en 2017 ya se hacía en el Centro de Producción Mixco, junto a la Zacapaneca y la Guatemalteca. Pero la casa no se olvidó de su ciudad: en 2018 abrió el museo Casa Botrán en La Esperanza, Quetzaltenango. El presidente de Industrias Licoreras de Guatemala, Jaime Botrán, lo dijo así: Creemos y tenemos la esperanza que Casa Botrán atraerá al turista nacional e internacional a Quetzaltenango. Tres años después, en 2021, llegó el premio del principio, y María Mercedes Sánchez, gerente de la Quezalteca, lo ató a un compromiso: nos refuerza ese compromiso que hemos tenido durante 20 años en representar a Guatemala en más de 123 países. Y aquel nombre sin la t sigue sin explicación: nadie ha dicho por qué la marca se escribe así. Empezó con una licencia del Estado que vencía cada año, en una casa de Xela. Hoy, los guatemaltecos la siguen comprando en la tienda."
+   "texto": "Y la Quezalteca se fue de Xela: en 2017 ya se hacía en el Centro de Producción Mixco, junto a la Zacapaneca y la Guatemalteca. Pero la casa no se olvidó de su ciudad: en 2018 abrió el museo Casa Botrán en La Esperanza, Quetzaltenango. El presidente de Industrias Licoreras de Guatemala, Jaime Botrán, lo dijo así: Creemos y tenemos la esperanza que Casa Botrán atraerá al turista nacional e internacional a Quetzaltenango. Tres años después, en 2021, llegó el premio del principio, y María Mercedes Sánchez, gerente de la Quezalteca, lo ató a un compromiso: nos refuerza ese compromiso que hemos tenido durante 20 años en representar a Guatemala en más de 123 países. Y en la gala, el nombre de la ganadora lo reveló el presidente de la República, Alejandro Giammattei. Empezó con una licencia del Estado que vencía cada año, en una casa de Xela. Hoy, los guatemaltecos la siguen comprando en la tienda."
   }
  ],
  "hilos": [
   {
    "id": "h1",
-   "sin_respuesta": "Nadie explica por qué Quezalteca va sin la t"
+   "fuera": "ninguna fuente explica por qué la marca va sin la t; no va en el video"
   },
   {
    "id": "h2",
@@ -46,15 +46,15 @@
   },
   {
    "id": "h3",
-   "sin_respuesta": "Cuándo y por qué se fue de su ciudad, nadie lo publicó"
+   "fuera": "no hay fuente de cuándo ni por qué la producción dejó Xela; el video solo dice que en 2017 ya se hacía en Mixco"
   },
   {
    "id": "h4",
-   "sin_respuesta": "Nadie lo ha explicado (descartado por la verificación; no va en la voz)"
+   "fuera": "descartado por la verificación"
   },
   {
    "id": "h5",
-   "sin_respuesta": "Nadie lo ha explicado (descartado por la verificación; no va en la voz)"
+   "fuera": "descartado por la verificación"
   }
  ],
  "secuencias": [
@@ -93,8 +93,8 @@
   "idioma": "es"
  },
  "velocidad": 1.1,
- "creditos_voz": 2130.79,
- "duracion_s": 145.8,
+ "creditos_voz": 2371.79,
+ "duracion_s": 141.7,
  "critica": {
   "veredicto": "corregir",
   "vuelta": 2,
@@ -187,7 +187,7 @@
    "n": 4,
    "tipo": "foto",
    "pantalla": "Ese mismo año, el Estado les concedió la Licorera Quezalteca. Ojo al nombre: se escribe sin la t de Quetzaltenango, el nombre oficial de Xela.",
-   "voz": "Ese mismo año, el Estado les concedió la Licorera Quezalteca. Ojo al nombre: se escribe sin la t de Quetzaltenango, el nombre oficial de Xela.",
+   "voz": "Ese mismo año, el Estado les concedió la Licorera Quezalteca. Ojo al nombre: se escribe sin la te de Quetzaltenango, el nombre oficial de Xela.",
    "dur": 10.237,
    "hechos": [
     "ori-h01",
@@ -282,9 +282,9 @@
   {
    "n": 10,
    "tipo": "foto",
-   "pantalla": "Y la Quezalteca se fue de Xela, aunque nadie publicó cuándo ni por qué: en 2017 ya se hacía en el Centro de Producción Mixco, junto a la Zacapaneca y la Guatemalteca.",
-   "voz": "Y la Quezalteca se fue de Xela, aunque nadie publicó cuándo ni por qué: en dos mil diecisiete ya se hacía en el Centro de Producción Mixco, junto a la Zacapaneca y la Guatemalteca.",
-   "dur": 12.413,
+   "pantalla": "Y la Quezalteca se fue de Xela: en 2017 ya se hacía en el Centro de Producción Mixco, junto a la Zacapaneca y la Guatemalteca.",
+   "voz": "Y la Quezalteca se fue de Xela: en dos mil diecisiete ya se hacía en el Centro de Producción Mixco, junto a la Zacapaneca y la Guatemalteca.",
+   "dur": 9.003,
    "hechos": [
     "exp-h05"
    ],
@@ -348,10 +348,11 @@
   {
    "n": 14,
    "tipo": "foto",
-   "pantalla": "Y aquel nombre sin la t sigue sin explicación: nadie ha dicho por qué la marca se escribe así.",
-   "voz": "Y aquel nombre sin la t sigue sin explicación: nadie ha dicho por qué la marca se escribe así.",
-   "dur": 7.023,
+   "pantalla": "Y en la gala, el nombre de la ganadora lo reveló el presidente de la República, Alejandro Giammattei.",
+   "voz": "Y en la gala, el nombre de la ganadora lo reveló el presidente de la República, Alejandro Giammattei.",
+   "dur": 6.363,
    "hechos": [
+    "eti-h04",
     "eti-h01"
    ],
    "fotos": [

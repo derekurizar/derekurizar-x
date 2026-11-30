@@ -1,0 +1,149 @@
+{
+ "tipo": "cortepalotinte",
+ "clase": "pieza",
+ "cuando": "campamento de cortadores de palo de tinte (s. XVIII) junto a un río: barracas de paja, pila de troncos rojizos, árbol que cae y troncos al agua",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del campamento (un lugar del mundo, o [x, y] en metros en un esquema): la orilla del agua queda 14 m hacia `rumbo`, el río tiene ancho_rio_m y la otra orilla su monte; la tierra entra 110 m y la pieza mide 240 m a lo largo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 90,
+   "descripcion": "hacia dónde queda el río visto desde el campamento (grados; 0 = este, 90 = norte); el agua corre a la izquierda de ese rumbo. Para ver el campamento con el río detrás: mira = <id> (o <id>.pila), azimut = rumbo − 90, elevación 15–35°, dist_m 30–70; el árbol que cae: mira = <id>.arbol, azimut = rumbo, dist_m 20–35"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: barraca de ≈ 5 × 3.6 m y 3.5 m de cumbrera, troncos de 3.4–4.4 m, árbol de ≈ 7 m, gente de 1.75 m); nada de esto es una medida verificada"
+  },
+  "cortadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos cortadores (muñecos sin rostro; ilustra, no cuenta), en este orden: 2 hacheros en el árbol, 1–2 que ruedan el tronco al agua (desde 3), un tercer hachero que trocea (desde 5), uno sentado junto al fogón, uno que anda de una pila a otra, uno de pie junto a la pila"
+  },
+  "troncos_rio": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "troncos que flotan río abajo a la vez (además del que se rueda cada 16 s); esquema: no afirma que el palo de tinte flotara"
+  },
+  "barracas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "barracas rústicas alrededor del fogón (postes, varas, techo de paja a dos aguas; forma genérica, sin afirmar)"
+  },
+  "arbol_cae_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo (del video) en que cae el árbol: antes los dos hacheros alternan golpes al pie; cae en 2.3 s con polvo y rebote; se apartan y luego lo trocean en el suelo. Sin él, el árbol queda en pie y los hacheros siguen golpeando"
+  },
+  "ancho_rio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    120
+   ],
+   "defecto": 40,
+   "descripcion": "el ancho del río de orilla a orilla (m, × tamano; ilustrativo, sin medida ni río concreto)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: monte, matas, astillas, tonos de los troncos y de la gente, troncos del río"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "cayuco"
+ ],
+ "ejemplo": {
+  "id": "corte",
+  "tipo": "cortepalotinte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "cortadores": 6,
+  "troncos_rio": 6,
+  "barracas": 3,
+  "arbol_cae_s": 3,
+  "ancho_rio_m": 40,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el río turbio con sus manchas y vetas que bajan, y la otra orilla con su monte",
+  "las rampas de lodo con piedras y zacate, y el claro de tierra pisoteada con astillas rojizas",
+  "barracas rústicas: postes, paredes de varas amarradas con soga, techo de paja a dos aguas en hileras que se traslapan, hamaca, baúl y bulto adentro",
+  "el fogón con piedras, ceniza, leña, una olla colgada de un trípode de palos y dos bancos de tronco",
+  "la pila de troncos rojizos en pirámide (corteza oscura, corte rojo con el corazón claro) sobre calzos, otra pila chica y hachas recostadas",
+  "el rodadero de dos varas de la pila al agua",
+  "el árbol bajo y torcido con su muesca y su tocón, que cae",
+  "hacheros con hacha de mango largo, gente que rueda el tronco, uno junto al fuego, uno que anda",
+  "troncos que flotan río abajo y un cayuco con su remero",
+  "matas y árboles bajos en grupos alrededor del claro y monte detrás",
+  "de noche: el fogón y una lámpara en cada barraca, con su charco de luz"
+ ],
+ "animado": "los hacheros alternan golpes con el hacha y saltan astillas; el árbol tiembla, cae acelerando con polvo y rebote en arbol_cae_s; los hacheros se apartan y luego lo trocean en el suelo; cada 16 s dos cortadores empujan un tronco que rueda por el rodadero al agua y se va río abajo; los troncos flotan, se mecen y giran; el cayuco da una vuelta lenta con el remero bogando; las llamas tiemblan y el humo sube y se tuerce con el viento; las vetas de la corriente bajan; uno anda de una pila a otra",
+ "gente": true,
+ "poses": [
+  "hachar (propia)",
+  "caminar",
+  "de_pie",
+  "sentado",
+  "remar"
+ ],
+ "distancia_m": [
+  20,
+  90
+ ],
+ "caja_m": [
+  134,
+  240,
+  9
+ ]
+}

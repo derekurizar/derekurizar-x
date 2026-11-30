@@ -1,0 +1,184 @@
+{
+ "tipo": "barrancopuente",
+ "clase": "pieza",
+ "cuando": "un barrio en terrazas bajo un puente de vigas de acero en un barranco urbano: la casa a 3 m de la viga, relleno con basura y río turbio",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del puente (un lugar del mundo o [x, y] en metros en un esquema). Mundo de ≥ 700 m sin otra pieza en 320 m a la redonda; en `corte` el bloque mide 480 × 400 m (con la bajada, 600 × 520)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el puente de la ladera habitada a la de relleno (grados; 0 = este, 90 = norte); el río corre a lo largo, hacia la izquierda de ese rumbo. Con rumbo 0: el barrio queda al oeste, el relleno y la calzada al este, el río baja hacia el norte. Cámara para cada encuadre en `encuadre`"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = barranco de 42 m de hondo y ≈ 200 m de borde a borde, tablero de 15 m de ancho, casas de 3.4–7 m de frente: una maqueta, no a escala)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    20,
+    120
+   ],
+   "defecto": 70,
+   "descripcion": "cuántas casas apiñadas en las terrazas (casi todas en la ladera oeste, unas pocas en la parte baja de la este), de block (algunas pintadas), madera o lámina; de una o dos plantas; las que quedan bajo el tablero no pasan de 2.6 m bajo las vigas. Ilustrativo: no cuenta casas reales. Además van siempre la casa bajo la viga y una iglesia pequeña"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 10,
+   "descripcion": "vecinos: de cada ocho, tres suben o bajan la vereda, uno la escalera empinada, uno camina por la calle de arriba, dos venden de pie en los puestos o en su terraza y uno platica; de noche, la mitad"
+  },
+  "vehiculos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    10
+   ],
+   "defecto": 6,
+   "descripcion": "vehículos propios en el tablero (carro, camión, carro, bus…), en los dos sentidos; ilustran, no cuentan. Pon 0 si un `flujo` va por «<id>.tablero-este» / «<id>.tablero-oeste»: sus camiones y buses también hacen vibrar la casa bajo la viga"
+  },
+  "sectores": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 4,
+   "descripcion": "en cuántas franjas de altura se divide la ladera habitada: publica «sector-1» (arriba, junto al borde) … «sector-N» (abajo, junto al río); no se dibujan límites"
+  },
+  "calzada": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la calzada pegada al borde este: dos carriles que bajan 14 m río abajo del puente (de v = 20 a 200 m), muro de contención del lado de la ciudad y faroles; publica «<id>.calzada»"
+  },
+  "baranda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la baranda metálica genérica de la calzada, del lado del barranco (dos rieles y postes)"
+  },
+  "tiembla": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la casa bajo la viga vibra (un temblor fino) mientras un camión o un bus pasa sobre ella por el tablero"
+  },
+  "encuadre": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "corte",
+    "sector",
+    "talud",
+    "calzada"
+   ],
+   "defecto": "corte",
+   "descripcion": "qué toma pide y dónde publica el lugar «encuadre». corte: el bloque termina en paredes con capas de tierra (bloque-diagrama); mira «puente», azimut rumbo + 150, dist_m 380–520, elevación 18–28°. sector: mira «encuadre» (sector 3 de 4), azimut rumbo + 90, dist_m 70–130, elevación 12–20°. talud: la parte baja de la ladera habitada, junto al río (sector de abajo); mira «encuadre», azimut rumbo + 60, dist_m 50–90, elevación 10–18°. calzada: mira «encuadre» en la calzada río abajo del puente, azimut rumbo − 30, dist_m 60–120, elevación 15–25°. La casa bajo la viga de cerca: mira «techo-bajo-viga», azimut rumbo + 100, dist_m 30–55, elevación 8–15°. Fuera de corte la meseta baja a cero en 60 m"
+  },
+  "despejar": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin casas, árboles ni matas entre la casa bajo la viga y el río (de 3 a 20 m frente a ella, en 11 m a cada lado del eje del puente): su frente y la viga encima se leen desde el fondo"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: la curva del río y de los bordes, dónde caen las casas, de qué son, su techo (alguno oxidado, con maderas y sillas viejas encima), tinacos y ropa tendida, la basura, los árboles y los edificios de la ciudad"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro",
+  "camion",
+  "bus"
+ ],
+ "ejemplo": {
+  "id": "barranco",
+  "tipo": "barrancopuente",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "casas": 70,
+  "personas": 10,
+  "vehiculos": 6,
+  "sectores": 4,
+  "calzada": true,
+  "baranda": true,
+  "tiembla": true,
+  "encuadre": "corte",
+  "despejar": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el puente de borde a borde: tablero de asfalto con raya central doble y de carril, banquetas, baranda de acero con postes, postes de luz",
+  "cuatro vigas de acero en tono neutro de pintura gastada, de canto variable (más hondas sobre las pilas: voladizo), con patines, atiesadores y arriostres en cruz",
+  "dos pilas genéricas de dos columnas de concreto con su cabezal y dos estribos con aleros",
+  "la casa bajo la viga: dos plantas (lámina gris acanalada abajo, madera arriba en tablas), techo de lámina corrugada gris (ondas, traslapes, tornillos, correas bajo el alero) con maderas, piedras y una silla vieja encima, a 3 m de la viga; su terracita y escalerita",
+  "decenas de casas apiñadas en terrazas: block (algunas pintadas), madera y lámina; de una o dos plantas; zócalos que bajan a la terraza de abajo; puertas y ventanas con reja",
+  "techos de lámina acanalada (algunos oxidados) con maderas, piedras y sillas viejas encima; algún tinaco y ropa tendida",
+  "la vereda en zigzag con gradas de concreto y una escalera empinada con pasamanos de tubo, del borde al río",
+  "la calle pavimentada de arriba con su banqueta y muro bajo del borde; puestos de comida con lona, comal o parrilla y humo",
+  "una iglesia pequeña de block con techo de lámina a dos aguas y campanario",
+  "la ladera este de relleno de tierra con basura, matorral y árboles",
+  "el fondo de lodo con piedras y el río angosto y turbio que corre",
+  "la calzada del borde este que baja: asfalto con raya, muro de contención, baranda metálica genérica y faroles",
+  "la ciudad de horizonte: manzanas de edificios de 1–6 pisos con ventanas, pretiles y tinacos; árboles de banqueta y la avenida que sigue del puente",
+  "en corte: las paredes del bloque con sus capas de tierra",
+  "de noche: ventanas, postes del puente, faroles, puestos y faros encendidos"
+ ],
+ "animado": "los vecinos suben y bajan la vereda y la escalera y caminan por la calle de arriba, los vendedores y los que platican quedan de pie (posición = función de t); los vehículos van y vienen por el tablero; la casa bajo la viga vibra cuando un camión o un bus pasa encima; el río corre con su espuma; el humo de los puestos sube; de noche las luces tiemblan",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar"
+ ],
+ "distancia_m": [
+  30,
+  600
+ ],
+ "caja_m": [
+  480,
+  400,
+  52
+ ]
+}

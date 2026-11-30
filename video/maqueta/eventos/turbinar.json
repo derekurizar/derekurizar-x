@@ -1,0 +1,94 @@
+{
+ "tipo": "turbinar",
+ "clase": "evento",
+ "cuando": "una hidroeléctrica por fases: el agua entra por el túnel, oscila en la chimenea, cae, hace girar las unidades y genera hacia la línea",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "hidroelectrica"
+   ],
+   "requerido": true,
+   "descripcion": "la hidroelectrica sobre la que corre el agua (usa los lugares que publica: bocatoma, tunel, chimenea, tuberia, casa-maquinas, unidad-N, descarga, rio, subestacion, salida-linea). Cámara: mira = «<pieza>.tunel» o la pieza entera para entrar/equilibrio/todo; mira = «<pieza>.casa-maquinas», dist_m corta, para girar y generar"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "entrar",
+    "equilibrio",
+    "caer",
+    "girar",
+    "generar",
+    "todo"
+   ],
+   "descripcion": "qué parte del recorrido se ve en `dur`: entrar (el túnel se llena desde la bocatoma), equilibrio (el nivel sube y baja en la chimenea), caer (la tubería se llena hacia la casa de máquinas), girar (los rodetes arrancan), generar (brillo de los generadores, descarga al río, pulsos por la línea) o todo (las cinco seguidas). Lo ya cumplido se queda y sigue en movimiento; varios eventos de la misma pieza se encadenan"
+  },
+  "unidades": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "descripcion": "cuántas unidades giran (por defecto, las que dibuja la pieza; nunca más que esas). La cifra que diga la voz va en la capa 2D con su respaldo"
+  },
+  "orden": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "uno-a-uno",
+    "juntas"
+   ],
+   "defecto": "uno-a-uno",
+   "descripcion": "las unidades arrancan una tras otra (en el 75 % de la fase girar) o todas a la vez"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de los pulsos y del giro (didáctica: no es un caudal ni una velocidad real)"
+  },
+  "previas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "si al empezar una fase las anteriores ya se ven cumplidas (el túnel lleno, la tubería llena) aunque no tengan evento propio"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "hidroelectrica"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "un frente de agua avanza por el túnel y lo deja lleno con bandas que corren; la columna de la chimenea sube y baja amortiguada; la tubería se llena hacia la casa de máquinas; los rodetes arrancan uno tras otro con rampa y giran a régimen; los generadores laten, la descarga suelta espuma al río y pulsos de energía salen por la subestación y la línea; lo cumplido se queda en movimiento",
+ "contiene": [
+  "el agua en rayos X por la bocatoma, el túnel, la chimenea y la tubería (tubo que se llena con su frente claro)",
+  "la columna de agua de la chimenea con su espejo y sus aros",
+  "un rodete con álabes por unidad, que gira",
+  "el halo de cada generador",
+  "la descarga al río con espuma",
+  "los pulsos de energía por la subestación y la salida de línea"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 8.0,
+  "tipo": "turbinar",
+  "pieza": "central",
+  "fase": "todo",
+  "unidades": 5,
+  "orden": "uno-a-uno",
+  "vel": 1
+ }
+}

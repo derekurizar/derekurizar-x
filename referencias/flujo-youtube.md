@@ -50,7 +50,10 @@ cada parte se quedan: son mini-ganchos de capítulo.
 
 ## Orquestación
 
-1. `youtube.py preparar SERIE`: `youtube.json`, `indice.json`, `repeticiones.json` y `montaje.borrador.json`.
+1. `youtube.py preparar SERIE`: `youtube.json`, `indice.json`, `repeticiones.json`, `montaje.borrador.json` y el **paso de
+   retratos** (m173): `retratos.json` y la lista «BUSCAR» de las personas del elenco sin retrato neutral con pie que las
+   nombre (H21). La búsqueda la hace un agente antes del Plano (`historia.py foto <trabajo de la parte> --retrato-de …
+   --retrato-evidencia …`); `youtube.py retratos TRABAJO` vuelve a medir.
 2. Workflow `youtube` (0 créditos):
    - `youtube-editor` escribe `montaje.json` (gate `youtube.py montaje --check`);
    - `historia-oyente` en «Modo largo» lo oye de corrido;
@@ -92,10 +95,16 @@ cada parte se quedan: son mini-ganchos de capítulo.
   literales de la voz que hacen entrar la pieza (la lógica de `historia.entradas_dice`); cae 0.3 s antes y aterriza en la
   palabra. El catálogo y el respaldo de cada tipo están en `referencias/roles/youtube-realizador.md`.
 - `armar` escribe `plano.borrador.json` con lo que las escenas ya traen (su foto, su cifra, los años y las cifras que
-  dice la voz, las personas que nombra). La maqueta lo usa tal cual (`plano --borrador`).
+  dice la voz, las personas que nombra). Respeta YT15 al poner la foto de cada escena y un año que la voz repite entra
+  una vez por mesa (m175). La maqueta lo usa tal cual (`plano --borrador`).
+- El digesto del realizador trae, bajo cada escena, los **candidatos** de sus hechos (m176): un `recorte` por nota leída
+  (titular de la nota, extracto = la cita si está literal) y un `documento` por PDF o página ya sacada, listos para
+  pegar; el realizador elige y ajusta `dice`. Con `--capitulo`, el `RETORNO` cuenta solo las piezas de ese capítulo.
+- Los tramos de imagen (`segmentos`) parten una oración larga en la coma, en el arranque de una cláusula o, si no hay,
+  cerca de la mitad pero nunca tras un artículo, un átono o una preposición ni dentro de un nombre o una cifra (m167).
 - El Workflow `youtube` con `desde: "plano"` lanza un `youtube-realizador` (opus) por capítulo y un cierre.
-- `plano --check` corre YT13–YT19; `plano --hoja` escribe `plano.md` («la voz dice | entra en pantalla») para leerla
-  antes de renderizar.
+- `plano --check` corre YT13–YT26; `plano --hoja` escribe `plano.md` («la voz dice | entra en pantalla», cada pieza en
+  una sola fila) para leerla antes de renderizar.
 - `grabar` solo graba los **tableros** con el motor propio (16:9 limpio, recortado al centro, un cuadro clave por
   segundo) → `clips_tablero/`.
 - **La maqueta 3D** (2026-11-14): una mesa puede llevar `maqueta`, un render 3D de la situación cuando el lugar es la
@@ -105,13 +114,31 @@ cada parte se quedan: son mini-ganchos de capítulo.
   (1120×1080) → `clips_maqueta_16x9/<mesa>.mp4`, con caché por huella (≈ 1.8 s de render por segundo; `MESA_RENDER=0` =
   un doble). ≤ 2 por capítulo, ≤ 4 por video, un solo estilo; no cuenta como archivo real. La forma y las reglas:
   `referencias/flujo-mesa.md` («La maqueta») y `referencias/roles/youtube-realizador.md`.
+- **La mesa con oficio** (2026-11-20, igual que el vertical: `referencias/flujo-mesa.md` § 3c): lo común vive en
+  `scripts/mesa.py` (`CSS_OFICIO`, `colores_mesa`, `entrada_de`, `SUPERFICIE_ACTO`, `medida_oficio`, `tres_js`,
+  `lineas_oficio`) y lo usan los dos motores. Cada pieza suena por su tipo (`mesa.SONIDO`) y nunca entra igual que la
+  anterior; la superficie cambia por acto y una carpeta con el título del acto barre la mesa al empezarlo (al cambiar de
+  capítulo ya está el rótulo); las opciones del plano (`revela`, `lupa`, `voltea`, `sello`, `escanea`, `tapa`,
+  `grabada`, `cuenta`, `silencio`…), los tipos `regla`, `hilo`, `luz`, `modulo`, las piezas para explicar (3b) y las
+  miniaturas 3D (≤ 2 por video; three.js se copia al capítulo solo si la usa) se dibujan igual. El Workflow `youtube`
+  con `desde: "plano"` tiene el paso **Constructor** (≤ 2 briefs en todo el video). Pruebas:
+  `scripts/pruebas/youtube_oficio.py`.
+- **Portada A** (usuario, 2026-11-20): el cuadro 0 del video es la foto de la primera escena a sangre, en duotono, con el
+  título del video (`montaje.json → titulo`) y, si el plano lo pide, un sello; al corte se encoge hasta ser la primera
+  pieza de la primera mesa (la única escala animada). Solo en el capítulo 1, si el primer golpe de la primera mesa es esa
+  foto en el cuadro 0 (YT26, aviso). `"portada": false` la quita; un TRABAJO anterior al 2026-11-20 la lleva solo si el
+  plano la pide.
 - `proyecto` genera un proyecto de HyperFrames **por capítulo** (`hf/cap-N/`: `index.html`, una composición por mesa,
   `assets/` con enlaces duros) y `hf/efectos.json` (un efecto del catálogo fijo por pieza: `papel`, `sello`,
   `marcador`, `impacto`, `tic`, `whoosh` al barrer). Las piezas se colocan solas (`colocar`: el sitio que menos tapa a
-  las tres últimas y queda cerca de la anterior); `x`, `y`, `w` en un golpe lo fijan a mano.
+  las tres últimas y queda cerca de la anterior); `x`, `y`, `w` en un golpe fijan **solo esa pieza** y las demás se
+  siguen acomodando alrededor, sin taparla (m451).
+- `plano` une los `plano_<N>.json` (un respaldo como `plano_4.antes.json` no cuenta, m449). `youtube.py producir` repite
+  `plano --check --hoja` antes de reanudar si algún `plano_<N>.json` es más nuevo que `plano.json` (m448).
 - Los rótulos de capítulo y el cierre («Suscríbete», mitad derecha libre para la pantalla final de YouTube) los arma
   `proyecto`: no van en el plano.
-- `revisar` corre `hyperframes check` y copia una hoja de contacto por capítulo a `revision/hf_cap-N*.jpg`.
+- `revisar` corre `hyperframes check` y copia una hoja de contacto por capítulo a `revision/hf_cap-N*.jpg`; antes borra
+  las hojas viejas de ese capítulo (m450: la `hf_cap-3.jpg` no se queda cuando ahora son `_1` y `_2`).
 - `audio` mezcla la voz en su segundo (el de `escenas.json`: ya no se miden clips), la música por capítulo con ducking y
   los efectos, a −14 LUFS; escribe el `.srt` y los capítulos, y deja en cada proyecto su tramo como guía.
 - `render` usa **un proceso por capítulo** (`--workers 1`), un capítulo tras otro (HyperFrames no deja correr dos renders a
@@ -170,15 +197,18 @@ YouTube mide la intro en los primeros 30 s, y nada llevaba de los cortos al larg
 | YT13 | Cada cifra o año que dice la voz se ve en una pieza de la mesa, cuando se dice (`plano --check`) |
 | YT14 | Cada oración trae un golpe (una pieza, un subrayado o un paso del tablero) cuyo `dice` está en la voz, y ningún hueco pasa de 6 s. La cámara y una foto repetida no cuentan |
 | YT15 | Una foto ≤ 2 veces en el video y a ≥ 180 s de su otra aparición |
-| YT16 | Cada pieza con su respaldo: foto con ficha y crédito; recorte con titular y extracto literales de una nota ya leída; documento con la frase en el PDF; números dichos por la voz o en los datos. Una foto de personas en un proceso solo sobre una oración que nombra a alguien |
+| YT16 | Cada pieza con su respaldo: foto con ficha y crédito; recorte con titular y extracto literales de una nota ya leída; documento con la frase en el PDF; números dichos por la voz o en los datos; uno que la voz no dice y solo sale de un hecho `una_fuente` o `en_disputa` falla: tiene que venir de un hecho `confirmado` o de una cifra verificada\|ajustada (m447, `scripts/pruebas/youtube_plano.py`). Una foto de personas en un proceso solo sobre una oración que nombra a alguien |
 | YT17 | Que no sea relleno: ≥ 50 % de las oraciones con pieza nueva; ≥ 35 % de las piezas son archivo real (aviso bajo 50 %); ≥ 4 tipos por capítulo; ≤ 2 rótulos de solo texto seguidos |
-| YT18 | Carga: la mesa dura 4–45 s y lleva ≤ 12 piezas; dos piezas no entran a menos de 0.3 s; un tablero va solo en su mesa |
+| YT18 | Carga: la mesa dura 4–45 s y lleva ≤ 12 piezas; dos piezas no entran a menos de 0.3 s; un tablero va solo en su mesa; ≤ 1 documento grande por mesa y la mesa cabe a escala ≥ 0.8 sin que una pieza tape > 15 % de una de las tres anteriores (si no, se parte en dos; m172). Una pieza con `x`, `y` fija solo esa: las demás se acomodan sin taparla (m451) |
 | YT19 | Ninguna escena lleva saltos de cámara |
 | YT20 | Maqueta 3D, forma: `set` que existe, `estilo` del catálogo con motor disponible, `piezas`, `protagonista` que es una pieza, cámara con la primera clave sin `dice`, eventos con `dur`, marcas con `lugar` y `texto`; no en una escena tablero |
 | YT21 | Maqueta 3D, concordancia: cada `dice` de su cámara, sus eventos y sus marcas lo dice la voz de esa mesa; las claves de cámara, en orden |
 | YT22 | Un solo estilo de maqueta por video |
 | YT23 | Maqueta 3D, carga: mesa de 5–45 s, ≤ 3 golpes; ≤ 2 maquetas por capítulo y ≤ 4 por video |
 | YT24 | `maqueta3d.py check --pieza --lienzo 1120x1080` en 0 fallas (los gates M3D del motor, reenviados) |
+| YT25 | Un solo acento al frente (m237, el MV13 del vertical con sus dos niveles: `youtube_hf.revisar_acento` sobre `mesa.acentos_a_la_vez` y `mesa.acento_compite`): falla si una cifra comparte el acento con otra o con un bloque (nota, chip de lista, etiqueta de red) mientras las dos siguen al frente (una pieza deja el frente con el velo de 3 piezas encima o el barrido); otras dos piezas en acento, aviso; `crema` solo en `cifra` y `termino` (el 16:9 la dibuja en crema) |
+
+| YT26 | (aviso) Portada A: con la foto de la primera escena en fichas, el primer golpe de la primera mesa es esa foto en el cuadro 0 y se ve ≥ 1 s antes de la segunda pieza (`youtube_hf.revisar_portada`) |
 
 YT12 (fondo liso medido en píxeles) se retiró el 2026-11-13 junto con el YT14 viejo.
 
@@ -189,7 +219,8 @@ YT12 (fondo liso medido en píxeles) se retiró el 2026-11-13 junto con el YT14 
 - `miniatura.png` (y las variantes);
 - `caption.md` (título y descripción con los capítulos, listos para copiar, y cómo subirlo);
 - `subtitulos.srt`;
-- `fuentes.md` (las de cada parte, por capítulo: para el primer comentario);
+- `fuentes.md` (las de cada parte, por capítulo: para el primer comentario; con una maqueta 3D, una línea «Geodatos: …»
+  con su atribución, m191);
 - `montaje.json`, `capitulos.json` y `contacto.png`;
 - `guion.json` (`tipo: youtube`).
 

@@ -1,0 +1,102 @@
+{
+ "tipo": "mapadato",
+ "clase": "pieza",
+ "cuando": "el mapa de un dato: los 22 departamentos (o los municipios de UNO) pintados sobre el relieve en gradiente por su valor",
+ "parametros": {
+  "nivel": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "departamento",
+    "municipio"
+   ],
+   "defecto": "departamento",
+   "capa": "divisiones",
+   "descripcion": "departamento: los 22 (GT01–GT22); municipio: los de `departamento`"
+  },
+  "departamento": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "con nivel municipio: el departamento (GT01–GT22) cuyos municipios se pintan; el mapa entra a uno, nunca a los 340"
+  },
+  "valores": {
+   "tipo": "mezcla",
+   "requerido": true,
+   "descripcion": "{id: valor} de TODAS las unidades del mapa (gt01…gt22, o gt13-soloma… con video3d.py mapa ids): las cifras verificadas, crudas y en la unidad de la fuente"
+  },
+  "antes": {
+   "tipo": "mezcla",
+   "requerido": false,
+   "descripcion": "{id: valor} del año anterior de la misma serie (las mismas unidades): para `mapear` con accion cambio (mejoró o empeoró)"
+  },
+  "sentido": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "mas_es_peor",
+    "menos_es_peor"
+   ],
+   "defecto": "mas_es_peor",
+   "descripcion": "qué extremo es el problema: el peor va en el acento y lleva el puesto 1"
+  },
+  "inicio": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "neutro",
+    "pintado",
+    "oculto"
+   ],
+   "defecto": "neutro",
+   "descripcion": "cómo está antes de su primer evento: gris (neutro), ya en su gradiente (pintado) u oculto"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capas": [
+  "divisiones"
+ ],
+ "nivel": "fondo",
+ "contiene": [
+  "cara de cada unidad pintada sobre el relieve y sombreada por la luz del estilo",
+  "borde de cada unidad en el color del fondo",
+  "paredes y sombra cuando una unidad se levanta"
+ ],
+ "animado": "nada por sí sola: los eventos mapear la pintan (unidad por unidad), encienden unas y apagan las demás, levantan bloques con su sombra o muestran el cambio",
+ "gente": false,
+ "ejemplo": {
+  "id": "mapa",
+  "tipo": "mapadato",
+  "nivel": "departamento",
+  "sentido": "mas_es_peor",
+  "inicio": "pintado",
+  "valores": {
+   "gt01": 17.0,
+   "gt02": 24.0,
+   "gt03": 31.0,
+   "gt04": 16.0,
+   "gt05": 23.0,
+   "gt06": 30.0,
+   "gt07": 15.0,
+   "gt08": 22.0,
+   "gt09": 29.0,
+   "gt10": 14.0,
+   "gt11": 21.0,
+   "gt12": 28.0,
+   "gt13": 13.0,
+   "gt14": 20.0,
+   "gt15": 27.0,
+   "gt16": 12.0,
+   "gt17": 19.0,
+   "gt18": 26.0,
+   "gt19": 11.0,
+   "gt20": 18.0,
+   "gt21": 25.0,
+   "gt22": 10.0
+  }
+ }
+}

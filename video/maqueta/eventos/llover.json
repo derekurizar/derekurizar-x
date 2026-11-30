@@ -1,0 +1,163 @@
+{
+ "tipo": "llover",
+ "clase": "evento",
+ "cuando": "lluvia de días sobre un área (un temporal, un huracán que no entra): nubes, cortinas de lluvia y suelo que se tiñe; bruma 0 = sin tapar el relieve",
+ "parametros": {
+  "area": {
+   "tipo": "puntos",
+   "requerido": true,
+   "min": 3,
+   "descripcion": "el polígono donde llueve [[lon, lat], …] (≥ 3 vértices; se cierra solo)"
+  },
+  "area_max": {
+   "tipo": "puntos",
+   "requerido": false,
+   "min": 3,
+   "descripcion": "una sub-área (el máximo de lluvia) [[lon, lat], …]: se moja antes, se tiñe más y lleva más nubes y lluvia; debe caer dentro de `area`"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánta lluvia cae y cuánto se tiñe el suelo (ilustra, no mide milímetros)"
+  },
+  "tinte": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "agua",
+    "acento"
+   ],
+   "defecto": "agua",
+   "descripcion": "el color del suelo mojado: `agua` (el azul de la costa, de claro a fuerte) o `acento` (cuando la lluvia es lo protagonista)"
+  },
+  "nubes": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "cuántas nubes bajas cubren el área (0 = pocas, 1 = un techo cerrado)"
+  },
+  "bruma": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "la capa baja: 1 = nubes bajas y suelo blanquecino (el temporal que tapa); 0 = solo las cortinas de lluvia y un tinte de agua transparente que deja leer el relieve, los lagos y las cumbres de cerca (úsalo con la cámara a menos de ≈ 300 km o sobre relieve exagerado)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: al terminar para la lluvia, las nubes se aclaran y el suelo teñido se queda quieto hasta el final; false: todo se desvanece"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de las celdas de lluvia, las nubes y el viento"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "una capa baja de nubes, más densa sobre el máximo, que deriva despacio con el viento",
+  "cortinas de lluvia en celdas (no pareja), inclinadas por el viento",
+  "el suelo del área que se tiñe de claro a fuerte a medida que se acumula, primero en lo bajo, posado en los mismos vértices del relieve y con su luz (las laderas se leen)",
+  "la sub-área del máximo que se moja antes y se tiñe más",
+  "el borde del área, fino, para que se lea dónde llueve",
+  "`bruma`: con 0 se apagan las nubes bajas y el blanco del suelo; quedan las cortinas de lluvia y un tinte de agua transparente"
+ ],
+ "animado": "las nubes entran y derivan, la lluvia cae y el suelo se tiñe mientras dura el evento; al terminar para la lluvia, las nubes se aclaran y todo queda quieto (A1); el tinte se queda",
+ "gente": false,
+ "distancia_m": [
+  60000,
+  400000
+ ],
+ "caja_m": [
+  150000,
+  120000,
+  8000
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "llover",
+  "area": [
+   [
+    -90.05,
+    15.25
+   ],
+   [
+    -89.45,
+    15.38
+   ],
+   [
+    -88.85,
+    15.2
+   ],
+   [
+    -88.95,
+    14.75
+   ],
+   [
+    -89.45,
+    14.55
+   ],
+   [
+    -89.95,
+    14.7
+   ]
+  ],
+  "area_max": [
+   [
+    -89.65,
+    15.12
+   ],
+   [
+    -89.3,
+    15.18
+   ],
+   [
+    -89.2,
+    14.95
+   ],
+   [
+    -89.5,
+    14.85
+   ],
+   [
+    -89.7,
+    14.95
+   ]
+  ],
+  "intensidad": 0.7,
+  "tinte": "agua",
+  "nubes": 0.0,
+  "bruma": 0.0,
+  "queda": true,
+  "semilla": 1
+ }
+}

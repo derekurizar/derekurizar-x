@@ -1,0 +1,154 @@
+{
+ "tipo": "danta",
+ "clase": "pieza",
+ "cuando": "gran pirámide maya preclásica en la selva (genérica, tipo La Danta): plataformas, triádica, escalinata, zigzag de madera, calzada y visitantes",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la plataforma basal (un lugar del mundo o [x, y] en metros en un esquema). Va mejor con `ambiente: false` (la selva la pone la pieza, hasta ≈ 1.9 km del centro) y horizonte llano"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la fachada con la escalinata y la calzada (grados; 0 = este, 90 = norte). Para verla de frente: azimut = rumbo + 90; las lomas del horizonte quedan detrás (con 0, al oeste)"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    20,
+    90
+   ],
+   "defecto": 72,
+   "descripcion": "la altura de la cima sobre el suelo, en metros reales (la regla o la cifra coinciden). Las plataformas suben a 10, 19 y 28 % de ella"
+  },
+  "largo_base_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    700
+   ],
+   "defecto": 600,
+   "descripcion": "el largo de la plataforma basal a lo ancho de la fachada (m)"
+  },
+  "ancho_base_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    80,
+    400
+   ],
+   "defecto": 320,
+   "descripcion": "el fondo de la plataforma basal, de la fachada hacia atrás (m)"
+  },
+  "limpia": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.3,
+   "descripcion": "cuánto de la escalinata de piedra queda limpio de árboles, desde el pie (0 = toda cubierta; 1 = limpia hasta la pirámide central). La cumbre, el pasillo de la escalera de madera y parches de lo alto quedan siempre a la vista"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "visitantes, en este orden: uno sube por la escalera de madera (≈ 0.3 m/s), uno mira desde la cima, el guarda habla al pie (sin mochila), uno sube por la escalinata de piedra, uno llega por la calzada y otro en la cima. Todos con mochila salvo el guarda; ropa genérica"
+  },
+  "templos_cima": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las dos pirámides menores que flanquean a la central sobre la tercera plataforma (triádica); false: solo la central"
+  },
+  "horizonte_lomas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "lomas-pirámide cubiertas de selva que asoman del dosel detrás (a 0.7–1.1 km), sin nombre ni altura afirmada"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el dosel, los parches de piedra, las copas emergentes, las palmas, las lomas y la ropa"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "danta",
+  "tipo": "danta",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "alto_m": 72,
+  "largo_base_m": 600,
+  "ancho_base_m": 320,
+  "limpia": 0.3,
+  "personas": 3,
+  "templos_cima": true,
+  "horizonte_lomas": 2,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "plataforma basal enorme y dos plataformas encima, de caliza en bloques trabados (cada bloque con su tono y musgo), con tierra y pasto arriba",
+  "pirámide central en cinco cuerpos escalonados, flanqueada por dos menores al frente (templos_cima)",
+  "escalinata de piedra al frente con peldaños en bloques y alfardas, limpia hasta `limpia` y el resto bajo los árboles",
+  "escalera de madera en zigzag por la cara del frente de la central: tablones, largueros, postes, pasamanos, descansos y tornapuntas",
+  "cima pequeña con su cerca de madera contra el precipicio del frente y el mojón en la roca",
+  "selva densa en grumos hasta un horizonte llano, con copas emergentes y lomas-pirámide que asoman del dosel",
+  "claro al pie con sendero, piedras caídas, palmas y árboles de orilla con el tronco a la vista",
+  "calzada elevada recta con su sendero, que se pierde bajo la selva (se adivina por un surco del dosel)",
+  "visitantes con mochila que suben y miran desde la cima, y un guarda al pie",
+  "de día, aves que planean; de noche, linternas de los que suben, el farol del guarda y luciérnagas"
+ ],
+ "animado": "los visitantes suben por la escalinata y por la escalera de madera y otro llega por la calzada (posición = función de t; se quedan de pie al llegar); el guarda gesticula, uno habla en la cima; aves que planean sobre la cumbre; de noche, luciérnagas que titilan",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "gesticular"
+ ],
+ "distancia_m": [
+  60,
+  1200
+ ],
+ "caja_m": [
+  700,
+  640,
+  90
+ ]
+}

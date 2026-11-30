@@ -1,0 +1,156 @@
+{
+ "tipo": "salonmorgue",
+ "clase": "pieza",
+ "cuando": "ladera de barrio: vereda de gradas entre casas de block y lámina hasta un salón comunal; suben camillas cubiertas y adentro quedan bultos en hilera",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la puerta del salón (un lugar del mundo, o [x, y] en metros en un esquema): el salón queda 9 m detrás (hacia −rumbo) y la ladera baja 30 m hacia `rumbo`; huella ≈ 47 × 34 m por `tamano`, con la explanada a 10 m sobre el suelo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la puerta del salón, que es hacia donde baja la vereda (grados, 0 = este, 90 = norte). Desde abajo, de frente a la puerta y la vereda: azimut ≈ rumbo + 90, elevación 15–25°, dist_m 45–60, mira en «<id>.vereda»; la puerta y la hilera de adentro: elevación 10–15°, dist_m 16–22, mira en «<id>.puerta»"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo: ladera, casas, salón y gente (1 = medidas reales; la gente va ×1.1 para leerse)"
+  },
+  "bomberos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos bomberos: muñecos sin rostro, sin casco, uniforme ni rótulo, de un mismo tono oscuro (las fuentes no describen su equipo). Esperan en la explanada; con bajan_s bajan; con suben_s cargan adelante las camillas. Ilustra, no cuenta"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 8,
+   "descripcion": "cuántos vecinos: con suben_s, los primeros cargan atrás las camillas (y adelante si faltan bomberos); los demás miran desde el descanso de sus puertas, de cara a la vereda. Ilustra, no cuenta"
+  },
+  "camillas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas camillas cubiertas con sábana (solo un bulto bajo la tela, sin figura) y cuántos bultos quedan en hilera dentro del salón. Ilustra, no cuenta"
+  },
+  "bajan_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que los bomberos dejan la explanada y bajan en fila por la vereda (1.3 m/s, uno cada 1.4 s); salen por el pie (≈ 28 s el primero). Sin él, esperan en la explanada"
+  },
+  "suben_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que aparecen las camillas ya subiendo por la vereda, separadas 6 m (1 m/s): la primera llega a la puerta ≈ 8 s después, entra y su bulto queda en la hilera; quienes cargaron salen a la explanada. Sin él, los bultos ya están dentro y todos los vecinos miran"
+  },
+  "puerta_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que las dos hojas de la puerta se abren hacia adentro (≈ 1.4 s). Sin él, la puerta está abierta"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tamaño, material, color y planta de cada casa, óxido de las láminas, lo que hay sobre los techos, qué ventanas se encienden y la ropa de los vecinos"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "morgue",
+  "tipo": "salonmorgue",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 1,
+  "bomberos": 4,
+  "vecinos": 8,
+  "camillas": 3,
+  "bajan_s": 0.5,
+  "suben_s": 1.0,
+  "puerta_s": 0.3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "un trozo de ladera en bloque-diagrama: explanada arriba, pendiente de tierra y pasto ralo, paredes de corte con capas de tierra",
+  "la vereda empinada de gradas de concreto con nariz marcada, pasamanos de tubo y una losa al pie",
+  "18 casas en dos filas a cada lado: block gris, block pintado o madera; zócalos que las aplanan sobre la ladera, juntas o tablas, algunas de dos plantas (block abajo, madera arriba)",
+  "puertas con marco y descanso de concreto, ventanas con reja; techos de lámina a un agua (algunos oxidados) con piedras, maderas y alguna silla vieja encima",
+  "el salón comunal: galera de block con hastiales, techo de lámina a dos aguas con cumbrera y tablas de remate, ventanas grandes con reja, ventanas de banda, foco sobre la entrada",
+  "la puerta de dos hojas de lámina con costillas que se abre hacia adentro; el escalón y la explanada de concreto con juntas",
+  "dentro, una hilera de bultos cubiertos con sábana sobre tablas, sin ningún detalle",
+  "camillas de varas con lona, el bulto bajo la sábana y dos cinchas",
+  "bomberos sin rostro ni rótulos, vecinos que cargan y vecinos que miran desde sus puertas",
+  "árboles, arbustos en los patios y basura suelta en las orillas de la ladera"
+ ],
+ "animado": "con puerta_s las hojas se abren; con bajan_s los bomberos caminan en fila vereda abajo y salen por el pie; con suben_s las camillas suben cargadas (el de atrás empuja, el de adelante camina), cabecean con las gradas, entran y su bulto aparece en la hilera, y quienes cargaron salen a pararse en la explanada; los que miran hablan o señalan; las copas se mecen; de noche ventanas, puertas, el salón por dentro y el foco de la entrada encendidos",
+ "gente": true,
+ "distancia_m": [
+  16,
+  90
+ ],
+ "caja_m": [
+  47,
+  34,
+  15.2
+ ],
+ "poses": [
+  "caminar",
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "empujar"
+ ]
+}

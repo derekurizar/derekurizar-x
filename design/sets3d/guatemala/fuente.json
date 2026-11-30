@@ -2,10 +2,10 @@
  "set": "guatemala",
  "nombre": "Guatemala",
  "caja": {
-  "lon_min": -92.8,
-  "lon_max": -87.6,
-  "lat_min": 13.4,
-  "lat_max": 18.2
+  "lon_min": -95.0,
+  "lon_max": -85.4,
+  "lat_min": 11.4,
+  "lat_max": 20.4
  },
  "capas": {
   "relieve": {
@@ -56,6 +56,20 @@
    "fuente": "OpenStreetMap (Overpass API): highway=motorway|trunk|primary dentro del país, por número de ruta (ref)",
    "atribucion": "Carreteras: © OpenStreetMap",
    "descarga": "2026-11-16"
+  },
+  "divisiones": {
+   "fuente": "geoBoundaries gbOpen GTM ADM1 y ADM2 (Coordinadora Nacional para la Reducción de Desastres, OCHA FISS), versión 9469f09",
+   "url": "https://www.geoboundaries.org/",
+   "licencia": "CC BY 3.0 IGO",
+   "atribucion": "Límites: geoBoundaries (CC BY 3.0 IGO)",
+   "descarga": "2026-11-20"
+  },
+  "rios_extra": {
+   "url": "https://www.openstreetmap.org/copyright",
+   "licencia": "ODbL 1.0",
+   "fuente": "OpenStreetMap (Overpass API): waterway=river por nombre en la caja de cada país vecino: Belice (Río Belice, Río Hondo, Río Sibun)",
+   "atribucion": "Ríos: © OpenStreetMap",
+   "descarga": "2026-11-20"
   }
  },
  "pie": "Relieve: Mapzen · Fallas: GEM (CC BY-SA 4.0) · Frontera: Natural Earth · Lugares, ríos, lagos y carreteras: © OpenStreetMap",
@@ -65,6 +79,7 @@
   "lugares": "OpenStreetMap",
   "rios": "OpenStreetMap",
   "lagos": "OpenStreetMap",
-  "carreteras": "OpenStreetMap"
+  "carreteras": "OpenStreetMap",
+  "divisiones": "geoBoundaries"
  }
 }

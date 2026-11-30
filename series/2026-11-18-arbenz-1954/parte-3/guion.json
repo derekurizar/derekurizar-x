@@ -1,0 +1,353 @@
+{
+ "id": "2026-11-18-arbenz-1954-parte-3",
+ "tipo": "historia",
+ "slug": "arbenz-1954-parte-3",
+ "tema": "Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Con quién y con qué iba a tumbar la CIA a un gobierno que no tenía enemigos armados?",
+ "arco": "caída: el mecanismo de un derrocamiento, del motivo a la renuncia y a los archivos que lo confesaron",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "Marzo 1954",
+   "titulo": "Caracas",
+   "escena": 8
+  },
+  {
+   "numero": 3,
+   "anio": "Mayo 1954",
+   "titulo": "El telegrama",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "El embajador en Guatemala venía a ayudar a tumbar a Árbenz. Se llamaba John Peurifoy, y quería que Washington callara un tema. Llegó en octubre de 1953 a dirigir el equipo diplomático de PB Success, el plan de la CIA, la agencia de espionaje de Estados Unidos. Pero hacía falta un guatemalteco al frente. Según un resumen de la CIA, desde 1952 la agencia había escogido a Carlos Castillo Armas, un coronel exiliado, como el único líder con prestigio para encabezar una revolución. Y directivos de la frutera United Fruit ya lo alentaban con dinero y armas. El 9 de diciembre de 1953, Allen Dulles, director de la CIA, lo puso por escrito: He aprobado el Proyecto PB Success y una asignación de no más de 3 millones de dólares para apoyarlo. Era secreto, pero el gobierno de Árbenz iba a acusar a Estados Unidos en público."
+  },
+  {
+   "acto": 2,
+   "texto": "Tres meses después, en marzo de 1954, en la conferencia interamericana de Caracas, el canciller de Árbenz denunció la intervención de Estados Unidos. Mientras tanto, dentro del país, Árbenz tenía otro adversario: en abril, el arzobispo Mariano Rossell y Arellano llamó en una carta pastoral a una cruzada nacional contra el comunismo."
+  },
+  {
+   "acto": 3,
+   "texto": "Un mes después, Peurifoy le escribió a Washington qué tema callar: Sugiero que el Departamento, por ahora, le reste importancia al problema de la frutera y se concentre en el tema comunista. Pero la invasión de Castillo Armas aún no tenía fecha. Según E. Howard Hunt, agente de la CIA, la fijó un barco: unas 50 toneladas de armas que Árbenz esperaba recibir en Puerto Barrios. La CIA tampoco descartaba otra salida. Gerald Haines, historiador de la CIA, admitió en 1995 que, hasta el final, la opción del asesinato seguía en consideración. La CIA tenía coronel, dinero y fecha, pero apenas 300 mercenarios. ¿Con qué iban a asustar al ejército de Árbenz?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p3h1",
+   "escena": 6
+  },
+  {
+   "id": "p3h2",
+   "escena": 8
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11,
+   12
+  ]
+ ],
+ "paleta": "maiz",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2476,
+ "duracion_s": 133.6,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "paradoja",
+  "visual": "foto",
+  "pantalla": "Embajador ante Árbenz",
+  "linea": "venía a ayudar a tumbarlo",
+  "id": "g2",
+  "elegido_por": "usuario",
+  "recomendado": "g2"
+ },
+ "promesa": {
+  "texto": "Se llamaba John Peurifoy, y quería que Washington callara un tema.",
+  "pregunta": "¿Qué tema quería callar el embajador?",
+  "forma": "secreto",
+  "en": 2,
+  "pago": 10,
+  "revela": 2
+ },
+ "bisagra": {
+  "texto": "Era secreto, pero el gobierno de Árbenz iba a acusar a Estados Unidos en público.",
+  "forma": "presagio",
+  "en": 7,
+  "pago": 8
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "El embajador en Guatemala venía a ayudar a tumbar a Árbenz.",
+   "voz": "El embajador en Guatemala venía a ayudar a tumbar a Árbenz.",
+   "dur": 4.38,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "Se llamaba John Peurifoy, y quería que Washington callara un tema.",
+   "voz": "Se llamaba John Peurifoy, y quería que Washington callara un tema.",
+   "dur": 4.87,
+   "hechos": [
+    "tie-h24"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Harris & Ewing, photographer · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Llegó en octubre de 1953 a dirigir el equipo diplomático de PB Success, el plan de la CIA, la agencia de espionaje de Estados Unidos. Pero hacía falta un guatemalteco al frente.",
+   "voz": "Llegó en octubre de mil novecientos cincuenta y tres a dirigir el equipo diplomático de PB Success, el plan de la CIA, la agencia de espionaje de Estados Unidos. Pero hacía falta un guatemalteco al frente.",
+   "dur": 12.972,
+   "hechos": [
+    "leg-h12"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: US Government · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "foto",
+   "pantalla": "Según un resumen de la CIA, desde 1952 la agencia había escogido a Carlos Castillo Armas, un coronel exiliado, como el único líder con prestigio para encabezar una revolución.",
+   "voz": "Según un resumen de la CIA, desde mil novecientos cincuenta y dos la agencia había escogido a Carlos Castillo Armas, un coronel exiliado, como el único líder con prestigio para encabezar una revolución.",
+   "dur": 12.796,
+   "hechos": [
+    "ope-h05"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "golpe",
+   "pantalla": "Y directivos de la frutera United Fruit ya lo alentaban con dinero y armas.",
+   "voz": "Y directivos de la frutera United Fruit ya lo alentaban con dinero y armas.",
+   "dur": 4.869,
+   "hechos": [
+    "tie-h35"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "cita",
+   "pantalla": "El 9 de diciembre de 1953, Allen Dulles, director de la CIA, lo puso por escrito: He aprobado el Proyecto PB Success y una asignación de no más de 3 millones de dólares para apoyarlo.",
+   "voz": "El nueve de diciembre de mil novecientos cincuenta y tres, Allen Dulles, director de la CIA, lo puso por escrito: He aprobado el Proyecto PB Success y una asignación de no más de tres millones de dólares para apoyarlo.",
+   "dur": 13.886,
+   "hechos": [
+    "ope-h02",
+    "leg-h11",
+    "cai-h26"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: US Government · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "golpe",
+   "pantalla": "Era secreto, pero el gobierno de Árbenz iba a acusar a Estados Unidos en público.",
+   "voz": "Era secreto, pero el gobierno de Árbenz iba a acusar a Estados Unidos en público.",
+   "dur": 5.929,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Tres meses después, en marzo de 1954, en la conferencia interamericana de Caracas, el canciller de Árbenz denunció la intervención de Estados Unidos.",
+   "voz": "Tres meses después, en marzo de mil novecientos cincuenta y cuatro, en la conferencia interamericana de Caracas, el canciller de Árbenz denunció la intervención de Estados Unidos.",
+   "dur": 10.433,
+   "hechos": [
+    "ope-h22",
+    "tie-h26"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Mientras tanto, dentro del país, Árbenz tenía otro adversario: en abril, el arzobispo Mariano Rossell y Arellano llamó en una carta pastoral a una cruzada nacional contra el comunismo.",
+   "voz": "Mientras tanto, dentro del país, Árbenz tenía otro adversario: en abril, el arzobispo Mariano Rossell y Arellano llamó en una carta pastoral a una cruzada nacional contra el comunismo.",
+   "dur": 12.467,
+   "hechos": [
+    "leg-h13"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Archdiocese of Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "cita",
+   "pantalla": "Un mes después, Peurifoy le escribió a Washington qué tema callar: Sugiero que el Departamento, por ahora, le reste importancia al problema de la frutera y se concentre en el tema comunista.",
+   "voz": "Un mes después, Peurifoy le escribió a Washington qué tema callar: Sugiero que el Departamento, por ahora, le reste importancia al problema de la frutera y se concentre en el tema comunista.",
+   "dur": 12.349,
+   "hechos": [
+    "tie-h24",
+    "was-h28"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Harris & Ewing, photographer · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "explica",
+   "pantalla": "Pero la invasión de Castillo Armas aún no tenía fecha. Según E. Howard Hunt, agente de la CIA, la fijó un barco: unas 50 toneladas de armas que Árbenz esperaba recibir en Puerto Barrios.",
+   "voz": "Pero la invasión de Castillo Armas aún no tenía fecha. Según E. Howard Hunt, agente de la CIA, la fijó un barco: unas cincuenta toneladas de armas que Árbenz esperaba recibir en Puerto Barrios.",
+   "dur": 12.811,
+   "hechos": [
+    "was-h17"
+   ],
+   "fotos": [],
+   "animacion": "arco-viaje",
+   "mecanismo": "onda"
+  },
+  {
+   "n": 12,
+   "tipo": "cita",
+   "pantalla": "La CIA tampoco descartaba otra salida. Gerald Haines, historiador de la CIA, admitió en 1995 que, hasta el final, la opción del asesinato seguía en consideración.",
+   "voz": "La CIA tampoco descartaba otra salida. Gerald Haines, historiador de la CIA, admitió en mil novecientos noventa y cinco que, hasta el final, la opción del asesinato seguía en consideración.",
+   "dur": 12.818,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "cierre",
+   "pantalla": "La CIA tenía coronel, dinero y fecha, pero apenas 300 mercenarios. ¿Con qué iban a asustar al ejército de Árbenz? Sígueme: en la cuarta parte te cuento cómo una radio de la CIA le mintió a Guatemala.",
+   "voz": "La CIA tenía coronel, dinero y fecha, pero apenas trescientos mercenarios. ¿Con qué iban a asustar al ejército de Árbenz? Sígueme: en la cuarta parte te cuento cómo una radio de la CIA le mintió a Guatemala.",
+   "dur": 16.065,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó abierto",
+  "resumen": [
+   "Castillo Armas, el elegido",
+   "US$3 millones de la CIA",
+   "Un telegrama sobre la frutera"
+  ],
+  "texto": "La CIA tenía coronel, dinero y fecha, pero apenas 300 mercenarios. ¿Con qué iban a asustar al ejército de Árbenz?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Con qué iban a asustar al ejército de Árbenz?",
+  "invitacion": "Sígueme: en la cuarta parte te cuento cómo una radio de la CIA le mintió a Guatemala.",
+  "id": "c2",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 3 de 6: El coronel de la CIA · El embajador y Árbenz\nEl embajador de Estados Unidos, un coronel exiliado y US$3 millones: con quién iba la CIA a tumbar a Árbenz.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #CastilloArmas #historia",
+  "instagram": "Serie · Parte 3 de 6: El coronel de la CIA · El embajador y Árbenz\nEl embajador Peurifoy, Castillo Armas y un telegrama sobre la frutera: así se armó el golpe contra Árbenz.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #CastilloArmas #historia",
+  "facebook": "Serie · Parte 3 de 6: El coronel de la CIA · El embajador y Árbenz\nEl embajador de Estados Unidos, el coronel Castillo Armas y la denuncia de Guatemala en Caracas. Fuentes en el primer comentario.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.",
+  "shorts": "El embajador que vino a tumbar a Árbenz (3/6) #Shorts\nSerie · Parte 3 de 6: El coronel de la CIA. Castillo Armas y la CIA en 1954. #Guatemala"
+ }
+}

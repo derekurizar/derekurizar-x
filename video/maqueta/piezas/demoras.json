@@ -1,0 +1,177 @@
+{
+ "tipo": "demoras",
+ "clase": "pieza",
+ "cuando": "etapas de un mecanismo en fila (casa, cruce, camino, hospital), cada una con su montón de figuras de pie delante: las demoras, juntas en un 9:16",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la fila (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su propio piso (tierra del lado de la comunidad, piso claro del lado del hospital) y su camino: sin `ambiente` alrededor"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre la fila de la estación 1 a la N (grados; 0 = este, 90 = norte); las estaciones quedan a su izquierda y los montones, al otro lado del camino, frente a la puerta de su estación, crecen hacia su derecha (hacia la cámara). De frente: azimut = rumbo (con rumbo 0, azimut 0: el ojo al sur). OJO: con el ojo del otro lado (azimut = rumbo + 180, o más de 90° de rumbo) los edificios tapan los montones y el encuadre muestra techos. Toda la fila con estaciones juntas (separacion_m 10–14): mira el lugar, azimut = rumbo − 15 a rumbo + 25, dist_m 110–130, elevación 32–45°. Una estación con su montón: mira «<id>.monton-N», dist_m 25–60, elevación 25–40°, azimut = rumbo ± 20. Con separaciones de 26+ la fila no cabe de frente en 9:16: míralo en diagonal (azimut = rumbo + 50 a 70) o recorre las estaciones. Los árboles nunca quedan entre la cámara (al frente, −v) y un montón"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = figuras de 1.7 m, casa de 6.4 × 5.2 m, hospital de 15 × 8 m y 7 m de alto con separacion_m ≥ 20; con estaciones más juntas las estaciones bajan hasta 0.6 de eso; una maqueta, no a escala)"
+  },
+  "conteos": {
+   "tipo": "lista",
+   "requerido": true,
+   "min": 1,
+   "descripcion": "1–6 enteros ≥ 0 como textos («105»), uno por estación y en su orden: cuántas figuras lleva cada montón (una por caso, exacto; suma ≤ 1200). Cada montón tiene tantas columnas como quepan en la separación (3–10) y tantas filas como pida el conteo: su largo hacia la cámara ES el conteo. Cifras con respaldo: el número va en la capa 2D, no en el 3D"
+  },
+  "estaciones": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "qué dibuja cada estación, en orden: casa | cruce | camino | hospital (por defecto [casa, cruce, camino, hospital]; si faltan, «camino»). Convenciones de dibujo genéricas, no lugares reales. Las que no son hospital van sobre tierra (lado de la comunidad) y la de hospital sobre piso claro (lado del servicio), con un bordillo donde cambia"
+  },
+  "llenan": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "como textos («2.5»): el segundo en que empieza a llenarse cada montón (en orden; uno por montón, que caiga en la frase que lo nombra). El montón que no tiene segundo está lleno desde el inicio; sin `llenan`, todos llenos. Se llena desde el camino hacia la cámara y queda quieto"
+  },
+  "llenado_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    10
+   ],
+   "defecto": 2,
+   "descripcion": "cuánto tarda en llenarse cada montón (cada figura cae y crece en 0.35 s)"
+  },
+  "separacion_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    50
+   ],
+   "defecto": 26,
+   "descripcion": "metros entre el centro de una estación y la siguiente. Con 10–14 la fila entera (4 estaciones ≈ 36–42 m más el hospital) cabe en un 9:16 de frente, con el montón más chico y el más grande a la vista a la vez: las estaciones se dibujan entonces a escala (0.6 de su tamaño con menos de 12 m; 1 desde 20 m) y cada montón tiene las columnas que caben en la separación (3–10) y más filas hacia la cámara. Nunca crece sola salvo para 3 columnas"
+  },
+  "destaca": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 0,
+   "descripcion": "el montón (1…N) cuyas figuras van en el acento desde el inicio; 0 = ninguno (todas en un neutro claro). «resaltar» con `pieza` y `elemento` «<id>.estacion-N» o «<id>.monton-N» pinta ese montón en el acento mientras dura"
+  },
+  "tamano_figura": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    4
+   ],
+   "defecto": 1,
+   "descripcion": "escala de cada figurita (1 = 1.7 m) y con ella de la masa del montón: el paso entre figuras crece 0.35 por cada 1 (hombro con hombro), así que el montón se agranda y se aprieta. Para leer cada figura de pie a 90–125 m en 9:16 usa 3–4 (con separacion_m 12 y 3.5: 6 columnas de 1.6 m; 239 = 40 filas, ≈ 64 m hacia la cámara; 16 = 3 filas). Los conteos no cambian"
+  },
+  "arboles": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "densidad del monte de la pieza (árboles de la encrucijada, pinos del cerro, árboles del hospital; 0 = sin árboles, solo arbustos bajos). Los árboles quedan siempre detrás de la línea de las estaciones, nunca entre la cámara y un montón"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada tabla y lámina, las matas, la milpa, los pinos, las piedras y el leve desorden de cada figura"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "mujer"
+ ],
+ "ejemplo": {
+  "id": "demoras",
+  "tipo": "demoras",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "conteos": [
+   "105",
+   "40",
+   "16",
+   "239"
+  ],
+  "estaciones": [
+   "casa",
+   "cruce",
+   "camino",
+   "hospital"
+  ],
+  "llenan": [
+   "0.5",
+   "1.5",
+   "2.5",
+   "3.5"
+  ],
+  "llenado_s": 1.5,
+  "separacion_m": 12,
+  "destaca": 0,
+  "semilla": 1,
+  "tamano_figura": 3.5,
+  "arboles": 0.5
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el piso propio: tierra del lado de la comunidad y piso claro del lado del servicio de salud, con un bordillo donde cambia, y el camino de tierra a lo largo de la fila con piedras sueltas",
+  "la casa: paredes de tablas verticales con tapajuntas, horcones, hastiales, techo de lámina acanalada a dos aguas con óxido y caballete, puerta, ventana con postigo, leña apilada y el humo del fogón que sale por el techo",
+  "la milpa alrededor de la casa: maíz en surcos con sus hojas y frijol al pie",
+  "la encrucijada: el camino se abre en dos veredas, un árbol grande en la horqueta con piedras al pie, un poste con dos tablas en blanco (sin letras) y monte alrededor",
+  "el tramo de camino de montaña: un cerro con un camino que sube en vueltas, piedras a la orilla y pinos",
+  "el hospital genérico: dos plantas con losas, pilastras, ventanas con marco, pretil, entrada saliente con puertas de vidrio, ala baja, tinacos y caseta en la azotea, dos postes de luz y arriates",
+  "los montones (al otro lado del camino, frente a la puerta de cada estación): una figurita sin rostro por caso, de pie, con las columnas que caben en la separación y tantas filas como el conteo, apretadas en una masa que crece con `tamano_figura`; del lado del servicio, sobre una explanada más oscura que el patio para que las figuras claras se lean",
+  "lomas bajas al fondo y matas regadas",
+  "de noche: ventanas, puertas de vidrio y postes del hospital, la puerta y la ventana de la casa"
+ ],
+ "animado": "cada montón se llena en `llenan` (las figuras caen y crecen una tras otra desde el camino hacia la cámara) y queda quieto; el humo del fogón sube por el techo de la casa; de noche, las luces tiemblan apenas",
+ "gente": true,
+ "distancia_m": [
+  25,
+  130
+ ],
+ "caja_m": [
+  50,
+  90,
+  10
+ ],
+ "poses": [
+  "de_pie"
+ ]
+}

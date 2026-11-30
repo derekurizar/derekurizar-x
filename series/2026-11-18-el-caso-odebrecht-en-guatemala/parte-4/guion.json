@@ -1,0 +1,312 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-4",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-4",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Por qué Odebrecht también le pagó a un candidato de oposición?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2014",
+   "titulo": "La reunión",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2014",
+   "titulo": "Las cuentas",
+   "escena": 9
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "«¡Viva la fiesta!», gritó un diputado de Guatemala. Votaban el préstamo de Odebrecht. ¿Cuánto le prometió la constructora a un candidato de la oposición? Roberto Villate, de su partido, Líder, gritó en protesta. Fue el 11 de octubre de 2012, en el Congreso: 108 diputados aprobaron el préstamo para la carretera CA-2 Occidente, y la mitad, 54, del Partido Patriota. Pero ese día, la bancada de Líder aseguró que pagaban Q250,000 por voto."
+  },
+  {
+   "acto": 2,
+   "texto": "La denuncia quedó en el aire: ninguna acusación nombró nunca a un diputado. Dos años después, en 2014, el candidato Baldizón, de Líder, preparaba su campaña y, para la fiscalía, buscaba dinero para ella. Su partido acusó pagos a diputados, pero, para la fiscalía, él se reunió con Odebrecht. Según la fiscal Thelma Aldana, una fue en casa de Alejandro Sinibaldi, entonces ministro de Comunicaciones, con Carlos Machado, representante de la constructora brasileña. Después de aquella reunión, Baldizón habría contratado al abogado Diego Chacón Yurrita para cobrar lo que Odebrecht ofreció a su campaña. Para el MP, él abría cuentas de sociedades en el exterior y coordinaba los pagos."
+  },
+  {
+   "acto": 3,
+   "texto": "En junio de 2014, el dinero empezó a moverse: Baldizón habría pedido trasladar fondos de la constructora a la empresa Rentamos Limitada. Para la comisión Cicig, de la ONU, también pidió 114 mil dólares en una cuenta en China. Cuatro años después, en enero de 2018, la fiscal Aldana dijo lo que un testigo contó en Brasil: «nos refiere que se reunió con Sinibaldi y Baldizón, y que en una de esas reuniones pactaron los 3 millones de dólares». Eran para la campaña de Baldizón. Pero no todo llegó: para el MP, de esos 3 millones, la campaña recibió 1.36 millones de dólares. En enero de 2018, la fiscalía ya señalaba a Sinibaldi y a Baldizón. ¿Cómo cayeron el ministro y el candidato?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p4h2",
+   "escena": 3
+  },
+  {
+   "id": "p4h1",
+   "escena": 11
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   9,
+   10,
+   11
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2008,
+ "duracion_s": 136.0,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "personaje",
+  "visual": "foto",
+  "pantalla": "«¡Viva la fiesta!»",
+  "linea": "gritó un diputado al votar por Odebrecht",
+  "id": "g3",
+  "elegido_por": "usuario",
+  "recomendado": "g3"
+ },
+ "promesa": {
+  "texto": "¿Cuánto le prometió la constructora a un candidato de la oposición?",
+  "forma": "pregunta",
+  "en": 2,
+  "pago": 10,
+  "revela": 1,
+  "pregunta": "¿Cuánto le prometió Odebrecht al candidato opositor?"
+ },
+ "bisagra": {
+  "texto": "Su partido acusó pagos a diputados, pero, para la fiscalía, él se reunió con Odebrecht.",
+  "forma": "contradiccion",
+  "en": 6,
+  "pago": 7
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "«¡Viva la fiesta!», gritó un diputado de Guatemala. Votaban el préstamo de Odebrecht.",
+   "voz": "«¡Viva la fiesta!», gritó un diputado de Guatemala. Votaban el préstamo de Odebrecht.",
+   "dur": 6.567,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "¿Cuánto le prometió la constructora a un candidato de la oposición? Roberto Villate, de su partido, Líder, gritó en protesta.",
+   "voz": "¿Cuánto le prometió la constructora a un candidato de la oposición? Roberto Villate, de su partido, Líder, gritó en protesta.",
+   "dur": 8.794,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "tarjeta",
+   "pantalla": "Fue el 11 de octubre de 2012, en el Congreso: 108 diputados aprobaron el préstamo para la carretera CA-2 Occidente, y la mitad, 54, del Partido Patriota.",
+   "voz": "Fue el once de octubre de dos mil doce, en el Congreso: ciento ocho diputados aprobaron el préstamo para la carretera CA-dos Occidente, y la mitad, cincuenta y cuatro, del Partido Patriota.",
+   "dur": 12.822,
+   "hechos": [
+    "car-h24"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "golpe",
+   "pantalla": "Pero ese día, la bancada de Líder aseguró que pagaban Q250,000 por voto.",
+   "voz": "Pero ese día, la bancada de Líder aseguró que pagaban doscientos cincuenta mil quetzales por voto.",
+   "dur": 6.852,
+   "hechos": [
+    "car-h03"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "La denuncia quedó en el aire: ninguna acusación nombró nunca a un diputado. Dos años después, en 2014, el candidato Baldizón, de Líder, preparaba su campaña y, para la fiscalía, buscaba dinero para ella.",
+   "voz": "La denuncia quedó en el aire: ninguna acusación nombró nunca a un diputado. Dos años después, en dos mil catorce, el candidato Baldizón, de Líder, preparaba su campaña y, para la fiscalía, buscaba dinero para ella.",
+   "dur": 14.639,
+   "hechos": [
+    "car-h11"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Carlos Sebastián · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Su partido acusó pagos a diputados, pero, para la fiscalía, él se reunió con Odebrecht.",
+   "voz": "Su partido acusó pagos a diputados, pero, para la fiscalía, él se reunió con Odebrecht.",
+   "dur": 6.471,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Según la fiscal Thelma Aldana, una fue en casa de Alejandro Sinibaldi, entonces ministro de Comunicaciones, con Carlos Machado, representante de la constructora brasileña.",
+   "voz": "Según la fiscal Thelma Aldana, una fue en casa de Alejandro Sinibaldi, entonces ministro de Comunicaciones, con Carlos Machado, representante de la constructora brasileña.",
+   "dur": 10.799,
+   "hechos": [
+    "odb-h08",
+    "odb-h10"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "Después de aquella reunión, Baldizón habría contratado al abogado Diego Chacón Yurrita para cobrar lo que Odebrecht ofreció a su campaña. Para el MP, él abría cuentas de sociedades en el exterior y coordinaba los pagos.",
+   "voz": "Después de aquella reunión, Baldizón habría contratado al abogado Diego Chacón Yurrita para cobrar lo que Odebrecht ofreció a su campaña. Para el eme pe, él abría cuentas de sociedades en el exterior y coordinaba los pagos.",
+   "dur": 14.973,
+   "hechos": [
+    "odb-h10",
+    "pol-h23"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "explica",
+   "pantalla": "En junio de 2014, el dinero empezó a moverse: Baldizón habría pedido trasladar fondos de la constructora a la empresa Rentamos Limitada. Para la comisión Cicig, de la ONU, también pidió 114 mil dólares en una cuenta en China.",
+   "voz": "En junio de dos mil catorce, el dinero empezó a moverse: Baldizón habría pedido trasladar fondos de la constructora a la empresa Rentamos Limitada. Para la comisión Cicig, de la Onu, también pidió ciento catorce mil dólares en una cuenta en China.",
+   "dur": 15.829,
+   "hechos": [
+    "pol-h06",
+    "pol-h27"
+   ],
+   "fotos": [],
+   "animacion": "arco-viaje",
+   "mecanismo": "onda"
+  },
+  {
+   "n": 10,
+   "tipo": "cita",
+   "pantalla": "Cuatro años después, en enero de 2018, la fiscal Aldana dijo lo que un testigo contó en Brasil: «nos refiere que se reunió con Sinibaldi y Baldizón, y que en una de esas reuniones pactaron los 3 millones de dólares». Eran para la campaña de Baldizón.",
+   "voz": "Cuatro años después, en enero de dos mil dieciocho, la fiscal Aldana dijo lo que un testigo contó en Brasil: «nos refiere que se reunió con Sinibaldi y Baldizón, y que en una de esas reuniones pactaron los tres millones de dólares». Eran para la campaña de Baldizón.",
+   "dur": 17.375,
+   "hechos": [
+    "odb-h07",
+    "pol-h08"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "golpe",
+   "pantalla": "Pero no todo llegó: para el MP, de esos 3 millones, la campaña recibió 1.36 millones de dólares.",
+   "voz": "Pero no todo llegó: para el eme pe, de esos tres millones, la campaña recibió un millón trescientos sesenta mil dólares.",
+   "dur": 9.124,
+   "hechos": [
+    "fis-h05"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "En enero de 2018, la fiscalía ya señalaba a Sinibaldi y a Baldizón. ¿Cómo cayeron el ministro y el candidato? Sígueme: en la quinta parte te cuento la caída de los dos.",
+   "voz": "En enero de dos mil dieciocho, la fiscalía ya señalaba a Sinibaldi y a Baldizón. ¿Cómo cayeron el ministro y el candidato? Sígueme: en la quinta parte te cuento la caída de los dos.",
+   "dur": 14.483,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que quedó",
+  "resumen": [
+   "108 votos por el préstamo",
+   "Una reunión en casa del ministro",
+   "US$1.36 millones a la campaña"
+  ],
+  "texto": "En enero de 2018, la fiscalía ya señalaba a Sinibaldi y a Baldizón. ¿Cómo cayeron el ministro y el candidato?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Cómo cayeron el ministro y el candidato?",
+  "invitacion": "Sígueme: en la quinta parte te cuento la caída de los dos."
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 4 de 7: El candidato y los diputados · el caso Odebrecht en Guatemala\nOdebrecht en Guatemala: el voto de 108 diputados por el préstamo de la CA-2, la denuncia de Líder en el pleno y la reunión que el MP señala entre Baldizón, Sinibaldi y la constructora.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 4 de 7: El candidato y los diputados · el caso Odebrecht en Guatemala\nOdebrecht y el excandidato Manuel Baldizón: la reunión en casa del ministro Sinibaldi, las cuentas que señala el MP y lo que la fiscal Aldana hizo público en 2018.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 4 de 7: El candidato y los diputados · el caso Odebrecht en Guatemala\nOdebrecht, los diputados que votaron su préstamo en 2012 y el candidato de oposición que, para el MP, pactó dinero para su campaña.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "Odebrecht, el candidato y los diputados (4/7) #Shorts\nSerie · Parte 4 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

@@ -135,6 +135,65 @@
         5
       ],
       "estado": "publicable"
+    },
+    {
+      "id": "youtube-el-caso-rosenberg",
+      "slug": "el-caso-rosenberg",
+      "tema": "el caso Rosenberg",
+      "serie": "series/2026-11-16-el-caso-rosenberg/serie.json",
+      "carpeta": "series/2026-11-16-el-caso-rosenberg/youtube",
+      "fecha": "2026-11-20",
+      "duracion_s": 619.3,
+      "titulo": "El caso Rosenberg: el abogado que acusó al presidente de Guatemala de su propio asesinato",
+      "capitulos": [
+        {
+          "numero": 1,
+          "titulo": "El muerto que acusó al presidente",
+          "parte": 1,
+          "t": 0.0
+        },
+        {
+          "numero": 2,
+          "titulo": "Los Musa y el banco",
+          "parte": 2,
+          "t": 118.9
+        },
+        {
+          "numero": 3,
+          "titulo": "Un gobierno contra las cuerdas",
+          "parte": 3,
+          "t": 229.07
+        },
+        {
+          "numero": 4,
+          "titulo": "La tesis de la CICIG",
+          "parte": 4,
+          "t": 344.8
+        },
+        {
+          "numero": 5,
+          "titulo": "Lo que dijeron los tribunales",
+          "parte": 5,
+          "t": 470.83
+        }
+      ],
+      "paleta": "obsidiana",
+      "musica": [
+        "corrupcion-judicial",
+        "corrupcion-investigacion",
+        "corrupcion-intriga",
+        "corrupcion-poder",
+        "corrupcion-colapso"
+      ],
+      "creditos_voz": 682,
+      "partes": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "estado": "publicable"
     }
   ]
 }

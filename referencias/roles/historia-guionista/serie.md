@@ -28,3 +28,15 @@ seguido, las partes se repetían: 17 hechos contados dos o tres veces, Monzón p
   son la mitad de la frase más corta). Cambia el sujeto o la imagen del remate.
 - Una serie que explica conceptos admite **hasta 2 escenas `definicion` por parte** (V1, m119; formatos
   `historia-caso`, `historia-serie` y `explica-serie`): una por concepto nuevo.
+
+**Lo que solo pide la serie** (venía en el núcleo; m236):
+- **Modo caso:** cita en `hechos` de cada escena los ids que cuentas; la parte debe citar ≥ 60 % de los que se le repartieron (SE12).
+- **Última parte de una serie: el resumen** (SE14). Una escena `resumen_serie: true` en el acto 3, antes de la última cita o
+  del cierre, de 20–30 s de voz: repasa en orden toda la serie (un momento por oración, de ≥ 5 partes, con sus ids en
+  `hechos`) y termina en lo que más pesa. Nada nuevo; los alegatos, atribuidos. Va también en la narración de corrido.
+  Visual: `explica` con `cronologia` (pasos «año · momento» con palabras que la voz dice; aquí hasta 8, uno por oración).
+  Ver `referencias/flujo-serie.md`.
+- Última parte de una serie con `serie.promesa`: `guion.responde_serie = N`, la escena que contesta la pregunta de la
+  serie. En una serie, una foto no sale en más de 2 partes (SE19): usa las que el digesto marca sin usar.
+- **En una serie, nada se repite** (SE13): una cita o una frase de ≥ 8 palabras que ya salió en una parte anterior no
+  vuelve a salir; dilo de otra forma o usa otra cita.

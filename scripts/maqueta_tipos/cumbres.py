@@ -41,7 +41,7 @@ def resolver(e, X, que):
     elif orden == "este-oeste":
         idx.sort(key=lambda i: -cs[i][0])
     return {"pieza": e["pieza"], "cumbres": [[i, cs[i][0], cs[i][1], cs[i][3], cs[i][2]] for i in idx],
-            "prota": bool(pz.get("protagonista")), "queda": e.get("queda", True) is not False}
+            "prota": bool(pz.get("protagonista")), "queda": e.get("queda", True) is not False, "solo": e.get("solo") is True}
 
 
 def puntos(e, u, G):

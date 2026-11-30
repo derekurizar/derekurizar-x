@@ -52,6 +52,12 @@
    ],
    "defecto": 12,
    "descripcion": "árboles de la falda que el frente arranca: caen hacia abajo y se van flotando en el lodo"
+  },
+  "casas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: las casas de la faldavolcan que el lodo alcanza se hunden en él y se apagan sus ventanas (m306); false: el lodo solo las tapa"
   }
  },
  "escalas": [

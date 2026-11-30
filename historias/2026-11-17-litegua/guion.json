@@ -32,13 +32,13 @@
   },
   {
    "acto": 3,
-   "texto": "Seis años después, en 2002, Litegua ya tenía más de 50 buses, con salidas cada 30 minutos. Dieciocho años después, en 2020, la pandemia la paró cinco meses; en agosto fue la primera línea entre ciudades en volver a rodar. Aun así, ninguna fuente dice quién la fundó, quién la maneja ni cómo llegaba sin carretera. Nació con dos buses antes que la carretera al Atlántico. Hoy, las familias todavía suben a un Litegua para llegar al Caribe."
+   "texto": "Seis años después, en 2002, Litegua ya tenía más de 50 buses, con salidas cada 30 minutos. Dieciocho años después, en 2020, la pandemia la paró cinco meses; en agosto fue la primera línea entre ciudades en volver a rodar. Y en la Semana Santa de 2024, anunció salidas especiales a Puerto Barrios, Morales y Río Dulce. Nació con dos buses antes que la carretera al Atlántico. Hoy, las familias todavía suben a un Litegua para llegar al Caribe."
   }
  ],
  "hilos": [
   {
    "id": "h1",
-   "sin_respuesta": "Quién fundó Litegua, ninguna fuente publicada lo dice"
+   "fuera": "Ninguna fuente de la lista nombra a los fundadores; queda fuera del video (H37)"
   },
   {
    "id": "h2",
@@ -54,7 +54,7 @@
   },
   {
    "id": "h5",
-   "sin_respuesta": "Quién maneja Litegua hoy, ninguna fuente publicada lo dice"
+   "fuera": "Ninguna fuente de la lista dice quién maneja Litegua hoy; queda fuera del video (H37)"
   }
  ],
  "secuencias": [
@@ -92,8 +92,8 @@
   "idioma": "es"
  },
  "velocidad": 1.1,
- "creditos_voz": 2408,
- "duracion_s": 164.4,
+ "creditos_voz": 2519,
+ "duracion_s": 165.2,
  "critica": {
   "veredicto": "corregir",
   "vuelta": 2,
@@ -376,12 +376,20 @@
   },
   {
    "n": 15,
-   "tipo": "golpe",
-   "pantalla": "Aun así, ninguna fuente dice quién la fundó, quién la maneja ni cómo llegaba sin carretera.",
-   "voz": "Aun así, ninguna fuente dice quién la fundó, quién la maneja ni cómo llegaba sin carretera.",
-   "dur": 6.59,
-   "hechos": [],
-   "fotos": [],
+   "tipo": "foto",
+   "pantalla": "Y en la Semana Santa de 2024, anunció salidas especiales a Puerto Barrios, Morales y Río Dulce.",
+   "voz": "Y en la Semana Santa de dos mil veinticuatro, anunció salidas especiales a Puerto Barrios, Morales y Río Dulce.",
+   "dur": 7.42,
+   "hechos": [
+    "hoy-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Guateviews · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
    "animacion": null,
    "mecanismo": null
   },
@@ -420,6 +428,6 @@
   "tiktok": "Litegua salió hacia Izabal en 1950, nueve años antes de que se inaugurara la carretera al Atlántico. Mientras sus buses crecían, el tren al Caribe se apagó. #Guatemala #Historia #Litegua",
   "instagram": "Litegua nació en 1950 con dos buses y servicio solo a Izabal. La carretera al Atlántico se inauguró en 1959; el tren pasó al Estado en 1968 y dejó de llevar pasajeros a mediados de los 90. Hoy sus buses siguen rumbo al Caribe. #Guatemala #Litegua #PuertoBarrios",
   "facebook": "La historia de Litegua: dos buses en 1950, una carretera que llegó en 1959 y un tren al Atlántico que se detuvo en 1996. Fuentes en el primer comentario.",
-  "shorts": "Litegua llegó al Caribe antes que su carretera #Shorts\nDe dos buses en 1950 a la ruta de la capital a Puerto Barrios."
+  "shorts": "Litegua llegó al Caribe antes que su carretera #Shorts #Guatemala\nDe dos buses en 1950 a la ruta de la capital a Puerto Barrios."
  }
 }

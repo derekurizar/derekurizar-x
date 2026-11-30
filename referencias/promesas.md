@@ -61,7 +61,7 @@ Los ejemplos muestran **la forma, no el texto**: si se copian, todas las piezas 
 | `apuesta` | lo que estaba en juego, lo que se perdía (suspenso) | «Sin ese papel, no había universidad.» · «Si el agua no bajaba, la cosecha entera se perdía.» | el protagonista o la gente arriesga algo concreto |
 | `reloj` | un plazo o una cuenta atrás (suspenso) | «Le quedaban tres semanas para encontrar un asiento.» | hay una fecha límite verificada |
 | `contradiccion` | dos hechos que no caben juntos | «La app que nació para ser gratis hoy cotiza en bolsa.» · «Ana no ahorró más: solo empezó antes.» | datos y explicadores: la cifra choca con lo que se cree |
-| `secreto` | algo que nunca se supo, que alguien calló o que la cifra esconde | «Hay una cifra de esta historia que nadie ha dicho.» · «Un vecino paga todavía más.» | un hilo sin respuesta, una cifra oculta, una disputa |
+| `secreto` | algo que alguien calló o que la cifra esconde (verificado; nunca un hueco de la investigación, H37) | «Alguien firmó ese contrato a escondidas.» · «Un vecino paga todavía más.» | una cifra oculta, una disputa |
 
 **Cómo se escribe:**
 - **Concreta**: nombra a alguien, un objeto, un lugar o una cifra de la historia («ese examen», «la planta», «el

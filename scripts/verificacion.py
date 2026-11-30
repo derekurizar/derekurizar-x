@@ -86,8 +86,81 @@ def hablado(frase):
     return total + grupo, tol
 
 
+def _sin_tilde(w):
+    import unicodedata
+    return unicodedata.normalize("NFKD", w).encode("ascii", "ignore").decode()
+
+
+_VOCAB = None
+
+
+def _vocab():
+    """Las palabras de número del español (numeros_es._VAL) sin tildes → valor."""
+    global _VOCAB
+    if _VOCAB is None:
+        try:
+            import numeros_es as NE
+            _VOCAB = {_sin_tilde(k.lower()): v for k, v in NE._VAL.items()}
+        except ImportError:
+            _VOCAB = {_sin_tilde(k): v for k, v in PALABRAS.items()}
+    return _VOCAB
+
+
+RE_PALABRA_O_NUM = re.compile(r"[A-Za-zÁÉÍÓÚÑáéíóúñü]+|\d{1,3}(?:[.,]\d+)?(?![\d.,]*\d)")
+
+
+def palabras_a_cifras(texto):
+    """m069: los números escritos en palabras o mixtos («dos mil 300», «tres mil quinientos», «veinte millones») → dígitos
+    («2300»), para cotejar la cifra con la cita. Solo los tramos con «mil»/«millón» o con dos palabras de número o más: «una»
+    sola es un artículo. Lo demás del texto queda igual."""
+    voc = _vocab()
+    toks = list(RE_PALABRA_O_NUM.finditer(texto or ""))
+    out, k, ult = [], 0, 0
+    while k < len(toks):
+        j, total, grupo, palabras_n, escala, ultimo_num = k, 0, 0, 0, False, None
+        while j < len(toks):
+            w = _sin_tilde(toks[j].group().lower())
+            if w in voc:
+                grupo += voc[w]
+                palabras_n += 1
+            elif w == "mil":
+                total += (grupo or 1) * 1000
+                grupo, escala = 0, True
+                palabras_n += 1
+            elif w in ("millon", "millones"):
+                total += (grupo or 1) * 10 ** 6
+                grupo, escala = 0, True
+                palabras_n += 1
+            elif w == "y" and j > k and j + 1 < len(toks) and _sin_tilde(toks[j + 1].group().lower()) in voc:
+                pass
+            elif w[:1].isdigit() and (escala or (j + 1 < len(toks) and _sin_tilde(toks[j + 1].group().lower()) in ("mil", "millon", "millones"))) \
+                    and texto[toks[j - 1].end() if j > k else toks[j].start():toks[j].start()].strip() == "":
+                grupo += float(w.replace(",", ".")) if not re.fullmatch(r"\d{1,3}", w) else int(w)
+                ultimo_num = j
+            else:
+                break
+            j += 1
+        if j > k and escala or palabras_n >= 2 and j > k:
+            # el tramo [k, j): se cambia por su valor si de verdad tiene palabras (no solo «300 mil», que ya se lee)
+            if palabras_n and any(not toks[x].group()[:1].isdigit() and _sin_tilde(toks[x].group().lower()) not in ("mil", "millon", "millones", "y")
+                                  for x in range(k, j)) or (ultimo_num is not None and escala and toks[k].group()[:1].isalpha()):
+                v = total + grupo
+                out.append(texto[ult:toks[k].start()])
+                out.append(("%d" % v) if float(v).is_integer() else ("%s" % v))
+                ult = toks[j - 1].end()
+            k = j
+        else:
+            k = max(j, k + 1)
+    out.append((texto or "")[ult:])
+    return "".join(out)
+
+
 def numeros(texto):
-    """[(valor, tolerancia)] de todos los números de un texto (con sus escalas)."""
+    """[(valor, tolerancia)] de todos los números de un texto (con sus escalas). Los escritos en palabras o mixtos («dos mil
+    300») cuentan también (m069)."""
+    plano_ = palabras_a_cifras(texto or "")
+    if plano_ != (texto or ""):
+        texto = (texto or "") + " | " + plano_
     hab = [hablado(m.group(0)) for m in RE_HABLADO.finditer(texto or "")]
     texto = RE_MIL_COMPUESTO.sub(lambda m: m.group(1) + m.group(2), texto or "")
     texto = RE_MIL_SOLO.sub(lambda m: m.group(1) + str(1000 + int(m.group(2)))[:1] + m.group(2).zfill(3), texto)

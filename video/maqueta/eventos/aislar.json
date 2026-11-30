@@ -1,0 +1,94 @@
+{
+ "tipo": "aislar",
+ "clase": "evento",
+ "cuando": "sacudida sobre una aisladorbase: el suelo va y viene, los aisladores en cortante, el edificio lento como bloque; opcional, un gemelo sin aisladores que se mece",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "aisladorbase"
+   ],
+   "requerido": true,
+   "descripcion": "la aisladorbase que sacude; sin sismo_desde (la sacudida la pone este evento por la fase «sacudir» de la pieza: el suelo va y viene, los aisladores en cortante, el edificio lento como bloque)"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "qué tan fuerte es la sacudida (escala el vaivén del suelo, del edificio y del gemelo). Ilustrativo, sin magnitud ni porcentaje"
+  },
+  "comparar": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: al lado va un GEMELO sin aisladores (su bloque de tierra cortado de frente, zapatas en el suelo, los mismos pisos) que el mismo suelo mece piso por piso, con su flecha ancha arriba; se calma ≈ 2.4 s después y queda quieto. Genérico: no es un edificio real ni una reducción medida. Encuadre de los dos: mira al punto medio, dist_m 110–150"
+  },
+  "lado": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "derecha",
+    "izquierda"
+   ],
+   "defecto": "derecha",
+   "descripcion": "de qué lado del aislado va el gemelo, visto de frente al corte (azimut = rumbo + 90)"
+  },
+  "flechas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "las flechas de ida y vuelta en el acento: una ancha delante del corte del suelo, una corta sobre la azotea del aislado (y una ancha sobre la del gemelo). Su largo no mide nada"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "sin efecto propio: el azar fijo (piedras del corte, ventanas del gemelo) sale de la semilla de la pieza"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "la fase «sacudir» de la aisladorbase con la intensidad: el suelo, el muro y el cimiento van y vienen rápido, los aisladores se tuercen de lado y el edificio se mueve lento, todo junto",
+  "flecha de ida y vuelta ancha delante del corte del suelo, que va con el suelo",
+  "flecha corta sobre la azotea del aislado, que va con el edificio",
+  "con comparar: el gemelo sin aisladores, con su bloque de tierra en capas y piedras, zapatas, columnas, losas con vigas de borde, núcleo, muros de costado, fachada de vidrio, escritorios y mamparas, azotea con pretil, cuarto de máquinas y tinaco",
+  "el gemelo se mece piso por piso (arriba más que abajo, los pisos fuera de línea) con su flecha ancha arriba",
+  "de noche: ventanas y lámparas del gemelo encendidas"
+ ],
+ "animado": "el suelo va y viene, los aisladores se tuercen y el edificio aislado se mueve lento como bloque (lo dibuja la pieza); el gemelo se mece piso por piso con un retraso y se calma ≈ 2.4 s después del final; las flechas aparecen con la sacudida y se apagan con ella; después todo queda quieto (A1); todo función de t",
+ "gente": false,
+ "distancia_m": [
+  60,
+  150
+ ],
+ "caja_m": [
+  100,
+  32,
+  31
+ ],
+ "adelanto": {
+  "s": 1.0
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 8.0,
+  "tipo": "aislar",
+  "pieza": "aislador",
+  "intensidad": 0.8,
+  "comparar": true,
+  "lado": "derecha"
+ }
+}

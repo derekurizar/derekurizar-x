@@ -27,7 +27,7 @@ La historia de Litegua: dos buses en 1950, una carretera que llegó en 1959 y un
 ## YouTube Shorts
 Título (primera línea, ≤ 100 caracteres) y descripción.
 ```
-Litegua llegó al Caribe antes que su carretera #Shorts
+Litegua llegó al Caribe antes que su carretera #Shorts #Guatemala
 De dos buses en 1950 a la ruta de la capital a Puerto Barrios.
 ```
 

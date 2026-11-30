@@ -1,0 +1,76 @@
+{
+ "tipo": "cicloaire",
+ "clase": "evento",
+ "cuando": "sombra de lluvia por fases: el aire sube y se enfría (azul), llueve del lado húmedo, cruza sin nube y baja cálido (naranja) a un valle seco",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "cortesombra"
+   ],
+   "requerido": true,
+   "descripcion": "la cortesombra que cruza el aire. Va mejor con la pieza en aire=false (las flechas propias sobran) y, si el evento lleva la lluvia, nubes=false y lluvia=0. Cámara de frente: azimut = rumbo de la pieza, elevación 15–30°, mirando a «<pieza>.cumbre» (o al lugar de la fase: ladera-humeda, ladera-seca, valle)"
+  },
+  "fase": {
+   "tipo": "texto",
+   "valores": [
+    "subir",
+    "llover",
+    "bajar",
+    "secar",
+    "todo"
+   ],
+   "requerido": true,
+   "descripcion": "qué tramo del ciclo se ve: subir (del mar por la ladera húmeda, de azul claro a azul hondo), llover (en lo alto de la ladera húmeda: nube y lluvia solo de ese lado), bajar (cruzan la cumbre sin nube y viran a naranja), secar (bajos y naranjas sobre el valle, que se tiñe de pardo) o todo (el ciclo entero a la vez)"
+  },
+  "paquetes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    30
+   ],
+   "defecto": 12,
+   "descripcion": "cuántos paquetes de aire van en el tramo a la vez, repartidos a lo largo de la sierra (ilustrativo, no cuenta nada)"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de la animación (1 = el bloque entero en ≈ 25 s; un tramo de fase en ≈ 6 s). Didáctica: no es la velocidad del viento"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el aire sigue circulando el resto del tramo; false: se desvanece al terminar"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "cortesombra"
+ ],
+ "adelanto": {
+  "s": 0.25
+ },
+ "animado": "paquetes de aire (esferas sombreadas con estela) avanzan del mar al valle cambiando de color con el lugar: azul claro → azul hondo al subir, nube que los envuelve y lluvia que cae solo en la ladera húmeda, sin nube al cruzar la cumbre, naranja al bajar y se desvanecen sobre el valle, que se tiñe de pardo (todo función de t − e.t); de noche los paquetes brillan en el borde y la nube se oscurece",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 7.0,
+  "tipo": "cicloaire",
+  "pieza": "sierra",
+  "fase": "todo",
+  "paquetes": 12,
+  "vel": 1,
+  "queda": true
+ }
+}

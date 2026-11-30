@@ -1,0 +1,151 @@
+{
+ "tipo": "cortecorteza",
+ "clase": "pieza",
+ "cuando": "la Tierra cortada de la costa tierra adentro: placa que baja, corteza con fallas cortas sobre el manto y un pueblo en un valle hundido entre dos fallas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte llano y sin `ambiente` en 1 km × tamano a la redonda. Publica los lugares costa, placa y corteza (delante de la cara del corte, con su altura), valle y pueblo (sobre la tapa)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde va el corte, del mar a tierra adentro (grados; 0 = este, 90 = norte). La cara del corte se ve de frente con azimut = rumbo (el mar a la izquierda); elevación 15–35°",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = bloque de 1000 m de largo, 480 m de ancho y 380 m de hondo bajo el mar: una maqueta, no a escala; casas y gente un 50 % más grandes para leerse). Entero en 9:16: dist_m ≈ 2600 × tamano con mira_lev_m ≈ 250 × tamano; el pueblo de cerca: mira «<id>.pueblo» a 350–700 m",
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1
+  },
+  "angulo_grados": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto se inclina la placa al bajar bajo la costa (ilustrativo: ni la voz ni la pantalla lo dan como dato)",
+   "rango": [
+    15,
+    60
+   ],
+   "defecto": 30
+  },
+  "graben": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "el valle hundido entre dos fallas normales, con el pueblo en su piso (sin él no hay pueblo, gente ni carros)",
+   "defecto": true
+  },
+  "fallas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "fallas cortas y poco profundas dentro de la corteza, fuera del valle (líneas oscuras que corren los estratos; unas afloran con su traza en la tapa)",
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "casas genéricas del pueblo (de teja o de losa, una o dos plantas), del frente-centro hacia afuera; con 10 o más pasan dos carros por la calle mayor",
+   "rango": [
+    10,
+    80
+   ],
+   "defecto": 40
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "gente genérica: camina por las aceras y algunas parejas platican en la plaza",
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 12
+  },
+  "conos": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "conos genéricos de decorado al fondo, entre la costa y el valle (ningún volcán concreto)",
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 1
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: las fallas, las parcelas, los árboles, las casas, la gente",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "corte",
+  "tipo": "cortecorteza",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "angulo_grados": 30,
+  "graben": true,
+  "fallas": 3,
+  "casas": 40,
+  "personas": 12,
+  "conos": 1,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el mar translúcido con su fondo y la fosa, y la playa",
+  "en la cara del corte: la placa oceánica que baja inclinada bajo la costa, con su costra oscura",
+  "la corteza: roca clara en estratos, distinta del manto oscuro que queda debajo; cerca de la costa se mezcla con la placa sin límite nítido",
+  "fallas cortas poco profundas en la corteza (líneas oscuras que corren los estratos; algunas afloran con su traza en la tapa)",
+  "el valle hundido entre dos fallas normales: su bloque baja en el corte y en la tapa deja dos escarpes de roca",
+  "el pueblo en el piso del valle: calles con acera, una que sube por los escarpes, plaza con árboles e iglesia genérica, casas de teja o de losa con zócalo, puerta y ventanas, faroles",
+  "campos en parcelas, lomas y árboles en grupos fuera del valle; 0–3 conos de decorado al fondo",
+  "gente que camina y platica, dos carros por la calle mayor, humo de algunas cocinas"
+ ],
+ "animado": "la gente camina por las aceras (ida y vuelta) y unas parejas platican en la plaza; dos carros recorren la calle mayor; sube el humo de algunas cocinas (todo función de t); de noche se encienden ventanas, faroles y los faros de los carros, con un temblor leve",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "de_pie"
+ ],
+ "distancia_m": [
+  350,
+  4400
+ ],
+ "caja_m": [
+  1000,
+  480,
+  420
+ ],
+ "usa": [
+  "persona",
+  "carro"
+ ]
+}

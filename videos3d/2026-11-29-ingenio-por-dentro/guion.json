@@ -1,0 +1,1140 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "ingenio",
+      "secuencia": 1,
+      "texto": "En un ingenio de Guatemala, la caña verde sale convertida en azúcar blanca.",
+      "titular": {
+        "kicker": "INGENIO DE AZÚCAR · ESQUEMA",
+        "texto": "Entra verde, sale blanca"
+      },
+      "camara": [
+        {
+          "mira": "ingenio.picado",
+          "azimut": 100,
+          "elevacion": 35,
+          "dist_m": 70
+        },
+        {
+          "al": "fin",
+          "mira": "ingenio.centrifugas",
+          "azimut": 80,
+          "elevacion": 38,
+          "dist_m": 70
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.2,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "abrir",
+          "sfx": "lampara"
+        },
+        {
+          "t": 0.4,
+          "dur": 5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "todo"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "ingenio",
+      "texto": "Hasta lo que sobra de esa caña sale del ingenio, aunque no en sacos. Desde afuera solo se ve una chimenea que humea y una fila de camiones con caña.",
+      "camara": [
+        {
+          "mira": "ingenio.chimenea",
+          "azimut": 100,
+          "elevacion": 34,
+          "dist_m": 85,
+          "dice": "Desde afuera"
+        },
+        {
+          "mira": "ingenio.descarga",
+          "azimut": 108,
+          "elevacion": 32,
+          "dist_m": 82,
+          "dice": "una fila de camiones"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.6,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "cerrar",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "una fila de camiones",
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "camiones"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ingenio",
+      "texto": "Ábrelo como un juguete. El camión pasa por la báscula, la caña cae a una banda y unas cuchillas la pican.",
+      "camara": [
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 105,
+          "elevacion": 34,
+          "dist_m": 85,
+          "dice": "Ábrelo"
+        },
+        {
+          "mira": "ingenio.bascula",
+          "azimut": 110,
+          "elevacion": 32,
+          "dist_m": 52,
+          "dice": "El camión pasa"
+        },
+        {
+          "mira": "ingenio.descarga",
+          "azimut": 105,
+          "elevacion": 34,
+          "dist_m": 40,
+          "dice": "la caña cae"
+        },
+        {
+          "mira": "ingenio.picado",
+          "azimut": 100,
+          "elevacion": 34,
+          "dist_m": 32,
+          "dice": "unas cuchillas"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ábrelo",
+          "dur": 1.4,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "abrir",
+          "sfx": "lampara"
+        },
+        {
+          "dice": "El camión pasa",
+          "dur": 3.0,
+          "tipo": "mover",
+          "actor": "cana",
+          "a": "ingenio.bascula"
+        },
+        {
+          "dice": "la caña cae",
+          "dur": 1.6,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "descarga"
+        },
+        {
+          "dice": "unas cuchillas",
+          "dur": 1.6,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "picado"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "unas cuchillas",
+          "lugar": "ingenio.picado",
+          "texto": "Picado",
+          "dura": 1.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ingenio",
+      "texto": "Unos molinos de rodillos la exprimen, y sobre los que siguen le echan agua para sacarle más azúcar.",
+      "camara": [
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 28,
+          "dice": "Unos molinos"
+        },
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 100,
+          "elevacion": 36,
+          "dist_m": 22,
+          "dice": "le echan agua"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 6.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "molinos"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Unos molinos",
+          "lugar": "ingenio.molinos",
+          "texto": "Molinos",
+          "sub": "exprimen la caña",
+          "dura": 3
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ingenio",
+      "texto": "Lo que sobra, el bagazo, se quema en las calderas. Su vapor mueve turbinas que hacen la luz del propio ingenio.",
+      "camara": [
+        {
+          "mira": "ingenio.calderas",
+          "azimut": 85,
+          "elevacion": 30,
+          "dist_m": 34,
+          "dice": "el bagazo"
+        },
+        {
+          "mira": "ingenio.turbina",
+          "azimut": 90,
+          "elevacion": 28,
+          "dist_m": 28,
+          "dice": "Su vapor mueve turbinas"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "el bagazo",
+          "dur": 3.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "bagazo"
+        },
+        {
+          "dice": "Su vapor mueve turbinas",
+          "dur": 3.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "vapor"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el bagazo",
+          "lugar": "ingenio.calderas",
+          "texto": "Bagazo a las calderas",
+          "dura": 2.4
+        },
+        {
+          "dice": "Su vapor mueve turbinas",
+          "lugar": "ingenio.turbina",
+          "texto": "Turbina",
+          "sub": "la luz del ingenio",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ingenio",
+      "texto": "El jugo recibe cal y calor, y el lodo se va al fondo. Luego se evapora el agua hasta dejar una miel espesa, y en los tachos esa miel forma cristales.",
+      "camara": [
+        {
+          "mira": "ingenio.clarificador",
+          "azimut": 80,
+          "elevacion": 36,
+          "dist_m": 28,
+          "dice": "El jugo recibe cal"
+        },
+        {
+          "mira": "ingenio.evaporadores",
+          "azimut": 88,
+          "elevacion": 34,
+          "dist_m": 28,
+          "dice": "se evapora el agua"
+        },
+        {
+          "mira": "ingenio.tachos",
+          "azimut": 95,
+          "elevacion": 36,
+          "dist_m": 24,
+          "dice": "en los tachos"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El jugo recibe cal",
+          "dur": 3.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "clarificar"
+        },
+        {
+          "dice": "se evapora el agua",
+          "dur": 3.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "evaporar"
+        },
+        {
+          "dice": "en los tachos",
+          "dur": 3.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "tachos"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "El jugo recibe cal",
+          "lugar": "ingenio.clarificador",
+          "texto": "Clarificación",
+          "sub": "cal y calor",
+          "dura": 2.4
+        },
+        {
+          "dice": "se evapora el agua",
+          "lugar": "ingenio.evaporadores",
+          "texto": "Evaporación",
+          "dura": 2.4
+        },
+        {
+          "dice": "en los tachos",
+          "lugar": "ingenio.tachos",
+          "texto": "Tachos",
+          "sub": "se forman cristales",
+          "dura": 2.4
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "ingenio",
+      "texto": "Las centrífugas separan los cristales de la miel. El azúcar se seca con aire caliente y cae en sacos de 50 kilos. En un ingenio guatemalteco, eran 8 horas de la báscula al saco.",
+      "camara": [
+        {
+          "mira": "ingenio.centrifugas",
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 24,
+          "dice": "Las centrífugas"
+        },
+        {
+          "mira": "ingenio.secadora",
+          "azimut": 100,
+          "elevacion": 32,
+          "dist_m": 24,
+          "dice": "El azúcar se seca"
+        },
+        {
+          "mira": "ingenio.ensacado",
+          "azimut": 105,
+          "elevacion": 30,
+          "dist_m": 22,
+          "dice": "cae en sacos"
+        },
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 100,
+          "elevacion": 40,
+          "dist_m": 80,
+          "dice": "eran 8 horas"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Las centrífugas",
+          "dur": 3.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "centrifugar"
+        },
+        {
+          "dice": "El azúcar se seca",
+          "dur": 2.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "secar"
+        },
+        {
+          "dice": "cae en sacos",
+          "dur": 2.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "ensacar"
+        },
+        {
+          "dice": "eran 8 horas",
+          "dur": 2.2,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "todo",
+          "previas": false
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Las centrífugas",
+          "lugar": "ingenio.centrifugas",
+          "texto": "Centrífugas",
+          "dura": 2.5
+        },
+        {
+          "dice": "El azúcar se seca",
+          "lugar": "ingenio.secadora",
+          "texto": "Secado",
+          "dura": 2.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "50 kilos",
+          "valor": "50 kg",
+          "rotulo": "cada saco",
+          "cifra": "proceso-c22",
+          "dura": 2.5
+        },
+        {
+          "dice": "8 horas",
+          "valor": "8 horas",
+          "rotulo": "de la báscula al saco",
+          "cifra": "cifras-c50",
+          "fuente": "Ingenio San Diego, 2019 · Revista E&N",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "sacos",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "En la última zafra salieron más de 2.8 millones de toneladas de azúcar.",
+      "titular": {
+        "kicker": "ESQUEMA · LA MEDIDA",
+        "texto": "Una zafra, en sacos"
+      },
+      "camara": [
+        {
+          "mira": "estiba",
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 36
+        },
+        {
+          "al": "fin",
+          "mira": "estiba",
+          "azimut": 35,
+          "elevacion": 22,
+          "dist_m": 44
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.3,
+          "dur": 4.0,
+          "tipo": "crecer",
+          "pieza": "sacos",
+          "de": 0,
+          "a": 0.5,
+          "caida": false,
+          "sfx": "disco"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2.8 millones de toneladas",
+          "valor": "2.8 millones",
+          "rotulo": "de toneladas de azúcar",
+          "cifra": "cifras-c02",
+          "dura": 3.6
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 3,
+      "mundo": "sacos",
+      "texto": "Equivalen a más de 56 millones de sacos, aunque parte sale a granel. Según Asazgua, es 11 % más que la zafra anterior.",
+      "camara": [
+        {
+          "dice": "Según Asazgua",
+          "mira": "estiba",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 58
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 4.0,
+          "tipo": "crecer",
+          "pieza": "sacos",
+          "de": 0.5,
+          "a": 0.85,
+          "caida": false
+        },
+        {
+          "dice": "Según Asazgua",
+          "dur": 3.0,
+          "tipo": "crecer",
+          "pieza": "sacos",
+          "de": 0.85,
+          "a": 0.95,
+          "caida": false
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "56 millones de sacos",
+          "valor": "56 millones",
+          "rotulo": "de sacos",
+          "cifra": "cifras-c54",
+          "dura": 3.4
+        },
+        {
+          "dice": "11 %",
+          "valor": "+11 %",
+          "rotulo": "más que la zafra anterior",
+          "cifra": "proceso-c10",
+          "fuente": "Asazgua, vía Prensa Libre"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "costa",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "Los 11 ingenios de Asazgua están en Escuintla, Suchitepéquez, Retalhuleu y Santa Rosa, y muelen de noviembre hasta que llegan las lluvias.",
+      "titular": {
+        "kicker": "COSTA SUR",
+        "texto": "Zafra: de noviembre a las lluvias"
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.95,
+            14.35
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "en Escuintla",
+          "mira": [
+            -91.0,
+            14.4
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en Escuintla",
+          "dur": 3.0,
+          "tipo": "mapear",
+          "pieza": "costa-sur",
+          "accion": "encender",
+          "unidades": [
+            "gt05",
+            "gt10",
+            "gt11",
+            "gt06"
+          ],
+          "orden": "como-viene",
+          "sfx": "alfiler"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Escuintla",
+          "lugar": "costa-sur.gt05",
+          "texto": "Escuintla",
+          "dura": 2.2
+        },
+        {
+          "dice": "Suchitepéquez",
+          "lugar": "costa-sur.gt10",
+          "texto": "Suchitepéquez",
+          "dura": 1.3
+        },
+        {
+          "dice": "Retalhuleu",
+          "lugar": "costa-sur.gt11",
+          "texto": "Retalhuleu",
+          "dura": 2.2,
+          "alto": 300
+        },
+        {
+          "dice": "Santa Rosa",
+          "lugar": "costa-sur.gt06",
+          "texto": "Santa Rosa",
+          "dura": 2.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "11 ingenios",
+          "valor": "11",
+          "rotulo": "ingenios de Asazgua",
+          "cifra": "proceso-c01",
+          "fuente": "Asazgua, 2019 y 2023"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "costa",
+      "texto": "De la luz que hacen con bagazo, en promedio, el 66 % va a la red del país, en la época seca, cuando las hidroeléctricas tienen menos agua.",
+      "camara": [
+        {
+          "mira": [
+            -91.0,
+            14.4
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 52
+        },
+        {
+          "dice": "en la época seca",
+          "mira": [
+            -90.6,
+            15.0
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 60
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "rios",
+          "dice": "las hidroeléctricas"
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "va a la red",
+          "tipo": "pulso",
+          "sobre": [
+            "costa-sur.gt05",
+            "costa-sur.gt10",
+            "costa-sur.gt11",
+            "costa-sur.gt06"
+          ],
+          "radio_m": 20000
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "66 %",
+          "valor": "66 %",
+          "rotulo": "de su electricidad va a la red, en promedio",
+          "cifra": "proceso-c13",
+          "dura": 5
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "ingenio",
+      "transicion": "fundido",
+      "fundido_s": 0.8,
+      "texto": "La caña que endulza tu café también ayuda a prender tus luces cuando los ríos bajan.",
+      "final": "Tu azúcar también ayuda a prender tus luces cuando los ríos bajan.",
+      "camara": [
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 95,
+          "elevacion": 32,
+          "dist_m": 72
+        },
+        {
+          "mira": "ingenio.turbina",
+          "azimut": 88,
+          "elevacion": 30,
+          "dist_m": 40,
+          "dice": "ayuda a prender"
+        },
+        {
+          "mira": "ingenio.picado",
+          "azimut": 100,
+          "elevacion": 35,
+          "dist_m": 72,
+          "al": "fin"
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 1.2,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "abrir",
+          "sfx": "lampara"
+        },
+        {
+          "t": 0.6,
+          "dur": 3.4,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "vapor"
+        },
+        {
+          "dice": "endulza tu café",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "ingenio.calderas"
+        },
+        {
+          "dice": "ayuda a prender",
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "ingenio.turbina"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "contorno",
+    "razon": "El mundo que lleva la idea visual es el ingenio abierto, un mecanismo GENÉRICO (cal, evaporación, secado no se presentan como medidos en Guatemala): contorno lo dibuja como una lámina de libro de texto con tinta y colores planos, cada máquina con su silueta, y así se lee como reconstrucción y como juguete que se abre, no como un ingenio real fotografiado; sus colores planos dejan seguir el hilo del color (caña verde, jugo turbio, miel ámbar, cristal blanco). El segundo mejor es plano (el corte técnico de un mecanismo, por dentro): explica bien la tubería, pero su línea clara sobre azul apaga justo ese cambio de color, que es el hilo del video, y plano fue el global de 2 de los últimos 3 videos 3D; dia sería el tercero (la escena viva con sol), pero es el estilo más usado (45 mundos) y su realismo haría pasar los pasos genéricos por un ingenio guatemalteco medido. Por mundo: sacos en voxel (lo que se apila y se cuenta: el montón de sacos se lee en bloques; no contorno, que no dice cantidad, y voxel nunca se ha usado); costa en noche (el bagazo hace luz: el país de noche con sus luces y la costa sur en el acento; no color, que de día no deja ver la luz, ni un estilo de Blender, que no dibuja el mapa de un dato `mapadato`/`mapear`).",
+    "confianza": "alta",
+    "candidatos": [
+      "contorno",
+      "plano",
+      "dia"
+    ],
+    "propuesta_por_mundo": {
+      "ingenio": "contorno",
+      "sacos": "voxel",
+      "costa": "noche"
+    },
+    "por_mundo": {
+      "ingenio": "contorno",
+      "sacos": "voxel",
+      "costa": "noche"
+    }
+  },
+  "idea_visual": "Un ingenio de juguete que se abre ante la cámara y deja ver la caña verde convertirse, máquina por máquina, en jugo, miel, cristales y sacos blancos, mientras su bagazo enciende las calderas.",
+  "protagonista": "ingenio",
+  "mundos": {
+    "ingenio": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "semilla": 2526,
+      "tamano_m": 900,
+      "estilo": "contorno",
+      "protagonista": "ingenio",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 420,
+          "semilla": 3
+        },
+        {
+          "id": "ingenio",
+          "tipo": "ingeniocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "abierto": 0,
+          "personas": 8,
+          "humo": 0.8,
+          "patio_cana": 0.7,
+          "semilla": 1
+        },
+        {
+          "id": "camiones",
+          "tipo": "flujo",
+          "carriles": [
+            "ingenio.entrada"
+          ],
+          "tipos": {
+            "camioncana": 1
+          },
+          "densidad": 6,
+          "vel_kmh": 20
+        },
+        {
+          "id": "cana",
+          "tipo": "actor",
+          "objeto": "camioncana",
+          "pose": "rodar",
+          "camino": "ingenio.entrada",
+          "claves": [
+            {
+              "t": 0,
+              "s": "10%",
+              "vel_kmh": 25
+            }
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un ingenio de la costa sur en zafra: los camiones traen la caña, se pesa y se descarga, se pica, los molinos la exprimen, el jugo se clarifica con cal y calor, se evapora, cristaliza en tachos, las centrífugas separan el azúcar de la miel, se seca y se ensaca en sacos de 50 kg; el bagazo se quema en las calderas y su vapor mueve turbinas.",
+        "quien": "operarios del ingenio (muñecos sin rostro) en la báscula, junto a los molinos y en el ensacado; conductores de los camiones",
+        "con_que": "camiones de caña, báscula, conductor de tablillas, cuchillas y desfibradora, tándem de molinos, calderas y turbina, clarificador, evaporadores en serie, tachos, centrífugas, secadora y la línea de ensacado",
+        "se_mueve": "la carcasa que se abre como juguete, los camiones en fila, la caña en la banda, las cuchillas y las masas que giran, el agua sobre los molinos, el bagazo a las calderas, el humo de la chimenea, la turbina, el jugo que cambia de color de tanque en tanque, las centrífugas que giran, los sacos que se llenan",
+        "sostiene": [
+          {
+            "que": "la caña llega en camiones y se descarga sobre un conductor hacia los molinos",
+            "hecho": "proceso-h01"
+          },
+          {
+            "que": "el camión entra primero a la báscula",
+            "hecho": "proceso-h02"
+          },
+          {
+            "que": "cuchillas y desfibradora dejan la caña en fibra (proceso genérico)",
+            "hecho": "proceso-h04"
+          },
+          {
+            "que": "molinos en tándem; el primero sin agua y los siguientes con agua (sin numerarlos)",
+            "hecho": "proceso-h06"
+          },
+          {
+            "que": "el bagazo va a las calderas (genérico)",
+            "hecho": "proceso-h08"
+          },
+          {
+            "que": "vapor de calderas a turbinas y de vuelta a la fábrica",
+            "hecho": "proceso-h20"
+          },
+          {
+            "que": "cal y calor en el jugo (genérico) y el lodo al fondo hacia los filtros",
+            "hecho": "proceso-h09"
+          },
+          {
+            "que": "evaporación en serie: el vapor de uno calienta al siguiente",
+            "hecho": "proceso-h12"
+          },
+          {
+            "que": "tachos al vacío donde la miel forma cristales",
+            "hecho": "proceso-h14"
+          },
+          {
+            "que": "centrífugas con canasta que gira y separa cristal y miel",
+            "hecho": "proceso-h16"
+          },
+          {
+            "que": "secadoras de aire caliente",
+            "hecho": "proceso-h17"
+          },
+          {
+            "que": "sacos de 50 kilos",
+            "hecho": "proceso-h19"
+          },
+          {
+            "que": "forma, color y disposición de las máquinas, el número de operarios y de camiones, la carcasa que se abre",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un mecanismo: el ingenio es genérico (esquema), con sus etapas sostenidas por hechos de ingenios guatemaltecos (Magdalena, San Diego) y descripciones genéricas del proceso; no es un ingenio real."
+      }
+    },
+    "sacos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "semilla": 56,
+      "tamano_m": 600,
+      "estilo": "voxel",
+      "protagonista": "sacos",
+      "lugares": {
+        "estiba": {
+          "x": 0,
+          "y": -2,
+          "nombre": "Estiba"
+        }
+      },
+      "piezas": [
+        {
+          "id": "sacos",
+          "tipo": "sacosazucar",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 14,
+          "ancho_m": 7,
+          "alto_m": 4.5,
+          "inicio": 0,
+          "acento": true,
+          "camion": true,
+          "personas": 2,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "El azúcar de una zafra en sacos de 50 kilos apilados en tarimas, para medir cuánto es.",
+        "quien": "dos estibadores (muñecos sin rostro) que bajan sacos del camión a la estiba",
+        "con_que": "sacos de 50 kg en tarimas, un camión",
+        "se_mueve": "el montón que sube capa por capa, los estibadores que descargan",
+        "sostiene": [
+          {
+            "que": "sacos de 50 kilos",
+            "hecho": "proceso-h19"
+          },
+          {
+            "que": "la producción de la zafra 2025-2026",
+            "hecho": "proceso-h27"
+          },
+          {
+            "que": "el montón no está en ningún lugar real: es una medida; color del saco y forma de las tarimas",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "costa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "noche",
+      "protagonista": "costa-sur",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "rios",
+          "tipo": "rios"
+        },
+        {
+          "id": "costa-sur",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "oculto",
+          "valores": {
+            "gt01": 0,
+            "gt02": 0,
+            "gt03": 0,
+            "gt04": 0,
+            "gt05": 1,
+            "gt06": 1,
+            "gt07": 0,
+            "gt08": 0,
+            "gt09": 0,
+            "gt10": 1,
+            "gt11": 1,
+            "gt12": 0,
+            "gt13": 0,
+            "gt14": 0,
+            "gt15": 0,
+            "gt16": 0,
+            "gt17": 0,
+            "gt18": 0,
+            "gt19": 0,
+            "gt20": 0,
+            "gt21": 0,
+            "gt22": 0
+          }
+        }
+      ]
+    }
+  },
+  "aviso": "Esquema",
+  "gancho": {
+    "id": "g2",
+    "familia": "revelacion",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En un ingenio de Guatemala, la caña verde sale convertida en azúcar blanca. Hasta lo que sobra de esa caña sale del ingenio, aunque no en sacos. Desde afuera solo se ve una chimenea que humea y una fila de camiones con caña. Ábrelo como un juguete. El camión pasa por la báscula, la caña cae a una banda y unas cuchillas la pican. Unos molinos de rodillos la exprimen, y sobre los que siguen le echan agua para sacarle más azúcar. Lo que sobra, el bagazo, se quema en las calderas. Su vapor mueve turbinas que hacen la luz del propio ingenio. El jugo recibe cal y calor, y el lodo se va al fondo. Luego se evapora el agua hasta dejar una miel espesa, y en los tachos esa miel forma cristales. Las centrífugas separan los cristales de la miel. El azúcar se seca con aire caliente y cae en sacos de 50 kilos. En un ingenio guatemalteco, eran 8 horas de la báscula al saco. En la última zafra salieron más de 2.8 millones de toneladas de azúcar. Equivalen a más de 56 millones de sacos, aunque parte sale a granel. Según Asazgua, es 11 % más que la zafra anterior. Los 11 ingenios de Asazgua están en Escuintla, Suchitepéquez, Retalhuleu y Santa Rosa, y muelen de noviembre hasta que llegan las lluvias. De la luz que hacen con bagazo, en promedio, el 66 % va a la red del país, en la época seca, cuando las hidroeléctricas tienen menos agua. La caña que endulza tu café también ayuda a prender tus luces cuando los ríos bajan.",
+  "promesa": {
+    "texto": "Hasta lo que sobra de esa caña sale del ingenio, aunque no en sacos.",
+    "forma": "presagio",
+    "en": 2,
+    "pago": 11,
+    "pregunta": "¿Adónde va lo que sobra de la caña?"
+  },
+  "no_afirmar": [
+    "Que sean todos los ingenios del país: se dice «11 ingenios de Asazgua» (o «más de una decena»).",
+    "La ubicación de cada ingenio: solo los cuatro departamentos; ningún pin de un ingenio suelto.",
+    "Que la zafra tenga una fecha fija de fin: empieza en noviembre y termina cuando llegan las lluvias.",
+    "El +11 % sin «según Asazgua».",
+    "El 66 % a la red sin «en promedio»; no se dibuja que la luz de los ingenios llegue a un pueblo en particular ni a todo el país (las luces del mapa ya estaban encendidas).",
+    "Que las ocho horas valgan para todos los ingenios: son del ingenio San Diego (2019), con la fuente en pantalla.",
+    "El número de molinos donde se echa agua (imbibición sin numerar molinos) y el número de molinos, evaporadores o centrífugas del ingenio dibujado.",
+    "Las bodegas de 800 mil toneladas (proceso-h26): no se dicen ni se dibujan.",
+    "Que la cal, la evaporación y el secado (y sus temperaturas) estén medidos en Guatemala: son pasos genéricos; ninguna temperatura en pantalla.",
+    "Que el ingenio dibujado sea uno real: es un esquema, con el aviso «Esquema».",
+    "Que el montón de sacos esté en algún lugar o tenga una forma real: es una medida; el número va en la capa.",
+    "Los 2.8 millones redondeados hacia arriba: «más de dos millones ochocientas mil toneladas» (2,814,399.88) y «más de cincuenta y seis millones de sacos» (derivada, cifras-c54).",
+    "Las bodegas, el color o la marca del saco, tarimas reales: la estiba es genérica.",
+    "Ningún ingenio con nombre en la carcasa: «Esquema»."
+  ],
+  "hechos_voz": [
+    "proceso-h01",
+    "proceso-h02",
+    "proceso-h04",
+    "proceso-h06",
+    "proceso-h08",
+    "proceso-h09",
+    "proceso-h10",
+    "proceso-h12",
+    "proceso-h14",
+    "proceso-h16",
+    "proceso-h17",
+    "proceso-h19",
+    "proceso-h20",
+    "proceso-h22",
+    "proceso-h24",
+    "proceso-h25",
+    "proceso-h33",
+    "visual-sacos-h05"
+  ],
+  "palabra_clave": "ingenio de azúcar",
+  "pie": "Esquema genérico, no un ingenio real · Datos: Asazgua, Prensa Libre, Revista E&N, ONU · Mapa: Mapzen, geoBoundaries, © OpenStreetMap",
+  "caption": {
+    "tiktok": "Ingenio de azúcar por dentro: así entra la caña verde y sale azúcar blanca en Guatemala. Báscula, picado, molinos con agua, cal y calor, evaporación, tachos, centrífugas, secado y sacos de 50 kg. En un ingenio (San Diego, 2019) de la báscula al saco pasaban 8 horas. La zafra 2025-2026 dio más de 2.8 millones de toneladas: equivale a más de 56 millones de sacos (parte sale a granel); según Asazgua, 11 % más que la anterior. Y del bagazo sale luz: en promedio, 66 % va a la red.\n\nFuentes: Asazgua, Prensa Libre, Revista E&N, ONU.\n\n#Guatemala #azucar #ingenio",
+    "instagram": "Entra verde, sale blanca. Así funciona por dentro un ingenio de azúcar de Guatemala: la caña se pesa, se pica, los molinos la exprimen y le echan agua, el jugo recibe cal y calor, se evapora, cristaliza en tachos, las centrífugas separan la miel y el azúcar se seca y cae en sacos de 50 kg.\n\nLa zafra 2025-2026: más de 2.8 millones de toneladas, lo que equivale a más de 56 millones de sacos (parte sale a granel). El bagazo se quema en las calderas y, en promedio, 66 % de esa luz va a la red, en la época seca.\n\nFuentes: Asazgua, Prensa Libre, Revista E&N, ONU.\n\n#Guatemala #azucar #ingenio #zafra #costasur",
+    "facebook": "¿Cómo se hace el azúcar en un ingenio de Guatemala? De la caña verde al saco de 50 kg, máquina por máquina, y lo que pasa con el bagazo: se quema en las calderas, mueve turbinas y, en promedio, 66 % de esa electricidad va a la red del país, justo en la época seca.\n\nLa zafra 2025-2026 dejó más de 2.8 millones de toneladas de azúcar (equivale a más de 56 millones de sacos). Los 11 ingenios de Asazgua están en Escuintla, Suchitepéquez, Retalhuleu y Santa Rosa.\n\nFuentes: Asazgua, Prensa Libre, Revista E&N, ONU.",
+    "shorts": "Un ingenio de azúcar de Guatemala, por dentro: de la caña al saco\nLa caña entra verde y sale azúcar blanca: molinos, cal, tachos, centrífugas y sacos de 50 kg. Más de 2.8 millones de toneladas en la zafra 2025-2026; el bagazo hace luz y, en promedio, 66 % va a la red.\n\n#Shorts #Guatemala #azucar"
+  },
+  "portada_t": 3.5,
+  "ajustes": [
+    {
+      "fecha": "2026-11-29",
+      "escena": 11,
+      "elemento": "eventos:0",
+      "antes": {
+        "dice": null,
+        "tipo": "mapear",
+        "pieza": "costa-sur",
+        "dur": 2.5,
+        "t": 0,
+        "accion": "levantar",
+        "unidades": [
+          "gt05",
+          "gt10",
+          "gt11",
+          "gt06"
+        ],
+        "km": 6,
+        "orden": null
+      },
+      "cambios": {
+        "dice": "las hidroeléctricas",
+        "tipo": "resaltar",
+        "pieza": "rios",
+        "dur": 2.5
+      },
+      "quita": [
+        "t",
+        "accion",
+        "unidades",
+        "km",
+        "orden"
+      ],
+      "por": "3C9 (crítico, aprobado por el usuario): el mapear levantar km 6 se lee como una medida que nadie tomó; resaltar los ríos cuando la voz dice las hidroeléctricas"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 11,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": null
+      },
+      "cambios": {
+        "dura": 5
+      },
+      "quita": [],
+      "por": "3C9 / M3D5: la cifra 66 % sale antes del cambio de mundo a la escena 12"
+    },
+    {
+      "fecha": "2026-11-29",
+      "escena": 10,
+      "elemento": "cifras:0",
+      "antes": {
+        "fuente": null
+      },
+      "cambios": {
+        "fuente": "Asazgua, 2019 y 2023"
+      },
+      "quita": [],
+      "por": "C5 (crítico, aprobado por el usuario): fuente en pantalla de proceso-c01"
+    }
+  ],
+  "id": "video3d-ingenio-por-dentro",
+  "slug": "ingenio-por-dentro",
+  "tema": "«Por dentro»: el mecanismo que se ve funcionar — Un ingenio de azúcar: de la caña al saco",
+  "fecha": "2026-11-29",
+  "paleta": "maiz",
+  "musica": "maiz-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 99.7,
+  "creditos_voz": 1491
+}

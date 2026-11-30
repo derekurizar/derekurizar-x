@@ -103,6 +103,10 @@
   <serie>-parte-N) y queda con su id; si no está registrada, se guarda como llegó, con aviso. Registrar la misma corrida
   (run) reemplaza. Los créditos de voz no van aquí: son el `creditos_voz` de cada registro. scripts/agenda.py lee los dos
   para las medianas de cada orden de producción (M22 en validate.py).
+  Una corrida ya registrada con OTRA pieza no se reasigna sin --reasignar (m362: falla con exit 2 y lo dice).
+--quitar-costo RUN [--pieza P] [--dry-run]
+  Quita de memoria/costos.json una corrida mal asignada (m351, m359, m338): RUN es su id (wf_xxx; basta el comienzo si es
+  único). Con --pieza, solo si está ligada a esa pieza (id o slug). Exit 1 si no hay tal corrida.
 
 La agenda al registrar (m063): al registrar un video (--video, --historia, --explica, --sabias, --congreso, --video3d, una
   parte recién entregada con --serie, --youtube), si una agenda que no ha terminado (agenda/<AAAA-Wnn>/agenda.json) tiene UN
@@ -852,6 +856,10 @@ def registrar_video3d(d, estado, dry_run=False):
                          for k, m in (g.get("mundos") or {}).items()} or None,
            "idea_visual": g.get("idea_visual", ""), "gancho": gancho, "cierre": cierre, "paleta": g["paleta"], "musica": g["musica"],
            "duracion_s": g["duracion_s"], "creditos_voz": g.get("creditos_voz"), "desde": g.get("desde"), "estado": estado}
+    if g.get("modo"):   # una saga de /video-3d (pueblo, relieve): /agenda y el digesto cuentan sus episodios
+        reg["modo"] = g["modo"]
+    if isinstance(g.get("serie"), dict):   # una parte de una serie 3D (2 o 3 partes): {slug, parte, de, titulo}
+        reg["serie"] = {k: g["serie"].get(k) for k in ("slug", "parte", "de", "titulo")}
     ms = leer(VIDEOS3D, obligatorio=False) or json.loads(json.dumps(VACIO_VIDEOS3D))
     previos = [i for i, v in enumerate(ms["videos3d"]) if v.get("slug") == reg["slug"]]
     if previos:  # volver a registrar el mismo video reemplaza (y conserva «publicado»)
@@ -1066,7 +1074,7 @@ def resolver_pieza(flujo, pieza):
     return (v["id"], True) if v else (pieza, False)
 
 
-def registrar_costo(archivo, dry_run=False):
+def registrar_costo(archivo, dry_run=False, reasignar=False):
     """--costo ARCHIVO: guarda en memoria/costos.json lo que midió costo.py de una o varias corridas (la misma corrida reemplaza)."""
     d = leer(archivo, obligatorio=False)
     entradas = d.get("costos") if isinstance(d, dict) and isinstance(d.get("costos"), list) else [d] if isinstance(d, dict) else None
@@ -1092,6 +1100,17 @@ def registrar_costo(archivo, dry_run=False):
             print("AVISO: %s no está en el registro de /%s (regístrala con memoria.py y vuelve a correr costo.py --registrar): se guarda como llegó" % (x["pieza"], x["flujo"]))
         x["registrado"] = time.strftime("%Y-%m-%d")
         previo = [i for i, v in enumerate(mc["costos"]) if v.get("run") == x["run"]]
+        otra = previo and (mc["costos"][previo[0]].get("pieza"), mc["costos"][previo[0]].get("flujo")) != (x["pieza"], x["flujo"])
+        if otra and not reasignar:
+            # m362: registrar la misma corrida reemplaza, pero pasarla de una pieza a otra se pide a propósito
+            v = mc["costos"][previo[0]]
+            print("ERROR: la corrida %s ya está registrada con /%s %s; no la paso a /%s %s sin --reasignar (si estaba mal "
+                  "asignada, quítala con memoria.py --quitar-costo %s)" % (x["run"], v.get("flujo"), v.get("pieza"), x["flujo"],
+                  x["pieza"], x["run"]), file=sys.stderr)
+            return 2
+        if otra:
+            print("AVISO: %s pasa de /%s %s a /%s %s (--reasignar)" % (x["run"], mc["costos"][previo[0]].get("flujo"),
+                  mc["costos"][previo[0]].get("pieza"), x["flujo"], x["pieza"]))
         if previo:
             mc["costos"][previo[0]] = x
         else:
@@ -1186,6 +1205,34 @@ def conciliar_modos(dry_run=False):
     return 0
 
 
+def quitar_costo(run, pieza=None, dry_run=False):
+    """--quitar-costo RUN: quita de memoria/costos.json una corrida mal asignada (m351/m359/m338). Con `pieza`, solo si
+    está ligada a esa pieza (por id o por slug: el id termina en «-<slug>»)."""
+    mc = leer(COSTOS, obligatorio=False)
+    if not mc or not isinstance(mc.get("costos"), list):
+        print("ERROR: no hay memoria/costos.json", file=sys.stderr)
+        return 1
+    run = str(run or "").strip()
+    ids = sorted({str(v.get("run")) for v in mc["costos"] if str(v.get("run") or "").startswith(run)}) if run else []
+    if len(ids) > 1:
+        print("ERROR: %s casa con varias corridas (%s): dalo completo" % (run, ", ".join(ids)), file=sys.stderr)
+        return 2
+    fuera = [v for v in mc["costos"] if ids and v.get("run") == ids[0]
+             and (not pieza or v.get("pieza") == pieza or str(v.get("pieza")).endswith("-" + pieza))]
+    if not fuera:
+        print("ERROR: no hay en memoria/costos.json una corrida %s%s" % (run, " ligada a %s" % pieza if pieza else ""), file=sys.stderr)
+        return 1
+    for v in fuera:
+        print("quito costo %s · /%s %s · %s min · %s agentes" % (v.get("run"), v.get("flujo"), v.get("pieza"), v.get("minutos"), v.get("agentes")))
+    mc["costos"] = [v for v in mc["costos"] if not any(v is f for f in fuera)]
+    if dry_run:
+        print("[dry-run] no se escribió nada")
+        return 0
+    escribir(COSTOS, mc)
+    print("escrito memoria/costos.json (%d corridas de %d piezas)" % (len(mc["costos"]), len({(v["flujo"], v["pieza"]) for v in mc["costos"]})))
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     g = p.add_mutually_exclusive_group(required=True)
@@ -1205,6 +1252,7 @@ def main():
     g.add_argument("--youtube", metavar="DIR", help="registra el video largo de /youtube-long (series/<fecha>-<slug>/youtube) en memoria/youtube.json")
     g.add_argument("--mejoras", metavar="ARCHIVO", help="añade las mejoras al framework de una corrida (JSON {flujo, pieza, mejoras[]}) a memoria/mejoras.json")
     g.add_argument("--costo", metavar="ARCHIVO", help="guarda lo que midió costo.py de una corrida (JSON de costo.py --registrar) en memoria/costos.json")
+    g.add_argument("--quitar-costo", metavar="RUN", help="quita de memoria/costos.json una corrida mal asignada (m351; con --pieza, solo si es de esa pieza)")
     g.add_argument("--ver-mejoras", nargs="?", const="", metavar="ESTADO", help="lista las mejoras de memoria/mejoras.json (con ESTADO: pendiente|hecha|descartada)")
     g.add_argument("--marcar-mejora", metavar="ID", help="cambia el estado de una mejora (con --como)")
     p.add_argument("--ruta", help="carpeta de entrega, relativa a la raíz (hilos/<fecha>-<slug>, datos/<fecha>-<slug> o investigacion/<fecha>-<slug>/hilo)")
@@ -1215,11 +1263,15 @@ def main():
     p.add_argument("--como", choices=ESTADOS_MEJORA, help="con --marcar-mejora: el nuevo estado")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--max", type=int, default=12)
+    p.add_argument("--pieza", help="con --quitar-costo: solo si la corrida está ligada a esta pieza (id o slug)")
+    p.add_argument("--reasignar", action="store_true", help="con --costo: una corrida ya registrada con otra pieza pasa a esta (m362)")
     a = p.parse_args()
     if a.mejoras:
         return registrar_mejoras(a.mejoras, a.dry_run)
     if a.costo:
-        return registrar_costo(a.costo, a.dry_run)
+        return registrar_costo(a.costo, a.dry_run, a.reasignar)
+    if a.quitar_costo:
+        return quitar_costo(a.quitar_costo, a.pieza, a.dry_run)
     if a.ver_mejoras is not None:
         if a.ver_mejoras and a.ver_mejoras not in ESTADOS_MEJORA:
             p.error("--ver-mejoras: %s" % "|".join(ESTADOS_MEJORA))

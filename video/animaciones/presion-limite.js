@@ -12,9 +12,11 @@ ANIM.registrar('presion-limite', {
     mecanismo: 'umbral',
     temas: ['presión', 'límite', 'renuncia', 'crisis', 'acumulación', 'umbral', 'tensión', 'protesta', 'medidor'],
     pasos: [2, 5],
+    continua: true,   // dibuja P.previos: --check la graba también como escena que continúa otra (m104)
     ejemplo: {
       titulo: '¿Por qué renunció el ministro?',
       pasos: ['Las protestas', 'La prensa', 'Los diputados', 'Su propio partido'],
+      rotulos: { limite: 'Renuncia', base: 'La plaza' },
     },
   },
   pintar(lienzo, P, ctx) {
@@ -66,7 +68,7 @@ ANIM.registrar('presion-limite', {
       return el;
     };
     this.baseTxt = R.base ? texto(R.base, true) : null;
-    this.items = P.pasos.map((txt) => texto(txt, false));
+    this.items = P.pasos.map((txt, i) => { const el = texto(txt, false); el.setAttribute('data-paso', i); return el; });   // A2 (m103)
     const todos = (this.baseTxt ? [{ el: this.baseTxt, ym: (yDe(0) + yDe(L0)) / 2 }] : [])
       .concat(this.items.map((el, i) => ({ el, ym: (yDe(this.niveles[i]) + yDe(this.niveles[i + 1])) / 2 })));
     let techo = H - 4;
@@ -80,7 +82,8 @@ ANIM.registrar('presion-limite', {
   seek(t, T) {
     const { clamp, eo } = this.V, ps = T.pasos, yDe = this.yDe, previos = this.previos;
     // un paso nunca entra antes que la base (el rótulo de acto puede correr el inicio del lienzo)
-    const listo = (i) => i < previos ? 1 : eo(clamp((t - Math.max(ps[i].start, T.ini + 0.6)) / 0.7));
+    // en una continuación la base ya está: el paso nuevo entra cuando la voz lo dice (m104)
+    const listo = (i) => i < previos ? 1 : eo(clamp((t - Math.max(ps[i].start, previos ? -Infinity : T.ini + 0.6)) / 0.7));
     let activo = -1;
     ps.forEach((p, i) => { if (i < previos || t >= p.start) activo = i; });
     // base: sube al abrir la escena (en una continuación ya está)

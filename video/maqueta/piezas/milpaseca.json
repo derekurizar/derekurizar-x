@@ -1,0 +1,171 @@
+{
+ "tipo": "milpaseca",
+ "clase": "pieza",
+ "cuando": "parcela genérica de milpa en ladera de valle seco: cerco, rancho, tonel y agricultores que revisan; se marchita por manchas cuando falta lluvia",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la parcela (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo sin `ambiente` en 120 m a la redonda: la pieza trae su propio monte y sus cerros"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corren los surcos (grados; 0 = este, 90 = norte); la ladera sube a su izquierda (rumbo + 90). Desde abajo, de frente a la ladera y con los cerros al fondo: azimut = rumbo, elevación 12–22°, dist_m 55–110; la gente de cerca: mira «calle», dist_m 14–25, elevación 10–18°; toda la parcela desde arriba: elevación 45–70°, dist_m 90–140"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = surcos a 1.5 m, matas de maíz de 1.9–2.45 m cada 1.15 m, parcela de 48 m a lo largo; cerros a ≈ 90–240 m: una maqueta, no a escala)"
+  },
+  "surcos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    30
+   ],
+   "defecto": 16,
+   "descripcion": "cuántos surcos (lomos sembrados) tiene la parcela, repartidos a los dos lados de una calle de tierra; ilustrativo, no es un dato"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "agricultores genéricos sin rostro ni ropa de ningún pueblo, en este orden: 1 revisa una mata en la calle (las manos entre las hojas), 2 carga una cubeta del tonel a la parcela y vuelve, 3 camina despacio por la calle, 4 de pie en la cabecera mirando la milpa, 5 revisa otra mata, 6 camina por la cabecera. Nadie labra. De noche, la mitad. Su número no es un dato"
+  },
+  "verdor_inicial": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.9,
+   "descripcion": "la fracción de matas verdes al empezar (ilustrativa, no se rotula ni es una medida); el resto, marchitas (hojas caídas y enrolladas, color paja)"
+  },
+  "verdor_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "la fracción de matas verdes al terminar de marchitarse (sin él, igual a verdor_inicial: no cambia). Las matas se marchitan por manchas, no en orden; ilustrativo: ningún porcentaje en pantalla sale de aquí"
+  },
+  "marchita_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "el segundo en que empieza a marchitarse (que caiga en la frase que lo nombra)"
+  },
+  "marchita_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuántos segundos tarda en ir de verdor_inicial a verdor_final (suave al empezar y al terminar)"
+  },
+  "rancho": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el rancho junto a la parcela (bajareque, techo de paja, corredor, fogón con humo, leña): genérico, sin rótulo"
+  },
+  "tonel": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el tonel de agua junto al rancho, con una cubeta al pie: genérico, sin rótulo"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el alto, el giro y las hojas de cada mata, qué matas se marchitan primero (por manchas), el monte, los árboles, los cerros y el andar de cada quien"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "milpa",
+  "tipo": "milpaseca",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "surcos": 16,
+  "personas": 4,
+  "verdor_inicial": 0.9,
+  "verdor_final": 0.2,
+  "marchita_s": 1.5,
+  "marchita_dur": 5,
+  "rancho": true,
+  "tonel": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la ladera suave con su falda: la parcela de tierra en lomos con su hondo, una calle de tierra al medio y la cabecera abajo",
+  "la milpa: matas de maíz (caña y seis hojas en arco, cada una distinta) sobre cada lomo y matitas de frijol al pie, sin espiga ni mazorca",
+  "la versión marchita de cada mata (hojas caídas y enrolladas, color paja, caña ladeada) que va ganando por manchas",
+  "el cerco de palo: postes torcidos con dos travesaños y la tranca abierta",
+  "el rancho de bajareque con zócalo, techo de paja a dos aguas con fleco, corredor con dos horcones, banca, puerta y ventana",
+  "el fogón de tres piedras con su comal y su humo, y la leña apilada",
+  "el tonel de agua (duelas, dos aros, agua adentro) con una cubeta al pie",
+  "zacate seco, monte bajo y unos árboles pelones afuera del cerco",
+  "los cerros pardos alrededor, de tierra seca con monte en las faldas",
+  "agricultores sin rostro que revisan matas, cargan una cubeta, caminan y miran",
+  "de noche: la puerta y la ventana del rancho y el fogón encendidos"
+ ],
+ "animado": "la milpa se marchita por manchas entre marchita_s y marchita_s + marchita_dur (la mata verde baja y la marchita sube, las verdes que quedan amarillean); quien revisa mueve las manos entre las hojas; quien carga la cubeta va del tonel a la calle y vuelve; otros caminan despacio; el humo del fogón sube; el agua del tonel brilla; de noche, la luz de la puerta y del fogón tiembla",
+ "gente": true,
+ "distancia_m": [
+  14,
+  140
+ ],
+ "caja_m": [
+  79,
+  51,
+  5
+ ],
+ "poses": [
+  "clasificar",
+  "caminar",
+  "de_pie"
+ ]
+}

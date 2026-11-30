@@ -1,0 +1,47 @@
+{
+ "total_s": 619.3,
+ "capitulos": [
+  {
+   "numero": 1,
+   "titulo": "El muerto que acusó al presidente",
+   "parte": 1,
+   "t": 0.0,
+   "dur": 118.9
+  },
+  {
+   "numero": 2,
+   "titulo": "Los Musa y el banco",
+   "parte": 2,
+   "t": 118.9,
+   "dur": 110.1
+  },
+  {
+   "numero": 3,
+   "titulo": "Un gobierno contra las cuerdas",
+   "parte": 3,
+   "t": 229.07,
+   "dur": 115.7
+  },
+  {
+   "numero": 4,
+   "titulo": "La tesis de la CICIG",
+   "parte": 4,
+   "t": 344.8,
+   "dur": 126.0
+  },
+  {
+   "numero": 5,
+   "titulo": "Lo que dijeron los tribunales",
+   "parte": 5,
+   "t": 470.83,
+   "dur": 148.5
+  }
+ ],
+ "musica": [
+  "corrupcion-judicial",
+  "corrupcion-investigacion",
+  "corrupcion-intriga",
+  "corrupcion-poder",
+  "corrupcion-colapso"
+ ]
+}

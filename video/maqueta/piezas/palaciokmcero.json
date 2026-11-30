@@ -1,0 +1,201 @@
+{
+ "tipo": "palaciokmcero",
+ "clase": "pieza",
+ "cuando": "el kilómetro cero: el Palacio con su plaza llena de gente, la placa del km 0 en el ingreso y las calles que se encienden desde ahí hacia fuera",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la planta del palacio (lugar del mundo, [lon, lat] o [x, y] en metros en un esquema). En la capital, del plano OSM: [-90.513002, 14.64282] con rumbo 261, plaza_m 70, plaza_ancho_m 116 y plaza_desvio_m −24 dejan la fachada sobre la 6a Calle y la plaza hasta el Portal del Comercio"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira la entrada (0 = este, 90 = norte): la plaza queda de ese lado. No es un dato de brújula verificado; la voz no lo dice. Para ver la entrada y la plaza de frente: azimut ≈ rumbo + 90 (de tres cuartos, rumbo + 55 o rumbo + 125), elevación 14–25°, dist_m 180–320 mirando a «<id>.km0» o «<id>.plaza»; para el encendido de las calles, desde arriba: elevación 55–70°, dist_m 900–1600 mirando a «<id>.km0»"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.8,
+    1.2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = el palacio de 127 × 70 × 30 m)"
+  },
+  "plaza_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    40,
+    150
+   ],
+   "defecto": 70,
+   "descripcion": "cuánto más se extiende la plaza más allá de la franja de 30 m que trae el palacio (fondo total de plaza = 30 + plaza_m); del otro lado, una calle de asfalto con su acera, y calles a los dos lados"
+  },
+  "plaza_ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    80,
+    180
+   ],
+   "defecto": 160,
+   "descripcion": "el ancho de la explanada (a lo largo de la fachada); la franja de 30 m que trae el palacio sigue de 160 m. En la capital, 116 con `plaza_desvio_m` −24 la deja entre la 6a y la 7a avenida sin pisar el Portal de la Sexta ni la Catedral"
+  },
+  "plaza_desvio_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -50,
+    50
+   ],
+   "defecto": 0,
+   "descripcion": "cuánto se corre la explanada a lo largo de la fachada (positivo: hacia la izquierda de quien sale por la entrada), para que caiga en su manzana del plano"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    40
+   ],
+   "defecto": 24,
+   "descripcion": "gente genérica que CAMINA (nadie está de pie): cuatro de cada cinco cruzan la plaza de un borde a otro en todas direcciones (1.0–1.5 m/s) y el resto va y viene por el pasillo entre la plaza y la entrada del palacio, por los dos lados de la placa"
+  },
+  "gente_tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "escala de la gente (1 = 1.75 m reales); 2 se lee en plano medio (dist_m 180–320); de más lejos, 2.4–3 (exagera la gente: la maqueta no queda a escala en ella)"
+  },
+  "placa_km0": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la placa del km 0 en el suelo del ingreso, frente a la entrada: un disco de metal con su anillo de piedra, SIN texto ni números (lo que diga va en la capa 2D, con una marca en «<id>.km0»); brilla en el acento cuando empiezan las salidas"
+  },
+  "estrella": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "detalle opcional verificado: una estrella de ocho puntas grabada en la placa, levemente torcida respecto de la cuadrícula (6°)"
+  },
+  "salidas_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que, desde la placa, un anillo cruza la plaza y las calles del mundo se encienden en el acento de adentro hacia fuera (en círculo: ninguna ruta, ningún lado cardinal); ponlo en «parten los caminos». Sin él no se encienden"
+  },
+  "salidas_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    20
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos segundos tarda el encendido en llegar a `salidas_largo_m`; después queda quieto y encendido"
+  },
+  "salidas_largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    3000
+   ],
+   "defecto": 700,
+   "descripcion": "hasta qué distancia de la placa se encienden las calles (se apagan suave hacia ese borde)"
+  },
+  "salidas_clases": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "autopista",
+    "primaria",
+    "secundaria",
+    "terciaria",
+    "residencial"
+   ],
+   "descripcion": "qué clases de calle del mundo se encienden: autopista, primaria, secundaria, terciaria, residencial, peatonal"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: los recorridos y las camisas de la gente, las ventanas encendidas de noche, el tono de las losas y de los árboles"
+  }
+ },
+ "escalas": [
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "palacionacional",
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "kmcero",
+  "tipo": "palaciokmcero",
+  "lugar": [
+   -90.513002,
+   14.64282
+  ],
+  "rumbo": 261,
+  "tamano": 1,
+  "plaza_m": 70,
+  "plaza_ancho_m": 116,
+  "plaza_desvio_m": -24,
+  "personas": 24,
+  "gente_tamano": 2,
+  "placa_km0": true,
+  "estrella": false,
+  "salidas_desde": 1.0,
+  "salidas_dur": 3.5,
+  "salidas_largo_m": 700,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el Palacio Nacional de `palacionacional` (volumen verde de 127 × 70 × 30 m, cuerpo central y cuatro pabellones, portal de tres arcos con gradas, fachadas con pilastras, cordones, balcones y friso), con su acera y sus calles",
+  "la placa del km 0 en el suelo del ingreso, entre las gradas y la calle: disco de metal con borde biselado y anillo de piedra, sin texto (con `estrella`, una estrella de ocho puntas torcida 6°)",
+  "la plaza entera al frente: la franja con bancas, farolas y árboles que trae el palacio y una explanada de losas grandes con fajas de piedra en cuadrícula",
+  "en el borde de la plaza, una hilera de árboles en su alcorque, farolas y bancas mirando adentro; el centro queda libre para la gente",
+  "del otro lado y a los lados de la plaza, calles de asfalto con su línea y una acera con bordillo",
+  "gente que cruza la plaza caminando en todas direcciones y que va y viene entre la plaza y la entrada del palacio",
+  "las salidas: un anillo que sale de la placa y cruza la plaza, y las calles del mundo que se encienden en el acento de adentro hacia fuera"
+ ],
+ "animado": "la gente camina (posición = función de t): cruza la plaza de borde a borde y va y viene por el pasillo de la entrada; con `salidas_desde`, la placa destella, un anillo crece desde ella por la plaza y las calles se encienden desde la plaza hacia fuera durante `salidas_dur` y quedan encendidas, quietas; «resaltar» la pieza tiñe el palacio y aviva la placa; de noche, ventanas encendidas, farolas con su charco de luz y la placa con un brillo tenue",
+ "gente": true,
+ "distancia_m": [
+  150,
+  1600
+ ],
+ "caja_m": [
+  220,
+  188,
+  30
+ ],
+ "poses": [
+  "caminar"
+ ]
+}

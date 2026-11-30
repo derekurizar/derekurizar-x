@@ -1,0 +1,1408 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "diorama",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 66.3,
+  "protagonista": "campo",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "GEOTÉRMICA DE ZUNIL · ESQUEMA",
+        "texto": "Lo que hay debajo de la planta",
+        "hasta": 4.7
+      },
+      {
+        "t": 40.4333,
+        "kicker": "GUATEMALA",
+        "texto": "La geotermia en el país",
+        "hasta": 45.4333
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "290 °C",
+        "rotulo": "hasta, en el yacimiento",
+        "t": 1.6333,
+        "hasta": 4.7
+      },
+      {
+        "valor": "7",
+        "rotulo": "pozos de producción en uso, 2023",
+        "fuente": "Ormat · GRC 2023",
+        "t": 5.4333,
+        "hasta": 8.4333
+      },
+      {
+        "valor": "90 °C",
+        "rotulo": "a lo más, al volver",
+        "fuente": "Ormat · GRC 2023",
+        "t": 27.6667,
+        "hasta": 33.5
+      },
+      {
+        "valor": "1999",
+        "rotulo": "produce electricidad desde",
+        "t": 37.6,
+        "hasta": 40.4333
+      },
+      {
+        "valor": "17.96 MW",
+        "rotulo": "capacidad de Zunil en 2022",
+        "fuente": "AMM vía Prensa Libre",
+        "t": 41.8333,
+        "hasta": 45.4333
+      },
+      {
+        "valor": "2",
+        "rotulo": "plantas geotérmicas en el país, 2022",
+        "fuente": "AMM vía Prensa Libre",
+        "t": 46.8333,
+        "hasta": 49.6333
+      },
+      {
+        "valor": "2.1 %",
+        "rotulo": "de la electricidad generada en 2022",
+        "fuente": "AMM vía Prensa Libre",
+        "t": 50.5667,
+        "hasta": 53.5
+      },
+      {
+        "valor": "966 MW",
+        "rotulo": "potencial geotérmico aprovechable estimado",
+        "fuente": "Plan Nacional de Energía 2018-2032",
+        "t": 55.8667,
+        "hasta": 59.2333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Bajo",
+        "start": 0.0,
+        "end": 0.338
+      },
+      {
+        "text": "una",
+        "start": 0.38,
+        "end": 0.549
+      },
+      {
+        "text": "ladera",
+        "start": 0.602,
+        "end": 0.907
+      },
+      {
+        "text": "de",
+        "start": 0.95,
+        "end": 1.014
+      },
+      {
+        "text": "Guatemala",
+        "start": 1.045,
+        "end": 1.625
+      },
+      {
+        "text": "hay",
+        "start": 1.678,
+        "end": 1.826
+      },
+      {
+        "text": "agua",
+        "start": 1.879,
+        "end": 2.079
+      },
+      {
+        "text": "líquida",
+        "start": 2.1,
+        "end": 2.502
+      },
+      {
+        "text": "de",
+        "start": 2.555,
+        "end": 2.617
+      },
+      {
+        "text": "hasta",
+        "start": 2.66,
+        "end": 2.871
+      },
+      {
+        "text": "290",
+        "start": 2.913,
+        "end": 3.947
+      },
+      {
+        "text": "grados.",
+        "start": 4.0,
+        "end": 4.581
+      },
+      {
+        "text": "Sube",
+        "start": 4.826,
+        "end": 5.122
+      },
+      {
+        "text": "sola",
+        "start": 5.206,
+        "end": 5.46
+      },
+      {
+        "text": "por",
+        "start": 5.513,
+        "end": 5.639
+      },
+      {
+        "text": "7",
+        "start": 5.692,
+        "end": 5.956
+      },
+      {
+        "text": "pozos,",
+        "start": 6.009,
+        "end": 6.505
+      },
+      {
+        "text": "sin",
+        "start": 6.61,
+        "end": 6.822
+      },
+      {
+        "text": "ninguna",
+        "start": 6.843,
+        "end": 7.275
+      },
+      {
+        "text": "bomba.",
+        "start": 7.328,
+        "end": 7.887
+      },
+      {
+        "text": "Arriba,",
+        "start": 8.626,
+        "end": 9.07
+      },
+      {
+        "text": "en",
+        "start": 9.091,
+        "end": 9.144
+      },
+      {
+        "text": "la",
+        "start": 9.185,
+        "end": 9.228
+      },
+      {
+        "text": "plataforma,",
+        "start": 9.26,
+        "end": 9.904
+      },
+      {
+        "text": "un",
+        "start": 9.966,
+        "end": 10.083
+      },
+      {
+        "text": "separador",
+        "start": 10.135,
+        "end": 10.642
+      },
+      {
+        "text": "la",
+        "start": 10.726,
+        "end": 10.811
+      },
+      {
+        "text": "parte",
+        "start": 10.885,
+        "end": 11.212
+      },
+      {
+        "text": "en",
+        "start": 11.255,
+        "end": 11.328
+      },
+      {
+        "text": "dos:",
+        "start": 11.381,
+        "end": 11.856
+      },
+      {
+        "text": "vapor",
+        "start": 12.077,
+        "end": 12.532
+      },
+      {
+        "text": "y",
+        "start": 12.616,
+        "end": 12.69
+      },
+      {
+        "text": "salmuera.",
+        "start": 12.775,
+        "end": 13.587
+      },
+      {
+        "text": "El",
+        "start": 14.033,
+        "end": 14.171
+      },
+      {
+        "text": "vapor",
+        "start": 14.202,
+        "end": 14.54
+      },
+      {
+        "text": "hierve",
+        "start": 14.592,
+        "end": 14.899
+      },
+      {
+        "text": "un",
+        "start": 14.951,
+        "end": 15.025
+      },
+      {
+        "text": "líquido",
+        "start": 15.068,
+        "end": 15.416
+      },
+      {
+        "text": "orgánico",
+        "start": 15.437,
+        "end": 16.007
+      },
+      {
+        "text": "que",
+        "start": 16.05,
+        "end": 16.123
+      },
+      {
+        "text": "corre",
+        "start": 16.176,
+        "end": 16.387
+      },
+      {
+        "text": "por",
+        "start": 16.429,
+        "end": 16.535
+      },
+      {
+        "text": "otro",
+        "start": 16.598,
+        "end": 16.767
+      },
+      {
+        "text": "circuito,",
+        "start": 16.799,
+        "end": 17.453
+      },
+      {
+        "text": "y",
+        "start": 17.706,
+        "end": 17.77
+      },
+      {
+        "text": "ese",
+        "start": 17.875,
+        "end": 18.044
+      },
+      {
+        "text": "gas",
+        "start": 18.097,
+        "end": 18.361
+      },
+      {
+        "text": "hace",
+        "start": 18.424,
+        "end": 18.646
+      },
+      {
+        "text": "girar",
+        "start": 18.688,
+        "end": 18.972
+      },
+      {
+        "text": "la",
+        "start": 19.036,
+        "end": 19.1
+      },
+      {
+        "text": "turbina",
+        "start": 19.141,
+        "end": 19.553
+      },
+      {
+        "text": "que",
+        "start": 19.606,
+        "end": 19.67
+      },
+      {
+        "text": "genera",
+        "start": 19.701,
+        "end": 20.039
+      },
+      {
+        "text": "la",
+        "start": 20.091,
+        "end": 20.155
+      },
+      {
+        "text": "electricidad.",
+        "start": 20.197,
+        "end": 21.094
+      },
+      {
+        "text": "Después,",
+        "start": 21.5,
+        "end": 22.165
+      },
+      {
+        "text": "toda",
+        "start": 22.271,
+        "end": 22.535
+      },
+      {
+        "text": "la",
+        "start": 22.576,
+        "end": 22.651
+      },
+      {
+        "text": "salmuera",
+        "start": 22.693,
+        "end": 23.157
+      },
+      {
+        "text": "y",
+        "start": 23.231,
+        "end": 23.263
+      },
+      {
+        "text": "el",
+        "start": 23.305,
+        "end": 23.358
+      },
+      {
+        "text": "agua",
+        "start": 23.432,
+        "end": 23.664
+      },
+      {
+        "text": "del",
+        "start": 23.695,
+        "end": 23.801
+      },
+      {
+        "text": "vapor",
+        "start": 23.854,
+        "end": 24.234
+      },
+      {
+        "text": "vuelven",
+        "start": 24.297,
+        "end": 24.604
+      },
+      {
+        "text": "al",
+        "start": 24.656,
+        "end": 24.719
+      },
+      {
+        "text": "fondo",
+        "start": 24.794,
+        "end": 25.11
+      },
+      {
+        "text": "por",
+        "start": 25.184,
+        "end": 25.332
+      },
+      {
+        "text": "2",
+        "start": 25.405,
+        "end": 25.585
+      },
+      {
+        "text": "pozos",
+        "start": 25.69,
+        "end": 26.028
+      },
+      {
+        "text": "de",
+        "start": 26.07,
+        "end": 26.123
+      },
+      {
+        "text": "reinyección,",
+        "start": 26.186,
+        "end": 27.031
+      },
+      {
+        "text": "a",
+        "start": 27.189,
+        "end": 27.295
+      },
+      {
+        "text": "no",
+        "start": 27.4,
+        "end": 27.527
+      },
+      {
+        "text": "más",
+        "start": 27.58,
+        "end": 27.77
+      },
+      {
+        "text": "de",
+        "start": 27.812,
+        "end": 27.865
+      },
+      {
+        "text": "90",
+        "start": 27.906,
+        "end": 28.276
+      },
+      {
+        "text": "grados.",
+        "start": 28.318,
+        "end": 28.888
+      },
+      {
+        "text": "Es",
+        "start": 29.181,
+        "end": 29.339
+      },
+      {
+        "text": "un",
+        "start": 29.413,
+        "end": 29.476
+      },
+      {
+        "text": "circuito",
+        "start": 29.519,
+        "end": 29.993
+      },
+      {
+        "text": "cerrado:",
+        "start": 30.036,
+        "end": 30.691
+      },
+      {
+        "text": "el",
+        "start": 31.091,
+        "end": 31.197
+      },
+      {
+        "text": "agua",
+        "start": 31.26,
+        "end": 31.502
+      },
+      {
+        "text": "no",
+        "start": 31.609,
+        "end": 31.756
+      },
+      {
+        "text": "se",
+        "start": 31.82,
+        "end": 31.925
+      },
+      {
+        "text": "tira",
+        "start": 31.989,
+        "end": 32.262
+      },
+      {
+        "text": "afuera.",
+        "start": 32.305,
+        "end": 33.033
+      },
+      {
+        "text": "Ese",
+        "start": 33.5,
+        "end": 33.732
+      },
+      {
+        "text": "campo",
+        "start": 33.775,
+        "end": 34.165
+      },
+      {
+        "text": "está",
+        "start": 34.249,
+        "end": 34.471
+      },
+      {
+        "text": "en",
+        "start": 34.524,
+        "end": 34.576
+      },
+      {
+        "text": "Zunil,",
+        "start": 34.629,
+        "end": 35.263
+      },
+      {
+        "text": "Quetzaltenango,",
+        "start": 35.421,
+        "end": 36.572
+      },
+      {
+        "text": "y",
+        "start": 36.793,
+        "end": 36.856
+      },
+      {
+        "text": "da",
+        "start": 36.93,
+        "end": 37.005
+      },
+      {
+        "text": "electricidad",
+        "start": 37.046,
+        "end": 37.764
+      },
+      {
+        "text": "desde",
+        "start": 37.848,
+        "end": 38.144
+      },
+      {
+        "text": "1999.",
+        "start": 38.249,
+        "end": 40.16
+      },
+      {
+        "text": "En",
+        "start": 40.708,
+        "end": 40.823
+      },
+      {
+        "text": "2022",
+        "start": 40.855,
+        "end": 41.679
+      },
+      {
+        "text": "tenía",
+        "start": 41.741,
+        "end": 42.027
+      },
+      {
+        "text": "17.96",
+        "start": 42.08,
+        "end": 43.806
+      },
+      {
+        "text": "megavatios",
+        "start": 43.849,
+        "end": 44.408
+      },
+      {
+        "text": "de",
+        "start": 44.429,
+        "end": 44.481
+      },
+      {
+        "text": "capacidad.",
+        "start": 44.513,
+        "end": 45.294
+      },
+      {
+        "text": "Con",
+        "start": 45.581,
+        "end": 45.729
+      },
+      {
+        "text": "la",
+        "start": 45.761,
+        "end": 45.813
+      },
+      {
+        "text": "de",
+        "start": 45.855,
+        "end": 45.919
+      },
+      {
+        "text": "Amatitlán,",
+        "start": 45.961,
+        "end": 46.615
+      },
+      {
+        "text": "son",
+        "start": 46.647,
+        "end": 46.816
+      },
+      {
+        "text": "las",
+        "start": 46.879,
+        "end": 47.006
+      },
+      {
+        "text": "2",
+        "start": 47.069,
+        "end": 47.259
+      },
+      {
+        "text": "únicas",
+        "start": 47.396,
+        "end": 47.819
+      },
+      {
+        "text": "geotérmicas",
+        "start": 47.861,
+        "end": 48.494
+      },
+      {
+        "text": "del",
+        "start": 48.526,
+        "end": 48.631
+      },
+      {
+        "text": "país,",
+        "start": 48.684,
+        "end": 49.201
+      },
+      {
+        "text": "y",
+        "start": 49.423,
+        "end": 49.487
+      },
+      {
+        "text": "ese",
+        "start": 49.592,
+        "end": 49.782
+      },
+      {
+        "text": "año",
+        "start": 49.824,
+        "end": 50.141
+      },
+      {
+        "text": "dieron",
+        "start": 50.362,
+        "end": 50.616
+      },
+      {
+        "text": "el",
+        "start": 50.669,
+        "end": 50.742
+      },
+      {
+        "text": "2.1 %",
+        "start": 50.816,
+        "end": 52.262
+      },
+      {
+        "text": "de",
+        "start": 52.315,
+        "end": 52.379
+      },
+      {
+        "text": "su",
+        "start": 52.411,
+        "end": 52.494
+      },
+      {
+        "text": "electricidad.",
+        "start": 52.526,
+        "end": 53.329
+      },
+      {
+        "text": "Y",
+        "start": 53.647,
+        "end": 53.7
+      },
+      {
+        "text": "un",
+        "start": 53.805,
+        "end": 53.858
+      },
+      {
+        "text": "plan",
+        "start": 53.89,
+        "end": 54.069
+      },
+      {
+        "text": "oficial",
+        "start": 54.122,
+        "end": 54.523
+      },
+      {
+        "text": "estima",
+        "start": 54.586,
+        "end": 54.861
+      },
+      {
+        "text": "que",
+        "start": 54.903,
+        "end": 54.977
+      },
+      {
+        "text": "se",
+        "start": 55.008,
+        "end": 55.083
+      },
+      {
+        "text": "podrían",
+        "start": 55.125,
+        "end": 55.494
+      },
+      {
+        "text": "aprovechar",
+        "start": 55.536,
+        "end": 56.043
+      },
+      {
+        "text": "966",
+        "start": 56.116,
+        "end": 57.764
+      },
+      {
+        "text": "megavatios.",
+        "start": 57.816,
+        "end": 58.797
+      },
+      {
+        "text": "Ese",
+        "start": 59.233,
+        "end": 59.476
+      },
+      {
+        "text": "calor",
+        "start": 59.518,
+        "end": 59.835
+      },
+      {
+        "text": "sigue",
+        "start": 59.909,
+        "end": 60.183
+      },
+      {
+        "text": "ahí",
+        "start": 60.236,
+        "end": 60.437
+      },
+      {
+        "text": "abajo,",
+        "start": 60.5,
+        "end": 60.975
+      },
+      {
+        "text": "y",
+        "start": 61.196,
+        "end": 61.25
+      },
+      {
+        "text": "el",
+        "start": 61.312,
+        "end": 61.376
+      },
+      {
+        "text": "país",
+        "start": 61.439,
+        "end": 61.798
+      },
+      {
+        "text": "usa",
+        "start": 61.882,
+        "end": 62.168
+      },
+      {
+        "text": "muy",
+        "start": 62.231,
+        "end": 62.441
+      },
+      {
+        "text": "poco",
+        "start": 62.516,
+        "end": 62.801
+      },
+      {
+        "text": "de",
+        "start": 62.843,
+        "end": 62.917
+      },
+      {
+        "text": "él.",
+        "start": 62.959,
+        "end": 63.497
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.7,
+        40.4333
+      ]
+    },
+    "seguir": {
+      "t": 33.1333,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares y lagos: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 60.4333,
+      "frase": "El calor sigue bajo la ladera. El país usa muy poco de él.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "faldas": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "diorama",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "punto-zunil",
+          "tipo": "luces",
+          "lugares": [
+            "zunil"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "punto-zunil"
+    },
+    "planta": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "tamano_m": 1600,
+      "semilla": 7,
+      "estilo": "plano",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "geotermica",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos_prod": 7,
+          "pozos_rein": 2,
+          "corte": true,
+          "hondo": 1,
+          "volcan": true,
+          "personas": 0,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 600,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "campo",
+      "escena": {
+        "que_pasa": "El fluido del yacimiento sube solo por los pozos, se separa en vapor y salmuera en la plataforma, cede su calor a un fluido orgánico que se vaporiza y mueve la turbina, y toda la salmuera y el condensado vuelven al yacimiento por los pozos de reinyección.",
+        "quien": "nadie",
+        "con_que": "pozos productores artesianos, separador en la plataforma, intercambiadores de calor, turbina con su generador, tuberías, pozos de reinyección",
+        "se_mueve": "la ladera se abre en corte; el yacimiento brilla; el fluido sube por los pozos; en el separador se parte en dos colores (vapor y salmuera); el fluido orgánico corre en su propio circuito y la turbina gira; un pulso de electricidad sale de la planta; la salmuera y el condensado bajan por los pozos de reinyección",
+        "sostiene": [
+          {
+            "que": "zona montañosa y volcánica con parcelas alrededor (sin especie)",
+            "hecho": "visual-planta-h01"
+          },
+          {
+            "que": "la ladera cerca de los domos del volcán, más baja que su entorno",
+            "hecho": "visual-planta-h02"
+          },
+          {
+            "que": "yacimiento líquido de una sola fase, de 275 a 290 °C, hondo",
+            "hecho": "visual-planta-h03"
+          },
+          {
+            "que": "siete pozos productores artesianos: el fluido sube solo",
+            "hecho": "visual-planta-h04"
+          },
+          {
+            "que": "el separador en la plataforma de pozos, no en la planta",
+            "hecho": "visual-planta-h05"
+          },
+          {
+            "que": "vapor y salmuera; el vapor vaporiza el fluido orgánico",
+            "hecho": "visual-planta-h06"
+          },
+          {
+            "que": "la turbina movida por el vapor del fluido orgánico",
+            "hecho": "visual-planta-h07"
+          },
+          {
+            "que": "toda la salmuera y el condensado vuelven al yacimiento",
+            "hecho": "visual-planta-h08"
+          },
+          {
+            "que": "dos pozos de reinyección con fluido más frío",
+            "hecho": "visual-planta-h09"
+          },
+          {
+            "que": "la forma del separador, los edificios, los tanques y las tuberías",
+            "generico": true
+          },
+          {
+            "que": "la posición de la planta frente a los pozos y las distancias",
+            "generico": true
+          },
+          {
+            "que": "los colores de los fluidos y de las capas de roca",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un corte del mecanismo, no el plano de Zunil: la forma de los equipos, las distancias entre plataformas y la posición de la planta frente a los pozos son genéricas; el aviso dice «Esquema»."
+      }
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "arquitecto",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "plantas",
+          "tipo": "luces",
+          "lugares": [
+            "zunil",
+            "amatitlan"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "plantas"
+    }
+  },
+  "tramos": [
+    {
+      "id": "planta-1",
+      "mundo": "planta",
+      "desde": 0.0,
+      "hasta": 33.5,
+      "camara": [
+        {
+          "mira": "centro",
+          "dist_m": 880,
+          "azimut": 0,
+          "elevacion": 22,
+          "t": 0.0
+        },
+        {
+          "mira": "campo.yacimiento",
+          "dist_m": 560,
+          "azimut": 0,
+          "elevacion": 12,
+          "t": 4.5667
+        },
+        {
+          "mira": "campo.plataforma",
+          "dist_m": 520,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 5.7
+        },
+        {
+          "mira": "campo.plataforma",
+          "dist_m": 320,
+          "azimut": 0,
+          "elevacion": 24,
+          "t": 8.6333
+        },
+        {
+          "mira": "campo.separador",
+          "dist_m": 180,
+          "azimut": 0,
+          "elevacion": 24,
+          "t": 9.9667
+        },
+        {
+          "mira": "campo.separador",
+          "dist_m": 150,
+          "azimut": -6,
+          "elevacion": 22,
+          "t": 13.6
+        },
+        {
+          "mira": "campo.intercambiadores",
+          "dist_m": 240,
+          "azimut": -5,
+          "elevacion": 24,
+          "t": 14.9667
+        },
+        {
+          "mira": "campo.turbina",
+          "dist_m": 220,
+          "azimut": -10,
+          "elevacion": 22,
+          "t": 17.8667
+        },
+        {
+          "mira": "campo.turbina",
+          "dist_m": 190,
+          "azimut": -12,
+          "elevacion": 22,
+          "t": 21.1
+        },
+        {
+          "mira": "campo.reinyeccion",
+          "dist_m": 460,
+          "azimut": -5,
+          "elevacion": 18,
+          "t": 24.3
+        },
+        {
+          "mira": "campo.reinyeccion",
+          "dist_m": 600,
+          "azimut": 0,
+          "elevacion": 16,
+          "t": 28.9
+        },
+        {
+          "mira": "centro",
+          "dist_m": 900,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 32.3
+        },
+        {
+          "mira": "centro",
+          "dist_m": 880,
+          "azimut": 5,
+          "elevacion": 24,
+          "t": 33.0333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.4,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "abrir",
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 2.5,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "calentar",
+          "t": 1.8667
+        },
+        {
+          "dur": 3.2,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "subir",
+          "pozos": 7,
+          "vel": 1,
+          "t": 4.8333
+        },
+        {
+          "dur": 3.0,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "separar",
+          "t": 9.9667
+        },
+        {
+          "dur": 4.0,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "binario",
+          "t": 14.9667
+        },
+        {
+          "dur": 3.5,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "reinyectar",
+          "t": 24.3
+        },
+        {
+          "dur": 3.4,
+          "tipo": "geotermizar",
+          "pieza": "campo",
+          "fase": "todo",
+          "pozos": 7,
+          "vel": 1,
+          "t": 29.4
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "campo.plataforma",
+          "texto": "Pozos de producción",
+          "t": 4.7,
+          "hasta": 7.3
+        },
+        {
+          "lugar": "campo.separador",
+          "texto": "Separador",
+          "sub": "Vapor arriba, salmuera abajo",
+          "t": 9.7,
+          "hasta": 14.0333
+        },
+        {
+          "lugar": "campo.intercambiadores",
+          "texto": "Fluido orgánico",
+          "sub": "Un circuito aparte",
+          "t": 16.3333,
+          "hasta": 18.7667
+        },
+        {
+          "lugar": "campo.turbina",
+          "texto": "Turbina",
+          "t": 18.1667,
+          "hasta": 21.3
+        },
+        {
+          "lugar": "campo.reinyeccion",
+          "texto": "Reinyección",
+          "sub": "2 pozos activos en 2023",
+          "t": 25.1667,
+          "hasta": 29.0333
+        }
+      ]
+    },
+    {
+      "id": "faldas-2",
+      "mundo": "faldas",
+      "desde": 33.5,
+      "hasta": 40.4333,
+      "camara": [
+        {
+          "mira": "zunil",
+          "dist_km": 60,
+          "azimut": 0,
+          "elevacion": 40,
+          "t": 33.5
+        },
+        {
+          "mira": "zunil",
+          "dist_km": 20,
+          "azimut": 15,
+          "elevacion": 34,
+          "t": 40.1667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "zunil"
+          ],
+          "sfx": "foco",
+          "t": 33.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "zunil",
+          "texto": "Zunil, Quetzaltenango",
+          "sub": "Campo geotérmico",
+          "t": 34.3667,
+          "hasta": 40.4333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "pais-3",
+      "mundo": "pais",
+      "desde": 40.4333,
+      "hasta": 59.2333,
+      "camara": [
+        {
+          "mira": "zunil",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 50,
+          "t": 40.4333
+        },
+        {
+          "mira": "zunil",
+          "dist_km": 130,
+          "azimut": 0,
+          "elevacion": 48,
+          "t": 45.3
+        },
+        {
+          "mira": [
+            -91.0,
+            14.6
+          ],
+          "dist_km": 260,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 46.6333
+        },
+        {
+          "mira": [
+            -90.9,
+            14.9
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 53.3333
+        },
+        {
+          "mira": [
+            -90.6,
+            15.2
+          ],
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 56.1
+        },
+        {
+          "mira": [
+            -90.25,
+            15.6
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 66,
+          "t": 58.8
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 1.6,
+          "tipo": "encender",
+          "lugares": [
+            "zunil"
+          ],
+          "sfx": "pulso",
+          "t": 40.7
+        },
+        {
+          "dur": 1.8,
+          "tipo": "encender",
+          "lugares": [
+            "amatitlan"
+          ],
+          "t": 45.9667
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "frontera",
+          "t": 53.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "zunil",
+          "texto": "Zunil",
+          "t": 40.4667,
+          "hasta": 45.4333
+        },
+        {
+          "lugar": "amatitlan",
+          "texto": "Amatitlán",
+          "t": 45.7,
+          "hasta": 50.5333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "planta-4",
+      "mundo": "planta",
+      "desde": 59.2333,
+      "hasta": 66.3,
+      "camara": [
+        {
+          "mira": "campo.reinyeccion",
+          "dist_m": 600,
+          "azimut": 0,
+          "elevacion": 16,
+          "t": 59.2333
+        },
+        {
+          "mira": "centro",
+          "dist_m": 880,
+          "azimut": 0,
+          "elevacion": 22,
+          "t": 63.5
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "campo",
+          "sfx": "resolucion",
+          "t": 59.2333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "campo.yacimiento"
+          ],
+          "radio_m": 60,
+          "anillos": 2,
+          "t": 61.0667,
+          "hasta": 66.3
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

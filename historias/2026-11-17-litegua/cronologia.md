@@ -18,4 +18,5 @@ La línea de tiempo de lo que cuenta el video (2026-11-17).
 - **1996-03** · El presidente Álvaro Arzú decidió cerrar las operaciones de Fegua en marzo de 1996. · una fuente (USAC, IIES, Boletín Economía al día No. 8) · USAC, IIES, Boletín Economía al día No. 8
 - **2002** · En 2002 Litegua ya tenía más de 50 buses, con salidas cada 30 minutos de la capital a cada destino. · una fuente (Litegua) · Litegua (sitio de la empresa)
 - **2020-08-13** · El 13 de agosto de 2020 Litegua fue la primera empresa extraurbana en reanudar servicio, tras cinco meses de pandemia, con buses al 50 % de ocupación. · confirmado · Soy502, Publinews
+- **2024-03-21** · En Semana Santa de 2024 Litegua anunció salidas especiales desde su agencia de la zona 1 capitalina hacia Puerto Barrios, Morales y Río Dulce. · una fuente (La Hora) · La Hora
 - **2026** · Litegua, sección «¿Quiénes somos?»: «Se funda Líneas Terrestres Guatemaltecas S.A. prestando servicios únicamente a Izabal.» · una fuente (Litegua) · Litegua (sitio de la empresa)

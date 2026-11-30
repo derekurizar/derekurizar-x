@@ -1,0 +1,75 @@
+# Fuentes · ¿Por qué Guatemala reclamó Belice por más de un siglo?
+
+- **1783 año** · año del tratado de Versalles que permitió el corte de palo de tinte · https://history.state.gov/historicaldocuments/frus1937v05/d143
+  > by the Treaty of Versailles of September 3, 1783,5 known by the name of Aranda-Man-chester, which was exchanged on the 19th of the same month, it was agreed that English subjects would have solely and exclusively the right to cut, load and transport dye woods in the district of that territory comprised between the rivers Belize and Hondo; it being understood in an express and definite manner that Spain would retain full sovereignty over the above-mentioned district and that the concession with that definite purpose excluded the right of founding cities, constructing forts and engaging in agriculture of any kind.
+- **1786 año** · año de la convención de Londres que extendió el distrito hasta el Sibún · https://history.state.gov/historicaldocuments/frus1937v05/d143
+  > The Del Campo-Carmar-then Convention, signed in London on July 14, 1786,6 extended the area of the territory granted toward the south, prolonging it from the Hondo River to the Sibún River.
+- **1859 año** · fecha del tratado Wyke-Aycinena · https://history.state.gov/historicaldocuments/frus1939v05/d246
+  > Convention between Great Britain and Guatemala relative to the boundary of British Honduras, signed at Guatemala, April 30, 1859, British and Foreign State Papers, vol. xlix, p. 7.
+- **7 artículo** · artículo del tratado de 1859 sobre el camino a la costa atlántica · https://history.state.gov/historicaldocuments/frus1938v05/d188
+  > Article VII. With the object of practically carrying out the views set forth in the preamble of the present Convention, for improving and perpetuating the friendly relations which at present so happily exist between the two High Contracting Parties, they mutually agree conjointly to use their best efforts, by taking adequate means for establishing the easiest communication either by means of a cart-road or employing the rivers, or both united, according to the opinion of the surveying engineers, between the fittest place on the Atlantic Coast, near the settlement of Belize, and the capital of Guatemala;
+- **1863 año** · año de la convención adicional · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > On August 5, 1863, the Republic had to sign the Convention of London, in accordance with which the British engagement was reduced to the payment of £50,000, in instalments of £10,000 based on the construction by the Government of Guatemala, for their account, of the aforesaid highway.
+- **50000 libras esterlinas** · pago que Gran Bretaña asumió en la convención de 1863 · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > On August 5, 1863, the Republic had to sign the Convention of London, in accordance with which the British engagement was reduced to the payment of £50,000, in instalments of £10,000 based on the construction by the Government of Guatemala, for their account, of the aforesaid highway.
+- **1981 año** · año (corte-h01) · https://agn.gt/guatemala-y-belice-mantienen-relaciones-diplomaticas-desde-1991
+  > Este país se independizó de Gran Bretaña el 21 de septiembre de 1981.
+- **1991 año** · año (corte-h04) · https://www.prensalibre.com/hemeroteca/belice-todo-un-caso-historico
+  > El 14 de agosto de 1991, durante el gobierno de Jorge Serrano, se reconoce el derecho del pueblo beliceño a su autodeterminación, sin renunciar a las negociaciones para encontrar una solución al diferendo territorial.
+- **1999 año** · año (linea-h10) · https://dialnet.unirioja.es/descarga/articulo/7752396.pdf
+  > En su carta del 18 de octubre de 1999 al Primer Ministro Said Musa de Belice
+- **2008 año** · año (corte-h06) · https://www.prensalibre.com/hemeroteca/belice-todo-un-caso-historico
+  > Acuerdo Especial entre Guatemala y Belice para someter el Reclamo Territorial, Insular y Marítimo a la Corte Internacional de Justicia, firmado el 8 de diciembre de 2008
+- **95.91 % de votos válidos** · Porcentaje de sí sobre votos válidos, consulta de 2018 · https://www.tse.org.gt/images/memoriaselec/me/2018_Memoria_Consulta_Popular.pdf
+  > Resultado Nacional 1,783,600 76,074 43,542 49,870 6,984 1,960,070
+- **55.37 % de votos** · Porcentaje de sí sobre votos emitidos, referéndum de Belice de 2019 · https://emisorasunidas.com/2019/05/09/guatemala-referendum-belice-emisoras-unidas/
+  > los votos a favor de la consulta fueron 53 mil 388, mientras que 43 mil 029 personas votaron en contra de que se acuda a la CIJ para resolver el litigio.
+- **5 días** · Audiencias orales Guatemala/Belice, 22 al 26 de febrero de 2027 · https://www.prensalibre.com/ahora/guatemala/politica/cij-fija-para-febrero-del-2027-audiencias-por-diferendo-territorial-entre-guatemala-y-belice/
+  > fijó del 22 al 26 de febrero del 2027 las audiencias orales por el reclamo territorial, insular y marítimo entre Guatemala y Belice, informó este 17 de septiembre el Ministerio de Relaciones Exteriores
+
+## Hechos que dice la voz
+
+- **Por el Tratado de Versalles de 1783, España permitió a los ingleses cortar palo de tinte entre los ríos Belice y Hondo y conservó la soberanía.** · https://history.state.gov/historicaldocuments/frus1937v05/d143
+  > by the Treaty of Versailles of September 3, 1783,5 known by the name of Aranda-Man-chester, which was exchanged on the 19th of the same month, it was agreed that English subjects would have solely and exclusively the right to cut, load and transport dye woods in the district of that territory comprised between the rivers Belize and Hondo; it being understood in an express and definite manner that Spain would retain full sovereignty over the above-mentioned district and that the concession with that definite purpose excluded the right of founding cities, constructing forts and engaging in agriculture of any kind.
+- **La Convención de Londres de 1786 amplió el distrito inglés hacia el sur, hasta el río Sibún.** · https://history.state.gov/historicaldocuments/frus1937v05/d143
+  > The Del Campo-Carmar-then Convention, signed in London on July 14, 1786,6 extended the area of the territory granted toward the south, prolonging it from the Hondo River to the Sibún River.
+- **El 30 de abril de 1859 Guatemala y Gran Bretaña firmaron en Guatemala la convención sobre los límites de Honduras Británica.** · https://history.state.gov/historicaldocuments/frus1939v05/d246
+  > Convention between Great Britain and Guatemala relative to the boundary of British Honduras, signed at Guatemala, April 30, 1859, British and Foreign State Papers, vol. xlix, p. 7.
+- **El artículo 1 fijó el límite desde la desembocadura del Sarstún, río arriba hasta el raudal Gracias a Dios, en línea recta al raudal Garbutt en el río Belice y de ahí al norte hasta la frontera con México.** · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > on April 30, 1859, she was obliged to sign the “Boundary” Convention with Belize: in accordance with the instructions given hi 1833 to Mr. Chatfield by the English Government, and in accordance with the Dallas-Clarendon Treaty, those “boundaries” were fixed as follows: Beginning at the mouth of the River Sarstoon in the Bay of Honduras, and proceeding up the midchannel thereof to Gracias a Dios Falls; then turning to the right and continuing by a line drawn direct from Gracias a Dios Falls to Garbutt’s Falls on the River Belize, and from Garbutt’s Falls due north until it strikes the Mexican frontier.
+- **El Convenio de 1859 traza el límite: desde la desembocadura del Sarstún en la bahía de Honduras, río arriba por el centro del canal hasta Gracias a Dios; de ahí en línea recta a Garbutt's Falls, en el río Belice.** · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > on April 30, 1859, she was obliged to sign the “Boundary” Convention
+- **Desde Garbutt's Falls la línea del Convenio de 1859 sube «due north» (derecho al norte) hasta tocar la frontera mexicana.** · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > and from Garbutt’s Falls due north until it strikes the Mexican frontier.
+- **El artículo 7 de 1859 dice que ambos se comprometían a poner conjuntamente todo su empeño para establecer la comunicación más fácil, por carretera, por ríos o ambos, entre la costa atlántica cerca de Belice y la capital de Guatemala.** · https://history.state.gov/historicaldocuments/frus1938v05/d188
+  > Article VII. With the object of practically carrying out the views set forth in the preamble of the present Convention, for improving and perpetuating the friendly relations which at present so happily exist between the two High Contracting Parties, they mutually agree conjointly to use their best efforts, by taking adequate means for establishing the easiest communication either by means of a cart-road or employing the rivers, or both united, according to the opinion of the surveying engineers, between the fittest place on the Atlantic Coast, near the settlement of Belize, and the capital of Guatemala;
+- **El 5 de agosto de 1863 se firmó la convención adicional: Gran Bretaña pagaría 50,000 libras, y Guatemala construiría la carretera por su cuenta.** · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > On August 5, 1863, the Republic had to sign the Convention of London, in accordance with which the British engagement was reduced to the payment of £50,000, in instalments of £10,000 based on the construction by the Government of Guatemala, for their account, of the aforesaid highway.
+- **El camino del artículo 7 nunca se construyó.** · https://emisorasunidas.com/2018/04/11/que-carretera-tenia-que-construir-gran-bretana-a-cambio-de-belice/
+  > el camino nunca se construyó, primero porque los términos del artículo no estaban claros
+- **En una nota de 1936 Guatemala sostiene que, al no cumplir Inglaterra el tratado de 1859 (el camino), puede pedir su abrogación y «recuperar» Belice; Belice lo considera un tratado de límites, no de cesión.** · https://history.state.gov/historicaldocuments/frus1937v05/d143
+  > The non-fulfillment of a Treaty by one of the Contracting Parties gives the other the right to ask for its abrogation.
+- **El artículo 7 se redactó 'cerca del asentamiento de Belice' y nunca se cumplió; Guatemala dijo después que era una cesión disfrazada por la que el camino era la compensación.** · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > between the fittest place on the Atlantic Coast near the Settlement of Belize and the capital of Guatemala
+- **En un memorándum de 1939 entregado a EE. UU., Guatemala afirma que el tratado de 1859 está nulo desde entonces por el incumplimiento del artículo 7.** · https://history.state.gov/historicaldocuments/frus1939v05/d265
+  > Great Britain repudiated the compensatory clause of the treaty of territorial cession of April 30, 1859; the latter, because of non-compliance with the principal clause, has been void since that time
+- **Belice se independizó de Gran Bretaña el 21 de septiembre de 1981, sin que Guatemala hubiera aceptado sus fronteras.** · https://agn.gt/guatemala-y-belice-mantienen-relaciones-diplomaticas-desde-1991
+  > Este país se independizó de Gran Bretaña el 21 de septiembre de 1981.
+- **El 14 de agosto de 1991, con Jorge Serrano en la presidencia, Guatemala reconoció la autodeterminación del pueblo beliceño sin renunciar a negociar el diferendo territorial; ese año se establecieron relaciones.** · https://www.prensalibre.com/hemeroteca/belice-todo-un-caso-historico
+  > El 14 de agosto de 1991, durante el gobierno de Jorge Serrano, se reconoce el derecho del pueblo beliceño a su autodeterminación, sin renunciar a las negociaciones para encontrar una solución al diferendo territorial.
+- **Carta del canciller de Guatemala (18 oct. 1999): del Hondo al Sibún era un usufructo español; del Sibún al Sarstún, territorio que Guatemala reclama como soberanía; además reclama las islas adyacentes.** · https://dialnet.unirioja.es/descarga/articulo/7752396.pdf
+  > el canciller guatemalteco Eduardo Stein propuso por primera vez, de manera formal, que el territorio ocupado por Belice se divida en dos áreas
+- **El territorio entre los ríos Sibún y Sarstún es lo que Guatemala pide que «revierta» a ella; los gobiernos guatemaltecos siguientes siguen esa carta de 1999.** · https://dialnet.unirioja.es/descarga/articulo/7752396.pdf
+  > el área del río Sibun al río Sarstún
+- **El 8 de diciembre de 2008 Guatemala y Belice firmaron el Acuerdo Especial para someter el reclamo territorial, insular y marítimo a la Corte Internacional de Justicia.** · https://www.prensalibre.com/hemeroteca/belice-todo-un-caso-historico
+  > Acuerdo Especial entre Guatemala y Belice para someter el Reclamo Territorial, Insular y Marítimo a la Corte Internacional de Justicia, firmado el 8 de diciembre de 2008
+- **El 15 de abril de 2018 los guatemaltecos votaron en consulta popular si el reclamo con Belice debía ir a la Corte Internacional de Justicia; ganó el sí con baja participación.** · https://www.tse.org.gt/images/memoriaselec/me/2018_Memoria_Consulta_Popular.pdf
+  > Consulta Popular 2018 209 210 Resultados electorales Nacional, departamentales y municipales Total Válidos SÏ Válidos NO Nulos En Blanco Inválidos Emiidos Resultado Nacional 1,783,600 76,074 43,542 49,870 6,984 1,960,070
+- **El 8 de mayo de 2019 los beliceños votaron en referéndum y aceptaron llevar el reclamo de Guatemala a la Corte Internacional de Justicia: 53 388 votos a favor y 43 029 en contra.** · https://emisorasunidas.com/2019/05/09/guatemala-referendum-belice-emisoras-unidas/
+  > la consulta popular llevada a cabo en Belice, el 8 de mayo de 2019, mediante el cual el pueblo beliceño ha decidido someter el diferendo territorial, insular y marítimo a la decisión de la Corte Internacional de Justicia
+- **El 17 de septiembre de 2026 el Minex informó que la Corte fijó las audiencias orales del caso Guatemala-Belice del 22 al 26 de febrero de 2027, y las del caso de los cayos del 1 al 5 de marzo de 2027.** · https://www.prensalibre.com/ahora/guatemala/politica/cij-fija-para-febrero-del-2027-audiencias-por-diferendo-territorial-entre-guatemala-y-belice/
+  > fijó del 22 al 26 de febrero del 2027 las audiencias orales por el reclamo territorial, insular y marítimo entre Guatemala y Belice, informó este 17 de septiembre el Ministerio de Relaciones Exteriores
+- **Hasta noviembre de 2026 la Corte Internacional de Justicia no ha dictado sentencia en el caso de Guatemala y Belice: primero deben celebrarse las audiencias orales de febrero de 2027 y después los jueces deliberan.** · https://lahora.gt/nacionales/ralvarado/2026/09/17/la-corte-internacional-de-justicia-fija-fechas-para-audiencias-orales-por-diferendo-territorial-entre-guatemala-y-belice-now/
+  > Posteriormente, la Corte procederá a deliberar y emitir su decisión.
+
+Geodatos: Relieve: Mapzen · Frontera: Natural Earth · Ríos y lugares: © OpenStreetMap

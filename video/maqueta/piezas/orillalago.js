@@ -194,7 +194,41 @@
         const TU0 = 5, TU1 = 5 + 34 * Math.max(0.25, TUL);
         const enAgua = (u) => u > uA0;
         const manchas = [];
-        if (TUL > 0.01) {
+        // un matojo de tul o de enea en (u, v): 7–11 juncos cruzados (con seco, en seco)
+        const matojo = (i, u, v) => {
+            const seco = !enAgua(u), enea = ruido(u, v, 9, 34) > 0.62, h0 = seco ? HA + 0.04 : HA;
+          const alto = (enea ? 1.7 : 2.2) + 1.0 * hz(i, 35);
+          const nb = 7 + Math.floor(5 * hz(i, 36));
+          for (let b = 0; b < nb; b++) {
+            const a = TAU * hz(i * 9 + b, 37), d = 0.25 * hz(i * 9 + b, 38), uu = u + d * Math.cos(a), vv = v + d * Math.sin(a);
+            const inc = 0.35 * hz(i * 9 + b, 39), ia = TAU * hz(i * 9 + b, 40), hh = alto * (0.7 + 0.35 * hz(i * 9 + b, 41));
+            const w = enea ? 0.11 : 0.08, tu = uu + inc * Math.cos(ia), tv = vv + inc * Math.sin(ia);
+            const cb = (seco ? cTulSeco : cTul).clone().multiplyScalar(0.8 + 0.25 * hz(i * 9 + b, 42)), ct = seco ? cTulSeco.clone().multiplyScalar(1.1) : cTulP;
+            const P = [E(uu - w * Math.sin(ia), vv + w * Math.cos(ia), h0), E(uu + w * Math.sin(ia), vv - w * Math.cos(ia), h0), E(tu, tv, h0 + hh), E(tu, tv, h0 + hh)];
+            const q = tul.pos.length / 3, l = 0.92;
+            for (let k = 0; k < 4; k++) { const c = k < 2 ? cb : ct; tul.pos.push(P[k][0], P[k][1], P[k][2]); tul.col.push(c.r * l, c.g * l, c.b * l); }
+            tul.idx.push(q, q + 1, q + 2);
+            // y su cara cruzada (que se lea de cualquier lado)
+            const P2 = [E(uu - w * Math.cos(ia), vv - w * Math.sin(ia), h0), E(uu + w * Math.cos(ia), vv + w * Math.sin(ia), h0), E(tu, tv, h0 + hh)];
+            const q2 = tul.pos.length / 3;
+            for (let k = 0; k < 3; k++) { const c = k < 2 ? cb.clone().multiplyScalar(0.85) : ct; tul.pos.push(P2[k][0], P2[k][1], P2[k][2]); tul.col.push(c.r * l, c.g * l, c.b * l); }
+            tul.idx.push(q2, q2 + 1, q2 + 2);
+            if (enea && b < 2) twu(tul, uu + (tu - uu) * 0.78, vv + (tv - vv) * 0.78, h0 + hh * 0.78, uu + (tu - uu) * 0.92, vv + (tv - vv) * 0.92, h0 + hh * 0.92, 0.05, 6, cEspiga, cEspiga);
+          }
+        };
+        if (TUL > 0.01 && Array.isArray(p.manchas_tul) && p.manchas_tul.length) {
+          // m341: las manchas que publican las reglas (lugares «<id>.tul-N» y «<id>.tular»), cada una LLENA de matojos (más
+          // largas a lo largo de la orilla, de borde irregular): con tul bajo hay menos manchas, no manchas vacías
+          p.manchas_tul.forEach(([mu, mv, R], j) => {
+            const nC = Math.round(1.5 * R * R);
+            for (let c = 0; c < nC; c++) {
+              const i = 50000 + j * 4099 + c, a = TAU * hz(i, 50), f = Math.sqrt(hz(i, 51));
+              if (f > 0.72 && hz(i, 52) < (f - 0.72) * 3.2) continue;
+              matojo(i, mu + R * f * Math.cos(a) * 0.75, mv + R * f * Math.sin(a) * 1.3);
+            }
+            manchas.push([mu, mv]);
+          });
+        } else if (TUL > 0.01) {
           const NC = Math.round(2200 * TUL);
           for (let i = 0; i < NC; i++) {
             const lado = hz(i, 30) < 0.62 ? 1 : -1;
@@ -202,27 +236,11 @@
             const u = TU0 + (TU1 - TU0) * Math.pow(hz(i, 32), 0.8);
             const n = ruido(u, v, 14, 33);
             if (n < 0.3 + 0.25 * (1 - TUL)) continue;
-            const seco = !enAgua(u), enea = ruido(u, v, 9, 34) > 0.62, h0 = seco ? HA + 0.04 : HA;
-            const alto = (enea ? 1.7 : 2.2) + 1.0 * hz(i, 35);
-            const nb = 7 + Math.floor(5 * hz(i, 36));
-            for (let b = 0; b < nb; b++) {
-              const a = TAU * hz(i * 9 + b, 37), d = 0.25 * hz(i * 9 + b, 38), uu = u + d * Math.cos(a), vv = v + d * Math.sin(a);
-              const inc = 0.35 * hz(i * 9 + b, 39), ia = TAU * hz(i * 9 + b, 40), hh = alto * (0.7 + 0.35 * hz(i * 9 + b, 41));
-              const w = enea ? 0.11 : 0.08, tu = uu + inc * Math.cos(ia), tv = vv + inc * Math.sin(ia);
-              const cb = (seco ? cTulSeco : cTul).clone().multiplyScalar(0.8 + 0.25 * hz(i * 9 + b, 42)), ct = seco ? cTulSeco.clone().multiplyScalar(1.1) : cTulP;
-              const P = [E(uu - w * Math.sin(ia), vv + w * Math.cos(ia), h0), E(uu + w * Math.sin(ia), vv - w * Math.cos(ia), h0), E(tu, tv, h0 + hh), E(tu, tv, h0 + hh)];
-              const q = tul.pos.length / 3, l = 0.92;
-              for (let k = 0; k < 4; k++) { const c = k < 2 ? cb : ct; tul.pos.push(P[k][0], P[k][1], P[k][2]); tul.col.push(c.r * l, c.g * l, c.b * l); }
-              tul.idx.push(q, q + 1, q + 2);
-              // y su cara cruzada (que se lea de cualquier lado)
-              const P2 = [E(uu - w * Math.cos(ia), vv - w * Math.sin(ia), h0), E(uu + w * Math.cos(ia), vv + w * Math.sin(ia), h0), E(tu, tv, h0 + hh)];
-              const q2 = tul.pos.length / 3;
-              for (let k = 0; k < 3; k++) { const c = k < 2 ? cb.clone().multiplyScalar(0.85) : ct; tul.pos.push(P2[k][0], P2[k][1], P2[k][2]); tul.col.push(c.r * l, c.g * l, c.b * l); }
-              tul.idx.push(q2, q2 + 1, q2 + 2);
-              if (enea && b < 2) twu(tul, uu + (tu - uu) * 0.78, vv + (tv - vv) * 0.78, h0 + hh * 0.78, uu + (tu - uu) * 0.92, vv + (tv - vv) * 0.92, h0 + hh * 0.92, 0.05, 6, cEspiga, cEspiga);
-            }
+            matojo(i, u, v);
             if (manchas.length < 40 && hz(i, 43) < 0.08) manchas.push([u, v]);
           }
+        }
+        if (TUL > 0.01) {
           // manojos de tul cortado secándose en la playa (de pie, en cono)
           const NM = Math.round(3 + 6 * TUL);
           for (let i = 0; i < NM; i++) {
@@ -566,7 +584,7 @@
         const NP = clamp(p.personas | 0, 0, 10);
         const camisas = [tonos.mal.clone(), tonos.medio.clone(), tonos.bien.clone(), lin(COL.costa).multiplyScalar(0.85), tonos.muro.clone().multiplyScalar(0.9)];
         const PUESTOS = [["vende", MU1 - 4, 0.6, "de_pie"], ["camina", 0, 0, "caminar"], ["carga", 0, 0, "caminar"], ["playa", -3, -22, "de_pie"],
-          ["corredor", hotel1 ? hotel1[0] - 2.6 : -30, hotel1 ? hotel1[1] - 3 : 66, "de_pie"], ["tul", TU0 + 2, 64, "de_pie"], ["carga", 0, 0, "caminar"],
+          ["corredor", hotel1 ? hotel1[0] - 2.6 : -30, hotel1 ? hotel1[1] - 3 : 66, "de_pie"], (p.manchas_tul && p.manchas_tul.length ? ["tul", Math.max(TU0, p.manchas_tul[0][0] - 0.6 * p.manchas_tul[0][2]), p.manchas_tul[0][1], "de_pie"] : ["tul", TU0 + 2, 64, "de_pie"]), ["carga", 0, 0, "caminar"],
           ["vende", -2, 6, "de_pie"], ["camina", 0, 0, "caminar"], ["playa", -4, 16, "de_pie"]].slice(0, NP);
         // `cargadores` y `vendedoras` (si vienen) mandan sobre los de `personas`: los cargadores van en grupo por el camino,
         // espaciados, cerca del acceso al muelle; las vendedoras, en la playa con su mercancía en el suelo o caminando con ella

@@ -7,6 +7,15 @@ contador y un pop por tanda, la línea de mayoría, el sello del resultado, los 
 asiento y, solo con el motor propio, el **portal** (el círculo del gancho que se abre hacia el hemiciclo; la mesa abre
 con la foto del pleno y la barra de votos). Comando: `.claude/commands/congreso.md`.
 
+> **HyperFrames con la mesa nueva (usuario, 2026-11-18: «afectemos congreso también para que sea con hyperframes y que
+> use todo esto»).** La escena `hemiciclo` ya no es un tablero del motor propio: es una mesa de piezas. La primera escena
+> de cada votación (la urgencia y la decisiva: ≤ 2, el tope de miniaturas) lleva el **minihemiciclo**, la miniatura 3D low
+> poly del pleno (`video/mesa/modulos/minihemiciclo.js`): las 160 curules se encienden con la voz, la línea del umbral, el
+> contador y el sello del resultado; `video_hf.py borrador` lo arma con los números de `votacion.json` y sus `_dice` en
+> las palabras de la voz, y **CG11** (`plano --check`) exige que esos números sean los oficiales. Los `focos` entran como
+> fichas con su retrato y el sello de su voto («A FAVOR» / «EN CONTRA»). El resto es la mesa con oficio (Portada A, sonidos
+> por pieza, `barra`, piezas para explicar y el constructor si hace falta algo nuevo).
+>
 > **Mesa de archivo (2026-11-14).** Este flujo se dibuja con la mesa de archivo (`video.json → "realizacion": "mesa"`; `referencias/flujo-mesa.md`): el guion, la voz y sus gates no cambian, y tras `tiempos` el paso **Plano** (Workflow `plano`, `video-realizador`) decide qué pieza entra con cada oración. En la mesa, el `hemiciclo` es un tablero grabado limpio (asientos, umbral, sello, foco con el retrato); el gancho deja el portal (es del motor propio) y abre con la foto del pleno y la `barra` de votos (a favor, los que hacían falta, en contra).
 
 ## Datos
@@ -79,13 +88,21 @@ escena 2 o 3 (CG10).
 | CG8 | `guion --check` | ≥ 2 escenas con «pero / por eso / así que / entonces»; el gancho dice «Congreso», «diputados» o «pleno» |
 | CG9 | `guion --check` | 4–8 escenas; cierre de una pantalla (`resumen: []`, `texto` = `final`) |
 | CG10 | `guion --check` | una escena hemiciclo con «llenar» en la escena 2 o 3; su voz dice los votos a favor y el umbral; `fases` y `votacion` válidas |
+| CG11 | `plano --check` | en la mesa, cada escena `hemiciclo` con `llenar` lleva el minihemiciclo, y sus números (a favor, en contra, ausentes, umbral) son los de `votacion.json` |
 | M19 | `make validate` | `memoria/congreso.json`: campos, estado, < 60 s, los dos lados, la entrega (guion, caption, fuentes.md, votos.csv) |
 
-Además V1–V5, V9 (sin promesa: en < 60 s no hay nada que esperar), F1–F8 y R2–R14 de `/video`; V6–V16 y V13 en tiempos y grabar.
+Además V1–V5, V9 (sin promesa: en < 60 s no hay nada que esperar), F1–F8, V19 (palabra clave obligatoria desde el
+2026-11-18, m218) y R2–R14 de `/video`; V6–V16 y V13 en tiempos y grabar.
+
+**Los 5 ganchos de una vez** (m067): la sesión los escribe en `TRABAJO/ganchos.json` (`candidatos[]` con `id`, `familia`,
+`visual`, `visual_datos`, `mini`, `pantalla`, `linea`, `texto`, `por_que`; sin promesa) y `congreso.py ganchos TRABAJO
+--check` los revisa todos en una pasada: R1–R14 de `/video` más CG8 y CG10 por candidato. Solo los que pasan van a las
+opciones del usuario.
 
 ## Entrega
 
-`congreso/<fecha>-<slug>/`: `video.mp4` (9:16, fuera de git), `video_4x5.mp4`, `caption.md`, `guion.json` (con la
+`congreso/<fecha>-<slug>/` (el slug: el de `--slug` en `preparar` o, sin él, el de `ley.json → nombre_corto`, nunca el
+genérico `iniciativa-N`: m065): `video.mp4` (9:16, fuera de git), `video_4x5.mp4`, `caption.md`, `guion.json` (con la
 iniciativa, la votación y los nombrados), `fuentes.md` (el listado nominal, la Ley Orgánica, la nota y las fotos) y
 `votos.csv` (el listado nominal de la decisiva y la urgencia). Registro: `memoria.py --congreso`. La maqueta:
 `make congreso-fixture` (la Ley de Ciberseguridad, iniciativa 6347, con su votación, notas y retratos congelados en

@@ -1,0 +1,364 @@
+{
+ "id": "2026-11-18-el-caso-odebrecht-en-guatemala-parte-6",
+ "tipo": "historia",
+ "slug": "el-caso-odebrecht-en-guatemala-parte-6",
+ "tema": "el caso Odebrecht en Guatemala",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Qué pasó con los fiscales que destaparon el caso Odebrecht?",
+ "arco": "caso: confesión, mecanismo, caída y giro (la justicia se voltea contra quien investigó)",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2023",
+   "titulo": "La fiscal, buscada",
+   "escena": 8
+  },
+  {
+   "numero": 3,
+   "anio": "2025",
+   "titulo": "La FECI pide capturas",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Un juez autorizó la captura de Aldana. Era la fiscal del caso Odebrecht en Guatemala. Ella y los demás fiscales del caso se jugaban la cárcel. Esa captura se autorizó en 2023, pero todo empezó en noviembre de 2021: el MP pidió capturar a Juan Francisco Sandoval, exjefe de la FECI, la fiscalía contra la impunidad. La orden alegaba supuestas irregularidades en sus convenios con los ejecutivos de la constructora Odebrecht que entregaron pruebas. Cuatro meses más tarde, en marzo de 2022, Erika Aifán, jueza de mayor riesgo del caso, renunció por presiones y amenazas. Tres meses después, por una apelación del exministro Sinibaldi, una sala anuló esos convenios: afirmó que Sandoval no podía firmarlos fuera del país ni sin la Procuraduría. Al día siguiente, Sandoval advirtió: El caso quedará en impunidad porque la prueba financiera la aportó la constructora."
+  },
+  {
+   "acto": 2,
+   "texto": "La orden llegó en 2023, pero Aldana ya vivía asilada en Estados Unidos. Dos viejos conocidos del caso iban a cambiar de lado. Al año siguiente, en octubre de 2024, un juzgado aceptó a Sinibaldi y al excandidato Baldizón, señalados por los sobornos, como parte acusadora contra Aldana y Sandoval, que los investigaron."
+  },
+  {
+   "acto": 3,
+   "texto": "En junio de 2025, la FECI, ya con otro jefe, pidió capturar a 26 personas por esos convenios. Entonces la Sala Tercera de Apelaciones, a pedido de la FECI, declaró en rebeldía a Aldana y a Sandoval, por no presentarse, y ordenó capturar a Iván Velásquez, excomisionado de la comisión Cicig, y a Luz Adriana Camargo, hoy jefa de la fiscalía de Colombia. Pero en abril de 2026, la Corte Suprema dejó sin efecto más de 30 órdenes: la sala se había extralimitado. Entre ellas, las de Aldana y Sandoval; ninguno tiene sentencia. Pero ya estaban lejos: la jueza Aifán había salido del país y, según La Hora, a finales de 2025 Sandoval vivía en el exilio. Cayeron los convenios que daban la prueba y los fiscales quedaron lejos. ¿Quién terminó pagando por los sobornos de Odebrecht?"
+  }
+ ],
+ "hilos": [
+  {
+   "id": "h1",
+   "escena": 6
+  },
+  {
+   "id": "h2",
+   "escena": 13
+  },
+  {
+   "id": "h3",
+   "escena": 12
+  },
+  {
+   "id": "h4",
+   "pasa_a": 7
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ]
+ ],
+ "paleta": "terracota",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 2162,
+ "duracion_s": 144.6,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "contraste",
+  "visual": "foto",
+  "pantalla": "Captura para Aldana",
+  "linea": "La fiscal del caso Odebrecht",
+  "id": "g3",
+  "elegido_por": "usuario",
+  "recomendado": "g3"
+ },
+ "promesa": {
+  "texto": "Ella y los demás fiscales del caso se jugaban la cárcel.",
+  "forma": "apuesta",
+  "en": 2,
+  "pago": 12,
+  "revela": 4,
+  "pregunta": "¿Terminaron presos los fiscales de Odebrecht?"
+ },
+ "bisagra": {
+  "texto": "Dos viejos conocidos del caso iban a cambiar de lado.",
+  "forma": "presagio",
+  "en": 9,
+  "pago": 9
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Un juez autorizó la captura de Aldana. Era la fiscal del caso Odebrecht en Guatemala.",
+   "voz": "Un juez autorizó la captura de Aldana. Era la fiscal del caso Odebrecht en Guatemala.",
+   "dur": 6.314,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: La Hora",
+     "origen": "medio",
+     "licencia": "© La Hora (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Ella y los demás fiscales del caso se jugaban la cárcel.",
+   "voz": "Ella y los demás fiscales del caso se jugaban la cárcel.",
+   "dur": 3.719,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "explica",
+   "pantalla": "Esa captura se autorizó en 2023, pero todo empezó en noviembre de 2021: el MP pidió capturar a Juan Francisco Sandoval, exjefe de la FECI, la fiscalía contra la impunidad.",
+   "voz": "Esa captura se autorizó en dos mil veintitrés, pero todo empezó en noviembre de dos mil veintiuno: el eme pe pidió capturar a Juan Francisco Sandoval, exjefe de la Feci, la fiscalía contra la impunidad.",
+   "dur": 14.468,
+   "hechos": [
+    "odb-h19",
+    "pol-h20"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 4,
+   "tipo": "explica",
+   "pantalla": "La orden alegaba supuestas irregularidades en sus convenios con los ejecutivos de la constructora Odebrecht que entregaron pruebas.",
+   "voz": "La orden alegaba supuestas irregularidades en sus convenios con los ejecutivos de la constructora Odebrecht que entregaron pruebas.",
+   "dur": 8.065,
+   "hechos": [
+    "odb-h19",
+    "fis-h09"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Cuatro meses más tarde, en marzo de 2022, Erika Aifán, jueza de mayor riesgo del caso, renunció por presiones y amenazas.",
+   "voz": "Cuatro meses más tarde, en marzo de dos mil veintidós, Erika Aifán, jueza de mayor riesgo del caso, renunció por presiones y amenazas.",
+   "dur": 8.903,
+   "hechos": [
+    "fis-h07"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "foto",
+   "pantalla": "Tres meses después, por una apelación del exministro Sinibaldi, una sala anuló esos convenios: afirmó que Sandoval no podía firmarlos fuera del país ni sin la Procuraduría.",
+   "voz": "Tres meses después, por una apelación del exministro Sinibaldi, una sala anuló esos convenios: afirmó que Sandoval no podía firmarlos fuera del país ni sin la Procuraduría.",
+   "dur": 11.442,
+   "hechos": [
+    "fis-h09",
+    "fis-h10",
+    "odb-h15"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Alejandro Jorge Sinibaldi Aparicio · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "cita",
+   "pantalla": "Al día siguiente, Sandoval advirtió: El caso quedará en impunidad porque la prueba financiera la aportó la constructora.",
+   "voz": "Al día siguiente, Sandoval advirtió: El caso quedará en impunidad porque la prueba financiera la aportó la constructora.",
+   "dur": 8.013,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "golpe",
+   "pantalla": "La orden llegó en 2023, pero Aldana ya vivía asilada en Estados Unidos.",
+   "voz": "La orden llegó en dos mil veintitrés, pero Aldana ya vivía asilada en Estados Unidos.",
+   "dur": 6.317,
+   "hechos": [
+    "pol-h28",
+    "pol-h29"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "foto",
+   "pantalla": "Dos viejos conocidos del caso iban a cambiar de lado. Al año siguiente, en octubre de 2024, un juzgado aceptó a Sinibaldi y al excandidato Baldizón, señalados por los sobornos, como parte acusadora contra Aldana y Sandoval, que los investigaron.",
+   "voz": "Dos viejos conocidos del caso iban a cambiar de lado. Al año siguiente, en octubre de dos mil veinticuatro, un juzgado aceptó a Sinibaldi y al excandidato Baldizón, señalados por los sobornos, como parte acusadora contra Aldana y Sandoval, que los investigaron.",
+   "dur": 16.751,
+   "hechos": [
+    "car-h17",
+    "fis-h13",
+    "odb-h18"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Alejandro Jorge Sinibaldi Aparicio · CC BY-SA 4.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "golpe",
+   "pantalla": "En junio de 2025, la FECI, ya con otro jefe, pidió capturar a 26 personas por esos convenios.",
+   "voz": "En junio de dos mil veinticinco, la Feci, ya con otro jefe, pidió capturar a veintiséis personas por esos convenios.",
+   "dur": 7.428,
+   "hechos": [
+    "car-h26"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "Entonces la Sala Tercera de Apelaciones, a pedido de la FECI, declaró en rebeldía a Aldana y a Sandoval, por no presentarse, y ordenó capturar a Iván Velásquez, excomisionado de la comisión Cicig, y a Luz Adriana Camargo, hoy jefa de la fiscalía de Colombia.",
+   "voz": "Entonces la Sala Tercera de Apelaciones, a pedido de la Feci, declaró en rebeldía a Aldana y a Sandoval, por no presentarse, y ordenó capturar a Iván Velásquez, excomisionado de la comisión Cicig, y a Luz Adriana Camargo, hoy jefa de la fiscalía de Colombia.",
+   "dur": 17.116,
+   "hechos": [
+    "jus-h05",
+    "fis-h14"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: US Embassy Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "golpe",
+   "pantalla": "Pero en abril de 2026, la Corte Suprema dejó sin efecto más de 30 órdenes: la sala se había extralimitado.",
+   "voz": "Pero en abril de dos mil veintiséis, la Corte Suprema dejó sin efecto más de treinta órdenes: la sala se había extralimitado.",
+   "dur": 8.332,
+   "hechos": [
+    "fis-h18",
+    "jus-h27"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "foto",
+   "pantalla": "Entre ellas, las de Aldana y Sandoval; ninguno tiene sentencia. Pero ya estaban lejos: la jueza Aifán había salido del país y, según La Hora, a finales de 2025 Sandoval vivía en el exilio.",
+   "voz": "Entre ellas, las de Aldana y Sandoval; ninguno tiene sentencia. Pero ya estaban lejos: la jueza Aifán había salido del país y, según La Hora, a finales de dos mil veinticinco Sandoval vivía en el exilio.",
+   "dur": 15.715,
+   "hechos": [
+    "odb-h25",
+    "car-h22"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Emisoras Unidas",
+     "origen": "medio",
+     "licencia": "© Emisoras Unidas (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "cierre",
+   "pantalla": "Cayeron los convenios que daban la prueba y los fiscales quedaron lejos. ¿Quién terminó pagando por los sobornos de Odebrecht? Sígueme: en la séptima parte te cuento qué quedó del caso Odebrecht en Guatemala.",
+   "voz": "Cayeron los convenios que daban la prueba y los fiscales quedaron lejos. ¿Quién terminó pagando por los sobornos de Odebrecht? Sígueme: en la séptima parte te cuento qué quedó del caso Odebrecht en Guatemala.",
+   "dur": 15.344,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Hasta 2026",
+  "resumen": [
+   "2022: caen los tres convenios",
+   "2024: Sinibaldi y Baldizón acusan",
+   "2026: caen las órdenes de captura"
+  ],
+  "texto": "Cayeron los convenios que daban la prueba y los fiscales quedaron lejos. ¿Quién terminó pagando por los sobornos de Odebrecht?",
+  "tipo": "pregunta",
+  "forma": "puente",
+  "final": "¿Quién terminó pagando por los sobornos de Odebrecht?",
+  "invitacion": "Sígueme: en la séptima parte te cuento qué quedó del caso Odebrecht en Guatemala."
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 6 de 7: Los fiscales en el banquillo · Aldana y el caso Odebrecht en Guatemala\nOdebrecht en Guatemala: el fiscal que firmó los convenios recibió orden de captura, una sala anuló los acuerdos y los señalados por los sobornos pasaron a querellantes.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "instagram": "Serie · Parte 6 de 7: Los fiscales en el banquillo · Aldana y el caso Odebrecht en Guatemala\nOdebrecht y los fiscales del caso: de la orden contra Juan Francisco Sandoval en 2021 a las órdenes que la Corte Suprema dejó sin efecto en 2026.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Odebrecht #historia #CasoOdebrecht",
+  "facebook": "Serie · Parte 6 de 7: Los fiscales en el banquillo · Aldana y el caso Odebrecht en Guatemala\nOdebrecht en Guatemala: qué pasó con los fiscales y la jueza que llevaron el caso entre 2021 y 2026.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\nFuentes en el primer comentario.",
+  "shorts": "Aldana y Odebrecht: los fiscales en el banquillo (6/7) #Shorts\nSerie · Parte 6 de 7: el caso Odebrecht en Guatemala. #Guatemala"
+ }
+}

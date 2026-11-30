@@ -1,0 +1,2405 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "jade",
+  "fps": 30,
+  "duracion_s": 107.5667,
+  "protagonista": "camino-prometido",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "GUATEMALA · BELICE · 1859",
+        "texto": "La línea quedó. El camino prometido se apagó",
+        "hasta": 4.6
+      },
+      {
+        "t": 4.6,
+        "kicker": "LA COSTA · SIGLO XVIII",
+        "texto": "Permiso para cortar, no la tierra",
+        "hasta": 8.5
+      },
+      {
+        "t": 18.5333,
+        "kicker": "GUATEMALA · BELICE",
+        "texto": "La línea de 1859",
+        "hasta": 21.3333
+      },
+      {
+        "t": 47.2,
+        "kicker": "ESQUEMA",
+        "texto": "El camino que nunca se hizo",
+        "hasta": 50.0
+      },
+      {
+        "t": 59.0667,
+        "kicker": "1981 · 1991",
+        "texto": "Belice independiente",
+        "hasta": 61.4667
+      },
+      {
+        "t": 73.9,
+        "kicker": "CONSULTA",
+        "texto": "¿Ir a la Corte? Sí o no",
+        "hasta": 77.5
+      },
+      {
+        "t": 91.9,
+        "kicker": "ESQUEMA · CORTE INTERNACIONAL DE JUSTICIA",
+        "texto": "Todavía sin sentencia",
+        "hasta": 99.8667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "1783",
+        "rotulo": "Versalles: permiso de corte",
+        "t": 10.8,
+        "hasta": 12.9
+      },
+      {
+        "valor": "1786",
+        "rotulo": "Londres: hasta el río Sibún",
+        "t": 13.5333,
+        "hasta": 18.5333
+      },
+      {
+        "valor": "1859",
+        "rotulo": "Tratado Wyke-Aycinena",
+        "t": 18.6,
+        "hasta": 21.6
+      },
+      {
+        "valor": "Artículo 7",
+        "rotulo": "un camino a la costa",
+        "t": 31.2333,
+        "hasta": 35.8333
+      },
+      {
+        "valor": "1863",
+        "rotulo": "Convención adicional",
+        "t": 37.0667,
+        "hasta": 40.4667
+      },
+      {
+        "valor": "£50,000",
+        "rotulo": "para que Guatemala hiciera el camino",
+        "t": 40.4667,
+        "hasta": 47.2
+      },
+      {
+        "valor": "1981",
+        "rotulo": "Belice, independiente",
+        "t": 60.4333,
+        "hasta": 63.6333
+      },
+      {
+        "valor": "1991",
+        "rotulo": "Guatemala la reconoce",
+        "t": 64.0,
+        "hasta": 67.6667
+      },
+      {
+        "valor": "1999",
+        "rotulo": "carta del canciller de Guatemala",
+        "fuente": "Assad Shoman (UCR)",
+        "t": 68.3,
+        "hasta": 73.9
+      },
+      {
+        "valor": "2008",
+        "rotulo": "Acuerdo Especial: a la Corte",
+        "t": 73.9,
+        "hasta": 77.5
+      },
+      {
+        "valor": "95.91 %",
+        "rotulo": "votó sí en Guatemala, 2018",
+        "t": 82.4333,
+        "hasta": 85.7667
+      },
+      {
+        "valor": "55.37 %",
+        "rotulo": "votó sí en Belice, 2019",
+        "fuente": "Emisoras Unidas",
+        "t": 88.3,
+        "hasta": 91.9
+      },
+      {
+        "valor": "22–26 feb.",
+        "rotulo": "audiencias orales, 2027",
+        "t": 95.2333,
+        "hasta": 99.8667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Guatemala",
+        "start": 0.0,
+        "end": 0.57
+      },
+      {
+        "text": "firmó",
+        "start": 0.612,
+        "end": 0.907
+      },
+      {
+        "text": "esta",
+        "start": 0.939,
+        "end": 1.097
+      },
+      {
+        "text": "frontera",
+        "start": 1.14,
+        "end": 1.615
+      },
+      {
+        "text": "y",
+        "start": 1.689,
+        "end": 1.71
+      },
+      {
+        "text": "un",
+        "start": 1.784,
+        "end": 1.847
+      },
+      {
+        "text": "camino;",
+        "start": 1.9,
+        "end": 2.395
+      },
+      {
+        "text": "solo",
+        "start": 2.555,
+        "end": 2.882
+      },
+      {
+        "text": "quedó",
+        "start": 2.924,
+        "end": 3.166
+      },
+      {
+        "text": "la",
+        "start": 3.23,
+        "end": 3.304
+      },
+      {
+        "text": "línea.",
+        "start": 3.345,
+        "end": 4.137
+      },
+      {
+        "text": "España",
+        "start": 4.6,
+        "end": 5.085
+      },
+      {
+        "text": "dejó",
+        "start": 5.127,
+        "end": 5.349
+      },
+      {
+        "text": "a",
+        "start": 5.381,
+        "end": 5.402
+      },
+      {
+        "text": "los",
+        "start": 5.424,
+        "end": 5.539
+      },
+      {
+        "text": "ingleses",
+        "start": 5.614,
+        "end": 6.035
+      },
+      {
+        "text": "cortar",
+        "start": 6.077,
+        "end": 6.426
+      },
+      {
+        "text": "palo",
+        "start": 6.532,
+        "end": 6.795
+      },
+      {
+        "text": "de",
+        "start": 6.848,
+        "end": 6.922
+      },
+      {
+        "text": "tinte",
+        "start": 6.975,
+        "end": 7.355
+      },
+      {
+        "text": "en",
+        "start": 7.397,
+        "end": 7.46
+      },
+      {
+        "text": "la",
+        "start": 7.513,
+        "end": 7.587
+      },
+      {
+        "text": "costa,",
+        "start": 7.65,
+        "end": 8.21
+      },
+      {
+        "text": "pero",
+        "start": 8.4,
+        "end": 8.6
+      },
+      {
+        "text": "nunca",
+        "start": 8.685,
+        "end": 9.054
+      },
+      {
+        "text": "les",
+        "start": 9.096,
+        "end": 9.213
+      },
+      {
+        "text": "cedió",
+        "start": 9.234,
+        "end": 9.518
+      },
+      {
+        "text": "la",
+        "start": 9.571,
+        "end": 9.635
+      },
+      {
+        "text": "tierra.",
+        "start": 9.687,
+        "end": 10.246
+      },
+      {
+        "text": "Fue",
+        "start": 10.668,
+        "end": 10.868
+      },
+      {
+        "text": "en",
+        "start": 10.899,
+        "end": 10.984
+      },
+      {
+        "text": "1783;",
+        "start": 11.037,
+        "end": 13.202
+      },
+      {
+        "text": "en",
+        "start": 13.603,
+        "end": 13.719
+      },
+      {
+        "text": "1786,",
+        "start": 13.783,
+        "end": 15.65
+      },
+      {
+        "text": "el",
+        "start": 15.788,
+        "end": 15.925
+      },
+      {
+        "text": "permiso",
+        "start": 15.978,
+        "end": 16.295
+      },
+      {
+        "text": "bajó",
+        "start": 16.337,
+        "end": 16.611
+      },
+      {
+        "text": "hasta",
+        "start": 16.653,
+        "end": 16.865
+      },
+      {
+        "text": "el",
+        "start": 16.896,
+        "end": 16.949
+      },
+      {
+        "text": "río",
+        "start": 17.055,
+        "end": 17.276
+      },
+      {
+        "text": "Sibún.",
+        "start": 17.329,
+        "end": 18.079
+      },
+      {
+        "text": "En",
+        "start": 18.533,
+        "end": 18.787
+      },
+      {
+        "text": "1859,",
+        "start": 18.84,
+        "end": 20.633
+      },
+      {
+        "text": "Guatemala",
+        "start": 20.686,
+        "end": 21.13
+      },
+      {
+        "text": "y",
+        "start": 21.161,
+        "end": 21.182
+      },
+      {
+        "text": "Gran",
+        "start": 21.214,
+        "end": 21.372
+      },
+      {
+        "text": "Bretaña",
+        "start": 21.404,
+        "end": 21.837
+      },
+      {
+        "text": "firmaron",
+        "start": 21.89,
+        "end": 22.343
+      },
+      {
+        "text": "una",
+        "start": 22.428,
+        "end": 22.576
+      },
+      {
+        "text": "línea:",
+        "start": 22.629,
+        "end": 23.177
+      },
+      {
+        "text": "sube",
+        "start": 23.472,
+        "end": 23.8
+      },
+      {
+        "text": "por",
+        "start": 23.852,
+        "end": 23.99
+      },
+      {
+        "text": "el",
+        "start": 24.021,
+        "end": 24.074
+      },
+      {
+        "text": "Sarstún",
+        "start": 24.138,
+        "end": 24.718
+      },
+      {
+        "text": "hasta",
+        "start": 24.781,
+        "end": 25.077
+      },
+      {
+        "text": "Gracias",
+        "start": 25.151,
+        "end": 25.615
+      },
+      {
+        "text": "a",
+        "start": 25.69,
+        "end": 25.711
+      },
+      {
+        "text": "Dios,",
+        "start": 25.763,
+        "end": 26.291
+      },
+      {
+        "text": "sigue",
+        "start": 26.512,
+        "end": 26.798
+      },
+      {
+        "text": "recta",
+        "start": 26.871,
+        "end": 27.178
+      },
+      {
+        "text": "hasta",
+        "start": 27.199,
+        "end": 27.441
+      },
+      {
+        "text": "Garbutt's",
+        "start": 27.515,
+        "end": 27.927
+      },
+      {
+        "text": "Falls",
+        "start": 28.001,
+        "end": 28.401
+      },
+      {
+        "text": "y",
+        "start": 28.697,
+        "end": 28.803
+      },
+      {
+        "text": "de",
+        "start": 28.877,
+        "end": 28.94
+      },
+      {
+        "text": "ahí,",
+        "start": 28.982,
+        "end": 29.278
+      },
+      {
+        "text": "al",
+        "start": 29.299,
+        "end": 29.372
+      },
+      {
+        "text": "norte,",
+        "start": 29.425,
+        "end": 29.805
+      },
+      {
+        "text": "hasta",
+        "start": 29.837,
+        "end": 30.132
+      },
+      {
+        "text": "México.",
+        "start": 30.185,
+        "end": 30.777
+      },
+      {
+        "text": "Su",
+        "start": 31.34,
+        "end": 31.457
+      },
+      {
+        "text": "artículo",
+        "start": 31.499,
+        "end": 32.059
+      },
+      {
+        "text": "7",
+        "start": 32.132,
+        "end": 32.491
+      },
+      {
+        "text": "prometía",
+        "start": 32.554,
+        "end": 33.019
+      },
+      {
+        "text": "un",
+        "start": 33.061,
+        "end": 33.114
+      },
+      {
+        "text": "camino",
+        "start": 33.167,
+        "end": 33.483
+      },
+      {
+        "text": "de",
+        "start": 33.526,
+        "end": 33.568
+      },
+      {
+        "text": "la",
+        "start": 33.61,
+        "end": 33.673
+      },
+      {
+        "text": "capital",
+        "start": 33.716,
+        "end": 34.169
+      },
+      {
+        "text": "a",
+        "start": 34.222,
+        "end": 34.243
+      },
+      {
+        "text": "la",
+        "start": 34.286,
+        "end": 34.349
+      },
+      {
+        "text": "costa",
+        "start": 34.412,
+        "end": 34.729
+      },
+      {
+        "text": "atlántica,",
+        "start": 34.76,
+        "end": 35.509
+      },
+      {
+        "text": "cerca",
+        "start": 35.552,
+        "end": 35.953
+      },
+      {
+        "text": "de",
+        "start": 35.996,
+        "end": 36.059
+      },
+      {
+        "text": "Belice.",
+        "start": 36.101,
+        "end": 36.724
+      },
+      {
+        "text": "En",
+        "start": 37.125,
+        "end": 37.283
+      },
+      {
+        "text": "1863,",
+        "start": 37.325,
+        "end": 39.225
+      },
+      {
+        "text": "Gran",
+        "start": 39.33,
+        "end": 39.499
+      },
+      {
+        "text": "Bretaña",
+        "start": 39.52,
+        "end": 39.921
+      },
+      {
+        "text": "aceptó",
+        "start": 39.985,
+        "end": 40.315
+      },
+      {
+        "text": "pagar",
+        "start": 40.379,
+        "end": 40.653
+      },
+      {
+        "text": "50,000",
+        "start": 40.716,
+        "end": 41.592
+      },
+      {
+        "text": "libras",
+        "start": 41.666,
+        "end": 42.025
+      },
+      {
+        "text": "para",
+        "start": 42.099,
+        "end": 42.247
+      },
+      {
+        "text": "que",
+        "start": 42.289,
+        "end": 42.352
+      },
+      {
+        "text": "Guatemala",
+        "start": 42.394,
+        "end": 42.859
+      },
+      {
+        "text": "lo",
+        "start": 42.901,
+        "end": 42.975
+      },
+      {
+        "text": "hiciera;",
+        "start": 42.996,
+        "end": 43.598
+      },
+      {
+        "text": "esa",
+        "start": 44.062,
+        "end": 44.305
+      },
+      {
+        "text": "convención",
+        "start": 44.347,
+        "end": 45.012
+      },
+      {
+        "text": "nunca",
+        "start": 45.118,
+        "end": 45.519
+      },
+      {
+        "text": "entró",
+        "start": 45.55,
+        "end": 45.857
+      },
+      {
+        "text": "en",
+        "start": 45.909,
+        "end": 45.951
+      },
+      {
+        "text": "vigor.",
+        "start": 45.993,
+        "end": 46.722
+      },
+      {
+        "text": "Y",
+        "start": 47.2,
+        "end": 47.285
+      },
+      {
+        "text": "el",
+        "start": 47.337,
+        "end": 47.39
+      },
+      {
+        "text": "camino",
+        "start": 47.443,
+        "end": 47.77
+      },
+      {
+        "text": "nunca",
+        "start": 47.875,
+        "end": 48.192
+      },
+      {
+        "text": "se",
+        "start": 48.245,
+        "end": 48.34
+      },
+      {
+        "text": "hizo.",
+        "start": 48.361,
+        "end": 48.857
+      },
+      {
+        "text": "Para",
+        "start": 49.258,
+        "end": 49.448
+      },
+      {
+        "text": "Guatemala,",
+        "start": 49.49,
+        "end": 50.039
+      },
+      {
+        "text": "el",
+        "start": 50.06,
+        "end": 50.124
+      },
+      {
+        "text": "tratado",
+        "start": 50.176,
+        "end": 50.545
+      },
+      {
+        "text": "fue",
+        "start": 50.62,
+        "end": 50.81
+      },
+      {
+        "text": "una",
+        "start": 50.915,
+        "end": 51.115
+      },
+      {
+        "text": "cesión",
+        "start": 51.158,
+        "end": 51.706
+      },
+      {
+        "text": "y",
+        "start": 52.003,
+        "end": 52.065
+      },
+      {
+        "text": "el",
+        "start": 52.118,
+        "end": 52.171
+      },
+      {
+        "text": "camino,",
+        "start": 52.224,
+        "end": 52.762
+      },
+      {
+        "text": "el",
+        "start": 52.921,
+        "end": 53.036
+      },
+      {
+        "text": "pago;",
+        "start": 53.111,
+        "end": 53.544
+      },
+      {
+        "text": "para",
+        "start": 53.892,
+        "end": 54.082
+      },
+      {
+        "text": "Belice,",
+        "start": 54.124,
+        "end": 54.694
+      },
+      {
+        "text": "solo",
+        "start": 54.831,
+        "end": 55.105
+      },
+      {
+        "text": "fijó",
+        "start": 55.158,
+        "end": 55.422
+      },
+      {
+        "text": "límites.",
+        "start": 55.475,
+        "end": 56.087
+      },
+      {
+        "text": "Por",
+        "start": 56.435,
+        "end": 56.604
+      },
+      {
+        "text": "eso",
+        "start": 56.657,
+        "end": 56.9
+      },
+      {
+        "text": "Guatemala",
+        "start": 56.953,
+        "end": 57.427
+      },
+      {
+        "text": "lo",
+        "start": 57.47,
+        "end": 57.554
+      },
+      {
+        "text": "dio",
+        "start": 57.606,
+        "end": 57.755
+      },
+      {
+        "text": "por",
+        "start": 57.796,
+        "end": 57.924
+      },
+      {
+        "text": "nulo.",
+        "start": 57.986,
+        "end": 58.599
+      },
+      {
+        "text": "Belice",
+        "start": 59.067,
+        "end": 59.531
+      },
+      {
+        "text": "se",
+        "start": 59.594,
+        "end": 59.669
+      },
+      {
+        "text": "independizó",
+        "start": 59.7,
+        "end": 60.376
+      },
+      {
+        "text": "en",
+        "start": 60.449,
+        "end": 60.566
+      },
+      {
+        "text": "1981;",
+        "start": 60.671,
+        "end": 62.539
+      },
+      {
+        "text": "Guatemala",
+        "start": 62.888,
+        "end": 63.437
+      },
+      {
+        "text": "la",
+        "start": 63.479,
+        "end": 63.531
+      },
+      {
+        "text": "reconoció",
+        "start": 63.595,
+        "end": 64.09
+      },
+      {
+        "text": "en",
+        "start": 64.133,
+        "end": 64.196
+      },
+      {
+        "text": "1991,",
+        "start": 64.259,
+        "end": 65.927
+      },
+      {
+        "text": "sin",
+        "start": 66.033,
+        "end": 66.201
+      },
+      {
+        "text": "soltar",
+        "start": 66.244,
+        "end": 66.656
+      },
+      {
+        "text": "el",
+        "start": 66.709,
+        "end": 66.75
+      },
+      {
+        "text": "reclamo.",
+        "start": 66.824,
+        "end": 67.415
+      },
+      {
+        "text": "Su",
+        "start": 67.899,
+        "end": 68.047
+      },
+      {
+        "text": "carta",
+        "start": 68.099,
+        "end": 68.363
+      },
+      {
+        "text": "de",
+        "start": 68.406,
+        "end": 68.469
+      },
+      {
+        "text": "1999",
+        "start": 68.543,
+        "end": 70.199
+      },
+      {
+        "text": "pide",
+        "start": 70.337,
+        "end": 70.569
+      },
+      {
+        "text": "la",
+        "start": 70.611,
+        "end": 70.685
+      },
+      {
+        "text": "tierra",
+        "start": 70.728,
+        "end": 71.044
+      },
+      {
+        "text": "del",
+        "start": 71.087,
+        "end": 71.202
+      },
+      {
+        "text": "Sibún",
+        "start": 71.266,
+        "end": 71.593
+      },
+      {
+        "text": "al",
+        "start": 71.646,
+        "end": 71.699
+      },
+      {
+        "text": "Sarstún,",
+        "start": 71.751,
+        "end": 72.279
+      },
+      {
+        "text": "con",
+        "start": 72.31,
+        "end": 72.438
+      },
+      {
+        "text": "sus",
+        "start": 72.479,
+        "end": 72.659
+      },
+      {
+        "text": "islas.",
+        "start": 72.722,
+        "end": 73.44
+      },
+      {
+        "text": "En",
+        "start": 73.9,
+        "end": 74.037
+      },
+      {
+        "text": "2008,",
+        "start": 74.079,
+        "end": 74.681
+      },
+      {
+        "text": "los",
+        "start": 74.713,
+        "end": 74.85
+      },
+      {
+        "text": "dos",
+        "start": 74.882,
+        "end": 75.008
+      },
+      {
+        "text": "países",
+        "start": 75.072,
+        "end": 75.452
+      },
+      {
+        "text": "acordaron",
+        "start": 75.515,
+        "end": 75.979
+      },
+      {
+        "text": "ir",
+        "start": 76.032,
+        "end": 76.105
+      },
+      {
+        "text": "a",
+        "start": 76.137,
+        "end": 76.159
+      },
+      {
+        "text": "la",
+        "start": 76.201,
+        "end": 76.265
+      },
+      {
+        "text": "Corte",
+        "start": 76.349,
+        "end": 76.623
+      },
+      {
+        "text": "Internacional",
+        "start": 76.645,
+        "end": 77.383
+      },
+      {
+        "text": "de",
+        "start": 77.435,
+        "end": 77.488
+      },
+      {
+        "text": "Justicia.",
+        "start": 77.531,
+        "end": 78.238
+      },
+      {
+        "text": "En",
+        "start": 78.786,
+        "end": 78.893
+      },
+      {
+        "text": "la",
+        "start": 78.924,
+        "end": 78.976
+      },
+      {
+        "text": "consulta",
+        "start": 79.019,
+        "end": 79.441
+      },
+      {
+        "text": "de",
+        "start": 79.484,
+        "end": 79.546
+      },
+      {
+        "text": "2018,",
+        "start": 79.621,
+        "end": 80.782
+      },
+      {
+        "text": "en",
+        "start": 80.803,
+        "end": 80.855
+      },
+      {
+        "text": "Guatemala,",
+        "start": 80.897,
+        "end": 81.542
+      },
+      {
+        "text": "ganó",
+        "start": 81.732,
+        "end": 82.005
+      },
+      {
+        "text": "el",
+        "start": 82.048,
+        "end": 82.112
+      },
+      {
+        "text": "sí",
+        "start": 82.195,
+        "end": 82.355
+      },
+      {
+        "text": "con",
+        "start": 82.417,
+        "end": 82.534
+      },
+      {
+        "text": "el",
+        "start": 82.586,
+        "end": 82.639
+      },
+      {
+        "text": "95.91 %.",
+        "start": 82.681,
+        "end": 85.555
+      },
+      {
+        "text": "En",
+        "start": 85.968,
+        "end": 86.073
+      },
+      {
+        "text": "Belice,",
+        "start": 86.126,
+        "end": 86.685
+      },
+      {
+        "text": "en",
+        "start": 86.728,
+        "end": 86.843
+      },
+      {
+        "text": "2019,",
+        "start": 86.907,
+        "end": 88.173
+      },
+      {
+        "text": "con",
+        "start": 88.31,
+        "end": 88.427
+      },
+      {
+        "text": "el",
+        "start": 88.469,
+        "end": 88.521
+      },
+      {
+        "text": "55.37 %.",
+        "start": 88.542,
+        "end": 91.456
+      },
+      {
+        "text": "Todavía",
+        "start": 91.9,
+        "end": 92.438
+      },
+      {
+        "text": "no",
+        "start": 92.512,
+        "end": 92.617
+      },
+      {
+        "text": "hay",
+        "start": 92.66,
+        "end": 92.745
+      },
+      {
+        "text": "sentencia:",
+        "start": 92.807,
+        "end": 93.567
+      },
+      {
+        "text": "las",
+        "start": 93.863,
+        "end": 94.0
+      },
+      {
+        "text": "audiencias",
+        "start": 94.053,
+        "end": 94.592
+      },
+      {
+        "text": "orales",
+        "start": 94.655,
+        "end": 95.035
+      },
+      {
+        "text": "son",
+        "start": 95.077,
+        "end": 95.256
+      },
+      {
+        "text": "del",
+        "start": 95.309,
+        "end": 95.435
+      },
+      {
+        "text": "22",
+        "start": 95.499,
+        "end": 96.09
+      },
+      {
+        "text": "al",
+        "start": 96.154,
+        "end": 96.216
+      },
+      {
+        "text": "26",
+        "start": 96.27,
+        "end": 96.893
+      },
+      {
+        "text": "de",
+        "start": 96.935,
+        "end": 96.987
+      },
+      {
+        "text": "febrero",
+        "start": 97.04,
+        "end": 97.525
+      },
+      {
+        "text": "de",
+        "start": 97.779,
+        "end": 97.885
+      },
+      {
+        "text": "2027.",
+        "start": 97.937,
+        "end": 99.415
+      },
+      {
+        "text": "El",
+        "start": 99.867,
+        "end": 100.004
+      },
+      {
+        "text": "camino",
+        "start": 100.057,
+        "end": 100.458
+      },
+      {
+        "text": "sigue",
+        "start": 100.563,
+        "end": 100.89
+      },
+      {
+        "text": "sin",
+        "start": 100.943,
+        "end": 101.091
+      },
+      {
+        "text": "existir,",
+        "start": 101.133,
+        "end": 101.829
+      },
+      {
+        "text": "y",
+        "start": 102.179,
+        "end": 102.241
+      },
+      {
+        "text": "la",
+        "start": 102.326,
+        "end": 102.399
+      },
+      {
+        "text": "línea,",
+        "start": 102.442,
+        "end": 102.939
+      },
+      {
+        "text": "sin",
+        "start": 103.075,
+        "end": 103.234
+      },
+      {
+        "text": "un",
+        "start": 103.308,
+        "end": 103.371
+      },
+      {
+        "text": "fallo",
+        "start": 103.445,
+        "end": 103.772
+      },
+      {
+        "text": "que",
+        "start": 103.835,
+        "end": 103.909
+      },
+      {
+        "text": "la",
+        "start": 103.951,
+        "end": 104.025
+      },
+      {
+        "text": "cierre.",
+        "start": 104.068,
+        "end": 104.764
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        18.5333,
+        59.0667
+      ]
+    },
+    "seguir": {
+      "t": 53.8,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen · Frontera: Natural Earth · Ríos y lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Trazo esquemático",
+    "cierre": {
+      "t": 101.0667,
+      "frase": "Del tratado quedó la línea. Del camino, nada.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "noche",
+      "lugares": {
+        "belice-pais": {
+          "lon": -88.95,
+          "lat": 16.2,
+          "nombre": "Belice"
+        },
+        "guatemala-pais": {
+          "lon": -90.6,
+          "lat": 15.3,
+          "nombre": "Guatemala"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Sarstún"
+          ]
+        },
+        {
+          "id": "limite",
+          "tipo": "limite1859",
+          "color": "frontera",
+          "ancho_px": 2.2,
+          "brillo": false
+        },
+        {
+          "id": "camino-prometido",
+          "tipo": "flechaprometida",
+          "desde": "guatemala",
+          "hacia": [
+            -88.75,
+            15.85
+          ],
+          "avance": 0.42,
+          "grosor": 5,
+          "traza_desde": 0,
+          "traza_dur": 0.3,
+          "desvanece_desde": 2.6,
+          "desvanece_dur": 1.6
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala"
+          ]
+        }
+      ],
+      "protagonista": "camino-prometido"
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "costa",
+      "horizonte": "llano",
+      "semilla": 1783,
+      "estilo": "dia",
+      "estilo_razon": "Gente que trabaja en la orilla de un río de la costa: se lee de día, con sombra.",
+      "hora": "dia",
+      "aviso": "Esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "cortepalotinte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "cortadores": 6,
+          "troncos_rio": 2,
+          "barracas": 3,
+          "arbol_cae_s": 5.7,
+          "ancho_rio_m": 40,
+          "semilla": 1783
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "costa",
+          "densidad": 0.6,
+          "radio_m": 260,
+          "semilla": 1783
+        },
+        {
+          "id": "cargador",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "corte.pila",
+          "rumbo": 180,
+          "pose": "cargar",
+          "tamano": 1.2
+        },
+        {
+          "id": "andante",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "corte.campamento",
+          "hacia": "corte.orilla",
+          "claves": [
+            {
+              "t": 4.5,
+              "s": "0%",
+              "vel_kmh": 3.5
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 1.2
+        }
+      ],
+      "protagonista": "corte",
+      "escena": {
+        "que_pasa": "Un campamento de cortadores de palo de tinte junto a un río de la costa: talan, trocean y apilan la madera; España daba el permiso de cortar, no la tierra.",
+        "quien": "cortadores (muñecos sin rostro): hacheros, gente que rueda troncos, uno junto al fogón, un remero",
+        "con_que": "hachas, troncos apilados, barracas rústicas de paja, un fogón y una embarcación pequeña",
+        "se_mueve": "las hachas golpean, un árbol cae, dos cortadores ruedan un tronco por el rodadero, el cayuco boga",
+        "sostiene": [
+          {
+            "que": "ingleses que cortan palo de tinte con permiso de España, que conservó la soberanía",
+            "hecho": "tratado-h01"
+          },
+          {
+            "que": "el permiso ampliado hasta el río Sibún en 1786",
+            "hecho": "tratado-h02"
+          },
+          {
+            "que": "campamento provisional y rústico, lejos del pueblo",
+            "hecho": "visual-corte-h01"
+          },
+          {
+            "que": "campamentos pequeños junto a un río de la costa para cortar palo de tinte",
+            "hecho": "visual-corte-h05"
+          },
+          {
+            "que": "troncos apilados, barracas rústicas, hachas y embarcación pequeña",
+            "generico": true
+          },
+          {
+            "que": "permiso para cortar, no la tierra",
+            "hecho": "visual-corte-h06"
+          },
+          {
+            "que": "forma de las barracas, tipo de hacha y cayuco; el tronco que rueda al agua (esquema, no hecho del palo de tinte)",
+            "generico": true
+          },
+          {
+            "que": "el río y la orilla (no es un río concreto)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "tratado": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "noche",
+      "lugares": {
+        "belice-pais": {
+          "lon": -88.95,
+          "lat": 16.2,
+          "nombre": "Belice"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Sarstún"
+          ]
+        },
+        {
+          "id": "limite",
+          "tipo": "limite1859",
+          "color": "acento",
+          "ancho_px": 2.6,
+          "t_sarstun": 23.25,
+          "t_recta": 25.96,
+          "t_norte": 28.8,
+          "brillo": true
+        },
+        {
+          "id": "camino1859",
+          "tipo": "flechaprometida",
+          "desde": "guatemala",
+          "hacia": [
+            -88.75,
+            15.85
+          ],
+          "avance": 0.42,
+          "grosor": 4,
+          "traza_desde": 32.01,
+          "traza_dur": 2.4,
+          "desvanece_desde": 44.33,
+          "desvanece_dur": 1.6
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala"
+          ]
+        }
+      ],
+      "protagonista": "limite"
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 59,
+      "estilo": "dia",
+      "estilo_razon": "Un lugar chico de día: el camino de tierra, las mulas y la selva se leen con sol y sombra.",
+      "hora": "dia",
+      "aviso": "Esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "camino",
+          "tipo": "caminofin",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 110,
+          "curva": 0.4,
+          "arrieros": 2,
+          "mulas": 4,
+          "carreta": true,
+          "llegada_s": 48.6,
+          "desde": 0.8,
+          "troncos": 5,
+          "selva": 0.8,
+          "vuelta_s": 52.0,
+          "descarga_s": 55.2,
+          "enfasis": 1.2,
+          "semilla": 59
+        },
+        {
+          "id": "arriero-atras",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "camino.inicio",
+          "hacia": "camino.claro",
+          "claves": [
+            {
+              "t": 46.13,
+              "s": "40%",
+              "vel_kmh": 4
+            },
+            {
+              "t": 49.2,
+              "s": "75%",
+              "vel_kmh": 0
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 1.3
+        }
+      ],
+      "protagonista": "camino",
+      "escena": {
+        "que_pasa": "Un camino de carretas baja de las lomas hacia la costa y se acaba contra la selva: lo que el artículo 7 prometía y nunca se construyó.",
+        "quien": "dos arrieros con su recua de mulas y una carreta (ilustrativos) que llegan al final del camino y se detienen",
+        "con_que": "carreta, mulas cargadas, el camino de tierra que se acaba en un claro contra maleza y troncos caídos",
+        "se_mueve": "la recua y la carreta llegan de frente al claro y se detienen; un arriero se voltea y otro descarga; un tercero viene detrás",
+        "sostiene": [
+          {
+            "que": "el camino del artículo 7 (cart-road) entre la capital y la costa atlántica",
+            "hecho": "tratado-h09"
+          },
+          {
+            "que": "que el camino nunca se construyó",
+            "hecho": "tratado-h27"
+          },
+          {
+            "que": "un camino de tierra para carretas que avanza entre lomas y se acaba",
+            "hecho": "visual-camino-h01"
+          },
+          {
+            "que": "el camino se corta en un punto genérico, sin trazo real",
+            "hecho": "visual-camino-h05"
+          },
+          {
+            "que": "arrieros con mulas cargadas, ilustrativos",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "la carreta de mulas",
+            "generico": true
+          },
+          {
+            "que": "lomas y selva de fondo",
+            "generico": true
+          },
+          {
+            "que": "dónde se corta el camino y cuántos arrieros y mulas",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "reclamo": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "noche",
+      "lugares": {
+        "belice-pais": {
+          "lon": -88.75,
+          "lat": 16.9,
+          "nombre": "Belice"
+        },
+        "guatemala-pais": {
+          "lon": -90.2,
+          "lat": 16.2,
+          "nombre": "Guatemala"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Sarstún"
+          ]
+        },
+        {
+          "id": "limite",
+          "tipo": "limite1859",
+          "color": "acento",
+          "ancho_px": 2.6,
+          "rayada_desde": 56.73,
+          "brillo": true
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala"
+          ]
+        }
+      ],
+      "protagonista": "limite"
+    },
+    "consulta": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "colinas",
+      "semilla": 2018,
+      "estilo": "dia",
+      "estilo_razon": "La consulta fue de día (la ley fija la votación de 7:00 a 18:00): fila corta, mesas y urnas al sol.",
+      "hora": "dia",
+      "aviso": "Esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "centro",
+          "tipo": "centrovotacion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "votantes": 8,
+          "mesas": 2,
+          "urna": "opaca",
+          "llenado": 0.7,
+          "llenado_desde": 72.0,
+          "llenado_dur": 8,
+          "semilla": 2018
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "plaza",
+          "densidad": 0.5,
+          "radio_m": 120,
+          "semilla": 2018
+        },
+        {
+          "id": "votante",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "centro.porton",
+          "hacia": "centro.fila",
+          "claves": [
+            {
+              "t": 72.0,
+              "s": "0%",
+              "vel_kmh": 3.5
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 1.2
+        },
+        {
+          "id": "llega",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "centro.corredor",
+          "hacia": "centro.mesa",
+          "claves": [
+            {
+              "t": 72.0,
+              "s": "0%",
+              "vel_kmh": 3
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 1.2
+        }
+      ],
+      "protagonista": "centro",
+      "escena": {
+        "que_pasa": "Gente vota en una consulta: se identifica en la mesa, marca su papeleta detrás de la mampara y la deposita en la urna.",
+        "quien": "votantes en una fila corta y miembros de mesa que entregan papeletas",
+        "con_que": "mesas con urna, mamparas, cajas de papeletas, el padrón",
+        "se_mueve": "la fila avanza, un votante deposita su papeleta y sale por el portón",
+        "sostiene": [
+          {
+            "que": "la consulta popular de 2018 sobre ir a la Corte",
+            "hecho": "corte-h08"
+          },
+          {
+            "que": "el referéndum de Belice de 2019",
+            "hecho": "corte-h09"
+          },
+          {
+            "que": "el Acuerdo Especial de 2008",
+            "hecho": "corte-h06"
+          },
+          {
+            "que": "mesa con urnas y mampara aparte para votar en secreto",
+            "hecho": "visual-consulta-h01"
+          },
+          {
+            "que": "un votante identificado por un miembro de mesa deposita su papeleta",
+            "hecho": "visual-consulta-h02"
+          },
+          {
+            "que": "de día",
+            "hecho": "visual-consulta-h03"
+          },
+          {
+            "que": "fila corta, ambiente tranquilo",
+            "hecho": "visual-consulta-h05"
+          },
+          {
+            "que": "el patio de escuela, el color de la urna y la mampara (no es un centro real)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "audiencia": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2027,
+      "estilo": "dia",
+      "estilo_razon": "Un interior con gente: luz pareja de sala, sin dramatismo; el estrado sin sentencia se lee mejor así.",
+      "hora": "dia",
+      "aviso": "Esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "sala",
+          "tipo": "salaaudiencia",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "jueces": 9,
+          "por_delegacion": 4,
+          "publico": 12,
+          "orador": true,
+          "semilla": 2027
+        },
+        {
+          "id": "ujier",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "sala.publico",
+          "hacia": "sala.delegacion-a",
+          "claves": [
+            {
+              "t": 91.2,
+              "s": "0%",
+              "vel_kmh": 3
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 1.1
+        },
+        {
+          "id": "asistente",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": "sala.delegacion-b",
+          "hacia": "sala.publico",
+          "claves": [
+            {
+              "t": 91.2,
+              "s": "0%",
+              "vel_kmh": 3
+            }
+          ],
+          "pose": "caminar",
+          "tamano": 1.1
+        }
+      ],
+      "protagonista": "sala",
+      "escena": {
+        "que_pasa": "Una audiencia oral ante un tribunal internacional: jueces en el estrado, dos delegaciones en sus mesas y un orador en el atril; todavía no hay sentencia.",
+        "quien": "jueces en toga oscura genérica, dos delegaciones y un orador de pie; público en las bancas",
+        "con_que": "estrado, atril, mesas de delegación con carpetas, bancas",
+        "se_mueve": "el orador gira hacia los jueces y las mesas, una carpeta pasa de mano en mano, alguien del público entra",
+        "sostiene": [
+          {
+            "que": "las audiencias orales del 22 al 26 de febrero de 2027",
+            "hecho": "corte-h19"
+          },
+          {
+            "que": "que aún no hay sentencia",
+            "hecho": "corte-h23"
+          },
+          {
+            "que": "una fila de jueces en el estrado (sin contarlos)",
+            "hecho": "visual-audiencia-h01"
+          },
+          {
+            "que": "dos delegaciones en sus mesas",
+            "hecho": "visual-audiencia-h03"
+          },
+          {
+            "que": "sala con público",
+            "hecho": "visual-audiencia-h05"
+          },
+          {
+            "que": "orador de pie en el atril",
+            "hecho": "visual-audiencia-h06"
+          },
+          {
+            "que": "los jueces toman notas, sin sentencia",
+            "hecho": "visual-audiencia-h08"
+          },
+          {
+            "que": "la sala, el número de jueces, las togas y la disposición (no es la sala real)",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 4.6,
+      "camara": [
+        {
+          "mira": [
+            -89.6,
+            15.75
+          ],
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -89.55,
+            15.8
+          ],
+          "dist_km": 660,
+          "azimut": -4,
+          "elevacion": 60,
+          "t": 4.1333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "camino-prometido",
+          "dur": 1.2,
+          "t": 0.0
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "belice-pais",
+          "texto": "Belice",
+          "alto": 60,
+          "t": 0.0,
+          "hasta": 4.6
+        },
+        {
+          "lugar": "guatemala-pais",
+          "texto": "Guatemala",
+          "t": 0.0,
+          "hasta": 4.6
+        },
+        {
+          "lugar": "limite.gracias-a-dios",
+          "texto": "La línea de 1859",
+          "sub": "Guatemala · Belice",
+          "alto": 20,
+          "t": 0.7,
+          "hasta": 4.6
+        }
+      ]
+    },
+    {
+      "id": "corte-2",
+      "mundo": "corte",
+      "desde": 4.6,
+      "hasta": 18.5333,
+      "camara": [
+        {
+          "mira": "corte.arbol",
+          "dist_m": 40,
+          "azimut": 210,
+          "elevacion": 22,
+          "t": 4.6
+        },
+        {
+          "mira": "corte.pila",
+          "dist_m": 34,
+          "azimut": 235,
+          "elevacion": 20,
+          "t": 6.5333
+        },
+        {
+          "mira": "corte.campamento",
+          "dist_m": 40,
+          "azimut": 255,
+          "elevacion": 22,
+          "t": 8.7
+        },
+        {
+          "mira": "corte.campamento",
+          "dist_m": 40,
+          "azimut": 255,
+          "elevacion": 22,
+          "t": 11.0333
+        },
+        {
+          "mira": "corte.orilla",
+          "dist_m": 42,
+          "azimut": 270,
+          "elevacion": 22,
+          "t": 13.7667
+        },
+        {
+          "mira": "corte.orilla",
+          "dist_m": 50,
+          "azimut": 285,
+          "elevacion": 24,
+          "t": 18.0667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "corte.pila",
+          "texto": "Palo de tinte",
+          "t": 6.2667,
+          "hasta": 8.0667
+        },
+        {
+          "lugar": "corte.campamento",
+          "texto": "La tierra seguía siendo de España",
+          "t": 8.4333,
+          "hasta": 10.8333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "tratado-3",
+      "mundo": "tratado",
+      "desde": 18.5333,
+      "hasta": 47.2,
+      "camara": [
+        {
+          "mira": [
+            -89.05,
+            16.1
+          ],
+          "dist_km": 340,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 18.5333
+        },
+        {
+          "mira": [
+            -89.05,
+            16.1
+          ],
+          "dist_km": 340,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 25.1667
+        },
+        {
+          "mira": [
+            -89.15,
+            16.75
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 27.5
+        },
+        {
+          "mira": [
+            -89.15,
+            17.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 29.3
+        },
+        {
+          "mira": [
+            -89.15,
+            17.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 30.2
+        },
+        {
+          "mira": [
+            -89.15,
+            17.45
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 31.5
+        },
+        {
+          "mira": [
+            -90.1,
+            14.75
+          ],
+          "dist_km": 340,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 33.6
+        },
+        {
+          "mira": [
+            -90.0,
+            14.55
+          ],
+          "dist_km": 310,
+          "azimut": 4,
+          "elevacion": 56,
+          "t": 45.1333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "camino1859",
+          "dur": 2.4,
+          "t": 33.0667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "limite.boca-sarstun",
+          "texto": "Río Sarstún",
+          "alto": 190,
+          "t": 23.7667,
+          "hasta": 24.9667
+        },
+        {
+          "lugar": "limite.gracias-a-dios",
+          "texto": "Raudal Gracias a Dios",
+          "t": 24.9,
+          "hasta": 26.7
+        },
+        {
+          "lugar": "limite.garbutts-falls",
+          "texto": "Garbutt's Falls",
+          "t": 27.2667,
+          "hasta": 29.0667
+        },
+        {
+          "lugar": "limite.mexico",
+          "texto": "México",
+          "t": 29.9333,
+          "hasta": 31.3333
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "t": 33.3667,
+          "hasta": 35.1667
+        },
+        {
+          "lugar": "camino1859.punta",
+          "texto": "Hacia la costa atlántica",
+          "sub": "cerca de Belice",
+          "t": 34.0333,
+          "hasta": 36.8333
+        },
+        {
+          "lugar": "camino1859.punta",
+          "texto": "Convención sin vigor",
+          "t": 44.8667,
+          "hasta": 47.2
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "camino-4",
+      "mundo": "camino",
+      "desde": 47.2,
+      "hasta": 59.0667,
+      "camara": [
+        {
+          "mira": "camino.recua",
+          "dist_m": 55,
+          "azimut": 300,
+          "elevacion": 20,
+          "t": 47.2
+        },
+        {
+          "mira": "camino.recua",
+          "dist_m": 48,
+          "azimut": 290,
+          "elevacion": 18,
+          "t": 49.2667
+        },
+        {
+          "mira": "camino.fin",
+          "dist_m": 58,
+          "azimut": 275,
+          "elevacion": 22,
+          "t": 56.4333
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "camino.fin",
+          "texto": "Guatemala: fue una cesión",
+          "sub": "y el camino, el pago",
+          "t": 49.0,
+          "hasta": 52.4
+        },
+        {
+          "lugar": "camino.fin",
+          "texto": "Belice: un tratado de límites",
+          "t": 53.6333,
+          "hasta": 56.0333
+        },
+        {
+          "lugar": "camino.fin",
+          "texto": "Nulo, según Guatemala",
+          "t": 57.2333,
+          "hasta": 59.0667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "reclamo-5",
+      "mundo": "reclamo",
+      "desde": 59.0667,
+      "hasta": 73.9,
+      "camara": [
+        {
+          "mira": [
+            -89.48,
+            16.0
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 59.0667
+        },
+        {
+          "mira": [
+            -89.45,
+            16.05
+          ],
+          "dist_km": 580,
+          "azimut": -4,
+          "elevacion": 58,
+          "t": 66.0333
+        },
+        {
+          "mira": "limite.boca-sarstun",
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 68.5333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "limite",
+          "dur": 2.4,
+          "t": 66.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "belice-pais",
+          "texto": "Belice",
+          "t": 59.0667,
+          "hasta": 67.6667
+        },
+        {
+          "lugar": "guatemala-pais",
+          "texto": "Guatemala",
+          "sub": "Mantiene el reclamo",
+          "t": 62.6333,
+          "hasta": 67.6667
+        },
+        {
+          "lugar": "belice-pais",
+          "texto": "Lo que pide Guatemala",
+          "sub": "Del Sibún al Sarstún, con islas",
+          "t": 70.1,
+          "hasta": 73.9
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "consulta-6",
+      "mundo": "consulta",
+      "desde": 73.9,
+      "hasta": 91.9,
+      "camara": [
+        {
+          "mira": "centro.porton",
+          "dist_m": 34,
+          "azimut": 120,
+          "elevacion": 24,
+          "t": 73.9
+        },
+        {
+          "mira": "centro.mesa",
+          "dist_m": 20,
+          "azimut": 90,
+          "elevacion": 18,
+          "t": 78.8
+        },
+        {
+          "mira": "centro.urna",
+          "dist_m": 16,
+          "azimut": 80,
+          "elevacion": 16,
+          "t": 82.6667
+        },
+        {
+          "mira": "centro.urna",
+          "dist_m": 18,
+          "azimut": 85,
+          "elevacion": 17,
+          "t": 85.9667
+        },
+        {
+          "mira": "centro.fila",
+          "dist_m": 30,
+          "azimut": 140,
+          "elevacion": 26,
+          "t": 91.4667
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "centro.mampara",
+          "texto": "Una papeleta: sí o no",
+          "t": 78.5333,
+          "hasta": 85.7667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "audiencia-7",
+      "mundo": "audiencia",
+      "desde": 91.9,
+      "hasta": 99.8667,
+      "camara": [
+        {
+          "mira": "sala.publico",
+          "dist_m": 26,
+          "azimut": 0,
+          "elevacion": 22,
+          "t": 91.9
+        },
+        {
+          "mira": "sala.estrado",
+          "dist_m": 16,
+          "azimut": 0,
+          "elevacion": 14,
+          "t": 99.4
+        }
+      ],
+      "eventos": [],
+      "transicion": "fundido"
+    },
+    {
+      "id": "mapa-8",
+      "mundo": "mapa",
+      "desde": 99.8667,
+      "hasta": 107.5667,
+      "camara": [
+        {
+          "mira": [
+            -89.55,
+            15.8
+          ],
+          "dist_km": 660,
+          "azimut": -4,
+          "elevacion": 60,
+          "t": 99.8667
+        },
+        {
+          "mira": [
+            -89.6,
+            15.75
+          ],
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 104.7667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "limite",
+          "dur": 2.4,
+          "t": 102.1667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "limite.gracias-a-dios",
+          "texto": "La línea de 1859",
+          "sub": "Sin fallo",
+          "t": 101.9333,
+          "hasta": 107.5667
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

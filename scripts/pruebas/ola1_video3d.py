@@ -2,7 +2,9 @@
 """Pruebas de /video-3d a la par de los demás flujos (ola 1, punto 11; sin render ni créditos): los 22 negativos del
 motor (maqueta3d.negativos: cada gate M3D muerde), el caption obligatorio (V5), la estimación con video.segundos_voz, el
 .srt de video.texto_srt, `escuchar` reenviado a video.py, el 4:5 y la portada exigidos al entregar, la rotación de la
-familia del gancho y «Rendimiento real» en el digesto. Exit 0 ok · 1 falla."""
+familia del gancho y «Rendimiento real» en el digesto; y las mejoras del 2026-11-17 (datos --sumar con el formato del
+historia-verificador, preparar sin paleta, C3D3 con lugares de pieza, C3D5 del contador, portada_t, el velo del cierre,
+hechos_voz, la atribución hablada y aplicar con ELEMENTO@CLAVE y sin voz real). Exit 0 ok · 1 falla."""
 import argparse
 import contextlib
 import copy
@@ -73,6 +75,21 @@ ok(sorted(x for x in f if x.startswith("V5 falta caption.")) == sorted("V5 falta
    "V5: sin caption deben faltar los %d de las plataformas: %s" % (len(VD.PLATAFORMAS), f))
 
 
+# m403, m413: un video 3D largo sin ningún sfx avisa (C3D9); con uno, no (el tope bajado para el fixture de 45 s)
+def _sin_sfx(x):
+    if isinstance(x, dict):
+        return {k: _sin_sfx(v) for k, v in x.items() if k != "sfx"}
+    return [_sin_sfx(v) for v in x] if isinstance(x, list) else x
+
+
+_tope, V3.SFX_AVISO_S = V3.SFX_AVISO_S, 1.0
+_av_sin = V3.revisar_guion(_sin_sfx(G), ST, T0)[1]
+_av_con = V3.revisar_guion(G, ST, T0)[1]
+V3.SFX_AVISO_S = _tope
+ok(any(a.startswith("C3D9") and "efecto de sonido" in a for a in _av_sin) and not any("efecto de sonido" in a for a in _av_con),
+   "m403: sin ningún sfx debía avisar C3D9 y con sfx no: %s" % _av_sin)
+
+
 def con_caption(**cambios):
     return V3.revisar_caption(dict(G, caption=dict(G["caption"], **cambios)))
 
@@ -101,8 +118,8 @@ ok(rc == 0 and "V5" not in salida, "ganchos --check no debe pedir caption a un c
 
 # ---------- 3. la estimación: video.segundos_voz, sin cambiar lo que ya estaba en palabras ----------
 for x in loc["escenas"]:
-    ok(x["estimado_s"] == round(VD.segundos_voz(x["voz"]) + x["cola"], 2), "estimación: E%d no usa video.segundos_voz" % x["n"])
-    ok(x["estimado_s"] == round(len(x["voz"]) / VD.CPS + x["cola"], 2), "estimación: E%d cambió con la voz ya en palabras" % x["n"])
+    ok(x["estimado_s"] == round(VD.segundos_voz(x["voz"], pausas=True) + x["cola"], 2), "estimación: E%d no usa video.segundos_voz" % x["n"])
+    ok(x["estimado_s"] == round(len(x["voz"]) / VD.CPS + getattr(VD, "pausas_de_puntuacion", lambda _: 0)(VD.sin_pausas(x["voz"])) + x["cola"], 2), "estimación: E%d cambió con la voz ya en palabras" % x["n"])
 ok(abs(loc["estimado_s"] - ST["duracion_s"]) <= ST["duracion_s"] * V3.TOL, "estimación: el fixture ya no cae en su objetivo (%s s)" % loc["estimado_s"])
 ok(VD.segundos_voz("Fue de magnitud 7.5 en 1976.") > len("Fue de magnitud 7.5 en 1976.") / VD.CPS + 1.0,
    "estimación: video.segundos_voz no pasa las cifras a palabras")
@@ -208,6 +225,97 @@ ok("`escala`, `ruptura`" in salida and salida.count("(NO REPETIR)") == 2, "diges
 ok("`caption` (obligatorio, V5)" in salida, "digesto: no dice que el caption es obligatorio")
 ok("- Por " in salida or "métricas" in salida, "digesto: «Rendimiento real» salió vacío")
 V3.REGISTRO = reg_real
+
+# ---------- 9. mejoras del 2026-11-17 (sin render) ----------
+# m325…m367 · datos --sumar lee el verificacion_<eje>.json del historia-verificador (estado + fuentes[])
+T5 = trabajo("datos")
+ver = {"eje": "x", "hechos": [], "cifras": [
+    {"id": "x-c01", "texto": "68 peces", "valor": 68, "unidad": "peces", "estado": "una_fuente",
+     "fuentes": [{"medio": "Blog (NO CUENTA)", "url": "https://blog.example/a", "cita": "68 peces"},
+                 {"medio": "USAC", "url": "https://usac.example/b", "archivo": "x.txt", "cita": "68 de 70 peces"}]},
+    {"id": "x-c02", "concepto": "peces revisados", "valor": 70, "unidad": "peces", "estado": "confirmado",
+     "fuentes": [{"medio": "USAC", "url": "https://usac.example/b", "cita": "68 de 70 peces"}, {"medio": "MARN", "url": "https://marn.example/c", "cita": "70 peces"}]},
+    {"id": "x-c03", "valor": 44000, "estado": "en_disputa", "fuentes": [{"url": "https://agn.example/d", "cita": "44 mil"}]},
+    {"id": "x-c04", "valor": 5, "estado": "una_fuente", "fuentes": [{"medio": "IPS (NO CUENTA)", "url": "https://ips.example/e", "cita": "5"}]}]}
+V3.escribir(os.path.join(T5, "verificacion_x.json"), ver)
+rc, salida = callado(V3.cmd_datos, argparse.Namespace(trabajo=T5, sumar=os.path.join(T5, "verificacion_x.json")))
+por = {c["id"]: c for c in leer(os.path.join(T5, "base", "datos.json"))["cifras"]}
+c1, c2 = por.get("x-c01") or {}, por.get("x-c02") or {}
+ok(rc == 0 and c1.get("veredicto") == "verificada" and c1.get("una_fuente") is True and c1.get("url") == "https://usac.example/b"
+   and c1.get("valor_final") == 68 and c1.get("concepto") == "68 peces",
+   "datos --sumar: una_fuente → verificada con una_fuente, la primera fuente que cuenta y texto → concepto: %s" % c1)
+ok(c2.get("veredicto") == "verificada" and not c2.get("una_fuente"), "datos --sumar: confirmado → verificada sin una_fuente: %s" % c2)
+ok("x-c03" not in por and "x-c04" not in por and "x-c03 no entra" in salida and "x-c04 no entra" in salida,
+   "datos --sumar: en_disputa y lo que solo tiene fuentes «NO CUENTA» quedan fuera con aviso: %s" % salida)
+
+# m246 · preparar sin paleta falla ANTES de crear nada
+T6 = os.path.join(TMP, "sin-paleta")
+rc, salida = callado(V3.cmd_preparar, argparse.Namespace(slug="sin-paleta", tema="x", desde=None, paleta=None, musica_tema=None, duracion=45, trabajo=T6))
+ok(rc == 1 and "falta la paleta" in salida and not os.path.exists(T6), "preparar sin paleta debe fallar sin crear el TRABAJO: %s" % salida)
+
+
+def falla_con(cambio, texto, en="fallas"):
+    g = copy.deepcopy(G)
+    cambio(g)
+    fa, av, _ = V3.revisar_guion(g, ST, T0)
+    return any(texto in x for x in (fa if en == "fallas" else av)), fa, av
+
+
+# m341 · C3D3 acepta un lugar que publica una pieza del mundo (<pieza>.<lugar>); una pieza ajena, no
+r, fa, _ = falla_con(lambda g: g["escenas"][2]["marcas"][0].update(lugar="ruptura.norte"), "C3D3 escena 3: marca")
+ok(not r, "C3D3 debe aceptar «ruptura.norte» (un lugar que publica una pieza del mundo): %s" % fa)
+r, fa, _ = falla_con(lambda g: g["escenas"][2]["marcas"][0].update(lugar="nadie.norte"), "C3D3 escena 3: marca")
+ok(r, "C3D3 debe rechazar «nadie.norte» (no es una pieza del mundo)")
+# m355 · C3D5: cada año del contador de un correranios con su cifra verificada
+r, fa, _ = falla_con(lambda g: g["escenas"][1]["eventos"].append({"tipo": "correranios", "pieza": "ruptura", "de": 2001, "a": 2003, "dur": 1.0,
+                                                                   "cifra_por_anio": "anio-"}), "C3D5 escena 2: el contador")
+ok(r and any("anio-2001" in x for x in fa), "C3D5 debe pedir anio-2001…2003 al contador de correranios: %s" % fa)
+# m336 · portada_t: fuera del gancho falla; "evento" pasa
+r, fa, _ = falla_con(lambda g: g.update(portada_t=99), "C3D6 `portada_t`")
+ok(r, "C3D6 debe rechazar un portada_t fuera del gancho")
+r, fa, _ = falla_con(lambda g: g.update(portada_t="evento"), "C3D6 `portada_t`")
+ok(not r, "C3D6 debe aceptar portada_t: \"evento\": %s" % fa)
+mq = {"duracion_s": 20.0, "eventos": [{"t": 0.0, "dur": 3.4}, {"t": 5.0, "dur": 2.0}]}
+V3.escribir(os.path.join(T0, "guion.json"), dict(G, portada_t="evento"))
+ok(V3.portada_t(T0, mq) == 3.4, "portada_t «evento» = el final del primer evento del gancho: %s" % V3.portada_t(T0, mq))
+V3.escribir(os.path.join(T0, "guion.json"), G)
+ok(V3.portada_t(T0, mq) == 0.0, "sin portada_t, la portada es el cuadro cero")
+# m371 · el velo del cierre: velo_dice que la voz no dice falla; uno que sí, entra en su frase (≥ 3 s antes del final)
+r, fa, _ = falla_con(lambda g: g["escenas"][3].update(velo_dice="no se dice"), "C3D2 el cierre: `velo_dice`")
+ok(r, "C3D2 debe rechazar un velo_dice que la voz del cierre no dice")
+g = copy.deepcopy(G)
+g["escenas"][3]["velo_dice"] = "debajo"
+fa, _, loc = V3.revisar_guion(g, ST, T0)
+mq, _, _ = V3.construir(T0, g, loc, real=False)
+mq0, _, _ = V3.construir(T0, G, loc, real=False)
+ok(not fa and mq["capa"]["cierre"]["t"] > mq0["capa"]["cierre"]["t"] and mq["capa"]["cierre"]["t"] <= mq["duracion_s"] - V3.VELO_ANTES_S + 0.05,
+   "velo_dice: el velo entra más tarde y ≥ 3 s antes del final (%s → %s de %s)" % (mq0["capa"]["cierre"]["t"], mq["capa"]["cierre"]["t"], mq["duracion_s"]))
+# m248 · hechos_voz: un id que no está verificado falla
+r, fa, _ = falla_con(lambda g: g.update(hechos_voz=["nada-h01"]), "V2 `hechos_voz`")
+ok(r, "hechos_voz con un id sin verificar debe fallar")
+# m339 · atribución hablada repetida: aviso
+r, _, av = falla_con(lambda g: [g["escenas"][i].update(texto=g["escenas"][i]["texto"] + " Según el USGS.") for i in (1, 2)],
+                     "C3D4 la voz repite «según el usgs»", en="avisos")
+ok(r, "C3D4 debe avisar de «según el USGS» repetido: %s" % av)
+
+# m348 / m326 · aplicar: ELEMENTO@CLAVE toca dos elementos en un ajuste; sin voz real (tiempos estimado) solo corre guion --check
+T7 = trabajo("aplicar")
+r7 = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "video3d.py"), "guion", T7, "--check"], cwd=RAIZ, capture_output=True, text=True)
+rc, salida = r7.returncode, r7.stdout + r7.stderr
+ok(rc == 0 and leer(os.path.join(T7, "tiempos.json"))["real"] is False, "guion --check del fixture debe pasar y dejar tiempos estimados: %s" % salida[-300:])
+rc, salida = callado(V3.cmd_aplicar, argparse.Namespace(trabajo=T7, escena=1, elemento="camara:0", set=["dist_km=1060", "camara:1@dist_km=610"],
+                                                        quitar=None, por="prueba", sugerir=False))
+gA = leer(os.path.join(T7, "guion.json"))
+ok(rc == 0 and gA["escenas"][0]["camara"][0]["dist_km"] == 1060 and gA["escenas"][0]["camara"][1]["dist_km"] == 610
+   and len(gA.get("ajustes") or []) == 2 and "guion ok" in salida and "tiempos" not in salida.split("·")[-1],
+   "aplicar con ELEMENTO@CLAVE y sin voz real (solo guion --check): %s" % salida[-400:])
+# m415: la portada (cuadro 0) se fija con aplicar, con rastro, y un valor fuera del gancho se deshace
+rc, salida = callado(V3.cmd_aplicar, argparse.Namespace(trabajo=T7, escena=None, elemento="portada_t", set=["valor=0.5"], quitar=None, por="C3D6", sugerir=False))
+gP = leer(os.path.join(T7, "guion.json"))
+ok(rc == 0 and gP.get("portada_t") == 0.5 and gP["ajustes"][-1]["elemento"] == "portada_t" and gP["ajustes"][-1]["cambios"] == {"portada_t": 0.5},
+   "m415: aplicar --elemento portada_t --set valor=0.5 debía fijarla con rastro: %s" % salida[-300:])
+rc, salida = callado(V3.cmd_aplicar, argparse.Namespace(trabajo=T7, escena=None, elemento="portada_t", set=["valor=999"], quitar=None, por="", sugerir=False))
+ok(rc == 1 and leer(os.path.join(T7, "guion.json")).get("portada_t") == 0.5, "m415: una portada_t fuera del gancho debía deshacerse: %s" % salida[-300:])
 
 shutil.rmtree(TMP, ignore_errors=True)
 for x in F:

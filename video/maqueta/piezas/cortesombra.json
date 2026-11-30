@@ -1,0 +1,147 @@
+{
+ "tipo": "cortesombra",
+ "clase": "pieza",
+ "cuando": "bloque-diagrama genérico de una sierra cortada (sombra de lluvia): ladera húmeda con bosque, nubes y lluvia; cumbre; ladera parda y valle seco",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en la receta campo con horizonte llano y sin `ambiente` en 1 km × tamano a la redonda. Publica los lugares mar, ladera-humeda, cumbre, ladera-seca, valle y rio (sobre la tapa)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde va el aire, del mar al valle (grados; 0 = este, 90 = norte). La cara del frente se ve con azimut = rumbo (el mar a la izquierda, el valle a la derecha); elevación 15–30°",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = bloque de 1.8 km de largo, 0.76 km de ancho, 0.14 km bajo el mar: una maqueta, no a escala). Para verlo entero en 9:16: dist_m ≈ 3400 × tamano con mira_lev_m ≈ 250 × tamano",
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1
+  },
+  "alto_cumbre": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuán alta es la sierra (1 = 520 m de maqueta sobre el mar; ilustrativo, no una medida)",
+   "rango": [
+    0.3,
+    1
+   ],
+   "defecto": 0.75
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto bosque cubre la ladera húmeda (0 = campos con árboles sueltos; 1 = bosque cerrado arriba, nuboso en lo alto)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8
+  },
+  "casas_valle": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "casas genéricas en el valle seco (ilustrativas, sin rótulo; 0 si la verificación no las respalda)",
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 0
+  },
+  "rio": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "el río chico que corre por el valle seco, con su franja de monte más verde",
+   "defecto": true
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánta lluvia cae bajo las nubes en la ladera húmeda (a rachas, nunca pareja; 0 = sin lluvia). En la ladera seca no se dibuja",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7
+  },
+  "nubes": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "nubes bajas que suben pegadas a la ladera húmeda, pasan la cumbre y se deshacen al bajar",
+   "defecto": true
+  },
+  "aire": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "flechas del aire: del mar a la cumbre en color frío y de la cumbre al valle en cálido (convención de dibujo, no temperaturas medidas)",
+   "defecto": true
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: la cresta, las quebradas, los árboles, el monte, las nubes y la lluvia",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "sierra",
+  "tipo": "cortesombra",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "alto_cumbre": 0.75,
+  "bosque": 0.8,
+  "casas_valle": 0,
+  "rio": true,
+  "lluvia": 0.7,
+  "nubes": true,
+  "aire": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el mar translúcido con su fondo y la playa",
+  "la ladera húmeda: campos abajo, bosque arriba y bosque nuboso en lo alto, con quebradas y arroyos que bajan al mar",
+  "la cumbre de la sierra, con la cresta que sube y baja a lo largo",
+  "la ladera seca parda con monte bajo",
+  "el valle seco con monte bajo disperso y su río chico (y casas genéricas si se piden)",
+  "las caras del bloque: suelo húmedo u oscuro y pálido arriba, roca en capas abajo, el agua del mar",
+  "nubes bajas pegadas a la ladera húmeda que se deshacen al pasar la cumbre",
+  "lluvia a rachas bajo las nubes",
+  "flechas del aire, frías al subir y cálidas al bajar"
+ ],
+ "animado": "las nubes suben por la ladera húmeda, pasan la cumbre y se deshacen; la lluvia cae a rachas; las flechas del aire van del mar al valle cambiando de color en la cumbre (todo función de t); de noche, las ventanas de las casas (si las hay) se encienden",
+ "gente": false,
+ "distancia_m": [
+  700,
+  4200
+ ],
+ "caja_m": [
+  1800,
+  760,
+  560
+ ]
+}

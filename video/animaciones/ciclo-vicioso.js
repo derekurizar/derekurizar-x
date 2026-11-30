@@ -1,9 +1,9 @@
 // Animación «ciclo-vicioso» (semilla de la biblioteca, mecanismo «ciclo»): 3–6 nodos repartidos en un anillo
-// (una elipse que llena el lienzo), cada uno con el texto de su paso. Al entrar la escena se ven tenues todos los
-// nodos y las pistas punteadas entre ellos, que fluyen despacio en el sentido del ciclo. Cuando la voz dice el paso i,
+// (una elipse que llena el lienzo), cada uno con el texto de su paso. Al entrar la escena se ven tenues las pistas
+// punteadas entre los nodos (quietas); cada nodo aparece con su paso. Cuando la voz dice el paso i,
 // su nodo se enciende y la flecha que llega a él se dibuja. Al encenderse el último se dibuja, en acento, la flecha de
-// regreso al primero (la que cierra el ciclo) y desde ahí un pulso da vueltas al anillo; cada vuelta completa refuerza
-// el anillo (trazo más grueso, más acento, halo más visible), con tope a las tres vueltas. Los nodos se iluminan cuando
+// regreso al primero (la que cierra el ciclo) y desde ahí un pulso da UNA vuelta al anillo y lo refuerza
+// (trazo más grueso, más acento, halo más visible); luego todo queda quieto (A1, m102). Los nodos se iluminan cuando
 // el pulso pasa por ellos. Estilo Noche: el nodo del paso que suena se llena de acento con el texto en --tinta-acento
 // (en el lazo, el que toca el pulso se marca con borde y texto en acento); los demás, contorno y texto crema (lo ya
 // dicho al 50 %).
@@ -32,9 +32,10 @@ ANIM.registrar('ciclo-vicioso', {
 
     // nodos: cajas redondeadas con el texto del paso
     let fs = ctx.F45 ? 44 : 48, pw = Math.min(360, Math.round(W * 0.45));
-    this.nodos = P.pasos.map((txt) => {
+    this.nodos = P.pasos.map((txt, i) => {
       const el = document.createElement('div');
       el.textContent = txt;
+      el.setAttribute('data-paso', i);   // A2 (m103)
       lienzo.appendChild(el);
       return el;
     });
@@ -136,14 +137,12 @@ ANIM.registrar('ciclo-vicioso', {
 
     // vueltas del pulso: arranca cuando se cierra el ciclo
     // el pulso sale del último nodo y él mismo dibuja la flecha de cierre; luego sigue dando vueltas
-    const tLazo = s(n - 1) + 0.4, periodo = 2.4;
-    const u = (t - tLazo) / periodo;
-    let ref = 0;                                    // refuerzo 0..1, sube al completar cada vuelta
-    if (u >= 1) {
-      const k = Math.floor(u);
-      ref = Math.min(3, k - 1 + eo((u - k) / 0.3)) / 3;
-    }
-    const enLazo = u >= 0;
+    // m102 (A1, cámara quieta 2026-11-07): el pulso da UNA vuelta al cerrarse el ciclo (1 s), refuerza el anillo y se
+    // queda en el último nodo; sin pistas que fluyen ni nodos que respiran. Ningún nodo antes de su paso (A2)
+    const tLazo = s(n - 1) + 0.2, periodo = 1.0;
+    const uR = (t - tLazo) / periodo, u = Math.min(1, uR);
+    const ref = uR >= 1 ? eo(clamp((uR - 1) / 0.25)) / 3 : 0;   // refuerzo de una vuelta
+    const enLazo = uR >= 0;
     const angPulso = this.ang[n - 1] + 2 * Math.PI * Math.max(0, u);
 
     // halo
@@ -155,7 +154,6 @@ ANIM.registrar('ciclo-vicioso', {
     this.flechas.forEach((f, j) => {
       const p = f.cierre ? (u <= 0 ? 0 : clamp((angPulso - f.a0) / (f.a1 - f.a0))) : eo((t - s(j)) / 0.55);
       f.pista.style.opacity = (fant * (1 - p)).toFixed(3);
-      f.pista.style.strokeDashoffset = (-t * 22).toFixed(1);
       const color = f.cierre ? 'var(--acento)'
         : `color-mix(in srgb, var(--acento) ${(70 * ref).toFixed(1)}%, var(--ink))`;
       f.linea.style.stroke = color;
@@ -172,7 +170,7 @@ ANIM.registrar('ciclo-vicioso', {
     this.estela.forEach((c, k) => {
       const [x, y] = this.pt(angPulso - 0.07 * k);
       c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1));
-      c.style.opacity = (enLazo ? eo(u / 0.15) * (1 - k / 6) * (0.8 + 0.2 * ref) : 0).toFixed(3);
+      c.style.opacity = (enLazo ? eo(clamp(u / 0.15)) * (1 - eo(clamp((uR - 1) / 0.25))) * (1 - k / 6) : 0).toFixed(3);
     });
 
     // nodos
@@ -183,17 +181,14 @@ ANIM.registrar('ciclo-vicioso', {
       let d = (angPulso - this.ang[i]) % (2 * Math.PI);
       if (d < 0) d += 2 * Math.PI;
       if (d > Math.PI) d -= 2 * Math.PI;
-      const cerca = enLazo ? Math.max(0, 1 - Math.abs(d) / 0.45) * eo(u / 0.15) : 0;
-      const respira = enLazo
-        ? 0.012 * Math.sin(2 * Math.PI * (t / 2.6 + i / n))
-        : (i === activo ? 0.022 * Math.sin(2 * Math.PI * (t - s(i)) / 2.4) * on : 0);
-      const esc = 0.95 + 0.05 * on + respira + 0.035 * cerca;
+      const cerca = enLazo ? Math.max(0, 1 - Math.abs(d) / 0.45) * eo(clamp(u / 0.15)) * (1 - eo(clamp((uR - 1) / 0.25))) : 0;
+      const esc = 0.95 + 0.05 * on + 0.035 * cerca;
       el.style.transform = `scale(${esc.toFixed(4)})`;
       // relleno de acento (0–1) solo para el paso que suena; el último lo conserva un momento ya en el lazo y se apaga
       // rápido (sin medios tonos largos). En el lazo, el nodo que toca el pulso se marca con borde y texto en acento.
       const lleno = enLazo ? (i === n - 1 ? 1 - eo((u - 0.35) / 0.12) : 0) : (i === activo ? on : 0);
       const marca = Math.max(lleno, cerca);
-      el.style.opacity = (enLazo ? 0.55 + 0.45 * marca : Math.max(0.35 * fant, on * (i < activo ? 0.5 : 1))).toFixed(3);
+      el.style.opacity = (enLazo ? 0.55 + 0.45 * marca : on * (i < activo ? 0.5 : 1)).toFixed(3);
       el.style.background = `color-mix(in srgb, var(--acento) ${(100 * lleno).toFixed(1)}%, var(--bg))`;
       el.style.color = lleno > 0.5 ? 'var(--tinta-acento, var(--bg))'
         : `color-mix(in srgb, var(--acento) ${(100 * cerca).toFixed(1)}%, var(--ink))`;

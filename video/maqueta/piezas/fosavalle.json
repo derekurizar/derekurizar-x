@@ -1,0 +1,203 @@
+{
+ "tipo": "fosavalle",
+ "clase": "pieza",
+ "cuando": "un valle cortado en vertical: fosa entre dos horst, relleno de pómez con su acuífero, ceniza que encierra y roca fracturada con agua",
+ "parametros": {
+  "puntos": {
+   "tipo": "puntos",
+   "requerido": true,
+   "min": 2,
+   "descripcion": "la línea del corte [[lon, lat], …] de un borde del valle al otro (oeste → este); geodatos verificados como una cifra. La cara del corte mira al sur: de frente con azimut = 0 si la línea va oeste–este (en general, azimut = rumbo de la línea), elevación 12–25°, dist_km ≈ 1.6 × el largo del corte"
+  },
+  "abre_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el frente empieza a abrirse (de la superficie hacia abajo, con un filo que brilla). Sin él, el corte se ve abierto desde el cuadro 0"
+  },
+  "abre_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    20
+   ],
+   "defecto": 2.5,
+   "descripcion": "cuánto tarda en abrirse del todo"
+  },
+  "profundo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    100,
+    3000
+   ],
+   "defecto": 500,
+   "descripcion": "cuánto baja la cara bajo el suelo (exagerada como el relieve, ×2 si es esquemática). Ilustrativo: ni espesores ni profundidades son cifras; un número va en la capa 2D con su respaldo"
+  },
+  "fosa_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.05,
+    0.6
+   ],
+   "defecto": 0.22,
+   "descripcion": "dónde corta la falla oeste la superficie (fracción del corte desde el primer punto): antes queda el horst oeste. Esquemático"
+  },
+  "fosa_hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.4,
+    0.95
+   ],
+   "defecto": 0.8,
+   "descripcion": "dónde corta la falla este la superficie: después queda el horst este. Esquemático"
+  },
+  "relleno": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.1,
+    0.7
+   ],
+   "defecto": 0.42,
+   "descripcion": "el espesor del relleno de pómez en la fosa, como fracción de la cara (proporción de dibujo, no un espesor)"
+  },
+  "ceniza": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.03,
+    0.3
+   ],
+   "defecto": 0.1,
+   "descripcion": "el espesor de la capa de ceniza que encierra la roca, como fracción de la cara (en los horst, el 60 %)"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "dónde está el nivel del agua dentro del relleno: 1 = cerca de la superficie, 0 = en la base del relleno (sin franja saturada). Ilustrativo"
+  },
+  "nivel_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "a dónde baja (o sube) el nivel entre `baja_desde` y `baja_desde + baja_dur`: el acuífero superior que se adelgaza. Ilustrativo, sin cifra"
+  },
+  "baja_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el nivel empieza a ir a `nivel_final`"
+  },
+  "baja_dur": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.3,
+    30
+   ],
+   "defecto": 3,
+   "descripcion": "cuánto tarda el nivel en llegar a `nivel_final`"
+  },
+  "luces": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "de noche, luces de una ciudad genérica sobre la fosa, del lado norte del corte (titilan; de día, apagadas)"
+  },
+  "esquematica": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "duplica la profundidad dibujada y declara el corte esquemático (el pie lo dice: «corte esquemático»)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: las vetas de las fracturas, las capas del relleno y las luces"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "valle",
+  "tipo": "fosavalle",
+  "puntos": [
+   [
+    -90.606,
+    14.631
+   ],
+   [
+    -90.55,
+    14.6
+   ],
+   [
+    -90.495,
+    14.569
+   ]
+  ],
+  "abre_desde": 0.2,
+  "abre_dur": 1.5,
+  "profundo_m": 500,
+  "relleno": 0.42,
+  "ceniza": 0.1,
+  "nivel": 0.6,
+  "esquematica": true
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la cara del corte colgada del relieve real a lo largo de la línea, con su piel de suelo y un marco",
+  "dos fallas normales que bajan hacia el centro: la fosa (graben) entre dos bloques levantados (horst) y el corrimiento de las capas en cada falla",
+  "el relleno de pómez en capas onduladas con granos claros; sobre los horst, solo una cubierta delgada",
+  "la franja saturada bajo el nivel del agua (acuífero superior) en el acento, con gotas que se corren y la línea del nivel que ondula",
+  "la capa de ceniza laminada que encierra",
+  "la roca volcánica fracturada con el agua en sus fracturas (acuífero inferior)",
+  "de noche, luces de una ciudad genérica sobre la fosa"
+ ],
+ "animado": "el frente se abre de la superficie hacia abajo con un filo que brilla (abre_desde); las gotas del acuífero superior se corren despacio hacia el centro de la fosa, el nivel ondula, el agua de las fracturas late y las luces titilan (todo función de t); con nivel_final el nivel baja; `resaltar` con `elemento` (<id>.superior, .inferior, .ceniza, .horst-oeste, .horst-este, .nivel, .fosa) aviva esa capa y atenúa lo demás",
+ "gente": false,
+ "distancia_m": [
+  12000,
+  40000
+ ],
+ "caja_m": [
+  13000,
+  300,
+  1000
+ ],
+ "publica": [
+  "horst-oeste",
+  "horst-este",
+  "superior",
+  "inferior",
+  "ceniza",
+  "nivel",
+  "fosa"
+ ]
+}

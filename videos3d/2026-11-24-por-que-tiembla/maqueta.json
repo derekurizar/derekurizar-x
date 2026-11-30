@@ -1,0 +1,2106 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "noche",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 98.8333,
+  "protagonista": "motagua-polochic",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "2025 · INSIVUMEH",
+        "texto": "Unos 32 sismos al día",
+        "hasta": 4.9667
+      },
+      {
+        "t": 15.8,
+        "kicker": "1 · EN EL MAR",
+        "texto": "La subducción",
+        "hasta": 18.8
+      },
+      {
+        "t": 27.2667,
+        "kicker": "2 · CRUZA EL PAÍS",
+        "texto": "Polochic y Motagua",
+        "hasta": 30.2667
+      },
+      {
+        "t": 38.7,
+        "kicker": "3 · BAJO LAS CIUDADES",
+        "texto": "Fallas cortas, adentro",
+        "hasta": 41.7
+      },
+      {
+        "t": 50.0667,
+        "kicker": "JULIO DE 2025 · INSIVUMEH",
+        "texto": "Jalpatagua, Jutiapa",
+        "hasta": 53.0667
+      },
+      {
+        "t": 65.2333,
+        "kicker": "ESQUEMA",
+        "texto": "La Tierra, cortada",
+        "hasta": 68.2333
+      },
+      {
+        "t": 79.7667,
+        "kicker": "¿DE CUÁL SALE LA MAYORÍA?",
+        "texto": "De la corteza",
+        "hasta": 84.1667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "32",
+        "rotulo": "sismos al día en promedio, 2025",
+        "t": 2.6,
+        "hasta": 5.6
+      },
+      {
+        "valor": "2012",
+        "rotulo": "sismo de subducción",
+        "fuente": "USGS",
+        "t": 24.5667,
+        "hasta": 27.5667
+      },
+      {
+        "valor": "5.8 y 5.7",
+        "rotulo": "de magnitud local, los dos sismos",
+        "t": 55.6333,
+        "hasta": 58.8333
+      },
+      {
+        "valor": "5 a 10 km",
+        "rotulo": "de profundidad",
+        "t": 60.5667,
+        "hasta": 65.2333
+      },
+      {
+        "valor": "11,811",
+        "rotulo": "sismos registrados en 2025",
+        "fuente": "INSIVUMEH",
+        "t": 68.3667,
+        "hasta": 70.5667
+      },
+      {
+        "valor": "1,415",
+        "rotulo": "de subducción en 2025",
+        "fuente": "INSIVUMEH",
+        "t": 73.0,
+        "hasta": 76.5
+      },
+      {
+        "valor": "9,409",
+        "rotulo": "corticales",
+        "fuente": "INSIVUMEH",
+        "t": 76.5,
+        "hasta": 84.1667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.222
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.254,
+        "end": 0.802
+      },
+      {
+        "text": "y",
+        "start": 0.886,
+        "end": 0.918
+      },
+      {
+        "text": "sus",
+        "start": 0.992,
+        "end": 1.14
+      },
+      {
+        "text": "alrededores",
+        "start": 1.193,
+        "end": 1.784
+      },
+      {
+        "text": "se",
+        "start": 1.805,
+        "end": 1.868
+      },
+      {
+        "text": "registran",
+        "start": 1.932,
+        "end": 2.406
+      },
+      {
+        "text": "unos",
+        "start": 2.512,
+        "end": 2.786
+      },
+      {
+        "text": "32",
+        "start": 2.86,
+        "end": 3.535
+      },
+      {
+        "text": "sismos",
+        "start": 3.588,
+        "end": 4.011
+      },
+      {
+        "text": "cada",
+        "start": 4.085,
+        "end": 4.338
+      },
+      {
+        "text": "día.",
+        "start": 4.391,
+        "end": 4.813
+      },
+      {
+        "text": "Es",
+        "start": 5.114,
+        "end": 5.272
+      },
+      {
+        "text": "que",
+        "start": 5.304,
+        "end": 5.368
+      },
+      {
+        "text": "el",
+        "start": 5.399,
+        "end": 5.462
+      },
+      {
+        "text": "país",
+        "start": 5.526,
+        "end": 5.895
+      },
+      {
+        "text": "está",
+        "start": 5.959,
+        "end": 6.212
+      },
+      {
+        "text": "donde",
+        "start": 6.265,
+        "end": 6.465
+      },
+      {
+        "text": "se",
+        "start": 6.497,
+        "end": 6.592
+      },
+      {
+        "text": "tocan",
+        "start": 6.645,
+        "end": 6.95
+      },
+      {
+        "text": "tres",
+        "start": 7.003,
+        "end": 7.193
+      },
+      {
+        "text": "placas:",
+        "start": 7.257,
+        "end": 7.806
+      },
+      {
+        "text": "Cocos,",
+        "start": 8.101,
+        "end": 8.703
+      },
+      {
+        "text": "Norteamérica",
+        "start": 8.84,
+        "end": 9.589
+      },
+      {
+        "text": "y",
+        "start": 9.695,
+        "end": 9.737
+      },
+      {
+        "text": "el",
+        "start": 9.789,
+        "end": 9.853
+      },
+      {
+        "text": "Caribe.",
+        "start": 9.906,
+        "end": 10.465
+      },
+      {
+        "text": "Por",
+        "start": 10.761,
+        "end": 10.919
+      },
+      {
+        "text": "eso",
+        "start": 10.961,
+        "end": 11.109
+      },
+      {
+        "text": "tiembla",
+        "start": 11.162,
+        "end": 11.542
+      },
+      {
+        "text": "desde",
+        "start": 11.595,
+        "end": 11.817
+      },
+      {
+        "text": "tres",
+        "start": 11.859,
+        "end": 12.069
+      },
+      {
+        "text": "lugares",
+        "start": 12.133,
+        "end": 12.534
+      },
+      {
+        "text": "distintos.",
+        "start": 12.566,
+        "end": 13.305
+      },
+      {
+        "text": "¿De",
+        "start": 13.495,
+        "end": 13.738
+      },
+      {
+        "text": "cuál",
+        "start": 13.79,
+        "end": 13.99
+      },
+      {
+        "text": "sale",
+        "start": 14.064,
+        "end": 14.329
+      },
+      {
+        "text": "la",
+        "start": 14.381,
+        "end": 14.444
+      },
+      {
+        "text": "mayoría?",
+        "start": 14.487,
+        "end": 15.331
+      },
+      {
+        "text": "El",
+        "start": 15.8,
+        "end": 15.948
+      },
+      {
+        "text": "primero",
+        "start": 15.979,
+        "end": 16.296
+      },
+      {
+        "text": "está",
+        "start": 16.349,
+        "end": 16.549
+      },
+      {
+        "text": "en",
+        "start": 16.602,
+        "end": 16.665
+      },
+      {
+        "text": "el",
+        "start": 16.718,
+        "end": 16.782
+      },
+      {
+        "text": "mar.",
+        "start": 16.845,
+        "end": 17.277
+      },
+      {
+        "text": "Frente",
+        "start": 17.573,
+        "end": 17.879
+      },
+      {
+        "text": "a",
+        "start": 17.932,
+        "end": 17.953
+      },
+      {
+        "text": "la",
+        "start": 17.995,
+        "end": 18.059
+      },
+      {
+        "text": "costa",
+        "start": 18.112,
+        "end": 18.396
+      },
+      {
+        "text": "del",
+        "start": 18.438,
+        "end": 18.523
+      },
+      {
+        "text": "Pacífico,",
+        "start": 18.575,
+        "end": 19.125
+      },
+      {
+        "text": "según",
+        "start": 19.156,
+        "end": 19.494
+      },
+      {
+        "text": "el",
+        "start": 19.557,
+        "end": 19.653
+      },
+      {
+        "text": "INSIVUMEH,",
+        "start": 19.737,
+        "end": 20.803
+      },
+      {
+        "text": "Cocos",
+        "start": 20.908,
+        "end": 21.309
+      },
+      {
+        "text": "se",
+        "start": 21.415,
+        "end": 21.531
+      },
+      {
+        "text": "mete",
+        "start": 21.584,
+        "end": 21.753
+      },
+      {
+        "text": "por",
+        "start": 21.795,
+        "end": 21.901
+      },
+      {
+        "text": "debajo",
+        "start": 21.954,
+        "end": 22.291
+      },
+      {
+        "text": "del",
+        "start": 22.334,
+        "end": 22.428
+      },
+      {
+        "text": "Caribe.",
+        "start": 22.481,
+        "end": 22.987
+      },
+      {
+        "text": "De",
+        "start": 23.465,
+        "end": 23.581
+      },
+      {
+        "text": "ahí",
+        "start": 23.613,
+        "end": 23.729
+      },
+      {
+        "text": "salió",
+        "start": 23.792,
+        "end": 24.056
+      },
+      {
+        "text": "el",
+        "start": 24.099,
+        "end": 24.151
+      },
+      {
+        "text": "sismo",
+        "start": 24.236,
+        "end": 24.584
+      },
+      {
+        "text": "de",
+        "start": 24.626,
+        "end": 24.701
+      },
+      {
+        "text": "2012",
+        "start": 24.806,
+        "end": 25.734
+      },
+      {
+        "text": "frente",
+        "start": 25.798,
+        "end": 26.083
+      },
+      {
+        "text": "a",
+        "start": 26.136,
+        "end": 26.157
+      },
+      {
+        "text": "Champerico.",
+        "start": 26.22,
+        "end": 27.054
+      },
+      {
+        "text": "El",
+        "start": 27.468,
+        "end": 27.594
+      },
+      {
+        "text": "segundo",
+        "start": 27.647,
+        "end": 28.09
+      },
+      {
+        "text": "cruza",
+        "start": 28.153,
+        "end": 28.449
+      },
+      {
+        "text": "el",
+        "start": 28.47,
+        "end": 28.523
+      },
+      {
+        "text": "país,",
+        "start": 28.586,
+        "end": 29.199
+      },
+      {
+        "text": "del",
+        "start": 29.336,
+        "end": 29.473
+      },
+      {
+        "text": "Caribe",
+        "start": 29.515,
+        "end": 29.884
+      },
+      {
+        "text": "hacia",
+        "start": 29.948,
+        "end": 30.264
+      },
+      {
+        "text": "el",
+        "start": 30.296,
+        "end": 30.359
+      },
+      {
+        "text": "oeste:",
+        "start": 30.423,
+        "end": 31.003
+      },
+      {
+        "text": "las",
+        "start": 31.225,
+        "end": 31.351
+      },
+      {
+        "text": "fallas",
+        "start": 31.415,
+        "end": 31.731
+      },
+      {
+        "text": "del",
+        "start": 31.763,
+        "end": 31.859
+      },
+      {
+        "text": "Polochic",
+        "start": 31.911,
+        "end": 32.418
+      },
+      {
+        "text": "y",
+        "start": 32.491,
+        "end": 32.544
+      },
+      {
+        "text": "del",
+        "start": 32.629,
+        "end": 32.755
+      },
+      {
+        "text": "Motagua.",
+        "start": 32.829,
+        "end": 33.505
+      },
+      {
+        "text": "Ahí",
+        "start": 33.853,
+        "end": 34.169
+      },
+      {
+        "text": "Norteamérica",
+        "start": 34.275,
+        "end": 34.866
+      },
+      {
+        "text": "y",
+        "start": 34.919,
+        "end": 34.94
+      },
+      {
+        "text": "el",
+        "start": 34.972,
+        "end": 35.014
+      },
+      {
+        "text": "Caribe",
+        "start": 35.067,
+        "end": 35.405
+      },
+      {
+        "text": "se",
+        "start": 35.458,
+        "end": 35.531
+      },
+      {
+        "text": "deslizan",
+        "start": 35.584,
+        "end": 36.08
+      },
+      {
+        "text": "de",
+        "start": 36.122,
+        "end": 36.186
+      },
+      {
+        "text": "lado,",
+        "start": 36.228,
+        "end": 36.649
+      },
+      {
+        "text": "una",
+        "start": 36.787,
+        "end": 37.04
+      },
+      {
+        "text": "contra",
+        "start": 37.104,
+        "end": 37.42
+      },
+      {
+        "text": "la",
+        "start": 37.473,
+        "end": 37.537
+      },
+      {
+        "text": "otra.",
+        "start": 37.61,
+        "end": 38.244
+      },
+      {
+        "text": "El",
+        "start": 38.7,
+        "end": 38.837
+      },
+      {
+        "text": "tercero",
+        "start": 38.879,
+        "end": 39.312
+      },
+      {
+        "text": "está",
+        "start": 39.396,
+        "end": 39.661
+      },
+      {
+        "text": "más",
+        "start": 39.724,
+        "end": 39.935
+      },
+      {
+        "text": "cerca",
+        "start": 39.956,
+        "end": 40.273
+      },
+      {
+        "text": "todavía:",
+        "start": 40.325,
+        "end": 40.99
+      },
+      {
+        "text": "fallas",
+        "start": 41.539,
+        "end": 41.919
+      },
+      {
+        "text": "cortas",
+        "start": 41.993,
+        "end": 42.405
+      },
+      {
+        "text": "dentro",
+        "start": 42.468,
+        "end": 42.764
+      },
+      {
+        "text": "de",
+        "start": 42.805,
+        "end": 42.848
+      },
+      {
+        "text": "la",
+        "start": 42.89,
+        "end": 42.954
+      },
+      {
+        "text": "placa",
+        "start": 43.016,
+        "end": 43.334
+      },
+      {
+        "text": "del",
+        "start": 43.375,
+        "end": 43.481
+      },
+      {
+        "text": "Caribe.",
+        "start": 43.534,
+        "end": 44.094
+      },
+      {
+        "text": "La",
+        "start": 44.558,
+        "end": 44.653
+      },
+      {
+        "text": "capital",
+        "start": 44.685,
+        "end": 45.033
+      },
+      {
+        "text": "está",
+        "start": 45.085,
+        "end": 45.234
+      },
+      {
+        "text": "en",
+        "start": 45.275,
+        "end": 45.328
+      },
+      {
+        "text": "un",
+        "start": 45.413,
+        "end": 45.476
+      },
+      {
+        "text": "valle",
+        "start": 45.518,
+        "end": 45.761
+      },
+      {
+        "text": "hundido",
+        "start": 45.793,
+        "end": 46.31
+      },
+      {
+        "text": "entre",
+        "start": 46.384,
+        "end": 46.637
+      },
+      {
+        "text": "dos",
+        "start": 46.7,
+        "end": 46.922
+      },
+      {
+        "text": "de",
+        "start": 46.985,
+        "end": 47.07
+      },
+      {
+        "text": "ellas,",
+        "start": 47.155,
+        "end": 47.682
+      },
+      {
+        "text": "las",
+        "start": 47.935,
+        "end": 48.062
+      },
+      {
+        "text": "fallas",
+        "start": 48.115,
+        "end": 48.389
+      },
+      {
+        "text": "de",
+        "start": 48.431,
+        "end": 48.495
+      },
+      {
+        "text": "Mixco",
+        "start": 48.568,
+        "end": 48.938
+      },
+      {
+        "text": "y",
+        "start": 48.97,
+        "end": 48.991
+      },
+      {
+        "text": "de",
+        "start": 49.054,
+        "end": 49.117
+      },
+      {
+        "text": "Pinula.",
+        "start": 49.17,
+        "end": 49.772
+      },
+      {
+        "text": "En",
+        "start": 50.341,
+        "end": 50.479
+      },
+      {
+        "text": "julio",
+        "start": 50.509,
+        "end": 50.774
+      },
+      {
+        "text": "de",
+        "start": 50.816,
+        "end": 50.869
+      },
+      {
+        "text": "2025,",
+        "start": 50.911,
+        "end": 52.103
+      },
+      {
+        "text": "la",
+        "start": 52.125,
+        "end": 52.188
+      },
+      {
+        "text": "de",
+        "start": 52.23,
+        "end": 52.283
+      },
+      {
+        "text": "Jalpatagua,",
+        "start": 52.325,
+        "end": 53.032
+      },
+      {
+        "text": "en",
+        "start": 53.075,
+        "end": 53.138
+      },
+      {
+        "text": "Jutiapa,",
+        "start": 53.19,
+        "end": 53.866
+      },
+      {
+        "text": "dio",
+        "start": 54.003,
+        "end": 54.193
+      },
+      {
+        "text": "dos",
+        "start": 54.299,
+        "end": 54.531
+      },
+      {
+        "text": "sismos",
+        "start": 54.594,
+        "end": 54.985
+      },
+      {
+        "text": "de",
+        "start": 55.027,
+        "end": 55.079
+      },
+      {
+        "text": "magnitud",
+        "start": 55.122,
+        "end": 55.681
+      },
+      {
+        "text": "5.8",
+        "start": 55.871,
+        "end": 56.99
+      },
+      {
+        "text": "y",
+        "start": 57.18,
+        "end": 57.286
+      },
+      {
+        "text": "5.7.",
+        "start": 57.37,
+        "end": 58.689
+      },
+      {
+        "text": "Nacieron",
+        "start": 59.09,
+        "end": 59.502
+      },
+      {
+        "text": "a",
+        "start": 59.544,
+        "end": 59.566
+      },
+      {
+        "text": "entre",
+        "start": 59.608,
+        "end": 59.85
+      },
+      {
+        "text": "5",
+        "start": 59.893,
+        "end": 60.336
+      },
+      {
+        "text": "y",
+        "start": 60.409,
+        "end": 60.441
+      },
+      {
+        "text": "10",
+        "start": 60.547,
+        "end": 60.759
+      },
+      {
+        "text": "kilómetros",
+        "start": 60.821,
+        "end": 61.423
+      },
+      {
+        "text": "de",
+        "start": 61.455,
+        "end": 61.497
+      },
+      {
+        "text": "profundidad,",
+        "start": 61.539,
+        "end": 62.309
+      },
+      {
+        "text": "y",
+        "start": 62.468,
+        "end": 62.542
+      },
+      {
+        "text": "por",
+        "start": 62.605,
+        "end": 62.742
+      },
+      {
+        "text": "eso",
+        "start": 62.795,
+        "end": 63.09
+      },
+      {
+        "text": "se",
+        "start": 63.28,
+        "end": 63.397
+      },
+      {
+        "text": "sintieron",
+        "start": 63.439,
+        "end": 63.935
+      },
+      {
+        "text": "fuerte.",
+        "start": 64.009,
+        "end": 64.769
+      },
+      {
+        "text": "Entonces,",
+        "start": 65.233,
+        "end": 65.993
+      },
+      {
+        "text": "¿de",
+        "start": 66.046,
+        "end": 66.341
+      },
+      {
+        "text": "cuál",
+        "start": 66.383,
+        "end": 66.573
+      },
+      {
+        "text": "sale",
+        "start": 66.648,
+        "end": 66.911
+      },
+      {
+        "text": "la",
+        "start": 66.964,
+        "end": 67.028
+      },
+      {
+        "text": "mayoría?",
+        "start": 67.07,
+        "end": 67.756
+      },
+      {
+        "text": "De",
+        "start": 68.221,
+        "end": 68.326
+      },
+      {
+        "text": "los",
+        "start": 68.368,
+        "end": 68.516
+      },
+      {
+        "text": "11,811",
+        "start": 68.621,
+        "end": 70.293
+      },
+      {
+        "text": "sismos",
+        "start": 70.335,
+        "end": 70.821
+      },
+      {
+        "text": "de",
+        "start": 71.074,
+        "end": 71.18
+      },
+      {
+        "text": "2025,",
+        "start": 71.222,
+        "end": 72.457
+      },
+      {
+        "text": "solo",
+        "start": 72.858,
+        "end": 73.153
+      },
+      {
+        "text": "1,415",
+        "start": 73.238,
+        "end": 74.805
+      },
+      {
+        "text": "fueron",
+        "start": 74.995,
+        "end": 75.333
+      },
+      {
+        "text": "de",
+        "start": 75.375,
+        "end": 75.439
+      },
+      {
+        "text": "subducción.",
+        "start": 75.481,
+        "end": 76.293
+      },
+      {
+        "text": "9,409",
+        "start": 76.701,
+        "end": 78.471
+      },
+      {
+        "text": "fueron",
+        "start": 78.524,
+        "end": 78.777
+      },
+      {
+        "text": "corticales:",
+        "start": 78.83,
+        "end": 79.622
+      },
+      {
+        "text": "nacieron",
+        "start": 80.023,
+        "end": 80.519
+      },
+      {
+        "text": "en",
+        "start": 80.572,
+        "end": 80.614
+      },
+      {
+        "text": "la",
+        "start": 80.656,
+        "end": 80.709
+      },
+      {
+        "text": "corteza,",
+        "start": 80.762,
+        "end": 81.447
+      },
+      {
+        "text": "la",
+        "start": 81.585,
+        "end": 81.669
+      },
+      {
+        "text": "roca",
+        "start": 81.733,
+        "end": 81.996
+      },
+      {
+        "text": "donde",
+        "start": 82.049,
+        "end": 82.261
+      },
+      {
+        "text": "están",
+        "start": 82.303,
+        "end": 82.545
+      },
+      {
+        "text": "el",
+        "start": 82.588,
+        "end": 82.641
+      },
+      {
+        "text": "segundo",
+        "start": 82.683,
+        "end": 83.115
+      },
+      {
+        "text": "y",
+        "start": 83.179,
+        "end": 83.2
+      },
+      {
+        "text": "el",
+        "start": 83.242,
+        "end": 83.295
+      },
+      {
+        "text": "tercero.",
+        "start": 83.347,
+        "end": 83.96
+      },
+      {
+        "text": "La",
+        "start": 84.34,
+        "end": 84.425
+      },
+      {
+        "text": "mayoría",
+        "start": 84.467,
+        "end": 84.794
+      },
+      {
+        "text": "no",
+        "start": 84.837,
+        "end": 84.899
+      },
+      {
+        "text": "viene",
+        "start": 84.942,
+        "end": 85.121
+      },
+      {
+        "text": "del",
+        "start": 85.164,
+        "end": 85.269
+      },
+      {
+        "text": "mar.",
+        "start": 85.322,
+        "end": 85.68
+      },
+      {
+        "text": "Viene",
+        "start": 86.082,
+        "end": 86.346
+      },
+      {
+        "text": "de",
+        "start": 86.399,
+        "end": 86.472
+      },
+      {
+        "text": "debajo",
+        "start": 86.536,
+        "end": 87.021
+      },
+      {
+        "text": "de",
+        "start": 87.074,
+        "end": 87.148
+      },
+      {
+        "text": "donde",
+        "start": 87.2,
+        "end": 87.443
+      },
+      {
+        "text": "vivimos.",
+        "start": 87.496,
+        "end": 88.277
+      },
+      {
+        "text": "En",
+        "start": 88.733,
+        "end": 88.944
+      },
+      {
+        "text": "Guatemala",
+        "start": 88.987,
+        "end": 89.482
+      },
+      {
+        "text": "y",
+        "start": 89.525,
+        "end": 89.546
+      },
+      {
+        "text": "sus",
+        "start": 89.599,
+        "end": 89.747
+      },
+      {
+        "text": "alrededores,",
+        "start": 89.81,
+        "end": 90.538
+      },
+      {
+        "text": "el",
+        "start": 90.581,
+        "end": 90.696
+      },
+      {
+        "text": "temblor",
+        "start": 90.76,
+        "end": 91.129
+      },
+      {
+        "text": "que",
+        "start": 91.203,
+        "end": 91.309
+      },
+      {
+        "text": "más",
+        "start": 91.425,
+        "end": 91.689
+      },
+      {
+        "text": "se",
+        "start": 91.71,
+        "end": 91.783
+      },
+      {
+        "text": "repite",
+        "start": 91.858,
+        "end": 92.28
+      },
+      {
+        "text": "no",
+        "start": 92.385,
+        "end": 92.543
+      },
+      {
+        "text": "llega",
+        "start": 92.564,
+        "end": 92.934
+      },
+      {
+        "text": "de",
+        "start": 92.976,
+        "end": 93.04
+      },
+      {
+        "text": "lejos:",
+        "start": 93.092,
+        "end": 93.631
+      },
+      {
+        "text": "nace",
+        "start": 94.095,
+        "end": 94.432
+      },
+      {
+        "text": "bajo",
+        "start": 94.475,
+        "end": 94.707
+      },
+      {
+        "text": "nuestros",
+        "start": 94.739,
+        "end": 95.098
+      },
+      {
+        "text": "pies.",
+        "start": 95.161,
+        "end": 96.037
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        15.8,
+        65.2333
+      ]
+    },
+    "seguir": {
+      "t": 46.4667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Fallas: GEM · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no es un lugar real",
+    "cierre": {
+      "t": 89.9333,
+      "frase": "El temblor que más se repite nace bajo nuestros pies.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "placas": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "lugares": {
+        "placa-cocos": {
+          "lon": -91.8,
+          "lat": 13.0,
+          "nombre": "Placa de Cocos"
+        },
+        "placa-norteamerica": {
+          "lon": -90.3,
+          "lat": 15.75,
+          "nombre": "Placa de Norteamérica"
+        },
+        "placa-caribe": {
+          "lon": -89.9,
+          "lat": 14.45,
+          "nombre": "Placa del Caribe"
+        },
+        "sismo-2012": {
+          "lon": -91.916,
+          "lat": 14.083,
+          "nombre": "Epicentro de 2012"
+        },
+        "polochic": {
+          "lon": -89.64,
+          "lat": 15.38,
+          "nombre": "Falla del Polochic"
+        },
+        "motagua": {
+          "lon": -89.7,
+          "lat": 14.98,
+          "nombre": "Falla del Motagua"
+        },
+        "na-norte": {
+          "lon": -89.7,
+          "lat": 15.6,
+          "nombre": "Norteamérica"
+        },
+        "caribe-sur": {
+          "lon": -89.6,
+          "lat": 14.75,
+          "nombre": "Caribe"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "subduccion",
+          "tipo": "falla",
+          "trazos": [
+            "Middle America Trench megathrust"
+          ]
+        },
+        {
+          "id": "motagua-polochic",
+          "tipo": "falla",
+          "trazos": [
+            "Polochic Fault",
+            "Polochic Fault-Cuilco Segment",
+            "Motagua Fault"
+          ]
+        }
+      ],
+      "protagonista": "motagua-polochic"
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 12,
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "graben",
+          "tipo": "falla",
+          "trazos": [
+            "Mixco Fault",
+            "Guatemala City Fault"
+          ]
+        },
+        {
+          "id": "jalpatagua",
+          "tipo": "falla",
+          "trazos": [
+            "Jalpatagua Fault"
+          ]
+        }
+      ],
+      "protagonista": "graben",
+      "escena": {
+        "que_pasa": "La capital vive en un valle hundido (graben) entre dos fallas normales, Mixco al oeste y Pinula al este; al sur-oriente, la falla de Jalpatagua dio dos sismos someros en julio de 2025.",
+        "quien": "nadie (las luces de los pueblos son la gente)",
+        "con_que": "el relieve del set, las trazas GEM de las fallas y las luces de OpenStreetMap",
+        "se_mueve": "la cámara baja de la región al piso del valle y mira al norte a lo largo del graben, con la capital al fondo entre las dos paredes; las dos fallas se encienden; una onda sale de Jalpatagua y las luces de Jutiapa titilan",
+        "sostiene": [
+          {
+            "que": "el valle de la capital entre las fallas de Mixco (oeste) y Pinula (este)",
+            "hecho": "placas-h11"
+          },
+          {
+            "que": "Mixco, Pinula y Jalpatagua como fallas dentro de la placa del Caribe",
+            "hecho": "placas-h09"
+          },
+          {
+            "que": "los dos sismos someros de Jalpatagua en Jutiapa, julio de 2025",
+            "hecho": "placas-h10"
+          },
+          {
+            "que": "las paredes del valle hundido entre Mixco (oeste) y Pinula (este), con la capital al fondo; relieve exagerado ×12 para leerse",
+            "hecho": "visual-valle-h01"
+          },
+          {
+            "que": "Mixco y Pinula como líneas que cruzan la zona urbana, no como abismo",
+            "hecho": "visual-valle-h04"
+          },
+          {
+            "que": "Jalpatagua como línea corta",
+            "hecho": "visual-valle-h05"
+          },
+          {
+            "que": "el trazo exacto de cada falla (GEM)",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "corteza": {
+      "escala": "esquema",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "cortecorteza",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "angulo_grados": 30,
+          "graben": true,
+          "fallas": 3,
+          "casas": 40,
+          "personas": 12,
+          "conos": 1,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "corte",
+      "escena": {
+        "que_pasa": "Los sismos nacen en dos lugares: en la placa que se hunde frente a la costa (subducción) y en la corteza, la capa de roca de arriba donde están las fallas bajo los pueblos; en 2025 hubo muchos más en la corteza.",
+        "quien": "nadie: es la Tierra cortada; arriba, un pueblo genérico con sus ventanas encendidas y gente en la calle",
+        "con_que": "un bloque-diagrama: mar, placa oceánica que baja, corteza con fallas y un valle hundido, el pueblo encima",
+        "se_mueve": "la placa baja; los focos se encienden por tandas en proporción (pocos en la placa, muchos en la corteza bajo el pueblo); las luces del pueblo titilan",
+        "sostiene": [
+          {
+            "que": "la placa oceánica de Cocos que se hunde bajo la del Caribe frente a la costa, con el mar a un lado",
+            "hecho": "visual-corteza-h01"
+          },
+          {
+            "que": "la placa inclinada hacia el norte, con un ángulo ilustrativo y sin cifras",
+            "hecho": "visual-corteza-h02"
+          },
+          {
+            "que": "los dos grupos de focos de 2025: 9,409 corticales y 1,415 de subducción (un punto por cada 100); los 987 regionales fuera",
+            "hecho": "visual-corteza-h03"
+          },
+          {
+            "que": "la corteza: la capa de roca de arriba donde están las fallas",
+            "hecho": "visual-corteza-h04"
+          },
+          {
+            "que": "sin límite nítido entre corteza y placa cerca de la costa",
+            "hecho": "visual-corteza-h05"
+          },
+          {
+            "que": "fallas cortas poco profundas dentro de la corteza",
+            "hecho": "visual-corteza-h07"
+          },
+          {
+            "que": "el valle hundido entre dos fallas de extensión, como el de la capital",
+            "hecho": "visual-corteza-h08"
+          },
+          {
+            "que": "el pueblo de arriba con casas, calles, ventanas y personas",
+            "generico": true
+          },
+          {
+            "que": "la posición de cada punto dentro de su zona",
+            "generico": true
+          },
+          {
+            "que": "el cono del fondo",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo (dónde nacen los sismos), no un lugar: los puntos se reparten al azar dentro de su zona y solo su cantidad (proporcional) es dato."
+      },
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 3200,
+      "semilla": 5
+    }
+  },
+  "tramos": [
+    {
+      "id": "placas-1",
+      "mundo": "placas",
+      "desde": 0.0,
+      "hasta": 38.7,
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 1250,
+          "azimut": 0,
+          "elevacion": 75,
+          "t": 0.0
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 110,
+          "azimut": -12,
+          "elevacion": 48,
+          "t": 4.8
+        },
+        {
+          "mira": [
+            -90.8,
+            14.1
+          ],
+          "dist_km": 650,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 8.1
+        },
+        {
+          "mira": [
+            -90.7,
+            14.1
+          ],
+          "dist_km": 820,
+          "azimut": 4,
+          "elevacion": 58,
+          "t": 13.5
+        },
+        {
+          "mira": [
+            -90.7,
+            14.1
+          ],
+          "dist_km": 800,
+          "azimut": 8,
+          "elevacion": 57,
+          "t": 15.3333
+        },
+        {
+          "mira": [
+            -91.4,
+            13.7
+          ],
+          "dist_km": 560,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 16.6
+        },
+        {
+          "mira": [
+            -91.5,
+            13.8
+          ],
+          "dist_km": 520,
+          "azimut": -4,
+          "elevacion": 55,
+          "t": 23.0
+        },
+        {
+          "mira": "sismo-2012",
+          "dist_km": 300,
+          "azimut": -8,
+          "elevacion": 50,
+          "t": 24.1
+        },
+        {
+          "mira": "champerico",
+          "dist_km": 300,
+          "azimut": -8,
+          "elevacion": 50,
+          "t": 25.8
+        },
+        {
+          "mira": [
+            -91.0,
+            14.4
+          ],
+          "dist_km": 450,
+          "azimut": -6,
+          "elevacion": 52,
+          "t": 27.0667
+        },
+        {
+          "mira": [
+            -89.3,
+            15.2
+          ],
+          "dist_km": 480,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 29.9333
+        },
+        {
+          "mira": [
+            -90.1,
+            15.1
+          ],
+          "dist_km": 500,
+          "azimut": 0,
+          "elevacion": 57,
+          "t": 32.6333
+        },
+        {
+          "mira": [
+            -89.7,
+            15.05
+          ],
+          "dist_km": 330,
+          "azimut": -10,
+          "elevacion": 52,
+          "t": 35.4667
+        },
+        {
+          "mira": [
+            -89.7,
+            15.05
+          ],
+          "dist_km": 310,
+          "azimut": -14,
+          "elevacion": 52,
+          "t": 38.2333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "dur": 3.0,
+          "t": 0.0
+        },
+        {
+          "tipo": "parpadear",
+          "lugares": "todos",
+          "dur": 3.2,
+          "sfx": "pulso",
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "subduccion",
+          "dur": 2.2,
+          "t": 10.7667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "motagua-polochic",
+          "dur": 2.0,
+          "t": 11.8667
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "dur": 2.0,
+          "t": 11.8667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "subduccion",
+          "dur": 3.2,
+          "sfx": "grave",
+          "t": 16.6
+        },
+        {
+          "tipo": "onda",
+          "pieza": "subduccion",
+          "radio_km": 110,
+          "dur": 2.6,
+          "t": 20.9
+        },
+        {
+          "tipo": "onda",
+          "centro": "sismo-2012",
+          "radio_km": 60,
+          "dur": 2.0,
+          "sfx": "impacto",
+          "t": 24.1
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "motagua-polochic",
+          "dur": 4.0,
+          "sfx": "grave",
+          "t": 28.1667
+        },
+        {
+          "tipo": "deslizar",
+          "pieza": "motagua-polochic",
+          "en": [
+            -89.7,
+            14.98
+          ],
+          "km": 80,
+          "sentido": "izquierdo",
+          "dur": 3.0,
+          "t": 35.4667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "placa-cocos",
+          "texto": "Placa de Cocos",
+          "alto": 270,
+          "t": 7.8667,
+          "hasta": 11.9333
+        },
+        {
+          "lugar": "placa-norteamerica",
+          "texto": "Placa de Norteamérica",
+          "alto": 60,
+          "t": 8.6,
+          "hasta": 11.9333
+        },
+        {
+          "lugar": "placa-caribe",
+          "texto": "Placa del Caribe",
+          "sub": "INSIVUMEH",
+          "t": 9.5333,
+          "hasta": 11.9333
+        },
+        {
+          "lugar": "placa-cocos",
+          "texto": "Cocos bajo el Caribe",
+          "sub": "Subducción",
+          "t": 20.6667,
+          "hasta": 23.2333
+        },
+        {
+          "lugar": "polochic",
+          "texto": "Falla del Polochic",
+          "t": 31.5,
+          "hasta": 34.1
+        },
+        {
+          "lugar": "motagua",
+          "texto": "Falla del Motagua",
+          "t": 32.3667,
+          "hasta": 34.9667
+        },
+        {
+          "lugar": "na-norte",
+          "texto": "Norteamérica",
+          "t": 33.6,
+          "hasta": 38.7
+        },
+        {
+          "lugar": "caribe-sur",
+          "texto": "Caribe",
+          "t": 34.7333,
+          "hasta": 38.7
+        }
+      ]
+    },
+    {
+      "id": "valle-2",
+      "mundo": "valle",
+      "desde": 38.7,
+      "hasta": 65.2333,
+      "camara": [
+        {
+          "mira": [
+            -90.4,
+            14.55
+          ],
+          "dist_km": 170,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 38.7
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 60,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 44.5667
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 52,
+          "azimut": -3,
+          "elevacion": 18,
+          "t": 49.7667
+        },
+        {
+          "mira": [
+            -89.95,
+            14.2
+          ],
+          "dist_km": 95,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 54.0
+        },
+        {
+          "mira": [
+            -89.95,
+            14.2
+          ],
+          "dist_km": 88,
+          "azimut": 8,
+          "elevacion": 50,
+          "t": 64.7667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "graben",
+          "dur": 2.4,
+          "sfx": "whoosh",
+          "t": 41.5333
+        },
+        {
+          "tipo": "parpadear",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "santa-catarina-pinula",
+            "villa-nueva"
+          ],
+          "dur": 2.0,
+          "t": 44.5667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "graben",
+          "dur": 3.0,
+          "t": 46.4
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "jalpatagua",
+          "dur": 2.4,
+          "t": 52.1333
+        },
+        {
+          "tipo": "onda",
+          "centro": "jalpatagua",
+          "radio_km": 28,
+          "dur": 1.6,
+          "sfx": "impacto",
+          "t": 54.0
+        },
+        {
+          "tipo": "onda",
+          "centro": "jalpatagua",
+          "radio_km": 28,
+          "dur": 1.6,
+          "t": 57.1667
+        },
+        {
+          "tipo": "parpadear",
+          "lugares": [
+            "jalpatagua",
+            "jutiapa"
+          ],
+          "dur": 1.2,
+          "t": 62.6
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "guatemala",
+          "texto": "Ciudad de Guatemala",
+          "sub": "Un valle hundido",
+          "alto": 330,
+          "t": 44.3,
+          "hasta": 48.0667
+        },
+        {
+          "lugar": "mixco",
+          "texto": "Falla de Mixco",
+          "sub": "Al oeste",
+          "t": 46.1333,
+          "hasta": 50.0667
+        },
+        {
+          "lugar": "santa-catarina-pinula",
+          "texto": "Falla de Pinula",
+          "sub": "Al este",
+          "alto": 150,
+          "t": 46.1333,
+          "hasta": 50.0667
+        },
+        {
+          "lugar": "jalpatagua",
+          "texto": "Falla de Jalpatagua",
+          "t": 51.8667,
+          "hasta": 65.2333
+        },
+        {
+          "lugar": "jutiapa",
+          "texto": "Jutiapa",
+          "t": 52.8333,
+          "hasta": 65.2333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "corteza-3",
+      "mundo": "corteza",
+      "desde": 65.2333,
+      "hasta": 88.7333,
+      "camara": [
+        {
+          "mira": "corte.valle",
+          "dist_m": 1200,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 65.2333
+        },
+        {
+          "mira": "corte.placa",
+          "dist_m": 1000,
+          "azimut": 6,
+          "elevacion": 13,
+          "t": 72.8667
+        },
+        {
+          "mira": "corte.corteza",
+          "dist_m": 1150,
+          "azimut": 6,
+          "elevacion": 26,
+          "t": 76.7
+        },
+        {
+          "mira": "corte.corteza",
+          "dist_m": 1200,
+          "azimut": 8,
+          "elevacion": 26,
+          "t": 82.6
+        },
+        {
+          "mira": "corte.placa",
+          "dist_m": 1250,
+          "azimut": 10,
+          "elevacion": 16,
+          "t": 84.8333
+        },
+        {
+          "mira": "corte.corteza",
+          "dist_m": 1300,
+          "azimut": 14,
+          "elevacion": 10,
+          "t": 86.0667
+        },
+        {
+          "mira": "corte.corteza",
+          "dist_m": 1250,
+          "azimut": 16,
+          "elevacion": 10,
+          "t": 88.2667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "corte",
+          "dur": 1.6,
+          "sfx": "whoosh",
+          "t": 65.2333
+        },
+        {
+          "tipo": "focos",
+          "pieza": "corte",
+          "zona": "placa",
+          "valor": 1415,
+          "cada": 100,
+          "tandas": 3,
+          "dur": 2.4,
+          "accion": "encender",
+          "titilar_pueblo": false,
+          "semilla": 4,
+          "sfx": "foco",
+          "t": 72.8667
+        },
+        {
+          "tipo": "focos",
+          "pieza": "corte",
+          "zona": "corteza",
+          "valor": 9409,
+          "cada": 100,
+          "tandas": 4,
+          "dur": 4.0,
+          "accion": "encender",
+          "titilar_pueblo": true,
+          "semilla": 3,
+          "sfx": "foco",
+          "t": 80.0333
+        },
+        {
+          "tipo": "focos",
+          "pieza": "corte",
+          "zona": "placa",
+          "valor": 1415,
+          "cada": 100,
+          "accion": "atenuar",
+          "dur": 1.2,
+          "t": 84.8333
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "corte.pueblo",
+          "dur": 2.0,
+          "t": 86.0667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "corte.placa",
+          "texto": "Placa que se hunde",
+          "sub": "Subducción",
+          "t": 72.6,
+          "hasta": 74.8
+        },
+        {
+          "lugar": "corte.corteza",
+          "texto": "Corteza",
+          "sub": "La roca de arriba",
+          "t": 80.3333,
+          "hasta": 84.3667
+        },
+        {
+          "lugar": "corte.pueblo",
+          "texto": "Donde vivimos",
+          "t": 86.9667,
+          "hasta": 88.7333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "placas-4",
+      "mundo": "placas",
+      "desde": 88.7333,
+      "hasta": 98.8333,
+      "camara": [
+        {
+          "mira": "guatemala",
+          "dist_km": 160,
+          "azimut": -12,
+          "elevacion": 50,
+          "t": 88.7333
+        },
+        {
+          "mira": [
+            -90.4,
+            15.2
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 72,
+          "t": 96.0333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "parpadear",
+          "lugares": "todos",
+          "dur": 2.4,
+          "sfx": "grave",
+          "t": 88.7333
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "motagua-polochic",
+          "dur": 2.6,
+          "t": 94.1
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

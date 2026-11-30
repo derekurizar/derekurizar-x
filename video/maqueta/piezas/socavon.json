@@ -1,0 +1,178 @@
+{
+ "tipo": "socavon",
+ "clase": "pieza",
+ "cuando": "cuadra de ciudad sobre un colector: en corte (grieta, caverna, cráter con las casas al borde) o sin corte (boca: abertura oscura en la calle, sin medida)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del hueco sobre la cara del corte (un lugar del mundo o [x, y] en metros en un esquema). Va mejor en un esquema con suelo liso y sin ambiente en 60 m × tamano a la redonda. Publica los lugares calle, acera, colector, grieta, caverna, crater, crater-borde-izq, crater-borde-der, crater-borde-fondo, crater-fondo, fuera-izq, fuera-der, casa-borde y casa-1…n (con su lev), y los caminos <id>.acera, <id>.fuera, <id>.fuera-der, <id>.carril-1 y <id>.carril-2. Con la boca: crater, crater-fondo, colector, grieta y caverna quedan en la abertura a ras del suelo (lev 0, sin hondo) y los bordes a sus lados; sin _alturas (el suelo es el del mundo)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre la calle (grados; 0 = este, 90 = norte). La cara del corte queda a la derecha de ese sentido y se ve de frente con azimut = rumbo; elevación 10–30° para ver el corte, 45–70° para ver el cráter desde arriba"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = metros de maqueta: cráter de 13 m de ancho; sin escala ni profundidades reales: las medidas de una fuente van en la capa 2D, no en el dibujo)"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    4,
+    14
+   ],
+   "defecto": 8,
+   "descripcion": "casas genéricas de 1 o 2 plantas en la acera del fondo, lotes de 7 m; la del centro (casa-borde) queda frente al hueco"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 8,
+   "descripcion": "vecinos genéricos: dos que platican lejos del hueco y el resto camina por la acera; con el cráter se alejan del borde y se quedan mirando (sin cifra)"
+  },
+  "proporcion_hondo_ancho": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1.5,
+   "descripcion": "cuántas veces el ancho mide el hondo del cráter (1.5 = un hueco de 13 m de ancho y 19.5 de hondo); el bloque y el colector bajan con él. Ilustrativo: la cifra de la fuente va en la capa (no aplica a la boca: no se mide)"
+  },
+  "casas_caen": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "con el cráter, el hueco se alarga bajo la casa del centro (tres plantas, sin gente ni luz) y esta se ladea y cae dentro; sin él, todas quedan al borde (no aplica a la boca)"
+  },
+  "etapa": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "intacta",
+    "caverna",
+    "crater",
+    "boca"
+   ],
+   "defecto": "intacta",
+   "descripcion": "cómo empieza: intacta (el colector sano bajo la calle), caverna (la grieta y el hueco ya abierto bajo la calle intacta), crater, o boca: SIN CORTE, la calle entera a ras del suelo del mundo (casas, postes y aceras a los dos lados) con una abertura irregular ya abierta en la calzada, el asfalto roto en el borde, grietas y oscuridad adentro; no se ve fondo, escombro ni colector y no se mide (para un hueco cuyo tamaño no se afirma). Se lee desde arriba (elevación 60–80) y en picado (25–40)"
+  },
+  "hasta": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "intacta",
+    "caverna",
+    "crater",
+    "boca"
+   ],
+   "defecto": "crater",
+   "descripcion": "adónde llega con socava_desde: caverna (para ahí, bajo la calle intacta), crater (la calle se parte y cae) o boca (con etapa intacta: la abertura sin corte se abre en socava_s, con polvo, y los carros se detienen)"
+  },
+  "socava_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que empieza a socavar: aparece la grieta, la tierra se va con el agua, crece la caverna; a mitad de socava_s (si hasta = crater) la calle cae en ≈ 0.1 × socava_s y el polvo sube. Sin él, queda en `etapa`. Un evento puede llevarla escribiendo la fase «socavar» de la pieza (0 intacta · 0.5 caverna · 1 cráter)"
+  },
+  "socava_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    60
+   ],
+   "defecto": 8,
+   "descripcion": "cuánto dura de etapa a hasta (s); de intacta a crater, la mitad es la caverna que crece"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: casas, colores, forma del hueco, losas, gente y carros"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro"
+ ],
+ "ejemplo": {
+  "id": "socavon",
+  "tipo": "socavon",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "casas": 8,
+  "personas": 8,
+  "proporcion_hondo_ancho": 1.5,
+  "casas_caen": false,
+  "etapa": "intacta",
+  "hasta": "crater",
+  "socava_desde": 0.2,
+  "socava_s": 3.0,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "media calzada de asfalto con raya de centro y de orilla, bordillo, acera, dos tragantes en la cuneta (uno con cartón, plástico y una llanta atorados) y árboles en arriate",
+  "casas genéricas de block de 1 o 2 plantas con zócalo, puerta con marco, ventanas con barrotes y alféizar, losa con pretil y tinaco o lámina a dos aguas; muros de patio y patios con verde",
+  "postes genéricos con cruceta, aisladores, luminaria y sus cables colgando entre postes",
+  "el corte: carpeta, base, relleno y tierra con su grano (genéricos, sin orden ni hondos afirmados), con la mancha húmeda que crece alrededor de la grieta",
+  "el colector de concreto genérico partido a la mitad, con juntas y su agua que corre; la grieta en su corona; por ella sale un chorro de agua en abanico dentro del hueco; roto en el centro cuando cae la calle",
+  "la caverna que sube desde la grieta bajo la calle intacta, con la tierra que el agua se lleva al colector en partículas; en estilo plano, el hueco oscuro con su borde en el acento y dos contornos de antes más tenues (se lee que crece)",
+  "el cráter de paredes empinadas e irregulares, escombro y losas de calle al fondo, la carpeta partida colgando del borde; con casas_caen, la casa del centro de tres plantas que cae",
+  "vecinos que caminan, platican y se alejan del borde; carros que pasan y se detienen antes del hueco, y estacionados",
+  "en estilo plano (sin tinta), la línea clara del corte: bordes y juntas del colector, nivel del agua, la grieta en el acento con su borde, el borde del hueco en la cara y el del cráter sobre la calle; cada cosa con su valor (hueco oscuro, tierra media, concreto claro, agua más clara)",
+  "la boca (etapa boca): la calle entera sin corte, a ras del suelo del mundo, que sigue más allá de la cuadra con sus rayas y aceras; casas, postes con cables, árboles y tragantes a los dos lados; en la calzada, la abertura irregular de silueta por semilla, el labio de carpeta levantado, losas de asfalto roto inclinadas hacia adentro, migajas, grietas que salen del borde y oscuridad adentro (pared que se pierde en lo oscuro, sin fondo visible); en plano, su borde en el acento"
+ ],
+ "animado": "el agua corre en el colector; con socava_desde (o la fase «socavar») aparece la grieta, sale el chorro de agua, la tierra se va en partículas hacia el colector y la caverna sube; la calle se parte desde el centro, sus losas caen al fondo, sube el polvo, el cráter se ensancha un poco y la carpeta queda colgando; con casas_caen la casa del centro se ladea y cae; los vecinos se alejan del borde y los carros se detienen (todo función de t); de noche, ventanas, luminarias con su charco y faros; en la boca, la gente camina por las dos aceras y se aparta del borde, los carros quedan detenidos antes; de intacta a boca, la abertura se abre con polvo",
+ "gente": true,
+ "poses": [
+  "caminar",
+  "hablar"
+ ],
+ "distancia_m": [
+  40,
+  150
+ ],
+ "caja_m": [
+  60,
+  24,
+  34
+ ]
+}

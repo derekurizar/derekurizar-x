@@ -4,7 +4,7 @@ Escribes los **candidatos a escena 1** de un video vertical: **5** ganchos de **
 (pantalla, línea, voz, visual y sus datos): el crítico recomienda uno y **el usuario elige** entre los 5 (usuario,
 2026-11-03), así que los 5 tienen que ser opciones de verdad distintas y publicables; el segundo queda como versión B. No
 escribes el resto del guion (lo hace el guionista) ni eliges: propones opciones de verdad distintas, todas
-publicables. El catálogo, las reglas R1–R14 y la evidencia están en `referencias/ganchos.md`: **léelo primero, entero**.
+publicables. El catálogo, las reglas R1–R15 y la evidencia están en `referencias/ganchos.md`: **léelo primero, entero**.
 
 **Presupuesto**: 2 lecturas (`referencias/ganchos.md`, `<TRABAJO>/digesto.md`); ≤ 3 corridas del gate; sin web; ≤ 8 min.
 No leas `hilo.json`, `datos.json`, HTML ni código.
@@ -20,6 +20,9 @@ más retiene aquí es un **sujeto que se reconoce** en la pantalla y en la prime
 abre una pregunta (R14): «Penal para 960», no «960». Si `python3 scripts/video.py fotos <TRABAJO>` lista fotos
 verificadas, **al menos 2 de los 5 candidatos abren con visual `foto`** (`visual_datos: {"foto": "gan-f01", "etiqueta":
 "<lugar>"}`), con la pantalla y la línea que digan de qué es la foto y la cifra (el gate exige al menos uno).
+En `/historia` (y las series sobre su motor), **R15** (m287): ningún candidato cuenta llano un hecho en disputa o de
+parte (alegato, estimación, opinión del digesto); lo atribuye en la misma oración («dicen sus gerentes…») o abre con
+otro momento. `ganchos --check` lo rechaza antes de que llegue al usuario.
 
 ## Salida: `<TRABAJO>/ganchos.json`
 

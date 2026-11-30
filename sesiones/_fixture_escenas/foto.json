@@ -1,0 +1,19 @@
+{
+  "_comentario": "m235 (2026-11-15): la escena foto y el gancho con foto de /historia (video/noticia.html, motor propio) para scripts/escena_prueba.py. Reusa la foto de dominio público del Hotel Terminal tras el terremoto de 1976 (Wikimedia Commons) de lupa.json; la cifra y la fuente son de ejemplo.",
+  "paleta": "terracota",
+  "fotos": {
+    "hotel": {"archivo": "fotos/hotel.jpg", "credito": "Foto: autor no identificado · dominio público", "descripcion": "Colapso del Hotel Terminal en la Ciudad de Guatemala, 1976", "fecha": "1976", "lugar": "Ciudad de Guatemala"}
+  },
+  "casos": {
+    "foto": {
+      "tipo": "foto", "acto": 1, "foto": "hotel", "fecha": "Feb 1976", "lugar": "Ciudad de Guatemala",
+      "titular": "El hotel que se dobló", "cifra": {"texto": "23 mil", "etiqueta": "muertos en todo el país"},
+      "fuente": "Ejemplo de la prueba",
+      "texto": "A las tres de la madrugada, el Hotel Terminal se dobló sobre sí mismo. En todo el país murieron 23 mil personas."
+    },
+    "gancho": {
+      "tipo": "gancho", "acto": 1, "foto": "hotel", "pantalla": "4 de febrero de 1976", "linea": "El hotel que se dobló en 39 segundos",
+      "texto": "En Guatemala, un hotel entero se dobló en treinta y nueve segundos."
+    }
+  }
+}

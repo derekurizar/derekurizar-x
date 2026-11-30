@@ -1,0 +1,103 @@
+{
+ "tipo": "focos",
+ "clase": "evento",
+ "cuando": "focos de sismo en el corte de la Tierra: puntos que se encienden por tandas en la placa o la corteza; la cantidad es el dato, el lugar al azar",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "subduccion",
+    "cortecorteza"
+   ],
+   "requerido": true,
+   "descripcion": "el bloque cortado donde caen los focos, vistos en su cara del corte: cámara con azimut ≈ rumbo + 6, elevacion ≈ 13, dist_m ≈ 1400 × tamano; en subduccion, mira «<pieza>.placa-100» con mira_lev_m ≈ 330 × tamano (la misma toma que magma); en cortecorteza, mira «<pieza>.corteza» o «<pieza>.placa»"
+  },
+  "zona": {
+   "tipo": "texto",
+   "valores": [
+    "placa",
+    "corteza"
+   ],
+   "requerido": true,
+   "descripcion": "dónde se reparten: `placa` = la placa oceánica que baja (en la cara del corte); `corteza` = la capa de roca de arriba, en tierra"
+  },
+  "valor": {
+   "tipo": "numero",
+   "requerido": true,
+   "rango": [
+    0,
+    1000000
+   ],
+   "descripcion": "la cifra verificada que se cuenta (p. ej. 9409 sismos corticales). No se escribe en el 3D: la cifra en pantalla va por la capa 2D con su respaldo"
+  },
+  "cada": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    1000
+   ],
+   "defecto": 100,
+   "descripcion": "cuántos representa cada punto: n = round(valor / cada) (9409 / 100 = 94); tope 300 puntos por llamada"
+  },
+  "tandas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    10
+   ],
+   "defecto": 4,
+   "descripcion": "en cuántas tandas se encienden, repartidas en el 90 % de `dur`"
+  },
+  "accion": {
+   "tipo": "texto",
+   "valores": [
+    "encender",
+    "atenuar"
+   ],
+   "requerido": false,
+   "defecto": "encender",
+   "descripcion": "encender: los puntos nacen y quedan; atenuar: los de un `encender` anterior de la misma pieza y zona bajan a un rescoldo gris a lo largo de `dur` (para pasar la vista al otro grupo; lleva el mismo `valor`)"
+  },
+  "titilar_pueblo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "con cada tanda, un pulso en ctx.fase(pieza, \"titilar\") para que las ventanas del pueblo de la pieza titilen (si la pieza lo lee)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "el azar de las posiciones (por defecto, la de la pieza)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [],
+ "animado": "cada foco nace con un destello (núcleo claro y un anillo que se abre en ≈ 0.3 s) y queda brillando en el acento, latiendo apenas; tandas sucesivas; atenuar los baja a gris; de noche brillan más (todo función de t). Ilustrativo: la posición no es la de ningún sismo, solo la cantidad es dato",
+ "adelanto": {
+  "dur": 0.1
+ },
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 4.0,
+  "tipo": "focos",
+  "pieza": "corte",
+  "zona": "corteza",
+  "valor": 9409,
+  "cada": 100,
+  "tandas": 4,
+  "accion": "encender",
+  "titilar_pueblo": true,
+  "semilla": 3
+ }
+}

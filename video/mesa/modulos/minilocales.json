@@ -1,0 +1,78 @@
+{
+ "id": "minilocales",
+ "clase": "miniatura",
+ "descripcion": "Locales low poly (bistró con toldo, café, quiosco de mostrador) que brotan uno por unidad en 1–3 hileras cuando la voz nombra cada grupo; al lado, el contador de cada hilera sube a su cifra. Ilustración.",
+ "cuando": "La voz cuenta cuántos locales o puntos de venta tiene un negocio, por tipo (4 bistrós, 7 cafés, 7 quioscos), y la cifra de cada tipo es el dato; cantidades con respaldo, ≤ 12 dibujados por hilera.",
+ "parametros": {
+  "grupos": {
+   "tipo": "lista",
+   "requerido": true,
+   "descripcion": "1 a 3 hileras en orden de la voz: [{rotulo, cantidad, forma?}]; forma = bistro|cafe|quiosco (si falta, se deduce del rótulo o por orden). Más de 12 se dibujan 12 y el contador llega a la cifra exacta."
+  },
+  "grupo1_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz que hacen brotar la primera hilera (si no, al entrar)."
+  },
+  "grupo2_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que hacen brotar la segunda hilera (si no, 1.6 s después de la primera)."
+  },
+  "grupo3_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que hacen brotar la tercera hilera (si no, 1.6 s después de la segunda)."
+  },
+  "fuente": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "Línea pequeña de fuente al pie de la pieza (opcional; el pie del video ya la lleva)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "grupos": [
+    {
+     "rotulo": "bistrós",
+     "cantidad": 4
+    },
+    {
+     "rotulo": "cafés",
+     "cantidad": 7
+    },
+    {
+     "rotulo": "quioscos de café exprés",
+     "cantidad": 7
+    }
+   ],
+   "fuente": "Revista E&N, 19 de noviembre de 2015"
+  }
+ },
+ "tamano": [
+  780,
+  600
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "alfiler",
+   "en": "grupo1",
+   "si_no": 0.4
+  },
+  {
+   "id": "alfiler",
+   "en": "grupo2",
+   "si_no": null
+  },
+  {
+   "id": "alfiler",
+   "en": "grupo3",
+   "si_no": null
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor",
+ "motor": "three"
+}

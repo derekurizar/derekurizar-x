@@ -31,7 +31,7 @@
   "tul": {
    "tipo": "numero",
    "requerido": false,
-   "descripcion": "cuánto tular: 0 = sin tul; 1 = manchas densas de tul y enea (con su espiga) de 5 a 39 m mar adentro, a los dos lados del muelle; también cuántos manojos de tul cortado se secan en la playa",
+   "descripcion": "cuánto tular: 0 = sin tul; 1 = manchas densas de tul y enea (con su espiga) de 5 a 39 m mar adentro, a los dos lados del muelle; también cuántos manojos de tul cortado se secan en la playa. El tul va en MANCHAS llenas de juncos (de 2 con tul bajo a 12 con tul 1); cada una se publica como lugar «<id>.tul-1»…«<id>.tul-N» y «<id>.tular» es la más grande: un pin ahí siempre tiene juncos debajo",
    "rango": [
     0,
     1

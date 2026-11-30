@@ -1,0 +1,1287 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "bajo",
+      "secuencia": 1,
+      "texto": "En la capital de Guatemala, los pozos tienen que bajar cada vez más hondo.",
+      "titular": {
+        "kicker": "POZOS DE LA CAPITAL",
+        "texto": "Cada vez más hondo para encontrar agua"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": 120,
+          "dist_m": 620,
+          "azimut": 0,
+          "elevacion": 14
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -60,
+            -150
+          ],
+          "mira_lev_m": 115,
+          "dist_m": 560,
+          "azimut": 0,
+          "elevacion": 13
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "abatir",
+          "pieza": "acuifero",
+          "de": 0.8,
+          "a": 0.35,
+          "conos": true,
+          "alargar": "pozo-1",
+          "queda": true,
+          "dur": 5.5,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "acuifero",
+          "dur": 1.6
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho",
+      "acto": 1
+    },
+    {
+      "n": 2,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "bajo",
+      "texto": "En 1978, un pozo del valle se perforaba, en promedio, a 163 metros; en 2020, a casi {270:m}.",
+      "camara": [
+        {
+          "dice": "un pozo del valle",
+          "mira": "acuifero.pozo-1",
+          "mira_lev_m": -60,
+          "dist_m": 440,
+          "azimut": 0,
+          "elevacion": 8
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "163 metros",
+          "valor": "163",
+          "rotulo": "metros · 1978",
+          "cifra": "nivel-c25",
+          "fuente": "Insivumeh",
+          "dura": 2.2
+        },
+        {
+          "dice": "casi 270",
+          "valor": "269.64",
+          "rotulo": "metros · 2020",
+          "cifra": "nivel-c26",
+          "fuente": "Funcagua",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "toma",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "bajo",
+      "texto": "Hubo un tiempo en que, en el valle, el agua de un pozo salía sola. Pero cuando se saca más de lo que entra, el nivel baja. Y en la ciudad, el asfalto casi no deja entrar la lluvia.",
+      "camara": [
+        {
+          "dice": "Hubo un tiempo",
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": -30,
+          "dist_m": 540,
+          "azimut": -10,
+          "elevacion": 12
+        },
+        {
+          "dice": "Pero cuando",
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": -40,
+          "dist_m": 500,
+          "azimut": 0,
+          "elevacion": 10
+        },
+        {
+          "dice": "Y en la ciudad",
+          "mira": [
+            0,
+            -100
+          ],
+          "mira_lev_m": 10,
+          "dist_m": 520,
+          "azimut": 10,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -80
+          ],
+          "mira_lev_m": 10,
+          "dist_m": 480,
+          "azimut": 14,
+          "elevacion": 22
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Hubo un tiempo",
+          "tipo": "resaltar",
+          "pieza": "acuifero",
+          "dur": 2.5
+        },
+        {
+          "dice": "Pero cuando",
+          "tipo": "abatir",
+          "pieza": "acuifero",
+          "de": 0.35,
+          "a": 0.28,
+          "conos": true,
+          "queda": true,
+          "hasta_dice": "el nivel baja",
+          "sfx": "grave"
+        },
+        {
+          "dice": "Y en la ciudad",
+          "tipo": "infiltrar",
+          "pieza": "acuifero",
+          "lluvia": 0.8,
+          "donde": "ambos",
+          "queda": true,
+          "dur": 4.5
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "pozo",
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "La ciudad vive de esa agua: más de 90 pozos de Empagua dan el 60 % de lo que reparte. Y cada edificio abre el suyo en ese acuífero, advierte la San Carlos.",
+      "titular": {
+        "kicker": "EMPAGUA · UN POZO DE LA CIUDAD",
+        "texto": "La ciudad vive de sus pozos",
+        "dura": 5.0
+      },
+      "camara": [
+        {
+          "mira": "pozo-municipal.pozo",
+          "dist_m": 60,
+          "azimut": -150,
+          "elevacion": 30,
+          "mira_lev_m": 3
+        },
+        {
+          "dice": "más de 90 pozos",
+          "mira": "predio",
+          "dist_m": 150,
+          "azimut": -120,
+          "elevacion": 30,
+          "mira_lev_m": 4
+        },
+        {
+          "dice": "Y cada edificio",
+          "mira": "edificio",
+          "dist_m": 110,
+          "azimut": -70,
+          "elevacion": 24,
+          "mira_lev_m": 6
+        },
+        {
+          "al": "fin",
+          "mira": "edificio",
+          "dist_m": 90,
+          "azimut": -60,
+          "elevacion": 24,
+          "mira_lev_m": 6
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La ciudad vive",
+          "tipo": "resaltar",
+          "pieza": "pozo-municipal",
+          "dur": 2.0
+        },
+        {
+          "dice": "Y cada edificio",
+          "tipo": "resaltar",
+          "pieza": "pozo-edificio",
+          "dur": 2.5,
+          "sfx": "lampara"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el suyo",
+          "lugar": "pozo-edificio.pozo",
+          "texto": "Pozo de un edificio",
+          "sub": "Dibujo genérico"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "más de 90",
+          "valor": "+90",
+          "rotulo": "pozos de Empagua",
+          "cifra": "nivel-c09",
+          "dura": 1.8
+        },
+        {
+          "dice": "60 %",
+          "valor": "60 %",
+          "rotulo": "del agua de Empagua: de pozos",
+          "cifra": "nivel-c07",
+          "fuente": "Empagua",
+          "dura": 3.0
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "valle",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "La ciudad está sobre una fosa, un valle hundido entre los bloques de Mixco y Santa Catarina Pinula.",
+      "titular": {
+        "kicker": "VALLE DE LA CIUDAD DE GUATEMALA",
+        "texto": "Una fosa entre dos bloques de roca",
+        "dura": 5.0
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "dist_km": 50,
+          "azimut": -30,
+          "elevacion": 22
+        },
+        {
+          "dice": "Santa Catarina Pinula",
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "dist_km": 48,
+          "azimut": -30,
+          "elevacion": 21
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Mixco",
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.horst-oeste",
+          "dur": 1.6
+        },
+        {
+          "dice": "Santa Catarina Pinula",
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.horst-este",
+          "dur": 1.6
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Mixco",
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "sub": "bloque oeste"
+        },
+        {
+          "dice": "Santa Catarina Pinula",
+          "lugar": "santa-catarina-pinula",
+          "texto": "Santa Catarina Pinula",
+          "sub": "bloque este",
+          "dura": 2.1
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "valle",
+      "texto": "Pómez la rellena y guarda un primer acuífero; debajo hay otro, en roca volcánica fracturada, encerrado bajo ceniza.",
+      "camara": [
+        {
+          "dice": "un primer acuífero",
+          "mira": "fosa.superior",
+          "dist_km": 16,
+          "azimut": -30,
+          "elevacion": 14
+        },
+        {
+          "dice": "debajo hay otro",
+          "mira": "fosa.inferior",
+          "dist_km": 16,
+          "azimut": -30,
+          "elevacion": 12
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "un primer acuífero",
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.superior",
+          "dur": 2.0
+        },
+        {
+          "dice": "debajo hay otro",
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.inferior",
+          "dur": 2.4
+        },
+        {
+          "dice": "encerrado bajo ceniza",
+          "tipo": "resaltar",
+          "pieza": "fosa",
+          "elemento": "fosa.ceniza",
+          "dur": 1.6
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "valle",
+      "texto": "El agua entra por los cerros, de Mixco a Santa Catarina Pinula, y baja hasta esas capas.",
+      "camara": [
+        {
+          "dice": "El agua entra",
+          "mira": [
+            -90.55,
+            14.6
+          ],
+          "dist_km": 58,
+          "azimut": -20,
+          "elevacion": 36
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "de Mixco",
+          "lugar": "mixco",
+          "texto": "Mixco",
+          "sub": "cerros de recarga",
+          "alto": 60,
+          "hasta_dice": "y baja"
+        },
+        {
+          "dice": "y baja",
+          "lugar": "santa-catarina-pinula",
+          "texto": "Santa Catarina Pinula",
+          "alto": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "El agua entra",
+          "tipo": "recargar",
+          "pieza": "fosa",
+          "lugares": [
+            "mixco",
+            "santa-catarina-pinula"
+          ],
+          "hacia": "fosa.fosa",
+          "profundidad_km": 1.2,
+          "radio_km": 2.5,
+          "intensidad": 0.7,
+          "queda": true,
+          "dur": 5.0
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "valle",
+      "texto": "Encima, la divisoria continental parte la ciudad: el sur drena al Pacífico; el norte, al Caribe.",
+      "camara": [
+        {
+          "dice": "la divisoria continental",
+          "mira": "el-trebol",
+          "dist_km": 55,
+          "azimut": 0,
+          "elevacion": 50
+        },
+        {
+          "dice": "parte la ciudad",
+          "mira": "el-trebol",
+          "dist_km": 58,
+          "azimut": 0,
+          "elevacion": 52
+        },
+        {
+          "dice": "el sur drena",
+          "mira": [
+            -90.62,
+            14.32
+          ],
+          "dist_km": 120,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "el norte",
+          "mira": [
+            -90.6,
+            14.4
+          ],
+          "dist_km": 115,
+          "azimut": 0,
+          "elevacion": 58
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la divisoria continental",
+          "tipo": "resaltar",
+          "lugar": "el-trebol",
+          "dur": 2.2,
+          "sfx": "pulso"
+        },
+        {
+          "dice": "el sur drena",
+          "tipo": "resaltar",
+          "pieza": "lagos",
+          "dur": 3.0
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la divisoria continental",
+          "lugar": "el-trebol",
+          "texto": "Divisoria continental",
+          "sub": "pasa por El Trébol",
+          "hasta_dice": "el sur",
+          "alto": 60
+        },
+        {
+          "dice": "al Pacífico",
+          "lugar": "amatitlan",
+          "texto": "Lago de Amatitlán",
+          "sub": "hacia el Pacífico",
+          "alto": 190
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "toma",
+      "acto": 2,
+      "secuencia": 4,
+      "mundo": "valle",
+      "texto": "Al norte, en 32 pozos de Empagua, el nivel bajaba unos 9 metros por año. En la microcuenca Las Vacas se saca unas 40 veces lo que se infiltra.",
+      "titular": {
+        "kicker": "NORTE DEL VALLE",
+        "texto": "Lo que se midió",
+        "dice": "Al norte",
+        "dura": 3.2
+      },
+      "camara": [
+        {
+          "dice": "en 32 pozos",
+          "mira": "norte-valle",
+          "dist_km": 30,
+          "azimut": 10,
+          "elevacion": 40
+        },
+        {
+          "dice": "En la microcuenca",
+          "mira": "norte-valle",
+          "dist_km": 26,
+          "azimut": 20,
+          "elevacion": 38
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "en 32 pozos",
+          "tipo": "pulso",
+          "sobre": [
+            "norte-valle"
+          ],
+          "radio_m": 1500,
+          "hasta_dice": "En la microcuenca"
+        },
+        {
+          "dice": "En la microcuenca",
+          "tipo": "pulso",
+          "sobre": [
+            "norte-valle"
+          ],
+          "radio_m": 3000,
+          "anillos": 3
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Al norte",
+          "lugar": "norte-valle",
+          "texto": "Norte del valle",
+          "sub": "cuenca del río Las Vacas",
+          "alto": 60
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "32 pozos",
+          "valor": "32",
+          "rotulo": "pozos de Empagua",
+          "cifra": "nivel-c03",
+          "fuente": "ERIS-USAC",
+          "dura": 2.2
+        },
+        {
+          "dice": "unos 9 metros",
+          "valor": "9",
+          "rotulo": "metros por año en esos pozos · 1998–2011",
+          "cifra": "nivel-c01",
+          "fuente": "ERIS-USAC",
+          "hasta_dice": "En la microcuenca"
+        },
+        {
+          "dice": "unas 40 veces",
+          "valor": "40 veces",
+          "rotulo": "más de lo que se infiltra · Las Vacas",
+          "cifra": "nivel-c35",
+          "fuente": "Funcagua",
+          "dura": 4.0
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "valle",
+      "texto": "Al sur, Ojo de Agua y El Diamante llegaron a dar el 72 % del agua sacada de los acuíferos del valle.",
+      "camara": [
+        {
+          "dice": "Al sur",
+          "mira": "villa-nueva",
+          "dist_km": 30,
+          "azimut": -10,
+          "elevacion": 40
+        },
+        {
+          "dice": "Ojo de Agua",
+          "mira": "villa-nueva",
+          "dist_km": 26,
+          "azimut": -15,
+          "elevacion": 38
+        },
+        {
+          "al": "fin",
+          "mira": "villa-nueva",
+          "dist_km": 22,
+          "azimut": -20,
+          "elevacion": 34
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Ojo de Agua",
+          "tipo": "resaltar",
+          "lugar": "villa-nueva",
+          "dur": 2.4
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Ojo de Agua",
+          "lugar": "villa-nueva",
+          "texto": "Ojo de Agua y El Diamante",
+          "sub": "Villa Nueva"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "72 %",
+          "valor": "72 %",
+          "rotulo": "del agua sacada de los acuíferos del valle (dato de los noventa)",
+          "cifra": "geo-c22",
+          "fuente": "Revista Geológica de América Central"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "toma",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "ojo",
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "En 1976, al abrir Ojo de Agua, el agua de uno de sus pozos salía sola. Después, el nivel bajó.",
+      "titular": {
+        "kicker": "OJO DE AGUA · 1976",
+        "texto": "El pozo que brotaba solo",
+        "dura": 4.0
+      },
+      "camara": [
+        {
+          "mira": "campo.surgente",
+          "dist_m": 34,
+          "azimut": -30,
+          "elevacion": 20,
+          "mira_lev_m": 1
+        },
+        {
+          "dice": "salía sola",
+          "mira": "campo.surgente",
+          "dist_m": 26,
+          "azimut": -36,
+          "elevacion": 18,
+          "mira_lev_m": 1
+        },
+        {
+          "al": "fin",
+          "mira": "campo.campo",
+          "dist_m": 70,
+          "azimut": -70,
+          "elevacion": 26
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "salía sola",
+          "tipo": "resaltar",
+          "pieza": "campo",
+          "dur": 1.8,
+          "sfx": "pulso"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 6,
+      "mundo": "bajo",
+      "transicion": "oscuro",
+      "fundido_s": 0.6,
+      "texto": "La lluvia no cambió, dice el Instituto Biosfera; cambió el suelo que la tapa y los pozos que la sacan.",
+      "final": "La lluvia no cambió. El suelo y los pozos, sí.",
+      "camara": [
+        {
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": 120,
+          "dist_m": 600,
+          "azimut": 0,
+          "elevacion": 14
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -150
+          ],
+          "mira_lev_m": 120,
+          "dist_m": 620,
+          "azimut": 0,
+          "elevacion": 14
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "La lluvia no cambió",
+          "tipo": "infiltrar",
+          "pieza": "acuifero",
+          "lluvia": 0.7,
+          "donde": "ambos",
+          "queda": true,
+          "dur": 3.0
+        },
+        {
+          "dice": "los pozos que la sacan",
+          "tipo": "abatir",
+          "pieza": "acuifero",
+          "de": 0.28,
+          "a": 0.22,
+          "conos": true,
+          "queda": true,
+          "dur": 2.2
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es una sola cosa encendida bajo una ciudad a oscuras: el agua subterránea en acento y las luces de la capital como referencia. Noche en el valle, el corte y el norte; las dos escenas humanas (el pozo de colonia y el campo de pozos) van en día, porque ahí se trabaja de día y se lee la gente.",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "plano",
+      "color"
+    ]
+  },
+  "idea_visual": "Bajo una ciudad a oscuras, el agua encendida se hunde y el tubo del pozo la persigue hacia abajo; el valle real, cortado como un pastel, muestra dónde vive esa agua.",
+  "protagonista": "acuifero",
+  "mundos": {
+    "bajo": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "montanas",
+      "estilo": "noche",
+      "protagonista": "acuifero",
+      "piezas": [
+        {
+          "id": "acuifero",
+          "tipo": "acuiferocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 4,
+          "hondos": 1,
+          "nivel": 0.8,
+          "nivel_final": 0.22,
+          "cerro": true,
+          "lluvia": 0,
+          "carros": 10,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "Bajo una ciudad sobre un valle, los pozos sacan agua de las capas; el nivel baja alrededor de cada pozo; la lluvia entra por el cerro pero no por el asfalto; el pozo se alarga.",
+        "quien": "nadie",
+        "con_que": "pozos con bomba, tubos, capas de suelo, asfalto",
+        "se_mueve": "el agua que sube por los tubos, el nivel que se hunde en embudo y baja, el tubo que se alarga, la lluvia que entra por el cerro y escurre por la calle, los carros",
+        "ilustrativa": "Esquema del mecanismo de sobreextracción; no dibuja el valle real ni sus espesores.",
+        "sostiene": [
+          {
+            "que": "el nivel se hunde en embudo alrededor del pozo que bombea",
+            "hecho": "visual-bajo-h01"
+          },
+          {
+            "que": "el pozo somero se seca cuando el nivel baja del fondo del tubo",
+            "hecho": "visual-bajo-h02"
+          },
+          {
+            "que": "la lluvia entra por el cerro y escurre sobre el asfalto",
+            "hecho": "visual-bajo-h04"
+          },
+          {
+            "que": "urbanización, superficies impermeables y bombeo alteran la recarga",
+            "hecho": "visual-bajo-h03"
+          },
+          {
+            "que": "tubo de revestimiento con bomba sumergible y cable a la superficie",
+            "hecho": "visual-bajo-h05"
+          },
+          {
+            "que": "el tubo que se alarga (perforación promedio 163 m en 1978, 269.64 m en 2020)",
+            "hecho": "visual-bajo-h06"
+          },
+          {
+            "que": "el espesor y la forma de las capas, la ciudad y los carros",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "pozo": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "semilla": 4,
+      "manzana_m": 90,
+      "altura_max_m": 40,
+      "horizonte": "montanas",
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "pozo-municipal",
+      "lugares": {
+        "predio": {
+          "x": -218,
+          "y": -218,
+          "nombre": "Pozo"
+        },
+        "edificio": {
+          "x": -172,
+          "y": -172,
+          "nombre": "Edificio"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles"
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "fachadas": true
+        },
+        {
+          "id": "pozo-municipal",
+          "tipo": "pozobombeo",
+          "lugar": [
+            -218,
+            -218
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "personas": 0,
+          "semilla": 2
+        },
+        {
+          "id": "pozo-edificio",
+          "tipo": "pozobombeo",
+          "lugar": [
+            -172,
+            -172
+          ],
+          "rumbo": 0,
+          "tamano": 0.6,
+          "personas": 0,
+          "semilla": 5
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "ciudad",
+          "densidad": 0.9,
+          "radio_m": 400,
+          "semilla": 3
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -240,
+            -160
+          ],
+          "hacia": [
+            -185,
+            -160
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 2
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -190,
+            -163
+          ],
+          "hacia": [
+            -235,
+            -163
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 5
+        },
+        {
+          "id": "vecino-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -160,
+            -250
+          ],
+          "hacia": [
+            -160,
+            -200
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 3
+        },
+        {
+          "id": "vecino-4",
+          "tipo": "actor",
+          "objeto": "persona",
+          "desde": [
+            -146,
+            -150
+          ],
+          "hacia": [
+            -146,
+            -200
+          ],
+          "pose": "caminar",
+          "tamano": 1.3,
+          "variante": 4
+        },
+        {
+          "id": "carro-1",
+          "tipo": "actor",
+          "objeto": "carro",
+          "desde": [
+            -330,
+            -155
+          ],
+          "hacia": [
+            -60,
+            -155
+          ]
+        },
+        {
+          "id": "carro-2",
+          "tipo": "actor",
+          "objeto": "carro",
+          "desde": [
+            -151,
+            -60
+          ],
+          "hacia": [
+            -151,
+            -330
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un pozo mecánico de la ciudad bombea agua del subsuelo a un tanque elevado y de ahí a las casas; junto a los edificios, un pozo propio hace lo mismo en pequeño.",
+        "quien": "vecinos que pasan por la calle, sin rol",
+        "con_que": "perforación con bomba, caseta con tablero, transformador de poste, tanque elevado, tubería a las casas",
+        "se_mueve": "el ventilador del motor, el agua que corre en pulsos del pozo al tanque y a las casas, vecinos que caminan, un carro",
+        "sostiene": [
+          {
+            "que": "pozo mecánico con bomba que sube el agua a la superficie",
+            "hecho": "visual-pozo-h01"
+          },
+          {
+            "que": "acometida eléctrica y transformador junto al pozo",
+            "hecho": "visual-pozo-h02"
+          },
+          {
+            "que": "caseta con tablero separada de la perforación",
+            "hecho": "visual-pozo-h03"
+          },
+          {
+            "que": "tanque elevado junto al pozo",
+            "hecho": "visual-pozo-h04"
+          },
+          {
+            "que": "pozo propio de un edificio, el mismo esquema en pequeño",
+            "hecho": "visual-pozo-h05"
+          },
+          {
+            "que": "más de 90 pozos de Empagua y 60 %",
+            "hecho": "nivel-h07"
+          },
+          {
+            "que": "cada edificio abre su pozo al mismo acuífero",
+            "hecho": "nivel-h10"
+          },
+          {
+            "que": "los vecinos, las calles y el carro",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "valle": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 4,
+      "estilo": "noche",
+      "protagonista": "fosa",
+      "lugares": {
+        "roosevelt": {
+          "lon": -90.542207,
+          "lat": 14.613568,
+          "nombre": "Calzada Roosevelt"
+        },
+        "el-trebol": {
+          "lon": -90.5356,
+          "lat": 14.6128,
+          "nombre": "El Trébol"
+        },
+        "norte-valle": {
+          "lon": -90.49,
+          "lat": 14.66,
+          "nombre": "Norte del valle"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": false
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Amatitlán"
+          ]
+        },
+        {
+          "id": "rios-sur",
+          "tipo": "rios",
+          "nombres": [
+            "Río María Linda"
+          ]
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "guatemala",
+            "mixco",
+            "santa-catarina-pinula",
+            "villa-nueva",
+            "chinautla"
+          ]
+        },
+        {
+          "id": "fosa",
+          "tipo": "fosavalle",
+          "puntos": [
+            [
+              -90.606,
+              14.631
+            ],
+            [
+              -90.55,
+              14.6
+            ],
+            [
+              -90.495,
+              14.569
+            ]
+          ],
+          "abre_desde": 0.8,
+          "abre_dur": 2.5,
+          "profundo_m": 500,
+          "fosa_desde": 0.22,
+          "fosa_hasta": 0.8,
+          "relleno": 0.42,
+          "ceniza": 0.1,
+          "nivel": 0.6,
+          "luces": true,
+          "esquematica": true
+        }
+      ]
+    },
+    "ojo": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "estilo": "dia",
+      "hora": "dia",
+      "hora_razon": "El campo de pozos se ve de día: es cuando pasa la gente por el camino y se lee el agua que brota.",
+      "protagonista": "campo",
+      "piezas": [
+        {
+          "id": "campo",
+          "tipo": "manantialpozos",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "pozos": 8,
+          "epoca": "antes",
+          "cambia_desde": 6.0,
+          "personas": 3,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 320,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un campo de pozos junto a un manantial: el agua se junta en un tanque circular, pasa por la casa de máquinas y se bombea a la ciudad; en 1976 el pozo dejaba salir el agua sola.",
+        "quien": "vecinos que pasan caminando por el camino de afuera, sin rol",
+        "con_que": "pozos con caseta, tanque circular, casa de máquinas, tubería",
+        "se_mueve": "antes: el agua que sube sola por la boca del primer pozo y rebosa en un charco; hoy: los motores y ventiladores de todos los pozos y los vecinos que caminan",
+        "ilustrativa": "El nombre real va solo en el titular y la voz; el dibujo es un campo de pozos genérico.",
+        "sostiene": [
+          {
+            "que": "horizonte de colinas bajas y terreno llano",
+            "hecho": "visual-ojo-h01"
+          },
+          {
+            "que": "1976: el agua sale sola de la boca de un solo pozo (surgente)",
+            "hecho": "visual-ojo-h02"
+          },
+          {
+            "que": "hoy: pozos con bomba y tubería, sin pozo ni manantial seco",
+            "hecho": "visual-ojo-h03"
+          },
+          {
+            "que": "pozos con bomba de distintos diámetros, sin medidas",
+            "hecho": "visual-ojo-h04"
+          },
+          {
+            "que": "pozos, tanque circular, casa de máquinas y tubería a la ciudad",
+            "hecho": "visual-ojo-h10"
+          },
+          {
+            "que": "casetas genéricas, sin afirmar el número exacto",
+            "hecho": "visual-ojo-h05"
+          },
+          {
+            "que": "los pozos son de Empagua",
+            "hecho": "visual-ojo-h07"
+          },
+          {
+            "que": "el color de las casetas, el terreno y los vecinos que pasan",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Corte esquemático",
+  "gancho": {
+    "id": "g3",
+    "familia": "escala",
+    "elegido_por": "usuario"
+  },
+  "aviso": "Corte esquemático · no a escala",
+  "narracion": "En la capital de Guatemala, los pozos tienen que bajar cada vez más hondo. En 1978, un pozo del valle se perforaba, en promedio, a 163 metros; en 2020, a casi {270:m}. Hubo un tiempo en que, en el valle, el agua de un pozo salía sola. Pero cuando se saca más de lo que entra, el nivel baja. Y en la ciudad, el asfalto casi no deja entrar la lluvia. La ciudad vive de esa agua: más de 90 pozos de Empagua dan el 60 % de lo que reparte. Y cada edificio abre el suyo en ese acuífero, advierte la San Carlos. La ciudad está sobre una fosa, un valle hundido entre los bloques de Mixco y Santa Catarina Pinula. Pómez la rellena y guarda un primer acuífero; debajo hay otro, en roca volcánica fracturada, encerrado bajo ceniza. El agua entra por los cerros, de Mixco a Santa Catarina Pinula, y baja hasta esas capas. Encima, la divisoria continental parte la ciudad: el sur drena al Pacífico; el norte, al Caribe. Al norte, en 32 pozos de Empagua, el nivel bajaba unos 9 metros por año. En la microcuenca Las Vacas se saca unas 40 veces lo que se infiltra. Al sur, Ojo de Agua y El Diamante llegaron a dar el 72 % del agua sacada de los acuíferos del valle. En 1976, al abrir Ojo de Agua, el agua de uno de sus pozos salía sola. Después, el nivel bajó. La lluvia no cambió, dice el Instituto Biosfera; cambió el suelo que la tapa y los pozos que la sacan.",
+  "promesa": {
+    "forma": "presagio",
+    "texto": "Hubo un tiempo en que, en el valle, el agua de un pozo salía sola.",
+    "en": 3,
+    "pago": 11
+  },
+  "no_afirmar": [
+    "Que los 9 m por año valen para toda la ciudad: son 32 pozos de Empagua del norte, registros 1998–2011.",
+    "Comparar el norte con Ojo de Agua ni promediarlos: van en mundos y escenas separados, sin frase que los compare.",
+    "El 61 m → 392 m como descenso de un pozo: son pozos distintos; no se usa.",
+    "Ningún vínculo de los hundimientos de 2007 y 2010 con el agua: no se dibujan ni se nombran.",
+    "«Más de 300 m de profundidad»: 300 m es el espesor saturado del acuífero inferior.",
+    "La población del área metropolitana (en disputa).",
+    "El ~1 m por año de Ojo de Agua (en disputa).",
+    "Pozos secos con número.",
+    "El 40× para todo el acuífero: solo la microcuenca Las Vacas.",
+    "Espesores a escala en el corte: el corte es esquemático (aviso).",
+    "Caudales o cantidades de pozos dibujados: los pozos y la lluvia ilustran, no cuentan.",
+    "Que el potencial de los pozos del norte se acabó en 2020 (proyección de la autora, nivel-h04).",
+    "Operarios en la caseta del pozo o en el campo de pozos: se dibujan solo vecinos que pasan, sin rol.",
+    "Que el pozo dibujado sea uno identificable de Empagua: es genérico (marca «Dibujo genérico»).",
+    "Medidas en pantalla del pozo o del cono: el cono y el tubo son genéricos; las profundidades van solo como cifras con su fuente.",
+    "Que el 72 % de Ojo de Agua y El Diamante sea de hoy: es un dato de los noventa citado en 2010.",
+    "Que todos los pozos de Ojo de Agua brotaran en 1976: solo uno (Ojo de Agua 2); hoy no se dibuja seco.",
+    "El trazo de la divisoria por Los Próceres y Puerta Parada y el de los ríos Villalobos y Las Vacas: sin coordenadas verificadas no se dibujan; la divisoria se marca solo en El Trébol.",
+    "El ubicación exacta de la microcuenca Las Vacas: la marca señala el norte del valle, no su límite."
+  ],
+  "hechos_voz": [
+    "geo-h01",
+    "geo-h02",
+    "geo-h03",
+    "geo-h05",
+    "geo-h06",
+    "geo-h08",
+    "geo-h09",
+    "geo-h10",
+    "geo-h11",
+    "geo-h13",
+    "geo-h15",
+    "geo-h19",
+    "geo-h20",
+    "nivel-h07",
+    "nivel-h08",
+    "nivel-h10",
+    "nivel-h12",
+    "nivel-h18",
+    "nivel-h19"
+  ],
+  "palabra_clave": "agua subterránea",
+  "caption": {
+    "tiktok": "Agua subterránea en la Ciudad de Guatemala: los pozos tienen que bajar cada vez más hondo.\nUn pozo del valle se perforaba en promedio a 163 m en 1978 (Insivumeh) y a 269.64 m en 2020 (Funcagua). Más de 90 pozos de Empagua dan el 60 % del agua que reparte. En 32 pozos de Empagua del norte del valle, el nivel bajó unos 9 m por año entre 1998 y 2011 (ERIS-USAC).\nEn 1976, en Ojo de Agua, un pozo brotaba solo. Hoy se bombea.\n#Guatemala #Agua #Acuifero #CiudadDeGuatemala",
+    "instagram": "Agua subterránea en la Ciudad de Guatemala: los pozos tienen que bajar cada vez más hondo.\nUn pozo del valle se perforaba en promedio a 163 m en 1978 (Insivumeh) y a 269.64 m en 2020 (Funcagua). Más de 90 pozos de Empagua dan el 60 % del agua que reparte. En 32 pozos de Empagua del norte del valle, el nivel bajó unos 9 m por año entre 1998 y 2011 (ERIS-USAC).\nEn 1976, en Ojo de Agua, un pozo brotaba solo. Hoy se bombea.\nMaqueta 3D: el corte del valle es esquemático.\n#Guatemala #Agua #Acuifero #CiudadDeGuatemala #Empagua",
+    "facebook": "Agua subterránea en la Ciudad de Guatemala: los pozos tienen que bajar cada vez más hondo.\nUn pozo del valle se perforaba en promedio a 163 m en 1978 (Insivumeh) y a 269.64 m en 2020 (Funcagua). Más de 90 pozos de Empagua dan el 60 % del agua que reparte. En 32 pozos de Empagua del norte del valle, el nivel bajó unos 9 m por año entre 1998 y 2011 (ERIS-USAC).\nEn 1976, en Ojo de Agua, un pozo brotaba solo. Hoy se bombea.\nEl valle de la capital es una fosa rellena de pómez con dos acuíferos; el agua entra por los cerros y casi no por el asfalto.",
+    "shorts": "Debajo de la Ciudad de Guatemala, el agua se aleja de los pozos\nUn pozo del valle se perforaba en promedio a 163 m en 1978 (Insivumeh) y a 269.64 m en 2020 (Funcagua). Más de 90 pozos de Empagua dan el 60 % del agua que reparte. En 32 pozos de Empagua del norte del valle, el nivel bajó unos 9 m por año entre 1998 y 2011 (ERIS-USAC).\nEn 1976, en Ojo de Agua, un pozo brotaba solo. Hoy se bombea.\n#Shorts #Guatemala #Agua #Acuifero"
+  },
+  "ajustes": [
+    {
+      "fecha": "2026-11-24",
+      "escena": 5,
+      "elemento": "marcas:1",
+      "antes": {
+        "dura": 2.3
+      },
+      "cambios": {
+        "dura": 2.1
+      },
+      "quita": [],
+      "por": "M3D4 marca Santa Catarina Pinula 79 %: la escena 6 nueva acerca antes la cámara a la fosa"
+    },
+    {
+      "fecha": "2026-11-24",
+      "escena": 7,
+      "elemento": "marcas:1",
+      "antes": {
+        "alto": 120
+      },
+      "cambios": {
+        "alto": 20
+      },
+      "quita": [],
+      "por": "M3D4 [4:5] marcas Mixco y Santa Catarina Pinula se pisan con la voz real"
+    }
+  ],
+  "id": "video3d-acuifero-capital",
+  "slug": "acuifero-capital",
+  "tema": "Debajo de la capital, el agua se está acabando (acuífero).",
+  "fecha": "2026-11-24",
+  "paleta": "jade",
+  "musica": "jade-2",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 103.2,
+  "creditos_voz": 1493.85
+}

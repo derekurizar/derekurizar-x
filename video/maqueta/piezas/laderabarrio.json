@@ -1,0 +1,151 @@
+{
+ "tipo": "laderabarrio",
+ "clase": "pieza",
+ "cuando": "ladera de barranco de cerca: terrazas de casas apiñadas de block, madera y lámina, una de dos plantas, río turbio; vecinos en puertas y pocos salen con bulto",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el medio de la ladera (un lugar del mundo, o [x, y] en metros en un esquema). La huella mide 88 m ladera abajo (de la calle de arriba a la otra orilla del río) × 60 m de ancho por `tamano`; la calle de arriba queda 27 m hacia −rumbo y el río 32 m hacia rumbo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde baja la ladera, de la calle de arriba al río (grados, 0 = este, 90 = norte); el río corre a lo ancho. De frente desde la otra orilla, mirando la ladera: mira «<id>.sector», azimut = rumbo + 90 (± 30), elevación 12–22°, dist_m 60–150. La casa de dos plantas y su escalera: mira «<id>.dospisos», azimut rumbo + 90, elevación 8–15°, dist_m 18–35"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = ladera de 24 m de alto en 54 m, casas de 3.4–6 m de frente; la gente va × 1.25 para leerse de lejos): una maqueta, no a escala"
+  },
+  "casas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    20,
+    70
+   ],
+   "defecto": 60,
+   "descripcion": "cuántas casas en las seis terrazas (apiñadas: con 60 casi no queda lote libre; con menos, quedan lotes de relleno entre ellas). Ilustrativo: no cuenta viviendas reales. Aparte van las casas del otro lado de la calle de arriba"
+  },
+  "vecinos_puerta": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 10,
+   "descripcion": "vecinos de pie junto a su puerta, en el andador, de cara al barranco: se quedan (hablan, gesticulan o miran). Ilustra, no cuenta"
+  },
+  "salen_con_bulto": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos salen de su casa con un bulto de tela al hombro (de las casas junto a la vereda, filas 2–5): van por el andador, bajan la escalerita y suben la vereda hacia la calle de arriba (1.05 m/s, uno cada 1.1 s). Ilustra, no cuenta familias"
+  },
+  "salen_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el primero echa a andar; antes esperan de pie en su puerta con el bulto. Sin él, 0.5 s"
+  },
+  "casa_dos_pisos": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la casa de dos plantas (block abajo, madera arriba) junto a la vereda en la tercera terraza, con su escalera empinada por fuera, pasamanos de tubo y descanso ante la puerta de arriba: un ejemplo, no una regla. Publica «<id>.dospisos»"
+  },
+  "rio_fondo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el río turbio en el cauce del fondo, con espuma y trapos que corren, piedras en las orillas y basura en la otra orilla; false deja el cauce de lodo seco"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: ancho, fondo y material de cada casa, cuáles tienen dos plantas, el óxido y lo que pesa sobre cada techo, qué lotes quedan vacíos, la basura, quién sale y quién se queda, qué ventanas se encienden"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "migrante"
+ ],
+ "ejemplo": {
+  "id": "sector",
+  "tipo": "laderabarrio",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 1,
+  "casas": 60,
+  "vecinos_puerta": 12,
+  "salen_con_bulto": 3,
+  "salen_s": 0.5,
+  "casa_dos_pisos": true,
+  "rio_fondo": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "un trozo de ladera en bloque-diagrama: calle de arriba, ladera de tierra con pasto ralo y parches de relleno oscuro, cauce y la otra orilla; paredes de corte con capas",
+  "seis terrazas de casas apiñadas: block gris, block pintado, madera en tablas y covachas de lámina con costillas; zócalos de piedra que las aplanan sobre la ladera",
+  "cada fila sobre su andador de concreto con juntas y su muro de contención, y una escalerita empinada con pasamanos que baja a la vereda",
+  "puertas con marco y ventanas con reja; techos de lámina a un agua (muchos oxidados) con piedras, maderas y alguna silla quebrada encima",
+  "la casa de dos plantas (block abajo, madera arriba, losa entre las dos) con su escalera empinada por fuera, larguero, pasamanos y descanso ante la puerta de arriba",
+  "la vereda en gradas de concreto con nariz y pasamanos de tubo, del río a la calle de arriba",
+  "la calle de arriba con asfalto, raya, banquetas, el murito del borde abierto en la boca de la vereda y casas de block de una y dos plantas enfrente",
+  "basura entre las terrazas, en las orillas, al pie de la ladera y en la otra orilla: bolsas, latas, trapos y tablas",
+  "el río turbio con espuma y trapos que corren, piedras en las orillas de lodo",
+  "árboles y matas en las orillas y en la otra orilla",
+  "vecinos de pie en sus puertas y quienes salen con un bulto al hombro"
+ ],
+ "animado": "quienes salen esperan en su puerta con el bulto y desde salen_s caminan por el andador, bajan la escalerita y suben la vereda en gradas hacia la calle (posición = función de t); los vecinos de las puertas se quedan, hablan o gesticulan; el río corre con su espuma y sus trapos; las copas se mecen; de noche puertas, ventanas y la puerta de arriba de la casa de dos plantas encendidas",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "cargar"
+ ],
+ "distancia_m": [
+  18,
+  150
+ ],
+ "caja_m": [
+  88,
+  60,
+  30
+ ]
+}

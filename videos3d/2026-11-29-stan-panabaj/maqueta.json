@@ -1,0 +1,2092 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "papel",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 92.7667,
+  "protagonista": "lagos",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "OCTUBRE DE 2005 · HURACÁN STAN",
+        "texto": "No entró a Guatemala. Su lluvia, sí",
+        "hasta": 5.0
+      },
+      {
+        "t": 14.2,
+        "kicker": "TRAYECTORIA DEL NHC",
+        "texto": "El centro de Stan, por México",
+        "hasta": 23.8333
+      },
+      {
+        "t": 36.8667,
+        "kicker": "PANABAJ · SANTIAGO ATITLÁN",
+        "texto": "Miércoles 5 de octubre, de madrugada",
+        "hasta": 44.4667
+      },
+      {
+        "t": 51.2667,
+        "kicker": "5 DE OCTUBRE DE 2005",
+        "texto": "Estado de Calamidad Pública",
+        "hasta": 56.1333
+      },
+      {
+        "t": 78.6667,
+        "kicker": "PANABAJ · DÍAS DESPUÉS",
+        "texto": "La búsqueda se suspendió",
+        "hasta": 84.0667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "670",
+        "rotulo": "fallecidos",
+        "fuente": "CONRED",
+        "t": 58.4,
+        "hasta": 60.2
+      },
+      {
+        "valor": "844",
+        "rotulo": "desaparecidos",
+        "fuente": "CONRED",
+        "t": 60.6667,
+        "hasta": 64.9667
+      },
+      {
+        "valor": "15 de 22",
+        "rotulo": "departamentos afectados",
+        "fuente": "CONRED",
+        "t": 65.0,
+        "hasta": 72.4667
+      },
+      {
+        "valor": "Q7,473 M",
+        "rotulo": "millones de quetzales en daños y pérdidas",
+        "fuente": "CEPAL",
+        "t": 74.4,
+        "hasta": 78.6667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "La",
+        "start": 0.0,
+        "end": 0.158
+      },
+      {
+        "text": "lluvia",
+        "start": 0.179,
+        "end": 0.517
+      },
+      {
+        "text": "de",
+        "start": 0.57,
+        "end": 0.644
+      },
+      {
+        "text": "Stan",
+        "start": 0.749,
+        "end": 1.076
+      },
+      {
+        "text": "cayó",
+        "start": 1.15,
+        "end": 1.415
+      },
+      {
+        "text": "sobre",
+        "start": 1.467,
+        "end": 1.699
+      },
+      {
+        "text": "Guatemala",
+        "start": 1.731,
+        "end": 2.269
+      },
+      {
+        "text": "sin",
+        "start": 2.322,
+        "end": 2.47
+      },
+      {
+        "text": "que",
+        "start": 2.544,
+        "end": 2.628
+      },
+      {
+        "text": "el",
+        "start": 2.67,
+        "end": 2.734
+      },
+      {
+        "text": "huracán",
+        "start": 2.775,
+        "end": 3.187
+      },
+      {
+        "text": "entrara.",
+        "start": 3.23,
+        "end": 3.874
+      },
+      {
+        "text": "Cayó",
+        "start": 4.24,
+        "end": 4.609
+      },
+      {
+        "text": "sobre",
+        "start": 4.694,
+        "end": 4.948
+      },
+      {
+        "text": "el",
+        "start": 4.969,
+        "end": 5.021
+      },
+      {
+        "text": "lago",
+        "start": 5.095,
+        "end": 5.369
+      },
+      {
+        "text": "de",
+        "start": 5.422,
+        "end": 5.486
+      },
+      {
+        "text": "Atitlán,",
+        "start": 5.539,
+        "end": 6.129
+      },
+      {
+        "text": "en",
+        "start": 6.161,
+        "end": 6.299
+      },
+      {
+        "text": "Sololá,",
+        "start": 6.372,
+        "end": 7.038
+      },
+      {
+        "text": "donde",
+        "start": 7.196,
+        "end": 7.501
+      },
+      {
+        "text": "el",
+        "start": 7.533,
+        "end": 7.586
+      },
+      {
+        "text": "lodo",
+        "start": 7.67,
+        "end": 7.956
+      },
+      {
+        "text": "de",
+        "start": 8.019,
+        "end": 8.093
+      },
+      {
+        "text": "un",
+        "start": 8.178,
+        "end": 8.272
+      },
+      {
+        "text": "volcán",
+        "start": 8.325,
+        "end": 8.81
+      },
+      {
+        "text": "sepultó",
+        "start": 8.874,
+        "end": 9.349
+      },
+      {
+        "text": "dos",
+        "start": 9.465,
+        "end": 9.666
+      },
+      {
+        "text": "cantones",
+        "start": 9.729,
+        "end": 10.235
+      },
+      {
+        "text": "de",
+        "start": 10.267,
+        "end": 10.319
+      },
+      {
+        "text": "Santiago",
+        "start": 10.362,
+        "end": 10.869
+      },
+      {
+        "text": "Atitlán:",
+        "start": 10.9,
+        "end": 11.576
+      },
+      {
+        "text": "Panabaj",
+        "start": 11.798,
+        "end": 12.346
+      },
+      {
+        "text": "y",
+        "start": 12.599,
+        "end": 12.705
+      },
+      {
+        "text": "Tzanchaj.",
+        "start": 12.769,
+        "end": 13.739
+      },
+      {
+        "text": "El",
+        "start": 14.2,
+        "end": 14.348
+      },
+      {
+        "text": "centro",
+        "start": 14.401,
+        "end": 14.727
+      },
+      {
+        "text": "de",
+        "start": 14.77,
+        "end": 14.844
+      },
+      {
+        "text": "Stan",
+        "start": 14.917,
+        "end": 15.276
+      },
+      {
+        "text": "había",
+        "start": 15.35,
+        "end": 15.583
+      },
+      {
+        "text": "tocado",
+        "start": 15.625,
+        "end": 15.984
+      },
+      {
+        "text": "tierra",
+        "start": 16.057,
+        "end": 16.427
+      },
+      {
+        "text": "en",
+        "start": 16.448,
+        "end": 16.501
+      },
+      {
+        "text": "Yucatán",
+        "start": 16.565,
+        "end": 17.05
+      },
+      {
+        "text": "como",
+        "start": 17.113,
+        "end": 17.282
+      },
+      {
+        "text": "tormenta",
+        "start": 17.325,
+        "end": 17.788
+      },
+      {
+        "text": "tropical.",
+        "start": 17.82,
+        "end": 18.516
+      },
+      {
+        "text": "El",
+        "start": 18.981,
+        "end": 19.097
+      },
+      {
+        "text": "4",
+        "start": 19.15,
+        "end": 19.382
+      },
+      {
+        "text": "de",
+        "start": 19.425,
+        "end": 19.477
+      },
+      {
+        "text": "octubre",
+        "start": 19.519,
+        "end": 19.974
+      },
+      {
+        "text": "entró",
+        "start": 20.005,
+        "end": 20.258
+      },
+      {
+        "text": "de",
+        "start": 20.301,
+        "end": 20.364
+      },
+      {
+        "text": "nuevo",
+        "start": 20.406,
+        "end": 20.691
+      },
+      {
+        "text": "a",
+        "start": 20.712,
+        "end": 20.734
+      },
+      {
+        "text": "México,",
+        "start": 20.786,
+        "end": 21.345
+      },
+      {
+        "text": "ya",
+        "start": 21.451,
+        "end": 21.641
+      },
+      {
+        "text": "como",
+        "start": 21.694,
+        "end": 21.905
+      },
+      {
+        "text": "huracán,",
+        "start": 21.926,
+        "end": 22.485
+      },
+      {
+        "text": "cerca",
+        "start": 22.506,
+        "end": 22.855
+      },
+      {
+        "text": "de",
+        "start": 22.897,
+        "end": 22.95
+      },
+      {
+        "text": "Veracruz.",
+        "start": 22.982,
+        "end": 23.825
+      },
+      {
+        "text": "Se",
+        "start": 23.981,
+        "end": 24.097
+      },
+      {
+        "text": "deshizo",
+        "start": 24.139,
+        "end": 24.466
+      },
+      {
+        "text": "sobre",
+        "start": 24.509,
+        "end": 24.688
+      },
+      {
+        "text": "las",
+        "start": 24.731,
+        "end": 24.825
+      },
+      {
+        "text": "montañas",
+        "start": 24.878,
+        "end": 25.353
+      },
+      {
+        "text": "de",
+        "start": 25.395,
+        "end": 25.448
+      },
+      {
+        "text": "Oaxaca.",
+        "start": 25.521,
+        "end": 26.144
+      },
+      {
+        "text": "Pero",
+        "start": 26.366,
+        "end": 26.556
+      },
+      {
+        "text": "iba",
+        "start": 26.588,
+        "end": 26.735
+      },
+      {
+        "text": "metido",
+        "start": 26.778,
+        "end": 27.179
+      },
+      {
+        "text": "en",
+        "start": 27.221,
+        "end": 27.274
+      },
+      {
+        "text": "una",
+        "start": 27.337,
+        "end": 27.442
+      },
+      {
+        "text": "circulación",
+        "start": 27.474,
+        "end": 28.16
+      },
+      {
+        "text": "mucho",
+        "start": 28.265,
+        "end": 28.582
+      },
+      {
+        "text": "más",
+        "start": 28.624,
+        "end": 28.741
+      },
+      {
+        "text": "grande,",
+        "start": 28.782,
+        "end": 29.3
+      },
+      {
+        "text": "y",
+        "start": 29.521,
+        "end": 29.574
+      },
+      {
+        "text": "esa",
+        "start": 29.68,
+        "end": 29.828
+      },
+      {
+        "text": "circulación",
+        "start": 29.849,
+        "end": 30.545
+      },
+      {
+        "text": "dejó",
+        "start": 30.619,
+        "end": 30.841
+      },
+      {
+        "text": "la",
+        "start": 30.872,
+        "end": 30.936
+      },
+      {
+        "text": "lluvia",
+        "start": 30.968,
+        "end": 31.305
+      },
+      {
+        "text": "sobre",
+        "start": 31.348,
+        "end": 31.591
+      },
+      {
+        "text": "Guatemala.",
+        "start": 31.621,
+        "end": 32.308
+      },
+      {
+        "text": "Desde",
+        "start": 32.857,
+        "end": 33.11
+      },
+      {
+        "text": "el",
+        "start": 33.131,
+        "end": 33.184
+      },
+      {
+        "text": "2",
+        "start": 33.258,
+        "end": 33.416
+      },
+      {
+        "text": "de",
+        "start": 33.469,
+        "end": 33.521
+      },
+      {
+        "text": "octubre,",
+        "start": 33.564,
+        "end": 34.05
+      },
+      {
+        "text": "la",
+        "start": 34.071,
+        "end": 34.155
+      },
+      {
+        "text": "CONRED",
+        "start": 34.208,
+        "end": 34.63
+      },
+      {
+        "text": "estaba",
+        "start": 34.693,
+        "end": 35.126
+      },
+      {
+        "text": "en",
+        "start": 35.158,
+        "end": 35.221
+      },
+      {
+        "text": "alerta",
+        "start": 35.284,
+        "end": 35.643
+      },
+      {
+        "text": "roja.",
+        "start": 35.717,
+        "end": 36.424
+      },
+      {
+        "text": "En",
+        "start": 36.867,
+        "end": 36.993
+      },
+      {
+        "text": "Panabaj",
+        "start": 37.046,
+        "end": 37.489
+      },
+      {
+        "text": "caía",
+        "start": 37.553,
+        "end": 37.89
+      },
+      {
+        "text": "una",
+        "start": 37.943,
+        "end": 38.112
+      },
+      {
+        "text": "lluvia",
+        "start": 38.133,
+        "end": 38.524
+      },
+      {
+        "text": "muy",
+        "start": 38.598,
+        "end": 38.819
+      },
+      {
+        "text": "fuerte.",
+        "start": 38.893,
+        "end": 39.474
+      },
+      {
+        "text": "Hacia",
+        "start": 39.939,
+        "end": 40.244
+      },
+      {
+        "text": "la",
+        "start": 40.276,
+        "end": 40.339
+      },
+      {
+        "text": "1",
+        "start": 40.402,
+        "end": 40.55
+      },
+      {
+        "text": "de",
+        "start": 40.592,
+        "end": 40.645
+      },
+      {
+        "text": "la",
+        "start": 40.688,
+        "end": 40.74
+      },
+      {
+        "text": "mañana",
+        "start": 40.782,
+        "end": 41.13
+      },
+      {
+        "text": "del",
+        "start": 41.173,
+        "end": 41.279
+      },
+      {
+        "text": "miércoles",
+        "start": 41.331,
+        "end": 41.859
+      },
+      {
+        "text": "5",
+        "start": 41.89,
+        "end": 42.239
+      },
+      {
+        "text": "de",
+        "start": 42.281,
+        "end": 42.334
+      },
+      {
+        "text": "octubre",
+        "start": 42.366,
+        "end": 42.756
+      },
+      {
+        "text": "llegó",
+        "start": 42.778,
+        "end": 42.989
+      },
+      {
+        "text": "la",
+        "start": 43.02,
+        "end": 43.073
+      },
+      {
+        "text": "primera",
+        "start": 43.115,
+        "end": 43.495
+      },
+      {
+        "text": "torrentada.",
+        "start": 43.538,
+        "end": 44.287
+      },
+      {
+        "text": "De",
+        "start": 44.64,
+        "end": 44.735
+      },
+      {
+        "text": "madrugada,",
+        "start": 44.778,
+        "end": 45.421
+      },
+      {
+        "text": "un",
+        "start": 45.559,
+        "end": 45.675
+      },
+      {
+        "text": "flujo",
+        "start": 45.738,
+        "end": 46.097
+      },
+      {
+        "text": "de",
+        "start": 46.149,
+        "end": 46.213
+      },
+      {
+        "text": "lodo",
+        "start": 46.319,
+        "end": 46.667
+      },
+      {
+        "text": "y",
+        "start": 46.74,
+        "end": 46.772
+      },
+      {
+        "text": "escombros",
+        "start": 46.846,
+        "end": 47.479
+      },
+      {
+        "text": "bajó",
+        "start": 47.669,
+        "end": 47.912
+      },
+      {
+        "text": "de",
+        "start": 47.954,
+        "end": 48.008
+      },
+      {
+        "text": "la",
+        "start": 48.049,
+        "end": 48.102
+      },
+      {
+        "text": "ladera",
+        "start": 48.155,
+        "end": 48.419
+      },
+      {
+        "text": "del",
+        "start": 48.461,
+        "end": 48.567
+      },
+      {
+        "text": "volcán",
+        "start": 48.619,
+        "end": 48.989
+      },
+      {
+        "text": "Tolimán",
+        "start": 49.031,
+        "end": 49.496
+      },
+      {
+        "text": "y",
+        "start": 49.654,
+        "end": 49.739
+      },
+      {
+        "text": "los",
+        "start": 49.801,
+        "end": 49.929
+      },
+      {
+        "text": "sepultó.",
+        "start": 49.949,
+        "end": 50.804
+      },
+      {
+        "text": "Ese",
+        "start": 51.267,
+        "end": 51.489
+      },
+      {
+        "text": "mismo",
+        "start": 51.53,
+        "end": 51.784
+      },
+      {
+        "text": "día,",
+        "start": 51.826,
+        "end": 52.1
+      },
+      {
+        "text": "el",
+        "start": 52.143,
+        "end": 52.228
+      },
+      {
+        "text": "presidente",
+        "start": 52.28,
+        "end": 52.839
+      },
+      {
+        "text": "Óscar",
+        "start": 52.945,
+        "end": 53.314
+      },
+      {
+        "text": "Berger",
+        "start": 53.389,
+        "end": 53.821
+      },
+      {
+        "text": "declaró",
+        "start": 54.117,
+        "end": 54.528
+      },
+      {
+        "text": "el",
+        "start": 54.57,
+        "end": 54.612
+      },
+      {
+        "text": "estado",
+        "start": 54.676,
+        "end": 55.056
+      },
+      {
+        "text": "de",
+        "start": 55.109,
+        "end": 55.161
+      },
+      {
+        "text": "calamidad.",
+        "start": 55.204,
+        "end": 55.942
+      },
+      {
+        "text": "Al",
+        "start": 56.333,
+        "end": 56.471
+      },
+      {
+        "text": "15",
+        "start": 56.534,
+        "end": 56.819
+      },
+      {
+        "text": "de",
+        "start": 56.872,
+        "end": 56.925
+      },
+      {
+        "text": "noviembre,",
+        "start": 56.967,
+        "end": 57.473
+      },
+      {
+        "text": "la",
+        "start": 57.505,
+        "end": 57.59
+      },
+      {
+        "text": "CONRED",
+        "start": 57.653,
+        "end": 58.075
+      },
+      {
+        "text": "contaba",
+        "start": 58.139,
+        "end": 58.581
+      },
+      {
+        "text": "670",
+        "start": 58.656,
+        "end": 59.964
+      },
+      {
+        "text": "muertos",
+        "start": 60.017,
+        "end": 60.492
+      },
+      {
+        "text": "y",
+        "start": 60.788,
+        "end": 60.861
+      },
+      {
+        "text": "844",
+        "start": 60.914,
+        "end": 62.535
+      },
+      {
+        "text": "desaparecidos",
+        "start": 62.578,
+        "end": 63.411
+      },
+      {
+        "text": "en",
+        "start": 63.485,
+        "end": 63.56
+      },
+      {
+        "text": "todo",
+        "start": 63.665,
+        "end": 63.961
+      },
+      {
+        "text": "el",
+        "start": 64.002,
+        "end": 64.055
+      },
+      {
+        "text": "país.",
+        "start": 64.119,
+        "end": 64.678
+      },
+      {
+        "text": "15",
+        "start": 65.241,
+        "end": 65.61
+      },
+      {
+        "text": "de",
+        "start": 65.663,
+        "end": 65.716
+      },
+      {
+        "text": "los",
+        "start": 65.759,
+        "end": 65.864
+      },
+      {
+        "text": "22",
+        "start": 65.917,
+        "end": 66.424
+      },
+      {
+        "text": "departamentos",
+        "start": 66.466,
+        "end": 67.173
+      },
+      {
+        "text": "quedaron",
+        "start": 67.363,
+        "end": 67.796
+      },
+      {
+        "text": "afectados.",
+        "start": 67.849,
+        "end": 68.598
+      },
+      {
+        "text": "Sololá",
+        "start": 68.999,
+        "end": 69.538
+      },
+      {
+        "text": "y",
+        "start": 69.611,
+        "end": 69.674
+      },
+      {
+        "text": "San",
+        "start": 69.759,
+        "end": 69.907
+      },
+      {
+        "text": "Marcos",
+        "start": 69.97,
+        "end": 70.319
+      },
+      {
+        "text": "tuvieron",
+        "start": 70.371,
+        "end": 70.688
+      },
+      {
+        "text": "más",
+        "start": 70.761,
+        "end": 70.919
+      },
+      {
+        "text": "muertos",
+        "start": 70.994,
+        "end": 71.363
+      },
+      {
+        "text": "que",
+        "start": 71.406,
+        "end": 71.469
+      },
+      {
+        "text": "ningún",
+        "start": 71.511,
+        "end": 71.785
+      },
+      {
+        "text": "otro.",
+        "start": 71.839,
+        "end": 72.239
+      },
+      {
+        "text": "Los",
+        "start": 72.668,
+        "end": 72.837
+      },
+      {
+        "text": "daños",
+        "start": 72.889,
+        "end": 73.279
+      },
+      {
+        "text": "y",
+        "start": 73.354,
+        "end": 73.375
+      },
+      {
+        "text": "las",
+        "start": 73.428,
+        "end": 73.533
+      },
+      {
+        "text": "pérdidas",
+        "start": 73.597,
+        "end": 74.05
+      },
+      {
+        "text": "sumaron",
+        "start": 74.24,
+        "end": 74.589
+      },
+      {
+        "text": "Q7473 millones.",
+        "start": 74.652,
+        "end": 78.229
+      },
+      {
+        "text": "En",
+        "start": 78.667,
+        "end": 78.793
+      },
+      {
+        "text": "Panabaj,",
+        "start": 78.857,
+        "end": 79.374
+      },
+      {
+        "text": "la",
+        "start": 79.479,
+        "end": 79.574
+      },
+      {
+        "text": "búsqueda",
+        "start": 79.606,
+        "end": 79.976
+      },
+      {
+        "text": "se",
+        "start": 80.018,
+        "end": 80.091
+      },
+      {
+        "text": "suspendió",
+        "start": 80.134,
+        "end": 80.672
+      },
+      {
+        "text": "ese",
+        "start": 80.725,
+        "end": 80.872
+      },
+      {
+        "text": "fin",
+        "start": 80.936,
+        "end": 81.094
+      },
+      {
+        "text": "de",
+        "start": 81.137,
+        "end": 81.189
+      },
+      {
+        "text": "semana,",
+        "start": 81.231,
+        "end": 81.739
+      },
+      {
+        "text": "y",
+        "start": 81.897,
+        "end": 81.959
+      },
+      {
+        "text": "la",
+        "start": 82.034,
+        "end": 82.108
+      },
+      {
+        "text": "zona",
+        "start": 82.16,
+        "end": 82.435
+      },
+      {
+        "text": "quedó",
+        "start": 82.498,
+        "end": 82.719
+      },
+      {
+        "text": "como",
+        "start": 82.783,
+        "end": 82.952
+      },
+      {
+        "text": "camposanto.",
+        "start": 82.994,
+        "end": 83.87
+      },
+      {
+        "text": "Hoy,",
+        "start": 84.268,
+        "end": 84.669
+      },
+      {
+        "text": "el",
+        "start": 84.689,
+        "end": 84.806
+      },
+      {
+        "text": "mapa",
+        "start": 84.859,
+        "end": 85.049
+      },
+      {
+        "text": "de",
+        "start": 85.09,
+        "end": 85.154
+      },
+      {
+        "text": "amenaza",
+        "start": 85.197,
+        "end": 85.598
+      },
+      {
+        "text": "del",
+        "start": 85.65,
+        "end": 85.756
+      },
+      {
+        "text": "Tolimán",
+        "start": 85.819,
+        "end": 86.252
+      },
+      {
+        "text": "pone",
+        "start": 86.336,
+        "end": 86.589
+      },
+      {
+        "text": "a",
+        "start": 86.632,
+        "end": 86.653
+      },
+      {
+        "text": "Panabaj",
+        "start": 86.706,
+        "end": 87.118
+      },
+      {
+        "text": "como",
+        "start": 87.159,
+        "end": 87.339
+      },
+      {
+        "text": "ejemplo",
+        "start": 87.36,
+        "end": 87.814
+      },
+      {
+        "text": "de",
+        "start": 87.856,
+        "end": 87.909
+      },
+      {
+        "text": "lo",
+        "start": 87.94,
+        "end": 88.004
+      },
+      {
+        "text": "que",
+        "start": 88.046,
+        "end": 88.12
+      },
+      {
+        "text": "puede",
+        "start": 88.173,
+        "end": 88.469
+      },
+      {
+        "text": "bajar",
+        "start": 88.51,
+        "end": 88.859
+      },
+      {
+        "text": "de",
+        "start": 88.933,
+        "end": 89.007
+      },
+      {
+        "text": "esa",
+        "start": 89.059,
+        "end": 89.249
+      },
+      {
+        "text": "ladera.",
+        "start": 89.291,
+        "end": 89.978
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.0667,
+        23.8333,
+        51.2667
+      ]
+    },
+    "seguir": {
+      "t": 46.4,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Frontera: Natural Earth · Trayectoria: NHC",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 85.2667,
+      "frase": "La ladera sigue ahí, y Panabaj es su ejemplo.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "region": {
+      "escala": "pais",
+      "set": "norte",
+      "exageracion": 4.0,
+      "estilo": "papel",
+      "lugares": {
+        "yucatan": {
+          "lon": -87.55,
+          "lat": 19.65,
+          "nombre": "Península de Yucatán"
+        },
+        "oaxaca": {
+          "lon": -96.7,
+          "lat": 17.0,
+          "nombre": "Oaxaca"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "stan",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -86.7,
+              19.3
+            ],
+            [
+              -87.2,
+              19.5
+            ],
+            [
+              -87.9,
+              19.8
+            ],
+            [
+              -88.8,
+              20.3
+            ],
+            [
+              -89.8,
+              20.5
+            ],
+            [
+              -91.0,
+              20.5
+            ],
+            [
+              -91.7,
+              20.3
+            ],
+            [
+              -92.2,
+              20.1
+            ],
+            [
+              -93.2,
+              19.8
+            ],
+            [
+              -94.1,
+              19.2
+            ],
+            [
+              -94.9,
+              18.6
+            ],
+            [
+              -95.6,
+              17.9
+            ],
+            [
+              -96.4,
+              17.2
+            ],
+            [
+              -97.0,
+              16.9
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 4
+        }
+      ],
+      "protagonista": "stan",
+      "sostiene_trazo": "Best track del NHC (tormenta-h01..h04): Yucatán, golfo, Veracruz, Oaxaca; ningún punto en Guatemala (tormenta-h07).",
+      "solo_blender": "frontera, linea, trazar, resaltar, pulso y etiqueta: todo lo dibuja papel."
+    },
+    "atitlan": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Lago de Atitlán"
+          ]
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Coyolate",
+            "Río Madre Vieja",
+            "Río María Linda"
+          ]
+        }
+      ],
+      "protagonista": "lagos",
+      "nota": "Sin cono del Tolimán: no hay coordenadas verificadas. La lluvia (llover) usa el contorno simplificado de la frontera del set (Natural Earth) e ilustra la zona, no mide."
+    },
+    "madrugada": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 5,
+      "tamano_m": 2800,
+      "estilo": "noche",
+      "horizonte": "llano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldacanton",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 40,
+          "lluvia": 0.7,
+          "ventanas": false,
+          "personas": 0,
+          "lago_m": 500,
+          "cayucos": 0,
+          "lodo_desde": 6.3,
+          "lodo_s": 9,
+          "alcance": 0.4,
+          "ancho_m": 100,
+          "despues": false,
+          "parcelas": 0.15,
+          "casa_m": 11,
+          "semilla": 1,
+          "lodo_tono": "oscuro"
+        }
+      ],
+      "protagonista": "falda",
+      "escena": {
+        "que_pasa": "De madrugada, con lluvia fuerte, un flujo de lodo y escombros baja de la ladera del volcán y sepulta la parte alta de un cantón a la orilla del lago.",
+        "quien": "nadie",
+        "con_que": "lodo y escombros; las casas genéricas del cantón; el lago",
+        "se_mueve": "la lluvia y el frente de lodo que baja por el cauce y cubre la parte alta del cantón",
+        "sostiene": [
+          {
+            "que": "la ladera del volcán con lluvia sobre un cantón a la orilla del lago y un flujo que baja hacia él",
+            "hecho": "visual-madrugada-h01"
+          },
+          {
+            "que": "lluvia fuerte sostenida sobre la ladera",
+            "hecho": "visual-madrugada-h04"
+          },
+          {
+            "que": "el cantón al pie del volcán y junto al lago",
+            "hecho": "visual-madrugada-h05"
+          },
+          {
+            "que": "de noche, hacia la 1 a. m., la primera torrentada",
+            "hecho": "visual-madrugada-h03"
+          },
+          {
+            "que": "un cantón dormido, sin personas a la vista",
+            "hecho": "visual-madrugada-h02"
+          },
+          {
+            "que": "un frente de lodo que cubre solo la parte alta del cantón",
+            "hecho": "visual-madrugada-h06"
+          },
+          {
+            "que": "el cauce, el ancho y el espesor del flujo",
+            "generico": true
+          },
+          {
+            "que": "la forma y el material de las casas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de la falda de un volcán a la orilla de un lago: ni el recorrido, ni el ancho, ni el espesor del flujo son los reales; sin personas, sin ventanas encendidas, sin cayucos."
+      },
+      "aviso": "Esquema · no a escala",
+      "nota_hora": "Sin `hora`: el estilo `noche` ya es de noche. Es la hora real: la primera torrentada llegó hacia la 1 a. m. (panabaj-h27)."
+    },
+    "saldo": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "arquitecto",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "protagonista": "frontera",
+      "nota": "Solo anotaciones sobre lugares fijos (pulso y etiqueta en solola, san-marcos, guatemala) y resaltar: todo lo dibuja Blender. Los 15 departamentos no se pintan: no hay hecho que diga cuáles son."
+    },
+    "camposanto": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 5,
+      "tamano_m": 2800,
+      "estilo": "contorno",
+      "horizonte": "llano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldacanton",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 40,
+          "lluvia": 0,
+          "ventanas": false,
+          "personas": 0,
+          "lago_m": 500,
+          "cayucos": 0,
+          "lodo_s": 9,
+          "alcance": 0.4,
+          "ancho_m": 100,
+          "despues": true,
+          "parcelas": 0.15,
+          "casa_m": 11,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "falda",
+      "escena": {
+        "que_pasa": "Días después: la búsqueda se suspendió y el lodo que cubre la parte alta del cantón quedó como camposanto, al pie de la misma ladera.",
+        "quien": "nadie",
+        "con_que": "el depósito de lodo, la ladera del volcán y el lago",
+        "se_mueve": "la cámara, despacio; al final el cauce de la ladera se resalta",
+        "sostiene": [
+          {
+            "que": "la búsqueda suspendida: nadie trabajando en el sitio",
+            "hecho": "panabaj-h16"
+          },
+          {
+            "que": "el depósito de lodo oscuro con rocas y troncos sobre donde estuvo el cantón",
+            "hecho": "visual-camposanto-h01"
+          },
+          {
+            "que": "el cantón en la falda del volcán y junto al lago",
+            "hecho": "visual-camposanto-h07"
+          },
+          {
+            "que": "la zona queda como camposanto y la búsqueda termina",
+            "hecho": "panabaj-h18"
+          },
+          {
+            "que": "la ladera con el cauce resaltado como ejemplo del mapa de amenaza",
+            "hecho": "panabaj-h25"
+          },
+          {
+            "que": "la forma, el color y el alcance del depósito; las casas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La misma falda esquemática de la madrugada, ya con el depósito: no dibuja el área real (en disputa); sin cruces, tumbas, cuerpos ni máquinas."
+      },
+      "aviso": "Esquema · no a escala"
+    }
+  },
+  "tramos": [
+    {
+      "id": "atitlan-1",
+      "mundo": "atitlan",
+      "desde": 0.0,
+      "hasta": 14.2,
+      "camara": [
+        {
+          "mira": [
+            -90.35,
+            15.6
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 0.0
+        },
+        {
+          "mira": [
+            -90.35,
+            15.6
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 1.4667
+        },
+        {
+          "mira": "santiago-atitlan",
+          "dist_km": 200,
+          "azimut": -10,
+          "elevacion": 52,
+          "t": 3.8667
+        },
+        {
+          "mira": [
+            -91.22,
+            14.7
+          ],
+          "dist_km": 50,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 13.7333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.0,
+          "tipo": "llover",
+          "area": [
+            [
+              -92.23,
+              14.54
+            ],
+            [
+              -92.08,
+              15.07
+            ],
+            [
+              -92.21,
+              15.28
+            ],
+            [
+              -91.74,
+              16.07
+            ],
+            [
+              -90.45,
+              16.07
+            ],
+            [
+              -90.42,
+              16.39
+            ],
+            [
+              -90.63,
+              16.51
+            ],
+            [
+              -90.71,
+              16.71
+            ],
+            [
+              -91.41,
+              17.26
+            ],
+            [
+              -90.99,
+              17.25
+            ],
+            [
+              -90.99,
+              17.82
+            ],
+            [
+              -89.16,
+              17.82
+            ],
+            [
+              -89.24,
+              15.89
+            ],
+            [
+              -88.89,
+              15.89
+            ],
+            [
+              -88.6,
+              15.76
+            ],
+            [
+              -88.54,
+              15.85
+            ],
+            [
+              -88.6,
+              15.95
+            ],
+            [
+              -88.23,
+              15.73
+            ],
+            [
+              -89.14,
+              15.07
+            ],
+            [
+              -89.22,
+              14.87
+            ],
+            [
+              -89.17,
+              14.61
+            ],
+            [
+              -89.36,
+              14.42
+            ],
+            [
+              -89.57,
+              14.39
+            ],
+            [
+              -89.55,
+              14.24
+            ],
+            [
+              -90.05,
+              13.9
+            ],
+            [
+              -90.1,
+              13.74
+            ],
+            [
+              -90.61,
+              13.93
+            ],
+            [
+              -91.38,
+              13.99
+            ],
+            [
+              -91.82,
+              14.23
+            ]
+          ],
+          "intensidad": 0.6,
+          "tinte": "agua",
+          "nubes": 0,
+          "queda": true,
+          "semilla": 7,
+          "sfx": "grave",
+          "bruma": 0
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "lagos",
+          "t": 5.1
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "solola",
+          "texto": "Sololá",
+          "t": 6.1333,
+          "hasta": 11.9667
+        },
+        {
+          "lugar": "santiago-atitlan",
+          "texto": "Santiago Atitlán",
+          "sub": "Panabaj y Tzanchaj",
+          "t": 10.1,
+          "hasta": 14.2
+        }
+      ]
+    },
+    {
+      "id": "region-2",
+      "mundo": "region",
+      "desde": 14.2,
+      "hasta": 36.8667,
+      "camara": [
+        {
+          "mira": [
+            -88.4,
+            19.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 14.2
+        },
+        {
+          "mira": [
+            -88.3,
+            19.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 17.1
+        },
+        {
+          "mira": [
+            -91.5,
+            19.6
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 20.0
+        },
+        {
+          "mira": [
+            -95.0,
+            18.7
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 23.8333
+        },
+        {
+          "mira": [
+            -96.0,
+            17.4
+          ],
+          "dist_km": 950,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 24.8667
+        },
+        {
+          "mira": [
+            -95.6,
+            17.3
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 56,
+          "t": 27.3333
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 30.6333
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 650,
+          "azimut": 10,
+          "elevacion": 55,
+          "t": 34.0333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 6.5,
+          "tipo": "trazar",
+          "trazo": "stan",
+          "sfx": "papel",
+          "t": 15.6333
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "guatemala",
+          "t": 30.6333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "yucatan",
+          "texto": "Yucatán",
+          "sub": "Tormenta tropical",
+          "t": 16.3,
+          "hasta": 18.9
+        },
+        {
+          "lugar": "veracruz",
+          "texto": "Veracruz",
+          "sub": "Vuelve a tierra como huracán",
+          "t": 22.2667,
+          "hasta": 24.8667
+        },
+        {
+          "lugar": "oaxaca",
+          "texto": "Oaxaca",
+          "sub": "Se deshace",
+          "t": 25.2667,
+          "hasta": 27.8667
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Guatemala",
+          "sub": "Fuera de la trayectoria",
+          "t": 31.3667,
+          "hasta": 33.9667
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Alerta roja",
+          "sub": "CONRED · alerta institucional desde el 2 de octubre",
+          "alto": 200,
+          "t": 32.6,
+          "hasta": 36.8667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala"
+          ],
+          "radio_m": 40000,
+          "anillos": 3,
+          "t": 32.6,
+          "hasta": 36.8667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "madrugada-3",
+      "mundo": "madrugada",
+      "desde": 36.8667,
+      "hasta": 51.2667,
+      "camara": [
+        {
+          "mira": "falda.pueblo",
+          "dist_m": 420,
+          "azimut": 0,
+          "elevacion": 16,
+          "t": 36.8667
+        },
+        {
+          "mira": "falda.parte-alta",
+          "dist_m": 500,
+          "azimut": 0,
+          "elevacion": 18,
+          "t": 42.7667
+        },
+        {
+          "mira": "falda.cauce",
+          "dist_m": 1600,
+          "azimut": 0,
+          "elevacion": 22,
+          "t": 45.5667
+        },
+        {
+          "mira": "falda.cauce",
+          "dist_m": 1550,
+          "azimut": 5,
+          "elevacion": 22,
+          "t": 49.5
+        },
+        {
+          "mira": "falda.parte-alta",
+          "dist_m": 900,
+          "azimut": 10,
+          "elevacion": 20,
+          "t": 50.8
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "falda.ladera-alta",
+          "texto": "Ladera del volcán",
+          "alto": 50,
+          "t": 47.8,
+          "hasta": 50.2
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "reloj",
+          "de": "1:00",
+          "rotulo": "hacia la 1 a. m. · Prensa Libre",
+          "pos": "abajo",
+          "sfx": "tictac",
+          "t": 40.3333,
+          "hasta": 44.4667
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "saldo-4",
+      "mundo": "saldo",
+      "desde": 51.2667,
+      "hasta": 78.6667,
+      "camara": [
+        {
+          "mira": "guatemala",
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 51.2667
+        },
+        {
+          "mira": "guatemala",
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 55.9333
+        },
+        {
+          "mira": [
+            -90.3,
+            15.4
+          ],
+          "dist_km": 680,
+          "azimut": -5,
+          "elevacion": 62,
+          "t": 64.6667
+        },
+        {
+          "mira": [
+            -91.5,
+            14.9
+          ],
+          "dist_km": 320,
+          "azimut": 0,
+          "elevacion": 55,
+          "t": 70.3333
+        },
+        {
+          "mira": [
+            -90.3,
+            15.5
+          ],
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 64,
+          "t": 78.2333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "frontera",
+          "t": 63.5
+        },
+        {
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "lugar": "solola",
+          "t": 69.0
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "t": 69.7667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "solola",
+          "texto": "Sololá",
+          "t": 68.7333,
+          "hasta": 72.4667
+        },
+        {
+          "lugar": "san-marcos",
+          "texto": "San Marcos",
+          "t": 69.5,
+          "hasta": 72.4667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala"
+          ],
+          "radio_m": 30000,
+          "anillos": 2,
+          "sfx": "sello",
+          "t": 53.8667,
+          "hasta": 56.1333
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "camposanto-5",
+      "mundo": "camposanto",
+      "desde": 78.6667,
+      "hasta": 92.7667,
+      "camara": [
+        {
+          "mira": "falda.parte-alta",
+          "dist_m": 650,
+          "azimut": -20,
+          "elevacion": 24,
+          "t": 78.6667
+        },
+        {
+          "mira": "falda.parte-alta",
+          "dist_m": 480,
+          "azimut": 0,
+          "elevacion": 22,
+          "t": 83.8667
+        },
+        {
+          "mira": "falda.cauce",
+          "dist_m": 2400,
+          "azimut": 0,
+          "elevacion": 50,
+          "t": 89.9667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "falda",
+          "sfx": "hojas",
+          "t": 79.4667
+        },
+        {
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "lugar": "falda.cauce",
+          "t": 87.9333
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

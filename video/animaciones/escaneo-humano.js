@@ -5,8 +5,10 @@
 // el campo; por último la palabra limpia vuelve a su hueco, los renglones se vuelven sólidos (la página queda digital)
 // y suben píxeles de la página. Abajo, los pasos con su número: el que la voz dice en crema llena, los dichos atenuados.
 // La palabra es la más larga del primer paso. Una sola cosa en acento: el hueco, luego la palabra torcida, luego lo
-// tecleado y al final la palabra en su lugar. Las cuatro estaciones se reparten entre los pasos (3–5). Todo es
-// función de t (seek puro, sin azar ni reloj).
+// tecleado y al final la palabra en su lugar. Las cuatro estaciones caen en pasos (3–5). Todo es
+// función de t (seek puro, sin azar ni reloj). Cámara quieta (m102): cada estación empieza cuando la voz dice su paso y
+// termina ≤ 1.5 s después (sin escáner que vibra, punteados que corren, cursor que parpadea, letras que tiemblan,
+// página que respira ni píxeles que suben); entre pasos todo queda quieto (A1) y nada se ve antes de la voz (A2).
 ANIM.registrar('escaneo-humano', {
   meta: {
     descripcion: 'lo que la máquina no lee va a una persona: una palabra borrosa sale de la página, se teclea y vuelve; la página queda digital',
@@ -138,27 +140,26 @@ ANIM.registrar('escaneo-humano', {
         `white-space:nowrap;overflow:hidden;font:800 ${F ? 38 : 42}px/1.05 Archivo,sans-serif;letter-spacing:-.01em;color:var(--ink);`;
       el.innerHTML = `<span style="font:600 36px/1 'JetBrains Mono',monospace;margin-right:22px;opacity:.6">${i + 1}</span>`;
       el.appendChild(document.createTextNode(txt));
+      el.setAttribute('data-paso', i);   // A2 (m103)
       lienzo.appendChild(el);
       return el;
     });
+    this.wPag.el.setAttribute('data-paso', 0);   // la palabra borrosa sale del primer paso: no se ve antes de él
   },
   seek(t, T) {
     const { clamp, eo } = this.V, g = this.g, ps = T.pasos, n = ps.length, tenue = this.tenue;
     const st = ps.map((p) => p.start);
-    // cuatro estaciones repartidas entre los pasos
-    const fase = (k) => { const f = k * (n - 1) / 3, i0 = Math.min(n - 2, Math.floor(f)), r = f - i0; return st[i0] + r * (st[i0 + 1] - st[i0]); };
-    const s0 = fase(0), s1 = fase(1), s2 = fase(2), s3 = fase(3);
-    const fin = Math.max(T.fin || s3 + 3, s3 + 2);
-    const ghost = 0.28 * eo((t - T.ini) / 0.5);
+    // cuatro estaciones, cada una en el inicio de un paso; con 3 pasos la última sigue a la tercera en el mismo paso
+    const s0 = st[0], s1 = st[Math.round((n - 1) / 3)], s2 = st[Math.round(2 * (n - 1) / 3)];
+    const s3 = n >= 4 ? st[n - 1] : s2 + 0.55;
+    const ghost = 0.28 * eo(clamp((t - T.ini) / 0.5));
     const op = (e, v) => { e.style.opacity = clamp(v).toFixed(3); };
     const ent = (s) => eo((t - s) / 0.45);
 
     // tiempos dentro de cada tramo (se acomodan si la voz va rápida)
-    const g1 = Math.max(0.6, s2 - s1), g2 = Math.max(0.6, s3 - s2);
-    const scanFin = s1 + Math.min(0.7, 0.35 * g1);
-    const vA0 = s1 + Math.min(0.85, 0.45 * g1), vA1 = vA0 + Math.min(0.6, 0.4 * g1);
-    const dt = Math.min(0.16, (0.75 * g2) / this.pal.length), tec0 = s2 + Math.min(0.3, 0.15 * g2);
-    const vB0 = s3, vB1 = s3 + 0.6, dig0 = s3 + 0.55, dig1 = s3 + 1.35;
+    const scanFin = s1 + 0.6, vA0 = s1 + 0.7, vA1 = vA0 + 0.5;
+    const tec0 = s2 + 0.15, dt = Math.min(0.16, Math.min(0.9, 0.7 * (s3 - s2)) / this.pal.length);
+    const vB0 = s3, vB1 = s3 + 0.45, dig0 = s3 + 0.3, dig1 = s3 + 0.8;
 
     // página
     const pagE = Math.max(ghost, ent(s0));
@@ -169,15 +170,11 @@ ANIM.registrar('escaneo-humano', {
       b.r.setAttribute('fill', u >= 1 ? 'var(--ink)' : tenue(Math.round(38 + 62 * u)));
       op(b.r, pagE);
     });
-    const respira = t >= vB1 ? 1 + 0.012 * Math.sin(2 * Math.PI * (t - vB1) / 1.8) : 1;
-    const cxP = g.px + g.pw / 2, cyP = g.py + g.ph / 2;
-    const tp = `translate(${cxP} ${cyP}) scale(${respira.toFixed(4)}) translate(${-cxP} ${-cyP})`;
-    this.hoja.setAttribute('transform', tp); this.pliegue.setAttribute('transform', tp);
+    const respira = 1;
 
     // el hueco: acento mientras la palabra borrosa espera; luego vacío tenue; se borra al volver la palabra
     const enHueco = t < vA0;
     this.hueco.setAttribute('stroke', enHueco && t >= s0 ? 'var(--acento)' : 'var(--ink)');
-    this.hueco.style.strokeDashoffset = (-(t - T.ini) * 30).toFixed(1);
     op(this.hueco, t >= vB1 ? 0 : enHueco ? Math.max(ghost, ent(s0)) : 0.45);
 
     // palabra borrosa en la página
@@ -186,16 +183,15 @@ ANIM.registrar('escaneo-humano', {
     pos(this.wPag, hx, hy);
     this.wPag.el.style.filter = 'blur(3px)';
     this.wPag.el.style.display = t < vA0 ? '' : 'none';
-    op(this.wPag.el, Math.max(ghost, ent(s0)) * 0.9);
+    op(this.wPag.el, ent(s0) * 0.9);
 
     // escáner: baja hasta la palabra, se traba ahí y se apaga cuando la palabra se va
-    const scOn = t >= s1 - 0.05 && t < vA1 + 0.4;
+    const scOn = t >= s1 - 0.05 && t < vA1 + 0.3;
     this.scan.style.display = this.haz.style.display = scOn ? '' : 'none';
     if (scOn) {
       const u = eo(clamp((t - s1) / (scanFin - s1)));
-      let y = g.py + 24 + (hy - g.py - 24) * u;
-      if (t > scanFin) y += 8 * Math.sin(2 * Math.PI * (t - scanFin) / 0.5);
-      const a = clamp((t - s1) / 0.2) * (1 - clamp((t - vA1) / 0.4));
+      const y = g.py + 24 + (hy - g.py - 24) * u;
+      const a = clamp((t - s1) / 0.2) * (1 - clamp((t - vA1) / 0.3));
       this.scan.setAttribute('y', (y - 3.5).toFixed(1)); this.haz.setAttribute('y', (y - 46).toFixed(1));
       op(this.scan, a); op(this.haz, a);
     }
@@ -203,7 +199,6 @@ ANIM.registrar('escaneo-humano', {
     // captcha y su palabra torcida
     op(this.caja, Math.max(ghost, ent(s1)));
     op(this.onda, t >= vA1 ? 0.7 * ent(vA1) : 0);
-    this.onda.style.strokeDashoffset = (-(t - T.ini) * 24).toFixed(1);
     const ccx = g.rx + g.rw / 2, ccy = g.cY + g.cH * 0.48;
     const uA = clamp((t - vA0) / (vA1 - vA0)), eA = eo(uA);
     this.wVuela.el.style.display = t >= vA0 ? '' : 'none';
@@ -213,7 +208,7 @@ ANIM.registrar('escaneo-humano', {
       pos(this.wVuela, x, y, `scale(${sc.toFixed(4)})`);
       this.wVuela.el.style.filter = `blur(${(3 * (1 - eA)).toFixed(2)}px)`;
       this.wVuela.letras.forEach((s, i) => {
-        const rot = (((i * 37) % 11) - 5) * 3.2 + 2 * Math.sin(t * 2.1 + i);
+        const rot = (((i * 37) % 11) - 5) * 3.2;
         const dy = (((i * 53) % 9) - 4) * 2.4;
         s.style.transform = `translateY(${(dy * eA).toFixed(1)}px) rotate(${(rot * eA).toFixed(2)}deg)`;
       });
@@ -241,7 +236,7 @@ ANIM.registrar('escaneo-humano', {
       this.wTec.letras.forEach((s, i) => { s.style.display = i < escritas ? 'inline-block' : 'none'; });
       this.wTec.el.style.color = 'var(--acento)';
       op(this.wTec.el, ent(s2));
-      this.cursor.style.opacity = (0.55 + 0.45 * Math.cos(2 * Math.PI * (t - s2) / 1.1)).toFixed(3);
+      this.cursor.style.opacity = '1';
     }
     op(this.campo, t >= s3 ? kE * (1 - 0.5 * ent(s3)) : kE);
 
@@ -261,16 +256,8 @@ ANIM.registrar('escaneo-humano', {
       op(this.wVuelve.el, 1);
     }
 
-    // píxeles que suben de la página ya digital
-    const pOn = t >= dig1;
-    this.pix.forEach((p, i) => {
-      p.r.style.display = pOn ? '' : 'none';
-      if (!pOn) return;
-      const u = (((t - dig1) * 0.35 + p.f) % 1 + 1) % 1;
-      p.r.setAttribute('x', p.x.toFixed(1));
-      p.r.setAttribute('y', (g.py + g.ph - 40 - u * (g.ph - 80)).toFixed(1));
-      op(p.r, 0.6 * Math.sin(Math.PI * u) * clamp((t - dig1) / 0.4));
-    });
+    // píxeles: subían por reloj (A1); quedan ocultos
+    this.pix.forEach((p) => { p.r.style.display = 'none'; });
 
     // los pasos, abajo
     let activo = -1;
@@ -280,6 +267,5 @@ ANIM.registrar('escaneo-humano', {
       el.style.opacity = (e * (i === activo ? 1 : 0.45)).toFixed(3);
       el.style.transform = `translateX(${((1 - e) * -30).toFixed(1)}px)`;
     });
-    void fin;
   },
 });

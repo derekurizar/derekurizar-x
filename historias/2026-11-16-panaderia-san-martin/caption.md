@@ -11,7 +11,7 @@ Un solo video para las cuatro apps: **video.mp4** (9:16). Para el feed de Facebo
 
 ## TikTok
 ```
-San Martín nació en 1974 como una panadería pequeña de la Ciudad de Guatemala. Hoy hornea en El Salvador y en Texas. Lo que nadie ha dicho: quién la fundó. #Guatemala #historia #SanMartin
+San Martín nació en 1974 como una panadería pequeña de la Ciudad de Guatemala. Hoy hornea en El Salvador y en Texas. #Guatemala #historia #SanMartin
 ```
 
 ## Instagram Reels (y feed con video_4x5.mp4)

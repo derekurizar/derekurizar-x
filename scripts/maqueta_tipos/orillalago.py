@@ -7,12 +7,14 @@ público al muelle en v ≈ 0), el camino (u = U_CAMINO), los huertos y el puebl
 La pieza PUBLICA:
 - `_alturas`: la tierra (un plano a HL m), la playa en rampa (perfiles) y la cubierta del muelle (un plano a H_MUELLE m), para
   que la gente y los vehículos queden encima;
-- `_lugares` (también «<id>.<lugar>»): orilla, muelle, tular, camino, pueblo, huertos, agua-abierta, linea-agua, hotel, casas;
+- `_lugares` (también «<id>.<lugar>»): orilla, muelle, tular (la mancha de tul más grande), tul-1…tul-N (cada mancha de
+  tul: de 2 con tul bajo a 12 con tul 1), camino, pueblo, huertos, agua-abierta, linea-agua, hotel, casas;
 - `_caminos`: «<id>.camino» (el camino, a lo largo de v) y «<id>.orilla» (por la playa).
 La misma geometría vive en video/maqueta/piezas/orillalago.js (constantes con el mismo nombre).
 Resuelta: {x, y, rumbo, tamano, tul, seco, construcciones, epoca, camino, personas, cargadores, vendedoras (−1 = los de
-`personas`), dispersion, gente_escala, cayucos, lanchas, aves, semilla, usa}."""
+`personas`), dispersion, gente_escala, cayucos, lanchas, aves, semilla, usa, manchas_tul: [[u, v, radio], …]}."""
 import math
+import random
 
 from maqueta_tipos import _relieve as RL
 from maqueta_tipos.esquema import cadena
@@ -26,6 +28,28 @@ U_CAMINO = -95.0    # el eje del camino
 MUELLE_U = (-6.0, 48.0)
 MUELLE_V = 1.6
 LV_TIERRA = 700.0   # medio largo de la tierra y del lago a lo largo de v
+TU0 = 5.0           # donde empieza el tular (u, m); termina en 5 + 34·max(0.25, tul)
+
+
+def manchas_tul(tul, semilla):
+    """m341: las manchas de tul [[u, v, radio], …] (m locales): de 2 (tul bajo) a 12 (tul 1), separadas, en el agua baja a los
+    dos lados del muelle (más del lado +v). Las dibuja el módulo (llenas: cada una con sus juncos) y se publican como lugares."""
+    if tul <= 0.01:
+        return []
+    rnd = random.Random("tul|%d|%.3f" % (semilla, tul))
+    tu1 = 5.0 + 34.0 * max(0.25, tul)
+    n = max(2, int(round(2 + 10 * tul)))
+    out = []
+    for k in range(n):
+        for _ in range(40):
+            lado = 1 if rnd.random() < 0.62 else -1
+            v = 30 + 180 * rnd.random() if lado > 0 else -(58 + 140 * rnd.random())
+            R = 5.0 + 6.0 * rnd.random() + 4.0 * tul
+            u = TU0 + R * 0.5 + (tu1 - TU0) * 0.6 * rnd.random()
+            if all(math.hypot(u - a, v - b) > R + c + 3 for a, b, c in out):
+                out.append([round(u, 2), round(v, 2), round(R, 2)])
+                break
+    return out
 
 
 def resolver(p, X, que):
@@ -65,6 +89,13 @@ def resolver(p, X, que):
            "pueblo": ("Pueblo", (-160.0, 40.0), 0.6), "huertos": ("Huertos", (-120.0, -125.0), 0.5),
            "agua-abierta": ("Agua abierta", (260.0, 0.0), 0.5), "linea-agua": ("Línea del agua", (useco + 1.0, -60.0), 0.6),
            "hotel": ("Hotel", (-46.0, 70.0), 0.6), "casas": ("Casas de campo", (-46.0, -110.0), 0.5)}
+    # m341: el tul en manchas (las dibuja el módulo) y cada una como lugar «tul-N»; «tular» = la más grande (donde hay juncos)
+    r["manchas_tul"] = manchas_tul(r["tul"], r["semilla"])
+    if r["manchas_tul"]:
+        g = max(r["manchas_tul"], key=lambda m: m[2])
+        lug["tular"] = ("Tular", (g[0], g[1]), 0.7)
+    for n, (u, v, R) in enumerate(r["manchas_tul"], 1):
+        lug["tul-%d" % n] = ("Tul %d" % n, (u, v), 0.4)
     r["_lugares"] = {}
     for i, (nombre, (u, v), peso) in lug.items():
         x, y = mundo(u, v)

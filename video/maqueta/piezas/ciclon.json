@@ -1,0 +1,182 @@
+{
+ "tipo": "ciclon",
+ "clase": "pieza",
+ "cuando": "un ciclón visto desde arriba: espiral de nubes que gira y recorre su trayectoria; con el viento cambia (ojo, más chico, bandas sueltas)",
+ "parametros": {
+  "claves": {
+   "tipo": "lista_objetos",
+   "requerido": true,
+   "descripcion": "las posiciones del centro en orden: [{t, en, kt}]; t = el segundo del video en que el centro está ahí, en = [lon, lat] (o un lugar), kt = viento sostenido en nudos (≥ 64 huracán con ojo; 34–63 tormenta, más chica; < 34 depresión, bandas sueltas). Datos verificados como una cifra (la mejor trayectoria oficial)",
+   "min": 1,
+   "campos": {
+    "t": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "el segundo del video en que el centro pasa por ahí",
+     "rango": [
+      0,
+      600
+     ]
+    },
+    "en": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "dónde está el centro: [lon, lat] o un lugar (puede quedar fuera de la caja del set con aviso)"
+    },
+    "kt": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "viento sostenido máximo en nudos (decide la forma; no se dibuja como número)",
+     "rango": [
+      0,
+      200
+     ]
+    }
+   }
+  },
+  "radio_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "el radio de la nube de un huracán (km); una tormenta se dibuja a ≈ 75 % y una depresión a ≈ 60 %",
+   "rango": [
+    50,
+    600
+   ],
+   "defecto": 250
+  },
+  "giro_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "segundos por vuelta (ilustrativo: no es la velocidad del viento); gira antihorario, hemisferio norte",
+   "rango": [
+    4,
+    60
+   ],
+   "defecto": 20
+  },
+  "lluvia": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuántas cortinas de lluvia cuelgan de las bandas (0 = sin lluvia); se ven donde la nube es densa y desde una cámara inclinada",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.4
+  },
+  "nubes": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "la opacidad de la nube (1 = tapa el relieve en las bandas; más bajo deja ver lo que hay debajo)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.85
+  },
+  "desvanecer_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "segundo en que el ciclón empieza a disiparse (se deshilacha y se apaga); sin él, se queda",
+   "rango": [
+    0,
+    600
+   ]
+  },
+  "desvanecer_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto tarda en disiparse (s)",
+   "rango": [
+    0.5,
+    10
+   ],
+   "defecto": 3
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo de las bandas, la lluvia y los relámpagos",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "ciclon",
+  "tipo": "ciclon",
+  "claves": [
+   {
+    "t": 0.0,
+    "en": [
+     -86.6,
+     16.3
+    ],
+    "kt": 120
+   },
+   {
+    "t": 3.0,
+    "en": [
+     -87.4,
+     15.5
+    ],
+    "kt": 60
+   },
+   {
+    "t": 6.0,
+    "en": [
+     -88.6,
+     15.0
+    ],
+    "kt": 35
+   },
+   {
+    "t": 9.0,
+    "en": [
+     -90.2,
+     14.9
+    ],
+    "kt": 25
+   }
+  ],
+  "radio_km": 250,
+  "giro_s": 20,
+  "lluvia": 0.5,
+  "nubes": 0.85,
+  "semilla": 3
+ },
+ "nivel": "objeto",
+ "contiene": [
+  "tres bandas de nubes en espiral (con volumen: se alzan por su densidad y toman la luz)",
+  "el escudo central denso",
+  "el ojo y su pared, solo con 64 kt o más",
+  "bordes deshilachados que crecen al bajar el viento (tormenta, depresión)",
+  "cortinas de lluvia que cuelgan de las bandas densas",
+  "relámpagos breves dentro de las bandas, de noche"
+ ],
+ "animado": "gira antihorario a una vuelta cada `giro_s`; el centro recorre las claves (curva suave en t) y la forma cambia con el viento: se encoge, pierde el ojo y se deshilacha; las gotas bajan por las cortinas; de noche destellan relámpagos; desde `desvanecer_desde` se disipa. Es un móvil: la cámara lo sigue con `mira: {actor: <id>}` y las anotaciones con `sigue: <id>`",
+ "gente": false,
+ "distancia_m": [
+  400000,
+  1400000
+ ],
+ "caja_m": [
+  500000,
+  500000,
+  30000
+ ],
+ "publica": [
+  "centro",
+  "inicio",
+  "fin",
+  "trayecto"
+ ]
+}

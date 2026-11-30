@@ -1,0 +1,129 @@
+{
+ "tipo": "pozobombeo",
+ "clase": "pieza",
+ "cuando": "pozo mecánico de ciudad genérico (caseta, motor, transformador, tanque elevado, casas): con luz el agua corre; sin luz la bomba para",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del predio (un lugar del mundo o [x, y] en metros en un esquema): ≈ 128 × 76 m a lo largo de `rumbo`; el pozo y la caseta quedan 31–45 m atrás, el tanque al centro y la calle de casas 12–64 m adelante. Al lado de un circuitosciudad, fuera del anillo de sectores (255–405 m de la subestación) o más allá de él, sin `edificios` encima. Publica los lugares pozo, motor, caseta, transformador, tanque, casas y camino"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde va el agua: del pozo al tanque y a la calle de casas (grados; 0 = este, 90 = norte). El pozo y la caseta de cerca: mira «<id>.pozo», azimut = rumbo − 60 (desde el lado del portón), elevación 15–25°, dist_m 35–70; todo el recorrido pozo → tanque → casas: mira el lugar de la pieza, azimut = rumbo − 90, elevación 20–35°, dist_m 120–200"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas reales: caseta de 8 × 10 × 3.4 m, motor de 1.1 m de diámetro, tanque de 7.6 m de diámetro sobre patas de 15 m, poste de 11 m; los tubos agrandados para leerse; la gente va ×1.25)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2,
+   "descripcion": "1 = un operario de pie junto a la puerta de la caseta; 2 = y otro que llega a pie por el camino de acceso y entra por el portón (≈ 30 s a paso normal desde t = 0); 3–4 = y vecinos que caminan por la calle de las casas. Muñecos sin rostro ni uniforme"
+  },
+  "para_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que se va la luz: el ventilador del motor se frena en 2 s, la descarga deja de correr, la lámpara, los faroles, las ventanas y el piloto del tablero se apagan juntos y el tanque se vacía en `vaciado_s`. Sin él, la bomba sigue bombeando todo el video"
+  },
+  "vuelve_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que vuelve la luz (después de `para_desde`): la bomba arranca, el agua corre y el tanque se llena otra vez. Sin él, no vuelve"
+  },
+  "vaciado_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    60
+   ],
+   "defecto": 8,
+   "descripcion": "cuánto tarda en bajar la franja del nivel del tanque y en apagarse el reparto a las casas una vez que para la bomba (0 = el agua deja de correr al mismo tiempo). Ilustrativo: no es un tiempo real; un número va en la capa 2D con su respaldo"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tamaño, color, pisos y tinaco de cada casa, qué ventanas se encienden, árboles, grava y pasto"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "pozo",
+  "tipo": "pozobombeo",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "personas": 3,
+  "para_desde": 3.5,
+  "vaciado_s": 3,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "predio con grama, patio de grava cercado con malla, portón abierto y camino de acceso de terracería",
+  "pozo: base de concreto, brida del ademe, cabezal de descarga y motor eléctrico vertical con aletas, caja de conexiones y ventilador bajo rejilla, bajo un techo de lámina en cuatro postes con viga de polipasto",
+  "descarga con válvula de retención, válvula de compuerta con volante, bridas y manómetro; tubo en soportes de concreto hasta el tanque",
+  "caseta de bombeo de block con zócalo, losa con pretil, respiradero, puerta de lámina, ventanas con barrotes, tablero de arranque con piloto y conduit al motor, lámpara sobre la puerta",
+  "transformador de poste: poste de concreto con cruceta, aisladores, cortacircuitos, plataforma con tres transformadores y bajada en conduit; la línea llega por dos postes con catenaria",
+  "tanque elevado: cuatro patas de acero con zapatas y riostras en X, plataforma con baranda, tanque con anillos y techo cónico, respiradero, escaleras, tubo de subida y de bajada, regla de nivel en dos caras",
+  "sector de casas: calle con banquetas, diez casas de block con losa, tinaco, puerta y ventanas con barrotes, tubo de reparto con acometidas y contadores, faroles",
+  "árboles, un operario, otro que llega y vecinos"
+ ],
+ "animado": "con luz: el ventilador del motor gira, el agua corre en pulsos azules del pozo al tanque y del tanque a cada casa, la franja del nivel se mantiene arriba, el piloto del tablero encendido y, de noche, la lámpara del pozo, la de la caseta, los faroles y las ventanas; desde para_desde la bomba se frena, la descarga deja de correr, todo se apaga junto y el tanque se vacía (el reparto se apaga con él); con vuelve_desde, vuelve. Un operario de pie y otro que llega caminando; vecinos por la calle",
+ "gente": true,
+ "poses": [
+  "de_pie",
+  "caminar"
+ ],
+ "distancia_m": [
+  35,
+  200
+ ],
+ "caja_m": [
+  130,
+  76,
+  23
+ ]
+}

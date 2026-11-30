@@ -1,0 +1,325 @@
+{
+ "id": "2026-11-16-el-caso-rosenberg-parte-1",
+ "tipo": "historia",
+ "slug": "el-caso-rosenberg-parte-1",
+ "tema": "el caso Rosenberg",
+ "fecha": "2026-11-16",
+ "pregunta": "¿Por qué un abogado grabó un video acusando al presidente de su propio asesinato?",
+ "arco": "caso: un muerto que acusa, la crisis que desata, la investigación que da la vuelta a todo y los tribunales que nunca la cerraron del todo",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "2009",
+   "titulo": "El video",
+   "escena": 5
+  },
+  {
+   "numero": 3,
+   "anio": "2009",
+   "titulo": "Los discos",
+   "escena": 10
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Rodrigo Rosenberg grabó un video por si lo mataban. Días después, Guatemala entera lo vio. Antes de morir, dejó grabado a quiénes culparía de su muerte. Era abogado en la capital, y el 10 de mayo de 2009 salió a andar en bicicleta por la zona 14. Después del paseo, se sentó a descansar junto a la Avenida de las Américas. Ahí, esa misma mañana, lo mataron de 5 disparos. Pero el video que había grabado ya estaba listo."
+  },
+  {
+   "acto": 2,
+   "texto": "Al día siguiente, el lunes 11 de mayo, lo despidieron en su funeral. Ahí, entre los dolientes, circularon copias de ese video. Después saltó a internet, y la televisión lo pasó una y otra vez. Y lo que decía apuntaba al Palacio Nacional. En la grabación, Rosenberg dijo a la cámara: Si usted está viendo este mensaje es porque fui asesinado por el presidente Alvaro Colom. Y quien lo acusaba ya no podía contestar ni una pregunta. Era la voz de un muerto, pero no la había grabado solo. A inicios de mayo, días antes de morir, Rosenberg fue a grabar ese video a la oficina del periodista Mario David García, en la Avenida La Reforma. García dijo a la AP que el video era para su programa, Hablando Claro, si algo le pasaba."
+  },
+  {
+   "acto": 3,
+   "texto": "La idea de buscar a García no fue de Rosenberg. Según la CICIG, la comisión de la ONU contra la impunidad, se la dio su amigo Luis Mendizábal. Las copias del funeral eran discos. Dos días después, Mendizábal dijo: Yo repartí los 150 discos que él había dejado. En esa grabación, Rosenberg dijo que, si lo mataban, los responsables serían el presidente Colom, su esposa Sandra Torres, el secretario privado del presidente y un empresario. Pero nadie sabía aún quién había disparado. ¿Por qué ellos? Según Rosenberg, todo empezó un mes antes, con otras dos muertes. Y Rosenberg señalaba a un banco."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p1h1",
+   "escena": 10
+  },
+  {
+   "id": "p1h2",
+   "escena": 11
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   5,
+   6,
+   7
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   10,
+   11
+  ]
+ ],
+ "paleta": "obsidiana",
+ "musica": "corrupcion-judicial",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 1875,
+ "duracion_s": 129.7,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 4,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 4,
+   "precision": 4,
+   "cierre": 3,
+   "recompensa": 4
+  }
+ },
+ "gancho": {
+  "familia": "misterio",
+  "visual": "foto",
+  "pantalla": "El video de Rosenberg",
+  "linea": "por si lo mataban",
+  "id": "g1",
+  "elegido_por": "usuario",
+  "recomendado": "g1"
+ },
+ "promesa": {
+  "texto": "Antes de morir, dejó grabado a quiénes culparía de su muerte.",
+  "forma": "secreto",
+  "en": 2,
+  "pago": 11,
+  "revela": 1,
+  "pregunta": "¿A quién culpó Rosenberg en su video?"
+ },
+ "bisagra": {
+  "texto": "Era la voz de un muerto, pero no la había grabado solo.",
+  "forma": "contradiccion",
+  "en": 7,
+  "pago": 8
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Rodrigo Rosenberg grabó un video por si lo mataban. Días después, Guatemala entera lo vio.",
+   "voz": "Rodrigo Rosenberg grabó un video por si lo mataban. Días después, Guatemala entera lo vio.",
+   "dur": 6.911,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "golpe",
+   "pantalla": "Antes de morir, dejó grabado a quiénes culparía de su muerte.",
+   "voz": "Antes de morir, dejó grabado a quiénes culparía de su muerte.",
+   "dur": 4.159,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "foto",
+   "pantalla": "Era abogado en la capital, y el 10 de mayo de 2009 salió a andar en bicicleta por la zona 14. Después del paseo, se sentó a descansar junto a la Avenida de las Américas.",
+   "voz": "Era abogado en la capital, y el diez de mayo de dos mil nueve salió a andar en bicicleta por la zona catorce. Después del paseo, se sentó a descansar junto a la Avenida de las Américas.",
+   "dur": 12.26,
+   "hechos": [
+    "vid-h01",
+    "inv-h01"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Rene Hernandez2 · CC BY-SA 2.0",
+     "origen": "commons",
+     "licencia": "CC BY-SA 2.0"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "golpe",
+   "pantalla": "Ahí, esa misma mañana, lo mataron de 5 disparos. Pero el video que había grabado ya estaba listo.",
+   "voz": "Ahí, esa misma mañana, lo mataron de cinco disparos. Pero el video que había grabado ya estaba listo.",
+   "dur": 7.622,
+   "hechos": [
+    "vid-h01"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "explica",
+   "pantalla": "Al día siguiente, el lunes 11 de mayo, lo despidieron en su funeral. Ahí, entre los dolientes, circularon copias de ese video. Después saltó a internet, y la televisión lo pasó una y otra vez.",
+   "voz": "Al día siguiente, el lunes once de mayo, lo despidieron en su funeral. Ahí, entre los dolientes, circularon copias de ese video. Después saltó a internet, y la televisión lo pasó una y otra vez.",
+   "dur": 13.502,
+   "hechos": [
+    "vid-h05",
+    "vid-h17"
+   ],
+   "fotos": [],
+   "animacion": "foco-contagio",
+   "mecanismo": "onda"
+  },
+  {
+   "n": 6,
+   "tipo": "cita",
+   "pantalla": "Y lo que decía apuntaba al Palacio Nacional. En la grabación, Rosenberg dijo a la cámara: Si usted está viendo este mensaje es porque fui asesinado por el presidente Alvaro Colom.",
+   "voz": "Y lo que decía apuntaba al Palacio Nacional. En la grabación, Rosenberg dijo a la cámara: Si usted está viendo este mensaje es porque fui asesinado por el presidente Alvaro Colom.",
+   "dur": 12.362,
+   "hechos": [
+    "vid-h07"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "foto",
+   "pantalla": "Y quien lo acusaba ya no podía contestar ni una pregunta. Era la voz de un muerto, pero no la había grabado solo.",
+   "voz": "Y quien lo acusaba ya no podía contestar ni una pregunta. Era la voz de un muerto, pero no la había grabado solo.",
+   "dur": 8.656,
+   "hechos": [
+    "vid-h17"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Antônio Cruz/Abr · CC BY 3.0 br",
+     "origen": "commons",
+     "licencia": "CC BY 3.0 br"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 8,
+   "tipo": "foto",
+   "pantalla": "A inicios de mayo, días antes de morir, Rosenberg fue a grabar ese video a la oficina del periodista Mario David García, en la Avenida La Reforma.",
+   "voz": "A inicios de mayo, días antes de morir, Rosenberg fue a grabar ese video a la oficina del periodista Mario David García, en la Avenida La Reforma.",
+   "dur": 8.955,
+   "hechos": [
+    "vid-h02",
+    "inv-h02"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 9,
+   "tipo": "golpe",
+   "pantalla": "García dijo a la AP que el video era para su programa, Hablando Claro, si algo le pasaba.",
+   "voz": "García dijo a la AP que el video era para su programa, Hablando Claro, si algo le pasaba.",
+   "dur": 6.755,
+   "hechos": [
+    "vid-h04"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "cita",
+   "pantalla": "La idea de buscar a García no fue de Rosenberg. Según la CICIG, la comisión de la ONU contra la impunidad, se la dio su amigo Luis Mendizábal. Las copias del funeral eran discos. Dos días después, Mendizábal dijo: Yo repartí los 150 discos que él había dejado.",
+   "voz": "La idea de buscar a García no fue de Rosenberg. Según la Cicig, la comisión de la Onu contra la impunidad, se la dio su amigo Luis Mendizábal. Las copias del funeral eran discos. Dos días después, Mendizábal dijo: Yo repartí los ciento cincuenta discos que él había dejado.",
+   "dur": 18.632,
+   "hechos": [
+    "vid-h03",
+    "vid-h16",
+    "jui-h04"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "En esa grabación, Rosenberg dijo que, si lo mataban, los responsables serían el presidente Colom, su esposa Sandra Torres, el secretario privado del presidente y un empresario. Pero nadie sabía aún quién había disparado. ¿Por qué ellos?",
+   "voz": "En esa grabación, Rosenberg dijo que, si lo mataban, los responsables serían el presidente Colom, su esposa Sandra Torres, el secretario privado del presidente y un empresario. Pero nadie sabía aún quién había disparado. ¿Por qué ellos?",
+   "dur": 16.088,
+   "hechos": [
+    "inv-h03",
+    "mus-h03"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto de referencia: Antônio Cruz/Abr · CC BY 3.0 br",
+     "origen": "commons",
+     "licencia": "CC BY 3.0 br"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "cierre",
+   "pantalla": "Según Rosenberg, todo empezó un mes antes, con otras dos muertes. Y Rosenberg señalaba a un banco. Sígueme: en la segunda parte te cuento de quiénes eran esas dos muertes y qué banco señalaba Rosenberg.",
+   "voz": "Según Rosenberg, todo empezó un mes antes, con otras dos muertes. Y Rosenberg señalaba a un banco. Sígueme: en la segunda parte te cuento de quiénes eran esas dos muertes y qué banco señalaba Rosenberg.",
+   "dur": 16.489,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que abrió",
+  "resumen": [
+   "Lo mataron el 10 de mayo de 2009",
+   "Su video culpó al presidente",
+   "Un amigo repartió los discos"
+  ],
+  "texto": "Según Rosenberg, todo empezó un mes antes, con otras dos muertes. Y Rosenberg señalaba a un banco.",
+  "tipo": "remate",
+  "forma": "puente",
+  "final": "Y Rosenberg señalaba a un banco.",
+  "invitacion": "Sígueme: en la segunda parte te cuento de quiénes eran esas dos muertes y qué banco señalaba Rosenberg.",
+  "id": "c4",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 1 de 5: El muerto que acusó al presidente\nEn mayo de 2009, el abogado Rodrigo Rosenberg apareció en un video grabado antes de morir. Lo que decía sacudió a Guatemala.\n#Guatemala #CasoRosenberg #historia",
+  "instagram": "Serie · Parte 1 de 5: El muerto que acusó al presidente\nRodrigo Rosenberg grabó un video por si lo mataban. Días después lo mataron, y su video señaló al presidente. Así empezó el caso Rosenberg.\n#Guatemala #CasoRosenberg #historia",
+  "facebook": "Serie · Parte 1 de 5: El muerto que acusó al presidente\nGuatemala, mayo de 2009: un abogado asesinado deja un video que acusa al presidente. Quién lo grabó y quién lo repartió. Fuentes en el primer comentario.",
+  "shorts": "El muerto que acusó al presidente de Guatemala (1/5) #Shorts #Guatemala\nSerie · Parte 1 de 5: el caso Rosenberg."
+ }
+}

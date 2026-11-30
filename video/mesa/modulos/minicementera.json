@@ -1,0 +1,57 @@
+{
+ "id": "minicementera",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Miniatura 3D: una finca con su horno de cal de piedra que humea; con la voz se levanta al lado una fábrica de cemento (horno rotatorio, torre, silos y chimenea) que pasa al acento con su etiqueta.",
+ "cuando": "La voz cuenta que un lugar pequeño y artesanal se volvió industria (un horno de cal que se hace fábrica de cemento, un taller que se hace planta); ilustración genérica, nunca la réplica de la planta real.",
+ "parametros": {
+  "rotulo": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El nombre del lugar, chico, arriba a la izquierda (≤ 24 caracteres); la marca «Ilustración» va siempre."
+  },
+  "antes": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La etiqueta del horno chico, en papel (≤ 16 caracteres; por defecto «Horno de cal»)."
+  },
+  "despues": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "La etiqueta de la fábrica, en el acento (≤ 20 caracteres; por defecto «Fábrica de cemento»)."
+  },
+  "despues_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras de la voz con que se levanta la fábrica (si no viene, a los 3 s de entrar)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "rotulo": "Finca La Pedrera",
+   "antes": "Horno de cal",
+   "despues": "Fábrica de cemento"
+  }
+ },
+ "tamano": [
+  620,
+  540
+ ],
+ "fondo": "ninguno",
+ "sonido": "alfiler",
+ "sonidos": [
+  {
+   "id": "carpeta",
+   "en": "despues",
+   "si_no": 3.0
+  },
+  {
+   "id": "lampara",
+   "en": "despues",
+   "si_no": 3.0,
+   "desfase": 0.75
+  }
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

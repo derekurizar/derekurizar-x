@@ -1,0 +1,114 @@
+{
+ "tipo": "sacudircasas",
+ "clase": "evento",
+ "cuando": "sacudida sobre una casaconfinada: el adobe se agrieta, se abre y su techo de teja cae entre polvo; la confinada se mece y queda en pie",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "casaconfinada"
+   ],
+   "requerido": true,
+   "descripcion": "la casaconfinada que se sacude: sus casas se encuentran por los lugares que publica («adobe…» caen, «confinada…» quedan) y la gente sale a su «calle». Cámara: de frente a las dos casas, elevación 12–25°, dist_m 30–60"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánto tiembla el suelo y se mece la confinada (0 = nada; 1 = el máximo legible)"
+  },
+  "danos": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7,
+   "descripcion": "cuánto se abre el adobe: con ≥ 0.25 la de adobe principal pierde el techo y vuelca sus muros largos (más con más daño); las otras «adobe-N» caen con probabilidad 0.6·danos y si no, solo se agrietan. Las de block nunca caen"
+  },
+  "polvo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "bocanadas en las esquinas al agrietarse y la nube del techo al caer, que queda como bruma"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 6,
+   "descripcion": "vecinos que salen de las casas a la calle y se quedan mirando (los albañiles de la pieza se apartan aparte, tantos como `albaniles` de la pieza)"
+  },
+  "acento": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el refuerzo de la confinada (mochetas en las esquinas, soleras al pie, a media altura y en el remate) en el acento mientras dura la sacudida"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "otras grietas, otras tejas, otro reparto de la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "casaconfinada",
+  "persona"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "grietas oscuras que nacen en lo alto de cada esquina del adobe y bajan en diagonal, y una vertical en la esquina",
+  "muros de adobe que se separan en las esquinas y se abren hacia afuera girando sobre su pie (los largos, que cargan el techo, vuelcan más)",
+  "el techo de teja que se parte por trozos y cae adentro, con tejas y trozos de adobe que saltan y quedan en el suelo",
+  "montones de escombro que crecen donde estaba la casa",
+  "polvo que sube de las esquinas y del techo y queda como bruma",
+  "la confinada que se mece y queda en pie, con mochetas y soleras en el acento",
+  "albañiles que se apartan de la obra hacia la calle y vecinos que salen de las casas y se quedan mirando"
+ ],
+ "animado": "el suelo tiembla a 2–6 Hz y lo alto se mece; las grietas crecen; los muros se abren y el techo cae con gravedad; tejas que saltan; el polvo sube y se abre con el viento; la gente camina a la calle y se queda mirando",
+ "gente": true,
+ "distancia_m": [
+  25,
+  70
+ ],
+ "caja_m": [
+  40,
+  30,
+  8
+ ],
+ "adelanto": {
+  "s": 0.5
+ },
+ "publica": "ctx.cuadro.sismo[pieza] = {k, dx, dz, avance, danos} (como terremoto)",
+ "ilustrativo": "esquema genérico: no es una casa real ni de 1976; sin víctimas a la vista; las casas del alrededor que la pieza no publica como adobe quedan en pie",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 8.0,
+  "tipo": "sacudircasas",
+  "pieza": "casas",
+  "intensidad": 0.8,
+  "danos": 0.7,
+  "polvo": true,
+  "personas": 6,
+  "semilla": 1
+ }
+}

@@ -14,15 +14,20 @@ Subcomandos (TRABAJO = sesiones/congreso-<slug>):
   padron CAPTURA.json                 referencias/congreso/diputados.json (id, nombre, nombres/apellidos, bancada, foto)
   proponer [--dias 21] [--n 6]        las leyes votadas en los últimos días, con su votación decisiva y su margen
   preparar <iniciativa> [--slug S] [--trabajo DIR] [--paleta P] [--musica ID] [--fixture] [--semilla DIR]
-        TRABAJO + votación decisiva (votacion.json, base/datos.json con las cifras cg-cNN) + digesto.md
+        TRABAJO + votación decisiva (votacion.json, base/datos.json con las cifras cg-cNN) + digesto.md. Sin --slug, el
+        slug sale de ley.json → nombre_corto si el TRABAJO ya lo tiene (m065); si no, iniciativa-N, y `entregar` lo
+        cambia por el de nombre_corto
   ley TRABAJO --check                 CG2: ley.json (qué buscaba, estado, citas) con cada cita literal en su texto guardado
   leer TRABAJO CAPTURA.json           textos y fotos capturados en Chrome (CG.textos, CG.pdfs) → sesiones/_descargas/congreso/
         (el archivo de ley.json) y TRABAJO/fotos/ley-fNN.jpg con «Foto: Congreso de la República»
   fotos TRABAJO [--captura CAPTURA.json] [--diputados "Nombre" …]   retratos oficiales → TRABAJO/fotos/dip-<id>.jpg
   digesto TRABAJO                     vuelve a escribir e imprimir digesto.md (con ley.json y las fotos)
+  ganchos TRABAJO --check             m067: los 5 candidatos de ganchos.json de una vez (R1–R14 de video.py, CG8 y CG10
+        por candidato; sin promesa_sugerida: /congreso no lleva promesa)
   guion TRABAJO --check               CG3–CG10 + video.py guion (V1–V5, V9, F1–F8) → locucion.json
   tiempos TRABAJO                     video.py tiempos con la escena hemiciclo → escenas.json (CG7: ≤ 59.5 s reales)
-  entregar TRABAJO [--salida DIR]     → congreso/<fecha>-<slug>/ (video, 4:5, caption, fuentes.md, votos.csv)
+  entregar TRABAJO [--salida DIR]     → congreso/<fecha>-<slug>/ (video, 4:5, caption, fuentes.md, votos.csv); con el
+        slug genérico iniciativa-N y sin --slug en preparar, el slug pasa a ser el de ley.json → nombre_corto (m065)
   voz | voz-falsa | descargar | escuchar | grabar | montar | revisar TRABAJO [...]   → video.py
 
 Exit: 0 ok · 1 gate o paso fallido · 2 uso incorrecto.
@@ -120,6 +125,20 @@ def clave_nombre(s):
 
 def slug_de(s):
     return "-".join(plano(s))[:60].strip("-")
+
+
+def slug_de_ley(trabajo):
+    """m065: el slug de la ley (ley.json → nombre_corto: «Ley de Ciberseguridad» → ley-de-ciberseguridad), o None."""
+    ruta = os.path.join(trabajo, "ley.json")
+    try:
+        nc = (leer(ruta).get("nombre_corto") or "").strip() if os.path.exists(ruta) else ""
+    except (OSError, ValueError):
+        nc = ""
+    return slug_de(nc) or None
+
+
+def slug_generico(slug):
+    return bool(re.fullmatch(r"iniciativa-\d+", slug or ""))
 
 
 def leer_csv(p):
@@ -527,6 +546,10 @@ def cmd_preparar(a):
         return falla("dime el número de la iniciativa («6347»); `congreso.py proponer` lista las leyes votadas en los últimos días")
     slug = slug_de(a.slug) if a.slug else "iniciativa-%s" % ini
     trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "congreso-" + slug))
+    semilla_ley = os.path.join(a.semilla, "ley.json") if a.semilla else None
+    if not a.slug:   # m065: con ley.json a mano (la semilla o un TRABAJO que se vuelve a preparar), el slug es el de la ley
+        slug = slug_de_ley(os.path.dirname(semilla_ley)) if semilla_ley and os.path.exists(semilla_ley) else None
+        slug = slug or slug_de_ley(trabajo) or "iniciativa-%s" % ini
     if a.semilla:
         os.makedirs(trabajo, exist_ok=True)
         for x in SEMILLA:
@@ -560,7 +583,7 @@ def cmd_preparar(a):
     st.update({"tipo": "congreso", "iniciativa": ini, "fecha": datetime.date.today().isoformat(), "fecha_votacion": fecha,
                "ganchos_recientes": {"familias": [], "visuales": []} if a.fixture else rec_g,
                "cierres_recientes": {"tipos": [], "formas": [], "mecanismos": []} if a.fixture else rec_c,
-               "fixture": bool(a.fixture)})
+               "fixture": bool(a.fixture), "slug_de_usuario": bool(a.slug)})
     escribir(os.path.join(trabajo, "video.json"), st)
     texto = digesto(trabajo)
     print(texto)
@@ -1203,6 +1226,48 @@ def t_gancho(S, e, ps, pal, fin_voz, dur, g):
 
 
 # ---------- guion, tiempos y entrega ----------
+def cmd_ganchos(a):
+    """m067: ganchos.json (los 5 candidatos que se le proponen al usuario, el formato de video.py: candidatos[] con id,
+    familia, visual, pantalla, linea, texto, por_que) en una sola pasada: las reglas del gancho de video.py (R1–R14, V3,
+    V4, V9, con la extensión de /congreso: el visual foto se repite a propósito) más CG8 (Congreso/diputados/pleno) y CG10
+    (`mini` decisiva|urgencia) por candidato. /congreso no lleva promesa: promesa_sugerida y forma_sugerida no se piden."""
+    trabajo = os.path.abspath(a.trabajo)
+    ruta = os.path.join(trabajo, "ganchos.json")
+    if not os.path.exists(ruta):
+        return falla("falta %s: escribe los 5 candidatos ({\"candidatos\": [{id, familia, visual, visual_datos, mini, "
+                     "pantalla, linea, texto, por_que}]}) y vuelve a correr ganchos --check" % VD.rel(ruta))
+    aplicar_extension(trabajo)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = VD.cmd_ganchos(argparse.Namespace(trabajo=trabajo, check=True, usar=None, opciones=False, elegir=None,
+                                               segundo=None, por=None))
+    salida = buf.getvalue().splitlines()
+    fallas = [x[6:] for x in salida if x.startswith("FALLA ")]
+    if rc and not fallas:   # ganchos.json ilegible u otro error de video.py: tal cual
+        print("\n".join(salida))
+        return rc
+    fallas = [x for x in fallas if not re.match(r"^[\w-]+: (promesa_sugerida|forma_sugerida) ", x)]
+    for x in salida:
+        if not x.startswith(("FALLA ", "→ ")):
+            print(x)
+    try:
+        cands = leer(ruta).get("candidatos") or []
+    except (OSError, ValueError):
+        cands = []
+    for k, c in enumerate(cands, 1):
+        cid = c.get("id") or "g%d" % k
+        if not re.search(r"\b(congreso|diputad\w*|pleno)\b", " ".join(filter(None, (c.get("texto"), c.get("pantalla"), c.get("linea")))), re.I):
+            fallas.append("%s: CG8 no dice «Congreso», «diputados» ni «pleno»: el sujeto se reconoce en ≤ 6 s" % cid)
+        if c.get("mini") and c.get("mini") not in ("decisiva", "urgencia"):
+            fallas.append("%s: CG10 `mini` decisiva|urgencia" % cid)
+    for x in fallas:
+        print("FALLA", x)
+    if fallas:
+        return 1
+    print("→ %s · %d candidatos · R1–R14, CG8 y CG10 ok" % (VD.rel(ruta), len(cands)))
+    return 0
+
+
 def cmd_guion(a):
     trabajo = os.path.abspath(a.trabajo)
     f, _ = revisar_ley(trabajo)
@@ -1237,6 +1302,12 @@ def cmd_entregar(a):
         return falla("este video es un doble sin render (MESA_RENDER=0, de maqueta): vuelve a grabar sin esa variable antes de entregar")
     if not os.path.exists(os.path.join(trabajo, "audio", "creditos.json")) and not a.salida:
         return falla("sin audio/creditos.json: la voz no salió de ElevenLabs (una voz falsa solo se entrega con --salida)")
+    # m065: la entrega no queda con el slug genérico iniciativa-N si ley.json ya dice el nombre corto de la ley
+    nuevo = slug_de_ley(trabajo)
+    if nuevo and slug_generico(st.get("slug")) and not st.get("slug_de_usuario") and nuevo != st.get("slug"):
+        print("slug: %s → %s (ley.json → nombre_corto; para otro, preparar --slug)" % (st.get("slug"), nuevo))
+        st["slug"] = nuevo
+        escribir(os.path.join(trabajo, "video.json"), st)
     destino = os.path.abspath(a.salida or os.path.join(RAIZ, "congreso", "%s-%s" % (st["fecha"], st["slug"])))
     rc = VD.cmd_entregar(argparse.Namespace(trabajo=trabajo, salida=destino))
     if rc:
@@ -1300,6 +1371,9 @@ def main():
     q.add_argument("--captura")
     q.add_argument("--diputados", nargs="*")
     sub.add_parser("digesto").add_argument("trabajo")
+    q = sub.add_parser("ganchos")
+    q.add_argument("trabajo")
+    q.add_argument("--check", action="store_true", required=True)
     q = sub.add_parser("guion")
     q.add_argument("trabajo")
     q.add_argument("--check", action="store_true", required=True)
@@ -1309,7 +1383,7 @@ def main():
     q.add_argument("--salida")
     a = p.parse_args()
     return {"importar": cmd_importar, "padron": cmd_padron, "proponer": cmd_proponer, "preparar": cmd_preparar, "ley": cmd_ley,
-            "leer": cmd_leer, "fotos": cmd_fotos, "digesto": cmd_digesto, "guion": cmd_guion, "tiempos": cmd_tiempos,
+            "leer": cmd_leer, "fotos": cmd_fotos, "digesto": cmd_digesto, "ganchos": cmd_ganchos, "guion": cmd_guion, "tiempos": cmd_tiempos,
             "entregar": cmd_entregar}[a.cmd](a)
 
 

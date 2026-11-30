@@ -23,7 +23,7 @@ cambiar una palabra (H15). Escribe `<TRABAJO>/guion.json` y corre
 `python3 scripts/historia.py guion <TRABAJO> --check` hasta 0 fallas (≤ 5 intentos).
 Devuelve (StructuredOutput) TAL CUAL la última línea `RETORNO {…}` del gate: `archivo`,
 `gate`, `fallas`, `escenas`, `tipos` (el tipo de CADA escena en orden, sin el cierre),
-`actos`, `palabras`, `segun`, `rotulos`, `hilos_pagados`, `hilos_sin_respuesta`,
+`actos`, `palabras`, `segun`, `rotulos`, `hilos_pagados`, `hilos_fuera`,
 `estimado_s`, `explica_sin_animacion`; en un RETOQUE o una corrección, añade
 `voces_cambiadas` (los n de las escenas cuya voz cambió; el cierre es N+1).
 

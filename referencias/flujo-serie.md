@@ -10,8 +10,8 @@ en 3–5 partes de ≈ 90 s con **una sola investigación** y un **plan versiona
 
 ## Archivos
 
-- `scripts/serie.py`: `preparar`, `plan --check [--aprobar]`, `cobertura --check`, `parte`, `digesto`, `estado`,
-  `guion-aprobado`, `entregar-parte`, `--revisar` (M16) y `revisar_parte` (SE4–SE9, que llaman `historia.py` y
+- `scripts/serie.py`: `preparar`, `plan --check [--aprobar]`, `eje`, `cobertura --check`, `parte`, `digesto`, `estado`,
+  `completa --check [--aprobar | --cambios]`, `guion-aprobado`, `entregar-parte`, `--revisar` (M16) y `revisar_parte` (SE4–SE9, que llaman `historia.py` y
   `explica.py` en `guion --check`).
 - `series/<fecha>-<slug>/serie.json` (el estado, versionado: cada cambio de plan sube `version` y guarda las partes de ese
   momento en `historial`) y `serie.md` (el orden, los captions, qué publicar y qué fijar). Los videos de cada parte van
@@ -34,6 +34,15 @@ en 3–5 partes de ≈ 90 s con **una sola investigación** y un **plan versiona
 semana de crisis) parte por día: si dos partes seguidas comparten un mes sin día («1976-02» y «1976-02»), SE2 falla,
 porque la anterior recibiría los hechos que revela la siguiente.
 
+`serie.py parte N` reparte la espina por los actos de la parte antes de escribir su encuadre (m430: el punto medio va
+al acto 2; detonante 1, clímax 2 o 3, resolución 3, el más cercano al que traía) y escribe el `trabajo` de la parte en
+`serie.json` antes de sus gates (m432): si consolidar falla, `completa` y `estado` ya la encuentran.
+
+Sumar un eje a una serie ya planeada (la actualidad, un tema que faltó): `serie.py eje <TRABAJO> <eje> --nombre … --pregunta
+…` lo agrega al encuadre; tras su investigador y su verificador, `serie.py eje <TRABAJO> <eje>` consolida y propone el
+reparto de lo suyo por parte (por periodo, o por ejes en el temario); en modo caso `--aplicar` lo suma a
+`partes[].hechos`. Luego `plan --check`: el plan cambió y se vuelve a aprobar (m433).
+
 Cambiar el título de una parte ya planeada: `serie.py renombrar SERIE N "<título>"` (m134). Toca el plan (sube la
 versión), el `video.json` y el encuadre de la parte, el «siguiente» de la anterior y el prefijo de los captions (SE8).
 Lo que ya se grabó con el título viejo se rehace con `historia.py producir` (la voz no cambia).
@@ -45,7 +54,7 @@ investigación que la sostienen), en lugar de `periodo`, `actos`, `espina` e `hi
 
 | Gate | Dónde | Qué comprueba |
 |---|---|---|
-| SE1 | `serie.py plan --check` | 3–5 partes en orden, cada una con título (≤ 6 palabras), pregunta, periodo (o mecanismo con su frase, intuición y ejes), actos y espina (historia), 1–4 hilos sin ids repetidos entre partes, 1–3 revelaciones |
+| SE1 | `serie.py plan --check` | 3–5 partes en orden, cada una con título (≤ 6 palabras), pregunta, periodo (o mecanismo con su frase, intuición y ejes), actos y espina (historia), 1–4 hilos sin ids repetidos entre partes, 1–3 revelaciones; con /historia, además H8 sobre el encuadre que tendrá cada parte (títulos de acto ≤ 4 palabras, espina, hilos; m420), antes de aprobar el plan |
 | SE2 | `serie.py plan --check` | la cadena de puentes: el puente de la parte N comparte raíz con la pregunta de la N+1; la última no tiene puente; ningún puente dice un número de una revelación posterior; los periodos van en orden y no se pisan (ni comparten un mes sin día) |
 | SE3 | `serie.py cobertura --check` | ≥ 4 hechos publicables por parte en su periodo (historia); ≥ 2 afirmaciones o cifras por parte en sus ejes (temario) |
 | SE4 | `guion --check` de la parte | cada parte se entiende sola: sin «como vimos», «en la parte anterior», «en el video anterior» |
@@ -54,6 +63,8 @@ investigación que la sostienen), en lugar de `periodo`, `actos`, `espina` e `hi
 | SE7 | `guion --check` | 75–110 s estimados (< 61 s falla: TikTok Creator Rewards; 61–75, aviso); el video real además pasa el piso de 61 s |
 | SE8 | `guion --check` | captions de TikTok, Instagram y Facebook que abren con «Serie · Parte N de M: <título>»; título de Shorts con «(N/M)»; en las partes 2…M, esos tres captions dicen que la Parte 1 está fijada en el perfil |
 | SE9 | `guion --check` | partes 1…M−1: `cierre.invitacion`, la última oración de la voz (después de la frase final): pide seguir la cuenta («Sígueme»), nombra la parte siguiente en palabras («en la segunda parte») y dice qué cuenta (una raíz de su título o su pregunta); ≤ 18 palabras, sin cifras, sin cebo; la última parte no lleva |
+| SE20 | `guion --check` de la parte y `serie.py completa --check` | nada de `serie.fuera` vuelve a entrar (m382): un id suyo en `hechos`, `cifras` o `cita` de una escena, o uno de sus `terminos` (`{id: {motivo, terminos: […]}}`) en la voz, la pantalla o un caption, falla. Un id que salió por duplicado («duplica…», «mismo hecho…») puede ir como segunda fuente. En una serie anterior al 2026-11-20, aviso en la parte |
+| H36 | `serie.py completa --check` | el hueco de un tablero de la mesa (H36 de `historia.py`) falla aquí en cada parte, aunque la parte sea anterior al gate: en el plano no tiene arreglo (m429) |
 | M16 | `validate.py`, `serie.py --revisar` | `memoria/series.json` y cada `serie.json`: campos, 3–5 partes en orden, estados conocidos, entregada ⇒ `guion.json` |
 
 Además:
@@ -99,7 +110,10 @@ N la abre la N+1 en su gancho o escena 2) y escribe `serie_completa.md`, que lee
 completa». Con 0 fallas, `--aprobar` guarda la huella de los guiones; `historia.py voz` no graba una parte nueva sin esa
 aprobación ni si un guion cambió después. Una parte ya entregada queda fija. SE13 compara también la **frase final** de
 cada parte con las de las anteriores: ≥ 2 raíces de contenido en común que son la mitad de la frase más corta fallan
-(m131: «¿dónde tenía el dinero de sus ahorrantes?» / «¿qué pasaría con el dinero de sus ahorrantes?»).
+(m131: «¿dónde tenía el dinero de sus ahorrantes?» / «¿qué pasaría con el dinero de sus ahorrantes?»). Revisa también
+SE20 y H36 en cada parte (m429). Un arreglo (un puente, una frase) se prueba antes sobre copias: `serie.py completa <SERIE>
+--check --cambios '{"2": [{"escena": 1, "texto": "…"}]}'` (los cambios de `historia.py probar`, por parte; m434); pasa, y
+se aplica con `historia.py aplicar` en cada parte.
 
 ## El resumen de la última parte (SE14, decisión del usuario, 2026-11-07)
 
@@ -112,7 +126,8 @@ lo que pasó, y con impacto (termina en lo que más pesa).
   ninguno quede solo más de ~5 s (V10).
 - **20–30 s de voz** (300–480 caracteres): una oración por momento, en orden, abierta con un conector («Así fue todo.»).
 - **Nada nuevo:** sus `hechos` son ids que ya contó alguna parte (o esta misma), de ≥ 5 partes anteriores (o de todas,
-  si hay menos). Los alegatos se atribuyen igual que en el resto del video («para la acusación…», H4).
+  si hay menos), y **cada número de su voz ya se dijo en la voz** de una parte anterior (su `locucion.json`, en palabras)
+  o de esta misma (m153: en tráfico, el id del Aerómetro se había contado, pero «5,500 por hora» nunca se dijo). Los alegatos se atribuyen igual que en el resto del video («para la acusación…», H4).
 - **Fuera de SE13** (repetir es su trabajo), de V1 (no cuenta como explica) y del aviso de flashback.
 - **Duración:** sus segundos se suman al límite de la parte: +30 s en SE7 y en H5/V4, hasta 180 s (el tope de Shorts). El Workflow
   `historia` suma al tope de palabras de la última parte las +72 del resumen (m132; W12 lo vigila).
@@ -154,9 +169,10 @@ motor viejo (una serie empezada con un motor termina con ese motor). Las del mot
 - **En pantalla**: el kicker «Parte N de M · título» va en el acento sobre la barra de progreso, en lugar del chip. En
   el cierre, el golpe de arriba anuncia «Parte N+1 · título» y, en las partes 2…M, se lee «Empieza por la Parte 1 ·
   fijada en mi perfil» (solo texto: SE4 y SE8 no cambian).
-- **Fotos**: SE19 (una foto en ≤ 2 partes) cuenta las fotos del **guion** de cada parte. Las que el realizador añade en
-  el plano las vigila MV3 dentro de esa parte (una foto, una sola vez por video); ningún gate cruza los planos de dos
-  partes, así que al revisar `plano.md` conviene mirar que una parte no repita la foto que abrió la anterior.
+- **Fotos**: SE19 (una foto en ≤ 2 partes) cuenta las fotos del **guion** de cada parte y las del `plano.json` de las
+  partes **ya producidas** (m184; la del protagonista en la mesa del gancho no cuenta). Dentro de una parte las vigila
+  MV3 (una foto, una sola vez por video); el plano de la parte que se está haciendo aún no lo cruza ningún gate, así
+  que al revisar `plano.md` conviene mirar que no repita una foto que ya salió en dos partes.
 - **Maqueta**: `make serie-fixture` corre en la mesa con `MESA_RENDER=0` (un doble sin render); el render real lo
   prueba `make video-fixture-mesa` sobre la parte 1 de esa maqueta.
 
@@ -187,5 +203,7 @@ escenario.
   esta serie, más sus partes anteriores leídas del TRABAJO. Antes la rotación quedaba congelada en el `preparar` de la
   serie y tres partes seguidas salían con la misma forma de promesa (P3).
 - La forma de cierre `puente` no rota (es obligatoria en las partes que no son la última).
+- `costo.py --registrar --pieza <serie>-parte-N --run …` acepta también la corrida del TRABAJO padre (la investigación
+  compartida en `sesiones/serie-<slug>`): se registra con la parte que la pagó; la de otra serie sigue fallando (m422).
 - `memoria.py --serie` guarda por parte entregada su `musica` y sus `frases` (familia del gancho, forma de la promesa y
   del cierre, quién eligió), y `metricas.py` vincula cada parte como una pieza (`<serie>-parte-N`).

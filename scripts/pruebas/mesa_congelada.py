@@ -321,6 +321,8 @@ class Banco:
                     ctx = YH.contexto(self.trabajo)
                 mesas, f0 = YH.resolver(ctx, P)
                 f, av, med = YH.revisar(ctx, P, mesas, f0)
+                fa, aa = YH.revisar_acento(ctx, mesas)   # m237: YT25 (MV13 del vertical), como en `plano --check`
+                f, av = f + fa, av + aa
             else:
                 with escenas_en_memoria(VH, E):
                     ctx = VH.contexto_v(self.trabajo)
@@ -468,6 +470,25 @@ MUTACIONES = [
     ("MV13-dos-notas", "V", "MV13", "AVISO: dos notas en acento al frente (dos bloques no bloquean: así salieron los pilotos aprobados)",
      'cambia("e6", ("foto",), dict(tipo="termino", texto="Un fuego")); cambia("e6", ("cifra",), dict(tipo="termino", texto="Cuatro mil"))', "avisos", "dos acentos a la vez"),
     ("MV13-crema-donde-no-vale", "V", "MV13", "`crema` en una foto (el motor no sabe dibujarla distinta)", 'golpe("e2", "foto")["crema"] = True', "fallas", "solo vale en"),
+    # --- vertical: el rótulo de acto (m233, m283, m311, m321, m346) ---
+    ("MV21-acto-adelanta", "V", "MV21", "el chip de acto de e4 nombra «el centro de Xela», que la voz de su mesa dice > 4 s después",
+     'escena("e4")["R"]["titulo"] = [dict(text="El", start=1.45), dict(text="centro", start=1.6), dict(text="de", start=1.8), dict(text="Xela", start=1.9)]',
+     "fallas", "adelanta lo que la voz va a contar"),
+    ("MV21-acto-dice-que-no-se-dice", "V", "MV21", "`acto_dice` con palabras que la voz de la mesa no dice", 'mesa("e4")["acto_dice"] = "zzz qqq"', "fallas", "`acto_dice`"),
+    ("MV21-acto-repite-el-golpe", "V", "MV21", "AVISO: el chip de acto repite una palabra del golpe de arriba",
+     'mesa("e4").update(titulo="La sucursal del centro", rotulo=True)', "avisos", "del golpe de arriba"),
+    # --- vertical: la luz y los recortes retrospectivos (m389, m388) ---
+    ("MV24-luz-tres-veces", "V", "MV24", "m389 · AVISO: la `luz` tres veces en el video (máximo 2)",
+     'for c, d, k in (("e3", "Años después", 3), ("e5", "llegó diez", 1), ("e7", "el corazón", 3)): mesa(c)["golpes"].insert(k, dict(tipo="luz", escena=c, dice=d, a=1))',
+     "avisos", "veces"),
+    ("MV24-luz-seguidas-misma-pieza", "V", "MV24", "m389 · AVISO: dos `luz` seguidas sobre la misma pieza",
+     'g = mesa("e3")["golpes"]; g.insert(3, dict(tipo="luz", escena="e3", dice="Años después", a=1)); g.insert(5, dict(tipo="luz", escena="e3", dice="lo resumió", a=1))',
+     "avisos", "seguidas sobre la misma pieza"),
+    ("MV25-recorte-retrospectivo", "V", "MV25", "m388 · AVISO: un recorte de 2018 donde la voz dice 1958 (> 2 años después)",
+     'cambia("e4", ("foto",), dict(tipo="recorte", medio="Zzz", fecha="12 may 2018", extracto="zzz"))', "avisos", "la nota es de 2018"),
+    ("MV1-pieza-que-ya-se-fue", "V", "MV1", "m233: la única pieza con el año (una lista, que no deja compacta) se repliega antes de que la voz diga 1968",
+     'm = mesa("e5"); g = golpe("e5", "fecha"); m["golpes"].remove(g); m["golpes"].insert(1, dict(tipo="lista", dice="diez años", items=[dict(texto="Año 1968"), dict(texto="Xela")])); '
+     'golpe("e5", "lugar")["limpia"] = True', "fallas", "1968"),
     ("MV14-cuadro-0-con-una-pieza", "V", "MV14", "el cuadro 0 abre con una sola pieza (la otra espera a la voz)", 'golpe("e1", "termino")["dice"] = "La Espiga:"'),
     # --- vertical con maqueta: los de mq_neg (test.sh) ---
     ("MV15-estilo-fuera-del-catalogo", "Q", "MV15", "test.sh · un estilo que no está en el catálogo", 'Q["estilo"] = "zzz"'),
@@ -494,6 +515,11 @@ MUTACIONES = [
      'P["mesas"] = [m for m in P["mesas"] if m["escenas"] not in (["e4"], ["e7"])] + [dict(escenas=[c], golpes=[], maqueta=dict(Q, marcas=[], eventos=[], camara=Q["camara"][:1])) '
      'for c in ("e4", "e7")]', "fallas", "n.º 3 del video"),
     # --- 16:9: los de yp_neg (test.sh) ---
+    ("YT25-nota-y-cifra", "L", "YT25", "m237 · una nota en acento y la cifra, las dos al frente (MV13 en el 16:9)",
+     'golpe("promesa", "termino").pop("crema")', "fallas", "con una cifra en pantalla"),
+    ("YT25-dos-notas", "L", "YT25", "m237 · AVISO: dos notas en acento al frente (dos bloques no bloquean)",
+     'golpe("P1.e3", "termino").pop("crema")', "avisos", "dos acentos a la vez"),
+    ("YT25-crema-donde-no-vale", "L", "YT25", "m237 · `crema` en una foto (el motor no sabe dibujarla distinta)", 'golpe("P1.e2", "foto")["crema"] = True', "fallas", "solo vale en"),
     ("YT14-mesa-sin-piezas", "L", "YT14", "test.sh · una mesa sin piezas (ninguna oración trae un golpe)", 'M["golpes"] = []'),
     ("YT14-dice-que-no-se-dice", "L", "YT14", "test.sh · un «dice» que la voz no dice", 'M["golpes"][0]["dice"] = "zzz qqq"'),
     ("YT16-cifra-sin-respaldo", "L", "YT16", "test.sh · una cifra que la voz no dice y sin respaldo",
@@ -572,7 +598,12 @@ def prueba_base(familia):
             malos = [x for x in B.base["fallas"] + B.base["avisos"] if re.match(r"MV1[5-9] ", x) or (M and re.match(r"MV\d+ %s " % M["id"], x))]
             ok(not malos, "base: la mesa de la maqueta añade avisos: %s" % "; ".join(malos[:3]))
         else:
-            ok(not B.base["avisos"], "base: %s trae avisos sin mutar: %s" % (B.plano, "; ".join(x[:140] for x in B.base["avisos"][:3])))
+            # m391 (2026-11-20): el plano curado pone la cara de Marta Pérez tres veces (su foto y su ficha `persona`): ese aviso
+            # es el esperado (y prueba que el retrato de la ficha cuenta); cualquier otro aviso sigue siendo una regresión
+            cara = [x for x in B.base["avisos"] if re.match(r"(MV3|YT15) la imagen fotos/ori-f03\.jpg sale 3 veces", x)]
+            ok(len(cara) == 1, "base: %s debía avisar que la cara de Marta Pérez sale 3 veces (m391): %s" % (B.plano, B.base["avisos"][:3]))
+            resto = [x for x in B.base["avisos"] if x not in cara]
+            ok(not resto, "base: %s trae avisos sin mutar: %s" % (B.plano, "; ".join(x[:140] for x in resto[:3])))
     return correr
 
 
@@ -629,6 +660,167 @@ def prueba_mv9():
     ok("no es un gate" in fila, "MV9: referencias/flujo-mesa.md no dice que MV9 no es un gate")
 
 
+def prueba_acto():
+    """El chip de acto (m244/m311/m321): el plano lo apaga (`rotulo: false`), lo pospone (`acto_dice`) o lo fuerza; el motor no
+    lo duplica si la mesa ya lo dice, le quita la fecha que ya muestra una `fecha`, y no es una ficha de institución."""
+    VD, MS, VH, YT, YH = modulos()
+    B = banco("V")
+
+    def chip(cambio):
+        P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+        if cambio:
+            exec(cambio, espacio(B, P, E))
+        R = B.correr(P, E)
+        M = next(M for M in R["mesas"] if 3 in M["idx"])   # la mesa de e4 (su escena trae S.R)
+        return next((g for g in M["golpes"] if g.get("_acto")), None), M, R
+    g, M, R = chip('mesa("e4")["rotulo"] = True')
+    ok(g is not None and g["_t"] < R["ctx"]["offs"][3] + 0.1, "acto: con `rotulo: true` el chip abre la mesa de e4")
+    ok(g is not None and not g.get("rol"), "acto: la mesa de e4 ya muestra 1958 en una `fecha`: el chip no repite la fecha (m244): %s" % (g or {}).get("rol"))
+    w, h, ex = VH.medida_v(R["ctx"], g, {}, 791, [])
+    ok(w <= 791 and "px" in ex, "acto: el chip de acto se mide como chip, no como ficha")
+    g, M, R = chip('mesa("e4")["rotulo"] = False')
+    ok(g is None and "apagado" in (M.get("_acto_fuera") or ""), "acto: `rotulo: false` apaga el chip (m311: antes el motor lo ignoraba)")
+    g, M, R = chip('mesa("e4")["acto_dice"] = "primera sucursal"')
+    ok(g is not None and g["_t"] > R["ctx"]["offs"][3] + 1.0 and g.get("_acto_dice"), "acto: `acto_dice` hace entrar el chip con esas palabras (m321)")
+    hoja = VH.hoja_v(R["ctx"], R["mesas"])
+    ok("**chip de acto**" in hoja and "Acto " not in hoja, "acto: la hoja de golpes nombra el chip como chip de acto, sin «Acto N»")
+    g, M, R = chip(None)
+    ok(g is None and "ya lo dice" in (M.get("_acto_fuera") or ""), "acto: sin nada en el plano, la mesa de e4 ya dice «primera sucursal»: no se duplica (m244)")
+    ok(not any(x.startswith("MV4 ") and "kicker o rol" in x for x in R["fallas"]), "acto: el chip no pide kicker ni rol como una ficha")
+
+
+def prueba_acto_voz():
+    """m386: en un TRABAJO nuevo (ACTO_VOZ_DESDE), el chip de acto sin `acto_dice` entra con la primera palabra de su título que
+    dice la voz de su mesa; si la voz no dice ninguna, queda genérico al abrir la mesa; `"rotulo": true` lo deja al abrirla (y
+    MV21 sigue mordiendo). Un TRABAJO anterior, como antes (lo prueba MV21-acto-adelanta)."""
+    VD, MS, VH, YT, YH = modulos()
+    B = banco("V")
+    real = VH.trabajo_nuevo
+
+    def chip(cambio):
+        P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+        exec(cambio, espacio(B, P, E))
+        R = B.correr(P, E)
+        M = next(M for M in R["mesas"] if 3 in M["idx"])
+        return next((g for g in M["golpes"] if g.get("_acto")), None), R
+    titulo = 'escena("e4")["R"]["titulo"] = [dict(text="El", start=1.45), dict(text="centro", start=1.6), dict(text="de", start=1.8), dict(text="Xela", start=1.9)]'
+    VH.trabajo_nuevo = lambda ctx, desde=VH.SANGRE_DESDE: True
+    try:
+        g, R = chip(titulo)
+        S = R["ctx"]["es"][3]
+        t_centro = R["ctx"]["offs"][3] + next(w["start"] for w in S["palabras"] if w["text"].startswith("centro"))
+        ok(g is not None and abs(g["_t"] - t_centro) < 0.01, "acto-voz: el chip «El centro de Xela» entra con «centro» (%.2f s): %s" % (t_centro, g and g["_t"]))
+        ok(not [x for x in R["fallas"] if x.startswith("MV21 ")], "acto-voz: el chip que entra con la voz no adelanta (sin MV21)")
+        g, R = chip('escena("e4")["R"]["titulo"] = [dict(text="Los", start=1.45), dict(text="discos", start=1.6)]')
+        ok(g is not None and g["_t"] < R["ctx"]["offs"][3] + 0.1 and not g.get("_acto_dice"),
+           "acto-voz: «Los discos», que la voz de la mesa no dice, queda genérico al abrir la mesa")
+        g, R = chip(titulo + '; mesa("e4")["rotulo"] = True')
+        ok(g is not None and g["_t"] < R["ctx"]["offs"][3] + 0.1, "acto-voz: con `rotulo: true` el chip abre la mesa")
+        ok([x for x in R["fallas"] if x.startswith("MV21 ") and "adelanta" in x], "acto-voz: con `rotulo: true` y el título adelantado, MV21 falla")
+    finally:
+        VH.trabajo_nuevo = real
+
+
+def prueba_recorte_del_anio():
+    """m388 (MV25), el negativo: un recorte fechado ≤ 2 años después del año que dice la voz no avisa."""
+    B = banco("V")
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('cambia("e4", ("foto",), dict(tipo="recorte", medio="Zzz", fecha="3 ene 1960", extracto="zzz"))', espacio(B, P, E))
+    R = B.correr(P, E)
+    ok(not [x for x in R["avisos"] if x.startswith("MV25 ")], "MV25: un recorte de 1960 donde la voz dice 1958 no avisa")
+
+
+def prueba_luz_dos():
+    """m389 (MV24), el negativo: dos `luz` sobre piezas distintas no avisan."""
+    B = banco("V")
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('g = mesa("e3")["golpes"]; g.insert(3, dict(tipo="luz", escena="e3", dice="Años después", a=1)); '
+         'g.insert(5, dict(tipo="luz", escena="e3", dice="lo resumió", a=2))', espacio(B, P, E))
+    R = B.correr(P, E)
+    ok(not [x for x in R["avisos"] if x.startswith("MV24 ")], "MV24: dos luces sobre piezas distintas no avisan: %s" % [x for x in R["avisos"] if x.startswith("MV24 ")][:1])
+
+
+def prueba_sangre():
+    """m225 (MV22): con la foto del gancho y un TRABAJO nuevo, el cuadro 0 abre con ella a sangre y un corte la deja en la mesa.
+    El fixture no tiene fecha (VOLATIL): se prueba como TRABAJO nuevo cambiando `trabajo_nuevo`, y como viejo tal cual."""
+    VD, MS, VH, YT, YH = modulos()
+    B = banco("V")
+    real = VH.trabajo_nuevo
+    mv22 = lambda R: [x for x in R["fallas"] if x.startswith("MV22 ")]
+
+    def correr(cambio=None):
+        P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+        if cambio:
+            exec(cambio, espacio(B, P, E))
+        return B.correr(P, E)
+    sin_dice = 'golpe("e1", "foto")["dice"] = "La Espiga"'
+    temprano = 'golpe("e1", "lugar")["dice"] = "La Espiga"'
+    ok(not mv22(correr(sin_dice)), "sangre: un TRABAJO anterior a SANGRE_DESDE no corre MV22")
+    VH.trabajo_nuevo = lambda ctx, desde=VH.SANGRE_DESDE: True
+    try:
+        R = correr()
+        ok(VH.foto_sangre(R["ctx"]) == "ori-f01", "sangre: la foto del gancho (escena 1, N.foto) es la que abre a sangre: %s" % VH.foto_sangre(R["ctx"]))
+        ok(not mv22(R), "sangre: el plano curado (la foto del gancho primero y sin `dice`) pasa MV22: %s" % mv22(R)[:1])
+        c = VH.corte_sangre(R["mesas"][0])
+        ok(VH.SANGRE_MIN_S <= c < R["mesas"][0]["fin"], "sangre: el corte a la mesa cae cuando entra la primera pieza con `dice` (%.2f s)" % c)
+        ok(any("a sangre" in x and "sin `dice`" in x for x in mv22(correr(sin_dice))), "sangre: la foto del gancho con `dice` (fuera del cuadro 0) falla MV22")
+        ok(any("dura" in x for x in mv22(correr(temprano))), "sangre: una pieza con `dice` a los 0.4 s deja la sangre en menos de %.1f s: MV22" % VH.SANGRE_MIN_S)
+        P = copy.deepcopy(B.P)
+        P["mesas"][0]["golpes"] = [g for g in P["mesas"][0]["golpes"] if g.get("tipo") != "foto"]
+        ok(mv22(B.correr(P, B.E)), "sangre: sin la foto del gancho en la primera mesa, MV22 falla")
+        hoja = VH.hoja_v(R["ctx"], R["mesas"])
+        ok("foto a sangre" in hoja, "sangre: la hoja de golpes dice el cuadro 0 a sangre")
+        # m390: la pieza donde aterriza la portada no se repliega en < PORTADA_ATERRIZA_S tras el corte (aviso MV22)
+        aterriza = lambda R: [x for x in R["avisos"] if x.startswith("MV22 ") and "aterriza" in x]
+        ok(aterriza(correr('golpe("e1", "lugar")["limpia"] = True')),
+           "sangre: un `limpia` en la primera pieza con `dice` repliega la foto donde aterrizó la portada: MV22 avisa (m390)")
+        chica = correr('cambia("e1", ("lugar",), dict(tipo="termino", texto="Xela"))')
+        ok(not aterriza(chica), "sangre: si la primera pieza con `dice` cabe junto a la foto, la portada aterriza y se queda: sin aviso (m390): %s"
+           % aterriza(chica)[:1])
+        bor = VH.borrador_v(R["ctx"])["mesas"][0]["golpes"]
+        ok(bor and bor[0].get("tipo") == "foto" and bor[0].get("foto") == "ori-f01" and not bor[0].get("dice"),
+           "sangre: el borrador abre la primera mesa con la foto del gancho, sin `dice`")
+    finally:
+        VH.trabajo_nuevo = real
+
+
+def prueba_hoja_y_tablero():
+    """m323/m334: la hoja de golpes escribe cada barra con su valor y su `dice`, y los rótulos de los pasos de un tablero;
+    m320: `"tablero": false` vuelve una `tarjeta` mesa de piezas (y en otro tablero falla); m319: un hueco dentro de un tablero
+    sale marcado para el guion."""
+    VD, MS, VH, YT, YH = modulos()
+    B = banco("V")
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('m = mesa("e6"); m["golpes"].append(dict(tipo="barra", dice="cada día", titulo="Panes", barras=[dict(etiqueta="1952", valor=1, dice="horno"), '
+         'dict(etiqueta="1968", valor=4500, texto="4,500", dice="4,500")]))', espacio(B, P, E))
+    R = B.correr(P, E)
+    hoja = VH.hoja_v(R["ctx"], R["mesas"])
+    ok("**barra**: Panes: 1952 1; 1968 4,500" in hoja, "hoja (m323): la barra se escribe con su rótulo y sus valores")
+    # un tablero con pasos rotulados (e6 pasa a ser una animación `explica`)
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('escena("e6").update(tipo="explica", eventos=[dict(t=0.5, tipo="paso"), dict(t=1.5, tipo="paso")], T=dict(pasos=[dict(texto="Un horno", start=0.5), '
+         'dict(texto="Cuatro mil panes", start=1.5)])); mesa("e6")["golpes"] = []', espacio(B, P, E))
+    R = B.correr(P, E)
+    hoja = VH.hoja_v(R["ctx"], R["mesas"])
+    ok("la animación (explica): Un horno" in hoja, "hoja (m334): el rótulo de cada paso del tablero va en la fila de su palabra")
+    # m320: la tarjeta como piezas; en otro tablero, no
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('escena("e6")["tipo"] = "tarjeta"; mesa("e6")["tablero"] = False', espacio(B, P, E))
+    R = B.correr(P, E)
+    M = next(M for M in R["mesas"] if 5 in M["idx"])
+    ok(M["clase"] == "mesa" and not any("tablero" in x and "false" in x for x in R["fallas"]), "m320: una tarjeta con `\"tablero\": false` es una mesa de piezas")
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('escena("e6")["tipo"] = "explica"; mesa("e6")["tablero"] = False', espacio(B, P, E))
+    R = B.correr(P, E)
+    ok(any("solo vale en una escena tarjeta" in x for x in R["fallas"]), "m320: `\"tablero\": false` en una `explica` falla")
+    # m319: un hueco dentro de un tablero sale marcado para el guion
+    P, E = copy.deepcopy(B.P), copy.deepcopy(B.E)
+    exec('escena("e3").update(tipo="explica", eventos=[dict(t=0.2, tipo="paso")]); mesa("e3")["golpes"] = []', espacio(B, P, E))
+    R = B.correr(P, E)
+    ok(any(x.startswith("MV2 ") and "requiere retoque_guion" in x for x in R["fallas"]), "m319: el hueco dentro de un tablero lleva la marca «requiere retoque_guion»: %s"
+       % "; ".join(x[:100] for x in R["fallas"] if x.startswith("MV2"))[:300])
+
+
 def prueba_fixture():
     """El fixture está completo, es chico y no apunta fuera de sí mismo."""
     faltan = [d for d, _, _ in piezas_del_fixture() if not os.path.exists(os.path.join(FIX, d))] + [c for c in CURADOS + DERIVADOS if not os.path.exists(os.path.join(FIX, c))]
@@ -649,7 +841,13 @@ def prueba_fixture():
 PRUEBAS = [("fixture", "el fixture congelado está completo, pesa ≤ 160 KB y no apunta a ningún trabajo generado", prueba_fixture),
            ("base-vertical", "vertical/plano.json sin mutar: 0 fallas y 0 avisos (MV1–MV14)", prueba_base("V")),
            ("base-maqueta", "vertical/plano_maqueta.json sin mutar: 0 fallas; la mesa con maqueta no añade avisos (MV15–MV19)", prueba_base("Q")),
-           ("base-largo", "largo/plano.json sin mutar: 0 fallas y 0 avisos (YT13–YT19)", prueba_base("L")),
+           ("base-largo", "largo/plano.json sin mutar: 0 fallas y 0 avisos (YT13–YT19, YT25)", prueba_base("L")),
+           ("acto", "el chip de acto: rotulo false/true, acto_dice, sin duplicar lo que la mesa ya dice ni la fecha (m244, m311, m321)", prueba_acto),
+           ("MV22-sangre", "el cuadro 0 a sangre con la foto del gancho y el corte a la mesa (m225; m390: el aterrizaje)", prueba_sangre),
+           ("MV21-acto-con-la-voz", "m386: el chip de acto entra con la primera palabra suya que dice la voz, o queda genérico", prueba_acto_voz),
+           ("MV24-luz-dos-piezas", "m389: dos luces sobre piezas distintas no avisan (el negativo)", prueba_luz_dos),
+           ("MV25-recorte-del-anio", "m388: un recorte ≤ 2 años después del año de la voz no avisa (el negativo)", prueba_recorte_del_anio),
+           ("hoja-tablero", "la hoja escribe barras y pasos del tablero (m323, m334); tablero false en la tarjeta (m320); hueco de tablero al guion (m319)", prueba_hoja_y_tablero),
            ("MV9-pila", "MV9 no es un gate: el código deja 4 piezas al frente (3 + 1 al lado) y 2 compactas, y la guía dice lo mismo", prueba_mv9)]
 PRUEBAS += [(m[0], "%s → %s" % (m[3], m[2]), (lambda m=m: correr_mutacion(*m))) for m in MUTACIONES]
 

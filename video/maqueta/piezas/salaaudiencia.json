@@ -1,0 +1,133 @@
+{
+ "tipo": "salaaudiencia",
+ "clase": "pieza",
+ "cuando": "sala de audiencias genérica de un tribunal internacional: estrado de jueces en toga, atril con orador, dos delegaciones enfrentadas y público",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la sala (un lugar del mundo, o [x, y] en metros en un esquema): huella ≈ 19.6 × 20 m por `tamano` (el estrado al fondo, el público al frente, abierto)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda el público desde el estrado (grados; 0 = este, 90 = norte): los jueces miran hacia allá. De frente al estrado: azimut ≈ rumbo + 90, elevación 10–25°, dist_m 14–26; la sala entera desde arriba: dist_m 30–40, elevación 40–60°; el atril y una mesa: dist_m 6–10"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de la sala, sus muebles y su gente (1 = medidas reales; la gente va ×1.12 para leerse)"
+  },
+  "jueces": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    3,
+    15
+   ],
+   "defecto": 9,
+   "descripcion": "cuántos jueces en toga oscura genérica en el banco corrido (1.05 m cada uno; el banco mide al menos 6 m). Ilustrativo: no cuenta jueces ni dice quiénes son"
+  },
+  "por_delegacion": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    2,
+    6
+   ],
+   "defecto": 4,
+   "descripcion": "cuántos se sientan en cada mesa de delegación (las dos iguales; ilustrativo, sin banderas ni rótulos de país)"
+  },
+  "publico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 10,
+   "descripcion": "cuántos se sientan en las bancas del público (las primeras filas, cerca del pasillo, primero); con público, además, alguien entra por el pasillo y vuelve a salir"
+  },
+  "orador": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "una persona de pie en el atril que gesticula sobre el papel y gira despacio de los jueces a las mesas (no dice quién habla)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tono de las duelas y los tableros, carpetas y vasos de cada sitio, la ropa de la gente y quién del público se sienta dónde"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "sala",
+  "tipo": "salaaudiencia",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 1,
+  "jueces": 15,
+  "por_delegacion": 4,
+  "publico": 14,
+  "orador": true,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "piso de duelas con alfombra en el pozo y en el pasillo",
+  "muro del fondo con lambrín de tableros, pilastras, cornisa y un gran tablero liso detrás del estrado (sin escudo ni texto)",
+  "los lados en corte: muro bajo de lambrín con remate; dos ventanales altos con marco y parteluz y apliques de luz en el muro del fondo",
+  "estrado: tarima con frente de tableros y escalón, banco corrido de frente alto con papeles, carpetas, micrófonos, vasos y lámparas, sillas de respaldo alto",
+  "jueces sentados en toga oscura genérica con cuello claro",
+  "atril de madera con tapa inclinada, papeles, micrófono y lámpara, y su orador de pie",
+  "dos mesas de delegación enfrentadas con faldón, sillas, papeles, carpetas, micrófonos, vasos, jarra y lámpara; un carrito con cajas de archivo detrás de cada una",
+  "barandilla de pasamanos y balaustres entre el pozo y el público, con paso al centro",
+  "bancas del público en dos bloques a los lados del pasillo, con gente sentada",
+  "dos plantas en macetas a los lados del estrado"
+ ],
+ "animado": "el orador alterna las manos sobre el atril y gira despacio de los jueces a una mesa y a la otra; en cada mesa una carpeta pasa de un delegado al siguiente cada 9 s; alguien del público entra por el pasillo hasta la barandilla y vuelve a salir (ciclo de 24 s); de noche, apliques, lámparas del banco, de las mesas y del atril encendidos",
+ "gente": true,
+ "distancia_m": [
+  6,
+  40
+ ],
+ "caja_m": [
+  19.6,
+  20,
+  7.5
+ ],
+ "poses": [
+  "sentado",
+  "clasificar",
+  "caminar",
+  "de_pie"
+ ]
+}

@@ -1,0 +1,2252 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "contorno",
+  "paleta": "maiz",
+  "fps": 30,
+  "duracion_s": 99.6667,
+  "protagonista": "ingenio",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "INGENIO DE AZÚCAR · ESQUEMA",
+        "texto": "Entra verde, sale blanca",
+        "hasta": 4.9667
+      },
+      {
+        "t": 57.3,
+        "kicker": "ESQUEMA · LA MEDIDA",
+        "texto": "Una zafra, en sacos",
+        "hasta": 62.8
+      },
+      {
+        "t": 73.0333,
+        "kicker": "COSTA SUR",
+        "texto": "Zafra: de noviembre a las lluvias",
+        "hasta": 82.3
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "50 kg",
+        "rotulo": "cada saco",
+        "t": 51.0333,
+        "hasta": 53.5333
+      },
+      {
+        "valor": "8 horas",
+        "rotulo": "de la báscula al saco",
+        "fuente": "Ingenio San Diego, 2019 · Revista E&N",
+        "t": 54.4333,
+        "hasta": 57.4333
+      },
+      {
+        "valor": "2.8 millones",
+        "rotulo": "de toneladas de azúcar",
+        "t": 59.1,
+        "hasta": 62.7
+      },
+      {
+        "valor": "56 millones",
+        "rotulo": "de sacos",
+        "t": 63.8667,
+        "hasta": 67.2667
+      },
+      {
+        "valor": "+11 %",
+        "rotulo": "más que la zafra anterior",
+        "fuente": "Asazgua, vía Prensa Libre",
+        "t": 69.5333,
+        "hasta": 73.0333
+      },
+      {
+        "valor": "11",
+        "rotulo": "ingenios de Asazgua",
+        "fuente": "Asazgua, 2019 y 2023",
+        "t": 73.0667,
+        "hasta": 82.3
+      },
+      {
+        "valor": "66 %",
+        "rotulo": "de su electricidad va a la red, en promedio",
+        "t": 84.7667,
+        "hasta": 89.7667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "un",
+        "start": 0.179,
+        "end": 0.243
+      },
+      {
+        "text": "ingenio",
+        "start": 0.306,
+        "end": 0.781
+      },
+      {
+        "text": "de",
+        "start": 0.824,
+        "end": 0.886
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.929,
+        "end": 1.53
+      },
+      {
+        "text": "la",
+        "start": 1.583,
+        "end": 1.657
+      },
+      {
+        "text": "caña",
+        "start": 1.71,
+        "end": 1.942
+      },
+      {
+        "text": "verde",
+        "start": 1.985,
+        "end": 2.237
+      },
+      {
+        "text": "sale",
+        "start": 2.322,
+        "end": 2.565
+      },
+      {
+        "text": "convertida",
+        "start": 2.607,
+        "end": 3.219
+      },
+      {
+        "text": "en",
+        "start": 3.261,
+        "end": 3.325
+      },
+      {
+        "text": "azúcar",
+        "start": 3.388,
+        "end": 3.768
+      },
+      {
+        "text": "blanca.",
+        "start": 3.8,
+        "end": 4.517
+      },
+      {
+        "text": "Hasta",
+        "start": 4.967,
+        "end": 5.178
+      },
+      {
+        "text": "lo",
+        "start": 5.22,
+        "end": 5.283
+      },
+      {
+        "text": "que",
+        "start": 5.315,
+        "end": 5.389
+      },
+      {
+        "text": "sobra",
+        "start": 5.452,
+        "end": 5.769
+      },
+      {
+        "text": "de",
+        "start": 5.811,
+        "end": 5.885
+      },
+      {
+        "text": "esa",
+        "start": 5.938,
+        "end": 6.128
+      },
+      {
+        "text": "caña",
+        "start": 6.18,
+        "end": 6.519
+      },
+      {
+        "text": "sale",
+        "start": 6.581,
+        "end": 6.824
+      },
+      {
+        "text": "del",
+        "start": 6.867,
+        "end": 6.972
+      },
+      {
+        "text": "ingenio,",
+        "start": 7.036,
+        "end": 7.689
+      },
+      {
+        "text": "aunque",
+        "start": 7.732,
+        "end": 8.007
+      },
+      {
+        "text": "no",
+        "start": 8.112,
+        "end": 8.291
+      },
+      {
+        "text": "en",
+        "start": 8.344,
+        "end": 8.418
+      },
+      {
+        "text": "sacos.",
+        "start": 8.481,
+        "end": 9.062
+      },
+      {
+        "text": "Desde",
+        "start": 9.463,
+        "end": 9.685
+      },
+      {
+        "text": "afuera",
+        "start": 9.727,
+        "end": 10.075
+      },
+      {
+        "text": "solo",
+        "start": 10.18,
+        "end": 10.392
+      },
+      {
+        "text": "se",
+        "start": 10.445,
+        "end": 10.519
+      },
+      {
+        "text": "ve",
+        "start": 10.571,
+        "end": 10.666
+      },
+      {
+        "text": "una",
+        "start": 10.74,
+        "end": 10.878
+      },
+      {
+        "text": "chimenea",
+        "start": 10.93,
+        "end": 11.448
+      },
+      {
+        "text": "que",
+        "start": 11.51,
+        "end": 11.595
+      },
+      {
+        "text": "humea",
+        "start": 11.627,
+        "end": 12.08
+      },
+      {
+        "text": "y",
+        "start": 12.334,
+        "end": 12.387
+      },
+      {
+        "text": "una",
+        "start": 12.449,
+        "end": 12.587
+      },
+      {
+        "text": "fila",
+        "start": 12.661,
+        "end": 12.936
+      },
+      {
+        "text": "de",
+        "start": 12.989,
+        "end": 13.051
+      },
+      {
+        "text": "camiones",
+        "start": 13.094,
+        "end": 13.548
+      },
+      {
+        "text": "con",
+        "start": 13.589,
+        "end": 13.717
+      },
+      {
+        "text": "caña.",
+        "start": 13.779,
+        "end": 14.36
+      },
+      {
+        "text": "Ábrelo",
+        "start": 15.016,
+        "end": 15.471
+      },
+      {
+        "text": "como",
+        "start": 15.534,
+        "end": 15.724
+      },
+      {
+        "text": "un",
+        "start": 15.776,
+        "end": 15.84
+      },
+      {
+        "text": "juguete.",
+        "start": 15.882,
+        "end": 16.515
+      },
+      {
+        "text": "El",
+        "start": 16.737,
+        "end": 16.864
+      },
+      {
+        "text": "camión",
+        "start": 16.916,
+        "end": 17.159
+      },
+      {
+        "text": "pasa",
+        "start": 17.212,
+        "end": 17.434
+      },
+      {
+        "text": "por",
+        "start": 17.476,
+        "end": 17.582
+      },
+      {
+        "text": "la",
+        "start": 17.635,
+        "end": 17.697
+      },
+      {
+        "text": "báscula,",
+        "start": 17.74,
+        "end": 18.299
+      },
+      {
+        "text": "la",
+        "start": 18.457,
+        "end": 18.542
+      },
+      {
+        "text": "caña",
+        "start": 18.595,
+        "end": 18.912
+      },
+      {
+        "text": "cae",
+        "start": 18.975,
+        "end": 19.292
+      },
+      {
+        "text": "a",
+        "start": 19.313,
+        "end": 19.334
+      },
+      {
+        "text": "una",
+        "start": 19.397,
+        "end": 19.565
+      },
+      {
+        "text": "banda",
+        "start": 19.608,
+        "end": 19.988
+      },
+      {
+        "text": "y",
+        "start": 20.242,
+        "end": 20.284
+      },
+      {
+        "text": "unas",
+        "start": 20.336,
+        "end": 20.485
+      },
+      {
+        "text": "cuchillas",
+        "start": 20.526,
+        "end": 21.033
+      },
+      {
+        "text": "la",
+        "start": 21.086,
+        "end": 21.16
+      },
+      {
+        "text": "pican.",
+        "start": 21.202,
+        "end": 21.719
+      },
+      {
+        "text": "Unos",
+        "start": 22.199,
+        "end": 22.463
+      },
+      {
+        "text": "molinos",
+        "start": 22.516,
+        "end": 22.896
+      },
+      {
+        "text": "de",
+        "start": 22.928,
+        "end": 22.98
+      },
+      {
+        "text": "rodillos",
+        "start": 23.023,
+        "end": 23.466
+      },
+      {
+        "text": "la",
+        "start": 23.519,
+        "end": 23.561
+      },
+      {
+        "text": "exprimen,",
+        "start": 23.592,
+        "end": 24.194
+      },
+      {
+        "text": "y",
+        "start": 24.331,
+        "end": 24.437
+      },
+      {
+        "text": "sobre",
+        "start": 24.553,
+        "end": 24.764
+      },
+      {
+        "text": "los",
+        "start": 24.796,
+        "end": 24.891
+      },
+      {
+        "text": "que",
+        "start": 24.933,
+        "end": 24.997
+      },
+      {
+        "text": "siguen",
+        "start": 25.039,
+        "end": 25.334
+      },
+      {
+        "text": "le",
+        "start": 25.387,
+        "end": 25.471
+      },
+      {
+        "text": "echan",
+        "start": 25.514,
+        "end": 25.735
+      },
+      {
+        "text": "agua",
+        "start": 25.788,
+        "end": 25.989
+      },
+      {
+        "text": "para",
+        "start": 26.03,
+        "end": 26.158
+      },
+      {
+        "text": "sacarle",
+        "start": 26.189,
+        "end": 26.643
+      },
+      {
+        "text": "más",
+        "start": 26.706,
+        "end": 26.875
+      },
+      {
+        "text": "azúcar.",
+        "start": 26.939,
+        "end": 27.488
+      },
+      {
+        "text": "Lo",
+        "start": 27.84,
+        "end": 27.956
+      },
+      {
+        "text": "que",
+        "start": 27.999,
+        "end": 28.083
+      },
+      {
+        "text": "sobra,",
+        "start": 28.146,
+        "end": 28.537
+      },
+      {
+        "text": "el",
+        "start": 28.558,
+        "end": 28.631
+      },
+      {
+        "text": "bagazo,",
+        "start": 28.684,
+        "end": 29.201
+      },
+      {
+        "text": "se",
+        "start": 29.233,
+        "end": 29.339
+      },
+      {
+        "text": "quema",
+        "start": 29.391,
+        "end": 29.613
+      },
+      {
+        "text": "en",
+        "start": 29.634,
+        "end": 29.677
+      },
+      {
+        "text": "las",
+        "start": 29.719,
+        "end": 29.814
+      },
+      {
+        "text": "calderas.",
+        "start": 29.856,
+        "end": 30.499
+      },
+      {
+        "text": "Su",
+        "start": 30.901,
+        "end": 31.028
+      },
+      {
+        "text": "vapor",
+        "start": 31.08,
+        "end": 31.408
+      },
+      {
+        "text": "mueve",
+        "start": 31.481,
+        "end": 31.724
+      },
+      {
+        "text": "turbinas",
+        "start": 31.767,
+        "end": 32.199
+      },
+      {
+        "text": "que",
+        "start": 32.262,
+        "end": 32.337
+      },
+      {
+        "text": "hacen",
+        "start": 32.379,
+        "end": 32.632
+      },
+      {
+        "text": "la",
+        "start": 32.685,
+        "end": 32.748
+      },
+      {
+        "text": "luz",
+        "start": 32.79,
+        "end": 32.98
+      },
+      {
+        "text": "del",
+        "start": 33.012,
+        "end": 33.118
+      },
+      {
+        "text": "propio",
+        "start": 33.191,
+        "end": 33.529
+      },
+      {
+        "text": "ingenio.",
+        "start": 33.571,
+        "end": 34.173
+      },
+      {
+        "text": "El",
+        "start": 34.541,
+        "end": 34.679
+      },
+      {
+        "text": "jugo",
+        "start": 34.731,
+        "end": 34.963
+      },
+      {
+        "text": "recibe",
+        "start": 35.048,
+        "end": 35.491
+      },
+      {
+        "text": "cal",
+        "start": 35.597,
+        "end": 35.934
+      },
+      {
+        "text": "y",
+        "start": 36.019,
+        "end": 36.082
+      },
+      {
+        "text": "calor,",
+        "start": 36.167,
+        "end": 36.758
+      },
+      {
+        "text": "y",
+        "start": 36.895,
+        "end": 36.948
+      },
+      {
+        "text": "el",
+        "start": 37.021,
+        "end": 37.074
+      },
+      {
+        "text": "lodo",
+        "start": 37.138,
+        "end": 37.444
+      },
+      {
+        "text": "se",
+        "start": 37.518,
+        "end": 37.612
+      },
+      {
+        "text": "va",
+        "start": 37.676,
+        "end": 37.771
+      },
+      {
+        "text": "al",
+        "start": 37.802,
+        "end": 37.877
+      },
+      {
+        "text": "fondo.",
+        "start": 37.939,
+        "end": 38.447
+      },
+      {
+        "text": "Luego",
+        "start": 38.848,
+        "end": 39.217
+      },
+      {
+        "text": "se",
+        "start": 39.29,
+        "end": 39.386
+      },
+      {
+        "text": "evapora",
+        "start": 39.407,
+        "end": 39.777
+      },
+      {
+        "text": "el",
+        "start": 39.808,
+        "end": 39.871
+      },
+      {
+        "text": "agua",
+        "start": 39.935,
+        "end": 40.167
+      },
+      {
+        "text": "hasta",
+        "start": 40.188,
+        "end": 40.378
+      },
+      {
+        "text": "dejar",
+        "start": 40.42,
+        "end": 40.716
+      },
+      {
+        "text": "una",
+        "start": 40.769,
+        "end": 40.885
+      },
+      {
+        "text": "miel",
+        "start": 40.938,
+        "end": 41.128
+      },
+      {
+        "text": "espesa,",
+        "start": 41.18,
+        "end": 41.803
+      },
+      {
+        "text": "y",
+        "start": 41.993,
+        "end": 42.035
+      },
+      {
+        "text": "en",
+        "start": 42.088,
+        "end": 42.13
+      },
+      {
+        "text": "los",
+        "start": 42.161,
+        "end": 42.267
+      },
+      {
+        "text": "tachos",
+        "start": 42.32,
+        "end": 42.742
+      },
+      {
+        "text": "esa",
+        "start": 42.932,
+        "end": 43.207
+      },
+      {
+        "text": "miel",
+        "start": 43.269,
+        "end": 43.491
+      },
+      {
+        "text": "forma",
+        "start": 43.565,
+        "end": 43.839
+      },
+      {
+        "text": "cristales.",
+        "start": 43.871,
+        "end": 44.61
+      },
+      {
+        "text": "Las",
+        "start": 45.034,
+        "end": 45.182
+      },
+      {
+        "text": "centrífugas",
+        "start": 45.203,
+        "end": 45.858
+      },
+      {
+        "text": "separan",
+        "start": 45.879,
+        "end": 46.238
+      },
+      {
+        "text": "los",
+        "start": 46.28,
+        "end": 46.385
+      },
+      {
+        "text": "cristales",
+        "start": 46.428,
+        "end": 46.944
+      },
+      {
+        "text": "de",
+        "start": 46.976,
+        "end": 47.029
+      },
+      {
+        "text": "la",
+        "start": 47.071,
+        "end": 47.145
+      },
+      {
+        "text": "miel.",
+        "start": 47.198,
+        "end": 47.641
+      },
+      {
+        "text": "El",
+        "start": 48.042,
+        "end": 48.18
+      },
+      {
+        "text": "azúcar",
+        "start": 48.221,
+        "end": 48.56
+      },
+      {
+        "text": "se",
+        "start": 48.622,
+        "end": 48.707
+      },
+      {
+        "text": "seca",
+        "start": 48.76,
+        "end": 49.013
+      },
+      {
+        "text": "con",
+        "start": 49.066,
+        "end": 49.192
+      },
+      {
+        "text": "aire",
+        "start": 49.234,
+        "end": 49.414
+      },
+      {
+        "text": "caliente",
+        "start": 49.456,
+        "end": 50.101
+      },
+      {
+        "text": "y",
+        "start": 50.142,
+        "end": 50.184
+      },
+      {
+        "text": "cae",
+        "start": 50.29,
+        "end": 50.607
+      },
+      {
+        "text": "en",
+        "start": 50.628,
+        "end": 50.701
+      },
+      {
+        "text": "sacos",
+        "start": 50.786,
+        "end": 51.156
+      },
+      {
+        "text": "de",
+        "start": 51.198,
+        "end": 51.251
+      },
+      {
+        "text": "50",
+        "start": 51.282,
+        "end": 51.757
+      },
+      {
+        "text": "kilos.",
+        "start": 51.81,
+        "end": 52.274
+      },
+      {
+        "text": "En",
+        "start": 52.528,
+        "end": 52.654
+      },
+      {
+        "text": "un",
+        "start": 52.707,
+        "end": 52.76
+      },
+      {
+        "text": "ingenio",
+        "start": 52.812,
+        "end": 53.267
+      },
+      {
+        "text": "guatemalteco,",
+        "start": 53.309,
+        "end": 54.153
+      },
+      {
+        "text": "eran",
+        "start": 54.291,
+        "end": 54.575
+      },
+      {
+        "text": "8",
+        "start": 54.681,
+        "end": 55.051
+      },
+      {
+        "text": "horas",
+        "start": 55.081,
+        "end": 55.356
+      },
+      {
+        "text": "de",
+        "start": 55.399,
+        "end": 55.441
+      },
+      {
+        "text": "la",
+        "start": 55.483,
+        "end": 55.546
+      },
+      {
+        "text": "báscula",
+        "start": 55.589,
+        "end": 56.0
+      },
+      {
+        "text": "al",
+        "start": 56.031,
+        "end": 56.116
+      },
+      {
+        "text": "saco.",
+        "start": 56.18,
+        "end": 56.855
+      },
+      {
+        "text": "En",
+        "start": 57.3,
+        "end": 57.437
+      },
+      {
+        "text": "la",
+        "start": 57.479,
+        "end": 57.522
+      },
+      {
+        "text": "última",
+        "start": 57.575,
+        "end": 57.891
+      },
+      {
+        "text": "zafra",
+        "start": 57.955,
+        "end": 58.292
+      },
+      {
+        "text": "salieron",
+        "start": 58.345,
+        "end": 58.746
+      },
+      {
+        "text": "más",
+        "start": 58.852,
+        "end": 59.115
+      },
+      {
+        "text": "de",
+        "start": 59.157,
+        "end": 59.232
+      },
+      {
+        "text": "2.8 millones de",
+        "start": 59.347,
+        "end": 61.175
+      },
+      {
+        "text": "toneladas",
+        "start": 61.249,
+        "end": 61.808
+      },
+      {
+        "text": "de",
+        "start": 61.861,
+        "end": 61.914
+      },
+      {
+        "text": "azúcar.",
+        "start": 61.966,
+        "end": 62.579
+      },
+      {
+        "text": "Equivalen",
+        "start": 63.032,
+        "end": 63.592
+      },
+      {
+        "text": "a",
+        "start": 63.697,
+        "end": 63.75
+      },
+      {
+        "text": "más",
+        "start": 63.814,
+        "end": 63.982
+      },
+      {
+        "text": "de",
+        "start": 64.025,
+        "end": 64.087
+      },
+      {
+        "text": "56",
+        "start": 64.119,
+        "end": 65.09
+      },
+      {
+        "text": "millones",
+        "start": 65.143,
+        "end": 65.575
+      },
+      {
+        "text": "de",
+        "start": 65.618,
+        "end": 65.682
+      },
+      {
+        "text": "sacos,",
+        "start": 65.735,
+        "end": 66.262
+      },
+      {
+        "text": "aunque",
+        "start": 66.399,
+        "end": 66.747
+      },
+      {
+        "text": "parte",
+        "start": 66.811,
+        "end": 67.095
+      },
+      {
+        "text": "sale",
+        "start": 67.138,
+        "end": 67.36
+      },
+      {
+        "text": "a",
+        "start": 67.402,
+        "end": 67.423
+      },
+      {
+        "text": "granel.",
+        "start": 67.465,
+        "end": 67.993
+      },
+      {
+        "text": "Según",
+        "start": 68.394,
+        "end": 68.805
+      },
+      {
+        "text": "Asazgua,",
+        "start": 68.825,
+        "end": 69.479
+      },
+      {
+        "text": "es",
+        "start": 69.532,
+        "end": 69.69
+      },
+      {
+        "text": "11 %",
+        "start": 69.775,
+        "end": 70.788
+      },
+      {
+        "text": "más",
+        "start": 70.873,
+        "end": 71.084
+      },
+      {
+        "text": "que",
+        "start": 71.125,
+        "end": 71.2
+      },
+      {
+        "text": "la",
+        "start": 71.242,
+        "end": 71.315
+      },
+      {
+        "text": "zafra",
+        "start": 71.379,
+        "end": 71.727
+      },
+      {
+        "text": "anterior.",
+        "start": 71.748,
+        "end": 72.572
+      },
+      {
+        "text": "Los",
+        "start": 73.033,
+        "end": 73.234
+      },
+      {
+        "text": "11",
+        "start": 73.308,
+        "end": 73.519
+      },
+      {
+        "text": "ingenios",
+        "start": 73.561,
+        "end": 74.121
+      },
+      {
+        "text": "de",
+        "start": 74.183,
+        "end": 74.247
+      },
+      {
+        "text": "Asazgua",
+        "start": 74.3,
+        "end": 74.796
+      },
+      {
+        "text": "están",
+        "start": 74.87,
+        "end": 75.123
+      },
+      {
+        "text": "en",
+        "start": 75.186,
+        "end": 75.25
+      },
+      {
+        "text": "Escuintla,",
+        "start": 75.355,
+        "end": 76.168
+      },
+      {
+        "text": "Suchitepéquez,",
+        "start": 76.273,
+        "end": 77.287
+      },
+      {
+        "text": "Retalhuleu",
+        "start": 77.477,
+        "end": 78.152
+      },
+      {
+        "text": "y",
+        "start": 78.269,
+        "end": 78.342
+      },
+      {
+        "text": "Santa",
+        "start": 78.448,
+        "end": 78.743
+      },
+      {
+        "text": "Rosa,",
+        "start": 78.807,
+        "end": 79.302
+      },
+      {
+        "text": "y",
+        "start": 79.492,
+        "end": 79.567
+      },
+      {
+        "text": "muelen",
+        "start": 79.63,
+        "end": 79.904
+      },
+      {
+        "text": "de",
+        "start": 79.947,
+        "end": 80.0
+      },
+      {
+        "text": "noviembre",
+        "start": 80.041,
+        "end": 80.506
+      },
+      {
+        "text": "hasta",
+        "start": 80.538,
+        "end": 80.738
+      },
+      {
+        "text": "que",
+        "start": 80.791,
+        "end": 80.875
+      },
+      {
+        "text": "llegan",
+        "start": 80.896,
+        "end": 81.223
+      },
+      {
+        "text": "las",
+        "start": 81.276,
+        "end": 81.392
+      },
+      {
+        "text": "lluvias.",
+        "start": 81.424,
+        "end": 82.036
+      },
+      {
+        "text": "De",
+        "start": 82.575,
+        "end": 82.67
+      },
+      {
+        "text": "la",
+        "start": 82.723,
+        "end": 82.775
+      },
+      {
+        "text": "luz",
+        "start": 82.817,
+        "end": 82.965
+      },
+      {
+        "text": "que",
+        "start": 83.018,
+        "end": 83.092
+      },
+      {
+        "text": "hacen",
+        "start": 83.134,
+        "end": 83.376
+      },
+      {
+        "text": "con",
+        "start": 83.44,
+        "end": 83.545
+      },
+      {
+        "text": "bagazo,",
+        "start": 83.588,
+        "end": 84.115
+      },
+      {
+        "text": "en",
+        "start": 84.147,
+        "end": 84.211
+      },
+      {
+        "text": "promedio,",
+        "start": 84.264,
+        "end": 84.802
+      },
+      {
+        "text": "el",
+        "start": 84.834,
+        "end": 84.949
+      },
+      {
+        "text": "66 %",
+        "start": 85.013,
+        "end": 86.247
+      },
+      {
+        "text": "va",
+        "start": 86.322,
+        "end": 86.427
+      },
+      {
+        "text": "a",
+        "start": 86.49,
+        "end": 86.512
+      },
+      {
+        "text": "la",
+        "start": 86.554,
+        "end": 86.638
+      },
+      {
+        "text": "red",
+        "start": 86.755,
+        "end": 86.934
+      },
+      {
+        "text": "del",
+        "start": 86.965,
+        "end": 87.071
+      },
+      {
+        "text": "país,",
+        "start": 87.135,
+        "end": 87.694
+      },
+      {
+        "text": "en",
+        "start": 87.831,
+        "end": 87.958
+      },
+      {
+        "text": "la",
+        "start": 88.021,
+        "end": 88.095
+      },
+      {
+        "text": "época",
+        "start": 88.158,
+        "end": 88.465
+      },
+      {
+        "text": "seca,",
+        "start": 88.517,
+        "end": 89.003
+      },
+      {
+        "text": "cuando",
+        "start": 89.119,
+        "end": 89.341
+      },
+      {
+        "text": "las",
+        "start": 89.383,
+        "end": 89.467
+      },
+      {
+        "text": "hidroeléctricas",
+        "start": 89.499,
+        "end": 90.185
+      },
+      {
+        "text": "tienen",
+        "start": 90.227,
+        "end": 90.48
+      },
+      {
+        "text": "menos",
+        "start": 90.555,
+        "end": 90.839
+      },
+      {
+        "text": "agua.",
+        "start": 90.924,
+        "end": 91.557
+      },
+      {
+        "text": "La",
+        "start": 92.033,
+        "end": 92.181
+      },
+      {
+        "text": "caña",
+        "start": 92.223,
+        "end": 92.508
+      },
+      {
+        "text": "que",
+        "start": 92.54,
+        "end": 92.614
+      },
+      {
+        "text": "endulza",
+        "start": 92.656,
+        "end": 93.036
+      },
+      {
+        "text": "tu",
+        "start": 93.078,
+        "end": 93.152
+      },
+      {
+        "text": "café",
+        "start": 93.194,
+        "end": 93.511
+      },
+      {
+        "text": "también",
+        "start": 93.585,
+        "end": 93.881
+      },
+      {
+        "text": "ayuda",
+        "start": 93.933,
+        "end": 94.25
+      },
+      {
+        "text": "a",
+        "start": 94.281,
+        "end": 94.302
+      },
+      {
+        "text": "prender",
+        "start": 94.345,
+        "end": 94.756
+      },
+      {
+        "text": "tus",
+        "start": 94.831,
+        "end": 94.968
+      },
+      {
+        "text": "luces",
+        "start": 95.031,
+        "end": 95.39
+      },
+      {
+        "text": "cuando",
+        "start": 95.431,
+        "end": 95.632
+      },
+      {
+        "text": "los",
+        "start": 95.674,
+        "end": 95.791
+      },
+      {
+        "text": "ríos",
+        "start": 95.875,
+        "end": 96.139
+      },
+      {
+        "text": "bajan.",
+        "start": 96.191,
+        "end": 96.846
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        14.7,
+        57.3
+      ]
+    },
+    "seguir": {
+      "t": 49.8333,
+      "dur": 3.0
+    },
+    "pie": "Esquema genérico, no un ingenio real · Datos: Asazgua, Prensa Libre, Revista E&N, ONU · Mapa: Mapzen, geoBoundaries, © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema",
+    "cierre": {
+      "t": 93.2333,
+      "frase": "Tu azúcar también ayuda a prender tus luces cuando los ríos bajan.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "ingenio": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "semilla": 2526,
+      "tamano_m": 900,
+      "estilo": "contorno",
+      "protagonista": "ingenio",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 420,
+          "semilla": 3
+        },
+        {
+          "id": "ingenio",
+          "tipo": "ingeniocorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "abierto": 0,
+          "personas": 8,
+          "humo": 0.8,
+          "patio_cana": 0.7,
+          "semilla": 1
+        },
+        {
+          "id": "camiones",
+          "tipo": "flujo",
+          "carriles": [
+            "ingenio.entrada"
+          ],
+          "tipos": {
+            "camioncana": 1
+          },
+          "densidad": 6,
+          "vel_kmh": 20
+        },
+        {
+          "id": "cana",
+          "tipo": "actor",
+          "objeto": "camioncana",
+          "pose": "rodar",
+          "camino": "ingenio.entrada",
+          "claves": [
+            {
+              "t": 0,
+              "s": "10%",
+              "vel_kmh": 25
+            }
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Un ingenio de la costa sur en zafra: los camiones traen la caña, se pesa y se descarga, se pica, los molinos la exprimen, el jugo se clarifica con cal y calor, se evapora, cristaliza en tachos, las centrífugas separan el azúcar de la miel, se seca y se ensaca en sacos de 50 kg; el bagazo se quema en las calderas y su vapor mueve turbinas.",
+        "quien": "operarios del ingenio (muñecos sin rostro) en la báscula, junto a los molinos y en el ensacado; conductores de los camiones",
+        "con_que": "camiones de caña, báscula, conductor de tablillas, cuchillas y desfibradora, tándem de molinos, calderas y turbina, clarificador, evaporadores en serie, tachos, centrífugas, secadora y la línea de ensacado",
+        "se_mueve": "la carcasa que se abre como juguete, los camiones en fila, la caña en la banda, las cuchillas y las masas que giran, el agua sobre los molinos, el bagazo a las calderas, el humo de la chimenea, la turbina, el jugo que cambia de color de tanque en tanque, las centrífugas que giran, los sacos que se llenan",
+        "sostiene": [
+          {
+            "que": "la caña llega en camiones y se descarga sobre un conductor hacia los molinos",
+            "hecho": "proceso-h01"
+          },
+          {
+            "que": "el camión entra primero a la báscula",
+            "hecho": "proceso-h02"
+          },
+          {
+            "que": "cuchillas y desfibradora dejan la caña en fibra (proceso genérico)",
+            "hecho": "proceso-h04"
+          },
+          {
+            "que": "molinos en tándem; el primero sin agua y los siguientes con agua (sin numerarlos)",
+            "hecho": "proceso-h06"
+          },
+          {
+            "que": "el bagazo va a las calderas (genérico)",
+            "hecho": "proceso-h08"
+          },
+          {
+            "que": "vapor de calderas a turbinas y de vuelta a la fábrica",
+            "hecho": "proceso-h20"
+          },
+          {
+            "que": "cal y calor en el jugo (genérico) y el lodo al fondo hacia los filtros",
+            "hecho": "proceso-h09"
+          },
+          {
+            "que": "evaporación en serie: el vapor de uno calienta al siguiente",
+            "hecho": "proceso-h12"
+          },
+          {
+            "que": "tachos al vacío donde la miel forma cristales",
+            "hecho": "proceso-h14"
+          },
+          {
+            "que": "centrífugas con canasta que gira y separa cristal y miel",
+            "hecho": "proceso-h16"
+          },
+          {
+            "que": "secadoras de aire caliente",
+            "hecho": "proceso-h17"
+          },
+          {
+            "que": "sacos de 50 kilos",
+            "hecho": "proceso-h19"
+          },
+          {
+            "que": "forma, color y disposición de las máquinas, el número de operarios y de camiones, la carcasa que se abre",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un mecanismo: el ingenio es genérico (esquema), con sus etapas sostenidas por hechos de ingenios guatemaltecos (Magdalena, San Diego) y descripciones genéricas del proceso; no es un ingenio real."
+      }
+    },
+    "sacos": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "semilla": 56,
+      "tamano_m": 600,
+      "estilo": "voxel",
+      "protagonista": "sacos",
+      "lugares": {
+        "estiba": {
+          "x": 0,
+          "y": -2,
+          "nombre": "Estiba"
+        }
+      },
+      "piezas": [
+        {
+          "id": "sacos",
+          "tipo": "sacosazucar",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "largo_m": 14,
+          "ancho_m": 7,
+          "alto_m": 4.5,
+          "inicio": 0,
+          "acento": true,
+          "camion": true,
+          "personas": 2,
+          "semilla": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "El azúcar de una zafra en sacos de 50 kilos apilados en tarimas, para medir cuánto es.",
+        "quien": "dos estibadores (muñecos sin rostro) que bajan sacos del camión a la estiba",
+        "con_que": "sacos de 50 kg en tarimas, un camión",
+        "se_mueve": "el montón que sube capa por capa, los estibadores que descargan",
+        "sostiene": [
+          {
+            "que": "sacos de 50 kilos",
+            "hecho": "proceso-h19"
+          },
+          {
+            "que": "la producción de la zafra 2025-2026",
+            "hecho": "proceso-h27"
+          },
+          {
+            "que": "el montón no está en ningún lugar real: es una medida; color del saco y forma de las tarimas",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "costa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "noche",
+      "protagonista": "costa-sur",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "rios",
+          "tipo": "rios"
+        },
+        {
+          "id": "costa-sur",
+          "tipo": "mapadato",
+          "nivel": "departamento",
+          "sentido": "mas_es_peor",
+          "inicio": "oculto",
+          "valores": {
+            "gt01": 0,
+            "gt02": 0,
+            "gt03": 0,
+            "gt04": 0,
+            "gt05": 1,
+            "gt06": 1,
+            "gt07": 0,
+            "gt08": 0,
+            "gt09": 0,
+            "gt10": 1,
+            "gt11": 1,
+            "gt12": 0,
+            "gt13": 0,
+            "gt14": 0,
+            "gt15": 0,
+            "gt16": 0,
+            "gt17": 0,
+            "gt18": 0,
+            "gt19": 0,
+            "gt20": 0,
+            "gt21": 0,
+            "gt22": 0
+          }
+        }
+      ]
+    }
+  },
+  "tramos": [
+    {
+      "id": "ingenio-1",
+      "mundo": "ingenio",
+      "desde": 0.0,
+      "hasta": 57.3,
+      "camara": [
+        {
+          "mira": "ingenio.picado",
+          "azimut": 100,
+          "elevacion": 35,
+          "dist_m": 70,
+          "t": 0.0
+        },
+        {
+          "mira": "ingenio.centrifugas",
+          "azimut": 80,
+          "elevacion": 38,
+          "dist_m": 70,
+          "t": 4.5333
+        },
+        {
+          "mira": "ingenio.chimenea",
+          "azimut": 100,
+          "elevacion": 34,
+          "dist_m": 85,
+          "t": 9.4667
+        },
+        {
+          "mira": "ingenio.descarga",
+          "azimut": 108,
+          "elevacion": 32,
+          "dist_m": 82,
+          "t": 12.4333
+        },
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 105,
+          "elevacion": 34,
+          "dist_m": 85,
+          "t": 15.0
+        },
+        {
+          "mira": "ingenio.bascula",
+          "azimut": 110,
+          "elevacion": 32,
+          "dist_m": 52,
+          "t": 16.7333
+        },
+        {
+          "mira": "ingenio.descarga",
+          "azimut": 105,
+          "elevacion": 34,
+          "dist_m": 40,
+          "t": 18.4667
+        },
+        {
+          "mira": "ingenio.picado",
+          "azimut": 100,
+          "elevacion": 34,
+          "dist_m": 32,
+          "t": 20.3333
+        },
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 28,
+          "t": 22.2
+        },
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 100,
+          "elevacion": 36,
+          "dist_m": 22,
+          "t": 25.4
+        },
+        {
+          "mira": "ingenio.calderas",
+          "azimut": 85,
+          "elevacion": 30,
+          "dist_m": 34,
+          "t": 28.5667
+        },
+        {
+          "mira": "ingenio.turbina",
+          "azimut": 90,
+          "elevacion": 28,
+          "dist_m": 28,
+          "t": 30.9
+        },
+        {
+          "mira": "ingenio.clarificador",
+          "azimut": 80,
+          "elevacion": 36,
+          "dist_m": 28,
+          "t": 34.5333
+        },
+        {
+          "mira": "ingenio.evaporadores",
+          "azimut": 88,
+          "elevacion": 34,
+          "dist_m": 28,
+          "t": 39.3
+        },
+        {
+          "mira": "ingenio.tachos",
+          "azimut": 95,
+          "elevacion": 36,
+          "dist_m": 24,
+          "t": 42.1
+        },
+        {
+          "mira": "ingenio.centrifugas",
+          "azimut": 95,
+          "elevacion": 34,
+          "dist_m": 24,
+          "t": 45.0333
+        },
+        {
+          "mira": "ingenio.secadora",
+          "azimut": 100,
+          "elevacion": 32,
+          "dist_m": 24,
+          "t": 48.0333
+        },
+        {
+          "mira": "ingenio.ensacado",
+          "azimut": 105,
+          "elevacion": 30,
+          "dist_m": 22,
+          "t": 50.3
+        },
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 100,
+          "elevacion": 40,
+          "dist_m": 80,
+          "t": 54.3
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 1.2,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "abrir",
+          "sfx": "lampara"
+        },
+        {
+          "t": 0.0,
+          "dur": 5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "todo"
+        },
+        {
+          "t": 4.9667,
+          "dur": 1.6,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "cerrar",
+          "sfx": "whoosh"
+        },
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "camiones",
+          "t": 12.4333
+        },
+        {
+          "dur": 1.4,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "abrir",
+          "sfx": "lampara",
+          "t": 15.0
+        },
+        {
+          "dur": 3.0,
+          "tipo": "mover",
+          "actor": "cana",
+          "a": "ingenio.bascula",
+          "t": 16.7333
+        },
+        {
+          "dur": 1.6,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "descarga",
+          "t": 18.4667
+        },
+        {
+          "dur": 1.6,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "picado",
+          "t": 20.3333
+        },
+        {
+          "t": 21.9667,
+          "dur": 6.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "molinos"
+        },
+        {
+          "dur": 3.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "bagazo",
+          "t": 28.5667
+        },
+        {
+          "dur": 3.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "vapor",
+          "t": 30.9
+        },
+        {
+          "dur": 3.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "clarificar",
+          "t": 34.5333
+        },
+        {
+          "dur": 3.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "evaporar",
+          "t": 39.3
+        },
+        {
+          "dur": 3.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "tachos",
+          "t": 42.1
+        },
+        {
+          "dur": 3.0,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "centrifugar",
+          "t": 45.0333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "secar",
+          "t": 48.0333
+        },
+        {
+          "dur": 2.5,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "ensacar",
+          "t": 50.3
+        },
+        {
+          "dur": 2.2,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "todo",
+          "previas": false,
+          "t": 54.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ingenio.picado",
+          "texto": "Picado",
+          "t": 20.1,
+          "hasta": 21.7
+        },
+        {
+          "lugar": "ingenio.molinos",
+          "texto": "Molinos",
+          "sub": "exprimen la caña",
+          "t": 21.9667,
+          "hasta": 24.9667
+        },
+        {
+          "lugar": "ingenio.calderas",
+          "texto": "Bagazo a las calderas",
+          "t": 28.3,
+          "hasta": 30.7
+        },
+        {
+          "lugar": "ingenio.turbina",
+          "texto": "Turbina",
+          "sub": "la luz del ingenio",
+          "t": 30.6667,
+          "hasta": 33.2667
+        },
+        {
+          "lugar": "ingenio.clarificador",
+          "texto": "Clarificación",
+          "sub": "cal y calor",
+          "t": 34.3667,
+          "hasta": 36.7667
+        },
+        {
+          "lugar": "ingenio.evaporadores",
+          "texto": "Evaporación",
+          "t": 39.0333,
+          "hasta": 41.4333
+        },
+        {
+          "lugar": "ingenio.tachos",
+          "texto": "Tachos",
+          "sub": "se forman cristales",
+          "t": 41.8333,
+          "hasta": 44.2333
+        },
+        {
+          "lugar": "ingenio.centrifugas",
+          "texto": "Centrífugas",
+          "t": 44.8333,
+          "hasta": 47.3333
+        },
+        {
+          "lugar": "ingenio.secadora",
+          "texto": "Secado",
+          "t": 47.8,
+          "hasta": 50.0
+        }
+      ]
+    },
+    {
+      "id": "sacos-2",
+      "mundo": "sacos",
+      "desde": 57.3,
+      "hasta": 73.0333,
+      "camara": [
+        {
+          "mira": "estiba",
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 36,
+          "t": 57.3
+        },
+        {
+          "mira": "estiba",
+          "azimut": 35,
+          "elevacion": 22,
+          "dist_m": 44,
+          "t": 62.5667
+        },
+        {
+          "mira": "estiba",
+          "azimut": 60,
+          "elevacion": 30,
+          "dist_m": 58,
+          "t": 68.4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 57.3,
+          "dur": 4.0,
+          "tipo": "crecer",
+          "pieza": "sacos",
+          "de": 0,
+          "a": 0.5,
+          "caida": false,
+          "sfx": "disco"
+        },
+        {
+          "t": 62.8,
+          "dur": 4.0,
+          "tipo": "crecer",
+          "pieza": "sacos",
+          "de": 0.5,
+          "a": 0.85,
+          "caida": false
+        },
+        {
+          "dur": 3.0,
+          "tipo": "crecer",
+          "pieza": "sacos",
+          "de": 0.85,
+          "a": 0.95,
+          "caida": false,
+          "t": 68.4
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "costa-3",
+      "mundo": "costa",
+      "desde": 73.0333,
+      "hasta": 92.0333,
+      "camara": [
+        {
+          "mira": [
+            -90.95,
+            14.35
+          ],
+          "dist_km": 420,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 73.0333
+        },
+        {
+          "mira": [
+            -91.0,
+            14.4
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 75.2
+        },
+        {
+          "mira": [
+            -91.0,
+            14.4
+          ],
+          "dist_km": 360,
+          "azimut": 0,
+          "elevacion": 52,
+          "t": 82.3
+        },
+        {
+          "mira": [
+            -90.6,
+            15.0
+          ],
+          "dist_km": 520,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 87.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "mapear",
+          "pieza": "costa-sur",
+          "accion": "encender",
+          "unidades": [
+            "gt05",
+            "gt10",
+            "gt11",
+            "gt06"
+          ],
+          "orden": "como-viene",
+          "sfx": "alfiler",
+          "t": 75.2
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "rios",
+          "t": 89.3667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "costa-sur.gt05",
+          "texto": "Escuintla",
+          "t": 75.1,
+          "hasta": 77.3
+        },
+        {
+          "lugar": "costa-sur.gt10",
+          "texto": "Suchitepéquez",
+          "t": 76.0333,
+          "hasta": 77.3333
+        },
+        {
+          "lugar": "costa-sur.gt11",
+          "texto": "Retalhuleu",
+          "alto": 300,
+          "t": 77.2333,
+          "hasta": 79.4333
+        },
+        {
+          "lugar": "costa-sur.gt06",
+          "texto": "Santa Rosa",
+          "t": 78.2,
+          "hasta": 80.4
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "costa-sur.gt05",
+            "costa-sur.gt10",
+            "costa-sur.gt11",
+            "costa-sur.gt06"
+          ],
+          "radio_m": 20000,
+          "t": 86.0667,
+          "hasta": 92.0333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    },
+    {
+      "id": "ingenio-4",
+      "mundo": "ingenio",
+      "desde": 92.0333,
+      "hasta": 99.6667,
+      "camara": [
+        {
+          "mira": "ingenio.molinos",
+          "azimut": 95,
+          "elevacion": 32,
+          "dist_m": 72,
+          "t": 92.0333
+        },
+        {
+          "mira": "ingenio.turbina",
+          "azimut": 88,
+          "elevacion": 30,
+          "dist_m": 40,
+          "t": 93.9333
+        },
+        {
+          "mira": "ingenio.picado",
+          "azimut": 100,
+          "elevacion": 35,
+          "dist_m": 72,
+          "t": 96.8333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 92.0333,
+          "dur": 1.2,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "abrir",
+          "sfx": "lampara"
+        },
+        {
+          "t": 92.0333,
+          "dur": 3.4,
+          "tipo": "procesaringenio",
+          "pieza": "ingenio",
+          "tramo": "vapor"
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "ingenio.calderas",
+          "t": 92.6667
+        },
+        {
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "ingenio.turbina",
+          "t": 93.9333
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.8
+    }
+  ]
+}

@@ -119,7 +119,7 @@ pasan los mismos gates y dejan las mismas salidas (ver «Motor Blender»).
   revisa, `azimut` (grados; 0 = el ojo al sur del punto, mirando al norte;
   positivo gira el ojo hacia el este: el ojo queda en `mira + d·(sen az, −cos az)` en (este, norte), con `d` la distancia
   en planta. Así, `azimut: 90` pone el ojo al este mirando al oeste, `−90` al oeste mirando al este y `180` al norte
-  mirando al sur; para ver de frente algo que mira hacia el rumbo `r` de una pieza (0 = este, 90 = norte), `azimut = 90 − r`), `elevacion` (grados sobre el horizonte; 8–89) y `fov` opcional (vertical, 50 por
+  mirando al sur; para ver de frente algo que mira hacia el rumbo `r` de una pieza (0 = este, 90 = norte), `azimut = r + 90`: el ojo queda en `mira + d·(sen az, −cos az)`, del lado hacia donde mira la pieza), `elevacion` (grados sobre el horizonte; 8–89) y `fov` opcional (vertical, 50 por
   defecto; 20–75). El punto que mira está a la altura del relieve ahí (ya exagerada). Entre claves se interpola cada
   parámetro (también esa altura) con `e = -(cos(pi*u) - 1)/2`; antes de la primera y después de la última, la cámara
   queda en esa clave. La misma función vive en `video/maqueta/motor.js` y en `maqueta3d.py` (para proyectar pines y
@@ -334,6 +334,71 @@ freno)` y `listo()`), `tonos.bien|medio|mal` y `tonos.vehiculos`;
 `elementos[id] = [{i, k}]` los pone `resaltar`, `ondas` las pone `onda`). Lo propio del relieve nacional (`superficie`,
 `uRuptura`, `GLSL_RUPTURA`, `NR`, `NC`, `NO`) lo publica el mundo `pais`: una pieza que lo usa es de escala pais.
 
+**`voxel` de cerca (m390).** El bloque de `voxel` mide 6 × 6 celdas del relieve (≈ 4.3 km) solo donde la cámara se queda
+lejos; donde baja, cada bloque se parte en columnas de 3, 2 o 1 celdas (`voxelLado(bi, bj)` en `motor.js`: a menos de
+120, 60 o 30 km de distancia de cámara, en un radio de 2.5 distancias de lo que mira, muestreando la cámara cada 0.5 s).
+La misma función arma las columnas (`mundos/pais.js`) y el suelo que se ve (`superficieVista`), y un lago va plano, al
+nivel del tope que más pisa (`piezas/lagos.js`): un lago o un cauce chico ya no quedan partidos por dos escalones.
+
+**`contorno` de cerca (m391).** En los mundos `ciudad` y `esquema`, `cfg.tinta` (`{px, fuerza, arista}` en
+`estilos.json`) enciende el paso de tinta de `motor.js` (`pasarTinta`): la escena se pinta otra vez a un mapa de
+profundidad y un filtro dibuja, en el color `linea`, la silueta y las aristas de todo lo que escribe profundidad, sin que
+cada pieza traiga sus líneas (1/z es lineal en una cara plana: solo quedan saltos y quiebres); lejos de lo que mira la
+cámara la línea se apaga. Un estilo sin `cfg.tinta` no cambia. `contorno` no tiene `horas` (M3D1): es siempre de día.
+
+**Lo que el núcleo suma para los constructores (2026-11-18; todo opcional, lo de antes no cambia sin ello).**
+- *Caminos con altura* (m372/m378): una cadena puede traer un quinto valor por punto, `[x, y, s, salto, z]`: la altura
+  sobre el suelo del mundo (`ctx.suelo`), en unidades de la escena. La leen `flujo`, `actor` (sus vehículos suben a un
+  tablero y cabecean con la rampa), `pegar` y la cámara que sigue a un móvil. `ctx.enCamino` devuelve también `z` (null sin
+  ella); `ctx.zEnS(cad, s)`, `ctx.alturaEnCamino(nombre, s)` y `ctx.posarEnCamino(nombre, s, h)` → `{z, sub}`.
+  `flota.poner(i, x, y, dx, dy, k, freno, vel, {z, sub, lev})`: la altura y la pendiente de ESE objeto, o metros de más.
+  `trebol` publica así sus carriles y ramales.
+- *Geometría* (m377): `malla.pared(acc, pts, lev0, lev1, color, {grosor, lado, paso})` (bordillos, separadores, barandas;
+  `pts` [[x, y, z?]]) y `malla.caja(acc, x, y, largo, ancho, lev0, lev1, rumbo, color, {z, colorTapa})`.
+- *Material* (`malla.material`): `sombra` (cuánto oscurece la sombra real sobre él; m379; también `ctx.sombraK(mat, k)`),
+  `textura` y `juntas` (manchas, grano y losas fijos en el mundo; m265), `lejos` (contraste a lo lejos), `grupos: N` con
+  `malla.marcarGrupo(acc, desde, g)`, `malla.hundir(mat, g, unidades)` y `malla.apagar(mat, g, 0–1)` (m306).
+- *Zonas* (`{x, y, r}` o `{poligono}`; `ctx.enZona`): una pieza publica su huella en `_recorte` (su resolver) y `calles` no
+  dibuja dentro (`ctx.recortes`; m379); un evento retira lo que se mueve de una pieza con `ctx.ocultar(pieza, zona, k)` (la
+  flota creada con `{pieza: id}`: actor, flujo y las que lo pasen; m365).
+- *Relieve de pieza* (m365): un campo con `hundir: true` resta (`_relieve.hundir(c)`; la malla pais lo dibuja: `ctx.hundido`)
+  y uno con `solo_caminos: [nombres]` solo vale para lo que va por esos caminos (`_relieve.solo_caminos(c, nombres)`).
+- *Lugares publicados con `lev`* (m298): `_lugares` acepta `lev` (unidades sobre el suelo): marcas, cámara y anclas lo suben.
+- `ctx.firme(malla)`: el terremoto no la rompe (m353). `ctx.aristas(pos, {color, px})`: aristas de ancho en px (`contorno`
+  las usa con `cfg.arista_px`; m352). `ctx.sueloVisto` sigue también la malla de una ciudad (`ctx.rejillaSuelo`).
+- Mundo: `mundo.suelo: "liso"` (esquema: mesa lisa, sin textura, suelos de receta ni horizonte) y `mundo.mar: "hondo" |
+  "transparente"` (pais: el fondo del mar baja con su batimetría; transparente, con una lámina de agua encima) (m298).
+- Vocabulario: `linea` (una línea por sus puntos, sin semántica de falla; la dibuja `trazar` con `trazo: <id>` en los dos
+  motores; m245), `cumbres.solo`, `actor.pose_desde`, `edificios.quitar`, `alud.casas` (m306), `trebol.recortar_calles`.
+
+**Lo que el núcleo suma (2026-11-20; todo opcional).**
+- *Firmas que no avisan si se equivocan* (m418): `ctx.suave(a, b, x)` es smoothstep de `x` entre los BORDES `a` y `b` (el
+  valor va tercero: `suave(x)` da NaN sin aviso); `ctx.cuadro.pxKm` = los píxeles que mide UNA unidad de la escena vista a
+  UNA unidad de distancia (`H / (2·tan(fov/2))`): algo de tamaño `s` a distancia `d` mide `s·pxKm/d` px (unidad: km en pais,
+  m en ciudad y esquema).
+- *Fases de una pieza* (m412): el canal oficial por el que un evento le dice a SU pieza en qué fase va es
+  `ctx.cuadro.fases[pieza][nombre]` (0–1): el evento escribe con `ctx.fase(pieza, nombre, avance)` (guarda el mayor del
+  cuadro) en `aplicar` o en su `en`, y la pieza lee `ctx.fase(pieza, nombre)` (0 si nadie escribió) en su `en`, que corre
+  después si su `orden` es mayor. `sombrear` escribe ahí las de su `sombralluvia` (`entrar`, `subir`, `llover`, `bajar`,
+  `secar`; `ctx.cuadro.sombrear` queda como nombre de antes).
+- *La pose de una flota* (m404): `op.pose` es un nombre, un objeto `{nombre, …parámetros}` o una función `(i, t)` → nombre u
+  objeto (`t` = el segundo del cuadro: una instancia camina y luego habla). El actor pasa parámetros con `pose_param`
+  (`{periodo, fase, mochila: 1, mesa, alto, vara…}`, números; un 0 en `banco`, `papel`, `tronco`, `taza`, `saco` apaga ese
+  accesorio que dibuja otra pieza; es `mezcla`: alguno tiene que ser > 0).
+- *Persona* (m404/m418): poses `empujar_vara` (el balsero; `vara` = largo), `hachar` (con su trozo; `tronco: false`),
+  `empujar` (`alto` de las manos), `hablar` y `gesticular`, `sentado_escribir` (`mesa`, hoja y lápiz; `banco: false`,
+  `papel: false`); accesorio `mochila` en cualquier pose.
+- *Recorte de suelo* (m405): una zona de `_recorte` con `suelo: true` tapa en un esquema los suelos de la receta (las
+  parcelas de `campo`, el pavimento) con el suelo liso: la pieza pone su piso a ras en vez de subirlo para taparlas.
+- Vocabulario: objeto `furgon` (furgón o microbús de pasajeros con llantas que giran; m405); `pueblo` con `gente`
+  `accion: "tu"`: aro en el suelo y la persona un 22 % más grande (m445); `aldeabarranca` publica `MAQ.ALDEA` (`geo`, sus
+  constantes y `piezas[id]` con el terreno armado, `W2` y sus flotas) y sus vecinos y vehículos van con `pieza` (un evento
+  los retira con `ctx.ocultar`; m365).
+- Geodatos (`build_set3d.py`): `--capa rios_extra` suma a `rios.json` los ríos de otro país con su `pais` (guatemala:
+  Hondo, Belice y Sibún hasta 18.6 N; m416); `--capa niveles` marca en el `calles.json` de una ciudad los tramos `puente` y
+  `nivel` de OSM (m375); set `norte` (Guatemala + México + el sur de EE. UU., ≈ 2.2 km por celda: relieve, fallas, frontera y
+  lugares; m406).
+
 **Uniformes reservados.** `uComun()` trae `cFondo`, `cFondo2`, `uRes`, `uGrano`, `uNiebla`, `uHora`, `uT` (el segundo
 del cuadro: no hace falta uno propio) y los de la sombra (`tSombra`, `uSombraM`, `uSombraK`, `uLuzW`, `uSombraTx`,
 `uSombraTxW`, `uVolumen`), y `GLSL_COMUN` ya los declara. Un material que esparce `...ctx.uComun()` y declara uno de esos
@@ -360,8 +425,10 @@ lista de `motor.js`).
 - `parametros` (sin los comunes: `id`, `tipo` en una pieza; `tipo`, `t`, `dur`, `sfx` en un evento): cada uno con
   `tipo` (`numero`, `entero`, `texto`, `bool`, `lugar` (id o `[lon, lat]`), `lugares` (lista; con `"todos": true` vale
   también `"todos"`), `pieza` (id de una pieza; `piezas` restringe su tipo), `puntos` (`[[lon, lat], …]`), `lista`
-  (de textos)), `requerido`, `descripcion` y, si aplica, `rango`, `valores`, `defecto`, `min` (elementos de una lista) y
-  `capa` (la capa de geodatos del set que usa: el pie tiene que nombrar su fuente, M3D7).
+  (de textos), `lista_objetos` (`[{campo: valor, …}, …]` con su esquema en `campos`: `{campo: {tipo, requerido,
+  descripcion, …}}`, cada objeto validado como una ficha chica y sus lugares en km; sin anidar, m410)), `requerido`,
+  `descripcion` y, si aplica, `rango`, `valores`, `defecto`, `min` (elementos de una lista) y `capa` (la capa de geodatos
+  del set que usa: el pie tiene que nombrar su fuente, M3D7).
 - `escalas`: `pais` · `ciudad` · `esquema`. `motores`: `three` · `blender` (un estilo cuyo motor no está aquí no puede
   usar el tipo: FALLA M3D2 «este estilo no dibuja <tipo>: usa un estilo de three.js»).
 - `adelanto` (eventos): si se ve en la portada, cuánto avance lleva cuando empieza en `t ≤ 0.1` (`{"s": 0.25}` o
@@ -375,8 +442,13 @@ parámetros pasan tal cual con los lugares en km; lo que una pieza PUBLICA para 
 al motor con ella: `_caminos` ({nombre: cadena}: caminos que un actor o un flujo pueden seguir), `_lugares` ({id: {x, y,
 nombre, peso}} en unidades de la escena: quedan como lugares del mundo con su id y siempre como «<id de la pieza>.<id>»;
 uno del mismo id en `mundo.lugares` manda; sirve en esquema y en ciudad) y `_alturas` (su relieve, § «El relieve de
-pieza»)); y `_cosas` (sus partes con volumen para M3D15–M3D16, con `maqueta_escena.cosas_pieza` y `agrupar`: lo pide una pieza
-que se arma sobre un trazo, sin `x`/`y` ni `poligono`, como `bulevar1890` y `avenidareforma`; sin él la escena mide 0 %), `cerrar(lista, X)` (reglas sobre todas las de su tipo: el tope de 4
+pieza»)); un lugar puede cambiar con el tiempo: `{tramos: [{desde_t, x, y}, …], nombre, peso}` se resuelve con el `t` de
+quien lo nombra (marca, clave de cámara, evento, anotación: el último tramo con `desde_t ≤ t`; antes del primero, el
+primero); su `x, y` y lo que ve un módulo en `ctx.lugares` es el primer tramo, con `tramos` al lado (m443)); y `_cosas` (sus partes con volumen para M3D15–M3D16, con `maqueta_escena.cosas_pieza` y `agrupar`: lo pide una pieza
+que se arma sobre un trazo, sin `x`/`y` ni `poligono`, como `bulevar1890` y `avenidareforma`; sin él la escena mide 0 %), `con_eventos(lista, eventos, X)` (las
+piezas de su tipo con los eventos ya leídos: lo que se mueve, y los lugares que dependen de un evento, que DEVUELVE como
+`{id de la pieza: {lugar: {x, y, nombre, peso} | {tramos, …}}}` y quedan publicados como los `_lugares`; nunca escribe en
+`X.publicados`, m442), `cerrar(lista, X)` (reglas sobre todas las de su tipo: el tope de 4
 rupturas, la simplificación de las fallas), y para los gates `tramos(pieza)` (es una línea: vale para `separada_de`,
 M3D11), `centro(pieza, G)`, `puntos(evento, u, G)` (M3D6) y `origen(evento, G)` (M3D9).
 
@@ -539,7 +611,8 @@ estilo que declare `horas` en `design/sets3d/estilos.json` (hoy, `dia`). Sin `ho
   `hora_razon` (eso pasa a esa hora, o marca el paso del tiempo), y un salto de hora entre escenas de cerca seguidas entra
   con `transicion: "oscuro"` o lleva `salto_hora` con la frase de la voz que lo dice.
 - **El constructor mira las dos horas:** `maqueta_modulo.py check` dibuja además la hoja de «la otra hora»
-  (`…/otra_hora/hoja_9x16.jpg`).
+  (`…/otra_hora/hoja_9x16.jpg`). A escala `pais` con un estilo de fondo oscuro (noche, plano) dibuja también la hoja en
+  estilo `color` (`…/claro/hoja_9x16.jpg`, m411): una pieza para un video de día se revisa de día.
 
 ## Mundos ambientados, sombras reales y gente con oficio (2026-11-16)
 
@@ -750,6 +823,14 @@ proyecto de HyperFrames (plantilla.html con <video id="placa"> + capa.js + placa
   de cada marca **ya proyectada por cuadro** (`MAQUETA.anclas`, calculada en Python con la proyección de los gates), y
   el mundo es `#placa`: un `<video>` en el render o fotos apiladas en los cuadros sueltos. El cuadro `n` de la placa
   está en `t = n / fps`.
+- **Anotaciones sobre la placa** (2026-11-28): `pulso`, `medida`, `etiqueta` y `reloj` usan sus mismos módulos de
+  `video/maqueta/anotaciones/`. Como aquí no hay motor 3D en el navegador, `maqueta3d.py → mundo_placa` pone en
+  `MAQUETA.placa_mundo` la cámara de cada cuadro y una rejilla con la altura del suelo bajo las anclas; `placa.js`
+  repite `proyector()` y le pasa a `capa.js` ese «mundo». En un mundo de Blender las anclas son **lugares fijos** (no
+  hay nada que se mueva: `actor` y `flujo` son de three.js).
+- **Geografía del set** (2026-11-28): `rios` y `carreteras` (cintas por clase), `lagos` (una losa plana a la altura de
+  su orilla, con la orilla en línea) y `volcanes` (una malla por macizo; en `papel`, en las mismas cartulinas del
+  relieve y sin barrancas). El evento `cumbres` sigue siendo de three.js. «resaltar» las sube por su id.
 - **Capa en tinta:** los tres estilos son de fondo claro, así que su bloque `capa` invierte los papeles: `ink` oscuro
   (titulares, cifras, subtítulos, pie, barra), `sombra` y el velo del cierre del color claro del estilo, `tinta` crema
   (el texto sobre lo que va en tinta: la palabra que suena, el botón). El acento sigue siendo solo del protagonista.

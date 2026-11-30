@@ -1,0 +1,18 @@
+{
+ "id": "disco",
+ "clase": "objeto",
+ "descripcion": "Un disco compacto sale de su sobre girando y se detiene; al lado, cuántos (×N) y qué eran.",
+ "cuando": "La voz nombra copias en disco, un CD o un DVD (las copias de un video, un archivo entregado en disco).",
+ "parametros": {
+  "cantidad": {"tipo": "numero", "requerido": false, "descripcion": "Cuántos discos (×N). Con respaldo: la voz lo dice o está en los hechos."},
+  "cantidad_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que aparece la cantidad."},
+  "texto": {"tipo": "texto", "requerido": false, "descripcion": "Qué eran, de 1 a 4 palabras («copias del video»)."}
+ },
+ "ejemplo": {"datos": {"cantidad": 150, "texto": "copias del video"}},
+ "tamano": [780, 420],
+ "fondo": "ninguno",
+ "sonido": "disco",
+ "sonidos": [],
+ "creado": "2026-11-18",
+ "autor": "semilla de la propuesta «Mesa dinámica»"
+}

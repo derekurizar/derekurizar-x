@@ -151,7 +151,9 @@
         };
         const polar = (x, th) => [US - x * RB * Math.cos(th), x * RB * Math.sin(th)];
         const mats = [];
-        const poner = (acc, op, orden) => { const mat = malla.material(op || {}); mats.push(mat); malla.poner(acc, mat, orden); return mat; };
+        const matsCasa = [];   // m306: los materiales con grupos (una casa = un grupo)
+        const poner = (acc, op, orden) => { const g = acc.grp ? { grupos: Math.max(...acc.grp, 0) } : {};
+          const mat = malla.material(Object.assign({}, op || {}, g)); mats.push(mat); if (acc.grp) matsCasa.push(mat); malla.poner(acc, mat, orden); return mat; };
         const nueva = () => malla.nueva();
 
         // ================= las milpas: parcelas por franjas de la falda baja (x) y por tramos de arco
@@ -416,7 +418,18 @@
           if (puestas.some((q) => Math.hypot(q.ou - ou, q.ov - ov) < q.rad + rad)) continue;
           puestas.push({ ...c, ou, ov, rad, L, Wd, D, solar, bajareque });
         }
-        for (const c of puestas) {
+        // m306: cada casa es un GRUPO de vértices (malla.marcarGrupo) en las mallas que la forman: un evento (alud) la hunde y
+        // le apaga las ventanas por ctx.faldas[id] sin rehacer nada
+        const casasPub = [], brG = [], ACCS = [muros, techos, huecos, focos, solido];
+        puestas.forEach((c, ic) => {
+          const ini = ACCS.map((a) => a.pos.length / 3), nb = brillos.length;
+          dibujarCasa(c);
+          ACCS.forEach((a, j) => malla.marcarGrupo(a, ini[j], ic + 1));
+          for (let b = nb; b < brillos.length; b++) brG[b] = ic + 1;
+          const [x, y] = W2(c.cu, c.cv);
+          casasPub.push({ x, y, u: c.cu, v: c.cv, rad_m: Math.max(c.L, c.Wd) * K, alto_m: ((c.bajareque ? 2.4 : 2.7) + 0.6) * K });
+        });
+        function dibujarCasa(c) {
           const k = c.k, B = marco(c.cu, c.cv, c.ang), F = B.F, L = c.L, Wd = c.Wd;
           const Hw = (c.bajareque ? 2.4 : 2.7) + 0.4 * hz(k, 120), paja = hz(k, 121) >= p.teja, corredor = !c.bajareque && hz(k, 122) < 0.4;
           const cm = (c.bajareque ? cBajareque : cAdobe).clone().multiplyScalar(0.9 + 0.16 * hz(k, 123));
@@ -466,7 +479,7 @@
         poner(solido, { desfase: 1 }, 3);
         poner(veg, {}, 3);
         poner(huecos, { desfase: 2 }, 3);
-        const matFoc = malla.material({ desfase: 3 }); malla.poner(focos, matFoc, 4); matFoc.uniforms.uBrillo.value = noche ? 1.7 : 1;
+        const matFoc = malla.material({ desfase: 3, grupos: focos.grp ? Math.max(...focos.grp, 0) : 0 }); malla.poner(focos, matFoc, 4); if (focos.grp) matsCasa.push(matFoc); matFoc.uniforms.uBrillo.value = noche ? 1.7 : 1;
 
         // ================= lo que se mueve: brillos de las ventanas, humo y lluvia (shaders con uT)
         const uPx = { value: 1 }, uT = { value: 0 };
@@ -475,10 +488,12 @@
           const g = new THREE.BufferGeometry(), pos = new Float32Array(brillos.length * 3), fa = new Float32Array(brillos.length);
           brillos.forEach((b, i) => { pos.set(b, i * 3); fa[i] = hz(i, 140); });
           g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("aF", new THREE.BufferAttribute(fa, 1));
+          g.setAttribute("aOn", new THREE.BufferAttribute(new Float32Array(brillos.length).fill(1), 1));   // m306: la casa que el lodo tapa se apaga
           matB = new THREE.ShaderMaterial({ uniforms: { uPx, uT, uTam: { value: 3.6 * M }, cA: { value: cLuz.clone() } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-            vertexShader: "uniform float uPx, uTam, uT; attribute float aF; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(uTam * uPx / max(1e-3, -mv.z), 1.5, 26.0); vA = 0.8 + 0.12 * sin(uT * 7.3 + aF * 40.0) + 0.08 * sin(uT * 2.9 + aF * 17.0); }",
+            vertexShader: "uniform float uPx, uTam, uT; attribute float aF, aOn; varying float vA; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = aOn > 0.01 ? clamp(uTam * uPx / max(1e-3, -mv.z), 1.5, 26.0) : 0.0; vA = aOn * (0.8 + 0.12 * sin(uT * 7.3 + aF * 40.0) + 0.08 * sin(uT * 2.9 + aF * 17.0)); }",
             fragmentShader: sRGB + "uniform vec3 cA; varying float vA; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = 0.5 * vA * exp(-r * r * 4.5); gl_FragColor = vec4(srgb(cA) * a, a); }" });
           const m = new THREE.Points(g, matB); m.frustumCulled = false; m.renderOrder = 9; scene.add(m);
+          matB.userData.aOn = g.attributes.aOn;
         }
         let matH = null;
         if (humos.length) {
@@ -525,14 +540,26 @@
           gente.push({ ru: RUTAS[i % RUTAS.length], s0: hz(i, 160), v: quieto ? 0 : 1.0 + 0.4 * hz(i, 161), sg: hz(i, 162) < 0.5 ? 1 : -1, quieto,
             qu: PLAZA / 2 + 2 + 2 * hz(i, 163), qv: (hz(i, 164) - 0.5) * 8 });
         }
-        const flP = gente.length ? ctx.flota("persona", gente.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991 }) : null;
-        return { id: p.id, M, ux, uy, W2, mats, matFoc, matB, matH, lluvia, uPx, uT, gente, flP, noche };
+        const flP = gente.length ? ctx.flota("persona", gente.length, { tamano: K, orden: 6, pieza: p.id, semilla: (p.semilla * 13 + np * 7) % 991 }) : null;
+        // m306: lo que publica para los eventos (alud): sus casas y cómo hundir cada una (metros) y apagar sus ventanas (0–1).
+        // Se pone en 0 en cada cuadro (inicio) y el evento lo vuelve a pedir: seek puro
+        const NC = casasPub.length, hund = new Float32Array(NC + 1), apag = new Float32Array(NC + 1);
+        ctx.faldas = ctx.faldas || {};
+        ctx.faldas[p.id] = { casas: casasPub, casa(i, hundir_m, apagar) { if (i >= 0 && i < NC) { hund[i + 1] = Math.max(hund[i + 1], hundir_m || 0); apag[i + 1] = Math.max(apag[i + 1], apagar || 0); } } };
+        return { id: p.id, M, ux, uy, W2, mats, matFoc, matB, matH, lluvia, uPx, uT, gente, flP, noche, matsCasa, hund, apag, brG, NC };
       });
     },
+    inicio(t, lista) { for (const s of lista || []) { s.hund.fill(0); s.apag.fill(0); } },
     en(t, lista, ctx) {
       const { THREE, clamp } = ctx;
       const dir = new THREE.Vector3();
       for (const s of lista) {
+        // m306: las casas que un evento hundió o apagó en este cuadro (todo en 0 si nadie lo pidió)
+        if (s.NC) {
+          for (const m of s.matsCasa) for (let g = 1; g <= s.NC; g++) { ctx.malla.hundir(m, g, s.hund[g] * s.M); ctx.malla.apagar(m, g, s.apag[g]); }
+          const A = s.matB && s.matB.userData.aOn;
+          if (A) { for (let b = 0; b < A.count; b++) A.setX(b, s.brG[b] ? 1 - s.apag[s.brG[b]] : 1); A.needsUpdate = true; }
+        }
         const b = ctx.cuadro.brillo[s.id], kb = b ? clamp((b - 1) / 0.9, 0, 1.2) : 0;
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = 1 + 0.35 * kb;
         s.uPx.value = ctx.H / (2 * Math.tan(ctx.camera.fov * Math.PI / 360));

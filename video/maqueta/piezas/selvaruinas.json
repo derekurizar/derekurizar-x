@@ -1,0 +1,39 @@
+{
+ "tipo": "selvaruinas",
+ "clase": "pieza",
+ "cuando": "selva baja sobre ruinas mayas cubiertas (pirámide, plaza, calzada, aguada): cubierta o desnuda en gris con las ruinas en el acento; un barrido las revela",
+ "parametros": {
+  "lugar": {"tipo": "lugar", "requerido": true, "descripcion": "el centro del bloque (un lugar del mundo o [x, y] en metros en un esquema)"},
+  "rumbo": {"tipo": "numero", "requerido": false, "rango": [0, 360], "defecto": 0, "descripcion": "giro del bloque (grados; 0 = la calzada sale de la plaza hacia el este y el barrido avanza hacia el este)"},
+  "tamano_m": {"tipo": "numero", "requerido": false, "rango": [200, 1200], "defecto": 600, "descripcion": "el lado del bloque en metros; las estructuras crecen con él (de 0.5 a 1.5 veces su tamaño a 600 m)"},
+  "estado": {"tipo": "texto", "requerido": false, "valores": ["cubierta", "desnuda"], "defecto": "cubierta", "descripcion": "cómo empieza: cubierta (solo la selva) o desnuda (el terreno sin árboles, gris sombreado, con las estructuras en el acento)"},
+  "desnudar_s": {"tipo": "numero", "requerido": false, "rango": [0, 600], "descripcion": "el segundo en que la selva se quita con un barrido a lo largo de `rumbo` (cubierta → desnuda); ponlo en la frase que lo dice. Sin él, el estado queda fijo salvo que un evento escriba la fase «desnudar» de la pieza (ctx.fase)"},
+  "barrido_s": {"tipo": "numero", "requerido": false, "rango": [0.5, 20], "defecto": 3, "descripcion": "cuánto tarda el barrido en cruzar el bloque"},
+  "densidad_dosel": {"tipo": "numero", "requerido": false, "rango": [0, 1], "defecto": 0.95, "descripcion": "qué tan cerrado está el dosel: 1 = copas que se tocan; menos deja ver el piso oscuro"},
+  "emergentes": {"tipo": "numero", "requerido": false, "rango": [0, 1], "defecto": 0.15, "descripcion": "la parte de los árboles que sobresale del dosel con copas más anchas y claras (ilustrativo: sin altura ni especie)"},
+  "calzada": {"tipo": "bool", "requerido": false, "defecto": true, "descripcion": "la calzada elevada recta que sale de la plaza hacia `rumbo` y se va por el borde del bloque"},
+  "aguada": {"tipo": "bool", "requerido": false, "defecto": true, "descripcion": "la aguada (hondonada con agua bajo la selva; desnuda, una hondonada en el acento); forma genérica"},
+  "viviendas": {"tipo": "entero", "requerido": false, "rango": [0, 60], "defecto": 20, "descripcion": "cuántos montículos chicos de vivienda se reparten (ilustrativo: no es el conteo de ningún sitio)"},
+  "semilla": {"tipo": "entero", "requerido": false, "rango": [0, 100000], "defecto": 1, "descripcion": "el azar fijo de los árboles, los montículos y el karst"}
+ },
+ "escalas": ["esquema"],
+ "motores": ["three"],
+ "ejemplo": {"id": "selva", "tipo": "selvaruinas", "lugar": [0, 0], "rumbo": 0, "tamano_m": 600, "estado": "cubierta", "desnudar_s": 2.0, "barrido_s": 3.0, "densidad_dosel": 0.95, "emergentes": 0.15, "calzada": true, "aguada": true, "viviendas": 20, "semilla": 1},
+ "nivel": "escenario",
+ "contiene": [
+  "bloque de terreno kárstico ondulado con su canto",
+  "dosel cerrado de copas de varios verdes con emergentes",
+  "pirámide grande sobre una plataforma basal con dos menores a sus lados",
+  "plaza nivelada con plataformas largas alrededor",
+  "calzada elevada recta que sale del cuadro",
+  "aguada con agua entre los árboles",
+  "montículos de vivienda dispersos",
+  "aves que vuelan sobre el dosel",
+  "terreno desnudo gris sombreado con las estructuras en el acento",
+  "frente del barrido que quita la selva"
+ ],
+ "animado": "las copas se mecen, el agua de la aguada brilla y unas aves dan vueltas sobre el dosel; con `desnudar_s` un frente luminoso cruza el bloque, los árboles se hunden y queda el terreno desnudo con las ruinas encendidas en el acento",
+ "gente": false,
+ "distancia_m": [400, 1100],
+ "caja_m": [600, 600, 80]
+}

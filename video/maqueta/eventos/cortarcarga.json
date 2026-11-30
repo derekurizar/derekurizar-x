@@ -1,0 +1,99 @@
+{
+ "tipo": "cortarcarga",
+ "clase": "evento",
+ "cuando": "el corte automático de carga por etapas: chispazo en un interruptor y su sector se apaga, los esenciales siguen; el colapso total o el regreso",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "circuitosciudad"
+   ],
+   "requerido": true,
+   "descripcion": "la ciudad con su subestación cuyos circuitos se abren. De noche se lee mejor. Para ver los sectores caer: mira «<pieza>.subestacion», dist_m 700–1100, elevación 35–55°; para ver el chispazo: mira «<pieza>.subestacion», azimut = rumbo + 90, dist_m 90–160, elevación 18–30°"
+  },
+  "etapas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 1,
+   "descripcion": "cuántas etapas caen en este evento, repartidas en `dur` (una tras otra); en reconectar, en cuántos pasos vuelven los circuitos (1 = de a uno)"
+  },
+  "desde_etapa": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 1,
+   "descripcion": "la primera etapa de este evento: las anteriores ya están apagadas desde el inicio (para partir el corte en varias tomas)"
+  },
+  "de": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "descripcion": "cuántas etapas tiene el esquema entero (por defecto, desde_etapa + etapas − 1): reparte los circuitos del esquema de la pieza entre todas, para que varias tomas sigan el mismo reparto"
+  },
+  "modo": {
+   "tipo": "texto",
+   "valores": [
+    "cortar",
+    "reconectar"
+   ],
+   "requerido": false,
+   "defecto": "cortar",
+   "descripcion": "cortar: los circuitos se abren y sus sectores se apagan; reconectar: lo que dejó a oscuras el corte anterior sobre la misma pieza vuelve (subestación, esenciales y luego los circuitos), con chispas más chicas al cerrar"
+  },
+  "todo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "el colapso: fogonazo en los transformadores y en toda la fila de interruptores, todo lo que queda titila y se apaga en cascada, la subestación incluida: ventanas (oscuras de verdad, no atenuadas), farolas y semáforos de cada sector quedan a oscuras hasta que un reconectar los releve (un escenario posible, no automático). Con un semaforosups encima, sus semáforos siguen con respaldo y los esenciales según `esenciales`. En reconectar sin corte anterior: parte de la ciudad entera a oscuras"
+  },
+  "esenciales": {
+   "tipo": "texto",
+   "valores": [
+    "quedan",
+    "apagan"
+   ],
+   "requerido": false,
+   "defecto": "quedan",
+   "descripcion": "en el colapso (o al reconectar sin corte anterior): si las cargas esenciales se apagan también. En las etapas siempre quedan encendidas (están fuera del esquema). Ojo: que se apaguen o sigan en un apagón total no está respaldado: elige y no lo afirmes en la voz"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "descripcion": "gira el orden en que caen los circuitos del esquema (siempre saltando lo más lejos posible); por defecto, la de la pieza"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [],
+ "adelanto": {
+  "s": 0.35
+ },
+ "animado": "por etapa: un chispazo (núcleo que titila, halo y chispas que caen con gravedad) en el interruptor de cada circuito, un anillo de acento que se abre en el suelo de su sector y el sector que parpadea y se apaga (ventanas oscuras de verdad, farolas y semáforos de la pieza); en el colapso, fogonazo en los transformadores y en toda la fila, todo titila y cae en cascada; al reconectar, chispas chicas y los sectores vuelven parpadeando; lo apagado queda apagado hasta que un reconectar lo releva (todo función de t; licencia gráfica: ni el aspecto real del interruptor ni la estructura real del esquema)",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 6.0,
+  "tipo": "cortarcarga",
+  "pieza": "red",
+  "etapas": 3,
+  "desde_etapa": 1,
+  "modo": "cortar"
+ }
+}

@@ -76,6 +76,9 @@ Además:
   solo pueden abrir una. Si no las escribes, el gate las deriva.
 - `contexto_superior` (≤ 40) y `caption {tiktok, instagram, facebook, shorts}`. Shorts: la primera línea ≤ 100 y
   `#Shorts`.
+- **`palabra_clave` obligatoria (V19, m218)**: 1–3 palabras que la gente busca (el concepto: «interés compuesto»); suena
+  en la voz de la escena 1 antes de 3 s, se lee en su pantalla, abre la 1.ª línea de cada caption y cae en los primeros
+  100 caracteres de `caption.tiktok`.
 
 El chip «Ejemplo» sale solo en las escenas con números ilustrativos: el gate las marca (`RETORNO.ilustrativas`).
 

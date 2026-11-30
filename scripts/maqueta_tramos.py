@@ -19,7 +19,7 @@ sola, continua, encima de todo: se graba en MODO PLACA sobre los tramos ya encad
 - `protagonista` por mundo (lo único en el acento EN ESE MUNDO); si un mundo no trae, vale el global si es una de sus piezas.
 - `estilo` por mundo (usuario, 2026-11-16: «si hay cambios de escena deberíamos aceptar también cambios de tipo de estilo
   3D, mientras todo haga sentido»): sin él, el global. El estilo cambia solo con el mundo; la capa 2D es una sola (la
-  del estilo del primer tramo).
+  del estilo del primer tramo) y su tinta sigue al estilo del mundo que se ve (`capa.tinta_ventanas`, lo pone capa_global).
 - Los gates: M3D13 (la forma de los tramos) aquí; los M3D de siempre en cada sub-maqueta (M3D9, el gancho en el cuadro 0,
   solo en el primer tramo); M3D5 y M3D7 de la capa, una vez, sobre la capa global.
 
@@ -201,6 +201,10 @@ def capa_global(m):
     g["capa"]["aviso_ventanas"] = [[tr["desde"], tr["hasta"]] for tr in m["tramos"] if (m["mundos"][tr["mundo"]] or {}).get("escala") == "esquema"]
     # y el pie (las fuentes de los geodatos) solo mientras se ve un mapa: un esquema no usa ninguno
     g["capa"]["pie_ventanas"] = [[tr["desde"], tr["hasta"]] for tr in m["tramos"] if ((m["mundos"][tr["mundo"]] or {}).get("escala") or "pais") != "esquema"]
+    # la tinta de la capa sigue al estilo del mundo que se ve: sobre un mundo de otro estilo (un mapa de papel entre escenas
+    # de noche) los titulares, las cifras y los subtítulos toman la capa de ESE estilo (si no, texto claro sobre papel claro)
+    est_de = lambda tr: (m["mundos"][tr["mundo"]] or {}).get("estilo") or m.get("estilo")
+    g["capa"]["tinta_ventanas"] = [[tr["desde"], tr["hasta"], est_de(tr)] for tr in m["tramos"] if est_de(tr) != sub["estilo"]]
     if sub.get("protagonista"):
         g["protagonista"] = sub["protagonista"]
     return g

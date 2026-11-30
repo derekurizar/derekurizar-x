@@ -1,0 +1,2174 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 99.7667,
+  "protagonista": "barranco",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "PUENTE BELICE · CIUDAD DE GUATEMALA",
+        "texto": "Arriba, el tráfico. Abajo, un barrio",
+        "hasta": 5.0667
+      },
+      {
+        "t": 42.7333,
+        "kicker": "SEPTIEMBRE DE 2016 · SECTOR 3",
+        "texto": "El suelo se abre bajo las casas",
+        "hasta": 55.0667
+      },
+      {
+        "t": 55.0667,
+        "kicker": "3 DE OCTUBRE DE 2023",
+        "texto": "La ladera se viene abajo",
+        "hasta": 67.3333
+      },
+      {
+        "t": 67.3333,
+        "kicker": "10 DE FEBRERO DE 2025 · MADRUGADA",
+        "texto": "Un bus cae al barranco",
+        "hasta": 82.2667
+      },
+      {
+        "t": 82.2667,
+        "kicker": "ESA MISMA MAÑANA",
+        "texto": "El barrio abre su salón",
+        "hasta": 90.4
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "1958",
+        "rotulo": "inaugurado",
+        "fuente": "Prensa Libre",
+        "t": 7.4333,
+        "hasta": 10.0333
+      },
+      {
+        "valor": "70,000",
+        "rotulo": "vehículos al día (2017)",
+        "fuente": "Prensa Libre",
+        "t": 11.4333,
+        "hasta": 13.9
+      },
+      {
+        "valor": "350",
+        "rotulo": "casas (2017)",
+        "fuente": "Prensa Libre",
+        "t": 21.3333,
+        "hasta": 24.8333
+      },
+      {
+        "valor": "3",
+        "rotulo": "metros de la viga al techo",
+        "fuente": "Prensa Libre",
+        "t": 25.9667,
+        "hasta": 31.6667
+      },
+      {
+        "valor": "2003",
+        "rotulo": "la Conred pide mudar el barrio",
+        "fuente": "Prensa Libre",
+        "t": 31.9,
+        "hasta": 34.7
+      },
+      {
+        "valor": "2016",
+        "rotulo": "lo vuelve a pedir",
+        "fuente": "Prensa Libre",
+        "t": 36.6333,
+        "hasta": 39.1333
+      },
+      {
+        "valor": "50",
+        "rotulo": "metros de grieta",
+        "fuente": "Prensa Libre",
+        "t": 46.7667,
+        "hasta": 49.7667
+      },
+      {
+        "valor": "30",
+        "rotulo": "viviendas inhabitables",
+        "fuente": "Prensa Libre",
+        "t": 51.0,
+        "hasta": 52.8
+      },
+      {
+        "valor": "3",
+        "rotulo": "viviendas con daño moderado",
+        "fuente": "Conred",
+        "t": 62.6333,
+        "hasta": 64.6333
+      },
+      {
+        "valor": "7",
+        "rotulo": "personas afectadas",
+        "fuente": "Conred",
+        "t": 64.7333,
+        "hasta": 67.3333
+      },
+      {
+        "valor": "2",
+        "rotulo": "vehículos golpeados",
+        "fuente": "La Hora",
+        "t": 74.0333,
+        "hasta": 76.6333
+      },
+      {
+        "valor": "54",
+        "rotulo": "personas murieron",
+        "fuente": "Inacif",
+        "t": 79.5667,
+        "hasta": 82.2667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Arriba",
+        "start": 0.0,
+        "end": 0.57
+      },
+      {
+        "text": "pasan",
+        "start": 0.634,
+        "end": 0.907
+      },
+      {
+        "text": "los",
+        "start": 0.95,
+        "end": 1.066
+      },
+      {
+        "text": "carros",
+        "start": 1.119,
+        "end": 1.394
+      },
+      {
+        "text": "de",
+        "start": 1.415,
+        "end": 1.456
+      },
+      {
+        "text": "la",
+        "start": 1.499,
+        "end": 1.552
+      },
+      {
+        "text": "capital",
+        "start": 1.583,
+        "end": 2.058
+      },
+      {
+        "text": "de",
+        "start": 2.122,
+        "end": 2.185
+      },
+      {
+        "text": "Guatemala;",
+        "start": 2.216,
+        "end": 2.987
+      },
+      {
+        "text": "abajo",
+        "start": 3.283,
+        "end": 3.736
+      },
+      {
+        "text": "vive",
+        "start": 3.81,
+        "end": 4.043
+      },
+      {
+        "text": "un",
+        "start": 4.085,
+        "end": 4.148
+      },
+      {
+        "text": "barrio.",
+        "start": 4.19,
+        "end": 4.781
+      },
+      {
+        "text": "Es",
+        "start": 5.341,
+        "end": 5.51
+      },
+      {
+        "text": "el",
+        "start": 5.563,
+        "end": 5.616
+      },
+      {
+        "text": "puente",
+        "start": 5.669,
+        "end": 5.996
+      },
+      {
+        "text": "Belice,",
+        "start": 6.038,
+        "end": 6.671
+      },
+      {
+        "text": "inaugurado",
+        "start": 6.777,
+        "end": 7.42
+      },
+      {
+        "text": "en",
+        "start": 7.494,
+        "end": 7.61
+      },
+      {
+        "text": "1958.",
+        "start": 7.674,
+        "end": 9.627
+      },
+      {
+        "text": "En",
+        "start": 9.879,
+        "end": 9.996
+      },
+      {
+        "text": "2017",
+        "start": 10.038,
+        "end": 10.882
+      },
+      {
+        "text": "lo",
+        "start": 10.925,
+        "end": 10.999
+      },
+      {
+        "text": "cruzaban",
+        "start": 11.03,
+        "end": 11.42
+      },
+      {
+        "text": "unos",
+        "start": 11.484,
+        "end": 11.653
+      },
+      {
+        "text": "70,000",
+        "start": 11.674,
+        "end": 12.423
+      },
+      {
+        "text": "vehículos",
+        "start": 12.487,
+        "end": 12.993
+      },
+      {
+        "text": "al",
+        "start": 13.057,
+        "end": 13.12
+      },
+      {
+        "text": "día.",
+        "start": 13.173,
+        "end": 13.627
+      },
+      {
+        "text": "Debajo,",
+        "start": 14.175,
+        "end": 14.691
+      },
+      {
+        "text": "en",
+        "start": 14.713,
+        "end": 14.797
+      },
+      {
+        "text": "la",
+        "start": 14.85,
+        "end": 14.892
+      },
+      {
+        "text": "ladera",
+        "start": 14.945,
+        "end": 15.283
+      },
+      {
+        "text": "del",
+        "start": 15.356,
+        "end": 15.473
+      },
+      {
+        "text": "barranco",
+        "start": 15.525,
+        "end": 15.947
+      },
+      {
+        "text": "del",
+        "start": 15.99,
+        "end": 16.095
+      },
+      {
+        "text": "río",
+        "start": 16.158,
+        "end": 16.348
+      },
+      {
+        "text": "Las",
+        "start": 16.391,
+        "end": 16.496
+      },
+      {
+        "text": "Vacas,",
+        "start": 16.549,
+        "end": 16.971
+      },
+      {
+        "text": "está",
+        "start": 17.087,
+        "end": 17.33
+      },
+      {
+        "text": "el",
+        "start": 17.373,
+        "end": 17.425
+      },
+      {
+        "text": "asentamiento",
+        "start": 17.478,
+        "end": 18.122
+      },
+      {
+        "text": "Jesús",
+        "start": 18.175,
+        "end": 18.607
+      },
+      {
+        "text": "de",
+        "start": 18.639,
+        "end": 18.702
+      },
+      {
+        "text": "la",
+        "start": 18.745,
+        "end": 18.808
+      },
+      {
+        "text": "Buena",
+        "start": 18.861,
+        "end": 19.135
+      },
+      {
+        "text": "Esperanza.",
+        "start": 19.166,
+        "end": 19.864
+      },
+      {
+        "text": "En",
+        "start": 20.412,
+        "end": 20.528
+      },
+      {
+        "text": "2017",
+        "start": 20.57,
+        "end": 21.531
+      },
+      {
+        "text": "se",
+        "start": 21.584,
+        "end": 21.668
+      },
+      {
+        "text": "contaban",
+        "start": 21.71,
+        "end": 22.164
+      },
+      {
+        "text": "350",
+        "start": 22.227,
+        "end": 23.578
+      },
+      {
+        "text": "casas.",
+        "start": 23.631,
+        "end": 24.37
+      },
+      {
+        "text": "Las",
+        "start": 24.833,
+        "end": 25.023
+      },
+      {
+        "text": "vigas",
+        "start": 25.076,
+        "end": 25.34
+      },
+      {
+        "text": "de",
+        "start": 25.382,
+        "end": 25.424
+      },
+      {
+        "text": "acero",
+        "start": 25.467,
+        "end": 25.741
+      },
+      {
+        "text": "pasaban",
+        "start": 25.783,
+        "end": 26.1
+      },
+      {
+        "text": "a",
+        "start": 26.152,
+        "end": 26.173
+      },
+      {
+        "text": "3",
+        "start": 26.227,
+        "end": 26.47
+      },
+      {
+        "text": "metros",
+        "start": 26.575,
+        "end": 26.933
+      },
+      {
+        "text": "de",
+        "start": 26.976,
+        "end": 27.029
+      },
+      {
+        "text": "un",
+        "start": 27.092,
+        "end": 27.176
+      },
+      {
+        "text": "techo",
+        "start": 27.251,
+        "end": 27.567
+      },
+      {
+        "text": "de",
+        "start": 27.609,
+        "end": 27.672
+      },
+      {
+        "text": "lámina;",
+        "start": 27.715,
+        "end": 28.274
+      },
+      {
+        "text": "cuando",
+        "start": 28.622,
+        "end": 28.844
+      },
+      {
+        "text": "cruzaban",
+        "start": 28.897,
+        "end": 29.351
+      },
+      {
+        "text": "los",
+        "start": 29.393,
+        "end": 29.509
+      },
+      {
+        "text": "carros,",
+        "start": 29.561,
+        "end": 30.015
+      },
+      {
+        "text": "el",
+        "start": 30.121,
+        "end": 30.269
+      },
+      {
+        "text": "piso",
+        "start": 30.353,
+        "end": 30.67
+      },
+      {
+        "text": "temblaba.",
+        "start": 30.722,
+        "end": 31.441
+      },
+      {
+        "text": "Desde",
+        "start": 31.867,
+        "end": 32.109
+      },
+      {
+        "text": "2003,",
+        "start": 32.151,
+        "end": 32.996
+      },
+      {
+        "text": "la",
+        "start": 33.133,
+        "end": 33.218
+      },
+      {
+        "text": "Conred",
+        "start": 33.27,
+        "end": 33.619
+      },
+      {
+        "text": "recomendó",
+        "start": 33.703,
+        "end": 34.136
+      },
+      {
+        "text": "buscarle",
+        "start": 34.179,
+        "end": 34.685
+      },
+      {
+        "text": "al",
+        "start": 34.717,
+        "end": 34.779
+      },
+      {
+        "text": "barrio",
+        "start": 34.843,
+        "end": 35.181
+      },
+      {
+        "text": "un",
+        "start": 35.223,
+        "end": 35.265
+      },
+      {
+        "text": "lugar",
+        "start": 35.318,
+        "end": 35.571
+      },
+      {
+        "text": "más",
+        "start": 35.656,
+        "end": 35.867
+      },
+      {
+        "text": "seguro;",
+        "start": 35.888,
+        "end": 36.521
+      },
+      {
+        "text": "en",
+        "start": 36.869,
+        "end": 37.018
+      },
+      {
+        "text": "2016",
+        "start": 37.08,
+        "end": 38.294
+      },
+      {
+        "text": "lo",
+        "start": 38.484,
+        "end": 38.6
+      },
+      {
+        "text": "volvió",
+        "start": 38.643,
+        "end": 39.044
+      },
+      {
+        "text": "a",
+        "start": 39.107,
+        "end": 39.129
+      },
+      {
+        "text": "pedir.",
+        "start": 39.181,
+        "end": 39.709
+      },
+      {
+        "text": "¿Qué",
+        "start": 40.004,
+        "end": 40.269
+      },
+      {
+        "text": "más",
+        "start": 40.352,
+        "end": 40.564
+      },
+      {
+        "text": "le",
+        "start": 40.627,
+        "end": 40.69
+      },
+      {
+        "text": "podía",
+        "start": 40.732,
+        "end": 41.123
+      },
+      {
+        "text": "caer",
+        "start": 41.176,
+        "end": 41.46
+      },
+      {
+        "text": "encima?",
+        "start": 41.524,
+        "end": 42.295
+      },
+      {
+        "text": "En",
+        "start": 42.733,
+        "end": 42.871
+      },
+      {
+        "text": "septiembre",
+        "start": 42.912,
+        "end": 43.377
+      },
+      {
+        "text": "de",
+        "start": 43.42,
+        "end": 43.482
+      },
+      {
+        "text": "2016,",
+        "start": 43.546,
+        "end": 44.833
+      },
+      {
+        "text": "una",
+        "start": 44.971,
+        "end": 45.151
+      },
+      {
+        "text": "fuga",
+        "start": 45.203,
+        "end": 45.425
+      },
+      {
+        "text": "de",
+        "start": 45.467,
+        "end": 45.52
+      },
+      {
+        "text": "tubería",
+        "start": 45.561,
+        "end": 46.037
+      },
+      {
+        "text": "abrió",
+        "start": 46.111,
+        "end": 46.396
+      },
+      {
+        "text": "una",
+        "start": 46.438,
+        "end": 46.554
+      },
+      {
+        "text": "grieta",
+        "start": 46.596,
+        "end": 46.881
+      },
+      {
+        "text": "de",
+        "start": 46.923,
+        "end": 46.987
+      },
+      {
+        "text": "50",
+        "start": 47.019,
+        "end": 47.546
+      },
+      {
+        "text": "metros",
+        "start": 47.589,
+        "end": 47.969
+      },
+      {
+        "text": "en",
+        "start": 48.021,
+        "end": 48.105
+      },
+      {
+        "text": "el",
+        "start": 48.169,
+        "end": 48.232
+      },
+      {
+        "text": "sector",
+        "start": 48.274,
+        "end": 48.654
+      },
+      {
+        "text": "3.",
+        "start": 48.718,
+        "end": 49.182
+      },
+      {
+        "text": "La",
+        "start": 49.583,
+        "end": 49.689
+      },
+      {
+        "text": "Conred",
+        "start": 49.731,
+        "end": 50.101
+      },
+      {
+        "text": "declaró",
+        "start": 50.185,
+        "end": 50.501
+      },
+      {
+        "text": "inhabitables",
+        "start": 50.543,
+        "end": 51.188
+      },
+      {
+        "text": "30",
+        "start": 51.251,
+        "end": 51.578
+      },
+      {
+        "text": "viviendas,",
+        "start": 51.621,
+        "end": 52.338
+      },
+      {
+        "text": "pero",
+        "start": 52.454,
+        "end": 52.665
+      },
+      {
+        "text": "la",
+        "start": 52.739,
+        "end": 52.802
+      },
+      {
+        "text": "mayoría",
+        "start": 52.844,
+        "end": 53.192
+      },
+      {
+        "text": "de",
+        "start": 53.235,
+        "end": 53.288
+      },
+      {
+        "text": "las",
+        "start": 53.32,
+        "end": 53.414
+      },
+      {
+        "text": "familias",
+        "start": 53.467,
+        "end": 53.963
+      },
+      {
+        "text": "no",
+        "start": 54.069,
+        "end": 54.206
+      },
+      {
+        "text": "salió.",
+        "start": 54.259,
+        "end": 54.829
+      },
+      {
+        "text": "El",
+        "start": 55.299,
+        "end": 55.446
+      },
+      {
+        "text": "3",
+        "start": 55.52,
+        "end": 55.741
+      },
+      {
+        "text": "de",
+        "start": 55.795,
+        "end": 55.858
+      },
+      {
+        "text": "octubre",
+        "start": 55.91,
+        "end": 56.386
+      },
+      {
+        "text": "de",
+        "start": 56.439,
+        "end": 56.512
+      },
+      {
+        "text": "2023,",
+        "start": 56.576,
+        "end": 57.895
+      },
+      {
+        "text": "por",
+        "start": 58.0,
+        "end": 58.149
+      },
+      {
+        "text": "la",
+        "start": 58.201,
+        "end": 58.265
+      },
+      {
+        "text": "mañana,",
+        "start": 58.307,
+        "end": 58.835
+      },
+      {
+        "text": "la",
+        "start": 58.993,
+        "end": 59.078
+      },
+      {
+        "text": "tierra",
+        "start": 59.119,
+        "end": 59.373
+      },
+      {
+        "text": "se",
+        "start": 59.415,
+        "end": 59.489
+      },
+      {
+        "text": "deslizó",
+        "start": 59.542,
+        "end": 59.964
+      },
+      {
+        "text": "sobre",
+        "start": 60.038,
+        "end": 60.27
+      },
+      {
+        "text": "casas",
+        "start": 60.333,
+        "end": 60.66
+      },
+      {
+        "text": "del",
+        "start": 60.703,
+        "end": 60.809
+      },
+      {
+        "text": "barrio.",
+        "start": 60.871,
+        "end": 61.399
+      },
+      {
+        "text": "La",
+        "start": 61.8,
+        "end": 61.917
+      },
+      {
+        "text": "Conred",
+        "start": 61.969,
+        "end": 62.412
+      },
+      {
+        "text": "contó",
+        "start": 62.487,
+        "end": 62.782
+      },
+      {
+        "text": "3",
+        "start": 62.888,
+        "end": 63.099
+      },
+      {
+        "text": "viviendas",
+        "start": 63.151,
+        "end": 63.627
+      },
+      {
+        "text": "con",
+        "start": 63.679,
+        "end": 63.795
+      },
+      {
+        "text": "daño",
+        "start": 63.848,
+        "end": 64.09
+      },
+      {
+        "text": "moderado",
+        "start": 64.122,
+        "end": 64.619
+      },
+      {
+        "text": "y",
+        "start": 64.809,
+        "end": 64.893
+      },
+      {
+        "text": "7",
+        "start": 64.999,
+        "end": 65.305
+      },
+      {
+        "text": "personas",
+        "start": 65.358,
+        "end": 65.896
+      },
+      {
+        "text": "afectadas.",
+        "start": 65.949,
+        "end": 66.888
+      },
+      {
+        "text": "En",
+        "start": 67.333,
+        "end": 67.46
+      },
+      {
+        "text": "la",
+        "start": 67.491,
+        "end": 67.534
+      },
+      {
+        "text": "madrugada",
+        "start": 67.576,
+        "end": 68.093
+      },
+      {
+        "text": "del",
+        "start": 68.146,
+        "end": 68.272
+      },
+      {
+        "text": "10",
+        "start": 68.347,
+        "end": 68.611
+      },
+      {
+        "text": "de",
+        "start": 68.673,
+        "end": 68.737
+      },
+      {
+        "text": "febrero",
+        "start": 68.79,
+        "end": 69.243
+      },
+      {
+        "text": "de",
+        "start": 69.296,
+        "end": 69.36
+      },
+      {
+        "text": "2025,",
+        "start": 69.412,
+        "end": 70.774
+      },
+      {
+        "text": "un",
+        "start": 70.911,
+        "end": 71.027
+      },
+      {
+        "text": "bus",
+        "start": 71.081,
+        "end": 71.26
+      },
+      {
+        "text": "perdió",
+        "start": 71.312,
+        "end": 71.629
+      },
+      {
+        "text": "el",
+        "start": 71.671,
+        "end": 71.713
+      },
+      {
+        "text": "control",
+        "start": 71.777,
+        "end": 72.167
+      },
+      {
+        "text": "en",
+        "start": 72.21,
+        "end": 72.251
+      },
+      {
+        "text": "la",
+        "start": 72.294,
+        "end": 72.347
+      },
+      {
+        "text": "Calzada",
+        "start": 72.4,
+        "end": 72.874
+      },
+      {
+        "text": "La",
+        "start": 72.917,
+        "end": 72.991
+      },
+      {
+        "text": "Paz.",
+        "start": 73.043,
+        "end": 73.465
+      },
+      {
+        "text": "Golpeó",
+        "start": 73.761,
+        "end": 74.172
+      },
+      {
+        "text": "a",
+        "start": 74.225,
+        "end": 74.247
+      },
+      {
+        "text": "2",
+        "start": 74.289,
+        "end": 74.426
+      },
+      {
+        "text": "vehículos",
+        "start": 74.49,
+        "end": 75.006
+      },
+      {
+        "text": "y",
+        "start": 75.091,
+        "end": 75.122
+      },
+      {
+        "text": "cayó",
+        "start": 75.207,
+        "end": 75.534
+      },
+      {
+        "text": "al",
+        "start": 75.587,
+        "end": 75.651
+      },
+      {
+        "text": "barranco,",
+        "start": 75.703,
+        "end": 76.4
+      },
+      {
+        "text": "junto",
+        "start": 76.537,
+        "end": 76.821
+      },
+      {
+        "text": "al",
+        "start": 76.853,
+        "end": 76.906
+      },
+      {
+        "text": "puente",
+        "start": 76.97,
+        "end": 77.391
+      },
+      {
+        "text": "y",
+        "start": 77.581,
+        "end": 77.687
+      },
+      {
+        "text": "no",
+        "start": 77.846,
+        "end": 78.014
+      },
+      {
+        "text": "desde",
+        "start": 78.067,
+        "end": 78.362
+      },
+      {
+        "text": "él.",
+        "start": 78.437,
+        "end": 78.806
+      },
+      {
+        "text": "Murieron",
+        "start": 79.271,
+        "end": 79.756
+      },
+      {
+        "text": "54",
+        "start": 79.82,
+        "end": 80.832
+      },
+      {
+        "text": "personas.",
+        "start": 80.885,
+        "end": 81.814
+      },
+      {
+        "text": "Para",
+        "start": 82.267,
+        "end": 82.489
+      },
+      {
+        "text": "llegar,",
+        "start": 82.509,
+        "end": 82.837
+      },
+      {
+        "text": "los",
+        "start": 82.869,
+        "end": 82.974
+      },
+      {
+        "text": "bomberos",
+        "start": 83.016,
+        "end": 83.343
+      },
+      {
+        "text": "cruzaron",
+        "start": 83.386,
+        "end": 83.819
+      },
+      {
+        "text": "a",
+        "start": 83.881,
+        "end": 83.903
+      },
+      {
+        "text": "pie",
+        "start": 83.956,
+        "end": 84.177
+      },
+      {
+        "text": "el",
+        "start": 84.209,
+        "end": 84.272
+      },
+      {
+        "text": "asentamiento.",
+        "start": 84.325,
+        "end": 85.222
+      },
+      {
+        "text": "Los",
+        "start": 85.57,
+        "end": 85.718
+      },
+      {
+        "text": "vecinos",
+        "start": 85.771,
+        "end": 86.246
+      },
+      {
+        "text": "ayudaron",
+        "start": 86.33,
+        "end": 86.71
+      },
+      {
+        "text": "a",
+        "start": 86.752,
+        "end": 86.773
+      },
+      {
+        "text": "subir",
+        "start": 86.805,
+        "end": 87.059
+      },
+      {
+        "text": "los",
+        "start": 87.1,
+        "end": 87.206
+      },
+      {
+        "text": "cuerpos",
+        "start": 87.259,
+        "end": 87.649
+      },
+      {
+        "text": "y",
+        "start": 87.839,
+        "end": 87.924
+      },
+      {
+        "text": "cedieron",
+        "start": 87.977,
+        "end": 88.346
+      },
+      {
+        "text": "un",
+        "start": 88.43,
+        "end": 88.494
+      },
+      {
+        "text": "salón",
+        "start": 88.558,
+        "end": 88.906
+      },
+      {
+        "text": "para",
+        "start": 88.959,
+        "end": 89.127
+      },
+      {
+        "text": "la",
+        "start": 89.169,
+        "end": 89.233
+      },
+      {
+        "text": "morgue.",
+        "start": 89.286,
+        "end": 89.95
+      },
+      {
+        "text": "Todo",
+        "start": 90.4,
+        "end": 90.791
+      },
+      {
+        "text": "lo",
+        "start": 90.865,
+        "end": 90.959
+      },
+      {
+        "text": "que",
+        "start": 91.002,
+        "end": 91.096
+      },
+      {
+        "text": "cae",
+        "start": 91.16,
+        "end": 91.508
+      },
+      {
+        "text": "a",
+        "start": 91.55,
+        "end": 91.572
+      },
+      {
+        "text": "ese",
+        "start": 91.645,
+        "end": 91.846
+      },
+      {
+        "text": "barranco",
+        "start": 91.888,
+        "end": 92.447
+      },
+      {
+        "text": "les",
+        "start": 92.511,
+        "end": 92.637
+      },
+      {
+        "text": "cae",
+        "start": 92.69,
+        "end": 92.902
+      },
+      {
+        "text": "a",
+        "start": 92.933,
+        "end": 92.965
+      },
+      {
+        "text": "ellos.",
+        "start": 93.038,
+        "end": 93.44
+      },
+      {
+        "text": "Y",
+        "start": 93.661,
+        "end": 93.735
+      },
+      {
+        "text": "esa",
+        "start": 93.841,
+        "end": 93.999
+      },
+      {
+        "text": "madrugada,",
+        "start": 94.052,
+        "end": 94.633
+      },
+      {
+        "text": "fueron",
+        "start": 94.695,
+        "end": 95.013
+      },
+      {
+        "text": "ellos",
+        "start": 95.118,
+        "end": 95.476
+      },
+      {
+        "text": "los",
+        "start": 95.529,
+        "end": 95.656
+      },
+      {
+        "text": "que",
+        "start": 95.698,
+        "end": 95.762
+      },
+      {
+        "text": "abrieron",
+        "start": 95.783,
+        "end": 96.11
+      },
+      {
+        "text": "la",
+        "start": 96.152,
+        "end": 96.215
+      },
+      {
+        "text": "puerta.",
+        "start": 96.258,
+        "end": 96.986
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        42.7333,
+        67.3333
+      ]
+    },
+    "seguir": {
+      "t": 38.9,
+      "dur": 3.0
+    },
+    "pie": "Ilustración: esquema genérico, no un plano del lugar · Datos: Prensa Libre, La Hora, Conred, Inacif",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 91.6,
+      "frase": "Todo lo que cae al barranco les cae a ellos.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "barranco": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 1958,
+      "tamano_m": 900,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "barranco",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "barranco",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 70,
+          "personas": 12,
+          "vehiculos": 0,
+          "sectores": 4,
+          "calzada": true,
+          "baranda": true,
+          "tiembla": true,
+          "encuadre": "corte",
+          "despejar": true,
+          "semilla": 1
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "barranco.tablero-este",
+            "barranco.tablero-oeste"
+          ],
+          "tipos": {
+            "carro": 6,
+            "bus": 1,
+            "camion": 2,
+            "moto": 2
+          },
+          "densidad": 14,
+          "vel_kmh": 40
+        },
+        {
+          "id": "camion-guia",
+          "tipo": "actor",
+          "objeto": "camion",
+          "camino": "barranco.tablero-oeste",
+          "claves": [
+            {
+              "t": 0,
+              "s": "30%",
+              "vel_kmh": 35
+            }
+          ]
+        }
+      ],
+      "escena": {
+        "que_pasa": "Vida diaria de un asentamiento en la ladera de un barranco urbano, bajo un puente de vigas de acero por el que pasa el tráfico de la capital; el río corre al fondo.",
+        "quien": "vecinos del barrio (muñecos sin rostro) que caminan por las veredas, cargan y están en sus patios; arriba, conductores (los vehículos)",
+        "con_que": "el puente de vigas de acero, casas de block, madera y lámina apiñadas, el relleno de tierra y basura de la ladera, el río que sirve de drenaje; carros, buses y camiones arriba",
+        "se_mueve": "el tráfico en el tablero en los dos sentidos; la casa bajo la viga tiembla cuando pasa un camión; la gente camina y carga entre las casas; la cámara baja de la baranda a los techos y al río",
+        "sostiene": [
+          {
+            "que": "casas de lámina bajo las vigas, techo a unos 3 m",
+            "hecho": "visual_barranco-h01"
+          },
+          {
+            "que": "ladera de relleno de tierra y basura con el río al fondo",
+            "hecho": "visual_barranco-h08"
+          },
+          {
+            "que": "vida de día en la calle, casas de lámina",
+            "hecho": "visual_barranco-h05"
+          },
+          {
+            "que": "casas pequeñas con gente en patios",
+            "hecho": "visual_barranco-h10"
+          },
+          {
+            "que": "puente de acero de unos 240 m; apoyos genéricos",
+            "hecho": "visual_barranco-h12"
+          },
+          {
+            "que": "mezcla y cantidad de vehículos en el tablero, color del acero",
+            "generico": true
+          },
+          {
+            "que": "la casa bajo la viga que cruje cuando pasan camiones (ejemplo)",
+            "hecho": "visual_barranco-h03"
+          },
+          {
+            "que": "inaugurado en 1958",
+            "hecho": "puente-h01"
+          },
+          {
+            "que": "cantidad de casas, trazo de veredas y gradas, apoyos del puente",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "grieta": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2016,
+      "tamano_m": 800,
+      "estilo": "dia",
+      "protagonista": "ladera",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ladera",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "casas": 120,
+          "personas": 12,
+          "vehiculos": 0,
+          "sectores": 4,
+          "encuadre": "sector",
+          "calzada": false,
+          "baranda": false,
+          "tiembla": false,
+          "despejar": false,
+          "semilla": 3
+        }
+      ],
+      "escena": {
+        "que_pasa": "En el sector 3, una tubería de agua con fuga lava el relleno y se abre una grieta larga entre las casas; la Conred marca viviendas inhabitables y unas pocas familias salen, la mayoría se queda.",
+        "quien": "familias del sector 3 (unas salen con bultos, la mayoría sigue en sus casas y patios)",
+        "con_que": "la tubería bajo la ladera, la grieta en el suelo y en los muros, las casas marcadas",
+        "se_mueve": "el agua de la fuga, la grieta que corre como una línea oscura por el relleno entre las casas y parte un muro, algunas casas vacías y dos figuras que salen con bultos; sin casas marcadas que se puedan contar",
+        "sostiene": [
+          {
+            "que": "ladera de tierra y basura con el río al fondo",
+            "hecho": "visual-grieta-h01"
+          },
+          {
+            "que": "casas de block, madera y lámina apiñadas",
+            "hecho": "visual-grieta-h02"
+          },
+          {
+            "que": "fuga de tubería y grieta de unos 50 m en el sector 3; 30 inhabitables",
+            "hecho": "visual-grieta-h03"
+          },
+          {
+            "que": "pocas casas vacías y pocos salen con bultos; la mayoría se queda",
+            "hecho": "visual-grieta-h04"
+          },
+          {
+            "que": "luz de día genérica, septiembre de 2016",
+            "hecho": "visual-grieta-h09"
+          },
+          {
+            "que": "el trazo de la grieta entre las casas y qué casas son",
+            "generico": true
+          }
+        ]
+      },
+      "hora": "dia"
+    },
+    "deslave": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2023,
+      "tamano_m": 800,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "talud",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "talud",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "casas": 50,
+          "personas": 8,
+          "vehiculos": 4,
+          "encuadre": "talud",
+          "calzada": false,
+          "semilla": 7
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una mañana, una parte del talud de la ladera se desliza con tierra y escombro sobre unas casas; la gente sale a ver y luego llegan cuadrillas a quitar escombro y estabilizar.",
+        "quien": "vecinos que salen de sus casas y miran; cuadrilla municipal con palas",
+        "con_que": "tierra, escombro y polvo; herramientas de mano genéricas de la cuadrilla municipal",
+        "se_mueve": "el talud que se desprende y baja, el polvo, la gente que sale; después, palas que descombran",
+        "sostiene": [
+          {
+            "que": "de día, mañana del 3 de octubre de 2023, bajo el puente",
+            "hecho": "visual-deslave-h01"
+          },
+          {
+            "que": "un talud que baja con tierra sobre casas (forma ilustrativa)",
+            "hecho": "visual-deslave-h04"
+          },
+          {
+            "que": "material sobre casas de la parte baja, sin heridos",
+            "hecho": "visual-deslave-h05"
+          },
+          {
+            "que": "3 casas con daño moderado y 7 personas (Conred)",
+            "hecho": "visual-deslave-c01"
+          },
+          {
+            "que": "cuadrilla municipal descombrando con herramientas genéricas",
+            "hecho": "visual-deslave-h07"
+          },
+          {
+            "que": "tamaño del deslave, color de la tierra, aspecto de las casas",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "bus": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 2025,
+      "tamano_m": 800,
+      "estilo": "noche",
+      "protagonista": "borde",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "borde",
+          "tipo": "barrancopuente",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "casas": 60,
+          "personas": 0,
+          "vehiculos": 3,
+          "calzada": true,
+          "baranda": true,
+          "encuadre": "calzada",
+          "semilla": 11
+        }
+      ],
+      "escena": {
+        "que_pasa": "De madrugada, un bus extraurbano baja por la calzada que corre por el borde del barranco, pierde el control, golpea a dos vehículos, atraviesa la baranda y cae ladera abajo hasta el río, junto al puente y no desde él.",
+        "quien": "nadie",
+        "con_que": "bus extraurbano, dos vehículos, la baranda metálica, la calzada con faroles, el puente al fondo",
+        "se_mueve": "el bus que baja y se va de lado, los dos vehículos golpeados, la baranda que cede, el bus que rueda por la ladera y queda en el río",
+        "sostiene": [
+          {
+            "que": "el bus cae junto al puente, no desde él, por la Calzada La Paz; golpea dos vehículos",
+            "hecho": "bus-h05"
+          },
+          {
+            "que": "baranda atravesada; el bus queda boca abajo, medio sumergido",
+            "hecho": "visual-bus-h05"
+          },
+          {
+            "que": "el bus termina en el río bajo el puente",
+            "hecho": "visual-bus-h04"
+          },
+          {
+            "que": "ambiente oscuro de madrugada",
+            "hecho": "visual-bus-h06"
+          },
+          {
+            "que": "bus genérico, sin empresa ni rótulo",
+            "hecho": "visual-bus-h01"
+          },
+          {
+            "que": "lado del barranco, trazo de la caída, baranda y vehículos golpeados",
+            "generico": true
+          }
+        ]
+      }
+    },
+    "morgue": {
+      "escala": "esquema",
+      "receta": "ciudad",
+      "horizonte": "ciudad",
+      "semilla": 210,
+      "tamano_m": 500,
+      "estilo": "contorno",
+      "protagonista": "morgue",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "morgue",
+          "tipo": "salonmorgue",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "bomberos": 4,
+          "vecinos": 8,
+          "camillas": 3,
+          "bajan_s": 0.3,
+          "suben_s": 3.0,
+          "puerta_s": 4.5,
+          "semilla": 1
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": "morgue.explanada",
+          "rumbo": 90,
+          "pose": "hablar"
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "morgue.explanada",
+          "rumbo": 270,
+          "pose": "hablar"
+        }
+      ],
+      "escena": {
+        "que_pasa": "Tras la caída, los bomberos cruzan a pie el asentamiento para llegar al río; los vecinos ayudan a subir los cuerpos por la ladera hasta un salón comunal que ceden como morgue provisional.",
+        "quien": "bomberos y vecinos del asentamiento (muñecos sin rostro)",
+        "con_que": "camillas cubiertas, la vereda entre las casas, el salón comunal con la puerta abierta",
+        "se_mueve": "bomberos que bajan por la vereda; vecinos y bomberos que suben camillas; la puerta del salón que se abre",
+        "sostiene": [
+          {
+            "que": "un salón comunal como morgue temporal, puerta abierta (galera genérica)",
+            "hecho": "visual-morgue-h01"
+          },
+          {
+            "que": "bomberos que cruzan a pie el asentamiento",
+            "hecho": "visual-morgue-h02"
+          },
+          {
+            "que": "camillas cubiertas que suben con ayuda de vecinos (solo bultos)",
+            "hecho": "visual-morgue-h03"
+          },
+          {
+            "que": "veredas angostas entre casas",
+            "hecho": "visual-morgue-h05"
+          },
+          {
+            "que": "tamaño y material del salón, cuántos bomberos, vecinos y camillas",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "barranco-1",
+      "mundo": "barranco",
+      "desde": 0.0,
+      "hasta": 42.7333,
+      "camara": [
+        {
+          "mira": "barranco.puente",
+          "azimut": 150,
+          "elevacion": 22,
+          "dist_m": 440,
+          "t": 0.0
+        },
+        {
+          "mira": "barranco.ladera",
+          "azimut": 130,
+          "elevacion": 18,
+          "dist_m": 260,
+          "t": 4.7667
+        },
+        {
+          "mira": "barranco.puente",
+          "azimut": 155,
+          "elevacion": 22,
+          "dist_m": 360,
+          "t": 6.7667
+        },
+        {
+          "mira": "barranco.puente",
+          "azimut": 175,
+          "elevacion": 22,
+          "dist_m": 330,
+          "t": 13.6333
+        },
+        {
+          "mira": "barranco.rio",
+          "azimut": 165,
+          "elevacion": 28,
+          "dist_m": 240,
+          "t": 16.0
+        },
+        {
+          "mira": "barranco.sector-2",
+          "azimut": 140,
+          "elevacion": 34,
+          "dist_m": 160,
+          "t": 17.1
+        },
+        {
+          "mira": "barranco.sector-3",
+          "azimut": 130,
+          "elevacion": 40,
+          "dist_m": 190,
+          "t": 21.6
+        },
+        {
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 140,
+          "elevacion": 20,
+          "dist_m": 90,
+          "t": 24.3667
+        },
+        {
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 150,
+          "elevacion": 12,
+          "dist_m": 45,
+          "t": 27.1
+        },
+        {
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 120,
+          "elevacion": 10,
+          "dist_m": 32,
+          "t": 31.4333
+        },
+        {
+          "mira": "barranco.ladera",
+          "azimut": 110,
+          "elevacion": 24,
+          "dist_m": 110,
+          "t": 34.1667
+        },
+        {
+          "mira": "barranco.ladera",
+          "azimut": 90,
+          "elevacion": 40,
+          "dist_m": 260,
+          "t": 42.3
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "barranco.tablero"
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "barranco",
+          "t": 3.2667
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "barranco.tablero",
+          "t": 12.5
+        },
+        {
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "barranco.sector-2",
+          "t": 17.3667
+        },
+        {
+          "dur": 3,
+          "tipo": "resaltar",
+          "lugar": "barranco.techo-bajo-viga",
+          "t": 27.1
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barranco.techo-bajo-viga",
+          "sfx": "grave",
+          "t": 28.6333
+        },
+        {
+          "dur": 1.6,
+          "tipo": "resaltar",
+          "lugar": "barranco.sector-4",
+          "t": 40.0
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "barranco.puente",
+          "texto": "Puente Belice",
+          "sub": "inaugurado en 1958",
+          "alto": 20,
+          "t": 5.3,
+          "hasta": 8.3
+        },
+        {
+          "lugar": "barranco.sector-2",
+          "texto": "Jesús de la Buena Esperanza",
+          "sub": "en la ladera",
+          "alto": 25,
+          "t": 17.1333,
+          "hasta": 24.8333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "barranco.techo-bajo-viga"
+          ],
+          "radio_m": 5,
+          "periodo_s": 0.8,
+          "anillos": 2,
+          "t": 29.8667,
+          "hasta": 31.6667
+        },
+        {
+          "tipo": "medida",
+          "en": "barranco.techo-bajo-viga",
+          "radio_m": 3,
+          "forma": "regla",
+          "rotulo": "3 m",
+          "t": 25.9667,
+          "hasta": 31.6667
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "barranco.ladera"
+          ],
+          "radio_m": 60,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 31.6667,
+          "hasta": 42.7333
+        }
+      ]
+    },
+    {
+      "id": "grieta-2",
+      "mundo": "grieta",
+      "desde": 42.7333,
+      "hasta": 55.0667,
+      "camara": [
+        {
+          "mira": "ladera.encuadre",
+          "azimut": 100,
+          "elevacion": 26,
+          "dist_m": 130,
+          "t": 42.7333
+        },
+        {
+          "mira": "ladera.encuadre",
+          "azimut": 90,
+          "elevacion": 30,
+          "dist_m": 85,
+          "t": 46.4333
+        },
+        {
+          "mira": "ladera.encuadre",
+          "azimut": 80,
+          "elevacion": 26,
+          "dist_m": 95,
+          "t": 49.5667
+        },
+        {
+          "mira": "ladera.encuadre",
+          "azimut": 95,
+          "elevacion": 20,
+          "dist_m": 90,
+          "t": 53.2
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 10,
+          "tipo": "agrietar",
+          "pieza": "ladera",
+          "largo_m": 50,
+          "ancho_cm": 30,
+          "fuga": true,
+          "marcadas": 0,
+          "vacias": 5,
+          "salen": 2,
+          "muro": true,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "grave",
+          "sector": 3,
+          "t": 44.9667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "deslave-3",
+      "mundo": "deslave",
+      "desde": 55.0667,
+      "hasta": 67.3333,
+      "camara": [
+        {
+          "mira": "talud.sector-4",
+          "azimut": 30,
+          "elevacion": 22,
+          "dist_m": 90,
+          "t": 55.0667
+        },
+        {
+          "mira": "talud.sector-4",
+          "azimut": 55,
+          "elevacion": 20,
+          "dist_m": 60,
+          "t": 62.7667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 5,
+          "tipo": "deslavebarrio",
+          "pieza": "talud",
+          "desde": "ladera",
+          "hacia": "sector-4",
+          "alto_m": 12,
+          "ancho_m": 25,
+          "casas": 3,
+          "polvo": true,
+          "salen": 6,
+          "cuadrilla": 3,
+          "cuadrilla_desde": 6,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "impacto",
+          "t": 59.0
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "bus-4",
+      "mundo": "bus",
+      "desde": 67.3333,
+      "hasta": 82.2667,
+      "camara": [
+        {
+          "mira": "borde.bus-baranda",
+          "azimut": 150,
+          "elevacion": 26,
+          "dist_m": 150,
+          "t": 67.3333
+        },
+        {
+          "mira": "borde.bus-baranda",
+          "azimut": 140,
+          "elevacion": 26,
+          "dist_m": 115,
+          "t": 73.7667
+        },
+        {
+          "mira": "borde.bus-final",
+          "azimut": 110,
+          "elevacion": 46,
+          "dist_m": 100,
+          "t": 76.5333
+        },
+        {
+          "mira": "borde.bus-final",
+          "azimut": 100,
+          "elevacion": 82,
+          "dist_m": 52,
+          "t": 79.7667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 9,
+          "tipo": "caidabus",
+          "pieza": "borde",
+          "camino": "calzada",
+          "golpea": 2,
+          "baranda": true,
+          "queda": "boca_abajo",
+          "sumergido": 0.5,
+          "polvo": true,
+          "vel": 1,
+          "semilla": 1,
+          "sfx": "impacto",
+          "faro": true,
+          "t": 70.9
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "borde.bus-baranda",
+          "texto": "La calzada",
+          "sub": "junto al puente",
+          "t": 72.0333,
+          "hasta": 75.0333
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "morgue-5",
+      "mundo": "morgue",
+      "desde": 82.2667,
+      "hasta": 90.4,
+      "camara": [
+        {
+          "mira": "morgue.vereda",
+          "azimut": 0,
+          "elevacion": 20,
+          "dist_m": 52,
+          "t": 82.2667
+        },
+        {
+          "mira": "morgue.vereda",
+          "azimut": 20,
+          "elevacion": 18,
+          "dist_m": 42,
+          "t": 85.5667
+        },
+        {
+          "mira": "morgue.puerta",
+          "azimut": 10,
+          "elevacion": 13,
+          "dist_m": 22,
+          "t": 88.9
+        }
+      ],
+      "eventos": [],
+      "marcas": [
+        {
+          "lugar": "morgue.puerta",
+          "texto": "El salón comunal",
+          "sub": "morgue provisional",
+          "alto": 6,
+          "t": 87.7333,
+          "hasta": 90.4
+        }
+      ],
+      "transicion": "oscuro"
+    },
+    {
+      "id": "barranco-6",
+      "mundo": "barranco",
+      "desde": 90.4,
+      "hasta": 99.7667,
+      "camara": [
+        {
+          "mira": "barranco.ladera",
+          "azimut": 130,
+          "elevacion": 18,
+          "dist_m": 260,
+          "t": 90.4
+        },
+        {
+          "mira": "barranco.techo-bajo-viga",
+          "azimut": 140,
+          "elevacion": 14,
+          "dist_m": 60,
+          "t": 93.6667
+        },
+        {
+          "mira": "barranco.puente",
+          "azimut": 150,
+          "elevacion": 22,
+          "dist_m": 440,
+          "t": 97.0
+        }
+      ],
+      "eventos": [
+        {
+          "t": 90.4,
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barranco.ladera",
+          "sfx": "grave"
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "lugar": "barranco.sector-2",
+          "t": 94.7
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

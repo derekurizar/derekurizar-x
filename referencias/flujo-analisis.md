@@ -21,8 +21,8 @@ resuelve y propone el cambio al framework con su evidencia. El usuario aprueba c
 
 | Plataforma | Por publicación | Curva |
 |---|---|---|
-| TikTok | vistas, me gusta, comentarios, compartidos, guardados, seguidores, tiempo medio, completado, % «Para ti» | sí, por segundo |
-| YouTube | vistas, comentarios, «se quedaron viendo» (visto frente a deslizado), tiempo medio | no (en la web resumida) |
+| TikTok | vistas, me gusta, comentarios, compartidos, guardados, seguidores, tiempo medio, completado, fuentes de tráfico («Para ti», «Buscar»…) y términos de búsqueda | sí, por segundo |
+| YouTube | Shorts: vistas, comentarios, «se quedaron viendo» (visto frente a deslizado), tiempo medio · largos (`formato: largo`, m221): impresiones, CTR de la miniatura, fuentes de tráfico, tiempo medio y capítulos | Shorts no; largos sí, `curva_pct` (0–100 % de la duración) |
 | Facebook | vistas, seguidores netos, distribución (×), tiempo medio, vistas de 3 s y de 1 min | no |
 | Instagram | vistas, me gusta, comentarios, guardados, compartidos, seguidores; caption, fecha y duración por la API web | no |
 

@@ -100,6 +100,27 @@ ok(any(x.startswith("M3D2 ") and "no está en el catálogo" in x for x in f), "v
 f, av = fallas_de(lambda m: m["eventos"][2].update(color="rojo"))
 ok(not f and any("`color`" in a for a in av), "validador: un parámetro que la ficha no declara debe avisar (no fallar): %s · %s" % (f[:2], av))
 
+# m410: `lista_objetos` (una lista de {campo: valor}) con su esquema de `campos`, en la ficha y en el validador
+_fl = {"tipo": "prueba", "clase": "pieza", "parametros": {"crestas": {"tipo": "lista_objetos", "requerido": True, "descripcion": "las crestas", "min": 1,
+       "campos": {"nombre": {"tipo": "texto", "requerido": True, "descripcion": "su nombre"},
+                  "puntos": {"tipo": "puntos", "requerido": True, "descripcion": "su traza"},
+                  "alto": {"tipo": "numero", "requerido": False, "descripcion": "metros", "rango": [0, 5000], "defecto": 1000}}}}}
+_r = M3.validar_campos({"crestas": [{"nombre": "Merendón", "puntos": [[-89.5, 15.0], [-89.2, 15.1]]}]}, _fl, "prueba")
+ok(_r["crestas"][0]["alto"] == 1000, "m410: lista_objetos debía validar cada objeto y poner sus defectos: %s" % _r)
+for _mal, _que in (([{"puntos": [[0, 0]]}], "falta `nombre`"), ([{"nombre": "x", "puntos": [[0, 0]], "alto": 9999}], "va de"), ("x", "lista de objetos"), ([], "al menos 1")):
+    try:
+        M3.validar_campos({"crestas": _mal}, _fl, "prueba")
+        ok(False, "m410: lista_objetos debía fallar M3D2 con %r" % (_mal,))
+    except M3.Falla as e:
+        ok(_que in str(e), "m410: lista_objetos con %r debía decir «%s»: %s" % (_mal, _que, e))
+_fi = M3.cargar_json(os.path.join(M3.MOTOR, "piezas", "ruta.json"))
+_fi["parametros"]["crestas"] = dict(_fl["parametros"]["crestas"], requerido=False)
+_fr = M3.revisar_ficha(_fi, "pieza", "ruta", os.path.join(M3.MOTOR, "piezas", "ruta.js"))
+ok(not any("crestas" in x for x in _fr), "m410: una ficha con lista_objetos y sus campos debía pasar: %s" % _fr)
+_fi["parametros"]["crestas"] = {"tipo": "lista_objetos", "requerido": False, "descripcion": "sin campos"}
+ok(any("`campos`" in x for x in M3.revisar_ficha(_fi, "pieza", "ruta", os.path.join(M3.MOTOR, "piezas", "ruta.js"))),
+   "m410: lista_objetos sin `campos` debía fallar en la ficha")
+
 # ---------- 3. Blender: un tipo que solo dibuja three.js ----------
 v_real = dict(M3.vocabulario())
 try:
@@ -134,7 +155,10 @@ ok(not re.search(r"tipo\"?\]?\s*==\s*[\"'](ruptura|onda|deslizar|resaltar|encend
 # ---------- 6. lo que lee la orquestación ----------
 L = M3.lineas_catalogo("realizador")
 ok(any("`ruptura`" in x and "\"dice\"" in x for x in L), "catálogo legible: el del realizador debe traer los eventos con `dice`")
-ok(len("\n".join(M3.lineas_catalogo("critico", escala="pais")).splitlines()) <= 40, "catálogo legible: el del crítico debe caber en una página")
+_cr = M3.lineas_catalogo("critico", escala="pais")
+ok(len("\n".join(_cr).splitlines()) <= 40, "catálogo legible: el del crítico debe caber en una página")
+ok(sum(1 for x in _cr if x.startswith("- Piezas")) == 1 and any("`mapadato`" in x for x in _cr if x.startswith("- Piezas")),
+   "m446: el catálogo del crítico va en una línea por clase con sus tipos: %s" % _cr[:3])
 
 shutil.rmtree(TMP, ignore_errors=True)
 for x in F:

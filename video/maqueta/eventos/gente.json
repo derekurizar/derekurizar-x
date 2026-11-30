@@ -1,0 +1,131 @@
+{
+ "tipo": "gente",
+ "clase": "evento",
+ "cuando": "lo que hace el pueblo de 100: se marcan los X de cada 100, se reparten en barrios, se van, llegan, se ordenan por edad o en filas",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "pueblo"
+   ],
+   "requerido": true,
+   "descripcion": "el pueblo"
+  },
+  "accion": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "marcar",
+    "repartir",
+    "salen",
+    "entran",
+    "ordenar",
+    "filas",
+    "tu",
+    "volver"
+   ],
+   "descripcion": "marcar (cuantos, tono, dentro) · repartir (grupos) · salen (quedan, hacia) · entran (cuantos, hacia, escala) · ordenar (grupos: filas de atrás al frente) · filas (montones) · tu (la persona «tú»: crema, un aro en el suelo y algo más grande) · volver"
+  },
+  "cuantos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    1000
+   ],
+   "descripcion": "marcar: cuántos dan el paso (el de la cifra verificada, de cada 100); entran: cuántos llegan"
+  },
+  "tono": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "acento",
+    "crema",
+    "gris",
+    "tenue"
+   ],
+   "defecto": "acento",
+   "descripcion": "el color de la camisa de los marcados (o de los que llegan)"
+  },
+  "dentro": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "marcar entre los ya marcados («de esos X, Y…»)"
+  },
+  "grupos": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "descripcion": "repartir/ordenar: [\"42:acento\", \"30:crema\", …] (N:tono), que suman el pueblo"
+  },
+  "quedan": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    1000
+   ],
+   "descripcion": "salen: cuántos siguen en la plaza al terminar"
+  },
+  "hacia": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "este",
+    "oeste"
+   ],
+   "defecto": "este",
+   "descripcion": "salen: hacia dónde se van; entran: de dónde llegan (el contrario)"
+  },
+  "escala": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.4,
+    1.2
+   ],
+   "defecto": 1.0,
+   "descripcion": "entran: su tamaño (0.6: niños que nacen)"
+  },
+  "montones": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 10,
+   "descripcion": "filas: diez números (lo de cada décimo, del que menos al que más), como textos"
+  },
+  "paso_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "descripcion": "marcar: cuántos metros avanzan los marcados hacia la cámara (sin él, media separación; 0.35 de la separación si `dentro`); dan el paso con un salto corto"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "necesita": [
+  "pueblo"
+ ],
+ "nivel": "evento",
+ "contiene": [],
+ "animado": "cada persona en su turno: un paso, una caminata, un cambio de color",
+ "gente": "las del pueblo",
+ "ejemplo": {
+  "t": 0.0,
+  "dur": 2.5,
+  "tipo": "gente",
+  "pieza": "pueblo",
+  "accion": "marcar",
+  "cuantos": 40
+ }
+}

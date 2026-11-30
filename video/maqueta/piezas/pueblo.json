@@ -1,0 +1,94 @@
+{
+ "tipo": "pueblo",
+ "clase": "pieza",
+ "cuando": "pueblo de 100 (/pueblo-100): personas o casas en una plaza que se marcan, se reparten (publica «<id>.<k>.barrio-N» por reparto) o se van",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": false,
+   "defecto": "centro",
+   "descripcion": "el centro del pueblo (un lugar del mundo o [x, y] en metros)"
+  },
+  "n": {
+   "tipo": "entero",
+   "requerido": false,
+   "valores": [
+    100,
+    1000
+   ],
+   "defecto": 100,
+   "descripcion": "100; 1000 solo si el dato es menor que 1 de cada 100"
+  },
+  "objeto": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "persona",
+    "casa"
+   ],
+   "defecto": "persona",
+   "descripcion": "persona; casa si el dato es de hogares (de cada 100 hogares…): el tono de `gente` pinta la casa entera (techo, paredes, cumbrera, aleros y puerta) y, al marcar, las casas no avanzan ni saltan (solo cambian de tono, en ola; `paso_m` lo pide explícito). Con casas, las sin marcar (gris, tenue) van en un neutro que se aparta del acento en cualquier paleta; cien casas a 11 m miden ≈ 107 m de lado y se leen de 40 a 260 m (dos pueblos lado a lado, ≈ 250 m)"
+  },
+  "separacion_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.8,
+    30
+   ],
+   "descripcion": "metros entre una y otra (por defecto 1.5 personas, 11 casas)"
+  },
+  "entran_max": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    200
+   ],
+   "defecto": 0,
+   "descripcion": "cuántas más pueden llegar con `gente` entran (los nacimientos de un año)"
+  },
+  "plaza": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "dibuja la losa de la plaza debajo"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "casa"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "plaza de losas con juntas",
+  "cien personas de pie (camisa en el tono de su marca) o cien casas de dos aguas (techo, paredes, zócalo, cumbrera, aleros, puerta y ventanas, todo en el tono de su marca; las sin marcar en un neutro)",
+  "barrios o filas de un reparto, con su calle entre grupos",
+  "montones de monedas (en filas)",
+  "quien llega o se va caminando por el borde"
+ ],
+ "animado": "las personas dan un paso al frente y su camisa se enciende, caminan a su barrio o a su fila, se van caminando o llegan; los montones crecen; las casas cambian de tono en ola y se mudan de barrio. Con casas, los gates miden cada casa (8 × 7 × 6 m) y, si hay `cocinas`, su humo (vida mientras la señal sigue) y su cilindro (quieto)",
+ "gente": true,
+ "distancia_m": [
+  20,
+  260
+ ],
+ "caja_m": [
+  16,
+  16,
+  2
+ ],
+ "ejemplo": {
+  "id": "pueblo",
+  "tipo": "pueblo",
+  "lugar": "centro",
+  "n": 100,
+  "objeto": "casa"
+ }
+}

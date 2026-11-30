@@ -14,7 +14,8 @@ Lo propio del vertical:
     cita y el documento que la voz lee no cuentan (se entintan o se subrayan con la voz).
 
 El guion visual es TRABAJO/plano.json, con el mismo esquema del 16:9 (mesas → golpes con `dice`), sin `x` ni `y`: el
-motor coloca por regla. Gates MV1–MV14 sobre los datos (nunca sobre píxeles): `plano --check`.
+motor coloca por regla. Gates MV1–MV25 sobre los datos (nunca sobre píxeles): `plano --check`. Con la foto del gancho (la del
+protagonista), el cuadro 0 la muestra a sangre y un corte la deja en la mesa (m225, MV22).
 
 Uso:
   video_hf.py piloto ORIGEN --trabajo DESTINO        copia un TRABAJO ya producido (misma voz) para rehacerlo en mesa
@@ -45,7 +46,8 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import video as VD   # noqa: E402
 import mesa as MS    # noqa: E402
 from mesa import (LEAD, FPS, HF_VERSION, leer, escribir, rel, falla, esc, cuadro, fichas, buscar, segmentos, eventos_de, lectura,   # noqa: E402
-                  retrato_de, renglones, tam_nombre, atlas, doc_de, Mesa, dibujar, colores, enlazar, hf, resumen_golpe, VD_mmss, numeros)
+                  retrato_de, renglones, tam_nombre, atlas, doc_de, Mesa, dibujar, colores, enlazar, hf, resumen_golpe, VD_mmss, numeros,
+                  CSS_OFICIO, colores_mesa, mezcla, MINI, usa_miniaturas, tres_js, SUPERFICIE_ACTO, ENTRADA_TIPO, entrada_de)
 
 # ---------- el cuadro ----------
 # arriba = y de la cabecera · x0–x1 = columna de la mesa (x1b bajo yb: ahí empiezan los iconos de la app) · y1 = fin de la mesa
@@ -56,6 +58,11 @@ FORMATOS = {
             "salida": "video_4x5.mp4", "segs": "segs_mesa_4x5", "escala": 0.87},   # la mesa del 4:5 es más baja: todo a escala, mismo reparto
 }
 TABLEROS_V = ("explica", "tarjeta", "cuenta", "hemiciclo", "vias", "deptos", "ranking", "mapa", "escala", "tiempo", "lupa", "cortina", "adivina")
+# /congreso en HyperFrames (2026-11-18): con la miniatura 3D del pleno en la biblioteca, la escena `hemiciclo` deja de ser un
+# tablero del motor propio y es una mesa de piezas: el minihemiciclo con los votos oficiales y las fichas de los nombrados
+HEMICICLO_3D = "minihemiciclo"
+if MS.modulos().get(HEMICICLO_3D):
+    TABLEROS_V = tuple(t for t in TABLEROS_V if t != "hemiciclo")
 TABLERO_FUERA_V = ("arriba", "chip", "ejemplo")         # lo que la mesa vertical pone por su cuenta (además de youtube.TABLERO_FUERA)
 TABLERO_RECORTE_V = "crop=950:1040:65:60"   # la columna segura de la página 4:5 (x 85–995, hasta donde irían los subtítulos)
 TABLERO_LADOS = (950, 1040)
@@ -63,8 +70,11 @@ TABLERO_LADOS = (950, 1040)
 PIEZAS_V = ("red", "barra")   # las piezas compuestas propias del vertical (dibujar_red, dibujar_barra); las demás las dibuja mesa.dibujar
 BARRAS_MIN, BARRAS_MAX = 2, 5   # la pieza `barra`: la comparación de 2 a 5 valores (la cifra con su medida)
 BARRA_FILA = 128
+PIEZAS_NUEVAS_V = MS.PIEZAS_OFICIO   # la mesa con oficio (2026-11-18): regla de años, módulo del constructor
+                                                                         # (video/mesa/modulos/) y las piezas para explicar (3b)
 REGLAS = {"MESA_S": (3.0, 24.0), "MESA_PIEZAS": 6, "HUECO_MAX_S": 4.0, "ENTRE_GOLPES_S": 0.4, "FOTO_USOS_MAX": 1, "FOTO_SEPARACION_S": 0,
-          "PROPIAS": ("cierre",), "TABLERO": TABLEROS_V, "TIPOS": MS.TIPOS + PIEZAS_V, "ARCHIVO": MS.ARCHIVO + ("red",),
+          "PROPIAS": ("cierre",), "TABLERO": TABLEROS_V, "TIPOS": MS.TIPOS + PIEZAS_V + PIEZAS_NUEVAS_V + MS.MARCAS_MESA, "ARCHIVO": MS.ARCHIVO + ("red", "cambio"),
+          "TABLERO_PIEZAS": ("tarjeta",),   # m320: la tarjeta puede contarse con piezas (`"tablero": false` en la mesa: una `barra`)
           "TABLERO_SOLO": True, "HUECO_TABLERO_S": 6.0,
           # la maqueta 3D (mesa.py): un clip del lienzo del tablero para los dos formatos; en un vertical caben pocas
           "MAQUETA_LIENZO": TABLERO_LADOS, "MAQUETA_CARPETA": "clips_maqueta", "MAQUETAS_MAX": 2, "MAQUETAS_CAP_MAX": None,
@@ -93,7 +103,9 @@ DOC_V = {"pagina": 938, "portada": 600, "portada_h": 620, "tab": (48, 640)}
 CSS = """
 @font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;src:url('assets/fonts/archivo-wdth.woff2') format('woff2')}
 @font-face{font-family:'JetBrains Mono';font-weight:100 800;src:url('assets/fonts/jetbrains-mono-var.woff2') format('woff2')}
-#root{position:absolute;inset:0;font-family:'Archivo',sans-serif;color:$tinta}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url('assets/fonts/instrument-serif-400i.woff2') format('woff2')}
+#root{position:absolute;inset:0;font-family:'Archivo',sans-serif;color:$tinta;--papel:$papel;--papel2:$papel2;--tinta:$tinta;--acento:$acento;--gris:$gris;--cafe:$cafe;--mesa:$mesa;--mesa2:$mesa2;--sepia:$sepia;--sepia2:$sepia2;--filo:$filo;--filo2:$filo2;--kraft:$kraft;$minivars}
+""" + CSS_OFICIO + """
 .pz{position:absolute}
 .mov{position:relative}
 .pila{position:relative;box-shadow:0 30px 60px rgba(0,0,0,.6),0 5px 12px rgba(0,0,0,.45)}
@@ -118,7 +130,8 @@ CSS = """
 .fecha .in{border:5px solid $tinta;padding:14px 26px 8px;text-align:center}
 .fecha .s{font-size:28px;font-weight:700}
 .fecha .b{font-size:170px;white-space:nowrap}
-.cal{background:$papel;text-align:center}
+.cal{background:$papel;text-align:center;position:relative}
+.cal .hoja{position:absolute;left:0;top:0;right:0;bottom:0;background:$papel;border-bottom:2px solid $papel2}
 .cal .top{background:$cafe;color:$papel;font-size:44px;padding:10px 0 8px}
 .cal .mes{font-size:160px;padding:18px 0 0}
 .cal .sub{font-size:28px;font-weight:700;padding:0 0 18px;color:$sepia2}
@@ -147,6 +160,13 @@ CSS = """
 .doc{background:$hoja;position:relative;overflow:hidden}
 .doc img{display:block;position:absolute}
 .doc .marca{position:absolute;background:$acento;mix-blend-mode:multiply;opacity:.85}
+.docf{background:$papel;padding:22px 26px 24px;display:flex;gap:24px;align-items:flex-start;border-top:12px solid $cafe}
+.docf .mini{flex:none;position:relative;overflow:hidden;background:$hoja;box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.docf .mini img{position:absolute;display:block}
+.docf .mini .marca{position:absolute;background:$acento;mix-blend-mode:multiply;opacity:.85}
+.docf .k{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;font-size:22px;color:$sepia;white-space:nowrap;overflow:hidden}
+.docf .t{font-size:40px;margin-top:6px}
+.docf .x{line-height:1.2;font-weight:600;margin-top:14px}
 .tab{position:absolute;background:$tinta;color:$papel;padding:12px 22px 10px;max-width:700px}
 .tab .cond{font-size:48px}
 .tab .mono{font-size:22px;color:$acento;margin-bottom:4px}
@@ -170,6 +190,8 @@ CSS = """
 .chip{display:inline-block;background:$papel;padding:16px 26px 12px;box-shadow:0 18px 36px rgba(0,0,0,.55);white-space:nowrap}
 .chip .cond{font-size:52px}
 .chip.ac{background:$acento}
+.acto{display:inline-block;background:$tinta;color:$papel;padding:16px 28px 14px;border-left:12px solid $cafe}
+.acto .k{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;font-size:22px;color:$gris;margin-bottom:8px;white-space:nowrap}
 .cuad{display:grid;grid-template-columns:repeat(6,40px);gap:9px;margin-top:14px}
 .cuad i{display:block;width:40px;height:40px;background:$acento;opacity:0}
 .cm{background:$papel;padding:14px 18px 12px;border-top:8px solid $cafe}
@@ -205,22 +227,63 @@ CSS = """
 """
 
 
-def mezcla(c1, c2, k):
-    """Un color entre dos hex (k = 0 → c1, 1 → c2)."""
-    a = [int(c1.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-    b = [int(c2.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-    return "#%02x%02x%02x" % tuple(int(round(x + (y - x) * k)) for x, y in zip(a, b))
-
-
 def colores_v(E):
-    """Los colores de la mesa: los del 16:9 más los tonos derivados (ningún hex suelto en el dibujo)."""
-    C = colores(E)
-    C.update(sepia=mezcla(C["tinta"], C["papel"], 0.36), sepia2=mezcla(C["tinta"], C["papel"], 0.14), sombra=mezcla(C["mesa2"], "#000000", 0.3),
-             hoja=mezcla(C["papel"], "#ffffff", 0.5), mar=mezcla(C["papel2"], C["cafe"], 0.1), tierra=mezcla(C["papel2"], C["cafe"], 0.34),
-             costa=mezcla(C["papel2"], C["tinta"], 0.5), luz=mezcla(C["mesa"], "#ffffff", 0.055), fondo=mezcla(C["mesa"], "#000000", 0.4),
-             filo="rgba(%d,%d,%d,.22)" % tuple(int(C["papel"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)),
-             filo2="rgba(%d,%d,%d,.85)" % tuple(int(C["papel"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)))
-    return C
+    """Los colores de la mesa vertical: los comunes de la mesa (mesa.colores_mesa, también los del 16:9)."""
+    return colores_mesa(E)
+
+
+def votacion_de(trabajo, clave):
+    """/congreso: la votación «decisiva» o «urgencia» de TRABAJO/votacion.json → dict o None."""
+    f = os.path.join(trabajo, "votacion.json")
+    if not os.path.exists(f):
+        return None
+    V = leer(f)
+    return V.get(clave or "decisiva") if isinstance(V.get(clave or "decisiva"), dict) else None
+
+
+def hemiciclo_datos(v):
+    """Los datos del minihemiciclo desde la votación oficial (el listado nominal): ningún número escrito a mano."""
+    return {"total": 160, "a_favor": v["favor"], "en_contra": v["contra"], "ausentes": v["ausente"], "umbral": v["umbral"],
+            "resultado": "Aprobada" if v["favor"] >= v["umbral"] else "No alcanzó"}
+
+
+def hemiciclo_golpes(trabajo, S, Gi, mostrados):
+    """/congreso, escena `hemiciclo` en la mesa: la primera de cada votación lleva el pleno en 3D (minihemiciclo, ≤ 2 por
+    video: la urgencia y la decisiva) con los votos oficiales y sus `_dice` en las palabras de la voz; los `focos` (los
+    diputados que la voz nombra) entran como fichas con su retrato y el sello de su voto."""
+    pal = S.get("palabras") or []
+    texto = [VD._plano(w["text"]) for w in pal]
+    vclave = Gi.get("votacion") or S.get("votacion") or "decisiva"
+    v = votacion_de(trabajo, vclave)
+    gs = []
+
+    def dice_de(n, desde=0):
+        for k in range(desde, len(texto)):
+            if re.sub(r"[^\d]", "", texto[k]) == str(n):
+                return " ".join(w["text"] for w in pal[max(0, k - 1):k + 1]).strip(" ,.;:")
+        return None
+    if v and vclave not in mostrados:
+        mostrados.add(vclave)
+        d = hemiciclo_datos(v)
+        for c, n in (("umbral", d["umbral"]), ("a_favor", d["a_favor"]), ("en_contra", d["en_contra"])):
+            x = dice_de(n)
+            if x:
+                d[c + "_dice"] = x
+        gs.append({"tipo": "modulo", "modulo": HEMICICLO_3D, "dice": " ".join(w["text"] for w in pal[:2]).strip(" ,.;:"), "datos": d,
+                   "pie": "Votación nominal · Congreso de la República"})
+    votos = {VD._plano(x.get("nombre") or ""): x.get("voto") for x in (v or {}).get("diputados") or [] if isinstance(x, dict)}
+    for fo in Gi.get("focos") or S.get("focos") or []:
+        nom = (fo or {}).get("diputado")
+        if not nom:
+            continue
+        ap = [w for w in VD._plano(nom).split() if len(w) > 3]
+        k = next((j for j, t_ in enumerate(texto) if t_ in ap), None)
+        voto = votos.get(VD._plano(nom)) or (fo or {}).get("voto")
+        g = {"tipo": "persona", "persona": nom, "dice": pal[k]["text"].strip(" ,.;:") if k is not None else None}
+        if voto in ("favor", "contra"):
+            g.update(sello="A FAVOR" if voto == "favor" else "EN CONTRA", sello_dice=g["dice"])
+        gs.append(g)
+    return [g for g in gs if g.get("dice")]
 
 
 def codigo(x):
@@ -295,24 +358,116 @@ def seguir_de(ctx):
     return round(min(cand)[1], 3) if cand else None
 
 
+ACTO_VACIAS = set("a al ante con de del desde e el en entre es hasta la las lo los mas o para por que se sin su sus u un una uno y".split())
+ACTO_ADELANTO_S = 4.0   # MV21: lo que el chip de acto puede adelantarse a la voz que dice lo que nombra (los casos marcados: 8, 11 y 13 s)
+
+
+def _sig(t):
+    """Una ficha del título que pesa (no es una palabra vacía ni una sílaba suelta)."""
+    return len(t) >= 4 and t not in ACTO_VACIAS
+
+
+def _raiz(t):
+    return t[:5] if len(t) >= 6 else t
+
+
+def acto_de(ctx, M):
+    """El rótulo de acto que trae la primera escena de una mesa (S.R del guion) → {titulo, lugar, cuando} o None."""
+    i0 = M["idx"][0]
+    R = ctx["es"][i0].get("R") if isinstance(ctx["es"][i0].get("R"), dict) else None
+    if not R or M["clase"] not in ("mesa", "maqueta"):
+        return None
+    tit = " ".join(w["text"] for w in R.get("titulo") or [] if isinstance(w, dict)).strip()
+    if not tit:
+        return None
+    return {"titulo": tit, "lugar": R.get("lugar") or "", "cuando": str(R.get("hasta") or R.get("desde") or "")}
+
+
+def acto_repetido(ctx, M, tit):
+    """m244/m311: lo que ya dice el rótulo de acto en la mesa → "" (nada) o qué lo dice: el golpe de arriba de la mesa o una
+    pieza del plano que ya escribe todas sus palabras de peso («Un video viral» bajo «El video viral»; «La masa madre» junto a
+    la nota «Masa madre»)."""
+    # todas las palabras del título que dicen algo (también las cortas: «Año», «San», «hoy»), y al menos una de peso
+    toks = {_raiz(t) for t in VD._plano(tit).split() if len(t) >= 3 and t not in ACTO_VACIAS}
+    if not any(_sig(t) for t in VD._plano(tit).split()):
+        return ""
+    for _, t in titulos_de(ctx, M):
+        if toks <= {_raiz(x) for x in VD._plano(t).split()}:
+            return "el golpe de arriba «%s»" % t
+    for g in M["golpes"]:
+        if not g.get("_acto") and toks <= {_raiz(x) for x in VD._plano(MS.textos_de(g)).split()}:
+            return "la pieza %s «%s»" % (g.get("tipo"), resumen_golpe(g)[:40])
+    return ""
+
+
+ACTO_VOZ_DESDE = "2026-11-20"   # m386: desde aquí el chip sin `acto_dice` entra con la primera palabra de su título que dice la voz
+
+
+def acto_por_voz(ctx, M, tit):
+    """m386: la primera palabra de peso del título del acto que dice la voz de su mesa → (segundo global, índice de la escena,
+    la palabra tal como suena) o None (la voz de la mesa no dice ninguna: el chip queda genérico, al abrir la mesa).
+    Compara por raíz: «Los discos» entra con «disco»; «Cinco locales», con «cinco»."""
+    raices = {_raiz(t) for t in VD._plano(tit).split() if _sig(t)}
+    if not raices:
+        return None
+    for i in M["idx"]:
+        for w in ctx["es"][i].get("palabras") or []:
+            x = VD._plano(w["text"]).strip()
+            if x and _sig(x) and _raiz(x) in raices:
+                return round(ctx["offs"][i] + w["start"], 3), i, w["text"].strip(",.;:¿?¡!«»\"")
+    return None
+
+
 def resolver_v(ctx, P):
-    """El plano resuelto (mesa.resolver) más lo que el vertical pone solo: el rótulo de acto de una escena abre su mesa como ficha."""
+    """El plano resuelto (mesa.resolver) más lo que el vertical pone solo: el rótulo de acto de una escena abre su mesa como
+    chip de acto (m244/m283/m311/m321/m346). El plano lo controla por mesa: `"rotulo": false` lo apaga, `"acto_dice"` lo hace
+    entrar con esas palabras de la voz (y no al abrir la mesa), `"rotulo": true` lo deja aunque repita algo (y al abrir la mesa).
+    Sin nada de eso, entra con la primera palabra de su título que dice la voz de la mesa, o queda genérico al abrirla (m386,
+    trabajos desde ACTO_VOZ_DESDE); el motor no lo pone si la mesa ya lo dice (el golpe de arriba o una pieza del plano con sus mismas palabras de peso) y le
+    quita la fecha si una pieza `fecha` de la mesa ya la muestra. Nunca «Acto N de M» (usuario, 2026-11-15)."""
     mesas, f = MS.resolver(ctx, P)
     es, offs = ctx["es"], ctx["offs"]
     for M in mesas:
+        M["golpes"] = [g for g in M["golpes"] if not g.get("_acto")]
+        R = acto_de(ctx, M)
+        if not R:
+            continue
         i0 = M["idx"][0]
-        R = es[i0].get("R") if isinstance(es[i0].get("R"), dict) else None
-        if not R or M["clase"] not in ("mesa", "maqueta"):
-            continue
-        tit = " ".join(w["text"] for w in R.get("titulo") or [] if isinstance(w, dict))
-        if not tit:
-            continue
-        cuando = str(R.get("hasta") or R.get("desde") or "")
-        # nunca «Acto N de M» en pantalla (usuario, 2026-11-15): la ficha lleva solo el título, el lugar y la fecha
         o = offs[i0]
-        M["golpes"] = [{"tipo": "institucion", "nombre": tit, "kicker": R.get("lugar") or "", "rol": cuando,
-                        "_t": round(o + 0.05, 3), "_fin": round(o + 1.0, 3), "_i": i0, "_acto": True}] + [g for g in M["golpes"] if not g.get("_acto")]
-        M["ini"] = cuadro(o)
+        op = M.get("rotulo")
+        if op is False:   # el plano lo apaga (antes el motor ignoraba `rotulo: false`: m311)
+            M["_acto_fuera"] = "apagado por el plano"
+            continue
+        dice = (M.get("acto_dice") or "").strip()
+        t_ = None
+        if dice:
+            for i in M["idx"]:
+                r = buscar(es[i], dice, 0)
+                if r:
+                    t_, i0 = round(offs[i] + es[i]["palabras"][r[1]]["start"], 3), i
+                    break
+            if t_ is None:
+                f.append("MV21 %s: `acto_dice` «%s»: la voz de la mesa no dice esas palabras" % (M.get("id") or "mesa", dice))
+                continue
+        elif op is not True:
+            rep = acto_repetido(ctx, M, R["titulo"])
+            if rep:   # m244/m311: no se duplica como ficha lo que la mesa ya muestra
+                M["_acto_fuera"] = "ya lo dice %s" % rep
+                continue
+            if trabajo_nuevo(ctx, ACTO_VOZ_DESDE):   # m386: sin `acto_dice`, entra con la primera palabra suya que dice la voz
+                pv = acto_por_voz(ctx, M, R["titulo"])
+                if pv:
+                    t_, i0, dice = pv
+        cuando = R["cuando"]
+        if cuando and any(g.get("tipo") == "fecha" and numeros(cuando) <= numeros(MS.textos_de(g)) for g in M["golpes"]):
+            cuando = ""   # la fecha ya la muestra una pieza del plano: el chip no la repite (m244)
+        g = {"tipo": "institucion", "nombre": R["titulo"], "kicker": R["lugar"], "rol": cuando, "_i": i0, "_acto": True,
+             "_t": round(o + 0.05, 3) if t_ is None else t_, "_fin": round((o + 0.05 if t_ is None else t_) + 1.0, 3)}
+        if dice:
+            g["_acto_dice"] = dice
+        M["golpes"] = sorted([g] + M["golpes"], key=lambda x: x["_t"])
+        # la mesa abre cuando cae su primera pieza; el chip al abrir la mesa la abre con la escena (como antes)
+        M["ini"] = cuadro(min(M["ini"], max(offs[M["idx"][0]], g["_t"] - LEAD - 0.15)))
     for k, M in enumerate(mesas):
         M["fin"] = mesas[k + 1]["ini"] if k + 1 < len(mesas) else ctx["total"]
     previo = ""
@@ -415,9 +570,13 @@ def texto_lectura(g):
     elif t in ("persona", "institucion"):
         txt = " ".join(str(g.get(c) or "") for c in ("kicker", "persona", "nombre", "cargo", "rol"))
     elif t == "cifra":
-        txt = "%s %s" % (g.get("valor") or "", g.get("rotulo") or "")
+        txt = "%s %s %s" % (g.get("valor") or "", g.get("rotulo") or "", (g.get("equivale") or {}).get("texto") or "" if isinstance(g.get("equivale"), dict) else "")
     elif t == "termino":
         txt = "%s %s" % (g.get("texto") or "", g.get("definicion") or "")
+        if isinstance(g.get("sigla"), list):
+            txt = "%s %s %s" % (txt, " ".join(str(x) for x in g["sigla"]), g.get("sigla_sub") or "")
+        if isinstance(g.get("tacha"), dict):
+            txt = "%s %s %s" % (txt, g["tacha"].get("es") or "", g["tacha"].get("fuente") or "")
     elif t == "fecha":
         txt = "%s %s" % (g.get("chico") or "", g.get("grande") or "")
     elif t == "lugar":
@@ -431,8 +590,23 @@ def texto_lectura(g):
     elif t == "red":
         txt = " ".join(str(x.get(c) or "") for grupo in ("nodos", "acusadores") for x in g.get(grupo) or [] if isinstance(x, dict) for c in ("nombre", "cargo"))
         txt = "%s %s %s" % (g.get("etiqueta") or "", txt, g.get("estado") or "")
+    elif t == "regla":
+        txt = " ".join("%s %s" % (q.get("anio") or "", q.get("texto") or "") for q in g.get("marcas") or [] if isinstance(q, dict))
+    elif t == "modulo":
+        txt = " ".join(str(v) for c, v in (g.get("datos") or {}).items() if isinstance(v, str) and not c.endswith("_dice") and not c.startswith("_"))
+    elif t == "hilo":
+        txt = g.get("texto") or ""
+    elif t == "etapas":   # solo la de hoy y la ficha: las demás son el mapa, se ven sin leerse
+        txt = "%s %s" % (g.get("hoy") or "", g.get("rotulo") or "")
+    elif t == "cambio":
+        d_ = MS.diferencia(g.get("antes"), g.get("despues"))
+        txt = "%s %s %s %s" % (g.get("titulo") or "", d_[1], d_[2], g.get("nota") or "")
+    elif t == "trayectoria":
+        txt = "%s %s" % (g.get("persona") or "", " ".join("%s %s" % (c.get("anio") or "", c.get("cargo") or "") for c in g.get("cargos") or [] if isinstance(c, dict)))
     else:
         txt = ""
+    if g.get("sello"):
+        txt = "%s %s" % (txt or "", g["sello"])
     return (txt or "").strip()
 
 
@@ -463,6 +637,11 @@ def medida_v(ctx, g, F, ancho_max, elenco):
     """(ancho, alto, extras) de una pieza en el cuadro vertical; extras["f"] = escala propia de la pieza (zoom)."""
     t = g["tipo"]
     W = min(ancho_max, int(g["w"])) if g.get("w") else ancho_max
+    if g.get("_acto"):   # el chip de acto (m311): no es una ficha de institución
+        n, kk = g.get("nombre") or "", acto_kicker(g)
+        px = 64 if len(n) <= 18 else 54
+        w = min(W, max(300, int(len(n) * px * 0.47) + 84, int(len(kk) * 22 * 0.66) + 84))
+        return w, 16 + (38 if kk else 0) + int(px * 0.96) * renglones(n, px, w - 84) + 18, {"px": px}
     if t == "foto":
         r = F.get(g.get("foto")) or {}
         tw, th = (r.get("tamano") or [1600, 1000])[:2]
@@ -503,8 +682,12 @@ def medida_v(ctx, g, F, ancho_max, elenco):
         px = 300 if len(v) <= 3 else 240 if len(v) <= 5 else 180 if len(v) <= 8 else 140 if len(v) <= 11 else 110
         w = min(W, max(440, int(len(v) * px * 0.44) + 72))
         cu = int(g.get("cuadros") or 0)
+        w = MS.ancho_cifra_oficio(g, w, W)
         h = 22 + int(px * 0.94) + 4 + 53 * renglones(g.get("rotulo"), 56, w - 70) + (14 + 49 * -(-cu // 6) if cu else 0) + (42 if g.get("fuente") else 0) + 26
-        return w, h, {"px": px}
+        return w, h + MS.alto_cifra_oficio(g, w), {"px": px}
+    of = MS.medida_oficio(g, W, elenco, ANCHO_PIEZA)   # sigla, tacha, etapas, cambio, trayectoria, regla, módulo (comunes con el 16:9)
+    if of:
+        return of
     if t == "termino":
         w = min(W, max(360, int(len(g.get("texto") or "") * 96 * 0.47) + 64))
         return w, 42 + 91 * renglones(g.get("texto"), 96, w - 60), {}
@@ -513,6 +696,9 @@ def medida_v(ctx, g, F, ancho_max, elenco):
         return w, 68 + 69 * renglones("«%s»" % g.get("texto"), 56, w - 94, False) + 22 + 50 + (40 if g.get("cargo") else 0), {}
     if t == "documento":
         D = doc_de(ctx, g)
+        fr = (D.get("frase") or "").split()
+        if g.get("pagina") and fr and g.get("vista") != "pagina" and (g.get("vista") == "frase" or len(fr) <= DOC_FRASE_MAX):
+            return medida_doc_frase(g, D, W)
         w = min(W, D["w"])
         return w, int(D["h"] * w / D["w"]), {"D": D, "k": w / D["w"]}
     if t == "red":
@@ -527,7 +713,8 @@ def medida_v(ctx, g, F, ancho_max, elenco):
         largo = max([len((it or {}).get("texto") or "") for it in g.get("items") or []] or [6])
         ficha_w = int(largo * 52 * 0.455) + 56
         corr = max(0, min(160, W - ficha_w - 40))
-        return min(W, ficha_w + corr + 40), 104 * len(g.get("items") or []) + (70 if g.get("lazo") else 20), {"ficha_w": ficha_w, "corr": corr}
+        # el contador (`cuenta`) va debajo de la lista: la pieza crece lo que él mide
+        return min(W, ficha_w + corr + 40), 104 * len(g.get("items") or []) + (70 if g.get("lazo") else 20) + (200 if g.get("cuenta") else 0), {"ficha_w": ficha_w, "corr": corr}
     return 400, 200, {}
 
 
@@ -643,6 +830,8 @@ def componer(ctx, M, fmt, F, elenco):
 
     for k, g in enumerate(M["golpes"]):
         t = g["_t"]
+        if g.get("tipo") in MS.MARCAS_MESA:   # un hilo o una luz no ocupan lugar: los dibuja mesa_html_v sobre lo ya puesto
+            continue
         g.setdefault("giro", GIROS_V[k % len(GIROS_V)])
         ancho = (Fz["x1"] if fmt == "4:5" else Fz["x1b"]) - x0
         w, h, ex = medida_v(ctx, g, F, min(ancho, 860), elenco)
@@ -711,6 +900,19 @@ def componer(ctx, M, fmt, F, elenco):
         if hasta - p["t"] < pide - 0.05:
             fallas.append("MV8 %s golpe %d (%s «%s»): queda %.1f s al frente y pide %.1f s (%d palabras que la voz no dice): acorta el texto, quita la "
                           "pieza que la desplaza, o parte la mesa" % (nom, p["k"] + 1, p["g"]["tipo"], resumen_golpe(p["g"])[:40], hasta - p["t"], pide, n))
+    # MV23 (usuario 2026-11-18): lo que una pieza hace con la voz (encender la pantalla, voltear, sellar, marcar el piso,
+    # cada paso de un módulo) pasa ANTES de que la pieza se vaya, con REMATE_S de margen: si no, la pieza sale sin haberlo hecho
+    for p in out:
+        if p["g"].get("_ya"):
+            continue
+        sale = p["hasta"] if p["hasta"] is not None else fin_mesa   # se repliega, o se la lleva el fin de la mesa
+        for t_, que in partes_golpe(ctx, p["g"]):
+            if t_ is not None and t_ > sale - MS.REMATE_S + 0.05:
+                fallas.append("MV23 %s golpe %d (%s «%s»): %s a los %.1f s, pero la pieza %s a los %.1f s: que entre antes, dale la mesa sola "
+                              "(menos piezas después o `limpia` en ella), mueve más tarde la pieza que la desplaza, o parte la mesa"
+                              % (nom, p["k"] + 1, p["g"]["tipo"], resumen_golpe(p["g"])[:40], que, t_,
+                                 "se repliega" if p["hasta"] is not None else "se va con el fin de su mesa", sale))
+                break
     # MV13: un solo acento al frente a la vez (la que ya se replegó va atenuada, arriba, y no cuenta). Falla si un dato (cifra,
     # barra) comparte el acento con otro dato o con un bloque; lo demás se avisa (MS.acento_compite dice por qué)
     avisos = []
@@ -719,13 +921,12 @@ def componer(ctx, M, fmt, F, elenco):
         graves = [a_ for a_ in antes if MS.acento_compite(a_["g"], b["g"])]
         leves = [a_ for a_ in antes if a_ not in graves]
         cabeza_ = "MV13 %s golpe %d (%s, %s): %s entra a los %.1f s y " % (nom, b["k"] + 1, b["g"]["tipo"], fmt, MS.en_acento(b["g"]), b["t"])
+        rompe = MS.limpia_rompe_lectura(out, b, lambda g_, a_, h_: lectura_de(ctx, g_, a_, h_)[0])   # m437: `limpia` no se propone si rompe MV8
         if graves:
-            fallas.append(cabeza_ + "%s sigue%s al frente en acento: un solo acento a la vez, y con una cifra en pantalla el acento es solo suyo. Pon "
-                          "`\"crema\": true` en la que no es el dato que la voz está diciendo (cifra, nota o barra), `\"limpia\": true` en la que entra (repliega lo "
-                          "anterior), quita el `acento` de la lista, o llévala a otra mesa" % (cuales(graves), "n" if len(graves) > 1 else ""))
+            fallas.append(cabeza_ + "%s sigue%s al frente en acento: un solo acento a la vez, y con una cifra en pantalla el acento es solo suyo. %s"
+                          % (cuales(graves), "n" if len(graves) > 1 else "", MS.arreglo_mv13(True, rompe)))
         if leves:
-            avisos.append(cabeza_ + "%s sigue%s al frente en acento: dos acentos a la vez. Si compiten, deja uno: `\"crema\": true` (cifra, nota o barra), "
-                          "`\"limpia\": true` en la que entra, o quita el subrayado o el lazo que sobra" % (cuales(leves), "n" if len(leves) > 1 else ""))
+            avisos.append(cabeza_ + "%s sigue%s al frente en acento: dos acentos a la vez. %s" % (cuales(leves), "n" if len(leves) > 1 else "", MS.arreglo_mv13(False, rompe)))
     return {"cab": cab, "tits": tits, "piezas": out, "compactas": comp, "fallas": fallas, "avisos": avisos, "y0": y0}
 
 
@@ -837,7 +1038,7 @@ def dibujar_red(ctx, m, g, x, y, w, h, ex, k, F, usados):
         dentro = ('<div class="nd%s">%s<div><div class="nm cond">%s</div>%s</div>%s</div>'
                   % (clase, img, esc(n.get("nombre")), '<div class="cg">%s</div>' % esc(n["cargo"]) if n.get("cargo") else "",
                      '<div id="%s-cl" class="cl cond">%s</div>' % (nid, esc(n["clave"])) if tc is not None and tc < tn - 0.2 else ""))
-        m.pieza(entra, x + int(cx * f), y + int(cy * f), RED_CARTA, (-1.2, 1.2, -0.8, 1)[j % 4], dentro, sfx="papel" if j % 2 == 0 else None)
+        m.pieza(entra, x + int(cx * f), y + int(cy * f), RED_CARTA, (-1.2, 1.2, -0.8, 1)[j % 4], dentro, sfx="roce" if j % 2 == 0 else "obturador" if rt else None)
         if tc is not None and tc < tn - 0.2:   # la clave se voltea a la cara
             m.tl.append('tl.fromTo("#%s-cl",{scaleX:1,opacity:1},{scaleX:0,opacity:1,duration:.16,ease:"power2.in"},%.3f);' % (nid, m.loc(tn - 0.16)))
             m.tl.append('tl.set("#%s-cl",{opacity:0},%.3f);' % (nid, m.loc(tn)))
@@ -869,7 +1070,7 @@ def dibujar_red(ctx, m, g, x, y, w, h, ex, k, F, usados):
                    'stroke="%s" stroke-width="%d" stroke-linecap="round"%s/>' % (lid, lid, ay, int(w * f) + 40, lid, ax, ay, bx, by, C["papel"], 8 if a.get("atribuida") else 10,
                                                                              ' stroke-dasharray="4 20"' if a.get("atribuida") else ""))
         anim.append('tl.fromTo("#%s-r",{attr:{y:%.0f,height:0}},{attr:{y:%.0f,height:%.0f},duration:.5,ease:"power1.inOut"},%.3f);' % (lid, ay, by, max(1.0, ay - by), m.loc(ta)))
-        m.sfx.append((ta, "marcador"))
+        m.sfx.append((ta, "cuerda"))
         ult = max(ult, ta)
     if lineas:
         sid = "%s-hs%d" % (m.id, m.k)
@@ -886,6 +1087,82 @@ def dibujar_red(ctx, m, g, x, y, w, h, ex, k, F, usados):
         ya += 44 + RED_ALTO
     if g.get("estado"):
         m.pieza(max(ult + 0.4, t_de(g.get("estado_dice"), ult + 0.6)), x, y + int((ya + 14) * f), 10, 0, '<div class="est mono">%s</div>' % esc(g["estado"]), sfx="sello", sombra=False)
+
+
+# m179: la página de un documento en el cuadro vertical queda con letra de ≈ 24 px (se entiende por el subrayado, pero no se lee
+# sola). Con una frase subrayada corta, la pieza la escribe en grande junto a una miniatura de la página real con su marcador;
+# `"vista": "pagina"` en el golpe deja la página entera, `"vista": "frase"` fuerza la frase aunque sea larga.
+DOC_FRASE_MAX = 24        # palabras de la frase subrayada hasta las que la pieza va en grande
+DOC_MINI_ANCHO = 250      # la miniatura de la página
+DOC_MINI_ALTO_MAX = 420
+
+
+def medida_doc_frase(g, D, W):
+    w = min(W, ANCHO_PIEZA)
+    tw = DOC_MINI_ANCHO
+    dentro = w - 52 - tw - 24
+    L = D.get("lineas") or []
+    y1 = min(1.0, max(l[1] + l[3] for l in L) + 0.08) if L else 0.45
+    kt = tw / ((1 - 2 * D["x0"]) * D["pw"])
+    th = min(DOC_MINI_ALTO_MAX, max(120, int((y1 - D["y0"]) * D["ph"] * kt)))
+    n = len(D["frase"].split())
+    px = 50 if n <= 12 else 44 if n <= 18 else 40
+    tit = g.get("titulo") or D["tab"][1] or "Documento"
+    alto_txt = 30 + 40 * renglones(tit, 40, dentro) + 14 + int(px * 1.2) * renglones("«%s»" % D["frase"], px, int(dentro * 0.88), False)   # semibold: más ancha que 0.52 em
+    return w, 22 + max(th, alto_txt) + 24 + 12, {"D": D, "frase_v": True, "tw": tw, "th": th, "kt": kt, "px": px, "tit": tit, "dentro": dentro}
+
+
+def dibujar_doc_frase(ctx, m, g, x, y, w, h, ex, k, F, usados):
+    """m179: el documento con su frase en grande (con el marcador que la subraya mientras la voz la lee) y, al lado, la
+    miniatura de la página real con sus renglones marcados: la prueba de que la frase está ahí."""
+    D, T = ex["D"], g["_t"]
+    S, o = ctx["es"][g["_i"]], ctx["offs"][g["_i"]]
+    pid = "%s-d%d" % (m.id, m.k + 1)
+    kt = ex["kt"]
+    marcas = "".join('<div id="%s-l%d" class="marca" style="left:%.0fpx;top:%.0fpx;width:%.0fpx;height:%.0fpx"></div>'
+                     % (pid, j, (lx - D["x0"]) * D["pw"] * kt - 2, (ly - D["y0"]) * D["ph"] * kt - 2, lw * D["pw"] * kt + 4, lh * D["ph"] * kt + 4)
+                     for j, (lx, ly, lw, lh) in enumerate(D.get("lineas") or []))
+    img = ""
+    if D.get("img"):
+        usados.add(D["img"])
+        img = '<img src="assets/%s" style="left:%.0fpx;top:%.0fpx;width:%.0fpx" alt="">' % (D["img"], -D["x0"] * D["pw"] * kt, -D["y0"] * D["ph"] * kt, D["pw"] * kt)
+    dentro = ('<div class="docf"><div class="mini" style="width:%dpx;height:%dpx">%s%s</div><div style="width:%dpx;min-width:0"><div class="k" data-layout-ignore>%s</div>'
+              '<div class="t cond">%s</div><div class="x" style="font-size:%dpx">«<span id="%s-hl" class="hl">%s</span>»</div></div></div>'
+              % (ex["tw"], ex["th"], img, marcas, ex["dentro"], esc((D["tab"][0] or "Documento")[:30]), esc(ex["tit"]), ex["px"], pid, esc(D["frase"])))
+    m.pieza(T, x, y, w, max(-1.5, min(1.5, GIROS_V[k % len(GIROS_V)])), dentro, ya=g.get("_ya", False))
+
+    def t_de(frase, fin=False):
+        r = buscar(S, frase or "", 0) if frase else None
+        return round(o + S["palabras"][r[2 if fin else 1]]["end" if fin else "start"], 3) if r else None
+    pal = D["frase"].split()
+    t0 = max(T + 0.4, t_de(g.get("lee")) or t_de(" ".join(pal[:3])) or T + 0.6)
+    if not g.get("_ya") and g.get("escanea", True) is not False:   # la luz del escáner pasa una vez y deja el marcador (2026-11-18)
+        t0 = max(t0, T + 1.0)
+        MS.escaner_sobre(m, x, y, w, h, t0)
+    t1 = max(t0 + 1.0, t_de(g.get("lee_hasta") or " ".join(pal[-3:]), fin=True) or t0 + 0.3 * len(pal))
+    d_hl = MS.ventana_anim(m, t0, t1 - t0) if not g.get("_ya") else t1 - t0
+    if not d_hl:   # usuario 2026-11-18: sin tiempo para terminar de marcar la frase, no se empieza a marcar
+        return
+    t1 = t0 + d_hl
+    m.tl.append('tl.fromTo("#%s-hl",{backgroundSize:"0%% 100%%"},{backgroundSize:"100%% 100%%",duration:%.2f,ease:"none"},%.3f);' % (pid, t1 - t0, m.loc(t0)))
+    for j in range(len(D.get("lineas") or [])):
+        m.tl.append('tl.fromTo("#%s-l%d",{scaleX:0,transformOrigin:"0%% 50%%"},{scaleX:1,duration:%.2f,ease:"none"},%.3f);'
+                    % (pid, j, (t1 - t0) / max(1, len(D["lineas"])), m.loc(t0 + j * (t1 - t0) / max(1, len(D["lineas"])))))
+    m.sfx.append((t0, "marcador"))
+
+
+def acto_kicker(g):
+    return " · ".join(str(x) for x in (g.get("kicker"), g.get("rol")) if x)
+
+
+def dibujar_acto(ctx, m, g, x, y, w, h, ex, k, F, usados):
+    """El chip de acto (m311): el título del acto del guion, en tinta con el filo café, y debajo de su línea el lugar y la
+    fecha en letra de máquina. Nunca «Acto N de M» (usuario, 2026-11-15). Se distingue de la ficha de institución (papel con
+    la franja arriba): no es alguien ni algo que la voz nombra, es el rótulo del tramo."""
+    kk = acto_kicker(g)
+    dentro = '<div class="acto">%s<div class="cond" style="font-size:%dpx">%s</div></div>' % (
+        '<div class="k" data-layout-ignore>%s</div>' % esc(kk) if kk else "", ex.get("px", 60), esc(g.get("nombre")))
+    m.pieza(g["_t"], x, y, w, max(-1.0, min(1.0, GIROS_V[k % len(GIROS_V)])), dentro, sfx="papel", ya=g.get("_ya", False))
 
 
 def valor_num(v):
@@ -934,6 +1211,7 @@ class MesaV(Mesa):
     def __init__(self, mid, ini, fin, barrer, css, Fz):
         super().__init__(mid, ini, fin, barrer, css, ancho=Fz["w"], alto=Fz["h"], centro=(400, 680), medio_y=(Fz["y1"] + 420) // 2, barrido=-1500)
         self.hasta = None
+        self.y1 = Fz.get("y1")   # el borde de abajo de la zona de piezas (debajo van los subtítulos)
 
     def pieza(self, g, x, y, w, giro, dentro, sfx="papel", ya=False, sombra=True, velo=True):
         pid = super().pieza(g, x, y, w, giro, dentro, sfx=sfx, ya=ya, sombra=sombra, velo=False)
@@ -972,6 +1250,88 @@ def iconos_redes():
         blo = blo[:blo.index("};")]
         iconos_redes.c = {m.group(1): m.group(2) for m in re.finditer(r"^\s*(\w+):\s*'(.*)',\s*$", blo, re.M)}
     return iconos_redes.c
+
+
+# ---------- la mesa con oficio (2026-11-18, propuesta «Mesa dinámica» aprobada por el usuario) ----------
+# lo común (CSS_OFICIO, colores_mesa, entrada_de, SUPERFICIE_ACTO, MINI, tres_js) vive en mesa.py desde el 2026-11-20
+def rgba(hexa, a):
+    return "rgba(%d,%d,%d,%.2f)" % (tuple(int(hexa.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) + (a,))
+
+
+def marcas_mesa(ctx, m, M, dibujadas, compactas=()):
+    """Lo que obra sobre piezas ya puestas: el hilo que se tiende de una a otra (con su etiqueta) y la luz que deja encendida
+    una y apaga las demás hasta que entra la siguiente pieza. Los dos entran con su `dice`. Si la pieza ya se replegó, van a
+    su versión compacta (arriba)."""
+    import math
+    C = ctx["C"]
+    por_g = {id(d["g"]): d for d in dibujadas}
+
+    def donde(d, T):
+        if d is None:
+            return None
+        if d["hasta"] is None or d["hasta"] > T:
+            return d
+        c = next((c for c in compactas if c["g"] is d["g"] and c["desde"] <= T + 0.05 and (c["hasta"] is None or c["hasta"] > T)), None)
+        return dict(d, pid=None, x=c["x"], y=c["y"], wv=c["w"], hv=c["h"], hasta=c["hasta"]) if c else None
+    for g in M["golpes"]:
+        if g.get("tipo") not in MS.MARCAS_MESA:
+            continue
+        T = g["_t"]
+        if g["tipo"] == "hilo":
+            A, B = [donde(por_g.get(id(MS.ref_golpe(M, g.get(c)))), T) for c in ("de", "a")]
+            if not A or not B or A["g"] is B["g"]:
+                continue
+            ax, ay, bx, by = A["x"] + A["wv"] / 2.0, A["y"] + 14, B["x"] + B["wv"] / 2.0, B["y"] + 14
+            x0_, y0_ = min(ax, bx) - 40, min(ay, by) - 40
+            largo = math.hypot(ax - bx, ay - by)
+            hid = "%s-hilo%d" % (m.id, g.get("_j", 0))
+            m.html.append('<svg id="%s" class="pz" style="left:%dpx;top:%dpx;z-index:55;overflow:visible;opacity:0" width="%d" height="%d" data-layout-ignore>'
+                          '<line id="%s-l" x1="%.0f" y1="%.0f" x2="%.0f" y2="%.0f" stroke="%s" stroke-width="7" stroke-linecap="round" stroke-dasharray="%.0f" stroke-dashoffset="%.0f"/>'
+                          '<circle cx="%.0f" cy="%.0f" r="13" fill="%s" stroke="%s" stroke-width="4"/>'
+                          '<circle id="%s-b" cx="%.0f" cy="%.0f" r="13" fill="%s" stroke="%s" stroke-width="4" opacity="0"/></svg>'
+                          % (hid, x0_, y0_, abs(ax - bx) + 80, abs(ay - by) + 80, hid, ax - x0_, ay - y0_, bx - x0_, by - y0_, C["acento"], largo + 2, largo + 2,
+                             ax - x0_, ay - y0_, C["acento"], C["tinta"], hid, bx - x0_, by - y0_, C["acento"], C["tinta"]))
+            m.tl.append('tl.fromTo("#%s",{opacity:0},{opacity:1,duration:.12},%.3f);' % (hid, m.loc(T - 0.12)))
+            m.tl.append('tl.fromTo("#%s-l",{attr:{"stroke-dashoffset":%.0f}},{attr:{"stroke-dashoffset":0},duration:.6,ease:"power2.out"},%.3f);' % (hid, largo + 2, m.loc(T)))
+            m.tl.append('tl.fromTo("#%s-b",{opacity:0},{opacity:1,duration:.1},%.3f);' % (hid, m.loc(T + 0.56)))
+            m.sfx.append((round(T, 3), "cuerda"))
+            sels = ["#" + hid]
+            if g.get("texto"):
+                tid = hid + "-t"
+                m.html.append('<div id="%s" class="pz hilo-tag cond" style="left:%dpx;top:%dpx;z-index:56;transform:rotate(-3deg)" data-layout-ignore>%s</div>'
+                              % (tid, (ax + bx) / 2 - 60, (ay + by) / 2 - 22, esc(g["texto"])))
+                m.tl.append('tl.fromTo("#%s",{opacity:0,y:10},{opacity:1,y:0,duration:.25},%.3f);' % (tid, m.loc(T + 0.5)))
+                sels.append("#" + tid)
+            hasta = min([d["hasta"] for d in (A, B) if d["hasta"] is not None] or [None]) if any(d["hasta"] is not None for d in (A, B)) else None
+            for s_ in sels:
+                if hasta is not None:
+                    m.tl.append('tl.set("%s",{opacity:0},%.3f);' % (s_, m.loc(hasta)))
+                else:
+                    m.extra.append(s_)
+        else:   # la luz sobre lo nombrado: nada se mueve; las demás bajan su luz
+            A0 = por_g.get(id(MS.ref_golpe(M, g.get("a"))))
+            A = donde(A0, T)
+            if not A:
+                continue
+            fin = next((d["t"] - LEAD for d in sorted(dibujadas, key=lambda d: d["t"]) if d["t"] > T + 0.05 and not d["g"].get("_acto")), None)
+            lid = "%s-luz%d" % (m.id, g.get("_j", 0))
+            cx, cy, r_ = A["x"] + A["wv"] / 2.0, A["y"] + A["hv"] / 2.0, max(A["wv"], A["hv"]) * 0.95
+            m.html.append('<div id="%s" class="pz luz" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx;z-index:3;background:radial-gradient(closest-side,%s,%s)" data-layout-ignore></div>'
+                          % (lid, cx - r_, cy - r_, 2 * r_, 2 * r_, rgba(C["papel"], 0.20), rgba(C["papel"], 0.0)))
+            m.html.append('<div id="%s-m" class="pz luz" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx;z-index:60;border:7px solid %s;box-shadow:0 0 90px 18px %s" data-layout-ignore></div>'
+                          % (lid, A["x"] - 12, A["y"] - 12, A["wv"] + 24, A["hv"] + 24, C["acento"], rgba(C["acento"], 0.35)))
+            m.tl.append('tl.fromTo("#%s,#%s-m",{opacity:0},{opacity:1,duration:.35},%.3f);' % (lid, lid, m.loc(T)))
+            for d in dibujadas:
+                if d is A0 or d["t"] > T + 0.05 or (d["hasta"] is not None and d["hasta"] <= T):
+                    continue
+                m.tl.append('tl.to("#%s-mov",{opacity:.28,filter:"grayscale(1)",duration:.35},%.3f);' % (d["pid"], m.loc(T)))
+                if fin is not None:
+                    m.tl.append('tl.to("#%s-mov",{opacity:1,filter:"grayscale(0)",duration:.3},%.3f);' % (d["pid"], m.loc(fin)))
+            if fin is not None:
+                m.tl.append('tl.to("#%s,#%s-m",{opacity:0,duration:.3},%.3f);' % (lid, lid, m.loc(fin)))
+            else:
+                m.extra += ["#" + lid, "#%s-m" % lid]
+            m.sfx.append((round(T, 3), "lampara"))
 
 
 def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
@@ -1032,6 +1392,23 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
             m.tl.append('tl.fromTo("#%s-rd%d-in",{x:-40,opacity:0},{x:0,opacity:1,duration:.35,ease:"power3.out"},%.3f);' % (m.id, j, tj))
         m.barrer = False
         return m.cerrar(), m.sfx, {"cab": cab, "tits": tits, "piezas": [], "compactas": [], "fallas": []}
+    # la mesa con oficio (2026-11-18): una superficie por tramo (noche, corcho, expediente: del tema) y, al cambiar de tramo,
+    # una carpeta con su nombre en la pestaña barre la mesa (nunca el número del acto)
+    acto = ctx["es"][M["idx"][0]].get("acto")
+    sup = M.get("superficie") or SUPERFICIE_ACTO.get(acto if isinstance(acto, int) else 0, "noche")
+    if sup in ("corcho", "expediente"):
+        m.html.append('<div class="superficie sup-%s" data-layout-ignore></div>' % sup)
+    ac = next((g for g in M["golpes"] if g.get("_acto")), None)
+    if ac and not primera and M["clase"] in ("mesa", "maqueta"):
+        top = Fz["arriba"] + 300
+        cid = "%s-carpeta" % m.id
+        rol = " · ".join(str(x) for x in (ac.get("kicker"), ac.get("rol")) if x)
+        m.html.append('<div id="%s" class="carpeta" style="left:%dpx;top:%dpx;width:%dpx;height:%dpx" data-layout-ignore><div class="pest cond">%s</div>%s</div>'
+                      % (cid, Fz["x0"] - 30, top, Fz["x1b"] - Fz["x0"] + 60, max(300, Fz["y1"] - top - 30), esc(ac.get("nombre")),
+                         '<div class="etq"><div class="mono">%s</div></div>' % esc(rol) if rol else ""))
+        m.tl.append('tl.fromTo("#%s",{x:0,y:%d},{x:0,y:0,duration:.34,ease:"power3.out"},0);' % (cid, Fz["h"]))
+        m.tl.append('tl.to("#%s",{x:-%d,duration:.32,ease:"power2.in"},.66);' % (cid, Fz["w"] + 200))
+        m.sfx.append((round(M["ini"] + 0.05, 3), "carpeta"))
     tablero = M["clase"] == "tablero"
     if tablero:
         tits = titulos_de(ctx, M)
@@ -1082,15 +1459,32 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
         if primera and g["_t"] - LEAD <= M["ini"] + 0.05:
             g["_ya"] = True
     L = componer(ctx, M, fmt, F, elenco)
+    dibujadas, previa = [], None
+    sangre = ctx.get("_sangre") if primera and not M.get("_bucle") else None   # (foto, corte): la portada se vuelve esta pieza
     for p in L["piezas"]:
+        g = p["g"]
         m.f, m.hasta = p["f"], p["hasta"]
         n0 = len(m.extra)
-        {"red": dibujar_red, "barra": dibujar_barra}.get(p["g"]["tipo"], dibujar)(ctx, m, p["g"], p["x"], p["y"], p["w"], p["h"], p["ex"], p["k"], F, usados)
+        if not g.get("_ya") and not g.get("_acto"):   # dos entradas iguales seguidas nunca (el motor alterna)
+            m.entrada = entrada_de(g, previa)
+            previa = (g["tipo"], m.entrada)
+        pid0 = "%s-p%d" % (m.id, m.k + 1)
+        (dibujar_acto if g.get("_acto") else dibujar_doc_frase if p["ex"].get("frase_v") else
+         {"red": dibujar_red, "barra": dibujar_barra}.get(g["tipo"], dibujar))(
+            ctx, m, g, p["x"], p["y"], p["w"], p["h"], p["ex"], p["k"], F, usados)
+        m.entrada = None
+        dibujadas.append({"g": g, "pid": pid0, "x": p["x"], "y": p["y"], "wv": p["wv"], "hv": p["hv"], "t": p["t"], "hasta": p["hasta"]})
+        if sangre and g.get("tipo") == "foto" and g.get("foto") == sangre[0] and g.get("_ya"):
+            # la portada se encoge hasta esta pieza: la pieza aparece cuando la portada llega (el corte)
+            m.tl.append('tl.set("#%s-mov",{opacity:0},0);tl.set("#%s-mov",{opacity:1},%.3f);' % (pid0, pid0, m.loc(sangre[1])))
+        if g.get("silencio") and not g.get("_ya"):   # medio segundo de silencio en la música antes de la revelación, y el golpe grave
+            m.sfx += [(round(g["_t"] - 0.6, 3), "_silencio"), (round(g["_t"], 3), "grave")]
         if p["hasta"] is not None:
             for sel in m.extra[n0:]:   # el lazo de una lista se va con ella
                 m.tl.append('tl.set("%s",{opacity:0},%.3f);' % (sel, m.loc(p["hasta"])))
             del m.extra[n0:]
     m.f, m.hasta = 1.0, None
+    marcas_mesa(ctx, m, M, dibujadas, L["compactas"])
     for c in L["compactas"]:
         if (c["hasta"] if c["hasta"] is not None else M["fin"]) - c["desde"] < 0.6:
             continue
@@ -1208,8 +1602,17 @@ def armar(trabajo, fmt, portada=False):
                               golpes=[dict(g, _t=D, _fin=D + 0.3, _ya=True) for g in mesas[0]["golpes"] if g.get("_ya") or not (g.get("dice") or "").strip()])]
     else:
         bucle = 0.0
+    # m225 + Portada A (2026-11-18): el cuadro 0 es la foto del protagonista a sangre, en duotono, con el número de la parte; al
+    # corte se encoge hasta ser la primera pieza de la mesa (la transición «del cuadro 0 a la mesa», aprobada por el usuario)
+    fs = foto_sangre(ctx, F)
+    g0 = next((g for g in mesas[0]["golpes"] if g.get("tipo") == "foto" and g.get("foto") == fs), None) if fs and mesas[0]["clase"] == "mesa" else None
+    corte = corte_sangre(mesas[0]) if fs and mesas[0]["clase"] == "mesa" else None
+    ctx["_sangre"] = (fs, corte) if g0 is not None and (g0.get("_t") or 0) <= mesas[0]["ini"] + 0.05 else None
+    L0 = None
     for k, M in enumerate(mesas):
         html, sfx, L = mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=(k == 0 or M.get("_bucle")), ultima=(k == len(mesas) - 1 or bool(bucle) and k == len(mesas) - 2))
+        if k == 0:
+            L0 = L
         if M.get("_bucle"):
             sfx = []
         efectos += sfx
@@ -1221,6 +1624,20 @@ def armar(trabajo, fmt, portada=False):
             titulos.append([t, txt, cabeza(ctx, Fz, txt)])
         info.append({"id": M["id"], "ini": round(M["ini"], 3), "fin": round(M["fin"], 3), "clase": M["clase"], "piezas": len(L["piezas"]),
                      "repliegues": sorted({round(c["desde"], 3) for c in L["compactas"]}), "fallas": L["fallas"]})
+    # m225: el cuadro 0 a sangre (la foto del protagonista) hasta el corte a la mesa; y otra vez en el bucle del final
+    sangres, trans = [], None
+    portada_p = (leer(fp).get("portada") if isinstance(leer(fp).get("portada"), (dict, bool)) else {})
+    if fs and mesas[0]["clase"] == "mesa":
+        sangres.append(sangre_html(ctx, Fz, fs, g0, 0.0, corte, "sangre", portada_p, fmt))
+        if bucle:
+            sangres.append(sangre_html(ctx, Fz, fs, g0, D, bucle, "sangre-b", portada_p, fmt))
+        usados.add(F[fs]["archivo"])
+        p0 = next((p for p in (L0 or {}).get("piezas") or [] if p["g"] is g0), None) if ctx.get("_sangre") else None
+        if p0 is not None and "hi" in p0["ex"]:   # el rectángulo de la foto en la pieza: ahí aterriza la portada
+            f_ = p0["f"]
+            tA = round(max(corte - TRANS_S, min(0.9, corte - 0.3)), 3)
+            trans = {"tA": tA, "dur": round(corte - tA, 3), "x": p0["x"] + 14 * f_, "y": p0["y"] + 14 * f_, "w": (p0["w"] - 28) * f_, "h": p0["ex"]["hi"] * f_,
+                     "giro": p0["g"].get("giro", 0), "borde": 14 * f_}
     for u in sorted(usados):
         src = os.path.join(trabajo, "clips_tablero", os.path.basename(u)) if u.startswith("clips/") else \
             os.path.join(trabajo, REGLAS["MAQUETA_CARPETA"], os.path.basename(u)) if u.startswith("maquetas/") else os.path.join(trabajo, u)
@@ -1231,7 +1648,7 @@ def armar(trabajo, fmt, portada=False):
     for M in mesas:
         if M["clase"] == "maqueta" and not M.get("_bucle") and not MS.clip_maqueta(ctx, M)[1]:
             print("AVISO la maqueta de %s cambió desde su render (o no se ha renderizado): video_hf.py maquetas %s" % (M["id"], rel(trabajo)))
-    for fnt in ("archivo-wdth.woff2", "jetbrains-mono-var.woff2"):
+    for fnt in ("archivo-wdth.woff2", "jetbrains-mono-var.woff2", "instrument-serif-400i.woff2"):   # la letra a mano (el dorso de una ficha)
         enlazar(os.path.join(RAIZ, "design", "fonts", fnt), os.path.join(P, "assets", "fonts", fnt))
     enlazar(os.path.join(RAIZ, "design", "grano-mesa.png"), os.path.join(P, "assets", "grano.png"))
     MS.gsap_local(P)   # GSAP del repositorio (scripts/versiones.py): assets/vendor/gsap.min.js; el render no llama a la red
@@ -1250,6 +1667,20 @@ def armar(trabajo, fmt, portada=False):
             tl.append('tl.set("#bp%d",{scaleX:0},%.3f);' % (j, D))
     if bucle:
         tl.append('tl.fromTo("#mb",{opacity:0},{opacity:1,duration:%.2f,ease:"none"},%.3f);' % (VD.BUCLE_FUNDIDO, D))
+        if len(sangres) > 1:   # m225: el bucle vuelve al cuadro 0, que es la foto a sangre
+            tl.append('tl.fromTo("#sangre-b",{opacity:0},{opacity:1,duration:%.2f,ease:"none"},%.3f);' % (VD.BUCLE_FUNDIDO, D))
+    if trans:   # del cuadro 0 a la mesa: la portada se apaga y la foto se encoge, gira y gana su borde de papel hasta su sitio en la mesa
+        d_ = trans["dur"]
+        tl += ['tl.to("#sangre-port",{opacity:0,duration:%.2f,ease:"power1.out"},%.3f);' % (min(0.3, d_ * 0.5), trans["tA"]),
+               # posición con transformaciones (x, y: sin saltos de píxel); el tamaño, con width/height (la foto se recorta como en la mesa)
+               'tl.fromTo("#sangre-foto",{x:0,y:0,width:%d,height:%d,rotation:0,boxShadow:"0 0 0 0px %s"},{x:%.1f,y:%.1f,width:%.1f,height:%.1f,rotation:%s,'
+               'boxShadow:"0 0 0 %.0fpx %s",duration:%.2f,ease:"power3.inOut"},%.3f);' % (W, H, C["papel"], trans["x"], trans["y"], trans["w"], trans["h"], trans["giro"],
+                                                                                     trans["borde"], C["papel"], d_, trans["tA"]),
+               'tl.to("#sangre-fondo",{opacity:0,duration:%.2f,ease:"power1.in"},%.3f);' % (d_ * 0.85, trans["tA"])]
+        if portada_p is not False:   # el duotono vuelve al color de la foto mientras baja a la mesa
+            tl.append('tl.fromTo("#sangre-img",{filter:"grayscale(1) contrast(1.2) brightness(0.84)"},{filter:"grayscale(0) contrast(1) brightness(1)",duration:%.2f},%.3f);' % (d_, trans["tA"]))
+        efectos.append((trans["tA"], "obturador"))
+    sobre = sangres + sobre
     serie = ctx["E"].get("serie") or {}
     if serie.get("parte"):
         sobre.append('      <div id="kick" class="clip mono" data-start="0" data-duration="%.4f" data-track-index="6" data-layout-ignore style="left:%dpx;top:%dpx;width:%dpx">'
@@ -1304,7 +1735,7 @@ def armar(trabajo, fmt, portada=False):
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=%(W)d, height=%(H)d" />
-    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/vendor/gsap.min.js"></script>%(tres)s
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { margin: 0; width: %(W)dpx; height: %(H)dpx; overflow: hidden; background: %(mesa2)s; }
@@ -1320,6 +1751,18 @@ def armar(trabajo, fmt, portada=False):
       #barra b { position: absolute; inset: 0; display: block; background: %(papel)s; }
       #kick { position: absolute; z-index: 800; font-size: 22px; font-weight: 600; color: %(acento)s; white-space: nowrap; overflow: hidden; }
       .tit { position: absolute; z-index: 800; color: %(papel)s; }
+      .sangre { position: absolute; inset: 0; z-index: 700; overflow: hidden; }
+      .sangre-fondo { position: absolute; inset: 0; background: %(fondo)s; }
+      .sangre-foto { position: absolute; left: 0; top: 0; width: %(W)dpx; height: %(H)dpx; overflow: hidden; }
+      .sangre-foto img { display: block; width: 100%%; height: 100%%; object-fit: cover; }
+      .sangre-port { position: absolute; inset: 0; }
+      .sangre-tinte { position: absolute; inset: 0; background: %(acento)s; mix-blend-mode: multiply; opacity: .5; }
+      .sangre-velo { position: absolute; inset: 0; background: linear-gradient(to bottom, %(fondo)s 0%%, transparent 30%%, transparent 55%%, %(fondo)s 100%%); opacity: .9; }
+      .sangre-cred { position: absolute; font-size: 22px; color: %(papel)s; opacity: .85; white-space: nowrap; }
+      .sg-num { position: absolute; color: %(acento)s; line-height: .8; letter-spacing: -.02em; font-weight: 900; white-space: nowrap; }
+      .sg-num span { font-size: .27em; color: %(papel)s; opacity: .62; margin-left: .06em; }
+      .sg-sello { position: absolute; border: 8px solid %(papel)s; color: %(papel)s; padding: 18px 28px 12px; transform: rotate(-9deg); letter-spacing: .08em; white-space: nowrap; }
+      .sg-sello .mono { font-size: .4em; letter-spacing: .2em; margin-top: 8px; }
       .ejm { position: absolute; z-index: 820; background: %(papel)s; color: %(tinta)s; font-size: 24px; font-weight: 700; padding: 8px 14px 6px; white-space: nowrap; }
       .sbt { position: absolute; z-index: 850; left: %(x0)dpx; width: %(col)dpx; text-align: center; font: 800 60px/1.24 'Archivo', sans-serif; color: %(papel)s; }
       .sbt span { opacity: .38; border-radius: 12px; padding: 0 .14em; }
@@ -1345,7 +1788,7 @@ def armar(trabajo, fmt, portada=False):
     </script>
   </body>
 </html>
-""" % dict(C, W=W, H=H, D=DT, x0=x0, col=col, hosts="\n".join(hosts), sobre="\n".join(sobre), subs=sub_html, audio=audio,
+""" % dict(C, W=W, H=H, D=DT, tres=tres_js(P, mesas), x0=x0, col=col, hosts="\n".join(hosts), sobre="\n".join(sobre), subs=sub_html, audio=audio,
            tl="\n".join("      " + x for x in tl), subtl=sub_tl))
     escribir(os.path.join(P, "hyperframes.json"), {"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
                                                     "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
@@ -1353,6 +1796,7 @@ def armar(trabajo, fmt, portada=False):
                                                     "media": {"autoProxy": True}, "authoringSkill": "hyperframes"})
     escribir(os.path.join(P, "meta.json"), {"id": "%s-%s" % (ctx["Y"]["slug"], Fz["id"]), "name": "%s (%s)" % (ctx["Y"]["slug"], fmt)})
     escribir(os.path.join(P, "mesas.json"), info)
+    escribir(os.path.join(P, "sangre.json"), {"foto": fs if sangres else None, "corte": corte if sangres else None, "transicion": trans})
     if portada:
         return 0
     escribir(os.path.join(P, "duracion.json"), {"plano_s": D, "bucle_s": bucle, "total_s": round(DT, 4)})
@@ -1364,17 +1808,194 @@ def armar(trabajo, fmt, portada=False):
     return 0
 
 
+# ---------- m225: el cuadro 0 a sangre ----------
+# La foto del protagonista a sangre en el cuadro 0 es el visual con menos abandono en el primer segundo (11–17 % contra
+# 39–45 %; referencias/analisis/benchmarks.md) y la mesa la apagaba (la ponía sobre papel). Decisión del usuario
+# (2026-11-18, m225; la del 2026-11-17 iba solo en las notas del plano): cuando el gancho trae su foto (escena 1 con `N.foto`:
+# /historia, /serie y el gancho con foto de /video), el cuadro 0 es esa foto A SANGRE (pantalla completa, con su crédito) y,
+# cuando entra la primera pieza con `dice` de la primera mesa, UN CORTE la deja en la mesa, donde ya está como pieza (su
+# golpe `foto` sin `dice`) junto al nombre. Nada se escala ni se mueve: es un corte, como el repliegue. El bucle del final
+# vuelve al mismo cuadro 0. Solo en trabajos con fecha desde SANGRE_DESDE (sin fecha: un /video anterior a m218, salvo una
+# maqueta); los anteriores siguen como se aprobaron. Gate MV22 en `plano --check`.
+SANGRE_DESDE = "2026-11-18"
+SANGRE_MIN_S = 1.0   # MV22: la foto a sangre se ve al menos este tiempo antes del corte a la mesa
+PORTADA_ATERRIZA_S = 1.2   # MV22 (m390): la pieza donde aterriza la portada sigue al frente al menos esto tras el corte (aviso)
+
+
+def trabajo_nuevo(ctx, desde=SANGRE_DESDE):
+    """m225: ¿el TRABAJO es de `desde` en adelante? Sin `fecha` en video.json (un /video anterior a m218), no; una maqueta, sí."""
+    fe = str((ctx.get("st") or {}).get("fecha") or "")
+    return fe >= desde if fe else bool(ctx["Y"].get("fixture"))
+
+
+def foto_sangre(ctx, F=None):
+    """m225: el id de la foto del gancho (la del protagonista: escena 1 con `N.foto` y su ficha) que abre a sangre el cuadro 0,
+    o None (un gancho de texto cinético, una foto sin ficha o un TRABAJO anterior a SANGRE_DESDE)."""
+    import youtube as YT
+    es = ctx["es"]
+    try:   # Portada A (2026-11-18): un plano que la pide (`"portada"`) la lleva aunque el TRABAJO sea anterior a SANGRE_DESDE
+        pide = leer(os.path.join(ctx["trabajo"], "plano.json")).get("portada") not in (None, False)
+    except (OSError, ValueError, AttributeError):
+        pide = False
+    if not es or es[0].get("tipo") != "gancho" or not (trabajo_nuevo(ctx) or pide):
+        return None
+    fo = (es[0].get("N") or {}).get("foto")
+    fid = YT.foto_id(fo) if fo else None
+    F = fichas(ctx["trabajo"]) if F is None else F
+    return fid if fid and fid in F and (F[fid].get("archivo") or "") else None
+
+
+def corte_sangre(M):
+    """m225: el segundo en que la foto a sangre se corta a la mesa: cuando empieza a caer la primera pieza que no está en el
+    cuadro 0 (la primera con `dice`), o el fin de la primera mesa."""
+    return round(min([g["_t"] - LEAD for g in M["golpes"] if g["_t"] - LEAD > M["ini"] + 0.05] + [M["fin"]]), 3)
+
+
+TRANS_S = 0.62   # del cuadro 0 a la mesa: lo que tarda la portada en volverse la primera pieza (termina en el corte)
+# Portada A (usuario, 2026-11-18): la foto a sangre en duotono (gris con el acento), el número de la parte en grande y, si el
+# plano lo pide (`"portada": {"sello": "EXPEDIENTE", "sello_sub": "MAYO · 2009"}`), un sello. `"portada": false` la deja lisa.
+PORTADA_GEO = {"9:16": {"num": (860, 460), "sello": (560, 690, 54)}, "4:5": {"num": (548, 340), "sello": (560, 420, 44)}}
+
+
+def sangre_html(ctx, Fz, fid, golpe, ini, dur, sid, portada=None, fmt="9:16"):
+    """La foto a sangre (pantalla completa, con su crédito abajo a la izquierda) como clip del index → HTML. Con la Portada A:
+    en duotono, con el número de la parte (serie) y el sello del plano; la foto va en su propia capa (`<sid>-foto`) para que
+    la transición la encoja hasta la mesa."""
+    r = fichas(ctx["trabajo"])[fid]
+    fx, fy = ((golpe or {}).get("pos") or [0.5, 0.4])[:2]
+    cred = r.get("credito") or ""
+    P = portada if isinstance(portada, dict) else {}
+    lisa = portada is False
+    geo = PORTADA_GEO.get(fmt) or PORTADA_GEO["9:16"]
+    serie = ctx["E"].get("serie") or {}
+    extra = ""
+    if not lisa and serie.get("parte") and P.get("numero", True) is not False:
+        extra += '<div class="sg-num cond" style="left:%dpx;top:%dpx;font-size:%dpx">%02d<span>/%02d</span></div>' % (
+            Fz["x0"] - 8, geo["num"][0], geo["num"][1], int(serie["parte"]), int(serie.get("de") or serie["parte"]))
+    if not lisa and P.get("sello"):
+        extra += '<div class="sg-sello cond" style="left:%dpx;top:%dpx;font-size:%dpx">%s%s</div>' % (
+            geo["sello"][0], geo["sello"][1], geo["sello"][2], esc(P["sello"]), '<div class="mono">%s</div>' % esc(P["sello_sub"]) if P.get("sello_sub") else "")
+    return ('      <div id="%s" class="clip sangre" data-start="%.3f" data-duration="%.3f" data-track-index="3" data-layout-ignore>'
+            '<i id="%s-fondo" class="sangre-fondo"></i><div id="%s-foto" class="sangre-foto"><img id="%s-img" src="assets/%s" style="object-position:%.0f%% %.0f%%%s" alt=""></div>'
+            '<div id="%s-port" class="sangre-port">%s<i class="sangre-velo"></i>%s<span class="sangre-cred mono" style="left:%dpx;top:%dpx">%s</span></div></div>'
+            % (sid, ini, max(0.1, dur), sid, sid, sid, r["archivo"], 100 * fx, 100 * fy, "" if lisa else ";filter:grayscale(1) contrast(1.2) brightness(0.84)",
+               sid, "" if lisa else '<i class="sangre-tinte"></i>', extra, Fz["x0"], Fz["y1"] - 40, esc(cred)))
+
+
 # ---------- gates ----------
+# m319: la marca de una falla MV2/MV8 que cae dentro de una mesa de tablero (su animación ya aprobada): el realizador no la
+# arregla; el Workflow «plano» la lee y devuelve plano_pendiente con requiere: "retoque_guion" sin gastar reparaciones
+TABLERO_GUION = " [tablero E%d: requiere retoque_guion]"
+
+
+def en_pantalla(compuestas, M, g, t):
+    """m233: ¿la pieza `g` de la mesa `M` está en pantalla (al frente o compacta) en el segundo `t`, en todos los formatos ya
+    compuestos? Cuenta desde 1 s antes de que entre (la regla de siempre de MV1: la pieza puede llegar con la palabra). Una mesa
+    que no se pudo componer no se mide (vale lo de antes: basta con que haya entrado)."""
+    for fmt in FORMATOS:
+        L = compuestas.get((M["id"], fmt))
+        if L is None or isinstance(L, Exception):
+            continue
+        tramos = [(p["t"] - 1.0, p["hasta"] if p["hasta"] is not None else M["fin"]) for p in L["piezas"] if p["g"] is g]
+        tramos += [(c["desde"], c["hasta"] if c["hasta"] is not None else M["fin"]) for c in L.get("compactas") or []
+                   if c["g"] is g and (c["hasta"] if c["hasta"] is not None else M["fin"]) - c["desde"] >= 0.6]   # una compacta de < 0.6 s no se dibuja
+        if not any(a <= t <= b + 0.05 for a, b in tramos):
+            return False
+    return True
+
+
+def voz_global(ctx):
+    """[(ficha normalizada, segundo global, palabra tal cual)] de toda la voz del video, en orden."""
+    out = []
+    for S, o in zip(ctx["es"], ctx["offs"]):
+        for w in S.get("palabras") or []:
+            for t in VD._plano(w["text"]).split():
+                out.append((t, round(o + w["start"], 3), w["text"]))
+    return out
+
+
+def revisar_actos(ctx, mesas):
+    """MV21 (m283/m311/m321/m346): el chip de acto no adelanta lo que la voz va a contar ni repite el golpe de arriba.
+    Falla si nombra algo (un trozo de su título de ≥ 2 palabras con una de peso, o un nombre propio) que la voz dice por primera
+    vez más de ACTO_ADELANTO_S después de que el chip entra; avisa si comparte palabras de peso con el golpe de arriba de su
+    mesa. El arreglo es del plano: `acto_dice` (el chip entra con esas palabras) o `"rotulo": false`. → (fallas, avisos)."""
+    f, av = [], []
+    voz = voz_global(ctx)
+    fichas_voz = [t for t, _, _ in voz]
+    for M in mesas:
+        g = next((x for x in M["golpes"] if x.get("_acto")), None)
+        if not g:
+            continue
+        palabras = (g.get("nombre") or "").split()
+        toks = [(VD._plano(w), w) for w in palabras]
+        unidades = []
+        for a in range(len(toks)):
+            for b in range(a + 2, len(toks) + 1):
+                q = " ".join(x for x, _ in toks[a:b]).split()
+                if q and any(_sig(x) for x in q):
+                    unidades.append(q)
+        for j, (x, w) in enumerate(toks):
+            if x and _sig(x) and ((j and w[:1].isupper()) or any(c.isupper() for c in w[1:])):
+                unidades.append(x.split())   # un nombre propio («PepsiCo», «Banpaís»)
+        unidades.sort(key=len, reverse=True)
+        for q in unidades:
+            pos = next((i for i in range(len(fichas_voz) - len(q) + 1) if fichas_voz[i:i + len(q)] == q), None)
+            if pos is None:
+                continue
+            t_voz = voz[pos][1]
+            if t_voz >= g["_t"] + ACTO_ADELANTO_S:
+                dicho_ = " ".join(dict.fromkeys(voz[k][2] for k in range(pos, pos + len(q))))
+                que = ("MV21 %s: el rótulo de acto «%s» entra a los %.1f s y nombra «%s», que la voz dice hasta los %.1f s (%.0f s después)"
+                       % (M["id"], g.get("nombre"), g["_t"], " ".join(q), t_voz, t_voz - g["_t"]))
+                if t_voz < M["fin"]:   # en su misma mesa: el chip adelanta el hecho (lo que el juez marcó en Tortrix, Los Cebollines, BI)
+                    f.append(que + ": adelanta lo que la voz va a contar. Ponle a la mesa `\"acto_dice\": \"%s\"` (el chip entra con esas "
+                                   "palabras) o `\"rotulo\": false`" % dicho_.strip(",.;:"))
+                else:                  # en otra mesa más adelante: el título del acto resume el acto; se avisa
+                    av.append(que + ", en otra mesa: el título resume el acto; si se lee como un adelanto, `\"rotulo\": false`")
+            break   # la unidad más larga que la voz dice decide
+        arriba = {_raiz(x) for _, t in titulos_de(ctx, M) for x in VD._plano(t).split() if _sig(x)}
+        comun = sorted({x for x, _ in toks if _sig(x) and _raiz(x) in arriba and x not in MS.EN_PALABRAS})   # un número no es repetir
+        if comun:
+            av.append("MV21 %s: el rótulo de acto «%s» repite «%s» del golpe de arriba («%s»): dos líneas que dicen lo mismo; si sobra, "
+                      "`\"rotulo\": false` en la mesa" % (M["id"], g.get("nombre"), ", ".join(comun), "; ".join(t for _, t in titulos_de(ctx, M))))
+    return f, av
+
+
 def revisar_v(ctx, P, mesas=None, f0=None):
-    """MV1–MV14 sobre el plano → (fallas, avisos, medidas). MV1–MV7 son los del núcleo con las reglas del vertical; MV8–MV11
+    """MV1–MV14, MV22 (m225: el cuadro 0 a sangre; m390: dónde aterriza), MV24 (m389: la luz) y MV25 (m388: el recorte
+    retrospectivo) sobre el plano → (fallas, avisos, medidas). MV1–MV7 son los del núcleo con las reglas del vertical; MV8–MV11
     y MV13 salen de componer la mesa en los dos formatos (geometría y tiempos calculados, nunca píxeles): MV13 = dos piezas
     que el plano manda dibujar en el color de acento (mesa.en_acento) no coinciden al frente; falla si una es un dato (cifra o
     barra) y la otra otro dato o un bloque, y lo demás se avisa (mesa.acento_compite)."""
     if mesas is None:
         mesas, f0 = resolver_v(ctx, P)
-    f, av, med = MS.revisar(ctx, P, mesas, f0)
-    f, av = [codigo(x) for x in f], [codigo(x) for x in av]
     F, elenco = fichas(ctx["trabajo"]), ctx["elenco"]
+    # componer primero (m233): MV1 pregunta si la pieza que muestra un número SIGUE en pantalla cuando la voz lo dice
+    compuestas = {}
+    for k, M in enumerate(mesas):
+        if M["clase"] not in ("mesa", "tablero", "maqueta") or not M["golpes"]:
+            continue
+        M["_barre"] = k < len(mesas) - 1
+        if k == 0:
+            for g in M["golpes"]:
+                if g["_t"] - LEAD <= M["ini"] + 0.05:
+                    g["_ya"] = True
+        for fmt in FORMATOS:
+            try:
+                compuestas[(M["id"], fmt)] = componer(ctx, M, fmt, F, elenco)
+            except (OSError, KeyError) as e:
+                compuestas[(M["id"], fmt)] = e
+    ctx["visible"] = lambda M, g, t: en_pantalla(compuestas, M, g, t)
+    try:
+        f, av, med = MS.revisar(ctx, P, mesas, f0)
+    finally:
+        ctx.pop("visible", None)
+    f, av = [codigo(x) for x in f], [codigo(x) for x in av]
+    # m319: un hueco (MV2) dentro de un tablero está entre dos pasos de su animación: lo arregla el guion
+    tab = {M["id"]: ctx["es"][M["idx"][0]]["n"] for M in mesas if M["clase"] == "tablero"}
+    f = [x + TABLERO_GUION % tab[m_.group(1)] if (m_ := re.match(r"MV2 (m\d+)\b", x)) and m_.group(1) in tab else x for x in f]
+    fa, aa = revisar_actos(ctx, mesas)
+    f, av = f + fa, av + aa
     vistos = set()
     for k, M in enumerate(mesas):
         if M["clase"] == "tablero" and M["golpes"]:
@@ -1385,20 +2006,17 @@ def revisar_v(ctx, P, mesas=None, f0=None):
                          "va al menos 1 s después" % (M["id"], M["golpes"][0]["_t"], max(pasos)))
         if M["clase"] not in ("mesa", "tablero", "maqueta") or not M["golpes"]:
             continue
-        M["_barre"] = k < len(mesas) - 1
-        if k == 0:
-            for g in M["golpes"]:
-                if g["_t"] - LEAD <= M["ini"] + 0.05:
-                    g["_ya"] = True
         for fmt in FORMATOS:
-            try:
-                L = componer(ctx, M, fmt, F, elenco)
+            L = compuestas.get((M["id"], fmt))
+            if not isinstance(L, Exception):
                 fallas_fmt, avisos_fmt = L["fallas"], L.get("avisos") or []
-            except (OSError, KeyError) as e:
+            else:
                 # un documento cuya página no está en paginas.json: mesa.revisar ya dio su MV4; aquí no se puede medir la
                 # mesa, y antes el gate reventaba con FileNotFoundError / KeyError en vez de decirlo
                 fallas_fmt, avisos_fmt = ["MV4 %s: no se puede componer la mesa (%s: %s): revisa las páginas de sus documentos (historia.py pagina)"
-                                          % (M["id"], type(e).__name__, e)], []
+                                          % (M["id"], type(L).__name__, L)], []
+            if M["clase"] == "tablero":   # m319: lo que falla dentro de un tablero lo arregla el guion, no el plano
+                fallas_fmt = [x + TABLERO_GUION % ctx["es"][M["idx"][0]]["n"] if x.startswith("MV8 ") else x for x in fallas_fmt]
             for lista, destino in ((fallas_fmt, f), (avisos_fmt, av)):
                 for x in lista:
                     clave = re.sub(r", (9:16|4:5)\)", ")", x)
@@ -1460,7 +2078,106 @@ def revisar_v(ctx, P, mesas=None, f0=None):
         if len(ya) < 2:
             f.append("MV14 el cuadro 0 tiene %d pieza(s): el gancho abre con al menos 2 ya puestas (golpes sin `dice` al inicio de la primera mesa: "
                      "la foto del protagonista y su nombre)" % len(ya))
+    # MV22 (m225): con la foto del gancho, el cuadro 0 es esa foto a sangre y la mesa la recibe como pieza (trabajos nuevos)
+    fs = foto_sangre(ctx, F)
+    if fs and mesas:
+        M0 = mesas[0]
+        if M0["clase"] != "mesa":
+            f.append("MV22 %s: el cuadro 0 abre con la foto del protagonista «%s» a sangre y la primera mesa la recibe como pieza: el gancho va "
+                     "en una mesa de piezas (no %s)" % (M0["id"], fs, M0["clase"]))
+        elif not any(g.get("tipo") == "foto" and g.get("foto") == fs and g["_t"] - LEAD <= M0["ini"] + 0.05 for g in M0["golpes"]):
+            f.append("MV22 el cuadro 0 abre con la foto del protagonista «%s» a sangre (la del gancho) y, al corte, la mesa ya la tiene: su golpe "
+                     "{\"tipo\": \"foto\", \"foto\": \"%s\"} va primero y sin `dice` en la primera mesa (hoy no está%s)"
+                     % (fs, fs, " en el cuadro 0" if any(g.get("foto") == fs for g in M0["golpes"]) else ""))
+        else:
+            c = corte_sangre(M0) - M0["ini"]
+            if c < SANGRE_MIN_S:
+                f.append("MV22 la foto a sangre del cuadro 0 dura %.1f s (mínimo %.1f): la primera pieza con `dice` de la primera mesa entra demasiado "
+                         "pronto; que caiga con una palabra más tarde de la voz del gancho" % (c, SANGRE_MIN_S))
+            # m390: la portada aterriza en la pieza de la foto; si un repliegue (`limpia` o la pila) se la lleva enseguida, el
+            # aterrizaje se ve y salta a la compacta
+            corte = corte_sangre(M0)
+            for fmt in FORMATOS:
+                L = compuestas.get((M0["id"], fmt))
+                p0 = None if isinstance(L, Exception) or not L else next(
+                    (p for p in L["piezas"] if p["g"].get("tipo") == "foto" and p["g"].get("foto") == fs and p["g"].get("_ya")), None)
+                if p0 is not None and p0["hasta"] is not None and p0["hasta"] - corte < PORTADA_ATERRIZA_S:
+                    av.append("MV22 la portada aterriza en la foto «%s» a los %.1f s y la mesa la repliega a los %.1f s (%s): el aterrizaje se ve y salta "
+                              "a la compacta; deja ≥ %.1f s de mesa antes del primer repliegue: quita el `limpia` de la pieza que entra, que la primera pieza "
+                              "con `dice` quepa junto a la foto (más chica) o que la que no cabe caiga con una palabra más tarde"
+                              % (fs, corte, p0["hasta"], fmt, PORTADA_ATERRIZA_S))
+                    break
+    fa, aa = revisar_luces(mesas)
+    f, av = f + fa, av + aa
+    aa = revisar_recortes(ctx, mesas)
+    av = av + aa
+    f = f + revisar_grabadas(ctx, mesas)
     return f, av, med
+
+
+LUCES_MAX = 2   # m389 (MV24): la `luz` vuelve a una pieza; más de estas por video deja de sorprender
+
+
+def revisar_luces(mesas):
+    """MV24 (m389): la `luz` es para volver a una pieza ya puesta cuando la voz vuelve a ella, no para tapar un hueco (MV2).
+    Avisa si el video la usa más de LUCES_MAX veces o si dos luces seguidas caen sobre la misma pieza. → (fallas, avisos)."""
+    av = []
+    luces = sorted(((M, g) for M in mesas for g in M["golpes"] if g.get("tipo") == "luz"), key=lambda x: x[1]["_t"])
+    if len(luces) > LUCES_MAX:
+        av.append("MV24 el video usa la `luz` %d veces (a los %s s; máximo %d): deja de sorprender. La luz es para volver a una pieza que la voz "
+                  "retoma, no para tapar un hueco: llena el hueco con una pieza nueva (o una marca, un paso)"
+                  % (len(luces), ", ".join("%.1f" % g["_t"] for _, g in luces), LUCES_MAX))
+    for (Ma, a), (Mb, b) in zip(luces, luces[1:]):
+        ra, rb = MS.ref_golpe(Ma, a.get("a")), MS.ref_golpe(Mb, b.get("a"))
+        if ra is not None and ra is rb:
+            av.append("MV24 %s: dos `luz` seguidas sobre la misma pieza (%s «%s», a los %.1f y %.1f s): la segunda no dice nada nuevo; quítala o "
+                      "pon ahí una pieza" % (Ma["id"], ra.get("tipo"), resumen_golpe(ra)[:40], a["_t"], b["_t"]))
+    return [], av
+
+
+RECORTE_ANIOS = 2   # m388 (MV25): un recorte fechado más de estos años después del año que dice la voz es una nota retrospectiva
+ANIO_RE = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
+
+
+def revisar_grabadas(ctx, mesas):
+    """MV26 (m421): una escena `cita` con audio de archivo real (`grabada` en escenas.json, lo escribe `historia.py tiempos`) se ve
+    como grabación: su pieza `cita` lleva `grabada` (la tarjeta con la onda y el crédito). Sin ella, el audio real sonaría bajo una
+    cita leída. → fallas."""
+    f = []
+    for i, e in enumerate(ctx["es"]):
+        cred = e.get("grabada")
+        if not cred:
+            continue
+        citas = [(M, j, g) for M in mesas for j, g in enumerate(M["golpes"]) if g.get("_i") == i and g.get("tipo") == "cita"]
+        if not citas:
+            f.append("MV26 E%d lleva audio de archivo real («%s») y ninguna pieza `cita` en el plano: pon la cita con `grabada`" % (i + 1, cred))
+        for M, j, g in citas:
+            if not g.get("grabada"):
+                f.append("MV26 %s golpe %d (cita de E%d): la escena suena con audio de archivo real; la pieza lleva `\"grabada\": \"%s\"`"
+                         % (M["id"], j + 1, i + 1, cred))
+    return f
+
+
+def revisar_recortes(ctx, mesas):
+    """MV25 (m388): un recorte de prensa fechado > RECORTE_ANIOS después del año que dice la voz (en su escena, o en su mesa)
+    se lee como una contradicción (una nota de 2018 para un hecho de 2009). Aviso: el realizador prefiere la nota del año del
+    hecho y deja la retrospectiva solo si su fecha no contradice la voz. → avisos."""
+    av = []
+    for M in mesas:
+        voz_mesa = " ".join(w["text"] for i in M["idx"] for w in ctx["es"][i].get("palabras") or [])
+        for j, g in enumerate(M["golpes"]):
+            if g.get("tipo") != "recorte":
+                continue
+            ar = [int(x) for x in ANIO_RE.findall(str(g.get("fecha") or ""))]
+            if not ar:
+                continue
+            voz = " ".join(w["text"] for w in ctx["es"][g["_i"]].get("palabras") or []) if g.get("_i") is not None else ""
+            av_ = [int(x) for x in ANIO_RE.findall(voz)] or [int(x) for x in ANIO_RE.findall(voz_mesa)]
+            if av_ and max(ar) > max(av_) + RECORTE_ANIOS:
+                av.append("MV25 %s golpe %d (recorte «%s», %s): la nota es de %d y la voz habla de %d: se lee como una contradicción. Prefiere una nota "
+                          "fechada en el año del hecho; una retrospectiva solo si su fecha no contradice la voz"
+                          % (M["id"], j + 1, (g.get("medio") or "")[:30], g.get("fecha"), max(ar), max(av_)))
+    return av
 
 
 def fecha_legible(f):
@@ -1583,12 +2300,16 @@ def borrador_v(ctx):
     PG = leer(fpg) if os.path.exists(fpg) else {}
     nombres = {VD._plano(c) for p in ctx["elenco"] for c in p["claves"]}
     mesas, notas_usadas = [], set()
+    mostrados = set()   # /congreso: las votaciones que ya tuvieron su hemiciclo 3D
     for i, S in enumerate(es):
         cl, tipo, pal = S["clave"], S["tipo"], S.get("palabras") or []
         if tipo == "cierre":
             continue
         if tipo in TABLEROS_V:
             mesas.append({"escenas": [cl], "golpes": []})
+            continue
+        if tipo == "hemiciclo":   # /congreso: el pleno en 3D con los votos oficiales y las fichas de quienes la voz nombra
+            mesas.append({"escenas": [cl], "golpes": hemiciclo_golpes(trabajo, S, G[i] if i < len(G) else {}, mostrados)})
             continue
         if tipo == "red" and isinstance(S.get("G"), dict):
             r = red_de(S)
@@ -1641,6 +2362,11 @@ def borrador_v(ctx):
         if i == 0 and cinetico:   # el gancho de texto cinético: sus piezas sin `dice` ya están en el cuadro 0
             gs = [g for g in gs if not g.get("dice")] + [g for g in gs if g.get("dice")]
         elif i == 0:   # el cuadro 0: el sujeto ya puesto (MV14)
+            fs = foto_sangre(ctx, F)
+            if fs:   # m225 (MV22): la foto del gancho abre a sangre y queda como la primera pieza de la mesa
+                g0 = next((g for g in gs if g.get("tipo") == "foto" and g.get("foto") == fs), None) or {"tipo": "foto", "foto": fs, "pie": " ".join(
+                    (F[fs].get("descripcion") or "").split()[:5]).rstrip(",;:")}
+                gs = [g0] + [g for g in gs if g is not g0]
             if ctx.get("protagonista") and not any(g["tipo"] == "termino" for g in gs[:2]):
                 gs.insert(1 if gs and gs[0]["tipo"] in ("foto", "recorte") else 0, {"tipo": "termino", "texto": ctx["protagonista"]})
             for g in gs[:2]:
@@ -1723,6 +2449,9 @@ def cmd_digesto(a):
     print("\n## Lugares con coordenadas (mapa «mundo»): %s" % ", ".join(sorted(MS.LUGARES)))
     for ln in MS.digesto_maqueta(ctx):
         print(ln)
+    # la mesa con oficio (2026-11-18): lo que cada pieza puede hacer al entrar y los módulos del constructor (común con el 16:9)
+    for ln in MS.lineas_oficio("referencias/roles/video-realizador.md"):
+        print(ln)
     return 0
 
 
@@ -1756,23 +2485,106 @@ def red_de(S):
     return out
 
 
+def partes_golpe(ctx, g):
+    """m323: lo que una pieza compuesta pone después de entrar, cada parte con su `dice` → [(segundo global, texto para la hoja)]."""
+    S, o = ctx["es"][g["_i"]], ctx["offs"][g["_i"]]
+    out = []
+
+    def t_de(frase):
+        r = buscar(S, frase or "", 0) if frase else None
+        return round(o + S["palabras"][r[1]]["start"], 3) if r else None
+    for b in g.get("barras") or []:
+        if isinstance(b, dict) and t_de(b.get("dice")) is not None:
+            out.append((t_de(b["dice"]), "crece la barra «%s» (%s)" % (b.get("etiqueta"), b.get("texto") or b.get("valor"))))
+    for grupo, que in (("nodos", "entra «%s»"), ("acusadores", "acusa «%s»")):
+        for n in g.get(grupo) or []:
+            if isinstance(n, dict) and t_de(n.get("dice")) is not None:
+                out.append((t_de(n["dice"]), que % (n.get("nombre") or n.get("persona"))))
+    for it in (g.get("items") or [])[1:]:
+        if isinstance(it, dict) and t_de(it.get("dice")) is not None:
+            out.append((t_de(it["dice"]), "se suma «%s»" % it.get("texto")))
+    # la mesa con oficio: lo que la pieza hace después de entrar, en la fila de su palabra (el juez del plano lo lee)
+    if g.get("voltea") and t_de(g.get("voltea_dice") or g.get("persona")) is not None:
+        out.append((t_de(g.get("voltea_dice") or g.get("persona")), "la ficha se voltea a la cara de %s" % g.get("persona")))
+    if g.get("sello") and t_de(g.get("sello_dice")) is not None:
+        out.append((t_de(g["sello_dice"]), "golpea el sello «%s»" % g["sello"]))
+    if isinstance(g.get("lupa"), dict) and t_de(g["lupa"].get("dice")) is not None:
+        out.append((t_de(g["lupa"]["dice"]), "la lupa sobre la foto"))
+    for q in g.get("marcas") or []:
+        if isinstance(q, dict) and t_de(q.get("dice")) is not None:
+            out.append((t_de(q["dice"]), "la regla llega a %s (%s)" % (q.get("anio"), q.get("texto") or "")))
+    for c, v in (g.get("datos") or {}).items() if isinstance(g.get("datos"), dict) else []:
+        if c.endswith("_dice") and isinstance(v, str) and t_de(v) is not None:
+            d_, k_ = g.get("datos") or {}, c[:-5]
+            que = d_.get(k_)
+            if que is None:   # «izq1», «tramo2», «hora3»: la parte N-ésima de una lista del módulo
+                import re as _re
+                mm = _re.match(r"([a-z]+?)(\d+)$", k_)
+                if mm:
+                    n_ = int(mm.group(2)) - 1
+                    for v_ in d_.values():
+                        cand = v_.get("argumentos") if isinstance(v_, dict) and mm.group(1)[:3] in ("izq", "der") and v_ is d_.get({"izq": "izquierda", "der": "derecha"}[mm.group(1)[:3]]) else v_ if isinstance(v_, list) else None
+                        if isinstance(cand, list) and n_ < len(cand):
+                            que = cand[n_]
+                            break
+            out.append((t_de(v), "el módulo muestra %s%s" % (k_, ": %s" % (que if not isinstance(que, dict) else (que.get("texto") or que.get("nombre") or que.get("hora") or que)) if que is not None else "")))
+    for c, que in (("hoy_dice", "la ficha llega a «%s»" % g.get("hoy")), ("cambio_dice", "se tacha lo que se quitó y se escribe lo nuevo")):
+        if g.get(c) and t_de(g[c]) is not None:
+            out.append((t_de(g[c]), que))
+    for k, que in (("equivale", "aterriza la equivalencia"), ("tacha", "se tacha la idea y se escribe la que es")):
+        if isinstance(g.get(k), dict) and t_de(g[k].get("dice")) is not None:
+            out.append((t_de(g[k]["dice"]), que))
+    for c in g.get("cargos") or []:
+        if isinstance(c, dict) and t_de(c.get("dice")) is not None:
+            out.append((t_de(c["dice"]), "entra el cargo %s %s" % (c.get("anio") or "", c.get("cargo") or "")))
+    if g.get("tipo") == "cita" and (g.get("tapa") or g.get("grabada")):   # la cita aparece tapada o en espera: se lee cuando la voz la dice
+        a_, _ = lectura(ctx, g)
+        if a_ is not None and a_ > g["_t"] + 0.2:
+            out.append((a_, "la cita se %s mientras la voz la lee" % ("destapa" if g.get("tapa") else "enciende")))
+    return out
+
+
+def pasos_tablero(ctx, M):
+    """m334: [(segundo global, rótulo)] de cada paso de la animación de un tablero: los de T.pasos (texto y segundo) o, si no
+    los trae, los de P.pasos en el orden de sus eventos `paso`."""
+    i = M["idx"][0]
+    S, o = ctx["es"][i], ctx["offs"][i]
+    T, P_ = S.get("T") if isinstance(S.get("T"), dict) else {}, S.get("P") if isinstance(S.get("P"), dict) else {}
+    tp = [p for p in T.get("pasos") or [] if isinstance(p, dict) and p.get("texto") and isinstance(p.get("start"), (int, float))]
+    if tp:
+        return [(round(o + p["start"], 3), str(p["texto"])) for p in tp]
+    ev = [x["t"] for x in S.get("eventos") or [] if x.get("tipo") == "paso" and isinstance(x.get("t"), (int, float))]
+    return [(round(o + t, 3), str(p.get("texto") if isinstance(p, dict) else p)) for t, p in zip(ev, P_.get("pasos") or []) if p]
+
+
 def hoja_v(ctx, mesas):
     es, offs = ctx["es"], ctx["offs"]
     L = ["# Hoja de golpes\n", "Cada fila es una oración de la voz y lo que entra en pantalla con ella.\n",
          "| Tiempo | Arriba | La voz dice | Entra en pantalla |", "|---|---|---|---|"]
+    fs = foto_sangre(ctx)
+    if fs and mesas and mesas[0]["clase"] == "mesa":   # m225: el cuadro 0 a sangre
+        L.append("| %s | | (cuadro 0) | **Portada A** (foto a sangre) %s hasta %s; se encoge hasta su sitio en la mesa |" % (VD_mmss(0), fs, VD_mmss(corte_sangre(mesas[0]))))
     for M in mesas:
         tit = "; ".join(t for _, t in titulos_de(ctx, M))
         if M["clase"] == "cierre":
             L.append("| %s | %s | (cierre) | Conclusiones, frase final y «Sígueme en» |" % (VD_mmss(M["ini"]), tit))
             continue
         ev = eventos_de(ctx, M)
+        pasos = pasos_tablero(ctx, M) if M["clase"] == "tablero" else []
         for i in M["idx"]:
             for sg in segmentos(es[i]):
                 if not (sg.get("texto") or "").strip():
                     continue
                 a_, b = offs[i] + sg["t"], offs[i] + sg["hasta"]
                 gs = [g for g in M["golpes"] if a_ - 0.6 <= g["_t"] < b]
-                txt = "; ".join("**%s**: %s" % (g["tipo"], resumen_golpe(g)) for g in gs)
+                txt = "; ".join("**%s**: %s" % ("chip de acto" if g.get("_acto") else g["tipo"], resumen_golpe(g)) for g in gs)
+                # m323: lo que una pieza compuesta hace después de entrar, con su `dice` (cada barra que crece, cada nodo, cada elemento)
+                subs = [x for g in M["golpes"] for x in partes_golpe(ctx, g) if a_ - 0.6 <= x[0] < b and x[0] > g["_t"] + 0.2]
+                txt = "; ".join(x for x in [txt] + [y for _, y in subs] if x)
+                # m334: el rótulo de cada paso del tablero en la fila de su palabra (antes: «un paso de la animación ya hecha»)
+                ps = [y for t_, y in pasos if a_ - 0.6 <= t_ < b]
+                if ps:
+                    txt = "; ".join(x for x in [txt, "la animación (%s): %s" % (es[i]["tipo"], " · ".join(ps))] if x)
                 if not txt:
                     dentro = [e for e in ev if a_ - 0.6 <= e[0] < b]
                     txt = "un paso de la animación ya hecha (%s)" % es[i]["tipo"] if any(e[1] == "tablero" for e in dentro) else \
@@ -2052,6 +2864,9 @@ def cmd_portada(a):
     P = os.path.join(trabajo, "hf", "portada")
     m = leer(os.path.join(P, "mesas.json"))[0]
     t = round(min([x - 0.15 for x in m["repliegues"] if x - 0.15 > 0.3] + [m["fin"] - 0.6]), 2)
+    sg = leer(os.path.join(P, "sangre.json")) if os.path.exists(os.path.join(P, "sangre.json")) else {}
+    if sg.get("corte"):   # Portada A: la portada es el cuadro 0 a sangre, antes de que baje a la mesa
+        t = round(max(0.3, min(t, ((sg.get("transicion") or {}).get("tA") or sg["corte"]) - 0.2)), 2)
     tmp = os.path.join(P, "cuadros")
     shutil.rmtree(tmp, ignore_errors=True)
     r = hf(P, "snapshot", "--at", "%.2f" % t, "--no-end", "--keep", "-o", "cuadros")

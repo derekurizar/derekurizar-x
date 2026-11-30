@@ -846,7 +846,7 @@ assert L["voz_continua"] and [x["escenas"] for x in L["secuencias"]] == [[3, 4],
 assert [x["secuencia"] for x in L["escenas"]] == [None, None, 1, 1, 2, 2, None], [x["secuencia"] for x in L["escenas"]]
 ' "$VT/locucion.json"
 paso "video.py oyente: la narración de corrido en orden (gancho primero, cierre al final) y voz y pantalla por escena" bash -c "python3 scripts/video.py oyente '$VT' > '$TMP/voy.out' && grep -q '^E2 · tarjeta · PANTALLA' '$TMP/voy.out' && python3 -c \"import sys; t=open(sys.argv[1]).read().split('## Escena por escena')[0]; assert t.index('Tu galón') < t.index('Por eso en la bomba') < t.index('Un conductor paga'), t\" '$TMP/voy.out'"
-paso "sfx.py --check (K2: los 11 efectos fijos)" python3 scripts/sfx.py --check
+paso "sfx.py --check (K2: los 30 efectos fijos)" python3 scripts/sfx.py --check
 paso "video.py preparar rechaza un hilo en borrador sin --permitir-borrador (exit 1)" bash -c "! python3 scripts/video.py preparar sesiones/_fixture/salida --duracion prueba --trabajo '$TMP/video_borrador' >/dev/null 2>&1"
 # video_neg "<texto esperado en FALLA>" '<python que muta G (guion.json)>': el gate debe fallar con ese motivo
 # rehace guion.narracion desde las voces (V17: la narración es la suma literal de las escenas) tras una mutación que
@@ -921,7 +921,15 @@ PY
 paso "video gate: palabra_clave «galón» declarada (voz, pantalla y captions la llevan) pasa V19" v19_ok
 paso "video gate: palabra_clave ausente del caption de TikTok → V19" video_neg "V19 caption.tiktok" 'G["palabra_clave"] = "galón"; G["caption"]["tiktok"] = "El barril llegó a 102 dólares. #Guatemala"'
 paso "video gate: palabra_clave que la voz dice pasados los 3 s → V19" video_neg "V19 la palabra clave «pagó» suena a los" 'G["palabra_clave"] = "pagó"'
-paso "video gate: sin palabra_clave el guion del fixture no corre V19" bash -c "! python3 scripts/video.py guion '$VT' --check 2>&1 | grep -q V19"
+paso "video gate: sin palabra_clave → V19 (obligatoria desde el 2026-11-18, m218)" video_neg "V19 falta \`palabra_clave\`" 'G.pop("palabra_clave", None)'
+paso "video gate: palabra_clave fuera de los primeros 100 caracteres de caption.tiktok → V19 (m218)" video_neg "V19 caption.tiktok: la palabra clave «galón» no está en sus primeros 100" 'G["palabra_clave"] = "galón"; G["caption"]["tiktok"] = "x" * 120 + " galón"'
+paso "video gate: un TRABAJO anterior al 2026-11-18 sin palabra_clave solo avisa V19 (m218)" python3 -c '
+import sys; sys.path.insert(0, "scripts"); import video as v
+f, av = v.revisar_clave_obligatoria(None, {}, "2026-11-17"); assert f == [] and av and av[0].startswith("V19"), (f, av)
+f, av = v.revisar_clave_obligatoria(None, {}, None); assert f == [] and av, (f, av)
+f, av = v.revisar_clave_obligatoria("galón", {"tiktok": "Tu galón"}, "2026-11-18"); assert f == [] and av == [], (f, av)
+f, av = v.revisar_clave_obligatoria(None, {}, "2026-11-18"); assert f and f[0].startswith("V19 falta"), f
+'
 paso "video cierre: F5 (tema sensible: sin experiencia ni «tu casa»), F7 (pregunta tras pregunta, forma y mecanismo repetidos) y F1/F6 (el bucle de dato ya no es remate) en reglas_cierre" python3 -c '
 import sys; sys.path.insert(0, "scripts"); import video as v
 hilo = {"tema": "Hacinamiento en las cárceles", "tesis": "Las cárceles tienen 3.42 presos por espacio"}
@@ -1177,7 +1185,8 @@ import json, os, sys; sys.path.insert(0, "scripts"); import serie as SR, video a
 base = os.path.join(sys.argv[1], "serie_se14")
 for k in range(1, 7):
     os.makedirs(os.path.join(base, "parte-%d" % k), exist_ok=True)
-    json.dump({"escenas": [{"tipo": "foto", "hechos": ["x-h%d" % k], "texto": "una frase larga que repite la parte anterior sin ningún cambio %d" % k}]},
+    json.dump({"escenas": [{"tipo": "foto", "hechos": ["x-h%d" % k], "texto": "una frase larga que repite la parte anterior sin ningún cambio %d" % k
+                            + (". Fue en 2015." if k == 1 else ". Los condenaron a 16 años en 2022." if k == 6 else "")}]},
               open(os.path.join(base, "parte-%d" % k, "guion.json"), "w"))
 T = os.path.join(base, "parte-7")
 texto = ("Así fue todo. En 2015, unas escuchas destaparon La Línea, una red que cobraba sobornos en las aduanas. La gente llenó la plaza y los dos renunciaron. El secretario "
@@ -1191,6 +1200,12 @@ f = SR.revisar_resumen({"escenas": [dict(res, hechos=["x-h1", "x-h77"])]}, 7, 7,
 assert any("nada nuevo" in x for x in f) and any("van ≥ 5" in x for x in f), f
 assert any("dura" in x for x in SR.revisar_resumen({"escenas": [dict(res, texto="Así fue todo.")]}, 7, 7, T))
 assert not SR._frases_largas({"escenas": [dict(res, texto="una frase larga que repite la parte anterior sin ningún cambio 1")]})
+# m153: una cifra que la voz de ninguna parte dijo (aunque su id sí se contó) falla; la parte 4 la dice en locucion.json (en palabras)
+f = SR.revisar_resumen({"escenas": [dict(res, texto=texto.replace("16 años", "16 años, 5,500 por hora"))]}, 7, 7, T)
+assert any("«5,500»" in x and "ninguna parte dijo" in x for x in f), f
+json.dump({"escenas": [{"n": 1, "voz": "Pasaban cinco mil quinientos por hora."}]}, open(os.path.join(base, "parte-4", "locucion.json"), "w"))
+assert SR.revisar_resumen({"escenas": [dict(res, texto=texto.replace("16 años", "16 años, 5,500 por hora"))]}, 7, 7, T) == []
+assert SR.numeros_palabras("entre dos y tres, un video de dos mil nueve, trescientos setenta y cuatro mil") == ["2", "3", "2009", "374000"]
 PY
 paso "serie: SE15–SE16 dejan ≤ 2 hechos ya contados en ≤ 2 escenas, un recordatorio corto de quien ya se presentó y la glosa corta" python3 - "$TMP" <<'PY'
 import json, os, sys; sys.path.insert(0, "scripts"); import serie as SR
@@ -1260,6 +1275,23 @@ e = {"tipo": "explica", "mecanismo": "cronologia", "animacion": "cronologia", "t
 mal = lambda e: [x for x in VD.explica_mal_armada(e, cat) if "pasos" in x]
 assert not mal(dict(e, pasos=pasos)), mal(dict(e, pasos=pasos))
 assert mal(dict(e, pasos=pasos + ["Otra cosa"])) and mal(dict(e, pasos=pasos[:7], resumen_serie=False))
+PY
+paso "animaciones (m104, m162): la escena de prueba lleva rotulos, sujeto y previos; un paso con mayúscula acentuada; meta.continua y ejemplo.rotulos se validan" python3 - <<'PY'
+import sys; sys.path.insert(0, "scripts"); import animaciones as A
+assert A.con_mayuscula_acentuada(["Abre el horno", "Se corrió la voz"]) == ["Abre el horno", "Se CORRIÓ la voz"]
+assert A.con_mayuscula_acentuada(["Él lo pidió", "Se corrió"]) == ["Él lo pidió", "Se corrió"]
+meta = {"mecanismo": "umbral", "descripcion": "medidor de prueba con su línea", "temas": ["x"], "pasos": [2, 5], "continua": True,
+        "ejemplo": {"titulo": "Prueba", "pasos": ["Las protestas", "La prensa", "Los diputados", "Su partido"],
+                    "rotulos": {"limite": "Renuncia", "base": "La plaza"}, "sujeto": "El ministro"}}
+assert A.fallas_meta(meta) == [], A.fallas_meta(meta)
+S = A.escena_de_prueba("presion-limite", meta, "cielo", previos=2)["escenas"][0]
+assert S["P"]["previos"] == 2 and S["continua"] and S["P"]["rotulos"]["limite"] == "Renuncia" and S["P"]["total"] == 4, S["P"]
+assert [p["start"] for p in S["T"]["pasos"][:2]] == [0.0, 0.0] and S["T"]["pasos"][2]["start"] > 0
+assert not any(w["text"].startswith("protestas") for w in S["palabras"]), "la voz dice solo los pasos nuevos"
+assert S["personas"][0]["sujeto"] and S["personas"][0]["nombre"] == "El ministro"
+mal = dict(meta, continua="sí", ejemplo=dict(meta["ejemplo"], rotulos={"tope": "x"}, sujeto=""))
+f = A.fallas_meta(mal)
+assert any("meta.continua" in x for x in f) and any("rotulos" in x for x in f) and any("sujeto" in x for x in f), f
 PY
 paso "animaciones: el lint rechaza azar, reloj, colores fijos, Instrument Serif y font-stretch antes de font:; las de la biblioteca pasan; K4 avisa de un módulo fuera del catálogo" bash -c '
 set -e; d="$1/anim_neg"; rm -rf "$d"; mkdir -p "$d"
@@ -1913,7 +1945,7 @@ seg=[{"v":"Lo dijo así:","num":False},{"v":"Every loaf comes out of the same ov
 f,a,p=V.comparar_escucha(seg,"Lo dijo así: y vendía cuarenta panes",omitir="Every loaf comes out of the same oven"); assert not f and p<10,(f,a,p)
 f,a,p=V.comparar_escucha(seg,"Lo dijo así: y vendía catorce panes",omitir="Every loaf comes out of the same oven"); assert f,(f,a,p)
 f,a,p=V.comparar_escucha(seg,"Lo dijo así: y vendía cuarenta panes"); assert p>30,(f,a,p)'
-paso "historia.py guion --check imprime RETORNO (tipos, actos, rótulos, palabras, según, secuencias, hilos; gate ok)" bash -c "python3 scripts/historia.py guion '$HT' --check | tail -1 | python3 -c 'import json,sys; l=sys.stdin.read(); assert l.startswith(\"RETORNO \"), l; r=json.loads(l[8:]); assert r[\"gate\"]==\"ok\" and r[\"escenas\"]==11 and len(r[\"tipos\"])==11 and \"cierre\" not in r[\"tipos\"] and r[\"tipos\"][0]==\"gancho\" and r[\"capitulos\"]==0 and r[\"actos\"]==3 and r[\"rotulos\"]==2 and r[\"segun\"]==0 and r[\"secuencias\"]==4 and r[\"hilos_pagados\"]==1 and r[\"hilos_sin_respuesta\"]==1 and 280<=r[\"palabras\"]<=430, r'"
+paso "historia.py guion --check imprime RETORNO (tipos, actos, rótulos, palabras, según, secuencias, hilos; gate ok)" bash -c "python3 scripts/historia.py guion '$HT' --check | tail -1 | python3 -c 'import json,sys; l=sys.stdin.read(); assert l.startswith(\"RETORNO \"), l; r=json.loads(l[8:]); assert r[\"gate\"]==\"ok\" and r[\"escenas\"]==11 and len(r[\"tipos\"])==11 and \"cierre\" not in r[\"tipos\"] and r[\"tipos\"][0]==\"gancho\" and r[\"capitulos\"]==0 and r[\"actos\"]==3 and r[\"rotulos\"]==2 and r[\"segun\"]==0 and r[\"secuencias\"]==4 and r[\"hilos_pagados\"]==1 and r[\"hilos_fuera\"]==1 and 280<=r[\"palabras\"]<=430, r'"
 paso "historia.py guion --check: el RETORNO con gate falla trae las FALLA de video.py" bash -c "S='$TMP/hret'; rm -rf \"\$S\"; cp -R '$HT' \"\$S\"; python3 -c 'import json,sys; d=sys.argv[1]; g=json.load(open(d+\"/guion.json\")); g[\"promesa\"][\"pago\"]=3; json.dump(g, open(d+\"/guion.json\",\"w\"), ensure_ascii=False)' \"\$S\"; python3 scripts/historia.py guion \"\$S\" --check | tail -1 | grep -q '\"gate\": \"falla\".*promesa'"
 paso "historia.py aviso_duracion: avisa sobre 165 s y calla en 150" python3 -c 'import sys; sys.path.insert(0,"scripts"); import historia as H; assert "AVISO H5" in H.aviso_duracion(170) and H.aviso_duracion(150) is None'
 paso "digesto --para gancho y --para guionista listan las revelaciones, la espina, los hilos, los personajes y ALEGATO" bash -c "python3 scripts/historia.py digesto '$HT' --para gancho | grep -q 'R2. Cerró la última sucursal' && python3 scripts/historia.py digesto '$HT' --para guionista > '$TMP/dg.txt' && grep -q 'h1 · ¿Por qué cerró?' '$TMP/dg.txt' && grep -q 'detonante (acto 1' '$TMP/dg.txt' && grep -q 'Marta Pérez (Marta) — la fundadora' '$TMP/dg.txt' && grep -q 'cas-h04.*ALEGATO' '$TMP/dg.txt' && grep -q 'una_fuente' '$TMP/dg.txt' && ! grep -q 'Narración (de corrido)' '$TMP/dg.txt'"
@@ -1964,7 +1996,7 @@ hechos_negativos() {
 }
 paso "historia.py hechos --check: cita fuera del texto, una sola fuente, año fuera de la cita, justicia sin casos, una_fuente con dos grupos (H2, H3); --reclasificar propone y --aplicar escribe" hechos_negativos
 paso "historia.py encuadre --check: sin espina, hilos fuera de rango o el protagonista como personaje falla" bash -c "S='$TMP/henc'; rm -rf \"\$S\"; cp -R '$HT' \"\$S\"; python3 -c 'import json,sys; d=sys.argv[1]; e=json.load(open(d+\"/encuadre.json\")); e[\"espina\"].pop(\"climax\"); e[\"hilos\"]=e[\"hilos\"][:1]; e[\"personajes\"].append({\"nombre\": \"La Espiga\", \"presentacion\": \"la panadería\"}); json.dump(e, open(d+\"/encuadre.json\",\"w\"), ensure_ascii=False)' \"\$S\"; python3 scripts/historia.py encuadre \"\$S\" --check > '$TMP/henc.out' 2>&1; grep -q 'espina.climax' '$TMP/henc.out' && grep -q '1 hilos' '$TMP/henc.out' && grep -q 'es el protagonista' '$TMP/henc.out' && ! python3 scripts/historia.py consolidar \"\$S\" >/dev/null 2>&1"
-paso "historia.py narracion --check sobre la maqueta: 0 fallas e imprime palabras, conectores, personajes e hilos" bash -c "python3 scripts/historia.py narracion '$HT' --check > '$TMP/narr.out' && grep -q 'acto 1 · ' '$TMP/narr.out' && grep -q 'personaje Marta Pérez: nombrado y presentado' '$TMP/narr.out' && grep -q 'hilo h2 .*sin respuesta' '$TMP/narr.out' && grep -q 'narracion ok' '$TMP/narr.out'"
+paso "historia.py narracion --check sobre la maqueta: 0 fallas e imprime palabras, conectores, personajes e hilos" bash -c "python3 scripts/historia.py narracion '$HT' --check > '$TMP/narr.out' && grep -q 'acto 1 · ' '$TMP/narr.out' && grep -q 'personaje Marta Pérez: nombrado y presentado' '$TMP/narr.out' && grep -q 'hilo h2 .*fuera del video' '$TMP/narr.out' && grep -q 'narracion ok' '$TMP/narr.out'"
 paso "licencias de Commons: CC BY-SA y dominio público sí; NC, ND y no libre no (H7)" python3 -c 'import sys; sys.path.insert(0,"scripts"); import historia as H
 m=lambda l, a="Autor": {"LicenseShortName": {"value": l}, "Artist": {"value": a}}
 assert H.licencia(m("CC BY-SA 4.0"))[0] and H.licencia(m("Public domain", ""))[0] and H.licencia(m("CC0"))[0] and H.licencia(m("CC BY 2.0"))[0]
@@ -2093,6 +2125,7 @@ echo "== /congreso (CG2–CG10 sobre la maqueta de la Ley de Ciberseguridad; sin
 CG="$TMP/congreso"
 paso "congreso.py preparar con la semilla de la maqueta (votacion.json, base/, video.json tipo congreso)" bash -c "python3 scripts/congreso.py preparar 6347 --semilla sesiones/_fixture_congreso --trabajo '$CG' --paleta obsidiana --fixture >/dev/null && test -s '$CG/base/datos.json' && python3 -c 'import json,sys; st=json.load(open(sys.argv[1])); assert st[\"tipo\"]==\"congreso\" and st[\"duracion\"]==\"congreso\"' '$CG/video.json'"
 paso "congreso.py ley --check (CG2: cada cita literal en su texto guardado)" python3 scripts/congreso.py ley "$CG" --check
+paso "congreso · slug de la ley y ganchos --check (m065, m067)" python3 scripts/pruebas/congreso_slug_ganchos.py
 paso "congreso.py guion --check pasa con el guion fijo de la maqueta" bash -c "cp sesiones/_fixture_congreso/guion.json '$CG/' && python3 scripts/congreso.py guion '$CG' --check >/dev/null"
 congreso_neg() {  # congreso_neg "código python sobre g" "texto esperado en las FALLA"
   python3 -c 'import json,sys; g=json.load(open("sesiones/_fixture_congreso/guion.json")); exec(sys.argv[1]); json.dump(g, open(sys.argv[2]+"/guion.json","w"), ensure_ascii=False)' "$1" "$CG" || return 1
@@ -2525,16 +2558,31 @@ paso "reglas del 2026-11-10 (srt, V25, P6, V5 cifras, tics, H25, H26, SE1, efect
 paso "ola 1 · video (gancho y escena 2 con la voz real, música única, rotación sobre el feed, quién eligió, TM0, podar-intermedios)" python3 scripts/pruebas/ola1_video.py
 paso "ola 1 · anclas (un `dice` resuelve igual en la mesa, en /video-3d y en los tableros)" python3 scripts/pruebas/ola1_anclas.py
 paso "ola 1 · mesa (marca de render de prueba por formato, avisos «sin datos», GSAP local, límite del render, notas de /congreso)" python3 scripts/pruebas/ola1_mesa.py
+paso "la mesa con oficio (2026-11-18): regla, hilo, luz y módulo con sus gates, sonidos por pieza, entradas que no se repiten, Portada A" python3 scripts/pruebas/mesa_oficio.py
+paso "3c · miniaturas 3D (tope por video, three.js solo si hace falta) y /congreso con el pleno 3D y sus votos oficiales (CG11)" python3 scripts/pruebas/mesa_miniatura.py
+paso "3b · piezas para explicar: cada100, puntos, equivale, sigla, tacha, etapas, cambio y trayectoria con sus gates (y negativos), HTML y sonidos" python3 scripts/pruebas/mesa_explica.py
+paso "la mesa con oficio en el 16:9 de /youtube-long (2026-11-20): CSS de cada pieza, entradas, superficie y carpeta por acto, miniatura, sonidos y Portada A (YT26)" python3 scripts/pruebas/youtube_oficio.py
+paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del disco (mesa_modulo.py check --sin-render)" bash -c "python3 scripts/mesa_modulo.py --check >/dev/null && python3 scripts/mesa_modulo.py check disco --sin-render >/dev/null"
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
+paso "/video-3d · serie de 2 o 3 partes (preparar --serie, S3D1–S3D5, invitación y letrero de la Parte 1) y el estilo dominante (C3D1)" python3 scripts/pruebas/video3d_serie.py
+paso "/video-3d · motor Blender: geografía del set y anotaciones sobre la placa (gates, mundo_placa) y la tinta de la capa por tramo" python3 scripts/pruebas/maqueta_blender_geografia.py
 paso "ola 1 · métricas (partes de serie y largos, 3D, duracion|promesa|plataforma, vistas por día)" python3 scripts/pruebas/ola1_metricas.py
+paso "métricas · largos de YouTube (formato, CTR, curva_pct, capítulos) y búsqueda de TikTok (m221)" python3 scripts/pruebas/metricas_largos_busqueda.py
+paso "mejoras de la mesa 2026-11-20 (m391–m452): cita con sello, oclusión del sello, retrato en YT15/MV3, MV13 sin romper MV8, sonidos por datos, ejemplos, minitiendas, foco" python3 scripts/pruebas/mesa_mejoras.py
+paso "plano del 16:9 (m447–m451): cifra sin respaldo verificado, planos de respaldo, hojas viejas, x/y de una sola pieza" python3 scripts/pruebas/youtube_plano.py
+paso "cierre de mejoras 2026-11-20: calendario del mismo mes (m428) y MV26, la cita con audio real se ve como grabación (m421)" python3 scripts/pruebas/mejoras_cierre_2026_11_20.py
 paso "mesa congelada (el fixture, los planos curados en 0 fallas, la pila MV9 y un negativo por gate MV1–MV19 e YT13–YT19, sin render ni trabajos)" python3 scripts/pruebas/mesa_congelada.py
 paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" python3 scripts/pruebas/gates_sin_negativo.py
+paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "check_docs.py D0–D7 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
 paso "check_docs.py: cada regla D0–D7 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py
+paso "voz 2026-11-20 (m409 pausas en segundos_voz, m424 grafías, m426 ordinales y --oido, m436/m440 letras pegadas a dígitos, m438 «Q250 mil», m427 tramos de archivo)" python3 scripts/pruebas/voz_mejoras.py
+paso "historia · mejoras del 2026-11-20 (m383 caption en probar/aplicar, m385 gancho primero y V9 real, m414 dominios, m421 cita con audio de archivo, m434 campos y «cuenta», m439 pasos adelantados)" python3 scripts/pruebas/historia_mejoras_2026_11_20.py
 paso "resto · costos y agenda (costo.py --registrar → memoria/costos.json, M22, medianas medidas en las órdenes, memoria.py marca la agenda al registrar)" python3 scripts/pruebas/resto_costos.py
 paso "maqueta3d.py catalogo --check: design/sets3d/vocabulario.json al día con las fichas" python3 scripts/maqueta3d.py catalogo --check
 paso "vocabulario de la maqueta: catálogo, fichas, validador genérico, Blender solo-three y módulos del proyecto" python3 scripts/pruebas/maqueta_registro.py
+paso "/video-3d · modos pueblo y relieve: la forma del dato elige la escena, reparto de cada 100 exacto, gates PB y RL" python3 scripts/pruebas/video3d_modos.py
 paso "maqueta_orquestacion.py: el lint del constructor muerde, nadie lista tipos a mano, video3d.js y plano.js" python3 scripts/pruebas/maqueta_orquestacion.py
 paso "maqueta_modulo.py check --sin-render sobre eventos/onda y piezas/ruta" bash -c "python3 scripts/maqueta_modulo.py check eventos/onda --sin-render >/dev/null && python3 scripts/maqueta_modulo.py check piezas/ruta --sin-render >/dev/null"
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py pureza con render (RAPIDO=1)"; else

@@ -52,6 +52,12 @@ def resolver(p, X, que):
         if p["pose"] not in poses:
             raise X.m3.Falla("M3D2", "%s: el objeto «%s» %s" % (que, p["objeto"], "tiene las poses %s (no «%s»)" % (", ".join(poses), p["pose"]) if poses else "no tiene poses con nombre"))
         r["pose"] = p["pose"]
+    if p.get("pose_desde") is not None:   # m331: la pose arranca en ese segundo (antes, la de reposo)
+        r["pose_desde"] = round(float(p["pose_desde"]), 3)
+    if p.get("pose_param"):   # m404: los parámetros de la pose ({periodo, fase, mochila, mesa…}: el objeto los lee de su pose)
+        if not (X.m3.ficha(p["objeto"], "objeto") or {}).get("poses"):
+            raise X.m3.Falla("M3D2", "%s: el objeto «%s» no tiene poses con nombre: `pose_param` no aplica" % (que, p["objeto"]))
+        r["pose_param"] = {k: float(v) for k, v in sorted(p["pose_param"].items())}
     if publicar:
         r["_caminos"] = publicar
     return r

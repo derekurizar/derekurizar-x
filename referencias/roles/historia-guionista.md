@@ -42,9 +42,30 @@ paso Plano), sin cambiar una palabra tuya. Para ti cambia esto:
   (`narracion --check`, `guion --check`). Lo que después falle en pantalla (lectura, zona, tamaño, un hueco) se
   arregla en el plano, no en tu guion.
 
-Lo que más abajo describe cómo se ve cada escena (foto a sangre, chip, empuje de la foto, tarjeta de persona, pantalla
-dividida, hoja con sello, estilos de `red`) es el motor propio: úsalo para llenar los campos que el gate pide, no como
-el dibujo final.
+Esta guía tiene dos capas (m236): aquí, **lo que el gate pide** (siempre vale); cómo se veía cada escena con el motor
+propio (foto a sangre, chip, empuje de la foto, tarjeta de persona, pantalla dividida, hoja con sello, estilos de
+`red`) está aparte, en `referencias/roles/historia-guionista/motor-propio.md`: léelo solo si el trabajo tiene
+`realizacion: "propio"`.
+
+### Tableros, pasos y la voz en la mesa (m289, m314, m318, m343)
+
+- **Un paso por oración.** En una escena tablero (`explica`, `vias`, `deptos`, `archivo`, `bandos`, `lupa`…) la mesa
+  no puede meter piezas antes de su último paso (MV6) y el realizador no lo arregla en el plano: cada oración de su voz
+  enciende un paso, una capa o una pieza, ninguna oración de más de 4 s queda sin uno y entre dos pasos no pasan más de
+  6 s (MV2). Antes de la voz, cuenta: oraciones de la escena = pasos (o capas). Si sobra una oración, dale su paso
+  («Hoy: Progreso») o llévala a la escena vecina. `guion --check` lo mide con la voz estimada (**H36**): el paso
+  intermedio se pone antes de la voz, porque desde el plano no tiene arreglo.
+- **Los pasos dicen sus palabras en el orden de la voz** y no son una palabra corta suelta que la voz repite después:
+  «2011 · El Salvador», no «BI» (se alineó con otro «BI, el…» seis segundos después; `tiempos` avisa si un paso
+  queda > 3 s detrás de la primera vez que la voz dice su primera palabra).
+- **Con la mesa, `tarjeta` casi nunca** (m318, Los Cebollines): la mesa ya dibuja cifras y barras como piezas
+  (`cifra`, `barra`, `escala`). Una tarjeta va diminuta dentro del marco de tablero y, sin un paso por oración, deja
+  huecos irreparables desde el plano. Para una cifra, un `golpe` o una `foto` con `cifra`; para una serie, `explica`
+  o `archivo` con `barras`.
+- **Lo que la voz dice mal al oído** (m241, m284, m310): una letra suelta («la t de Tecún») la voz la dice por su
+  nombre («la te»: el script lo hace; whisper oía «late»); una sigla con «&» («E&N») la primera vez por su nombre
+  completo o «E y N», y luego «la revista»; «tuit» suena «tweet» y V11 lo da por bueno, pero «publicación» se
+  entiende igual.
 
 ## Primero la narración (H15, H16)
 
@@ -52,8 +73,8 @@ Escribe primero el **texto corrido** de la historia, por acto, como lo diría un
 320–400 palabras (≈ 150 s). Léelo en voz alta antes de pensar en escenas: cada oración sigue de la anterior con un
 **porque**, un **pero** o un **entonces**, nunca con un «y luego»; los saltos de tiempo se dicen («dos años después»,
 «esa misma semana», «mientras tanto»); cada persona u organización se presenta la primera vez con una aposición de
-≤ 8 palabras («Mario Baldetti, hermano de la vicepresidenta»); cada pregunta que abres la cierras o la declaras
-(«nunca se supo si…»). Mídela con `python3 scripts/historia.py narracion <TRABAJO> --check`. Solo entonces repártela
+≤ 8 palabras («Mario Baldetti, hermano de la vicepresidenta»); cada pregunta que abres la cierras; la que no se
+pudo responder no se abre ni se menciona (H37). Mídela con `python3 scripts/historia.py narracion <TRABAJO> --check`. Solo entonces repártela
 en escenas: cada escena toma un tramo **sin cambiar una palabra** (H15) y decide qué se ve mientras se oye; agrupa
 las escenas de un mismo tramo en `secuencias` (2–5) para que la voz se grabe de corrido. La imagen añade una capa;
 la voz no describe lo que ya se ve.
@@ -68,8 +89,10 @@ la voz no describe lo que ya se ve.
 
 ## Estructura (gates H8, H17, H18, H20)
 
-- **E1 gancho** (dado): siempre la foto del protagonista (H12; a sangre con el motor propio, sobre papel con su pie y
-  su nombre en una nota en la mesa de archivo). Si no dijo «Guatemala», la primera oración de la escena 2 lo dice. Lo
+- **E1 gancho** (dado): siempre la foto del protagonista (H12; en la mesa, sobre papel con su pie y su nombre en una
+  nota). Si la foto del gancho no es retrato del protagonista (un anuncio, el local, el producto), su `etiqueta` dice lo
+  que es («Anuncio de la marca · 2017»): sin ella H12 falla (m291). Si no dijo «Guatemala», la primera oración de la
+  escena 2 lo dice. Lo
   que el gancho calla (las **revelaciones** del digesto: la respuesta, de qué está hecho, cómo terminó) es lo que el
   video revela después. El gancho es acto 1 (el gate se lo pone: `ganchos --usar` lo reescribe).
 - **Promesa** `{texto (10–80, literal en la voz de la escena en), forma, en: 2, pago, revela}`: una oración propia que
@@ -77,7 +100,7 @@ la voz no describe lo que ya se ve.
   «falta saber», «el último capítulo»: P2). `forma` del catálogo de `referencias/promesas.md`: una `pregunta`
   dramática («¿Cómo pasa una panadería de 25 sucursales a ninguna?»), un `presagio` (lo que el protagonista todavía
   no sabía: «Décadas después, la marca llegaría a Estados Unidos, donde ya la esperaban»), lo que estaba en juego
-  (`apuesta`), un plazo (`reloj`), dos hechos que chocan (`contradiccion`) o lo que nunca se supo (`secreto`); no
+  (`apuesta`), un plazo (`reloj`), dos hechos que chocan (`contradiccion`) o lo que alguien calló (`secreto`); no
   repite la de las últimas piezas (P3). Un presagio adelanta **que** algo pasa, nunca **qué** revela (H13). `pago`
   es la escena del último tercio que la cierra y `revela` es el número R de la revelación que esa escena cuenta
   **con sus palabras** (H14).
@@ -87,14 +110,14 @@ la voz no describe lo que ya se ve.
   tocaría la puerta», y la escena del giro abre con la inspección).
 - **Tres actos** (`acto` 1–3 en cada escena, no decreciente, los tres presentes): el **planteamiento** presenta el
   mundo y al protagonista y termina en el **detonante**; el **nudo** sube la apuesta (el **punto medio** y el giro
-  van aquí); el **desenlace** trae el **clímax** y la **resolución** (qué quedó, qué nunca se supo). Los actos y la
+  van aquí); el **desenlace** trae el **clímax** y la **resolución** (qué quedó). Los actos y la
   espina vienen del encuadre (el digesto los lista): cuelga las escenas de esa espina y cierra cada acto en lo que
   hace querer el siguiente.
 - **Rótulo de acto** `rotulo {anio (el año o la época, ≤ 12), titulo (≤ 4 palabras), lugar? (≤ 24)}` en la
-  **primera escena de los actos 2 y 3** (opcional en la escena 2 para el acto 1): se dibuja sobre la imagen mientras
-  la voz sigue. Lo admiten foto, cita, tarjeta, mapa, ranking, tiempo, golpe y explica; nunca gancho, adivina ni
+  **primera escena de los actos 2 y 3** (opcional en la escena 2 para el acto 1); la voz no se detiene. Lo admiten foto, cita, tarjeta, mapa, ranking, tiempo, golpe y explica; nunca gancho, adivina ni
   cierre. Una escena `capitulo` `{numero, anio, titulo, lugar?}` con voz propia (10–90: «2015. Un lago enfermo.») es
-  la excepción: 0–2 y el gate avisa «prefiere rotulo».
+  la excepción: 0–2 y el gate avisa «prefiere rotulo». El `titulo` no adelanta lo que la voz de su escena dice > 4 s
+  después («Restaurante del Año» cuando el premio llega a los 10 s): `guion --check` lo avisa (m321/m346).
 - Una escena con `"giro": true` en el acto 2, entre el 40 y el 75 % del video: el momento en que la historia cambia.
   ≤ 3 escenas seguidas del mismo tipo. **≤ 19 escenas** más el cierre.
 - **Secuencias** `secuencias: [[2, 3], [4, 5, 6], …]`: grupos de 2–5 escenas consecutivas del mismo acto, disjuntos,
@@ -102,8 +125,10 @@ la voz no describe lo que ya se ve.
   graba de corrido en un solo nodo (H20). Si no las escribes, el script las deriva; el gate avisa si una escena queda
   fuera de toda secuencia entre dos del mismo acto.
 - **Hilos** (H17): `guion.hilos[]` con cada `id` de los hilos del encuadre: `{id, escena}` cuando una escena (≥ 3) lo
-  paga (esa escena lleva `paga: ["h1"]`) o `{id, sin_respuesta: "…"}` cuando la narración del acto 3 o el cierre lo
-  declara («nunca se supo cuántos litros entraron al lago»).
+  paga (esa escena lleva `paga: ["h1"]`) o `{id, fuera: "motivo"}` cuando no se pudo pagar: queda fuera del video
+  **sin mencionarlo**. **H37** (usuario, 2026-11-21): ni la voz, ni la pantalla, ni el cierre, ni los captions declaran
+  lo que la investigación no encontró («nunca se ha publicado quién lo fundó», «tampoco se sabe si sigue abierto»,
+  «ninguna fuente lo dice»): no suena a parte de la historia. `sin_respuesta` ya no vale.
 - **Personajes** (H18): cada persona u organización del digesto que no es el protagonista llega presentada en la voz
   de su primera mención (o la escena anterior) con una raíz de su `presentacion` («Mario Baldetti, hermano de la
   vicepresidenta»). Prefiere el nombre completo si un alias lo comparten dos personas.
@@ -127,17 +152,14 @@ de hilos]`, `fuente?` (≤ 44; en pantalla, obligatoria cuando la escena cita un
 fuente no se mostró ni se nombró antes en el mismo acto). Topes de voz: foto 40–280, cita 30–280, tarjeta, mapa,
 ranking, tiempo y explica 40–260, golpe 20–130, capitulo 10–90; gancho y cierre como en `/video`.
 
-**Cómo se ve** (motor propio; en la mesa de archivo el dibujo lo decide el plano, pero lo que este párrafo le pide al
-guion sigue valiendo. Estilo Noche; «Cómo se ve» en `referencias/flujo-historia.md`): fondo casi negro de la paleta (más
-oscuro en todo el acto 2), fotos **a sangre** y oscurecidas, **una sola cosa en acento** por escena (el nombre, el año,
-la cifra o la palabra que suena), titulares en Archivo 800 crema y nombres, años y cifras en Archivo condensado en
-mayúsculas. Lo que eso le pide al guion: escribe todo en caja normal (la página pone la caja); en una `cita` la frase
-en pantalla se enciende mientras la voz la lee y en ese tramo no hay subtítulo, por eso la voz la dice **literal** y
-el resto de la voz (quién habla, lo que sigue) va antes o después de la frase, no en medio; en una tarjeta,
-`grafico.datos.destacar` apunta a lo que la voz cuenta (es lo único en acento).
+**Lo que la pantalla le pide al guion** (el dibujo, en `motor-propio.md` o en el plano): escribe todo en caja normal
+(la página pone la caja); **una sola cosa en acento** por escena; en una `cita` la voz dice la frase **literal** (en
+ese tramo no hay subtítulo) y el resto (quién habla, lo que sigue) va antes o después de la frase, no en medio; en una
+tarjeta, `grafico.datos.destacar` apunta a lo que la voz cuenta.
 
-- **toma**: ya no existe (retiradas el 2026-11-06: muchas veces sin coherencia con lo que se narra; TM0 las rechaza). Una declaración que importa va como **cita** con la frase literal leída por la voz; el
-  contexto, con una foto.
+- **toma**: retirada (TM0). Una declaración que importa va como **cita** con la frase literal leída por la voz. Solo
+  si el usuario pidió el audio real, la cita lleva `audio: {archivo, desde, hasta, credito}` (m421): el texto termina
+  con la cita literal, el narrador lee solo lo de antes y la escena va fuera de las secuencias (`flujo-historia.md`).
 - **foto** `{foto: "<id>" | null, fecha (chip ≤ 14: «Feb 2015»), lugar (≤ 24), titular (≤ 9 palabras; en la mesa de
   archivo es el golpe de arriba: ≤ 6), hechos: [ids],
   cifra?: {texto ≤ 18 con dígitos, etiqueta ≤ 30}, fuente? (≤ 44), texto (40–280)}`.
@@ -158,6 +180,8 @@ el resto de la voz (quién habla, lo que sigue) va antes o después de la frase,
   - Una frase en **otro idioma** lleva `traduccion` (≤ 140, en español). Se ve bajo la frase y la voz la dice justo
     después del original: «…kids want something to do while they're eating. Los niños quieren algo que hacer
     mientras comen.»
+    O, mejor, la voz dice **solo la traducción** y la pantalla la muestra en español (usuario, 2026-11-17: el inglés
+    «no aporta nada»; H4 lo acepta, el original queda en `fuentes.md`).
 - **tarjeta / mapa / ranking / tiempo** `{tuit: 1, 2…, golpe (≤ 6 palabras), grafico: {plantilla, kicker, titular[],
   nota, fuente, datos}, enlace?, foco?, texto (40–260)}`: el gráfico se dibuja con una plantilla de
   `templates/graficos/` y su contrato `DATA` (`referencias/diseno/graficos.md`; las cifras crudas, de las cifras o
@@ -176,25 +200,15 @@ el resto de la voz (quién habla, lo que sigue) va antes o después de la frase,
   - Los `pasos` se escriben como en pantalla (siglas en mayúsculas: «El CACIF», aunque la voz diga «el Cacif»).
   - **`continua: true`**: si la escena siguiente sigue hablando de lo mismo (una fuente que resume lo que la animación
     ya mostró), no la cambies por un golpe de texto: hazla otra `explica` con la misma `animacion`, su `titulo` y 1–4
-    pasos nuevos. La pantalla sigue con corte invisible, no cuenta como otra explica (V1) y solo entra lo nuevo.
+    pasos nuevos. No cuenta como otra explica (V1) y solo entra lo nuevo.
 
 ## La imagen cambia cuando cambia el tema (decisión del usuario, 2026-11-06)
 
 - **Corta las escenas por contenido, no por reloj.** Una escena nueva cuando la voz pasa a otra persona, otro lugar,
   otro documento u otra fecha clave. Mientras la voz siga en lo mismo, la misma imagen se queda (aunque dure 12 s):
   partirla solo para «que se mueva» confunde.
-- **La cámara no hace nada por su cuenta**: una foto lleva un solo empuje lento, y a lo más un corte limpio a la cara
-  de la persona que la voz nombra (la tarjeta de persona). Las tarjetas, las animaciones y la red quedan quietas: se
-  mueve lo de adentro. Transiciones limpias (corte o fundido); nada de barridos ni empujes laterales. (Eso es el
-  motor propio. En la mesa de archivo la cámara no se mueve nunca y no hay transiciones: el ritmo lo da la pieza que
-  entra con cada oración.)
-- **Sin tomas de video** (retiradas): una declaración que importa va como **cita** con su frase literal leída por la voz.
-- **En una serie, nada se repite** (SE13): una cita o una frase de ≥ 8 palabras que ya salió en una parte anterior no
-  vuelve a salir; dilo de otra forma o usa otra cita.
-
-- **El organigrama (`red`)**: ≤ 3 niveles; arriba quien manda (uno, o los dos que mandaban juntos: «el Uno» y «la Dos»
-  en el mismo nivel 0); los de la misma altura, lado a lado; nunca una fila de una persona por nivel (H23). Si la voz
-  nombra a quienes investigaron, van como nodos `bando: investigador` en la franja de abajo.
+- **La cámara no hace nada por su cuenta**: en la mesa no se mueve nunca y no hay transiciones; el ritmo lo da la
+  pieza que entra con cada oración (el motor propio: `motor-propio.md`).
 
 ## Verdad y atribución (H3, H4, H19)
 
@@ -212,6 +226,9 @@ el resto de la voz (quién habla, lo que sigue) va antes o después de la frase,
   autoridad del lago, calculó…»), el **verbo de la fuente como acción** («el tribunal calificó…», «el Ministerio de
   Salud analizó…»), la **primera mención** que nombra y después solo el chip. El `final` del cierre nunca lleva
   «según» (H9).
+- **A lo sumo una atribución hablada por cada 3 escenas seguidas** (H19, m317; las escenas `cita` no cuentan): «según»,
+  «cuenta la prensa», «afirmaba la revista», «dijo…» cuentan todas. Lo `una_fuente` va llano, con la fuente solo en
+  pantalla; nunca «según la prensa» sobre él (H4).
 - Presunción de inocencia: sin sentencia firme nadie es culpable, asesino, corrupto ni delincuente (señalado,
   acusado, sindicado). Con sentencia firme, la escena lleva `caso: "<persona>"`.
 - **La pantalla dice lo que la voz dice (H24, m124).** Una cifra en pantalla (`cifra.texto`; en el titular o el golpe,
@@ -244,6 +261,9 @@ consecuencia}` con las reglas F1–F8 de `referencias/cierres.md`.
   los adjetivos («desgarrador», «lamentablemente»).
 - `caption {tiktok, instagram, facebook (con «Fuentes en el primer comentario»), shorts (primera línea ≤ 100 con
   #Shorts)}`.
+- **`palabra_clave` obligatoria (V19, m218)**: 1–3 palabras que la gente busca (casi siempre el protagonista: «Tortrix»);
+  suena en la voz de la escena 1 antes de 3 s, se lee en su pantalla, abre la 1.ª línea de cada caption y cae en los
+  primeros 100 caracteres de `caption.tiktok`.
 - **Hashtags (H35, usuario 2026-11-17)**: `tiktok` e `instagram` cierran con 3–5: **#Guatemala**, el sujeto de la
   historia (#Tortrix, #CementosProgreso, #VolcanDeFuego) y #historia. `shorts`: #Shorts en el título y #Guatemala en la
   descripción. `facebook`: 0–2. El título «Si lo vas a teclear» no lleva hashtags, los captions sí.
@@ -267,7 +287,7 @@ opciones de hooks y cierres»). Escribes `<TRABAJO>/cierres.json` = `{"candidato
 scripts/historia.py narracion <TRABAJO> --check` hasta 0 fallas (H16–H19 sobre la narración) y luego `python3
 scripts/historia.py guion <TRABAJO> --check` hasta 0 fallas. Devuelves **tal cual la última línea `RETORNO {…}`** que
 imprime el gate (trae `tipos` con el tipo de cada escena, sin el cierre, y además `actos`, `palabras`, `segun`,
-`rotulos`, `hilos_pagados` y `hilos_sin_respuesta`).
+`rotulos`, `hilos_pagados` y `hilos_fuera`).
 - Si vuelve la crítica, corrige solo lo que bloquea, conserva las demás voces (y el mismo tramo de la narración:
   H15) y repasa los dos gates; añade al retorno `voces_cambiadas` (los n de las escenas cuya voz cambió; el cierre es
   N+1). Una voz cambiada regraba su **secuencia entera** (o solo esa escena con `voz --sueltas`).
@@ -294,7 +314,8 @@ imprime el gate (trae `tipos` con el tipo de cada escena, sin el cierre, y adem�
 
 ## Modo serie (una parte de `/serie`)
 
-Si la directiva dice MODO SERIE (escribes una parte de `/serie`): lee `referencias/roles/historia-guionista/serie.md` (solo en ese caso).
+Si la directiva dice MODO SERIE (escribes una parte de `/serie`): lee `referencias/roles/historia-guionista/serie.md`
+(solo en ese caso; ahí están también el modo caso, el resumen de la última parte, `responde_serie` y SE13/SE19).
 
 ## Escenas nuevas y personas (2026-11-06)
 - **`red`** (≤ 1 por video): cuando hay ≥ 4 actores conectados y la voz cuenta quién mandaba.
@@ -302,15 +323,11 @@ Si la directiva dice MODO SERIE (escribes una parte de `/serie`): lee `referenci
   - Cada arista lleva el id del hecho cuyas `relaciones` la dicen.
   - Si alguna es un alegato: `atribuida: true` y la voz atribuye («según la fiscalía…»). Gate H23.
   - Cada `dice` suena en la voz en el orden de los nodos.
-- **`dividida`**: dos personas frente a frente en una escena foto. Escribe `dividida: [foto_a, foto_b]`, con un retrato de cada una. (Motor propio; en la mesa de archivo, qué piezas entran con esas dos personas lo decide el plano.)
-- **Cita de un documento:** entra como hoja con sello (fecha y fuente). No hace falta escribir nada más.
-- **Tarjeta de persona:** la primera mención la arma el script sola. Tu trabajo es que la voz diga el nombre completo o su alias la primera vez. (En la mesa de archivo es la pieza `persona`, que se queda en la mesa: entra con el nombre que diga la voz.)
-- **Modo caso:** cita en `hechos` de cada escena los ids que cuentas; la parte debe citar ≥ 60 % de los que se le repartieron (SE12).
-- **Última parte de una serie: el resumen** (SE14). Una escena `resumen_serie: true` en el acto 3, antes de la última cita o
-  del cierre, de 20–30 s de voz: repasa en orden toda la serie (un momento por oración, de ≥ 5 partes, con sus ids en
-  `hechos`) y termina en lo que más pesa. Nada nuevo; los alegatos, atribuidos. Va también en la narración de corrido.
-  Visual: `explica` con `cronologia` (pasos «año · momento» con palabras que la voz dice; aquí hasta 8, uno por oración).
-  Ver `referencias/flujo-serie.md`.
+  - ≤ 3 niveles; arriba quien manda (uno, o los dos que mandaban juntos en el nivel 0); los de la misma altura, lado a
+    lado; nunca una fila de una persona por nivel (H23). Quienes investigaron van como nodos `bando: investigador`.
+- **`dividida: [foto_a, foto_b]`**: dos personas frente a frente en una escena foto, con un retrato de cada una.
+- **La persona** (la pieza `persona` de la mesa) entra con el nombre que diga la voz: que la voz diga el nombre
+  completo o su alias la primera vez.
 
 ## Recompensa, escalera e imagen (P6, H25, H26; 2026-11-10)
 
@@ -320,11 +337,8 @@ Si la directiva dice MODO SERIE (escribes una parte de `/serie`): lee `referenci
   hilo en el nudo, que otro siga abierto; no los pagues todos en la misma escena.
 - Una `foto` no pasa de 12 s: si el tramo es más largo, son dos escenas con dos imágenes (cambia el tema, cambia la
   imagen). Por cada 4 fotos, al menos una composición distinta: pantalla dividida, mini-mapa, subrayado, documento,
-  tarjeta o animación. Con ≥ 5 personas, una escena `red`. (El tope de 12 s y las composiciones miden el dibujo del
-  motor propio; en la mesa de archivo la variedad la miden los gates del plano. Mientras `guion --check` marque H26,
-  cúmplelo en el guion.)
-- Última parte de una serie con `serie.promesa`: `guion.responde_serie = N`, la escena que contesta la pregunta de la
-  serie. En una serie, una foto no sale en más de 2 partes (SE19): usa las que el digesto marca sin usar.
+  tarjeta o animación. Con ≥ 5 personas, una escena `red`. (Nació con el motor propio; mientras `guion --check` marque
+  H26, cúmplelo en el guion.)
 
 ## Señalar, arriesgar y el rostro de la cifra (2026-11-10)
 
@@ -341,14 +355,13 @@ Si la directiva dice MODO SERIE (escribes una parte de `/serie`): lee `referenci
 ## El tablero de investigación (2026-11-10)
 
 La escena `red` tiene dos estilos. Sin `estilo` es el organigrama por niveles. Con `"estilo": "tablero"` son los mismos
-`nodos` y `aristas`, dibujados como tablero: cada persona en un cuadrito tipo foto de expediente que entra cuando la voz
-la nombra, y un hilo que une a dos cuando el hecho los relaciona. Mismas reglas (H23): cada persona es del encuadre y
-tiene retrato; cada hilo es un hecho publicable que registra esa relación; con un alegato, `atribuida: true`.
+`nodos` y `aristas`: cada persona entra cuando la voz la nombra y un hilo une a dos cuando el hecho los relaciona.
+Mismas reglas (H23): cada persona es del encuadre y tiene retrato; cada hilo es un hecho publicable que registra esa
+relación; con un alegato, `atribuida: true`.
 
 - Sin tachas ni marcas sobre las caras (decisión del usuario): el tablero solo ilumina a quien se nombra.
-- Úsalo cuando importa **quiénes** son y que se conocen (un caso con 4–8 personas); el organigrama, cuando importa
-  **quién manda a quién**.
-- Cabe 3 × 2 en 9:16 (hasta 6 personas cómodas; 8 como máximo).
+- Úsalo cuando importa **quiénes** son y que se conocen (un caso con 4–8 personas, 8 como máximo); el organigrama,
+  cuando importa **quién manda a quién**.
 
 ## El mapa vial real: la escena `vias` (2026-11-12)
 
@@ -413,8 +426,8 @@ composición distinta (H26). Gates H28–H33.
 
 ## El mapa con ruta y el cierre que se envía (2026-11-10)
 
-- **`ruta`** en una escena `foto`: 2–4 departamentos en el orden del recorrido (`"ruta": ["Escuintla", "Guatemala"]`).
-  El localizador se acerca a esa zona, enciende cada departamento a su turno y un trazo los une. Úsalo cuando la
+- **`ruta`** en una escena `foto`: 2–4 departamentos en el orden del recorrido (`"ruta": ["Escuintla", "Guatemala"]`),
+  que se encienden a su turno. Úsalo cuando la
   historia se mueve (el contenedor del puerto a la capital, la caravana, la ruta del dinero); cada lugar sale de un
   hecho de la escena. Con un solo lugar basta `depto`. Cuenta como composición distinta (H26).
 - **Una de las cinco opciones de cierre se puede enviar.** Instagram cuenta los envíos por alcance entre sus señales, y

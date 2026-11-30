@@ -18,20 +18,31 @@ Subcomandos:
       SE1 (3–5 partes, cada una con título, pregunta, periodo o mecanismo, actos y espina, hilos y revelaciones) y SE2 (la
       cadena de puentes: el puente de la parte N lo abre la pregunta de la N+1; ningún puente dice un número de una
       revelación de una parte posterior; los periodos van en orden y no se pisan) sobre encuadre.json → serie; con
-      --aprobar (el usuario vio el plan) lo marca aprobado. Un plan que cambia sube la versión.
+      --aprobar (el usuario vio el plan) lo marca aprobado. Un plan que cambia sube la versión. Con /historia, además
+      H8 sobre el encuadre que tendrá cada parte (sus actos, su espina y sus hilos: m420), antes de aprobarlo.
+  eje TRABAJO EJE [--nombre N --pregunta P … --fuente F … --periodos 1 2] [--aplicar]
+      m433: suma un eje a una serie ya planeada. Sin el eje en el encuadre, lo agrega (con --nombre y ≥ 1 --pregunta)
+      y dice qué lanzar (investigador y verificador del eje). Con su verificacion_<eje>.json, consolida y propone el
+      reparto de lo publicable del eje por parte (por periodo o por ejes); con --aplicar lo suma a partes[].hechos
+      (modo caso). Luego: serie.py plan TRABAJO --check (el plan cambia y se vuelve a aprobar).
   cobertura TRABAJO --check
       consolida la investigación y comprueba SE3: ≥ 4 hechos publicables por parte (en su periodo; con /explica, ≥ 2
       afirmaciones o cifras por parte) y la foto del protagonista (/historia).
   parte SERIE N
       arma sesiones/serie-<slug>/parte-N: la investigación copiada, el encuadre de la parte, video.json con formato
       historia-serie | explica-serie (≈ 90 s), la paleta y la música de la serie y la parte siguiente; consolida (una
-      parte de /historia solo ve los hechos hasta el fin de su periodo). Imprime el TRABAJO de la parte.
+      parte de /historia solo ve los hechos hasta el fin de su periodo). Imprime el TRABAJO de la parte. Reparte la
+      espina por los actos de la parte (punto_medio en el acto 2: m430) y escribe `trabajo` en serie.json ANTES de los
+      gates (m432: si fallan, `completa` ya encuentra la parte).
   digesto SERIE        el plan legible (para mostrárselo al usuario antes de producir).
   estado SERIE         las partes, su estado y si ya se pueden publicar.
   renombrar SERIE N "<título>"
       cambia el título de la parte N en todos lados (m134): el plan (encuadre.json y serie.json, sube la versión), el
       video.json y el encuadre de la parte, el «siguiente» de la parte anterior y el prefijo de los captions (SE8:
       «Serie · Parte N de M: <título>», «(N/M)» de Shorts). Lo ya grabado se rehace con historia.py producir.
+  completa SERIE --check [--aprobar | --cambios JSON]
+      SE17: la serie entera antes de la voz (todas las partes con guion, cruces, puentes, SE20 y H36 de cada parte:
+      m429). --cambios {"N": [cambios de historia.py probar], …} prueba los arreglos sobre COPIAS (m434): nada se toca.
   guion-aprobado TRABAJO_PARTE   el crítico aprobó el guion de esa parte: pasa a «guion» (habilita publicar la anterior).
   entregar-parte TRABAJO_PARTE [--salida DIR]
       entrega la parte con el entregar del motor en series/<fecha>-<slug>/parte-N y rehace serie.json y serie.md.
@@ -48,6 +59,8 @@ Gates de cada parte (los llama historia.py / explica.py en guion --check):
   SE9 partes 1…M−1: cierre.invitacion, la última oración de la voz (tras la frase final): pide seguir la cuenta
       («Sígueme»), nombra la parte siguiente en palabras («en la segunda parte») y dice qué cuenta (comparte una raíz con
       su título o su pregunta); ≤ 18 palabras, sin cifras; en la última parte no hay invitación
+  SE20 nada de serie.fuera vuelve a entrar (m382): un id de serie.fuera en los hechos, cifras o cita de una escena, o
+      uno de sus `terminos` ({id: {motivo, terminos: [...]}}) en la voz, la pantalla o un caption, falla
 Regla de publicación: la parte N no se publica hasta que la N+1 tenga el guion aprobado (serie.md lo dice).
 
 Exit: 0 ok · 1 falla · 2 uso incorrecto.
@@ -415,6 +428,61 @@ def revisar_inventario(enc, H):
     return f
 
 
+# m430: los cuatro puntos de la espina y los actos donde caben (los de historia.revisar_encuadre, H8): el plan de una
+# parte con el punto medio en el acto 1 lo rechazaba H8 recién en `parte`, con el plan ya aprobado
+ESPINA_ACTOS = {"detonante": (1,), "punto_medio": (2,), "climax": (2, 3), "resolucion": (3,)}
+
+
+def repartir_espina(esp):
+    """m430: cada punto de la espina en un acto donde cabe (el más cercano al que traía). → (espina, [cambios legibles])."""
+    out, cambios = {}, []
+    for k, v in (esp or {}).items():
+        if isinstance(v, dict) and k in ESPINA_ACTOS and v.get("acto") not in ESPINA_ACTOS[k]:
+            viejo = v.get("acto")
+            cerca = min(ESPINA_ACTOS[k], key=lambda x: abs(x - viejo)) if isinstance(viejo, int) and not isinstance(viejo, bool) \
+                else ESPINA_ACTOS[k][0]
+            v = dict(v, acto=cerca)
+            cambios.append("espina.%s: acto %s → %d" % (k, viejo, cerca))
+        out[k] = v
+    return out, cambios
+
+
+def encuadre_parte(enc, plan, motor, paleta, M):
+    """El encuadre.json de una parte (lo que escribe `parte` y lee el consolidar del motor). → (encuadre, cambios m430)."""
+    enc_p = {k: v for k, v in enc.items() if k != "serie"}
+    enc_p.update({k: plan[k] for k in ("actos", "espina", "hilos", "revelaciones") if plan.get(k)})
+    cambios = []
+    if isinstance(enc_p.get("espina"), dict) and motor == "historia":
+        enc_p["espina"], cambios = repartir_espina(enc_p["espina"])
+    enc_p.update(pregunta=plan.get("pregunta"), resumen=plan.get("pregunta"), paleta=paleta,
+                 serie={"parte": plan.get("n"), "de": M, "titulo": plan.get("titulo"), "puente": plan.get("puente")})
+    if motor == "explica":
+        enc_p.update({k: plan[k] for k in ("mecanismo", "mecanismo_frase", "intuicion") if plan.get(k)})
+        enc_p.pop("hilos", None)
+    return enc_p, cambios
+
+
+H8_DE_LA_SERIE = re.compile(r"personaje|protagonista|periodos;")   # lo que no sale del plan de la parte (lo mira cobertura)
+
+
+def h8_partes(enc, caso=False):
+    """m420: H8 (historia.revisar_encuadre) sobre el encuadre que tendrá cada parte, con los topes de su formato
+    (historia-serie | historia-caso), ANTES de aprobar el plan; la espina ya repartida (m430). → fallas «SE1 parte k · H8 …»."""
+    import historia as HI  # noqa: E402
+    partes = (enc.get("serie") or {}).get("partes") or []
+    fo = HI.FORMATOS.get("historia-caso" if caso else "historia-serie") or {}
+    previo = HI.HILOS
+    HI.HILOS = fo.get("HILOS", previo)
+    f = []
+    try:
+        for p in partes:
+            enc_p, _ = encuadre_parte(enc, p, "historia", enc.get("paleta"), len(partes))
+            f += ["SE1 parte %s · %s" % (p.get("n"), x) for x in HI.revisar_encuadre(enc_p) if not H8_DE_LA_SERIE.search(x)]
+    finally:
+        HI.HILOS = previo
+    return f
+
+
 def cmd_plan(a):
     trabajo = os.path.abspath(a.trabajo)
     ruta, S = cargar_serie(trabajo)
@@ -423,6 +491,8 @@ def cmd_plan(a):
         return falla("falta %s (el editor escribe el encuadre con el plan de la serie)" % rel(enc_r))
     caso = S.get("modo") == "caso"
     f, norm = revisar_plan(leer(enc_r), S["motor"], S.get("n_partes"), caso=caso)
+    if S["motor"] == "historia" and not f:   # m420: con SE1 en 0 (actos y espina presentes), H8 de cada parte
+        f += h8_partes(leer(enc_r), caso=caso)
     if caso:
         hj = os.path.join(trabajo, "historia.json")
         f += revisar_inventario(leer(enc_r), leer(hj) if os.path.exists(hj) else {})
@@ -451,6 +521,88 @@ def cmd_plan(a):
     for p in norm:
         print("parte %d · %s · %s · puente: %s" % (p["n"], p["titulo"], p.get("periodo") or p.get("mecanismo"), p.get("puente") or "—"))
     print("[serie plan] ok · versión %s%s" % (S.get("version"), " · aprobado" if S.get("plan_aprobado") else " · falta que el usuario lo apruebe (--aprobar)"))
+    return 0
+
+
+# ---------- eje: sumar un eje a una serie ya planeada (m433) ----------
+def publicables_del_eje(trabajo, motor, eje):
+    """[(id, fecha o None)] de lo publicable del eje tras consolidar (hechos, cifras y citas; afirmaciones con /explica)."""
+    if motor == "historia":
+        H = leer(os.path.join(trabajo, "historia.json"))
+        items = [(x, x.get("fecha") or x.get("anio") or x.get("cuando")) for k in ("hechos", "cifras", "citas") for x in H.get(k) or []]
+    else:
+        r = os.path.join(trabajo, "explicacion.json")
+        E = leer(r) if os.path.exists(r) else {}
+        items = [(x, None) for k in ("afirmaciones", "cifras") for x in E.get(k) or []]
+    return [(x["id"], str(fe) if fe else None) for x, fe in items
+            if x.get("id") and (x.get("eje") == eje or str(x["id"]).startswith(eje + "-"))]
+
+
+def proponer_reparto(partes, motor, eje, items, fuera):
+    """{id: n de la parte | None}: lo del eje que aún no tiene parte ni motivo, por periodo (historia) o por ejes (temario)."""
+    tiene = {i for p in partes for i in p.get("hechos") or []} | set(fuera or {})
+    out = {}
+    for i, fe in items:
+        if i in tiene:
+            continue
+        if motor == "historia":
+            n = next((p.get("n") for p in partes if fe and en_periodo(fe, p.get("periodo") or {})), None)
+        else:
+            n = next((p.get("n") for p in partes if eje in (p.get("ejes") or [])), None)
+        out[i] = n
+    return out
+
+
+def cmd_eje(a):
+    trabajo = os.path.abspath(a.trabajo)
+    ruta, S = cargar_serie(trabajo)
+    enc_r = os.path.join(trabajo, "encuadre.json")
+    if not os.path.exists(enc_r):
+        return falla("falta %s" % rel(enc_r))
+    enc = leer(enc_r)
+    eje = a.eje.strip()
+    if not re.fullmatch(r"[a-z]{2,5}", eje):
+        return falla("el eje es un prefijo de 2–5 letras minúsculas (los ids de sus hechos: %s-h01)" % eje)
+    ejes = enc.setdefault("ejes", [])
+    if not any(isinstance(x, dict) and x.get("id") == eje for x in ejes):
+        if not (a.nombre and a.pregunta):
+            return falla("el eje %s no está en el encuadre: agrégalo con --nombre y al menos una --pregunta" % eje)
+        ejes.append({"id": eje, "nombre": a.nombre, "periodos": a.periodos or [], "preguntas": a.pregunta, "fuentes": a.fuente or []})
+        escribir(enc_r, enc)
+        print("[serie eje] %s («%s») agregado a %s" % (eje, a.nombre, rel(enc_r)))
+        print("siguiente: investigador y verificador del eje %s sobre %s (hallazgos_%s.json, verificacion_%s.json); luego "
+              "python3 scripts/serie.py eje %s %s para consolidar y repartir" % (eje, rel(trabajo), eje, eje, rel(trabajo), eje))
+        return 0
+    if not os.path.exists(os.path.join(trabajo, "verificacion_%s.json" % eje)):
+        return falla("el eje %s está en el encuadre pero falta verificacion_%s.json: investígalo y verifícalo primero" % (eje, eje))
+    Mm = motor_mod(S["motor"])
+    if hasattr(Mm, "aplicar_formato"):
+        Mm.aplicar_formato(trabajo)
+    if Mm.cmd_consolidar(argparse.Namespace(trabajo=trabajo)):
+        return falla("consolidar falló con el eje %s: arregla su verificación y repite" % eje)
+    ser = enc.get("serie") or {}
+    partes = ser.get("partes") or []
+    items = publicables_del_eje(trabajo, S["motor"], eje)
+    rep_ = proponer_reparto(partes, S["motor"], eje, items, ser.get("fuera"))
+    caso = S.get("modo") == "caso" or any(p.get("hechos") for p in partes)
+    print("[serie eje] %s: %d publicables · %d sin parte ni motivo" % (eje, len(items), len(rep_)))
+    for n in sorted({x for x in rep_.values() if x is not None}):
+        print("  parte %d ← %s" % (n, ", ".join(i for i, k in rep_.items() if k == n)))
+    sin = [i for i, k in rep_.items() if k is None]
+    if sin:
+        print("  sin parte (elige una o dale motivo en serie.fuera): %s" % ", ".join(sin))
+    if not caso:
+        print("el reparto va por periodo (o por ejes): serie.py cobertura %s --check lo cuenta" % rel(trabajo))
+    elif a.aplicar:
+        for p in partes:
+            nuevos = [i for i, k in rep_.items() if k == p.get("n")]
+            if nuevos:
+                p["hechos"] = list(p.get("hechos") or []) + nuevos
+        escribir(enc_r, enc)
+        print("aplicado en %s → partes[].hechos" % rel(enc_r))
+    else:
+        print("con --aplicar se suma a partes[].hechos")
+    print("siguiente: python3 scripts/serie.py plan %s --check (el plan cambia: vuelve a mostrárselo al usuario y apruébalo)" % rel(trabajo))
     return 0
 
 
@@ -572,13 +724,9 @@ def cmd_parte(a):
             musica_parte = fam[(fam.index(S["musica"]) + a.n - 1) % len(fam)]
     M = len(S["partes"])
     sig = next((x for x in S["partes"] if x["n"] == a.n + 1), None)
-    enc_p = {k: v for k, v in enc.items() if k != "serie"}
-    enc_p.update({k: plan[k] for k in ("actos", "espina", "hilos", "revelaciones") if plan.get(k)})
-    enc_p.update(pregunta=plan.get("pregunta"), resumen=plan.get("pregunta"), paleta=S["paleta"],
-                 serie={"parte": a.n, "de": M, "titulo": plan.get("titulo"), "puente": plan.get("puente")})
-    if S["motor"] == "explica":
-        enc_p.update({k: plan[k] for k in ("mecanismo", "mecanismo_frase", "intuicion") if plan.get(k)})
-        enc_p.pop("hilos", None)
+    enc_p, cambios = encuadre_parte(enc, plan, S["motor"], S["paleta"], M)
+    for x in cambios:   # m430: la espina de la parte, repartida por sus actos
+        print("AVISO m430 parte %d · %s (el plan lo traía fuera de su acto)" % (a.n, x))
     escribir(os.path.join(destino, "encuadre.json"), enc_p)
     st = dict(VD.estado(base))
     st.pop("serie", None)
@@ -602,12 +750,16 @@ def cmd_parte(a):
     rec["familias"] = list(dict.fromkeys(familias_previas(S, a.n) + (rec.get("familias") or [])))
     st["ganchos_recientes"] = rec
     escribir(os.path.join(destino, "video.json"), st)
+    # m432: el TRABAJO de la parte va a serie.json ANTES de sus gates: si consolidar falla, `completa` y `estado` ya la
+    # encuentran (y el reintento la vuelve a escribir)
+    p["trabajo"] = rel(destino)
+    guardar_serie(ruta, S)
     Mm = motor_mod(S["motor"])
     if hasattr(Mm, "aplicar_formato"):
         Mm.aplicar_formato(destino)
     rc = Mm.cmd_consolidar(argparse.Namespace(trabajo=destino))
     if rc:
-        return falla("consolidar de la parte %d falló" % a.n)
+        return falla("consolidar de la parte %d falló (su TRABAJO ya está en serie.json: %s)" % (a.n, rel(destino)))
     p.update(estado="lista" if p.get("estado") in (None, "plan") else p["estado"], trabajo=rel(destino))
     S["estado"] = "en_produccion"
     guardar_serie(ruta, S)
@@ -704,6 +856,82 @@ def revisar_parte(g, st, trabajo):
         f += f19
     f += revisar_novedad(g, n, trabajo)
     f += revisar_resumen(g, n, M, trabajo)
+    f20 = revisar_fuera(g, fuera_serie(trabajo))
+    if str(st.get("fecha") or SE20_DESDE) < SE20_DESDE:   # una serie empezada antes del gate (Árbenz, Rosenberg): aviso
+        for x in f20:
+            print("AVISO", x)
+    else:
+        f += f20
+    return f
+
+
+# ---------- SE20 (m382, 2026-11-18): lo que el plan deja fuera no vuelve a entrar ----------
+# En Rosenberg el plan sacó «los preparativos de su muerte (fosas, testamento)» por decisión del usuario y el crítico
+# los volvió a meter en la P4 (escena 8 y su caption); ningún gate lo vio. `serie.fuera` es {id: motivo} o
+# {id: {motivo, terminos: [...]}}: el id no va en los hechos, cifras o cita de ninguna escena, y sus términos no se dicen
+# en la voz ni se leen en la pantalla ni en los captions. Un id que sale por DUPLICADO («duplica vid-h01», «mismo hecho, se
+# cuenta con ese id») no es contenido fuera: el guionista puede citarlo como segunda fuente junto al que va (Árbenz: 140).
+SE20_DESDE = "2026-11-20"
+DUPLICADO = re.compile(r"^\s*duplic|mismo hecho|versi[oó]n en ingl[eé]s de", re.I)
+
+
+def fuera_serie(trabajo):
+    """serie.fuera del encuadre de la serie (el TRABAJO base, padre de la parte) → {id: [términos]} sin los duplicados
+    (salvo que declaren términos); {} sin serie."""
+    if not trabajo:
+        return {}
+    r = os.path.join(os.path.dirname(os.path.abspath(trabajo)), "encuadre.json")
+    try:
+        fu = (leer(r).get("serie") or {}).get("fuera") or {} if os.path.exists(r) else {}
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(fu, dict):
+        return {}
+    out = {}
+    for i, v in fu.items():
+        mot = (v.get("motivo") if isinstance(v, dict) else v) or ""
+        ter = [t for t in (v.get("terminos") or []) if isinstance(t, str) and t.strip()] if isinstance(v, dict) else []
+        if ter or not DUPLICADO.search(str(mot)):
+            out[i] = ter
+    return out
+
+
+def _textos_visibles(g):
+    """[(dónde, texto)] de la voz, la pantalla y los captions de un guion (SE20)."""
+    out = []
+    for i, e in enumerate(g.get("escenas") or [], 1):
+        cf = e.get("cifra") if isinstance(e.get("cifra"), dict) else {}
+        for k, v in (("voz", e.get("texto")), ("pantalla", e.get("pantalla")), ("titular", e.get("titular")),
+                     ("golpe", e.get("golpe")), ("termino", e.get("termino")), ("cifra", cf.get("texto"))):
+            if isinstance(v, str) and v.strip():
+                out.append(("escena %d (%s)" % (i, k), VD.sin_pausas(v)))
+    c = g.get("cierre") or {}
+    for k in ("texto", "final", "invitacion"):
+        if isinstance(c.get(k), str) and c[k].strip():
+            out.append(("cierre (%s)" % k, VD.sin_pausas(c[k])))
+    caps = g.get("caption") if isinstance(g.get("caption"), dict) else {}
+    out += [("caption.%s" % k, v) for k, v in caps.items() if isinstance(v, str)]
+    return out
+
+
+def revisar_fuera(g, fuera):
+    """SE20 → fallas."""
+    if not fuera:
+        return []
+    f = []
+    for i, e in enumerate(g.get("escenas") or [], 1):
+        dentro = sorted(ids_de_escena(e) & set(fuera))
+        if dentro:
+            f.append("SE20 escena %d usa %s, que el plan deja fuera de la serie (serie.fuera): quítalo o cámbialo por lo que "
+                     "sí va en esta parte" % (i, ", ".join(dentro)))
+    textos = _textos_visibles(g)
+    for i, terminos in sorted(fuera.items()):
+        for t in terminos:
+            rx = re.compile(r"\b%s(?:e?s)?\b" % re.escape(VD._plano(t)))
+            donde = [d for d, txt in textos if rx.search(VD._plano(txt))]
+            if donde:
+                f.append("SE20 «%s» (de %s, fuera de la serie) vuelve a entrar en %s: quítalo de la voz, la pantalla y el caption"
+                         % (t, i, ", ".join(donde[:4]) + (" …" if len(donde) > 4 else "")))
     return f
 
 
@@ -754,7 +982,112 @@ def revisar_resumen(g, n, M, trabajo):
         if len(cubre) < pide:
             f.append("SE14 el resumen repasa %d parte(s) (%s); van ≥ %d: un hecho (su id en `hechos`) de cada momento de la serie"
                      % (len(cubre), ", ".join(map(str, cubre)) or "ninguna", pide))
+        # m153: el id puede estar contado y su cifra nunca dicha («Aerómetro, 5,500 por hora»: la Parte 4 solo dijo 374,000)
+        dichos = set().union(*numeros_dichos_partes(trabajo, n).values()) | {
+            v for x in escenas if x is not e for v in numeros_voz(VD.sin_pausas(x.get("texto") or ""))}
+        nuevos_n = [b for b, v in numeros_voz_pares(VD.sin_pausas(e.get("texto") or "")) if v not in dichos]
+        if nuevos_n:
+            f.append("SE14 el resumen dice %s, que la voz de ninguna parte dijo antes: el resumen repasa lo que ya se oyó "
+                     "(di la cifra que sí se dijo o quítala)" % ", ".join("«%s»" % b for b in nuevos_n))
     return f
+
+
+# m153 (2026-11-12, tráfico, Parte 6): SE14 coteja los NÚMEROS dichos, no solo los ids. La voz sale en palabras
+# (locucion.json); el guion los trae en dígitos. Ambos lados se llevan a su valor con numeros_es (ida y vuelta).
+def _valor_palabras(toks):
+    """Valor canónico («5500», «1200000») de una racha de palabras de número, o None."""
+    import numeros_es as NE
+    while toks and toks[-1] in ("y", "punto"):
+        toks = toks[:-1]
+    if not toks or all(t in ("y", "punto", "mil", "millón", "millones") for t in toks):
+        return None
+    try:
+        v = NE.palabras_a_numero(" ".join(toks))
+    except (KeyError, ValueError, IndexError):
+        return None
+    return v[:-2] if v.endswith(".0") else v
+
+
+def numeros_palabras(voz):
+    """Los valores de las rachas de palabras de número de una voz ya en palabras (locucion.json)."""
+    import numeros_es as NE
+    ok = set(NE._VAL) | {"mil", "millón", "millones", "punto"}
+    decenas = set(NE.DECENAS.values())
+    unidades = {w for w, v in NE._VAL.items() if 1 <= v <= 9}
+    out, racha = [], []
+
+    def cerrar():
+        v = _valor_palabras(racha)
+        # «un» y «una» sueltos son artículos: solo cuentan dentro de una racha más larga
+        if v and not (len(racha) == 1 and racha[0] in ("un", "una")):
+            out.append(v)
+        racha.clear()
+
+    def no_sigue(prev, w):
+        """Dos palabras de número que no forman uno solo («tres un video», «nueve ocho mil»)."""
+        if "punto" in racha or prev not in NE._VAL or w not in NE._VAL:
+            return False
+        a, b = NE._VAL[prev], NE._VAL[w]
+        return (a < 100 and b < 100) or (a >= 100 and b >= 100)
+    # la puntuación corta la racha («dos mil nueve, ocho mil…»)
+    for w in re.findall(r"[a-záéíóúñü]+|[^\sa-záéíóúñü]", (voz or "").lower()) + [""]:
+        if racha and racha[-1] == "y" and w not in unidades:   # «entre dos y tres»: la «y» separa dos números
+            racha.pop()
+            cerrar()
+        if w == "y" and racha and racha[-1] in decenas:          # «treinta y cuatro»: la «y» es del número
+            racha.append(w)
+        elif w in ok:
+            if racha and no_sigue(racha[-1], w):
+                cerrar()
+            racha.append(w)
+        else:
+            cerrar()
+    return out
+
+
+def numeros_voz_pares(texto):
+    """[(como se escribió, valor)] de las cifras en dígitos de un texto del guion, por la misma conversión de la voz."""
+    import numeros_es as NE
+    try:
+        _, _, pares = NE.convertir(texto or "")
+    except ValueError:
+        return []
+    out = []
+    for bruto, pal in pares:
+        vs = numeros_palabras(pal)
+        if vs:   # la primera racha es la cifra («cuarenta y cinco por ciento»: 45, no el «ciento» de la unidad)
+            out.append((bruto, vs[0]))
+    return out
+
+
+def numeros_voz(texto):
+    return {v for _, v in numeros_voz_pares(texto)}
+
+
+def numeros_dichos_partes(trabajo, hasta):
+    """{parte: valores dichos en su voz} de las partes 1…hasta−1: de locucion.json (lo que de verdad se grabó) si existe;
+    si no, del texto de las escenas y del cierre de su guion."""
+    base, out = os.path.dirname(os.path.abspath(trabajo)), {}
+    for d in sorted(glob.glob(os.path.join(base, "parte-*"))):
+        try:
+            k = int(d.rsplit("-", 1)[1])
+        except ValueError:
+            continue
+        if k >= hasta:
+            continue
+        lp, gp = os.path.join(d, "locucion.json"), os.path.join(d, "guion.json")
+        if os.path.exists(lp):
+            try:
+                L = json.load(open(lp, encoding="utf-8"))
+                out[k] = {v for x in L.get("escenas") or [] for v in numeros_palabras(x.get("voz") or x.get("prompt") or "")}
+                continue
+            except ValueError:
+                pass
+        if os.path.exists(gp):
+            G = json.load(open(gp, encoding="utf-8"))
+            out[k] = {v for x in (G.get("escenas") or []) + [G.get("cierre") or {}]
+                      for v in numeros_voz(VD.sin_pausas(x.get("texto") or ""))}
+    return out
 
 
 # SE15–SE16 (decisión del usuario, 2026-11-09): cada parte trae casi todo NUEVO. Medido en La Línea (7 partes): 17 hechos
@@ -912,6 +1245,32 @@ def _frases_largas(g):
 FOTO_PARTES_MAX = 2   # SE19: una misma foto en a lo más 2 partes de la serie
 
 
+def fotos_plano(d, g, protagonista):
+    """m184 (2026-11-14, piloto La Línea P3): las fotos que el plano.json de la parte en `d` pone en sus mesas (golpes con
+    `foto`). La del protagonista en la mesa del gancho no cuenta (la misma excepción que en el guion); la mesa de un
+    golpe es su `escena` o, sin ella, la primera escena de la mesa."""
+    try:
+        P = json.load(open(os.path.join(d, "plano.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    escenas = g.get("escenas") or []
+    gancho = {"e%d" % i for i, e in enumerate(escenas, 1) if e.get("tipo") == "gancho"}
+    out = set()
+    for m in P.get("mesas") or []:
+        if not isinstance(m, dict):
+            continue
+        primera = ((m.get("escenas") or [None])[0])
+        for gp in m.get("golpes") or []:
+            x = gp.get("foto") if isinstance(gp, dict) else None
+            if not isinstance(x, str) or not x:
+                continue
+            x = os.path.splitext(os.path.basename(x))[0]   # «fotos/jui-f01.jpg» y «jui-f01» son la misma foto
+            if (gp.get("escena") or primera) in gancho and protagonista(x):
+                continue
+            out.add(x)
+    return out
+
+
 def fotos_repetidas(g, n, trabajo):
     """SE19 (2026-11-10): en Bancafé la misma foto del edificio de la SIB salió 7 veces en las 5 partes. Una foto que ya
     salió en FOTO_PARTES_MAX partes anteriores no vuelve: el investigador bajó más (el digesto las lista) o se pide otra."""
@@ -941,7 +1300,9 @@ def fotos_repetidas(g, n, trabajo):
         gp = os.path.join(d, "guion.json")
         if k >= n or not os.path.exists(gp):
             continue
-        for x in fotos_de(json.load(open(gp, encoding="utf-8"))):
+        g_k = json.load(open(gp, encoding="utf-8"))
+        # m184: las fotos que puso el plano de una parte ya producida también cuentan (en la mesa se ven igual)
+        for x in fotos_de(g_k) | fotos_plano(d, g_k, protagonista):
             usos.setdefault(x, []).append(k)
     return ["SE19 la foto %s ya salió en las partes %s: una foto va en ≤ %d partes de la serie (usa otra de las bajadas)"
             % (x, ", ".join(map(str, usos[x])), FOTO_PARTES_MAX) for x in sorted(fotos_de(g)) if len(usos.get(x, [])) >= FOTO_PARTES_MAX]
@@ -1149,6 +1510,7 @@ def revisar_completa(S):
         md += ["cierre. %s" % VD.sin_pausas(c.get("texto") or ""), ""]
         if p["n"] >= 2:   # cada parte contra TODAS las anteriores (con las que llegaron después, el par se cubre igual)
             f += ["P%d · %s" % (p["n"], x) for x in revisar_novedad(g, p["n"], trabajo) + citas_repetidas(g, p["n"], trabajo)]
+        f += ["P%d · %s" % (p["n"], x) for x in revisar_fuera(g, fuera_serie(trabajo)) + huecos_parte(g, trabajo)]
     # la cadena real de puentes: la pregunta con que cierra la parte N la abre la N+1 (gancho o escena 2)
     for (p, g), (q, h) in zip(gs, gs[1:]):
         if not (g and h):
@@ -1159,6 +1521,18 @@ def revisar_completa(S):
             f.append("SE17 el puente de la parte %d (su frase final y su invitación: «%s») no lo abre la parte %d en el gancho "
                      "ni en la escena 2: que la %d empiece contestando eso" % (p["n"], fin[:90], q["n"], q["n"]))
     return f, md
+
+
+def huecos_parte(g, trabajo):
+    """m429: H36 (historia.huecos_tablero) de una parte que dibuja la mesa, como FALLA aunque el TRABAJO sea anterior al
+    gate: un tablero con un hueco > el tope no tiene arreglo en el plano y llegaba al render. Se ve aquí, antes de la voz."""
+    try:
+        if not VD.es_mesa(VD.estado(trabajo)):
+            return []
+    except (OSError, ValueError, KeyError, SystemExit):
+        return []
+    import historia as HI  # noqa: E402
+    return HI.huecos_tablero(g.get("escenas") or [])
 
 
 def renombrar_captions(g, n, M, viejo, nuevo):
@@ -1237,8 +1611,74 @@ def cmd_renombrar(a):
     return 0
 
 
+def completa_con_cambios(S, cambios):
+    """m434: SE17 sobre COPIAS de las partes con los arreglos aplicados ({"N": [cambios de historia.py probar]}); el
+    TRABAJO no se toca. → (rc, fallas, md); rc 2 si un cambio está mal dado."""
+    import tempfile
+    import historia as HI  # noqa: E402
+    import copy as _copy
+    tmp = tempfile.mkdtemp(prefix="serie-completa-")
+    try:
+        base = os.path.join(RAIZ, S["trabajo"])
+        if os.path.exists(os.path.join(base, "encuadre.json")):
+            shutil.copy(os.path.join(base, "encuadre.json"), tmp)   # SE20 lee serie.fuera del padre de cada parte
+        S2 = _copy.deepcopy(S)
+        for p in S2["partes"]:
+            if not p.get("trabajo"):
+                continue
+            src, dst = os.path.join(RAIZ, p["trabajo"]), os.path.join(tmp, "parte-%d" % p["n"])
+            os.makedirs(dst)
+            for j in glob.glob(os.path.join(src, "*.json")):
+                shutil.copy(j, dst)
+            p["trabajo"] = dst   # absoluta: os.path.join(RAIZ, …) la deja tal cual
+        for k, cs in sorted(cambios.items(), key=lambda x: int(x[0])):
+            dst = os.path.join(tmp, "parte-%s" % k)
+            gp = os.path.join(dst, "guion.json")
+            if not os.path.exists(gp):
+                return 2, ["--cambios: la parte %s no tiene guion" % k], []
+            g = leer(gp)
+            ruta_g = os.path.join(dst, "ganchos.json")
+            gan = leer(ruta_g) if os.path.exists(ruta_g) else None
+            rc, msg, _ = HI.aplicar_cambios(g, gan, cs, dst)
+            if rc:
+                return rc, ["--cambios de la parte %s: %s" % (k, msg)], []
+            escribir(gp, g)
+            if gan is not None:
+                escribir(ruta_g, gan)
+        f, md = revisar_completa(S2)
+        return (1 if f else 0), f, md
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def leer_cambios_serie(texto):
+    """--cambios: JSON o archivo con {"N": [cambios]} → {str(N): [cambios]}."""
+    t = texto
+    if os.path.exists(texto):
+        with open(texto, encoding="utf-8") as fh:
+            t = fh.read()
+    d = json.loads(t)
+    if not isinstance(d, dict) or not d or not all(re.fullmatch(r"\d+", str(k)) and isinstance(v, list) for k, v in d.items()):
+        raise ValueError('va {"N": [cambios de historia.py probar], …}')
+    return {str(k): v for k, v in d.items()}
+
+
 def cmd_completa(a):
     ruta, S = cargar_serie(a.serie)
+    if a.cambios:
+        if a.aprobar:
+            return falla("--cambios prueba sobre copias: no se aprueba (aplica los arreglos con historia.py aplicar y repite)")
+        try:
+            cambios = leer_cambios_serie(a.cambios)
+        except (OSError, ValueError) as ex:
+            print("FALLA --cambios ilegible: %s" % ex)
+            return 2
+        rc, f, _ = completa_con_cambios(S, cambios)
+        for x in f:
+            print("FALLA", x)
+        print("[serie completa --cambios] %s" % ({0: "con los arreglos pasa SE17 (en copias; aplícalos con historia.py aplicar)",
+                                                  2: "cambio mal dado"}.get(rc, "%d falla(s) con los arreglos" % len(f))))
+        return rc
     f, md = revisar_completa(S)
     trabajo = os.path.join(RAIZ, S["trabajo"])
     escribir_txt = os.path.join(trabajo, "serie_completa.md")
@@ -1259,7 +1699,13 @@ def cmd_completa(a):
 
 
 def voz_permitida(trabajo):
-    """SE17: una parte nueva no se graba con voz hasta que la serie completa está revisada y sus guiones no cambiaron."""
+    """SE17: una parte nueva no se graba con voz hasta que la serie completa está revisada y sus guiones no cambiaron.
+    Una historia suelta (video.json sin `serie`) no busca serie.json: el «no encuentro serie.json» asustaba (m240…m322)."""
+    try:
+        if not VD.serie_de(VD.estado(trabajo)).get("parte"):
+            return None
+    except (OSError, ValueError, KeyError, SystemExit):
+        return None
     try:
         ruta, S = cargar_serie(trabajo)
     except SystemExit:
@@ -1327,6 +1773,14 @@ def main():
     q.add_argument("trabajo")
     q.add_argument("--check", action="store_true", required=True)
     q.add_argument("--aprobar", action="store_true", help="el usuario aprobó el plan")
+    q = sub.add_parser("eje", help="m433: suma un eje a una serie ya planeada (encuadre, consolidar, reparto por parte)")
+    q.add_argument("trabajo")
+    q.add_argument("eje", help="el prefijo del eje (ids eje-h01…)")
+    q.add_argument("--nombre")
+    q.add_argument("--pregunta", action="append", help="una pregunta del eje (repetible)")
+    q.add_argument("--fuente", action="append", help="una fuente sugerida (repetible)")
+    q.add_argument("--periodos", type=int, nargs="*", help="los periodos del encuadre que cubre")
+    q.add_argument("--aplicar", action="store_true", help="modo caso: suma el reparto propuesto a partes[].hechos")
     q = sub.add_parser("cobertura")
     q.add_argument("trabajo")
     q.add_argument("--check", action="store_true", required=True)
@@ -1340,6 +1794,8 @@ def main():
     q.add_argument("serie")
     q.add_argument("--check", action="store_true", required=True)
     q.add_argument("--aprobar", action="store_true", help="0 fallas y el crítico la aprobó: habilita la voz de las partes")
+    q.add_argument("--cambios", help='m434: {"N": [cambios de historia.py probar], …} (JSON o archivo): SE17 con los arreglos '
+                   'aplicados sobre copias; no toca nada')
     q = sub.add_parser("renombrar", help="m134: el título de una parte en el plan, su TRABAJO, la anterior y los captions")
     q.add_argument("serie")
     q.add_argument("n", type=int)
@@ -1350,7 +1806,7 @@ def main():
     a = ap.parse_args()
     if a.revisar:
         return cmd_check(a)
-    fn = {"preparar": cmd_preparar, "plan": cmd_plan, "cobertura": cmd_cobertura, "parte": cmd_parte, "digesto": cmd_digesto,
+    fn = {"preparar": cmd_preparar, "plan": cmd_plan, "eje": cmd_eje, "cobertura": cmd_cobertura, "parte": cmd_parte, "digesto": cmd_digesto,
           "estado": cmd_estado, "entregar-parte": cmd_entregar_parte, "completa": cmd_completa, "renombrar": cmd_renombrar,
           "guion-aprobado": lambda a: marcar_guion(os.path.abspath(a.trabajo)) or 0}.get(a.cmd)
     if not fn:

@@ -54,10 +54,22 @@ TIPOS_MIN = 4          # YT17: tipos distintos por capítulo
 TEXTO_SEGUIDOS = 2     # YT17: rótulos de solo texto seguidos
 FOTO_USOS_MAX = 2      # YT15
 FOTO_SEPARACION_S = 180
+IMAGEN_USOS_AVISO = 2  # YT15/MV3 (m391): la misma imagen (por archivo: foto, portada o retrato de una ficha) más veces que esto → aviso
 TIPOS = ("foto", "recorte", "documento", "persona", "institucion", "lugar", "fecha", "cifra", "termino", "cita", "lista")
+# 2026-11-18 · la mesa con oficio (propuesta «Mesa dinámica», aprobada por el usuario): cada tipo de pieza suena distinto
+# (antes todas sonaban a «papel») y dos piezas iguales seguidas no entran igual (ENTRADAS; el motor alterna). Los
+# sonidos son del catálogo fijo design/sfx/ (scripts/sfx.py).
+SONIDO = {"foto": "obturador", "recorte": "papel", "persona": "roce", "institucion": "papel", "termino": "papel", "lugar": "alfiler",
+          "fecha": "teclas", "cifra": "impacto", "cita": "papel", "documento": "papel", "lista": "teclas", "regla": "tic", "modulo": "papel",
+          "etapas": "papel", "cambio": "papel", "trayectoria": "roce"}
+ENTRADAS = ("cae", "desliza", "reparte", "asienta")
+PIEZAS_OFICIO = ("regla", "modulo", "etapas", "cambio", "trayectoria")   # la mesa con oficio: regla de años, módulo del constructor y
+                                                                       # las piezas para explicar (3b); van en los dos formatos (TIPOS de cada uno)
+MARCAS_MESA = ("hilo", "luz")   # golpes que no ocupan lugar en la mesa: obran sobre piezas ya puestas (un hilo entre dos, la luz sobre una)
 ARCHIVO = ("foto", "recorte", "documento", "lugar")   # archivo real (más la persona con retrato y los tableros)
 SOLO_TEXTO = ("termino", "lista")
 TABLERO = ("explica", "tarjeta")
+TABLERO_PIEZAS = ()     # m320: los tableros que una mesa puede contar con piezas (`"tablero": false` en el plano); el vertical: la tarjeta
 PROPIAS = ("capitulo", "cierre")
 EVENTOS_TABLERO = ("paso", "foco", "cifra", "nodo", "entra", "golpe_arriba", "acto", "nota", "lienzo")
 INSTITUCION = re.compile(r"\b(banco|junta|superintendencia|ministerio|fondo|tribunal|juzgado|corte|sala|congreso|fiscalia|comision|grupo|bolsa|sociedad|empresa)\b")
@@ -227,6 +239,15 @@ def resolver(ctx, P):
             fallas.append("YT18 %s: una escena no va en dos mesas" % nom)
             continue
         tipos = {es[i]["tipo"] for i in idx}
+        # m320: una escena tablero que el formato sabe contar con piezas (TABLERO_PIEZAS: en vertical, la `tarjeta`) deja su
+        # animación si el plano lo pide (`"tablero": false`): su mesa es de piezas (una `barra` con los valores de la tarjeta)
+        if M.get("tablero") is False and tipos & set(TABLERO):
+            if tipos & set(TABLERO) <= set(regla(ctx, "TABLERO_PIEZAS") or ()):
+                tipos = tipos - set(TABLERO)
+            else:
+                fallas.append("YT18 %s: `\"tablero\": false` solo vale en una escena %s; la de esta mesa (%s) se graba con su animación"
+                              % (nom, " o ".join(regla(ctx, "TABLERO_PIEZAS") or ()) or "(ninguna en este formato)", "/".join(sorted(tipos & set(TABLERO)))))
+                continue
         if tipos & set(PROPIAS):
             fallas.append("YT18 %s: los rótulos de capítulo y el cierre los arma el script: quítalos del plano" % nom)
             continue
@@ -253,6 +274,7 @@ def resolver(ctx, P):
             i = ctx["por_clave"][cl]
             S = es[i]
             dice = (g.get("dice") or "").strip()
+            g["_j"] = j   # su lugar en la mesa del plano (un hilo o una luz apuntan a una pieza por su número)
             if not dice:
                 if i == 0 and all(x.get("_ya") for x in golpes) and len(golpes) < 3:   # el primer cuadro del video no espera a la voz
                     g.update(_t=0.0, _fin=0.6, _i=i, _ya=True)
@@ -273,7 +295,10 @@ def resolver(ctx, P):
         for i in idx:
             cubiertas[i] = True
         mesas.append(dict({"idx": idx, "golpes": golpes, "clase": "tablero" if tipos & set(TABLERO) else "maqueta" if maq else "mesa", "titulo": M.get("titulo") or ""},
-                          **({"maqueta": maq} if maq else {})))
+                          **({"maqueta": maq} if maq else {}),
+                          # lo que el plano dice del rótulo de acto de la mesa (m311/m321: el vertical lo lee en video_hf.resolver_v)
+                          **{c: M[c] for c in ("rotulo", "acto_dice", "superficie") if c in M},
+                          **({"sin_tablero": True} if M.get("tablero") is False and not tipos & set(TABLERO) and {es[i]["tipo"] for i in idx} & set(TABLERO) else {})))
     for i, S in enumerate(es):
         if i in cubiertas:
             continue
@@ -341,6 +366,18 @@ def subgolpes(ctx, g):
         t = t_de(g["lazo"].get("dice"))
         if t is not None:
             out.append(t)
+    # la mesa con oficio: lo que una pieza hace después de entrar (la ficha que se voltea, el sello, la lupa, cada marca de la
+    # regla, los tiempos de un módulo) también es algo que entra con la voz
+    extra = [g.get("voltea_dice"), g.get("sello_dice"), (g.get("lupa") or {}).get("dice") if isinstance(g.get("lupa"), dict) else None]
+    extra += [q.get("dice") for q in g.get("marcas") or [] if isinstance(q, dict)]
+    extra += [g.get("hoy_dice"), g.get("cambio_dice"), (g.get("equivale") or {}).get("dice") if isinstance(g.get("equivale"), dict) else None,
+              (g.get("tacha") or {}).get("dice") if isinstance(g.get("tacha"), dict) else None]
+    extra += [c.get("dice") for c in g.get("cargos") or [] if isinstance(c, dict)]
+    extra += [v for c, v in (g.get("datos") or {}).items() if c.endswith("_dice") and isinstance(v, str)] if isinstance(g.get("datos"), dict) else []
+    for frase in extra:
+        t = t_de(frase) if frase else None
+        if t is not None and t > g["_t"] + 0.2:
+            out.append(t)
     for grupo in ("nodos", "aristas", "acusadores", "pasos", "barras"):   # las piezas compuestas del vertical: cada parte entra con su `dice`
         for it in g.get(grupo) or []:
             for c in ("clave_dice", "dice"):
@@ -378,7 +415,46 @@ def textos_de(g):
     partes += [p.get("nombre") for p in g.get("puntos") or [] if isinstance(p, dict)]
     partes += [n.get(c) for grupo in ("nodos", "acusadores", "pasos") for n in g.get(grupo) or [] if isinstance(n, dict) for c in ("nombre", "cargo", "texto", "anio")]
     partes += ["%s %s" % (b.get("etiqueta") or "", b.get("texto") or b.get("valor") or "") for b in g.get("barras") or [] if isinstance(b, dict)]
+    # la mesa con oficio (2026-11-18): el sello, la regla de años y los datos de un módulo también ponen texto en pantalla
+    partes += [g.get("sello")] + ["%s %s" % (q.get("anio") or "", q.get("texto") or "") for q in g.get("marcas") or [] if isinstance(q, dict)]
+    if g.get("tipo") == "regla":
+        partes += [g.get("desde"), g.get("hasta")]
+    # 3b: la equivalencia, la idea tachada y la que es, la sigla abierta, las etapas, el cambio y los cargos
+    eq, tc = g.get("equivale") if isinstance(g.get("equivale"), dict) else {}, g.get("tacha") if isinstance(g.get("tacha"), dict) else {}
+    partes += [eq.get("texto"), tc.get("es"), tc.get("fuente"), (g.get("puntos") or {}).get("rotulo") if isinstance(g.get("puntos"), dict) else None,
+               g.get("sigla_sub"), g.get("hoy"), g.get("antes"), g.get("despues"), g.get("nota")]
+    partes += [str(x) for x in g.get("sigla") or [] if isinstance(g.get("sigla"), list)]
+    partes += ["%s %s" % (c.get("anio") or "", c.get("cargo") or "") for c in g.get("cargos") or [] if isinstance(c, dict)]
+    if isinstance(g.get("datos"), dict):   # lo que un módulo pone en pantalla: también lo que va anidado (las cantidades de sus grupos)
+        def hojas(v, c=""):
+            if isinstance(v, dict):
+                return [x for k, w in v.items() if not str(k).endswith("_dice") for x in hojas(w, k)]
+            if isinstance(v, list):
+                return [x for w in v for x in hojas(w, c)]
+            return [v] if isinstance(v, (str, int, float)) and not isinstance(v, bool) else []
+        partes += hojas(g["datos"])
     return " ".join(str(x) for x in partes if x)
+
+
+def ref_golpe(M, valor):
+    """La pieza de la mesa a la que apunta un hilo o una luz → el golpe o None. `valor`: su número en la mesa del plano (1 = el
+    primer golpe de esa mesa) o un texto: el id de su foto, el nombre de la persona o institución, el texto de una nota o
+    del término, el medio de un recorte, el autor de una cita."""
+    gs = [g for g in M["golpes"] if not g.get("_acto") and g.get("tipo") not in MARCAS_MESA]
+    if isinstance(valor, int) and not isinstance(valor, bool):
+        return next((g for g in gs if g.get("_j") == valor - 1), None)
+    k = VD._plano(str(valor or ""))
+    if not k:
+        return None
+    for g in gs:
+        if g.get("foto") == valor:
+            return g
+    for g in gs:
+        for c in ("persona", "nombre", "texto", "medio", "autor", "titular", "pie"):
+            v = VD._plano(str(g.get(c) or ""))
+            if v and (v == k or (len(k) >= 4 and k in v)):
+                return g
+    return None
 
 
 def notas_de(carpeta):
@@ -430,6 +506,7 @@ def texto_nota(n):
 
 def revisar(ctx, P, mesas=None, f0=None):
     """YT13–YT19 sobre el plano → (fallas, avisos, medidas)."""
+    mini_vistas = []   # 3c: las miniaturas 3D del video (≤ MINIATURAS_MAX)
     import youtube as YT
     es, offs = ctx["es"], ctx["offs"]
     (MESA_S, MESA_PIEZAS, HUECO_MAX_S, ENTRE_GOLPES_S, PIEZA_NUEVA_MIN, ARCHIVO_MIN, TIPOS_MIN, TEXTO_SEGUIDOS, FOTO_USOS_MAX, FOTO_SEPARACION_S, TIPOS, ARCHIVO,
@@ -441,6 +518,13 @@ def revisar(ctx, P, mesas=None, f0=None):
     F = fichas(ctx["trabajo"])
     elenco = ctx["elenco"] if "elenco" in ctx else YT.elenco_serie(ctx["Y"])
     nombres = {VD._plano(c) for p in elenco for c in p["claves"]} | {VD._plano(p["nombre"]) for p in elenco}
+    # el protagonista del encuadre también es alguien a quien la voz nombra (caso Rosenberg, 2026-11-17: sin esto, su
+    # retrato en el gancho caía en YT16/MV4 aunque la voz dijera «Rodrigo Rosenberg» y el gancho exige su foto, H12)
+    try:
+        enc = json.load(open(os.path.join(ctx["trabajo"], "encuadre.json"), encoding="utf-8"))
+        nombres |= {VD._plano(x) for x in enc.get("protagonista") or [] if (x or "").strip()}
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
     for m in ctx.get("avisos") or []:   # lo que el contexto no pudo leer (aviso_datos): el gate lo dice, no se calla
         if m not in av:
             av.append(m)
@@ -482,6 +566,7 @@ def revisar(ctx, P, mesas=None, f0=None):
         return out
     voz_video = " ".join(VD._plano(w["text"]) for S in es for w in S.get("palabras") or [])
     usos, por_cap = {}, {}
+    imagenes = {}   # m391: archivo → [(t, qué)]: las fotos y los retratos de las fichas `persona`/`trayectoria` (la misma cara cuenta igual)
     n_seg = n_nueva = 0
     for M in mesas:
         if M["clase"] in PROPIAS:
@@ -490,8 +575,9 @@ def revisar(ctx, P, mesas=None, f0=None):
         d = M["fin"] - M["ini"]
         if M["clase"] == "mesa" and not MESA_S[0] <= d <= MESA_S[1] and not M.get("vacia"):
             f.append("YT18 %s: la mesa dura %.1f s; va de %.0f a %.0f s (parte la mesa por tema, o únela a la vecina)" % (nom, d, *MESA_S))
-        if len(M["golpes"]) > MESA_PIEZAS:
-            f.append("YT18 %s: %d piezas en una mesa (máximo %d): parte la mesa" % (nom, len(M["golpes"]), MESA_PIEZAS))
+        n_piezas = sum(1 for g in M["golpes"] if g.get("tipo") not in MARCAS_MESA)   # un hilo o una luz no ocupan lugar
+        if n_piezas > MESA_PIEZAS:
+            f.append("YT18 %s: %d piezas en una mesa (máximo %d): parte la mesa" % (nom, n_piezas, MESA_PIEZAS))
         ev = eventos_de(ctx, M)
         voz_mesa = " ".join(VD._plano(w["text"]) for i in M["idx"] for w in es[i]["palabras"])
         dichos = {x for i in M["idx"] for w in es[i]["palabras"] for x in numeros(w["text"])}
@@ -531,24 +617,123 @@ def revisar(ctx, P, mesas=None, f0=None):
                         continue
                     t = offs[i] + w["start"]
                     ns = numeros(w["text"])
-                    if not any(ns & numeros(textos_de(g)) and g["_t"] <= t + 1.0 for g in M["golpes"]) and \
+                    # m233: la pieza que muestra el número tiene que seguir en pantalla (al frente o compacta) cuando la voz lo dice;
+                    # el formato que sabe dónde está cada pieza lo dice con ctx["visible"](M, g, t) (el vertical: `componer`).
+                    # Sin él (el 16:9), basta con que haya entrado.
+                    vis = ctx.get("visible")
+                    if not any(ns & numeros(textos_de(g)) and g["_t"] <= t + 1.0 and (vis is None or vis(M, g, t)) for g in M["golpes"]) and \
                             not any(ns & numeros("%s %s" % (k.get("texto") or "", k.get("sub") or "")) and k["_t"] <= t + 1.0 for k in marcas):
                         f.append("YT13 %s %s %.1f s: la voz dice «%s» y ninguna pieza lo muestra" % (nom, es[i]["clave"], t, w["text"]))
         seguidos = 0
         for j, g in enumerate(M["golpes"]):
             t = g.get("tipo")
             q = "%s golpe %d (%s, %.1f s)" % (nom, j + 1, t, g["_t"])
+            for arch, que in imagenes_de(F, elenco, g):
+                imagenes.setdefault(arch, []).append((g["_t"], que))
             if t not in TIPOS:
                 f.append("YT16 %s: tipo desconocido; van %s" % (q, " · ".join(TIPOS)))
                 continue
+            if t in MARCAS_MESA:   # un hilo o una luz: obran sobre piezas de la mesa ya puestas
+                for c in (("de", "a") if t == "hilo" else ("a",)):
+                    r_ = ref_golpe(M, g.get(c))
+                    if r_ is None:
+                        f.append("YT16 %s: `%s` no apunta a ninguna pieza de esta mesa (su número en la mesa del plano, o el id de su foto, el nombre "
+                                 "de la persona o el texto de la nota)" % (q, c))
+                    elif r_["_t"] > g["_t"] + 0.05:
+                        f.append("YT16 %s: `%s` apunta a una pieza que entra después (%.1f s): el hilo y la luz van sobre piezas ya puestas" % (q, c, r_["_t"]))
+                if t == "hilo" and ref_golpe(M, g.get("de")) is not None and ref_golpe(M, g.get("de")) is ref_golpe(M, g.get("a")):
+                    f.append("YT16 %s: el hilo va de una pieza a OTRA" % q)
+                if len((g.get("texto") or "").split()) > 4:
+                    f.append("YT16 %s: la etiqueta del hilo va de 1 a 4 palabras" % q)
+                continue
             por_cap.setdefault(M["cap"], []).append(g)
             seguidos = seguidos + 1 if t in SOLO_TEXTO else 0
+            if g.get("sello") and len(str(g["sello"]).split()) > 4:
+                f.append("YT16 %s: el `sello` va de 1 a 4 palabras («SEGÚN SU VIDEO»)" % q)
+            if t == "regla":
+                try:
+                    a0, a1 = int(g.get("desde")), int(g.get("hasta"))
+                    ok = 1000 <= a0 < a1 <= 2100 and a1 - a0 <= 200
+                except (TypeError, ValueError):
+                    ok = False
+                mks = [x for x in g.get("marcas") or [] if isinstance(x, dict)]
+                if not ok:
+                    f.append("YT16 %s: la regla lleva `desde` y `hasta` (años, desde < hasta)" % q)
+                elif not 1 <= len(mks) <= 5 or any(not str(x.get("anio", "")).isdigit() or not a0 <= int(x["anio"]) <= a1 for x in mks):
+                    f.append("YT16 %s: la regla lleva 1 a 5 `marcas` {anio dentro de desde–hasta, texto, dice}" % q)
+                elif any(len((x.get("texto") or "").split()) > 4 for x in mks):
+                    f.append("YT16 %s: el texto de cada marca de la regla va de 1 a 4 palabras" % q)
+            if t == "modulo":
+                fi = modulos().get(g.get("modulo"))
+                if not fi:
+                    f.append("YT16 %s: el módulo «%s» no está en el catálogo de la mesa (mesa_modulo.py catalogo; uno nuevo lo pide un brief "
+                             "al constructor)" % (q, g.get("modulo")))
+                else:
+                    datos = g.get("datos") if isinstance(g.get("datos"), dict) else {}
+                    falta = [c for c, d in (fi.get("parametros") or {}).items() if isinstance(d, dict) and d.get("requerido") and c not in datos]
+                    if falta:
+                        f.append("YT16 %s: al módulo «%s» le faltan %s en `datos`" % (q, g["modulo"], ", ".join(falta)))
+                    if fi.get("motor") == "three":   # 3c: las miniaturas 3D, ≤ MINIATURAS_MAX por video (cada una es un lienzo WebGL)
+                        mini_vistas.append(q)
+                        if len(mini_vistas) == MINIATURAS_MAX + 1:
+                            f.append("YT16 %s: van ≤ %d miniaturas 3D por video (%s); las demás, piezas de papel" % (q, MINIATURAS_MAX, ", ".join(mini_vistas)))
+            if t == "cifra" and g.get("cada100") is not None:
+                n100 = cada100_de(g)
+                vs = {float(x) for x in numeros(str(g.get("valor") or "") + " " + str(g.get("rotulo") or "")) if x}
+                if not n100:
+                    f.append("YT16 %s: `cada100` es un entero de 1 a 99 (cuántas de cien figuras se encienden)" % q)
+                elif not ({n100, n100 / 10.0, n100 / 100.0} & vs or any(abs(v - n100) < 0.6 for v in vs)):
+                    f.append("YT16 %s: `cada100` (%d) no corresponde a la cifra «%s» («6 de cada 10» → 60; «60 %%» → 60)" % (q, n100, g.get("valor")))
+            if t == "cifra" and g.get("puntos") is not None and not puntos_de(g):
+                f.append("YT16 %s: `puntos` {cada, rotulo} parte la cifra en 10–%d puntos exactos (valor ÷ cada; con `cuenta` o `total` si el valor es texto)" % (q, PUNTOS_MAX))
+            if t == "cifra" and isinstance(g.get("equivale"), dict) and len((g["equivale"].get("texto") or "").split()) > 14:
+                f.append("YT16 %s: la `equivale` va de 1 a 14 palabras (la cuenta la hace el script, con respaldo)" % q)
+            if t == "termino" and g.get("sigla") is not None:
+                letras = [c for c in VD._plano(g.get("texto") or "") if c.isalpha()]
+                ini = [VD._plano(str(x))[:1] for x in g.get("sigla") or []] if isinstance(g.get("sigla"), list) else []
+                if not ini or ini != letras:
+                    f.append("YT16 %s: `sigla` lleva una palabra por letra de «%s», cada una empezando con su letra («Comisión», «Internacional»…)" % (q, g.get("texto")))
+            if t == "termino" and g.get("tacha") is not None:
+                tc = g.get("tacha") if isinstance(g.get("tacha"), dict) else {}
+                if not (tc.get("es") or "").strip() or len(tc["es"].split()) > 16:
+                    f.append("YT16 %s: `tacha` lleva `es` (la idea correcta, 1 a 16 palabras), con `fuente` si da un dato" % q)
+            if t == "etapas":
+                ets = [str(e) for e in (g.get("etapas") or PROCESO_PENAL)]
+                if not 3 <= len(ets) <= 9:
+                    f.append("YT16 %s: van de 3 a 9 `etapas`" % q)
+                elif VD._plano(g.get("hoy") or "") not in [VD._plano(e) for e in ets]:
+                    f.append("YT16 %s: `hoy` es una de las etapas (%s)" % (q, ", ".join(ets)))
+                else:
+                    toks = {x for x in VD._plano(g.get("hoy") or "").split() if len(x) >= 4}
+                    hechos_txt = VD._plano(" ".join(str(h.get("texto") or "") for h in hs))
+                    if toks and not any(x in voz_mesa or x in hechos_txt for x in toks):
+                        f.append("YT16 %s: la etapa de hoy («%s») no la dice la voz ni un hecho verificado de la mesa: el estado de un caso nunca se deduce" % (q, g.get("hoy")))
+            if t == "cambio":
+                n_ = notas_leidas().get(g.get("url"))
+                if not (g.get("antes") and g.get("despues")) or VD._plano(g["antes"]) == VD._plano(g["despues"]):
+                    f.append("YT16 %s: `cambio` lleva `antes` y `despues` (la frase del texto, distinta)" % q)
+                elif not n_ or VD._plano(g["despues"]) not in VD._plano(texto_nota(n_)):
+                    f.append("YT16 %s: `despues` va literal de una nota o documento ya leído (`url`, historia.py leer)" % q)
+                elif g.get("nota") and len(str(g["nota"]).split()) > 7:
+                    f.append("YT16 %s: la `nota` al margen va de 1 a 7 palabras" % q)
+            if t == "trayectoria":
+                cgs = [c for c in g.get("cargos") or [] if isinstance(c, dict)]
+                p_ = next((p for p in elenco if VD._plano(g.get("persona") or "") in [VD._plano(p["nombre"])] + [VD._plano(c) for c in p["claves"]]), None)
+                if not p_ and VD._plano(g.get("persona") or "") not in voz_video:
+                    f.append("YT16 %s: «%s» no es del elenco ni la nombra la voz" % (q, g.get("persona")))
+                if not 2 <= len(cgs) <= 6 or any(not c.get("cargo") or len(str(c["cargo"]).split()) > 5 for c in cgs):
+                    f.append("YT16 %s: `cargos` son 2 a 6 {anio, cargo (1–5 palabras), dice}, en orden; el último es el de hoy" % q)
+            if t == "fecha" and g.get("desde") and not paginas_calendario(g.get("desde"), g.get("iso")):
+                f.append("YT16 %s: el calendario que pasa hojas lleva `estilo: calendario`, `desde` y `iso` (AAAA-MM[-DD], desde antes que iso)" % q)
             if seguidos > TEXTO_SEGUIDOS:
                 f.append("YT17 %s: %d rótulos de solo texto seguidos (máximo %d): pon un archivo real entre ellos" % (q, seguidos, TEXTO_SEGUIDOS))
             # los números que una pieza pone en pantalla: dichos por la voz de la mesa o con respaldo
             if t not in ("recorte", "documento", "cita"):
                 propios = numeros(" ".join(str(g.get(c) or "") for c in ("valor", "grande", "chico", "arriba", "rotulo", "texto", "definicion", "rol"))
-                                  + " " + " ".join("%s %s" % (b.get("etiqueta") or "", b.get("texto") or b.get("valor") or "") for b in g.get("barras") or [] if isinstance(b, dict)))
+                                  + " " + " ".join("%s %s" % (b.get("etiqueta") or "", b.get("texto") or b.get("valor") or "") for b in g.get("barras") or [] if isinstance(b, dict))
+                                  + " " + " ".join("%s %s" % (c.get("anio") or "", c.get("cargo") or "") for c in g.get("cargos") or [] if isinstance(c, dict))
+                                  + " " + " ".join(str((g.get(k) or {}).get(c) or "") for k, c in (("equivale", "texto"), ("tacha", "es"), ("tacha", "fuente")) if isinstance(g.get(k), dict))
+                                  + " " + str(g.get("sigla_sub") or "") + " " + str((g.get("puntos") or {}).get("rotulo") or "" if isinstance(g.get("puntos"), dict) else ""))
                 sin = sorted(x for x in propios if x not in dichos and x not in respaldo and x not in todo_dicho and x not in de_hechos
                              and not (t == "fecha" and len(x) <= 2))
                 if sin:
@@ -558,6 +743,9 @@ def revisar(ctx, P, mesas=None, f0=None):
                 if not r or not r.get("credito") or not os.path.exists(os.path.join(ctx["trabajo"], r.get("archivo") or "x")):
                     f.append("YT16 %s: la foto «%s» no tiene ficha, crédito o archivo (historia.py foto)" % (q, g.get("foto")))
                     continue
+                if r.get("solo_ficha"):
+                    f.append("YT16 %s: «%s» es un retrato --solo-ficha (pequeño): va solo en la ficha `persona` de %s, no como foto"
+                             % (q, g["foto"], r.get("retrato_de")))
                 usos.setdefault(g["foto"], []).append(g["_t"])
                 if not (g.get("pie") or "").strip() or len(g["pie"].split()) > 9:
                     f.append("YT16 %s: `pie` de 1 a 9 palabras que diga qué se ve" % q)
@@ -591,7 +779,7 @@ def revisar(ctx, P, mesas=None, f0=None):
                 # alguien que no es del elenco: su nombre lo dice la voz (en esta mesa o antes, con nombre y apellido)
                 if not p and not (g.get("cargo") and (VD._plano(g.get("persona") or "") in voz_mesa or VD._plano(g.get("persona") or "") in voz_video)):
                     f.append("YT16 %s: «%s» no es del elenco: lleva el nombre como lo dice la voz y su `cargo`" % (q, g.get("persona")))
-            elif t == "institucion":
+            elif t == "institucion" and not g.get("_acto"):   # el chip de acto lo arma el motor desde el guion: no es una ficha del plano
                 if not (g.get("nombre") and (g.get("kicker") or g.get("rol"))):
                     f.append("YT16 %s: lleva nombre y kicker o rol (qué es)" % q)
             elif t == "lugar":
@@ -628,6 +816,12 @@ def revisar(ctx, P, mesas=None, f0=None):
         for a, b in zip(ts, ts[1:]):
             if b - a < FOTO_SEPARACION_S:
                 f.append("YT15 la foto %s vuelve a los %.0f s (mínimo %d s entre una y otra): %.0f s y %.0f s" % (fid, b - a, FOTO_SEPARACION_S, a, b))
+    # m391: la misma imagen, contada por archivo (la foto de la Portada A es la primera foto del plano): el retrato de una
+    # ficha es la misma cara que su foto. Aviso, no falla: YT15/MV3 sigue contando las fotos por id
+    for arch, us in sorted(imagenes.items()):
+        if len(us) > IMAGEN_USOS_AVISO and any(que != "foto" for _, que in us):
+            av.append("YT15 la imagen %s sale %d veces (fotos y retratos de ficha; más de %d cansa): %s. Quita una ficha, usa otro retrato o deja "
+                      "la ficha sin cara" % (arch, len(us), IMAGEN_USOS_AVISO, ", ".join("%s a los %.0f s" % (que, t_) for t_, que in us)))
     # YT17: que no sea relleno
     medidas = {"oraciones": n_seg, "con_pieza_nueva": n_nueva, "capitulos": {}, "maquetas": sum(1 for M in mesas if M["clase"] == "maqueta")}
     if n_seg and n_nueva / n_seg < PIEZA_NUEVA_MIN:
@@ -652,7 +846,56 @@ def revisar(ctx, P, mesas=None, f0=None):
     for S in es:
         if S.get("saltos"):
             f.append("YT19 E%d lleva saltos de cámara: en el 16:9 la cámara no se mueve" % S["n"])
+    f += fallas_hemiciclo(ctx, mesas)
     return f, av, medidas
+
+
+def fases_guion(ctx, clave):
+    """Las `fases` de una escena hemiciclo según guion.json (las escenas del montaje no siempre las copian)."""
+    try:
+        G = json.load(open(os.path.join(ctx.get("trabajo") or "", "guion.json"), encoding="utf-8")).get("escenas") or []
+        i = ctx["por_clave"].get(clave)
+        return (G[i].get("fases") or []) if i is not None and i < len(G) else []
+    except (OSError, ValueError):
+        return []
+
+
+def fallas_hemiciclo(ctx, mesas):
+    """/congreso en la mesa (CG11): cada escena `hemiciclo` que llena el pleno lleva en su mesa el minihemiciclo, y sus
+    números son los de la votación oficial (TRABAJO/votacion.json: a favor, en contra, ausentes y el umbral)."""
+    fv = os.path.join(ctx.get("trabajo") or "", "votacion.json")
+    if not os.path.exists(fv) or "hemiciclo" in (ctx.get("reglas") or {}).get("TABLERO", ()):
+        return []
+    V = json.load(open(fv, encoding="utf-8"))
+    oficiales = {k: (v["favor"], v["contra"], v["ausente"], v["umbral"]) for k, v in V.items() if k in ("decisiva", "urgencia") and isinstance(v, dict)}
+    f = []
+    for M in mesas:
+        hs = [g for g in M.get("golpes") or [] if g.get("tipo") == "modulo" and g.get("modulo") == "minihemiciclo"]
+        for g in hs:
+            d = g.get("datos") or {}
+            n = (d.get("a_favor"), d.get("en_contra"), d.get("ausentes"), d.get("umbral", 81))
+            if n not in oficiales.values():
+                f.append("CG11 %s: el minihemiciclo dice %s a favor, %s en contra, %s ausentes y umbral %s; la votación oficial es %s "
+                         "(votacion.json; video_hf.py borrador lo arma con los números del listado nominal)"
+                         % (M.get("id") or "mesa", n[0], n[1], n[2], n[3], " o ".join("%s: %d/%d/%d/%d" % ((k,) + o) for k, o in oficiales.items())))
+        escenas = [ctx["es"][i] for i in M.get("idx") or [] if isinstance(i, int) and i < len(ctx["es"])]
+        llenar = [S["clave"] for S in escenas if S["tipo"] == "hemiciclo" and "llenar" in (S.get("fases") or fases_guion(ctx, S["clave"]))]
+        if llenar and not hs:
+            f.append("CG11 %s: la escena %s llena el pleno: su mesa lleva el minihemiciclo con los votos oficiales" % (M.get("id") or "mesa", ", ".join(llenar)))
+    return f
+
+
+def imagenes_de(F, elenco, g):
+    """m391: las imágenes (por archivo) que un golpe pone en pantalla → [(archivo, qué)]: la foto de un `foto` y el retrato del
+    elenco que lleva una ficha `persona` o una `trayectoria` (la misma cara que su foto, aunque el plano no la llame foto)."""
+    t = g.get("tipo")
+    if t == "foto":
+        a = (F.get(g.get("foto")) or {}).get("archivo")
+        return [(a, "foto")] if a else []
+    if t in ("persona", "trayectoria"):
+        p = retrato_de(elenco, {"persona": g.get("persona")})
+        return [(p["foto"], "retrato de la ficha %s" % t)] if p else []
+    return []
 
 
 def retrato_de(elenco, g):
@@ -666,6 +909,8 @@ def renglones(txt, px, ancho, cond=True):
     por = max(4, int(ancho / (px * (0.455 if cond else 0.52))))
     n, linea = 1, 0
     for p in (txt or "").split():
+        if len(p) > por:   # una palabra sola más ancha que el renglón no cabe a este cuerpo (se salía de la ficha:
+            return 99      # «CONSTITUCIONALIDAD», caso Rosenberg, 2026-11-18)
         if linea and linea + 1 + len(p) > por:
             n, linea = n + 1, len(p)
         else:
@@ -775,8 +1020,33 @@ def pdf_de(url):
     return p if os.path.exists(p) else None
 
 
+def pagina_guardada(trabajo, url, pagina):
+    """m333: la entrada de <TRABAJO>/paginas.json (la escribe `historia.py pagina`) con la misma url y página, o None. Su
+    `archivo` (fotos/pl-pNN.jpg) ya viene recortado a la media hoja si la hoja era un pliego, y sus `lineas` son relativas a
+    esa imagen: volver a rasterizar la url daría la hoja entera y el encuadre caería en el margen del centro."""
+    ruta = os.path.join(trabajo, "paginas.json")
+    if not url or not os.path.isfile(ruta):
+        return None
+    try:
+        todo = leer(ruta)
+    except (OSError, ValueError):
+        return None
+    for e in (todo.values() if isinstance(todo, dict) else []):
+        if (isinstance(e, dict) and e.get("url") == url and int(e.get("pagina") or 0) == int(pagina or 0) and e.get("archivo")
+                and not e.get("pliego") and os.path.isfile(os.path.join(trabajo, e["archivo"]))):
+            return e   # una media hoja (`pliego`) no es la página: para una portada se rasteriza la hoja como antes
+    return None
+
+
 def pagina_png(trabajo, url, pagina, dpi=200):
-    """La página de un PDF ya leído como imagen (fotos/_doc-<hash>-p<N>.jpg, con poppler). → (ruta relativa al TRABAJO, ancho, alto) o None."""
+    """La página de un PDF ya leído como imagen (fotos/_doc-<hash>-p<N>.jpg, con poppler). → (ruta relativa al TRABAJO, ancho, alto) o None.
+    m333: si paginas.json ya guarda esa página entera (misma url y página), se usa su imagen en vez de volver a rasterizar."""
+    e = pagina_guardada(trabajo, url, pagina)
+    if e:
+        r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", os.path.join(trabajo, e["archivo"])],
+                           capture_output=True, text=True).stdout.strip().split(",")
+        if len(r) >= 2 and r[0].isdigit() and r[1].isdigit():
+            return e["archivo"], int(r[0]), int(r[1])
     pdf = pdf_de(url)
     if not pdf:
         return None   # no es un PDF ya leído: la pieza se dibuja sin la imagen de la página
@@ -803,6 +1073,7 @@ class Mesa:
         self.id, self.ini, self.fin, self.barrer, self.css = mid, ini, fin, barrer, css
         self.ancho, self.alto, self.centro, self.medio_y, self.barrido = ancho, alto, centro, medio_y, barrido
         self.html, self.tl, self.piezas, self.sfx, self.k, self.extra, self.f = [], [], [], [], 0, [], 1.0
+        self.entrada = None   # la entrada de la próxima pieza (ENTRADAS); la pone quien dibuja y se gasta en una pieza
 
     def loc(self, g):
         return round(max(0.0, g - self.ini), 3)
@@ -816,6 +1087,7 @@ class Mesa:
         t0 = 0.0 if ya else self.loc(g - LEAD)
         dx = -130 if x + w / 2 < self.centro[0] else 130 if x + w / 2 > self.centro[1] else 0
         dy = 100 if y > self.medio_y else -90
+        ent, self.entrada = self.entrada or "cae", None
         self.html.append(
             '<div id="%s" class="clip pz" data-start="%.3f" data-duration="%.3f" data-track-index="%d" data-layout-allow-overlap '
             'data-layout-allow-occlusion style="left:%dpx;top:%dpx;width:%dpx;z-index:%d"><div id="%s-mov" class="mov">'
@@ -825,8 +1097,19 @@ class Mesa:
         if ya:
             self.tl.append('tl.set("#%s-mov",{rotation:%s},0);' % (pid, giro))
         else:
-            self.tl.append('tl.fromTo("#%s-mov",{x:%d,y:%d,rotation:%s,scale:1.1,opacity:0},{x:0,y:0,rotation:%s,scale:1,opacity:1,duration:%.2f,'
-                           'ease:"power3.out"},%.3f);' % (pid, dx, dy, giro + (5 if giro >= 0 else -5), giro, ENTRA, t0))
+            if ent == "desliza":     # entra de lado, deslizándose sobre la mesa
+                sx = -760 if x + w / 2 < (self.centro[0] + self.centro[1]) / 2 else 760
+                self.tl.append('tl.fromTo("#%s-mov",{x:%d,y:0,rotation:%s,scale:1,opacity:1},{x:0,y:0,rotation:%s,scale:1,opacity:1,duration:.5,ease:"power3.out"},%.3f);'
+                               % (pid, sx, giro + (8 if sx < 0 else -8), giro, t0))
+            elif ent == "reparte":   # como una carta repartida: desde abajo, girando
+                self.tl.append('tl.fromTo("#%s-mov",{x:%d,y:560,rotation:%s,scale:.94,opacity:0},{x:0,y:0,rotation:%s,scale:1,opacity:1,duration:.55,ease:"power4.out"},%.3f);'
+                               % (pid, dx * 3 or 260, giro + (26 if dx <= 0 else -26), giro, t0))
+            elif ent == "asienta":   # baja desde arriba y se asienta
+                self.tl.append('tl.fromTo("#%s-mov",{x:0,y:0,rotation:%s,scale:1.3,opacity:0},{x:0,y:0,rotation:%s,scale:1,opacity:1,duration:.42,ease:"power2.out"},%.3f);'
+                               % (pid, giro * 2 or -3, giro, t0))
+            else:
+                self.tl.append('tl.fromTo("#%s-mov",{x:%d,y:%d,rotation:%s,scale:1.1,opacity:0},{x:0,y:0,rotation:%s,scale:1,opacity:1,duration:%.2f,'
+                               'ease:"power3.out"},%.3f);' % (pid, dx, dy, giro + (5 if giro >= 0 else -5), giro, ENTRA, t0))
             if sfx:
                 self.sfx.append((round(self.ini + t0 + ENTRA * 0.55, 3), sfx))
         self.piezas.append({"id": pid, "t0": t0, "giro": giro, "velo": velo})
@@ -973,6 +1256,12 @@ def hoja_de(ctx, mesas):
 
 def resumen_golpe(g):
     t = g["tipo"]
+    if g.get("_acto"):   # el chip de acto que pone el motor (vertical)
+        return " · ".join(str(x) for x in (g.get("nombre"), g.get("kicker"), g.get("rol")) if x)
+    if t == "barra":     # m323: el rótulo y cada barra con su valor (antes la hoja decía «barra:» vacía)
+        bs = [b for b in g.get("barras") or [] if isinstance(b, dict)]
+        return "%s%s" % ("%s: " % g["titulo"] if g.get("titulo") else "",
+                         "; ".join("%s %s" % (b.get("etiqueta") or "", b.get("texto") or b.get("valor") or "") for b in bs))
     if t == "foto":
         return "%s («%s»)" % (g.get("foto"), g.get("pie"))
     if t == "recorte":
@@ -991,6 +1280,21 @@ def resumen_golpe(g):
         return "%s %s" % (g.get("valor"), g.get("rotulo"))
     if t == "lista":
         return ", ".join(it.get("texto", "") for it in g.get("items") or [])
+    if t == "regla":
+        return "%s–%s: %s" % (g.get("desde"), g.get("hasta"), "; ".join("%s %s" % (q.get("anio"), q.get("texto") or "") for q in g.get("marcas") or [] if isinstance(q, dict)))
+    if t == "modulo":
+        return "%s %s" % (g.get("modulo"), json.dumps({c: v for c, v in (g.get("datos") or {}).items() if not c.endswith("_dice")}, ensure_ascii=False)[:60])
+    if t == "etapas":
+        return "en %s (%d etapas)" % (g.get("hoy"), len(g.get("etapas") or PROCESO_PENAL))
+    if t == "cambio":
+        pre, quita, pone, suf = diferencia(g.get("antes"), g.get("despues"))
+        return "%s: «%s» → «%s»" % (g.get("titulo") or "documento", quita, pone)
+    if t == "trayectoria":
+        return "%s: %s" % (g.get("persona"), " → ".join("%s %s" % (c.get("anio") or "", c.get("cargo") or "") for c in g.get("cargos") or [] if isinstance(c, dict)))
+    if t == "hilo":
+        return "%s → %s%s" % (g.get("de"), g.get("a"), " («%s»)" % g["texto"] if g.get("texto") else "")
+    if t == "luz":
+        return "sobre %s" % g.get("a")
     return (g.get("texto") or "")[:70]
 
 
@@ -1003,7 +1307,10 @@ def doc_de(ctx, g):
     DW = dict(DOC_ANCHOS, **(ctx.get("doc") or {}))   # los anchos del formato (16:9 por defecto)
     if g.get("pagina"):
         PG = leer(os.path.join(trabajo, "paginas.json"))[g["pagina"]]
-        img = pagina_png(trabajo, PG.get("url") or "", int(PG.get("pagina") or 1)) if PG.get("url") else None
+        # m333: la imagen que guardó `historia.py pagina` va con sus `lineas` (en un pliego, la media hoja de la frase):
+        # rasterizar otra vez la url daba la hoja entera y el subrayado caía fuera de su renglón
+        img = None if os.path.isfile(os.path.join(trabajo, PG.get("archivo") or "")) or not PG.get("url") else \
+            pagina_png(trabajo, PG["url"], int(PG.get("pagina") or 1))
         if not img:
             arch = os.path.join(trabajo, PG["archivo"])
             r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", arch], capture_output=True, text=True).stdout.strip().split(",")
@@ -1107,7 +1414,285 @@ def acentos_a_la_vez(piezas, fin):
     return out
 
 
+def limpia_rompe_lectura(piezas, b, pide, lead=LEAD):
+    """m437: si la pieza `b` llevara `"limpia": true`, lo que sigue al frente se replegaría cuando ella empieza a caer
+    (b.t − LEAD). → las piezas que entonces quedarían al frente menos de lo que piden (MV8). `piezas` = [{g, t, hasta, k}] (como
+    en `acentos_a_la_vez`); `pide(g, desde, hasta)` = los segundos que la pieza pide al frente (0 si no tiene texto que leer)."""
+    t_rep = round(b["t"] - lead, 3)
+    out = []
+    for p in piezas:
+        if p is b or p["g"].get("_ya") or p["t"] >= b["t"] or (p["hasta"] is not None and p["hasta"] <= t_rep + 0.05):
+            continue
+        quiere = pide(p["g"], p["t"], t_rep)
+        if quiere and t_rep - p["t"] < quiere - 0.05:
+            out.append(p)
+    return out
+
+
+def arreglo_mv13(grave, rompe):
+    """m437: el arreglo que propone MV13. `"limpia": true` en la que entra solo si no deja a nadie bajo MV8 (`rompe`, de
+    `limpia_rompe_lectura`); si lo deja, se dice por qué no y queda `crema`."""
+    crema = "`\"crema\": true` en la que no es el dato que la voz está diciendo (cifra, nota o barra)" if grave else "`\"crema\": true` (cifra, nota o barra)"
+    if rompe:
+        limpia = ("(`limpia` no: replegaría %s antes de su tiempo de lectura, MV8)"
+                  % " y ".join("el golpe %d" % (p["k"] + 1) for p in rompe))
+    else:
+        limpia = "`\"limpia\": true` en la que entra (repliega lo anterior)"
+    if grave:
+        return "Pon %s, %squita el `acento` de la lista, o llévala a otra mesa%s" % (crema, "" if rompe else limpia + ", ", " " + limpia if rompe else "")
+    return "Si compiten, deja uno: %s, %so quita el subrayado o el lazo que sobra%s" % (crema, "" if rompe else limpia + ", ", " " + limpia if rompe else "")
+
+
 GIROS = [-2, 3, -1.5, 2, -3, 1.5, -2.5, 2.5, -1, 3.5, -3.5, 1]
+
+
+# ---------- la mesa con oficio (2026-11-18): lo que una pieza hace al entrar, según lo que es ----------
+MESES_ES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+DIAS_ES = "lunes martes miércoles jueves viernes sábado domingo".split()
+MODULOS_DIR = os.path.join(RAIZ, "video", "mesa", "modulos")
+
+
+def odometro(pid, v, vueltas=2):
+    """La cifra que se cuenta como un odómetro: cada dígito es una columna que rueda hasta el suyo (las de la derecha dan
+    más vueltas); lo que no es dígito («Q», «,», «%») queda quieto. → (html, [(id de la columna, largo)])."""
+    out, cols, k = [], [], 0
+    for c in str(v):
+        if c not in "0123456789":   # «²» o «³» pasan isdigit() y no son una columna que rueda
+            out.append("<span>%s</span>" % esc(c))
+            continue
+        seq = list(range(10)) * min(vueltas, k) + list(range(int(c) + 1))
+        cid = "%s-o%d" % (pid, k)
+        out.append('<span class="odo"><b id="%s">%s</b></span>' % (cid, "".join("<i>%d</i>" % d for d in seq)))
+        cols.append((cid, len(seq)))
+        k += 1
+    return "".join(out), cols
+
+
+def rodar(m, cols, t, dur):
+    for cid, L in cols:
+        if L > 1:
+            m.tl.append('tl.fromTo("#%s",{yPercent:0},{yPercent:%.4f,duration:%.2f,ease:"power3.out"},%.3f);' % (cid, -100.0 * (L - 1) / L, dur, m.loc(t)))
+
+
+def odometro_cabe(v):
+    """¿La cifra se puede contar como odómetro? Un número con ≤ 7 dígitos y a lo más un prefijo o sufijo corto."""
+    return bool(re.match(r"^[^0-9]{0,3}[0-9][0-9,.]*[^0-9]{0,4}$", str(v or ""))) and sum(c in "0123456789" for c in str(v)) <= 7
+
+
+def tecleado(pid, txt):
+    """El texto letra por letra (la máquina de escribir): cada letra es un span que se enciende en su tiempo → (html, letras)."""
+    return "".join('<span id="%s-t%d" class="tec">%s</span>' % (pid, j, esc(c) if c != " " else "&nbsp;") for j, c in enumerate(str(txt or ""))), len(str(txt or ""))
+
+
+def teclear(m, pid, n, t, ya=False, paso=0.06):
+    if ya:   # ya puesta (el cuadro 0, el bucle): el texto entero
+        m.tl.append('tl.set("#%s .tec",{opacity:1},0);' % pid)
+        return
+    for j in range(n):
+        m.tl.append('tl.set("#%s-t%d",{opacity:1},%.3f);' % (pid, j, m.loc(t + j * paso)))
+    m.sfx.append((round(t, 3), "teclas"))
+    if n * paso >= 0.42:
+        m.sfx.append((round(t + n * paso + 0.05, 3), "campanilla"))
+
+
+def sello_sobre(m, g, x, y, w, h, T, t_de):
+    """El sello de atribución («SEGÚN SU VIDEO», «NUNCA SE PROBÓ»): golpea sobre la pieza cuando la voz lo pide (`sello_dice`)
+    y se queda. La atribución se ve, no solo se oye. Vive DENTRO de su pieza (montado sobre el filo de abajo, a la derecha):
+    se mueve, se repliega y se va con ella, y lo que cae después lo tapa como a un papel (antes flotaba suelto: tapaba
+    nombres y, si la pieza se replegaba antes del golpe, quedaba solo sobre los subtítulos)."""
+    txt = (g.get("sello") or "").strip()
+    if not txt:
+        return
+    pid = "%s-p%d" % (m.id, m.k)
+    sid = "%s-s%d" % (m.id, m.k)
+    ts = max(T + 0.45, t_de(g.get("sello_dice"), T + 0.7))
+    hasta = getattr(m, "hasta", None)
+    if hasta is not None and ts > hasta - 0.5:   # la pieza se repliega antes de la palabra: el sello golpea antes, o no golpea
+        ts = hasta - 0.6
+        if ts < T + 0.45:
+            return
+    px = 62 if len(txt) <= 16 else 50
+    sw = (len(txt) * px * 0.5 + 60) * m.f
+    top = int(h * m.f - px * 0.45 * m.f)
+    y1 = getattr(m, "y1", None)
+    if y1 and y + top + px * 1.25 * m.f > y1:   # el filo de abajo cae sobre los subtítulos: el sello se monta en el de arriba
+        top = int(-px * 0.7 * m.f)
+    # m435: el sello tapa a propósito el filo de su pieza (la nota «Un nombre» bajo «SIN NOMBRE»): marcado como capa intencional
+    html = '<div id="%s" class="sello cond" style="left:%dpx;top:%dpx;font-size:%dpx;z-index:5" data-layout-allow-occlusion>%s</div>' % (
+        sid, max(0, int(w * m.f - sw + 24 * m.f)), top, int(px * m.f), esc(txt))
+    for k in range(len(m.html) - 1, -1, -1):
+        if m.html[k].startswith('<div id="%s"' % pid) and m.html[k].endswith("</div></div>"):
+            m.html[k] = m.html[k][:-len("</div></div>")] + html + "</div></div>"   # dentro de #pid-mov, después de la pila
+            break
+    else:
+        return
+    m.tl.append('tl.fromTo("#%s",{opacity:0,scale:2.1,rotation:-11},{opacity:.95,scale:1,rotation:-11,duration:.16,ease:"power4.in"},%.3f);' % (sid, m.loc(ts)))
+    m.sfx.append((round(ts + 0.14, 3), "sello"))
+
+
+def escaner_sobre(m, x, y, w, h, t):
+    """Una luz de escáner recorre el papel UNA vez (de arriba abajo) y termina cuando empieza el marcador (t)."""
+    eid = "%s-e%d" % (m.id, m.k)
+    m.html.append('<div id="%s" class="pz escaner" style="left:%dpx;top:%dpx;width:%dpx;z-index:%d" data-layout-ignore></div>'
+                  % (eid, x - 20, y - 50, int(w * m.f) + 40, 45 + m.k))
+    m.tl.append('tl.fromTo("#%s",{y:0,opacity:0},{y:%d,opacity:1,duration:.8,ease:"none"},%.3f);' % (eid, int(h * m.f), m.loc(t - 0.85)))
+    m.tl.append('tl.to("#%s",{opacity:0,duration:.12},%.3f);' % (eid, m.loc(t - 0.05)))
+    m.sfx.append((round(t - 0.85, 3), "escaner"))
+    m.extra.append("#" + eid)
+
+
+def paginas_calendario(desde, hasta):
+    """Las hojas que pasa el calendario (`desde` → la fecha de la pieza, ISO «AAAA-MM[-DD]»): [(arriba, grande, chico)] de la
+    primera hasta la anterior a la de la pieza. Con más de 12 meses de por medio, salta (ningún video pasa 40 hojas)."""
+    def iso(s):
+        p = [int(x) for x in re.findall(r"\d+", str(s or ""))[:3]]
+        return p if len(p) >= 2 and 1 <= p[1] <= 12 else None
+    a, b = iso(desde), iso(hasta)
+    if not a or not b:
+        return []
+    if (a[0], a[1]) == (b[0], b[1]):   # m428: el mismo mes con días distintos pasa una sola hoja (la de `desde`)
+        if len(a) >= 3 and len(b) >= 3 and a[2] < b[2]:
+            import datetime
+            try:
+                dia = DIAS_ES[datetime.date(a[0], a[1], a[2]).weekday()]
+            except ValueError:
+                dia = ""
+            return [("%s %d" % (MESES_ES[a[1] - 1], a[0]), str(a[2]), dia)]
+        return []
+    if (a[0], a[1]) > (b[0], b[1]):
+        return []
+    hojas = []
+    if len(a) >= 3:
+        import datetime
+        try:
+            dia = DIAS_ES[datetime.date(a[0], a[1], a[2]).weekday()]
+        except ValueError:
+            dia = ""
+        hojas.append(("%s %d" % (MESES_ES[a[1] - 1], a[0]), str(a[2]), dia))
+    else:
+        hojas.append(("%d" % a[0], MESES_ES[a[1] - 1][:3], ""))
+    y_, mo = a[0], a[1]
+    medio = []
+    while True:
+        mo += 1
+        if mo > 12:
+            y_, mo = y_ + 1, 1
+        if (y_, mo) >= (b[0], b[1]):
+            break
+        medio.append(("%d" % y_, MESES_ES[mo - 1][:3], ""))
+    if len(medio) > 12:
+        medio = medio[:4] + medio[-8:]
+    return hojas + medio
+
+
+# ---------- 3b · piezas para explicar (2026-11-18) ----------
+PROCESO_PENAL = ["Denuncia", "Investigación del MP", "Primera declaración", "Ligado a proceso", "Acusación", "Etapa intermedia", "Juicio", "Sentencia"]
+PUNTOS_MAX = 2000
+REMATE_S = 1.0   # usuario 2026-11-18: lo que se anima por pasos (revelar, marcar) termina ≥ 1 s antes de que la pieza se vaya
+
+
+def ventana_anim(m, t0, dur, minimo=0.5):
+    """¿Cabe una animación que empieza en t0 (s del video) y dura `dur` antes de que su pieza se vaya (repliegue o fin de la
+    mesa), con REMATE_S de margen? → la duración que cabe (dur, o menos si se acelera hasta `minimo`) o None: no se hace
+    («no ir marcando el texto si no se va a poder terminar de marcar completo»)."""
+    fin = getattr(m, "hasta", None)
+    fin = m.fin if fin is None else fin
+    cabe = fin - REMATE_S - t0
+    return dur if cabe >= dur else round(cabe, 3) if cabe >= minimo else None
+
+
+MINIATURAS_MAX = 2   # 3c: miniaturas 3D por video (lienzos WebGL; la novedad, no el relleno)
+
+
+def cada100_de(g):
+    """`cada100`: cuántas de cien figuras se encienden (1–99) o None."""
+    v = g.get("cada100")
+    return v if isinstance(v, int) and not isinstance(v, bool) and 1 <= v <= 99 else None
+
+
+def puntos_de(g):
+    """`puntos` {cada, rotulo}: la cifra partida en unidades que se ven → (cuántos puntos, rótulo) o None (si no da un
+    número entero de puntos entre 10 y PUNTOS_MAX)."""
+    p = g.get("puntos")
+    if not isinstance(p, dict) or not p.get("cada"):
+        return None
+    try:
+        total = float(g["cuenta"]) if isinstance(g.get("cuenta"), (int, float)) and not isinstance(g.get("cuenta"), bool) else \
+            float(re.sub(r"[^\d.]", "", str(g.get("total") or g.get("valor") or "").replace(",", "")) or "nan")
+        n = total / float(p["cada"])
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    if n != n or abs(n - round(n)) > 0.01 * max(1.0, n) or not 10 <= round(n) <= PUNTOS_MAX:
+        return None
+    return int(round(n)), str(p.get("rotulo") or "")
+
+
+def diferencia(antes, despues):
+    """Lo que cambió entre dos frases, por palabras → (prefijo, quitado, puesto, sufijo)."""
+    a, b = str(antes or "").split(), str(despues or "").split()
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    j = 0
+    while j < min(len(a), len(b)) - i and a[-1 - j] == b[-1 - j]:
+        j += 1
+    return " ".join(a[:i]), " ".join(a[i:len(a) - j]), " ".join(b[i:len(b) - j]), " ".join(a[len(a) - j:]) if j else ""
+
+
+def retrato_html(F, ret, lado):
+    """El retrato de alguien del elenco (con su foco si lo tiene) recortado a un cuadrado de `lado` px → <img> o ""."""
+    if not ret or not ret.get("foto"):
+        return ""
+    rr = next((r for r in F.values() if r.get("archivo") == ret["foto"]), {})
+    tw, th = (rr.get("tamano") or [800, 800])[:2]
+    fo = ret.get("foco") or {}
+    if fo and "x" in fo:
+        s = lado / max(1.0, fo["w"] * tw * 1.9)
+        ix, iy = lado / 2 - (fo["x"] + fo["w"] / 2) * tw * s, lado / 2 - (fo["y"] + fo["h"] / 2) * th * s
+    else:
+        s = max(lado / tw, lado / th)
+        ix, iy = (lado - tw * s) / 2, (lado - th * s) / 2
+    return '<img src="assets/%s" style="left:%.0fpx;top:%.0fpx;width:%.0fpx" alt="">' % (ret["foto"], ix, iy, tw * s)
+
+
+def modulos():
+    """El catálogo de módulos de la mesa (video/mesa/modulos/catalogo.json, lo escribe scripts/mesa_modulo.py) → {id: ficha}."""
+    f = os.path.join(MODULOS_DIR, "catalogo.json")
+    try:
+        return {x["id"]: x for x in leer(f).get("modulos") or [] if isinstance(x, dict) and x.get("id")}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def pasos_sonido(sn, datos):
+    """m393: los desfases (s) en que suena un sonido de la ficha de un módulo. Sin `por`, uno: [0]. Con `por` (un parámetro:
+    una lista → su largo, un número → su entero), uno por cada elemento: el primero en 0 y los demás cada `paso` s, o con
+    `reparte` (s) divididos entre todos y acotados a [`paso_min`, `paso_max`] (como el módulo reparte sus tiempos); `max`
+    tope de repeticiones (el que el módulo dibuja). Un dato que falta o no cuenta → ningún sonido."""
+    por = sn.get("por")
+    if not por:
+        return [0.0]
+    v = (datos or {}).get(por)
+    if isinstance(v, bool):
+        return []
+    try:
+        n = len(v) if isinstance(v, (list, tuple, dict)) else int(round(float(v)))
+    except (TypeError, ValueError):
+        return []
+    n = max(0, min(n, int(sn.get("max") or 60)))
+    if not n:
+        return []
+    if sn.get("reparte") is not None:
+        paso = float(sn["reparte"]) / n
+        paso = max(float(sn.get("paso_min") or 0.0), min(float(sn.get("paso_max") or paso), paso))
+    else:
+        paso = float(sn.get("paso") or 0.25)
+    return [round(j * paso, 3) for j in range(n)]
+
+
+def modulo_js(mid):
+    with open(os.path.join(MODULOS_DIR, "%s.js" % mid), encoding="utf-8") as fh:
+        return fh.read()
 
 
 def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
@@ -1138,9 +1723,32 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
         ix = -(rc[0] * tw * s) - max(0, cw * s - wi) * fx
         iy = -(rc[1] * th * s) - max(0, ch * s - hi) * fy
         cred = (r.get("credito") or "") + (" · %s" % str(r["fecha"])[:4] if r.get("fecha") and str(r["fecha"])[:4] not in (g.get("pie") or "") else "")
-        dentro = ('<div class="foto"><div class="im" style="width:%dpx;height:%dpx"><img src="assets/%s" style="left:%.0fpx;top:%.0fpx;width:%.0fpx;height:%.0fpx" alt=""></div>'
-                  '<div class="pie"><b>%s</b><span data-layout-ignore>%s</span></div></div>' % (wi, hi, r["archivo"], ix, iy, tw * s, th * s, esc(g.get("pie")), esc(cred)))
-        m.pieza(T, x, y, w, giro, dentro, ya=ya)
+        d_rev = ventana_anim(m, T + 0.2, 2.2, 0.9) if g.get("revela") and not ya else None
+        pol = d_rev is not None   # la polaroid que se revela mientras la voz habla de ella (solo si termina de revelarse)
+        dentro = ('<div class="foto%s"><div class="im" style="width:%dpx;height:%dpx"><img id="%s-img" src="assets/%s" style="left:%.0fpx;top:%.0fpx;width:%.0fpx;height:%.0fpx" alt="">%s</div>'
+                  '<div class="pie"><b>%s</b><span data-layout-ignore>%s</span></div></div>'
+                  % (" pol" if pol else "", wi, hi, pid, r["archivo"], ix, iy, tw * s, th * s, '<i id="%s-lc" class="leche"></i>' % pid if pol else "",
+                     esc(g.get("pie")), esc(cred)))
+        lp = g.get("lupa") if isinstance(g.get("lupa"), dict) else None
+        m.pieza(T, x, y, w, max(-1.0, min(1.0, giro)) if lp else giro, dentro, sfx="polaroid" if pol else SONIDO["foto"], ya=ya)
+        if pol:
+            m.tl.append('tl.fromTo("#%s-img",{filter:"brightness(1.9) contrast(0.3) sepia(0.9) blur(3px)"},{filter:"brightness(1) contrast(1) sepia(0) blur(0px)",duration:%.2f,ease:"power1.out"},%.3f);'
+                        % (pid, d_rev, m.loc(T + 0.2)))
+            m.tl.append('tl.fromTo("#%s-lc",{opacity:1},{opacity:0,duration:%.2f,ease:"power1.in"},%.3f);' % (pid, d_rev * 0.86, m.loc(T + 0.2)))
+        if lp and not ya:   # la lupa: una pieza que se posa sobre un detalle de la foto y lo agranda (la cámara no se mueve)
+            R, z = 118, max(1.5, min(4.0, float(lp.get("zoom") or 2.2)))
+            px_, py_ = max(0.08, min(0.92, float(lp.get("x", 0.5)))) * wi, max(0.08, min(0.92, float(lp.get("y", 0.4)))) * hi
+            cx, cy = x + (14 + px_) * m.f, y + (14 + py_) * m.f
+            lid = "%s-lupa" % pid
+            tl_ = max(T + 0.6, t_de(lp.get("dice"), T + 0.9))
+            m.html.append('<div id="%s" class="pz" style="left:%dpx;top:%dpx;z-index:%d" data-layout-ignore><div style="zoom:%.3f;position:relative;width:%dpx;height:%dpx">'
+                          '<div class="lente-mango" style="left:%dpx;top:%dpx"></div><div class="lente" style="left:0;top:0;width:%dpx;height:%dpx">'
+                          '<img src="assets/%s" style="left:%.0fpx;top:%.0fpx;width:%.0fpx;height:%.0fpx" alt=""></div></div></div>'
+                          % (lid, cx - (R + 10) * m.f, cy - (R + 10) * m.f, 50 + m.k, m.f, 2 * R + 20, 2 * R + 20, int(R * 1.68), int(R * 1.68), 2 * R, 2 * R,
+                             r["archivo"], R - (px_ - ix) * z, R - (py_ - iy) * z, tw * s * z, th * s * z))
+            m.tl.append('tl.fromTo("#%s",{x:90,y:130,opacity:0},{x:0,y:0,opacity:1,duration:.5,ease:"power3.out"},%.3f);' % (lid, m.loc(tl_)))
+            m.sfx.append((round(tl_, 3), "foco"))
+            m.extra.append("#" + lid)
     elif t == "recorte":
         ext = g.get("extracto") or ""
         if g.get("resalta") and g["resalta"] in ext:
@@ -1151,12 +1759,19 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
         dentro = ('<div class="recorte"><div class="cab"><div class="m cond">%s</div><div class="d" data-layout-ignore>%s</div></div>%s%s</div>'
                   % (esc(g.get("medio")), esc(g.get("fecha")), '<div class="t cond">%s</div>' % esc(g["titular"]) if g.get("titular") else "",
                      '<div class="x">%s</div>' % cuerpo if ext else ""))
-        m.pieza(T, x, y, w, giro, dentro, ya=ya)
+        m.pieza(T, x, y, w, giro, dentro, sfx=SONIDO["recorte"], ya=ya)
         if g.get("resalta") and g["resalta"] in ext:
             t0 = max(T + 0.35, t_de(g.get("resalta_dice"), T + 0.5))
+            if g.get("escanea") and not ya:   # la luz del escáner pasa una vez y deja el marcador
+                t0 = max(t0, T + 1.0)
+                escaner_sobre(m, x, y, w, h, t0)
             t1 = max(t0 + 0.8, fin_de(g.get("resalta_dice"), t0 + 1.4))
-            m.tl.append('tl.fromTo("#%s-hl",{backgroundSize:"0%% 100%%"},{backgroundSize:"100%% 100%%",duration:%.2f,ease:"none"},%.3f);' % (pid, min(t1 - t0, 2.4), m.loc(t0)))
-            m.sfx.append((t0, "marcador"))
+            d_hl = ventana_anim(m, t0, min(t1 - t0, 2.4)) if not ya else min(t1 - t0, 2.4)
+            if d_hl:   # sin tiempo para terminar de marcar, no se marca
+                m.tl.append('tl.fromTo("#%s-hl",{backgroundSize:"0%% 100%%"},{backgroundSize:"100%% 100%%",duration:%.2f,ease:"none"},%.3f);' % (pid, d_hl, m.loc(t0)))
+                m.sfx.append((t0, "marcador"))
+        elif g.get("escanea") and not ya:
+            escaner_sobre(m, x, y, w, h, T + 1.05)
     elif t in ("persona", "institucion") or (t == "termino" and g.get("definicion")):
         if t == "persona":
             kicker, nombre, rol = g.get("kicker") or "", g.get("persona") or "", g.get("cargo") or ""
@@ -1185,19 +1800,33 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                       % (ret["foto"], ix, iy, tw * s, cuerpo))
         else:
             dentro = '<div class="ficha">%s</div>' % cuerpo
-        m.pieza(T, x, y, w, giro, dentro, ya=ya)
+        voltea = t == "persona" and g.get("voltea") and not ya
+        if voltea:   # la ficha llega boca abajo (quién es, escrito a mano) y se voltea a la cara cuando la voz dice el nombre
+            dorso = '<div class="dorso">%s<div class="mano">%s</div>%s</div>' % (
+                '<div class="k mono">%s</div>' % esc(kicker) if kicker else "", esc(nombre), '<div class="mano2">%s</div>' % esc(rol) if rol else "")
+            dentro = '<div id="%s-fl" class="flip"><div class="cara">%s</div>%s</div>' % (pid, dentro, dorso)
+        m.pieza(T, x, y, w, giro, dentro, sfx=SONIDO.get(t, "papel") if not voltea else "papel", ya=ya)
+        if voltea:
+            tv = max(T + 0.6, t_de(g.get("voltea_dice") or nombre, T + 0.9))
+            m.tl.append('tl.fromTo("#%s-fl",{rotationY:180,transformPerspective:2000},{rotationY:360,transformPerspective:2000,duration:.55,ease:"power2.inOut"},%.3f);'
+                        % (pid, m.loc(tv)))
+            m.sfx.append((round(tv, 3), "roce"))
     elif t == "lugar":
         if g.get("mapa") == "guatemala":
             D = deptos()
             k_ = VD._plano(g.get("depto") or "")
             sel = next((d for d in D if VD._plano(d[2]) == k_), None) or next((d for d in D if VD._plano(d[2]) == "guatemala"), D[0])
             cx, cy = sel[3]
-            dentro = ('<div class="mapa"><svg viewBox="40 40 860 900" width="400" height="418">%s<g id="%s-pin"><circle cx="%.0f" cy="%.0f" r="34" fill="none" stroke="%s" '
+            dentro = ('<div class="mapa"><svg viewBox="40 40 860 900" width="400" height="418">%s<circle id="%s-on" cx="%.0f" cy="%.0f" r="30" fill="none" stroke="%s" stroke-width="7" opacity="0"/>'
+                      '<g id="%s-pin"><circle cx="%.0f" cy="%.0f" r="34" fill="none" stroke="%s" '
                       'stroke-width="9"/><circle cx="%.0f" cy="%.0f" r="13" fill="%s"/></g></svg><div class="cond" style="font-size:40px;padding:12px 4px 2px">%s</div></div>'
-                      % ("".join('<path class="%s" d="%s"/>' % ("gt" if d is sel else "tierra", d[0]) for d in D), pid, cx, cy, C["tinta"], cx, cy, C["tinta"],
+                      % ("".join('<path class="%s" d="%s"/>' % ("gt" if d is sel else "tierra", d[0]) for d in D), pid, cx, cy, C["acento"], pid, cx, cy, C["tinta"], cx, cy, C["tinta"],
                          esc(g.get("rotulo") or sel[2])))
-            m.pieza(T, x, y, w, giro if abs(giro) <= 3 else 3, dentro, ya=ya)
-            m.tl.append('tl.fromTo("#%s-pin",{opacity:0,scale:2.2,transformOrigin:"%.0fpx %.0fpx"},{opacity:1,scale:1,duration:.3,ease:"power3.out"},%.3f);' % (pid, cx, cy, m.loc(T + 0.05)))
+            m.pieza(T, x, y, w, giro if abs(giro) <= 3 else 3, dentro, sfx=None, ya=ya)
+            m.tl.append('tl.fromTo("#%s-pin",{opacity:0,y:-70},{opacity:1,y:0,duration:.32,ease:"bounce.out"},%.3f);' % (pid, m.loc(T + 0.1)))
+            if not ya:   # el alfiler cae y deja una onda
+                m.tl.append('tl.fromTo("#%s-on",{attr:{r:30},opacity:1},{attr:{r:170},opacity:0,duration:.8,ease:"power2.out"},%.3f);' % (pid, m.loc(T + 0.4)))
+                m.sfx.append((round(T + 0.4, 3), SONIDO["lugar"]))
         else:
             A = ex["A"]
             pts = A["pts"]
@@ -1212,8 +1841,9 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                 ty = next((y_ for y_ in ops if fs < y_ < A["h"] - 8 and not any(abs(y_ - cy_) < fs and min(tx, tx - ancho_t if der else tx + ancho_t) < cx1 and
                                                                                  max(tx, tx - ancho_t if der else tx + ancho_t) > cx0 for cx0, cx1, cy_ in cajas)), ops[0])
                 cajas.append((min(tx, tx - ancho_t if der else tx + ancho_t), max(tx, tx - ancho_t if der else tx + ancho_t), ty))
-                marcas += ('<g id="%s-pt%d"><circle cx="%.1f" cy="%.1f" r="13" fill="%s" stroke="%s" stroke-width="5"/><text x="%.0f" y="%.0f" font-size="%d" text-anchor="%s">%s</text></g>'
-                           % (pid, j, px_, py_, C["acento"], C["tinta"], tx, ty, fs, "end" if der else "start", esc(nombre)))
+                marcas += ('<circle id="%s-on%d" cx="%.1f" cy="%.1f" r="14" fill="none" stroke="%s" stroke-width="5" opacity="0"/>'
+                           '<g id="%s-pt%d"><circle cx="%.1f" cy="%.1f" r="13" fill="%s" stroke="%s" stroke-width="5"/><text x="%.0f" y="%.0f" font-size="%d" text-anchor="%s">%s</text></g>'
+                           % (pid, j, px_, py_, C["acento"], pid, j, px_, py_, C["acento"], C["tinta"], tx, ty, fs, "end" if der else "start", esc(nombre)))
                 tj = t_de(nombre, T + 0.25 + 0.5 * j) if j else T
                 anim.append((j, max(T + 0.1, tj)))
             ruta = ""
@@ -1225,8 +1855,13 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                         % (pid, d, C["tinta"]))
             dentro = ('<div class="mapa"><svg viewBox="0 0 %d %d" width="%d" height="%d"><path class="tierra" d="%s"/><path class="gt" d="%s"/>%s%s</svg></div>'
                       % (A["w"], A["h"], A["w"], A["h"], A["tierra"], A["gt"], ruta, marcas))
-            m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, ya=ya)
+            m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, sfx=SONIDO["lugar"], ya=ya)
             ult = max(t_ for _, t_ in anim)
+            if not ya:   # cada punto deja su onda (el alfiler que cae)
+                for j, tj in anim:
+                    m.tl.append('tl.fromTo("#%s-on%d",{attr:{r:14},opacity:1},{attr:{r:90},opacity:0,duration:.7,ease:"power2.out"},%.3f);' % (pid, j, m.loc(tj + 0.15)))
+                    if j:
+                        m.sfx.append((round(tj + 0.1, 3), "alfiler"))
             if ruta:
                 t0 = anim[1][1] - 0.6 if len(anim) > 1 else T + 0.2
                 m.tl.append('tl.fromTo("#%s-ruta",{strokeDashoffset:110},{strokeDashoffset:0,duration:%.2f,ease:"power1.inOut"},%.3f);' % (pid, max(0.6, ult - t0), m.loc(max(T, t0))))
@@ -1236,43 +1871,128 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                             % (pid, j, pts[j][1], pts[j][2], m.loc(tj)))
     elif t == "fecha":
         if g.get("estilo") == "calendario":
-            dentro = '<div class="cal"><div class="top cond">%s</div><div class="mes cond">%s</div><div class="sub mono">%s</div></div>' % (esc(g.get("arriba")), esc(g.get("grande")), esc(g.get("chico")))
-        else:
-            dentro = '<div class="fecha"><div class="in"><div class="s mono">%s</div><div class="b cond">%s</div></div></div>' % (esc(g.get("chico") or "año"), esc(str(g.get("grande"))))
-        m.pieza(T, x, y, w, -5 if k % 2 else 4, dentro, sfx="sello", ya=ya)
+            # con `desde` (ISO) y `iso` (la fecha de la pieza): el calendario pasa hojas desde aquella fecha hasta esta (el salto de tiempo)
+            hojas = paginas_calendario(g.get("desde"), g.get("iso")) if g.get("desde") and not ya else []
+            capa = "".join('<div id="%s-h%d" class="hoja" style="z-index:%d" data-layout-allow-occlusion><div class="top cond" data-layout-allow-occlusion>%s</div><div class="mes cond" data-layout-allow-occlusion>%s</div><div class="sub mono" data-layout-allow-occlusion>%s</div></div>'
+                           % (pid, j, 40 - j, esc(a_), esc(b_), esc(c_) or "&nbsp;") for j, (a_, b_, c_) in enumerate(hojas))
+            # las hojas que pasan tapan a propósito la fecha final (y unas a otras) hasta que caen
+            oc = " data-layout-allow-occlusion" if hojas else ""   # las hojas que pasan tapan a propósito la fecha final
+            dentro = '<div class="cal"%s><div class="top cond"%s>%s</div><div class="mes cond"%s>%s</div><div class="sub mono"%s>%s</div>%s</div>' % (
+                oc, oc, esc(g.get("arriba")), oc, esc(g.get("grande")), oc, esc(g.get("chico")), capa)
+            m.pieza(T, x, y, w, -5 if k % 2 else 4, dentro, sfx="hojas" if hojas else "papel", ya=ya)
+            for j in range(len(hojas)):
+                m.tl.append('tl.to("#%s-h%d",{rotationX:-105,opacity:0,transformPerspective:1400,transformOrigin:"50%% 0%%",duration:.15,ease:"power1.in"},%.3f);'
+                            % (pid, j, m.loc(T + 0.55 + j * max(0.09, min(0.2, 1.6 / len(hojas))))))
+        else:   # la máquina de escribir: el año o el día se teclea letra a letra
+            tx, nl = tecleado(pid, str(g.get("grande")))
+            dentro = '<div class="fecha"><div class="in"><div class="s mono">%s</div><div class="b cond">%s</div></div></div>' % (esc(g.get("chico") or "año"), tx)
+            m.pieza(T, x, y, w, -5 if k % 2 else 4, dentro, sfx=None, ya=ya)
+            teclear(m, pid, nl, T + 0.12, ya=ya)
     elif t == "cifra":
         v = str(g.get("valor"))
         cu = int(g.get("cuadros") or 0)
-        dentro = ('<div class="cifra%s"><div id="%s-v" class="v cond" style="font-size:%dpx">%s</div><div class="l cond">%s</div>%s%s</div>'
-                  % (" cr" if g.get("crema") else "", pid, ex["px"], esc(v), esc(g.get("rotulo")), '<div class="cuad">%s</div>' % "".join('<i id="%s-c%d"></i>' % (pid, i) for i in range(cu)) if cu else "",
-                     '<div class="f" data-layout-ignore>%s</div>' % esc(g["fuente"]) if g.get("fuente") else ""))
-        mm = re.match(r"^(\D*)(\d[\d,]*)(.*)$", v)
-        cuenta = g.get("cuenta") if isinstance(g.get("cuenta"), int) and g.get("cuenta") > 3 and mm else None
-        m.pieza(T, x, y, w, giro, dentro, sfx=None if cuenta else "impacto", ya=ya)
-        if cuenta:
-            t1 = max(T + 0.7, min(g["_fin"], T + 1.5))
-            m.tl.append('(function(){const o={v:0},el=document.querySelector("#%s-v");tl.fromTo(o,{v:0},{v:%d,duration:%.2f,ease:"power2.out",onUpdate:function(){'
-                        'el.textContent=%s+Math.round(o.v).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,",")+%s;}},%.3f);})();'
-                        % (pid, cuenta, t1 - T, json.dumps(mm.group(1)), json.dumps(mm.group(3)), m.loc(T)))
-            m.sfx.append((t1, "tic"))
+        # el odómetro (2026-11-18): un número corto rueda dígito a dígito hasta su valor y se queda; `"cuenta": false` lo apaga
+        rueda = not ya and g.get("cuenta") is not False and odometro_cabe(v)
+        vhtml, cols = odometro(pid, v) if rueda else (esc(v), [])
+        # 3b (2026-11-18): `cada100` (cien figuras, se encienden las que son), `puntos` (la cifra en unidades que se ven) y
+        # `equivale` (la equivalencia que la aterriza)
+        extra = ""
+        n100 = cada100_de(g)
+        if n100:
+            filas = [(r, 10 if r < n100 // 10 else n100 % 10) for r in range((n100 + 9) // 10)]
+            extra += '<div class="cien"><i class="base"></i>%s</div>' % "".join(
+                '<i id="%s-f%d" style="top:%dpx;width:%dpx"></i>' % (pid, r, 50 * r, 44 * k) for r, k in filas)
+        pts = puntos_de(g)
+        if pts:
+            n, rot = pts
+            extra += '<div class="pts">%s<div class="r mono">%s</div></div>' % ("".join(
+                '<i id="%s-q%d" style="width:%.1fpx"></i>' % (pid, r, 11.8 * min(40, n - 40 * r)) for r in range((n + 39) // 40)), esc(rot))
+        eq = g.get("equivale") if isinstance(g.get("equivale"), dict) and (g["equivale"].get("texto") or "").strip() else None
+        if eq:
+            extra += '<div id="%s-eq" class="equi"><div class="k mono">%s</div><div class="t cond">%s</div></div>' % (pid, esc(eq.get("kicker") or "Es como"), esc(eq["texto"]))
+        dentro = ('<div class="cifra%s"><div id="%s-v" class="v cond" style="font-size:%dpx">%s</div><div class="l cond">%s</div>%s%s%s</div>'
+                  % (" cr" if g.get("crema") else "", pid, ex["px"], vhtml, esc(g.get("rotulo")), '<div class="cuad">%s</div>' % "".join('<i id="%s-c%d"></i>' % (pid, i) for i in range(cu)) if cu else "",
+                     extra, '<div class="f" data-layout-ignore>%s</div>' % esc(g["fuente"]) if g.get("fuente") else ""))
+        m.pieza(T, x, y, w, giro, dentro, sfx=None if cols else SONIDO["cifra"], ya=ya)
+        if cols:
+            t1 = max(T + 0.95, min(g["_fin"], T + 1.7))
+            rodar(m, cols, T + 0.08, t1 - T - 0.08)
+            m.sfx += [(round(T + 0.12, 3), "tic"), (round(t1, 3), "pulso")]
+        if n100 and not ya:   # las figuras se encienden fila por fila
+            for r, _ in filas:
+                m.tl.append('tl.fromTo("#%s-f%d",{clipPath:"inset(0 100%% 0 0)"},{clipPath:"inset(0 0%% 0 0)",duration:.22,ease:"none"},%.3f);' % (pid, r, m.loc(T + 0.5 + 0.24 * r)))
+                m.sfx.append((round(T + 0.5 + 0.24 * r, 3), "tic"))
+        if pts and not ya:    # los puntos se llenan fila por fila (cada uno, una unidad)
+            for r in range((pts[0] + 39) // 40):
+                m.tl.append('tl.fromTo("#%s-q%d",{clipPath:"inset(0 100%% 0 0)"},{clipPath:"inset(0 0%% 0 0)",duration:.12,ease:"none"},%.3f);' % (pid, r, m.loc(T + 0.8 + 0.06 * r)))
+            m.sfx.append((round(T + 0.8, 3), "tic"))
+        if eq and not ya:
+            te = max(T + 1.4, t_de(eq.get("dice"), T + 1.9))
+            m.tl.append('tl.fromTo("#%s-eq",{opacity:0,y:18},{opacity:1,y:0,duration:.35,ease:"power3.out"},%.3f);' % (pid, m.loc(te)))
+            m.sfx.append((round(te, 3), "pulso"))
         for i in range(cu):
             m.tl.append('tl.fromTo("#%s-c%d",{opacity:0},{opacity:1,duration:.08},%.3f);' % (pid, i, m.loc(T + i * 0.05)))
+    elif t == "termino" and isinstance(g.get("sigla"), list) and g["sigla"]:
+        # 3b: la sigla que se abre: cada letra baja y se vuelve su palabra (la inicial en el acento)
+        lineas = [str(x) for x in g["sigla"]]
+        letras = "".join('<b>%s</b>' % esc(c) if j == 0 else esc(c) for j, c in enumerate(g.get("texto") or ""))
+        cuerpo = "".join('<div id="%s-l%d" class="ln cond"><b>%s</b>%s</div>' % (pid, j, esc(s[:1]), esc(s[1:])) for j, s in enumerate(lineas))
+        dentro = '<div class="sigla"><div class="sg cond">%s</div>%s%s</div>' % (letras, cuerpo, '<div id="%s-sb" class="sub mono">%s</div>' % (pid, esc(g["sigla_sub"])) if g.get("sigla_sub") else "")
+        m.pieza(T, x, y, w, giro, dentro, sfx="papel", ya=ya)
+        for j in range(len(lineas)):
+            if ya:
+                m.tl.append('tl.set("#%s-l%d",{opacity:1},0);' % (pid, j))
+                continue
+            tj = T + 0.55 + 0.32 * j
+            m.tl.append('tl.fromTo("#%s-l%d",{opacity:0,y:-46},{opacity:1,y:0,duration:.3,ease:"power3.out"},%.3f);' % (pid, j, m.loc(tj)))
+            m.sfx.append((round(tj, 3), "teclas"))
+        if g.get("sigla_sub"):
+            m.tl.append('tl.fromTo("#%s-sb",{opacity:0},{opacity:1,duration:.3},%.3f);' % (pid, 0 if ya else m.loc(T + 0.6 + 0.32 * len(lineas))))
+    elif t == "termino" and isinstance(g.get("tacha"), dict) and (g["tacha"].get("es") or "").strip():
+        # 3b: lo que se cree, tachado: la idea equivocada se tacha con dos trazos de marcador y debajo se escribe a mano la que es
+        tc = g["tacha"]
+        t1 = T if ya else max(T + 0.7, t_de(tc.get("dice"), T + 1.0))
+        dentro = ('<div class="cree"><div class="k mono">%s</div><div class="t cond">%s<i id="%s-x1" class="tc" style="top:28%%;transform:rotate(-2deg) scaleX(0)"></i>'
+                  '<i id="%s-x2" class="tc" style="top:64%%;transform:rotate(1.5deg) scaleX(0)"></i></div></div>'
+                  '<div id="%s-es" class="es"><div class="k mono">%s</div><div class="t mano">%s</div>%s</div>'
+                  % (esc(tc.get("kicker") or "Lo que se cree"), esc(g.get("texto")), pid, pid, pid, esc(tc.get("kicker_es") or "Lo que es"), esc(tc["es"]),
+                     '<div class="f mono">%s</div>' % esc(tc["fuente"]) if tc.get("fuente") else ""))
+        m.pieza(T, x, y, w, giro, dentro, sfx="papel", ya=ya)
+        for j, d in ((1, 0.0), (2, 0.15)):
+            m.tl.append('tl.fromTo("#%s-x%d",{scaleX:0},{scaleX:1,duration:.3,ease:"power2.out"},%.3f);' % (pid, j, m.loc(t1 + d)))
+        m.tl.append('tl.fromTo("#%s-es",{opacity:0,y:24},{opacity:1,y:0,duration:.4,ease:"power3.out"},%.3f);' % (pid, m.loc(t1 + (0 if ya else 0.55))))
+        if not ya:
+            m.sfx += [(round(t1, 3), "marcador"), (round(t1 + 0.55, 3), "roce")]
     elif t == "termino":
         m.pieza(T, x, y, w, giro, '<div class="nota%s"><div class="cond">%s</div></div>' % (" cr" if g.get("crema") else "", esc(g.get("texto"))), sfx="papel", ya=ya)
     elif t == "cita":
         # la cita entra atenuada y cada palabra se entinta cuando la voz la lee (la voz dice quién habla y luego la lee)
+        # `tapa`: cada palabra está tapada por una barra que se levanta cuando la voz la dice; `grabada`: lo que alguien dijo
+        # grabado (un video, un audio, una llamada): tarjeta oscura con la onda que late mientras la voz lee (no es una toma)
         pal = (g.get("texto") or "").split()
-        cuerpo = "«" + " ".join('<span id="%s-w%d" class="w">%s</span>' % (pid, j, esc(w)) for j, w in enumerate(pal)) + "»"
-        dentro = ('<div class="cita"><div class="q">%s</div><div class="a cond">%s</div>%s</div>'
-                  % (cuerpo, esc(g.get("autor")), '<div class="c">%s</div>' % esc(g["cargo"]) if g.get("cargo") else ""))
-        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, ya=ya)
+        tapa, grab = bool(g.get("tapa")) and not ya, bool(g.get("grabada"))
+        cuerpo = "«" + " ".join('<span id="%s-w%d" class="w%s">%s</span>' % (pid, j, " tapa" if tapa else "", esc(w)) for j, w in enumerate(pal)) + "»"
+        onda = ""
+        if grab:
+            onda = '<div class="onda">%s</div>' % "".join('<i id="%s-b%d" style="height:%dpx"></i>' % (pid, j, 46 + (j * 37 % 9) * 10) for j in range(36))
+        dentro = ('<div class="cita%s">%s%s<div class="q">%s</div><div class="a cond">%s</div>%s</div>'
+                  % (" grab" if grab else "", '<div class="og mono">%s</div>' % esc(g.get("grabada") if isinstance(g.get("grabada"), str) else "Grabación") if grab else "",
+                     onda, cuerpo, esc(g.get("autor")), '<div class="c">%s</div>' % esc(g["cargo"]) if g.get("cargo") else ""))
+        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, sfx=None if grab else SONIDO["cita"], ya=ya)
         t0, t1 = lectura(ctx, g)
         if t0 is None:
             t0, t1 = T + 0.4, T + 0.4 + 0.28 * len(pal)
+        if grab and not ya:   # la onda late mientras la voz lee la cita y se aplana al terminar
+            m.sfx.append((round(max(T + 0.1, t0 - 0.3), 3), "casete"))
+            for j in range(36):
+                d = 0.15 + (j * 13 % 7) * 0.03
+                n = max(1, int((t1 - t0) / d))
+                m.tl.append('tl.fromTo("#%s-b%d",{scaleY:.18},{scaleY:1,duration:%.2f,repeat:%d,yoyo:true,ease:"sine.inOut"},%.3f);' % (pid, j, d, n | 1, m.loc(max(T + 0.2, t0))))
+            m.tl.append('tl.to("#%s .onda i",{scaleY:.12,duration:.3,ease:"power2.out"},%.3f);' % (pid, m.loc(max(T + 0.5, t1))))
         T_ = toks_de(S)
         cur = (buscar(S, " ".join(pal[:3]), 0) or (0, 0, 0))[0]
-        for j, w in enumerate(pal):
-            q = VD._plano(w).split()
+        for j, pw in enumerate(pal):   # m425: `pw`, no `w` (el ancho de la pieza, que usa sello_sobre al final)
+            q = VD._plano(pw).split()
             tj = None
             if q:
                 for c in range(cur, min(len(T_), cur + 8)):
@@ -1281,15 +2001,24 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                         break
             if tj is None:
                 tj = t0 + (t1 - t0) * j / max(1, len(pal))
-            m.tl.append('tl.fromTo("#%s-w%d",{color:"%s"},{color:"%s",duration:.18,ease:"none"},%.3f);' % (pid, j, "#a89a80", "#1f160d", m.loc(max(tj, T + 0.3))))
-        m.sfx.append((max(t0, T + 0.3), "marcador"))
+            if tapa:
+                m.tl.append('tl.fromTo("#%s-w%d",{backgroundSize:"100%% 100%%"},{backgroundSize:"0%% 100%%",duration:.2,ease:"power1.in"},%.3f);' % (pid, j, m.loc(max(tj, T + 0.3))))
+            elif grab:
+                m.tl.append('tl.fromTo("#%s-w%d",{opacity:.28},{opacity:1,duration:.18,ease:"none"},%.3f);' % (pid, j, m.loc(max(tj, T + 0.3))))
+            else:
+                m.tl.append('tl.fromTo("#%s-w%d",{color:"%s"},{color:"%s",duration:.18,ease:"none"},%.3f);' % (pid, j, "#a89a80", "#1f160d", m.loc(max(tj, T + 0.3))))
+        if not grab:
+            m.sfx.append((max(t0, T + 0.3), "marcador"))
     elif t == "documento" and ex.get("texto"):
         D = ex["D"]
         dentro = ('<div class="recorte doc-txt"><div class="cab"><div class="m cond" style="font-size:30px">Documento</div><div class="d" data-layout-ignore>%s</div></div>'
                   '<div class="t cond" style="font-size:50px">%s</div><div class="x" style="font-size:34px">«<span id="%s-hl" class="hl">%s</span>»</div></div>'
                   % (esc(D["tab"][0])[:44], esc(g.get("titulo") or D["tab"][0]), pid, esc(D["frase"])))
-        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, ya=ya)
+        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, sfx=SONIDO["recorte"], ya=ya)
         t0 = max(T + 0.4, t_de(g.get("lee"), T + 0.6))
+        if not ya and g.get("escanea", True) is not False:   # la luz del escáner pasa una vez y deja el marcador
+            t0 = max(t0, T + 1.0)
+            escaner_sobre(m, x, y, w, h, t0)
         m.tl.append('tl.fromTo("#%s-hl",{backgroundSize:"0%% 100%%"},{backgroundSize:"100%% 100%%",duration:1.6,ease:"none"},%.3f);' % (pid, m.loc(t0)))
         m.sfx.append((t0, "marcador"))
     elif t == "documento":
@@ -1307,9 +2036,12 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                if D["tab"][0] or D["tab"][1] else "")
         img = ('<img src="assets/%s" style="left:%.0fpx;top:%.0fpx;width:%.0fpx" alt="">' % (D["img"], -D["x0"] * D["pw"] * e, -D["y0"] * D["ph"] * e, D["pw"] * e)) if D.get("img") else ""
         dentro = '<div class="doc" style="width:%dpx;height:%dpx">%s%s%s</div>' % (w, h, img, marcas, tab)
-        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, ya=ya)
+        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, sfx=SONIDO["recorte"], ya=ya)
         if D["lineas"]:
             t0 = max(T + 0.4, t_de(g.get("lee"), T + 0.6))
+            if not ya and g.get("escanea", True) is not False:
+                t0 = max(t0, T + 1.0)
+                escaner_sobre(m, x, y, w, h, t0)
             t1 = max(t0 + 1.0, fin_de(g.get("lee_hasta") or g.get("lee"), t0 + 2.2 * len(D["lineas"])))
             largo = [l[2] for l in D["lineas"]]
             acum = 0.0
@@ -1320,14 +2052,27 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
                 acum += d
     elif t == "lista":
         items = [it for it in g.get("items") or [] if isinstance(it, dict)]
-        ult = T
+        ult, tiempos = T, []
         for j, it in enumerate(items):
             tj = T if j == 0 else max(ult + 0.22, t_de(it.get("dice"), ult + 0.5))
             ult = tj
+            tiempos.append(tj)
             cx = x + int((20 if j % 2 == 0 else 20 + ex.get("corr", 200)) * m.f)
             m.pieza(tj, cx, y + int((20 + j * 100) * m.f), ex.get("ficha_w", 260), [-3, 4, 2, -3, 3, -2][j % 6],
                     '<div class="chip%s"><div class="cond">%s</div></div>' % (" ac" if g.get("acento") == j else "", esc(it.get("texto"))), sombra=False,
-                    sfx="papel" if j == 0 else None, velo=False, ya=ya and j == 0)
+                    sfx=SONIDO["lista"], velo=False, ya=ya and j == 0)
+        if g.get("cuenta") and items and not ya:   # el contador: sube uno con cada elemento que entra
+            cid = "%s-cnt" % pid
+            n = len(items)
+            m.html.append('<div id="%s" class="pz contador" style="left:%dpx;top:%dpx;z-index:%d" data-layout-ignore><div style="zoom:%.3f">'
+                          '<div class="v cond"><span class="odo"><b id="%s-o">%s</b></span></div><div class="l cond">%s</div></div></div>'
+                          % (cid, x + int(20 * m.f), y + int((30 + n * 100 + (60 if g.get("lazo") else 0)) * m.f), 30 + m.k, m.f, cid, "".join("<i>%d</i>" % d for d in range(n + 1)),
+                             esc(g["cuenta"] if isinstance(g.get("cuenta"), str) else "")))
+            m.tl.append('tl.fromTo("#%s",{opacity:0,y:-20},{opacity:1,y:0,duration:.3,ease:"power3.out"},%.3f);' % (cid, m.loc(T)))
+            for j, tj in enumerate(tiempos):
+                m.tl.append('tl.to("#%s-o",{yPercent:%.4f,duration:.3,ease:"power3.out"},%.3f);' % (cid, -100.0 * (j + 1) / (n + 1), m.loc(tj + 0.2)))
+                m.sfx.append((round(tj + 0.3, 3), "tic"))
+            m.extra.append("#" + cid)
         if isinstance(g.get("lazo"), dict):
             tl_ = max(ult + 0.3, t_de(g["lazo"].get("dice"), ult + 0.6))
             hh = 100 * len(items) + 60
@@ -1339,6 +2084,121 @@ def dibujar(ctx, m, g, x, y, w, h, ex, k, F, usados):
             m.tl.append('tl.fromTo("#%s-p",{strokeDashoffset:110},{strokeDashoffset:0,duration:.8,ease:"power1.inOut"},%.3f);' % (sid, m.loc(tl_)))
             m.sfx.append((tl_, "marcador"))
             m.extra.append("#" + sid)
+    elif t == "regla":
+        # la regla de años: el año rueda de una marca a la siguiente mientras el cursor corre; las marcas ya contadas se quedan
+        a0, a1 = int(g["desde"]), int(g["hasta"])
+        mk = sorted([q for q in g.get("marcas") or [] if isinstance(q, dict) and str(q.get("anio", "")).strip().isdigit()], key=lambda q: int(q["anio"]))
+        W_ = w - 68
+        xa = lambda a: W_ * (int(a) - a0) / float(max(1, a1 - a0))
+        anios = [a0] + [int(q["anio"]) for q in mk if int(q["anio"]) != a0]
+        paso = W_ / float(max(1, a1 - a0))
+        pts = "".join('<i id="%s-pt%d" class="pt" style="left:%.0fpx"></i><div id="%s-et%d" class="et" style="left:%.0fpx;top:%dpx;%s"><b>%s</b> %s</div>'
+                      % (pid, j, xa(q["anio"]), pid, j, xa(q["anio"]), 64 + 38 * (j % 2), "transform:translateX(-100%)" if xa(q["anio"]) > W_ * 0.6 else "",
+                         esc(str(q["anio"])), esc(q.get("texto") or "")) for j, q in enumerate(mk))
+        dentro = ('<div class="regla"><div class="an"><b id="%s-an">%s</b></div><div class="eje" style="width:%dpx">'
+                  '<div class="tk" style="background:repeating-linear-gradient(90deg,var(--filo2) 0 3px,transparent 3px %.2fpx)"></div><div class="ln"></div>'
+                  '<div id="%s-cur" class="cur"></div>%s</div></div>'
+                  % (pid, "".join("<i>%d</i>" % a for a in anios), W_, paso, pid, pts))
+        m.pieza(T, x, y, w, max(-1.0, min(1.0, giro)), dentro, sfx=None, ya=ya)
+        ult = T + 0.3
+        for j, q in enumerate(mk):
+            tj = max(ult + 0.35, t_de(q.get("dice"), T + 0.6 + 0.9 * j)) if not ya else T
+            k_an = anios.index(int(q["anio"]))
+            m.tl.append('tl.to("#%s-cur",{x:%.0f,duration:%.2f,ease:"power2.inOut"},%.3f);' % (pid, xa(q["anio"]), 0.01 if ya else 0.55, m.loc(tj - (0 if ya else 0.25))))
+            m.tl.append('tl.to("#%s-an",{yPercent:%.4f,duration:%.2f,ease:"power3.out"},%.3f);' % (pid, -100.0 * k_an / len(anios), 0.01 if ya else 0.55, m.loc(tj - (0 if ya else 0.25))))
+            m.tl.append('tl.fromTo("#%s-pt%d",{opacity:0,scale:.3},{opacity:1,scale:1,duration:.25,ease:"back.out(2)"},%.3f);' % (pid, j, m.loc(tj + 0.2)))
+            m.tl.append('tl.fromTo("#%s-et%d",{opacity:0},{opacity:1,duration:.25,ease:"none"},%.3f);' % (pid, j, m.loc(tj + 0.25)))
+            if not ya:
+                m.sfx.append((round(tj, 3), "pulso" if j == len(mk) - 1 else "tic"))
+            ult = tj
+    elif t == "modulo":
+        # una pieza que escribió el constructor de la mesa (video/mesa/modulos/<id>.js, registrada con scripts/mesa_modulo.py):
+        # un objeto, una animación, una cifra o una gráfica; su función arma el DOM y sus tweens en el timeline de la mesa
+        fi = modulos().get(g.get("modulo")) or {}
+        mw, mh = [int(v_) for v_ in (fi.get("tamano") or [600, 400])[:2]]
+        datos = g.get("datos") if isinstance(g.get("datos"), dict) else {}
+        tiempos = {c[:-5]: m.loc(t_de(v_, T)) for c, v_ in datos.items() if c.endswith("_dice") and isinstance(v_, str)}
+        pie = ('<div class="pie-mod mono" data-layout-ignore>%s</div>' % esc(g["pie"])) if g.get("pie") else ""
+        dentro = '<div class="modulo%s"><div id="%s-mod" class="mod" style="width:%dpx;height:%dpx"></div>%s</div>' % (
+            "" if fi.get("fondo", "papel") == "ninguno" else " papel", pid, mw, mh, pie)
+        m.pieza(T, x, y, w, max(-1.5, min(1.5, giro)), dentro, sfx=fi.get("sonido") or SONIDO["modulo"], ya=ya, sombra=fi.get("fondo", "papel") != "ninguno")
+        cargados = m.__dict__.setdefault("_modulos", set())
+        if g.get("modulo") not in cargados and fi:
+            cargados.add(g["modulo"])
+            m.tl.append(modulo_js(g["modulo"]))
+        if fi:
+            m.tl.append('MESA_MODULOS[%s](document.querySelector("#%s-mod"),%s,{tl:tl,t0:%.3f,t:%s,w:%d,h:%d,ya:%s,dur:%.3f});'
+                        % (json.dumps(g["modulo"]), pid, json.dumps(datos, ensure_ascii=False), m.loc(T), json.dumps(tiempos), mw, mh, "true" if ya else "false",
+                           m.fin - m.ini))
+            for sn in fi.get("sonidos") or []:
+                if isinstance(sn, dict) and sn.get("id") and not ya:   # «en»: una clave de tiempo del módulo (sus `*_dice`) o segundos desde que entra
+                    en = sn.get("en")
+                    # sin el `<clave>_dice` en el plano, el módulo cae a su tiempo escalonado: `si_no` (segundos desde que entra) lo dice;
+                    # `"si_no": null` = ese sonido no suena si el plano no trae su _dice (algo que solo pasa con la voz)
+                    if isinstance(en, str) and en not in tiempos and "si_no" in sn and sn["si_no"] is None:
+                        continue
+                    if sn.get("si") and datos.get(sn["si"]) in (None, "", False, [], {}):   # `si`: suena solo si el golpe trae ese dato
+                        continue
+                    base = m.ini + tiempos[en] if isinstance(en, str) and en in tiempos else \
+                        T + (float(en) if isinstance(en, (int, float)) else float(sn.get("si_no") or 0.0))
+                    for d_ in pasos_sonido(sn, datos):   # m393: `por` repite el sonido según los datos del golpe
+                        m.sfx.append((round(base + float(sn.get("desfase") or 0) + d_, 3), sn["id"]))
+    elif t == "etapas":
+        # 3b: en qué va un proceso: la ficha baja por las etapas hasta la de hoy; lo que falta, en gris
+        ets = [str(e) for e in (g.get("etapas") or PROCESO_PENAL)]
+        k_hoy = next((j for j, e in enumerate(ets) if VD._plano(e) == VD._plano(g.get("hoy") or "")), len(ets) - 1)
+        th_ = T if ya else max(T + 0.6, t_de(g.get("hoy_dice"), T + 0.6 + 0.12 * k_hoy))
+        filas = "".join('<div class="et%s"><i id="%s-e%d"></i><span class="cond">%s</span></div>' % (" hoy" if j == k_hoy else " fut" if j > k_hoy else "", pid, j, esc(e))
+                        for j, e in enumerate(ets))
+        dentro = ('<div class="etapas"><i class="tr" style="height:%dpx"></i>%s<div id="%s-mk" class="mk cond" style="top:%dpx">%s</div></div>'
+                  % (64 * (len(ets) - 1), filas, pid, 26 + 12, esc(g.get("rotulo") or "El caso")))
+        m.pieza(T, x, y, w, max(-1.0, min(1.0, giro)), dentro, sfx="papel", ya=ya)
+        m.tl.append('tl.fromTo("#%s-mk",{y:0},{y:%d,duration:%.2f,ease:"power2.inOut"},%.3f);' % (pid, 64 * k_hoy, 0.01 if ya else max(0.4, min(1.4, 0.18 * k_hoy)), m.loc(th_ - (0 if ya else max(0.4, min(1.4, 0.18 * k_hoy))))))
+        for j in range(k_hoy):   # las etapas pasadas se llenan cuando la ficha pasa por ellas
+            tj = th_ - (0 if ya else max(0.4, min(1.4, 0.18 * k_hoy)) * (1 - j / float(max(1, k_hoy))))
+            m.tl.append('tl.fromTo("#%s-e%d",{backgroundColor:"rgba(0,0,0,0)"},{backgroundColor:"%s",duration:.12},%.3f);' % (pid, j, C["papel"], m.loc(tj)))
+        if not ya:
+            m.sfx.append((round(th_, 3), "pulso"))
+    elif t == "cambio":
+        # 3b: lo que cambió en una ley o un contrato: lo que se quitó se tacha y lo que se agregó se teclea en su lugar
+        pre, quita, pone, suf = diferencia(g.get("antes"), g.get("despues"))
+        tc = T if ya else max(T + 0.8, t_de(g.get("cambio_dice"), T + 1.0))
+        tx, nl = tecleado(pid, pone)
+        dentro = ('<div class="cambio"><div class="k mono">%s</div><div class="x">%s %s %s %s</div>%s</div>'
+                  % (esc(g.get("titulo") or "Documento"), esc(pre), '<span class="q">%s<i id="%s-qx"></i></span>' % (esc(quita), pid) if quita else "",
+                     '<span class="p">%s</span>' % tx if pone else "", esc(suf),
+                     '<div id="%s-nt" class="nt mano">%s</div>' % (pid, esc(g["nota"])) if g.get("nota") else ""))
+        m.pieza(T, x, y, w, max(-1.0, min(1.0, giro)), dentro, sfx=SONIDO["documento"], ya=ya)
+        if quita:
+            m.tl.append('tl.fromTo("#%s-qx",{scaleX:0},{scaleX:1,duration:.3,ease:"power2.out"},%.3f);' % (pid, m.loc(tc)))
+        if pone:
+            teclear(m, pid, nl, tc + 0.4, ya=ya)
+        if g.get("nota"):
+            m.tl.append('tl.fromTo("#%s-nt",{opacity:0,x:16},{opacity:1,x:0,duration:.35},%.3f);' % (pid, m.loc(tc + (0 if ya else 0.6 + 0.06 * nl))))
+        if not ya:
+            m.sfx.append((round(tc, 3), "marcador"))
+    elif t == "trayectoria":
+        # 3b: quién es alguien por lo que fue antes: los cargos bajan en orden con sus años; el de hoy, en el acento
+        cgs = [c for c in g.get("cargos") or [] if isinstance(c, dict)]
+        ret = ex.get("ret")
+        if ret:
+            usados.add(ret["foto"])
+        filas = "".join('<div id="%s-c%d" class="cg%s"><i></i><div><div class="a mono">%s</div><div class="c cond">%s</div></div></div>'
+                        % (pid, j, " hoy" if j == len(cgs) - 1 else "", esc(str(c.get("anio") or "")), esc(str(c.get("cargo") or ""))) for j, c in enumerate(cgs))
+        dentro = ('<div class="tray"><div class="cab"><div class="ret">%s</div><div><div class="n cond">%s</div>%s</div></div><i id="%s-ln" class="ln" style="height:%dpx"></i>%s</div>'
+                  % (retrato_html(F, ret, 120), esc(g.get("persona")), '<div class="k mono">%s</div>' % esc(g["kicker"]) if g.get("kicker") else "", pid,
+                     max(40, 78 * len(cgs) - 30), filas))
+        m.pieza(T, x, y, w, max(-1.0, min(1.0, giro)), dentro, sfx="roce", ya=ya)
+        m.tl.append('tl.fromTo("#%s-ln",{scaleY:0},{scaleY:1,duration:%.2f,ease:"none"},%.3f);' % (pid, 0.01 if ya else 0.6, m.loc(T + (0 if ya else 0.3))))
+        ult = T + 0.3
+        for j, c in enumerate(cgs):
+            tj = T if ya else max(ult + 0.3, t_de(c.get("dice"), T + 0.55 + 0.4 * j))
+            ult = tj
+            m.tl.append('tl.fromTo("#%s-c%d",{opacity:0,x:30},{opacity:1,x:0,duration:.3,ease:"power3.out"},%.3f);' % (pid, j, m.loc(tj)))
+            if not ya:
+                m.sfx.append((round(tj, 3), "roce"))
+    if g.get("sello") and t in ("foto", "recorte", "persona", "institucion", "documento", "cita", "termino", "etapas", "cambio") and not ya:
+        sello_sobre(m, g, x, y, w, h, T, t_de)
 
 
 # ---------- la maqueta 3D: una mesa con un render 3D de la situación (scripts/maqueta3d.py en modo pieza) ----------
@@ -1784,3 +2644,248 @@ def catalogo_maqueta():
         return maqueta3d.lineas_catalogo("realizador", motor=mot[0] if len(mot) == 1 else None)
     except (ImportError, OSError, ValueError, KeyError) as e:   # el digesto no se cae por el catálogo, pero lo dice
         return ["(no se pudo leer el catálogo de la maqueta: %s; python3 scripts/maqueta3d.py catalogo --para realizador)" % e]
+
+
+# ---------- la mesa con oficio, común al vertical (video_hf.py) y al 16:9 (youtube_hf.py) ----------
+# (2026-11-20: subido desde video_hf.py para que /youtube-long tenga lo mismo: CSS, colores, entradas, superficie, miniaturas)
+CSS_OFICIO = """.superficie{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0}
+.sup-corcho{background:radial-gradient(rgba(0,0,0,.30) 1.6px,transparent 2.2px) 0 0/15px 15px,radial-gradient(900px 1200px at 46% 38%,$corcho2 0%,$corcho 55%,$fondo 100%)}
+.sup-expediente{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 2px,transparent 2px 7px),radial-gradient(900px 1200px at 46% 38%,$exped2 0%,$exped 58%,$fondo 100%)}
+.carpeta{position:absolute;z-index:95;background:$kraft;border-radius:8px 18px 18px 18px;box-shadow:0 50px 90px rgba(0,0,0,.6)}
+.carpeta .pest{position:absolute;left:44px;top:-78px;height:84px;background:$kraft;border-radius:18px 18px 0 0;padding:20px 38px 0;font-size:54px;color:$tinta;white-space:nowrap}
+.carpeta .etq{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:$papel;padding:24px 40px 20px;text-align:center;color:$tinta}
+.carpeta .etq .mono{font-size:24px;font-weight:700}
+.carpeta .etq .cond{font-size:64px;margin-top:6px}
+.mano{font-family:'Instrument Serif',Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.tec{opacity:0}
+.odo{display:inline-block;height:.94em;overflow:hidden;vertical-align:top}
+.odo b{display:block;font-weight:inherit}
+.odo i{display:block;font-style:normal;height:.94em;line-height:.94em}
+.foto.pol{padding:18px 18px 0}
+.foto .leche{position:absolute;inset:0;background:$papel2}
+.lente{position:absolute;border-radius:50%;overflow:hidden;border:10px solid $papel;background:$papel2;box-shadow:0 26px 50px rgba(0,0,0,.6),inset 0 0 30px rgba(0,0,0,.35)}
+.lente img{position:absolute;display:block;max-width:none}
+.lente-mango{position:absolute;width:30px;height:150px;background:$tinta;border:5px solid $papel;border-radius:12px;transform:rotate(-45deg);transform-origin:50% 0}
+.sello{position:absolute;border:8px solid $acento;color:$acento;background:$sellofondo;padding:12px 22px 8px;white-space:nowrap;opacity:0;box-shadow:0 0 0 3px $sellofondo}
+.escaner{position:absolute;height:100px;opacity:0;background:linear-gradient(180deg,transparent 0%,$luzesc 44%,$papel 50%,$luzesc 56%,transparent 100%);mix-blend-mode:screen}
+.flip{position:relative;transform-style:preserve-3d}
+.flip .cara{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.flip .dorso{position:absolute;left:0;top:0;right:0;bottom:0;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:$papel2;padding:28px 36px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:12px solid $cafe}
+.flip .dorso .k{font-size:24px;color:$sepia;font-weight:600}
+.flip .dorso .mano{font-size:88px;line-height:.98;color:$tinta}
+.flip .dorso .mano2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:46px;line-height:1.05;color:$sepia2}
+.cita .w.tapa{color:$tinta;background-image:linear-gradient($tinta,$tinta);background-repeat:no-repeat;background-position:100% 0;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cita.grab{background:$mesa2;border:1px solid $filo;border-left:14px solid $acento;color:$papel}
+.cita.grab .q{color:$papel}
+.cita.grab .w.tapa{color:$papel;background-image:linear-gradient($papel,$papel)}
+.cita.grab .c{color:$gris}
+.cita .og{font-size:24px;font-weight:700;color:$acento}
+.onda{display:flex;align-items:center;justify-content:center;gap:8px;height:140px;margin:10px 0 18px}
+.onda i{display:block;width:10px;border-radius:5px;background:$acento;transform:scaleY(.15)}
+.contador{position:absolute;background:$mesa2;border:1px solid $filo;color:$papel;padding:12px 26px 14px;text-align:center;box-shadow:0 18px 36px rgba(0,0,0,.55)}
+.contador .v{font-size:130px;color:$acento}
+.contador .l{font-size:28px;margin-top:4px}
+.regla{background:$mesa2;border:1px solid $filo;padding:22px 34px 18px;color:$papel}
+.regla .an{height:.94em;overflow:hidden;font-size:190px;color:$acento;font-family:'Archivo',sans-serif;font-stretch:62%;font-weight:800;line-height:.94}
+.regla .an b{display:block;font-weight:inherit}
+.regla .an i{display:block;font-style:normal;height:.94em;line-height:.94em}
+.regla .eje{position:relative;height:150px;margin-top:18px}
+.regla .tk{position:absolute;left:0;right:0;top:22px;height:22px}
+.regla .ln{position:absolute;left:0;right:0;top:44px;height:4px;background:$papel}
+.regla .cur{position:absolute;left:-3px;top:0;width:6px;height:72px;background:$papel}
+.regla .pt{position:absolute;top:34px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:$acento;opacity:0}
+.regla .et{position:absolute;font-family:'JetBrains Mono',monospace;font-size:26px;white-space:nowrap;opacity:0;color:$papel}
+.regla .et b{color:$acento}
+.cien{position:relative;width:440px;height:500px;margin-top:16px}
+.cien i{position:absolute;left:0;height:50px;background:radial-gradient(circle at 22px 12px,$acento 0 9px,transparent 9.5px),radial-gradient(14px 15px at 22px 38px,$acento 0 98%,transparent 100%);background-size:44px 50px}
+.cien i.base{top:0;width:440px;height:500px;background:radial-gradient(circle at 22px 12px,$filo 0 9px,transparent 9.5px),radial-gradient(14px 15px at 22px 38px,$filo 0 98%,transparent 100%);background-size:44px 50px}
+.pts{margin-top:16px}
+.pts i{display:block;height:10px;margin-bottom:2px;background:radial-gradient(circle,$acento 0 3.6px,transparent 4px) 0 0/11.8px 10px repeat-x}
+.pts .r{font-size:22px;color:$gris;margin-top:10px}
+.equi{background:$papel;color:$tinta;padding:16px 22px 18px;margin-top:18px;opacity:0}
+.equi .k{font-size:22px;color:$sepia;font-weight:700}
+.equi .t{font-size:44px;margin-top:8px}
+.sigla{background:$mesa2;border:1px solid $filo;padding:24px 34px 26px;color:$papel}
+.sigla .sg{font-size:150px;line-height:1;letter-spacing:.02em}
+.sigla b{color:$acento;font-weight:inherit}
+.sigla .ln{font-size:60px;margin-top:4px;height:60px;opacity:0}
+.sigla .sub{margin-top:16px;font-size:24px;color:$acento}
+.cree{background:$papel;padding:24px 30px;color:$tinta}
+.cree .k,.es .k{font-size:22px;color:$sepia;font-weight:700}
+.cree .t{position:relative;font-size:60px;margin-top:10px}
+.cree .tc{position:absolute;left:-8px;right:-8px;height:10px;background:$acento;transform-origin:0 50%}
+.es{background:$papel2;padding:26px 30px 24px;border-top:12px solid $acento;margin-top:22px;color:$tinta;opacity:0}
+.es .t{font-size:52px;line-height:1.04;margin-top:10px}
+.es .f{font-size:20px;margin-top:12px;font-weight:700}
+.etapas{position:relative;background:$mesa2;border:1px solid $filo;padding:26px 34px 22px;color:$papel}
+.etapas .tr{position:absolute;left:46px;top:58px;width:4px;background:$filo}
+.etapas .et{position:relative;display:flex;align-items:center;gap:26px;height:64px}
+.etapas .et i{flex:none;width:28px;height:28px;border-radius:50%;border:4px solid $papel;box-sizing:border-box}
+.etapas .et span{font-size:42px}
+.etapas .fut{opacity:.35}
+.etapas .hoy i{background:$acento;border-color:$acento}
+.etapas .hoy span{color:$acento}
+.etapas .mk{position:absolute;right:30px;background:$acento;color:$tinta;padding:8px 14px 6px;font-size:30px;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.cambio{background:$hoja;padding:26px 30px 30px;color:$tinta}
+.cambio .k{font-size:22px;color:$sepia;font-weight:700}
+.cambio .x{font-family:'Instrument Serif',Georgia,serif;font-size:44px;line-height:1.25;margin-top:14px}
+.cambio .q{position:relative;display:inline-block}
+.cambio .q i{position:absolute;left:-3px;right:-3px;top:54%;height:5px;background:$tinta;transform-origin:0 50%;transform:scaleX(0)}
+.cambio .p{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:36px;background:linear-gradient(transparent 52%,$acento 52%)}
+.cambio .nt{font-size:44px;line-height:1.05;color:$sepia2;margin-top:16px;opacity:0}
+.tray{position:relative;background:$mesa2;border:1px solid $filo;padding:26px 30px;color:$papel}
+.tray .cab{display:flex;align-items:center;gap:24px}
+.tray .ret{flex:none;position:relative;width:120px;height:120px;border-radius:50%;overflow:hidden;border:6px solid $papel;background:$papel2}
+.tray .ret img{position:absolute;display:block}
+.tray .n{font-size:56px}
+.tray .k{font-size:22px;color:$gris;margin-top:6px}
+.tray .ln{position:absolute;left:94px;top:184px;width:5px;background:$filo2;transform-origin:50% 0}
+.tray .cg{display:flex;align-items:center;gap:26px;margin:34px 0 0 44px;opacity:0}
+.tray .cg i{flex:none;width:44px;height:44px;border-radius:50%;background:$papel}
+.tray .cg .a{font-size:22px;color:$acento;font-weight:700}
+.tray .cg .c{font-size:44px}
+.tray .cg.hoy i{background:$acento;box-shadow:0 0 0 7px $sellofondo}
+.tray .cg.hoy .c{color:$acento}
+.hilo-tag{position:absolute;background:$papel2;color:$tinta;font-size:40px;padding:10px 16px 6px;white-space:nowrap;opacity:0;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.luz{position:absolute;pointer-events:none;opacity:0}
+.modulo.papel{background:$papel;padding:18px}
+.modulo .mod{position:relative}
+.modulo .pie-mod{font-size:22px;color:$sepia;padding:10px 4px 0}"""   # sin salto final: va entre dos renglones del CSS de cada formato
+
+
+def mezcla(c1, c2, k):
+    """Un color entre dos hex (k = 0 → c1, 1 → c2)."""
+    a = [int(c1.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(c2.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#%02x%02x%02x" % tuple(int(round(x + (y - x) * k)) for x, y in zip(a, b))
+
+
+def colores_mesa(E):
+    """Los colores de la mesa (vertical y 16:9): los del tema más los tonos derivados y los de la mesa con oficio (ningún hex
+    suelto en el dibujo)."""
+    C = colores(E)
+    C.update(sepia=mezcla(C["tinta"], C["papel"], 0.36), sepia2=mezcla(C["tinta"], C["papel"], 0.14), sombra=mezcla(C["mesa2"], "#000000", 0.3),
+             hoja=mezcla(C["papel"], "#ffffff", 0.5), mar=mezcla(C["papel2"], C["cafe"], 0.1), tierra=mezcla(C["papel2"], C["cafe"], 0.34),
+             costa=mezcla(C["papel2"], C["tinta"], 0.5), luz=mezcla(C["mesa"], "#ffffff", 0.055), fondo=mezcla(C["mesa"], "#000000", 0.4),
+             filo="rgba(%d,%d,%d,.22)" % tuple(int(C["papel"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)),
+             filo2="rgba(%d,%d,%d,.85)" % tuple(int(C["papel"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)))
+    # la mesa con oficio (2026-11-18): las superficies por tramo y la carpeta salen del tema (ningún color fuera de la paleta)
+    C.update(corcho=mezcla(C["mesa"], C["acento"], 0.16), corcho2=mezcla(C["mesa"], C["acento"], 0.24),
+             exped=mezcla(C["mesa"], C["papel2"], 0.10), exped2=mezcla(C["mesa"], C["papel2"], 0.17),
+             kraft=mezcla(C["papel2"], C["acento"], 0.24),
+             sellofondo="rgba(%d,%d,%d,.82)" % tuple(int(C["tinta"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)),
+             luzesc="rgba(%d,%d,%d,.42)" % tuple(int(C["papel"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)))
+    C["minivars"] = ";".join("--mini-%s:%s" % kv for kv in MINI.items())
+    return C
+
+
+# 3c · la paleta de las MINIATURAS 3D (los materiales de juguete: teja, pared encalada, agua, árbol…); los módulos la leen
+# por variable (--mini-teja) desde video/mesa/miniatura.js; el acento y el papel siguen siendo los del tema
+MINI = {"base": "#EAE6DF", "canto": "#CFC9BF", "teja": "#B45E3A", "pared": "#F1EDE4", "madera": "#6B4A2E", "oscuro": "#2E3138",
+        "verde": "#5E9B54", "agua": "#4F9BD6", "amarillo": "#E2B53E", "azul": "#6FA3D6", "rosa": "#E8B8A0", "ocre": "#D9C27A",
+        "piedra": "#E9E5DD", "metal": "#9AA0A8", "vidrio": "#3B4250", "gris": "#B8B2A8"}
+
+
+def usa_miniaturas(mesas):
+    """¿Alguna mesa trae una miniatura 3D (un módulo cuya ficha dice "motor": "three")?"""
+    cat = modulos()
+    return any(g.get("tipo") == "modulo" and (cat.get(g.get("modulo")) or {}).get("motor") == "three" for M in mesas for g in M.get("golpes") or [])
+
+
+def tres_js(P, mesas):
+    from versiones import THREE_DIR
+    """three.js (del repositorio, design/vendor/) y el runtime de las miniaturas en el proyecto, solo si el video las usa →
+    las etiquetas del <head>. El render no llama a la red."""
+    if not usa_miniaturas(mesas):
+        return ""
+    for f in ("three.module.js", "three.core.js"):
+        enlazar(os.path.join(THREE_DIR, f), os.path.join(P, "assets", "vendor", "three", f))
+    enlazar(os.path.join(RAIZ, "video", "mesa", "miniatura.js"), os.path.join(P, "assets", "vendor", "miniatura.js"))
+    return ('\n    <script type="module">import * as T from "./assets/vendor/three/three.module.js"; window.THREE = T;</script>'
+            '\n    <script src="assets/vendor/miniatura.js"></script>')
+
+
+SUPERFICIE_ACTO = {2: "corcho", 3: "expediente"}   # la superficie de cada tramo (el plano la cambia con `"superficie"` en la mesa)
+ENTRADA_TIPO = {"recorte": "reparte", "persona": "desliza", "fecha": "asienta", "cifra": "asienta", "regla": "desliza", "modulo": "asienta",
+                "etapas": "desliza", "cambio": "asienta", "trayectoria": "desliza"}
+
+
+def entrada_de(g, previa):
+    """Cómo entra una pieza: la del plano (`entrada`), o la de su tipo; nunca la misma que la pieza anterior (el ciclo sigue)."""
+    if g.get("entrada") in ENTRADAS:
+        return g["entrada"]
+    e = ENTRADA_TIPO.get(g.get("tipo"), "cae")
+    if previa and previa[1] == e:
+        e = ENTRADAS[(ENTRADAS.index(e) + 1) % len(ENTRADAS)]
+    return e
+
+
+def ancho_cifra_oficio(g, w, W):
+    """3b: la cifra crece a lo ancho si lleva sus cien figuras (`cada100`) o sus puntos (`puntos`)."""
+    if cada100_de(g):
+        w = min(W, max(w, 440 + 70))
+    if puntos_de(g):
+        w = min(W, max(w, 472 + 70))
+    return w
+
+
+def alto_cifra_oficio(g, w):
+    """3b: lo que la cifra crece hacia abajo con `cada100`, `puntos` y `equivale` (las medidas de CSS_OFICIO)."""
+    n100, pts = cada100_de(g), puntos_de(g)
+    eq = g.get("equivale") if isinstance(g.get("equivale"), dict) and g["equivale"].get("texto") else None
+    h = (16 + 50 * -(-n100 // 10) if n100 else 0) + (16 + 12 * -(-pts[0] // 40) + 36 if pts else 0)
+    return h + (18 + 16 + 26 + 8 + 44 * renglones(eq["texto"], 44, w - 110) + 16 if eq else 0)
+
+
+def medida_oficio(g, W, elenco, ancho_pieza):
+    """(ancho, alto, extras) de las piezas de la mesa con oficio que miden lo mismo en los dos formatos (CSS_OFICIO): la sigla
+    y la tacha del término, etapas, cambio, trayectoria, regla y módulo; None si la pieza no es de esas. `W` es el ancho que
+    deja la mesa y `ancho_pieza` el de una pieza completa del formato."""
+    t = g.get("tipo")
+    if t == "termino" and isinstance(g.get("sigla"), list) and g["sigla"]:   # 3b: la sigla que se abre
+        w = min(W, ancho_pieza)
+        return w, 24 + 150 + 16 + 64 * len(g["sigla"]) + (46 if g.get("sigla_sub") else 0) + 26, {}
+    if t == "termino" and isinstance(g.get("tacha"), dict) and g["tacha"].get("es"):   # 3b: lo que se cree, tachado
+        w = min(W, ancho_pieza)
+        tc = g["tacha"]
+        return w, (24 + 26 + 10 + 57 * renglones(g.get("texto"), 60, w - 70) + 24) + 22 + (12 + 24 + 26 + 10 + 54 * renglones(tc["es"], 52, w - 70, False)
+                                                                                         + (34 if tc.get("fuente") else 0) + 24), {}
+    if t == "etapas":
+        return min(W, ancho_pieza), 26 + 64 * len(g.get("etapas") or PROCESO_PENAL) + 22, {}
+    if t == "cambio":
+        w = min(W, ancho_pieza)
+        txt = "%s %s" % (g.get("antes") or "", diferencia(g.get("antes"), g.get("despues"))[2])
+        return w, 26 + 26 + 14 + int(44 * 1.25) * renglones(txt, 44, w - 60, False) + (16 + 48 * renglones(g.get("nota"), 44, w - 60, False) if g.get("nota") else 0) + 30, {}
+    if t == "trayectoria":
+        ret = retrato_de(elenco, {"persona": g.get("persona")})
+        return min(W, ancho_pieza), 26 + 132 + 20 + 78 * len([c for c in g.get("cargos") or [] if isinstance(c, dict)]) + 26, {"ret": ret}
+    if t == "regla":
+        return min(W, ancho_pieza), 22 + 179 + 18 + 150 + 18, {}
+    if t == "modulo":
+        fi = modulos().get(g.get("modulo")) or {}
+        mw, mh = [int(v) for v in (fi.get("tamano") or [600, 400])[:2]]
+        pad = 0 if fi.get("fondo", "papel") == "ninguno" else 36
+        f = min(1.0, W / float(mw + pad))   # medida base; si no cabe a lo ancho, la pieza entera va a escala
+        return mw + pad, mh + pad + (40 if g.get("pie") else 0), ({"f": round(f, 3)} if f < 1 else {})
+    return None
+
+
+def lineas_oficio(rol):
+    """Las líneas del digesto del realizador (vertical y 16:9) con la mesa con oficio: lo que cada pieza puede hacer al entrar,
+    los tipos nuevos, las piezas para explicar, la portada, el catálogo de módulos (mesa_modulo.py) y el brief al constructor."""
+    L = []
+    L.append("\n## La mesa con oficio (%s): ≥ 1 por mesa de piezas" % rol)
+    L.append("  opciones: foto `revela` · foto `lupa` {x, y, zoom, dice} · persona `voltea` (+ `voltea_dice`) · `sello` + `sello_dice` (lo que no se probó) · "
+          "recorte `escanea` · cita `tapa` · cita `grabada` · lista `cuenta` · fecha calendario `desde` + `iso` · `silencio` (la revelación)")
+    L.append("  tipos: `regla` {desde, hasta, marcas[{anio, texto, dice}]} · `hilo` {de, a, texto} · `luz` {a} · `modulo` {modulo, datos}")
+    L.append("  para explicar (3b): cifra `cada100` · cifra `puntos` {cada, rotulo} · cifra `equivale` {texto, dice} · termino `sigla` [palabras] (+ `sigla_sub`) · "
+          "termino `tacha` {es, fuente, dice} · `etapas` {etapas?, hoy, hoy_dice, rotulo} · `cambio` {titulo, antes, despues, url, cambio_dice, nota} · "
+          "`trayectoria` {persona, kicker, cargos[{anio, cargo, dice}]}")
+    L.append("  portada (arriba de `mesas`): {\"sello\": …, \"sello_sub\": …} · {} · false")
+    import mesa_modulo as MM   # noqa: E402
+    for x in MM.catalogo():
+        ps = ", ".join("%s%s" % (k, "*" if d.get("requerido") else "") for k, d in (x.get("parametros") or {}).items())
+        L.append("  módulo %s (%s): %s · cuándo: %s · datos: %s · ejemplo %s" % (x["id"], x.get("clase"), x.get("descripcion"), x.get("cuando"), ps,
+                                                                           json.dumps((x.get("ejemplo") or {}).get("datos"), ensure_ascii=False)))
+    L.append("  ¿no hay pieza para lo que la voz nombra? brief {\"motor\": \"mesa\", tipo_sugerido, clase, que_se_ve, datos, frase} (≤ 2 por video)")
+    return L

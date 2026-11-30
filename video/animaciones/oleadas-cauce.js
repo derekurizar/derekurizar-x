@@ -1,12 +1,13 @@
 // Animación «oleadas-cauce» (mecanismo «onda»): un cerro visto de frente con un cauce que baja por su cara hasta el
-// pie, donde hay casas. Primero se acumula una masa en la ladera (en acento, respira); luego se suelta en oleadas que
-// bajan una tras otra; sin cauce se abren y se apagan pronto. Cuando el cauce se encaja (sus bordes pasan de tenues a
+// pie, donde hay casas. Primero se acumula una masa en la ladera (en acento); luego, con cada paso, se suelta una tanda
+// de oleadas que bajan una tras otra; sin cauce se abren y se apagan pronto. Cuando el cauce se encaja (sus bordes pasan de tenues a
 // firmes), las oleadas se angostan, se alargan y llegan más lejos; con la última fase aparecen granos finos bajo el
 // frente, el flujo pasa la marca donde antes se detenía y se desborda al pie sobre las casas. Con 2–6 pasos las fases
 // se reparten entre los pasos (el primero siempre acumula, el último siempre llega al pie). Los pasos van como rótulos
 // debajo del dibujo: el activo pleno, los anteriores atenuados. Estilo Noche: cerro, cauce, casas y rótulos en crema;
 // lo único en acento es lo que se mueve cuesta abajo (la masa al inicio, después las oleadas y el desborde). Todo es
-// función de t (seek puro, sin azar ni reloj).
+// función de t (seek puro, sin azar ni reloj). Cámara quieta (m102): cada tanda baja una vez al entrar su paso (≤ 1.5 s)
+// y luego todo queda quieto (A1: sin humo en bucle, masa que respira ni oleadas continuas); nada antes de la voz (A2).
 //
 // Contrato (referencias/roles/video-animador.md): ANIM.registrar(id, { meta, pintar(lienzo, P, ctx), seek(t, T) })
 //   P   = { titulo, pasos: [texto] }
@@ -15,7 +16,7 @@
 (function () {
   const NS = 'http://www.w3.org/2000/svg';
   const VW = 1000, VH = 780;             // dibujo virtual (viewBox)
-  const NP = 3, PD = 1.9;                // oleadas a la vez y lo que tarda cada una en bajar
+  const NP = 3;                          // oleadas por tanda (cada una baja en 1 s)
   // fases: 0–1 acumula · 1–2 oleadas · 2–3 cauce que encaja · 3–4 resbala, pasa la marca y desborda
   const RANGOS = {
     2: [[0, 2], [2, 4]],
@@ -68,6 +69,7 @@
           num.textContent = i + 1;
           const tx = document.createElement('span');
           tx.textContent = txt;
+          f.setAttribute('data-paso', i);   // A2 (m103)
           f.appendChild(num); f.appendChild(tx);
           caja.appendChild(f);
           return f;
@@ -152,7 +154,7 @@
       if (i < 0) return 0;
       const [a, b] = this.rangos[i];
       const s = ps[i].start, e = i + 1 < ps.length ? ps[i + 1].start : Math.max(T.fin, s + 2.5);
-      const d = Math.max(0.6, Math.min(2.2, (e - s) * 0.8));
+      const d = Math.max(0.6, Math.min(1.2, (e - s) * 0.8));   // A1: el cambio de fase termina antes de 1.6 s
       return a + (b - a) * suave((t - s) / d);
     },
 
@@ -169,13 +171,13 @@
       const vis = eo((t - T.ini) / 0.5);
       this.fijo.style.opacity = vis.toFixed(3);
 
-      // humo: tres bocanadas que suben del cráter en ciclo
+      // humo: tres bocanadas que suben del cráter una vez, al abrir la escena
       this.humo.forEach((h, k) => {
-        const u = ((((t - T.ini) / 3.2 + k / 3) % 1) + 1) % 1;
+        const u = cl((t - T.ini - k * 0.25) / 1.0);
         h.setAttribute('cy', (96 - 78 * u).toFixed(1));
         h.setAttribute('cx', (480 + 14 * Math.sin(2 * Math.PI * u + k)).toFixed(1));
         h.setAttribute('r', (16 + 20 * u).toFixed(1));
-        h.style.opacity = (vis * Math.sin(Math.PI * u) * 0.9).toFixed(3);
+        h.style.opacity = (u > 0 && u < 1 ? vis * Math.sin(Math.PI * u) * 0.9 : 0).toFixed(3);
       });
 
       // cauce: tenue hasta que encaja (fase 1.8–2.3)
@@ -185,7 +187,7 @@
       this.lecho.style.opacity = (vis * lerp(0.4, 1, enc)).toFixed(3);
 
       // masa: crece en la fase 0–1 (en acento, respira); luego queda atenuada y se achica
-      const crece = suave(phi), resp = 1 + 0.04 * Math.sin(2 * Math.PI * (t - T.ini) / 1.7);
+      const crece = suave(phi), resp = 1;
       const sale = suave(phi - 1);
       const sm = (0.35 + 0.65 * crece) * (1 - 0.35 * sale) * resp;
       this.masa.setAttribute('rx', (70 * sm).toFixed(1));
@@ -199,9 +201,11 @@
       const res = suave(phi - 3);
       const alc = phi < 2 ? 0.42 : phi < 3 ? lerp(0.42, 0.74, suave(phi - 2)) : lerp(0.74, 1, res);
       const emite = cl((phi - 1) / 0.3);
+      let ts = -Infinity;   // la tanda sale con el paso activo
+      ps.forEach((p) => { if (t >= p.start) ts = p.start; });
       this.olas.forEach((o, k) => {
-        const u = ((((t - T.ini) / PD + k / NP) % 1) + 1) % 1;
-        const on = emite > 0;
+        const u = cl((t - ts - k * 0.2) / 1.0);
+        const on = emite > 0 && u > 0 && u < 1;
         o.g.style.display = on ? '' : 'none';
         if (!on) return;
         const sn = u * alc;
@@ -237,7 +241,7 @@
       const lob = eo(cl((phi - 3.4) / 0.6));
       this.lobulo.style.display = lob > 0 ? '' : 'none';
       if (lob > 0) {
-        const ola = 1 + 0.04 * Math.sin(2 * Math.PI * (t - T.ini) / 2.1);
+        const ola = 1;
         this.lobulo.setAttribute('rx', (190 * lob * ola).toFixed(1));
         this.lobulo.setAttribute('ry', (26 * lob).toFixed(1));
         this.lobulo.style.opacity = (0.85 * lob).toFixed(3);

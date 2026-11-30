@@ -1,0 +1,140 @@
+{
+ "tipo": "casaparto",
+ "clase": "pieza",
+ "cuando": "casa rural de aldea de montaña (tablas, lámina, piso de tierra) donde una mujer da a luz con la comadrona; un familiar sale por la vereda",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la casa (un lugar del mundo o [x, y] en metros en un esquema). La pieza trae su propio suelo en 75 m a la redonda (patio, milpa, vereda) y sus cerros más allá: sin `ambiente` alrededor"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira el frente de la casa (grados; 0 = este, 90 = norte). Por el frente se ve adentro de la cocina (corte de maqueta: su pared a la cintura y su agua del techo solo armazón). De frente: azimut = rumbo + 90; la cocina de cerca: mira «<id>.cocina», dist_m 7–12, elevación 15–25°; la casa con el patio: dist_m 18–30, elevación 18–30°; la vereda que se va: mira «<id>.vereda», dist_m 40–80, elevación 25–45°"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = casa de 5 × 8 m con paredes de 2.4 m y cumbrera a 3.2 m; personas de 1.9 m; una maqueta, no a escala)"
+  },
+  "familiares": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "familiares genéricos sin rostro en la cocina, en este orden: 1 de pie junto a la puerta de la cocina (es quien SALE en sale_s), 2 habla junto a la embarazada (gesticula cuando el primero sale: la familia decide), 3 de pie cerca del fogón. Ninguno es una persona real; su número no es un dato"
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 2,
+   "descripcion": "casas de vecinos genéricas a 50–65 m (tablas y lámina, con su leña), cada una con alguien afuera que hacha leña o mira; de noche, la mitad de la gente y las ventanas encendidas. Genéricas: no se afirma quién vive al lado"
+  },
+  "sale_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que el primer familiar sale de la cocina, cruza el patio y se va por la vereda (≈ 1.45 m/s) hasta perderse al fondo (≈ 60 s después); sin él, se queda de pie. Que caiga en la frase «hay que salir»"
+  },
+  "embarazada": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "sentada",
+    "recostada"
+   ],
+   "defecto": "sentada",
+   "descripcion": "la postura (genérica): sentada en un banco de madera junto al fogón o recostada en la cama baja de tablones con el torso alzado y las rodillas dobladas; sin rostro, en el acento, con blusa y falda lisas (sin tejido de ningún pueblo); el vientre respira"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el tono de cada tabla y lámina (alguna con óxido), las matas, los árboles, las piedras de la vereda, los cerros y las caras de la gente"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer"
+ ],
+ "ejemplo": {
+  "id": "casa",
+  "tipo": "casaparto",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "tamano": 1,
+  "familiares": 3,
+  "vecinos": 2,
+  "sale_s": 2.0,
+  "embarazada": "sentada",
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "la casa de tablas de madera (tabla y tapajunta, cada una de su tono) sobre piso de tierra, con horcones en las esquinas, soleras y piedras bajo los postes",
+  "dos ambientes: el dormitorio (puerta entreabierta, ventana con postigo, corredor corto con dos horcones y una banca) y la cocina, separados por un tabique con su vano",
+  "el techo de lámina acanalada a dos aguas con traslapes, hojas con óxido y caballete; sobre la cocina, el corte de maqueta: pared a la cintura y solo el armazón (vigas y costaneras)",
+  "el fogón en el piso: tres piedras, comal, olla de barro, leña que entra al fuego, brasas que tiemblan y humo que sale por el armazón",
+  "la cama baja de tablones con su lona, una tinaja, un tablero con ollas en la pared y leña apilada adentro",
+  "la embarazada sin rostro, sentada en un banco o recostada en la cama baja, y la comadrona con su gabacha atendiéndola; una palangana de metal y una lona en el piso",
+  "familiares: uno que sale por la puerta de la cocina y se va por la vereda, otra que habla junto a la embarazada, otro de pie",
+  "afuera: el patio de tierra apisonada, leña apilada contra la pared y el tronco de rajar",
+  "la vereda angosta y quebrada (ancho que cambia, rodadas, piedras sueltas) que se pierde entre la milpa",
+  "la milpa en cinco parcelas: maíz en surcos y frijol al pie",
+  "árboles genéricos, las casas de los vecinos lejos con alguien que hacha leña, y los cerros verdes con monte alrededor; sin postes ni cables",
+  "de noche: las brasas encendidas y el piso de la cocina tibio a su alrededor, la puerta y las ventanas del dormitorio y las de los vecinos"
+ ],
+ "animado": "el primer familiar sale en sale_s por la puerta de la cocina, cruza el patio y se va por la vereda hasta perderse; la comadrona atiende con las manos; quien está al lado habla y gesticula cuando él sale; el vientre de la embarazada sube y baja al respirar; las brasas tiemblan y el humo sube por el armazón; un vecino hacha leña; de noche, las luces tiemblan",
+ "gente": true,
+ "distancia_m": [
+  7,
+  80
+ ],
+ "caja_m": [
+  150,
+  150,
+  6
+ ],
+ "poses": [
+  "atender",
+  "hablar",
+  "gesticular",
+  "de_pie",
+  "caminar",
+  "hachar"
+ ]
+}

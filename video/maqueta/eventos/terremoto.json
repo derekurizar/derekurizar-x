@@ -103,6 +103,9 @@
  "motores": [
   "three"
  ],
+ "necesita": [
+  "edificios"
+ ],
  "usa": [
   "persona"
  ],

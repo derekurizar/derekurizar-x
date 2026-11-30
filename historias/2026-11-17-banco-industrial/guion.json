@@ -32,7 +32,7 @@
   },
   {
    "acto": 3,
-   "texto": "Un año después, en 2007, el BI cruzó la frontera: Estrategia y Negocios cuenta que compró la mayoría de Banpaís, un banco de Honduras. Un ejecutivo del BI dijo que en 2011 abrió en El Salvador. En 2016, Corporación BI, el grupo financiero que nació del banco, abrió en Panamá su filial Bi-Bank. Para 2024 superó por primera vez los US$20,000 millones en activos, y el ranking regional de 2026 estima que hoy es el banco más grande de Centroamérica. Si es el mayor de la región, también lo es de Guatemala. Pero ninguna fuente dice cuándo llegó a ser el primero del país, ni qué pasó con las agencias de Occidente tras la compra. Cuánto concentra hoy, tampoco: el propio banco dice que en 2016 tenía el 29 % de los activos. Falta esa cifra, pero el banco de las fábricas sí cruzó fronteras. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales."
+   "texto": "Un año después, en 2007, el BI cruzó la frontera: Estrategia y Negocios cuenta que compró la mayoría de Banpaís, un banco de Honduras. Un ejecutivo del BI dijo que en 2011 abrió en El Salvador. En 2016, Corporación BI, el grupo financiero que nació del banco, abrió en Panamá su filial Bi-Bank. Para 2024 superó por primera vez los US$20,000 millones en activos, y el ranking regional de 2026 estima que hoy es el banco más grande de Centroamérica. Si es el mayor de la región, también lo es de Guatemala. Ya en 2016, según el propio banco, tenía el 29 % de los activos del sistema financiero del país. Nació para las fábricas, pero terminó comprando bancos fuera del país. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales."
   }
  ],
  "hilos": [
@@ -42,15 +42,15 @@
   },
   {
    "id": "h2",
-   "sin_respuesta": "ninguna fuente dice cuándo llegó a ser el primero del país"
+   "fuera": "ninguna fuente verificada dice cuándo pasó a ser el primer banco del país"
   },
   {
    "id": "h3",
-   "sin_respuesta": "ni qué pasó con las agencias de Occidente"
+   "fuera": "no se halló qué pasó con las agencias de Occidente tras la compra"
   },
   {
    "id": "h4",
-   "sin_respuesta": "Cuánto concentra hoy, tampoco"
+   "fuera": "no hay dato actual de la SIB; solo la cifra de la empresa de 2016"
   }
  ],
  "secuencias": [
@@ -85,8 +85,8 @@
   "idioma": "es"
  },
  "velocidad": 1.1,
- "creditos_voz": 2443,
- "duracion_s": 161.5,
+ "creditos_voz": 2726,
+ "duracion_s": 153.9,
  "critica": {
   "veredicto": "pasa",
   "vuelta": 1,
@@ -356,9 +356,9 @@
   {
    "n": 14,
    "tipo": "foto",
-   "pantalla": "Pero ninguna fuente dice cuándo llegó a ser el primero del país, ni qué pasó con las agencias de Occidente tras la compra. Cuánto concentra hoy, tampoco: el propio banco dice que en 2016 tenía el 29 % de los activos.",
-   "voz": "Pero ninguna fuente dice cuándo llegó a ser el primero del país, ni qué pasó con las agencias de Occidente tras la compra. Cuánto concentra hoy, tampoco: el propio banco dice que en dos mil dieciséis tenía el veintinueve por ciento de los activos.",
-   "dur": 15.684,
+   "pantalla": "Ya en 2016, según el propio banco, tenía el 29 % de los activos del sistema financiero del país.",
+   "voz": "Ya en dos mil dieciséis, según el propio banco, tenía el veintinueve por ciento de los activos del sistema financiero del país.",
+   "dur": 8.351,
    "hechos": [
     "reg-h04"
    ],
@@ -375,9 +375,9 @@
   {
    "n": 15,
    "tipo": "cierre",
-   "pantalla": "Falta esa cifra, pero el banco de las fábricas sí cruzó fronteras. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
-   "voz": "Falta esa cifra, pero el banco de las fábricas sí cruzó fronteras. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
-   "dur": 11.96,
+   "pantalla": "Nació para las fábricas, pero terminó comprando bancos fuera del país. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
+   "voz": "Nació para las fábricas, pero terminó comprando bancos fuera del país. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
+   "dur": 11.716,
    "hechos": [],
    "fotos": [],
    "animacion": null,
@@ -391,7 +391,7 @@
    "Absorbió al Banco de Occidente",
    "Hoy, el mayor de Centroamérica"
   ],
-  "texto": "Falta esa cifra, pero el banco de las fábricas sí cruzó fronteras. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
+  "texto": "Nació para las fábricas, pero terminó comprando bancos fuera del país. Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",
   "tipo": "remate",
   "forma": "legado",
   "final": "Hoy, los guatemaltecos guardan sus ahorros en el banco que abrieron los industriales.",

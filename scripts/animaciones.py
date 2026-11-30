@@ -8,8 +8,11 @@ Uso:
   python3 scripts/animaciones.py --lista                             las animaciones del catálogo, por mecanismo
   python3 scripts/animaciones.py --check ID [--paleta P] [--salida D] lint + node --check + meta + grabación doble a
                                                                      10 fps (iguales; ≥ 50 dB) + 4:5 + A1 (quieta entre
-                                                                     pasos) + A2 (ningún paso antes de la voz) + V13 +
-                                                                     hojas de contacto (una por paso) en D
+                                                                     pasos) + A2 (ningún paso antes de la voz, o sus
+                                                                     elementos data-paso="i") + V13 + hojas de contacto
+                                                                     (una por paso) en D; prueba también ejemplo.rotulos,
+                                                                     ejemplo.sujeto, un paso con mayúscula acentuada y, con
+                                                                     meta.continua, una grabación con P.previos
   python3 scripts/animaciones.py --registrar ID [--video SLUG]       lo agrega al catálogo (o suma un uso)
   python3 scripts/animaciones.py --asignar TRABAJO --escena N --id ID   pone `animacion: ID` en la escena explica N de
                                                                      TRABAJO/guion.json y repasa el gate del guion
@@ -136,6 +139,16 @@ def fallas_meta(meta):
     if not (ej.get("titulo") and isinstance(eps, list) and ps[0] <= len(eps) <= ps[1]
             and all(isinstance(x, str) and 0 < len(x) <= VID.PASO_CARACTERES for x in eps)):
         out.append("meta.ejemplo = {titulo, pasos: %d–%d textos de ≤ %d caracteres} (con él se prueba)" % (ps[0], ps[1], VID.PASO_CARACTERES))
+    # m104: lo que la escena puede traer también se prueba: `rotulos` {limite?, base?} y `sujeto` (un nombre) en el
+    # ejemplo, y `continua: true` en el meta si la animación sabe dibujar `previos` (se graba una segunda vez con ellos)
+    if "rotulos" in ej:
+        out += ["meta.ejemplo: %s" % x for x in VID.rotulos_explica_mal({"rotulos": ej["rotulos"]})]
+    if "sujeto" in ej and not (isinstance(ej["sujeto"], str) and 0 < len(ej["sujeto"].strip()) <= 40):
+        out.append("meta.ejemplo.sujeto: el nombre de la persona sobre quien actúa el mecanismo (≤ 40 caracteres)")
+    if "continua" in meta and not isinstance(meta["continua"], bool):
+        out.append("meta.continua: true si la animación dibuja P.previos (una escena que continúa la anterior), o quítalo")
+    elif meta.get("continua") and isinstance(eps, list) and len(eps) < 2:
+        out.append("meta.continua: el ejemplo necesita ≥ 2 pasos (los primeros van como previos en la segunda grabación)")
     return out
 
 
@@ -147,13 +160,35 @@ ASENTAR_S, ESPERA_S, ADORNO_UMBRAL = 1.6, 3.2, 0.06
 LIENZO_916 = (40, 450, 1000, 900)   # x, y, ancho, alto del #lienzo de video/explica.html en 9:16
 
 
-def escena_de_prueba(aid, meta, paleta):
+RE_TILDE_MAY = re.compile(r"[ÁÉÍÓÚÑ]")
+RE_PALABRA_TILDE = re.compile(r"\b\w*[áéíóúñ]\w*\b")
+
+
+def con_mayuscula_acentuada(pasos):
+    """m162 (2026-11-13, tráfico P6): «AERÓMETRO» en una fila con overflow:hidden perdió la tilde de la Ó. Si ningún paso
+    del ejemplo trae una mayúscula acentuada, la prueba pone en mayúsculas la primera palabra con tilde («Se corrió» →
+    «Se CORRIÓ»), para que V13 vea si la tilde cabe en su caja."""
+    pasos = list(pasos)
+    if any(RE_TILDE_MAY.search(p) for p in pasos):
+        return pasos
+    for k, p in enumerate(pasos):
+        m = RE_PALABRA_TILDE.search(p)
+        if m:
+            pasos[k] = p[:m.start()] + m.group().upper() + p[m.end():]
+            break
+    return pasos
+
+
+def escena_de_prueba(aid, meta, paleta, previos=0):
     """escenas.json mínimo con una sola escena explica: voz falsa que dice cada paso del ejemplo (0.32 s por palabra)
-    y deja ESPERA_S de silencio después de cada uno (ahí la animación tiene que quedarse quieta: A1)."""
+    y deja ESPERA_S de silencio después de cada uno (ahí la animación tiene que quedarse quieta: A1). Con `previos` = k
+    (m104, animaciones con meta.continua) la escena continúa otra: los k primeros pasos ya están desde el cuadro 0 y la
+    voz dice solo los demás. Con ejemplo.rotulos y ejemplo.sujeto, la escena los trae como en un guion."""
     import video as VID
     ej = meta["ejemplo"]
-    t, pal, pasos = 0.6, [], []
-    for k, paso in enumerate(ej["pasos"]):
+    todos = con_mayuscula_acentuada(ej["pasos"])
+    t, pal, pasos = 0.6, [], [{"texto": x, "start": 0.0} for x in todos[:previos]]
+    for k, paso in enumerate(todos[previos:]):
         pasos.append({"texto": paso, "start": round(t, 3)})
         for w in (("Luego, " if k else "Primero, ") + paso + ".").split():
             pal.append({"text": w, "start": round(t, 3), "end": round(t + 0.3, 3)})
@@ -163,8 +198,14 @@ def escena_de_prueba(aid, meta, paleta):
     dur = round(fin + ESPERA_S, 3)
     S = {"n": 1, "tipo": "explica", "tuit": None, "plantilla": "explica", "enlace": None, "icono": None, "dur": dur,
          "fin_voz": fin, "palabras": pal, "arriba": [{"text": w, "start": round(0.3 + 0.12 * k, 3)} for k, w in enumerate(ej["titulo"].split())],
-         "animacion": aid, "P": {"titulo": ej["titulo"], "pasos": ej["pasos"]},
+         "animacion": aid, "P": {"titulo": ej["titulo"], "pasos": todos, "previos": previos, "rotulos": ej.get("rotulos") or {},
+                                 "total": len(todos)},
          "T": {"ini": 0.6, "pasos": pasos, "fin": fin, "dur": dur}, "transicion": None, "eventos": [], "sfx": [], "quieta": True}
+    if previos:
+        S["continua"] = True
+    if (ej.get("sujeto") or "").strip():   # el retrato del sujeto va arriba del lienzo (y lo acorta): sin foto, solo el nombre
+        S["personas"] = [{"nombre": ej["sujeto"].strip(), "cargo": None, "foto": None, "solo": True, "sujeto": True,
+                          "start": 0.0, "fin": round(dur + 5, 3)}]
     return {"version": 2, "colores": VID.colores(paleta), "contexto_superior": "Animaciones · prueba", "redes": [], "escenas": [S]}
 
 
@@ -250,6 +291,24 @@ def marcar_pendiente(aid, fallas_a):
         escribir(CATALOGO, cat)
 
 
+def probar_continua(aid, meta, paleta, sal):
+    """m104: graba la escena con P.previos (los primeros pasos dibujados desde el cuadro 0, como tras un corte invisible)
+    → fallas de esa grabación (A1, A2, V13), con el prefijo «continua:»; hoja en <sal>/continua/contacto.png."""
+    k = max(1, len(meta["ejemplo"]["pasos"]) // 2)
+    d = os.path.join(sal, "continua")
+    os.makedirs(d, exist_ok=True)
+    escribir(os.path.join(d, "escenas.json"), escena_de_prueba(aid, meta, paleta, previos=k))
+    S = leer(os.path.join(d, "escenas.json"))["escenas"][0]
+    err = grabar(d, "9:16")
+    if err:
+        return ["continua: la página no grabó con %d previos: %s" % (k, err)]
+    clip = os.path.join(d, "clips", "e1.mp4")
+    out = ["continua: " + x for x in GATES_GRABAR + adorno(clip, S)]
+    tiempos = [0.3] + [min(p["start"] + 0.6, S["dur"] - 0.3) for p in S["T"]["pasos"][k:]] + [S["dur"] - 0.3]
+    contacto(clip, tiempos, os.path.join(d, "contacto.png"), 640)
+    return out
+
+
 def cmd_check(a):
     import video as VID
     aid = a.check
@@ -299,9 +358,11 @@ def cmd_check(a):
     contacto(clip, tiempos, os.path.join(sal, "contacto.png"), 640)
     if os.path.exists(os.path.join(sal, "clips_4x5", "e1.mp4")):
         contacto(os.path.join(sal, "clips_4x5", "e1.mp4"), tiempos, os.path.join(sal, "contacto_4x5.png"), 450)
+    if meta.get("continua"):   # m104: la segunda grabación, como escena que continúa otra (la mitad de los pasos ya están)
+        fallas += probar_continua(aid, meta, paleta, sal)
     for x in fallas:
         print("FALLA %s: %s" % (aid, x))
-    marcar_pendiente(aid, [x for x in fallas if " A1 " in " " + x or " A2 " in x or x.startswith("A1")])
+    marcar_pendiente(aid, [x for x in fallas if " A1 " in " " + x or " A2 " in x or x.startswith("A1") or "A1 adorno" in x])
     print("%s %s · %d pasos · %.1f s · paleta %s → %s/contacto.png y contacto_4x5.png (un cuadro por paso y el final)"
           % ("ok   " if not fallas else "MAL  ", aid, len(S["T"]["pasos"]), S["dur"], paleta, os.path.relpath(sal, RAIZ)))
     return 1 if fallas else 0
@@ -325,6 +386,10 @@ def cmd_registrar(a):
         ent = {"id": aid, "origen": a.video or "semilla", "usos": []}
         cat["animaciones"].append(ent)
     ent.update({"descripcion": meta["descripcion"], "mecanismo": meta["mecanismo"], "temas": meta["temas"], "pasos": meta["pasos"], "ejemplo": meta["ejemplo"]})
+    if meta.get("continua"):   # m104: sabe dibujar P.previos (una escena `continua` puede usarla)
+        ent["continua"] = True
+    else:
+        ent.pop("continua", None)
     if a.video and a.video not in ent["usos"]:
         ent["usos"].append(a.video)
     cat["animaciones"].sort(key=lambda x: x["id"])

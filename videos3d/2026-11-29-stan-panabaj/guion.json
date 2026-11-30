@@ -1,0 +1,1064 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "escenas": [
+    {
+      "mundo": "atitlan",
+      "secuencia": 1,
+      "texto": "La lluvia de Stan cayó sobre Guatemala sin que el huracán entrara.",
+      "titular": {
+        "kicker": "OCTUBRE DE 2005 · HURACÁN STAN",
+        "texto": "No entró a Guatemala. Su lluvia, sí",
+        "dura": 5.0
+      },
+      "camara": [
+        {
+          "mira": [
+            -90.35,
+            15.6
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 62
+        },
+        {
+          "dice": "sobre Guatemala",
+          "mira": [
+            -90.35,
+            15.6
+          ],
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": "santiago-atitlan",
+          "dist_km": 200,
+          "azimut": -10,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 3.0,
+          "tipo": "llover",
+          "area": [
+            [
+              -92.23,
+              14.54
+            ],
+            [
+              -92.08,
+              15.07
+            ],
+            [
+              -92.21,
+              15.28
+            ],
+            [
+              -91.74,
+              16.07
+            ],
+            [
+              -90.45,
+              16.07
+            ],
+            [
+              -90.42,
+              16.39
+            ],
+            [
+              -90.63,
+              16.51
+            ],
+            [
+              -90.71,
+              16.71
+            ],
+            [
+              -91.41,
+              17.26
+            ],
+            [
+              -90.99,
+              17.25
+            ],
+            [
+              -90.99,
+              17.82
+            ],
+            [
+              -89.16,
+              17.82
+            ],
+            [
+              -89.24,
+              15.89
+            ],
+            [
+              -88.89,
+              15.89
+            ],
+            [
+              -88.6,
+              15.76
+            ],
+            [
+              -88.54,
+              15.85
+            ],
+            [
+              -88.6,
+              15.95
+            ],
+            [
+              -88.23,
+              15.73
+            ],
+            [
+              -89.14,
+              15.07
+            ],
+            [
+              -89.22,
+              14.87
+            ],
+            [
+              -89.17,
+              14.61
+            ],
+            [
+              -89.36,
+              14.42
+            ],
+            [
+              -89.57,
+              14.39
+            ],
+            [
+              -89.55,
+              14.24
+            ],
+            [
+              -90.05,
+              13.9
+            ],
+            [
+              -90.1,
+              13.74
+            ],
+            [
+              -90.61,
+              13.93
+            ],
+            [
+              -91.38,
+              13.99
+            ],
+            [
+              -91.82,
+              14.23
+            ]
+          ],
+          "intensidad": 0.6,
+          "tinte": "agua",
+          "nubes": 0,
+          "queda": true,
+          "semilla": 7,
+          "sfx": "grave",
+          "bruma": 0
+        }
+      ],
+      "marcas": [],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "atitlan",
+      "texto": "Cayó sobre el lago de Atitlán, en Sololá, donde el lodo de un volcán sepultó dos cantones de Santiago Atitlán: Panabaj y Tzanchaj.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -91.22,
+            14.7
+          ],
+          "dist_km": 50,
+          "azimut": 0,
+          "elevacion": 52
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "lago de Atitlán",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "lagos"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Sololá",
+          "lugar": "solola",
+          "texto": "Sololá",
+          "hasta_dice": "Santiago Atitlán"
+        },
+        {
+          "dice": "Santiago Atitlán",
+          "lugar": "santiago-atitlan",
+          "texto": "Santiago Atitlán",
+          "sub": "Panabaj y Tzanchaj"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 2,
+      "mundo": "region",
+      "transicion": "fundido",
+      "titular": {
+        "kicker": "TRAYECTORIA DEL NHC",
+        "texto": "El centro de Stan, por México"
+      },
+      "texto": "El centro de Stan había tocado tierra en Yucatán como tormenta tropical. El 4 de octubre entró de nuevo a México, ya como huracán, cerca de Veracruz.",
+      "camara": [
+        {
+          "mira": [
+            -88.4,
+            19.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "como tormenta tropical",
+          "mira": [
+            -88.3,
+            19.9
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "entró de nuevo a México",
+          "mira": [
+            -91.5,
+            19.6
+          ],
+          "dist_km": 1050,
+          "azimut": 0,
+          "elevacion": 56
+        },
+        {
+          "dice": "cerca de Veracruz",
+          "al": "fin",
+          "mira": [
+            -95.0,
+            18.7
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 55
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "tocado tierra en Yucatán",
+          "dur": 6.5,
+          "tipo": "trazar",
+          "trazo": "stan",
+          "sfx": "papel"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Yucatán",
+          "lugar": "yucatan",
+          "texto": "Yucatán",
+          "sub": "Tormenta tropical",
+          "dura": 2.6
+        },
+        {
+          "dice": "cerca de Veracruz",
+          "lugar": "veracruz",
+          "texto": "Veracruz",
+          "sub": "Vuelve a tierra como huracán",
+          "dura": 2.6
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "region",
+      "texto": "Se deshizo sobre las montañas de Oaxaca. Pero iba metido en una circulación mucho más grande, y esa circulación dejó la lluvia sobre Guatemala. Desde el 2 de octubre, la CONRED estaba en alerta roja.",
+      "camara": [
+        {
+          "dice": "montañas de Oaxaca",
+          "mira": [
+            -96.0,
+            17.4
+          ],
+          "dist_km": 950,
+          "azimut": 0,
+          "elevacion": 55
+        },
+        {
+          "dice": "una circulación mucho más grande",
+          "mira": [
+            -95.6,
+            17.3
+          ],
+          "dist_km": 1000,
+          "azimut": 0,
+          "elevacion": 56
+        },
+        {
+          "dice": "dejó la lluvia sobre Guatemala",
+          "mira": "guatemala",
+          "dist_km": 900,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "Desde el 2 de octubre",
+          "al": "fin",
+          "mira": "guatemala",
+          "dist_km": 650,
+          "azimut": 10,
+          "elevacion": 55
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "Desde el 2 de octubre",
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala"
+          ],
+          "radio_m": 40000,
+          "anillos": 3
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "dejó la lluvia sobre Guatemala",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "guatemala"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Oaxaca",
+          "lugar": "oaxaca",
+          "texto": "Oaxaca",
+          "sub": "Se deshace",
+          "dura": 2.6
+        },
+        {
+          "dice": "Guatemala",
+          "lugar": "guatemala",
+          "texto": "Guatemala",
+          "sub": "Fuera de la trayectoria",
+          "dura": 2.6
+        },
+        {
+          "dice": "Desde el 2 de octubre",
+          "lugar": "guatemala",
+          "texto": "Alerta roja",
+          "sub": "CONRED · alerta institucional desde el 2 de octubre",
+          "alto": 200
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "madrugada",
+      "transicion": "oscuro",
+      "titular": {
+        "kicker": "PANABAJ · SANTIAGO ATITLÁN",
+        "texto": "Miércoles 5 de octubre, de madrugada"
+      },
+      "texto": "En Panabaj caía una lluvia muy fuerte. Hacia la {1:f} de la mañana del miércoles 5 de octubre llegó la primera torrentada.",
+      "camara": [
+        {
+          "mira": "falda.pueblo",
+          "dist_m": 420,
+          "azimut": 0,
+          "elevacion": 16
+        },
+        {
+          "dice": "llegó la primera torrentada",
+          "mira": "falda.parte-alta",
+          "dist_m": 500,
+          "azimut": 0,
+          "elevacion": 18
+        }
+      ],
+      "eventos": [],
+      "anotaciones": [
+        {
+          "dice": "de la mañana",
+          "tipo": "reloj",
+          "de": "1:00",
+          "rotulo": "hacia la 1 a. m. · Prensa Libre",
+          "pos": "abajo",
+          "sfx": "tictac"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "madrugada",
+      "texto": "De madrugada, un flujo de lodo y escombros bajó de la ladera del volcán Tolimán y los sepultó.",
+      "camara": [
+        {
+          "dice": "un flujo de lodo",
+          "mira": "falda.cauce",
+          "dist_m": 1600,
+          "azimut": 0,
+          "elevacion": 22
+        },
+        {
+          "dice": "volcán Tolimán",
+          "al": "fin",
+          "mira": "falda.cauce",
+          "dist_m": 1550,
+          "azimut": 5,
+          "elevacion": 22
+        },
+        {
+          "dice": "y los sepultó",
+          "al": "fin",
+          "mira": "falda.parte-alta",
+          "dist_m": 900,
+          "azimut": 10,
+          "elevacion": 20
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "la ladera del volcán Tolimán",
+          "lugar": "falda.ladera-alta",
+          "texto": "Ladera del volcán",
+          "dura": 2.4,
+          "alto": 50
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "transicion": "corte",
+      "titular": {
+        "kicker": "5 DE OCTUBRE DE 2005",
+        "texto": "Estado de Calamidad Pública"
+      },
+      "texto": "Ese mismo día, el presidente Óscar Berger declaró el estado de calamidad.",
+      "camara": [
+        {
+          "mira": "guatemala",
+          "dist_km": 700,
+          "azimut": 0,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": "guatemala",
+          "dist_km": 600,
+          "azimut": 0,
+          "elevacion": 58
+        }
+      ],
+      "anotaciones": [
+        {
+          "dice": "declaró el estado de calamidad",
+          "tipo": "pulso",
+          "sobre": [
+            "guatemala"
+          ],
+          "radio_m": 30000,
+          "anillos": 2,
+          "sfx": "sello"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "texto": "Al 15 de noviembre, la CONRED contaba 670 muertos y 844 desaparecidos en todo el país.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            15.4
+          ],
+          "dist_km": 680,
+          "azimut": -5,
+          "elevacion": 62
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "670 muertos",
+          "valor": "670",
+          "rotulo": "fallecidos",
+          "cifra": "tormenta-c01",
+          "fuente": "CONRED",
+          "dura": 1.8
+        },
+        {
+          "dice": "844 desaparecidos",
+          "valor": "844",
+          "rotulo": "desaparecidos",
+          "cifra": "tormenta-c02",
+          "fuente": "CONRED"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en todo el país",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "frontera"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "texto": "15 de los 22 departamentos quedaron afectados. Sololá y San Marcos tuvieron más muertos que ningún otro.",
+      "camara": [
+        {
+          "dice": "Sololá y San Marcos",
+          "al": "fin",
+          "mira": [
+            -91.5,
+            14.9
+          ],
+          "dist_km": 320,
+          "azimut": 0,
+          "elevacion": 55
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "15 de los 22 departamentos",
+          "valor": "15 de 22",
+          "rotulo": "departamentos afectados",
+          "cifra": "tormenta-c08",
+          "fuente": "CONRED"
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Sololá y San Marcos",
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "lugar": "solola"
+        },
+        {
+          "dice": "San Marcos",
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "lugar": "san-marcos"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Sololá",
+          "lugar": "solola",
+          "texto": "Sololá"
+        },
+        {
+          "dice": "San Marcos",
+          "lugar": "san-marcos",
+          "texto": "San Marcos"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "saldo",
+      "texto": "Los daños y las pérdidas sumaron Q7473 millones.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": [
+            -90.3,
+            15.5
+          ],
+          "dist_km": 720,
+          "azimut": 0,
+          "elevacion": 64
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "Q7473 millones",
+          "valor": "Q7,473 M",
+          "rotulo": "millones de quetzales en daños y pérdidas",
+          "cifra": "tormenta-c13",
+          "fuente": "CEPAL"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "camposanto",
+      "transicion": "fundido",
+      "titular": {
+        "kicker": "PANABAJ · DÍAS DESPUÉS",
+        "texto": "La búsqueda se suspendió"
+      },
+      "texto": "En Panabaj, la búsqueda se suspendió ese fin de semana, y la zona quedó como camposanto.",
+      "camara": [
+        {
+          "mira": "falda.parte-alta",
+          "dist_m": 650,
+          "azimut": -20,
+          "elevacion": 24
+        },
+        {
+          "dice": "quedó como camposanto",
+          "al": "fin",
+          "mira": "falda.parte-alta",
+          "dist_m": 480,
+          "azimut": 0,
+          "elevacion": 22
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "la búsqueda se suspendió",
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "falda",
+          "sfx": "hojas"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "camposanto",
+      "texto": "Hoy, el mapa de amenaza del Tolimán pone a Panabaj como ejemplo de lo que puede bajar de esa ladera.",
+      "final": "La ladera sigue ahí, y Panabaj es su ejemplo.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "falda.cauce",
+          "dist_m": 2400,
+          "azimut": 0,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "lo que puede bajar de esa ladera",
+          "dur": 3.5,
+          "tipo": "resaltar",
+          "lugar": "falda.cauce"
+        }
+      ]
+    }
+  ],
+  "estilo": {
+    "id": "papel",
+    "razon": "Lo eligió el usuario: el mapa de época de una efeméride (octubre de 2005) en cartulina recortada abre el video en el mundo region, donde la línea del NHC no toca Guatemala; el segundo mejor, noche, quedó para la madrugada en la falda del volcán. Cada mundo lleva el estilo que eligió el usuario.",
+    "confianza": "alta",
+    "elegido_por_usuario": true,
+    "candidatos": [
+      "papel",
+      "noche"
+    ]
+  },
+  "idea_visual": "Una línea que no cruza la frontera y una ladera que sí baja: el centro de Stan se queda en México, su lluvia cae sobre Guatemala y, de madrugada, el lodo del Tolimán cubre un pueblo dormido a la orilla del lago.",
+  "protagonista": "lagos",
+  "mundos": {
+    "region": {
+      "escala": "pais",
+      "set": "norte",
+      "exageracion": 4.0,
+      "estilo": "papel",
+      "lugares": {
+        "yucatan": {
+          "lon": -87.55,
+          "lat": 19.65,
+          "nombre": "Península de Yucatán"
+        },
+        "oaxaca": {
+          "lon": -96.7,
+          "lat": 17.0,
+          "nombre": "Oaxaca"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "stan",
+          "tipo": "linea",
+          "puntos": [
+            [
+              -86.7,
+              19.3
+            ],
+            [
+              -87.2,
+              19.5
+            ],
+            [
+              -87.9,
+              19.8
+            ],
+            [
+              -88.8,
+              20.3
+            ],
+            [
+              -89.8,
+              20.5
+            ],
+            [
+              -91.0,
+              20.5
+            ],
+            [
+              -91.7,
+              20.3
+            ],
+            [
+              -92.2,
+              20.1
+            ],
+            [
+              -93.2,
+              19.8
+            ],
+            [
+              -94.1,
+              19.2
+            ],
+            [
+              -94.9,
+              18.6
+            ],
+            [
+              -95.6,
+              17.9
+            ],
+            [
+              -96.4,
+              17.2
+            ],
+            [
+              -97.0,
+              16.9
+            ]
+          ],
+          "color": "ruta",
+          "ancho_px": 4
+        }
+      ],
+      "protagonista": "stan",
+      "sostiene_trazo": "Best track del NHC (tormenta-h01..h04): Yucatán, golfo, Veracruz, Oaxaca; ningún punto en Guatemala (tormenta-h07).",
+      "solo_blender": "frontera, linea, trazar, resaltar, pulso y etiqueta: todo lo dibuja papel."
+    },
+    "atitlan": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos",
+          "nombres": [
+            "Lago de Atitlán"
+          ]
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "nombres": [
+            "Río Coyolate",
+            "Río Madre Vieja",
+            "Río María Linda"
+          ]
+        }
+      ],
+      "protagonista": "lagos",
+      "nota": "Sin cono del Tolimán: no hay coordenadas verificadas. La lluvia (llover) usa el contorno simplificado de la frontera del set (Natural Earth) e ilustra la zona, no mide."
+    },
+    "madrugada": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 5,
+      "tamano_m": 2800,
+      "estilo": "noche",
+      "horizonte": "llano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldacanton",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 40,
+          "lluvia": 0.7,
+          "ventanas": false,
+          "personas": 0,
+          "lago_m": 500,
+          "cayucos": 0,
+          "lodo_desde": 6.3,
+          "lodo_s": 9,
+          "alcance": 0.4,
+          "ancho_m": 100,
+          "despues": false,
+          "parcelas": 0.15,
+          "casa_m": 11,
+          "semilla": 1,
+          "lodo_tono": "oscuro"
+        }
+      ],
+      "protagonista": "falda",
+      "escena": {
+        "que_pasa": "De madrugada, con lluvia fuerte, un flujo de lodo y escombros baja de la ladera del volcán y sepulta la parte alta de un cantón a la orilla del lago.",
+        "quien": "nadie",
+        "con_que": "lodo y escombros; las casas genéricas del cantón; el lago",
+        "se_mueve": "la lluvia y el frente de lodo que baja por el cauce y cubre la parte alta del cantón",
+        "sostiene": [
+          {
+            "que": "la ladera del volcán con lluvia sobre un cantón a la orilla del lago y un flujo que baja hacia él",
+            "hecho": "visual-madrugada-h01"
+          },
+          {
+            "que": "lluvia fuerte sostenida sobre la ladera",
+            "hecho": "visual-madrugada-h04"
+          },
+          {
+            "que": "el cantón al pie del volcán y junto al lago",
+            "hecho": "visual-madrugada-h05"
+          },
+          {
+            "que": "de noche, hacia la 1 a. m., la primera torrentada",
+            "hecho": "visual-madrugada-h03"
+          },
+          {
+            "que": "un cantón dormido, sin personas a la vista",
+            "hecho": "visual-madrugada-h02"
+          },
+          {
+            "que": "un frente de lodo que cubre solo la parte alta del cantón",
+            "hecho": "visual-madrugada-h06"
+          },
+          {
+            "que": "el cauce, el ancho y el espesor del flujo",
+            "generico": true
+          },
+          {
+            "que": "la forma y el material de las casas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema de la falda de un volcán a la orilla de un lago: ni el recorrido, ni el ancho, ni el espesor del flujo son los reales; sin personas, sin ventanas encendidas, sin cayucos."
+      },
+      "aviso": "Esquema · no a escala",
+      "nota_hora": "Sin `hora`: el estilo `noche` ya es de noche. Es la hora real: la primera torrentada llegó hacia la 1 a. m. (panabaj-h27)."
+    },
+    "saldo": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5.0,
+      "estilo": "arquitecto",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        }
+      ],
+      "protagonista": "frontera",
+      "nota": "Solo anotaciones sobre lugares fijos (pulso y etiqueta en solola, san-marcos, guatemala) y resaltar: todo lo dibuja Blender. Los 15 departamentos no se pintan: no hay hecho que diga cuáles son."
+    },
+    "camposanto": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 5,
+      "tamano_m": 2800,
+      "estilo": "contorno",
+      "horizonte": "llano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "falda",
+          "tipo": "faldacanton",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "casas": 40,
+          "lluvia": 0,
+          "ventanas": false,
+          "personas": 0,
+          "lago_m": 500,
+          "cayucos": 0,
+          "lodo_s": 9,
+          "alcance": 0.4,
+          "ancho_m": 100,
+          "despues": true,
+          "parcelas": 0.15,
+          "casa_m": 11,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "falda",
+      "escena": {
+        "que_pasa": "Días después: la búsqueda se suspendió y el lodo que cubre la parte alta del cantón quedó como camposanto, al pie de la misma ladera.",
+        "quien": "nadie",
+        "con_que": "el depósito de lodo, la ladera del volcán y el lago",
+        "se_mueve": "la cámara, despacio; al final el cauce de la ladera se resalta",
+        "sostiene": [
+          {
+            "que": "la búsqueda suspendida: nadie trabajando en el sitio",
+            "hecho": "panabaj-h16"
+          },
+          {
+            "que": "el depósito de lodo oscuro con rocas y troncos sobre donde estuvo el cantón",
+            "hecho": "visual-camposanto-h01"
+          },
+          {
+            "que": "el cantón en la falda del volcán y junto al lago",
+            "hecho": "visual-camposanto-h07"
+          },
+          {
+            "que": "la zona queda como camposanto y la búsqueda termina",
+            "hecho": "panabaj-h18"
+          },
+          {
+            "que": "la ladera con el cauce resaltado como ejemplo del mapa de amenaza",
+            "hecho": "panabaj-h25"
+          },
+          {
+            "que": "la forma, el color y el alcance del depósito; las casas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La misma falda esquemática de la madrugada, ya con el depósito: no dibuja el área real (en disputa); sin cruces, tumbas, cuerpos ni máquinas."
+      },
+      "aviso": "Esquema · no a escala"
+    }
+  },
+  "pie": "Relieve: Mapzen Terrain Tiles · Lugares: © OpenStreetMap · Frontera: Natural Earth · Trayectoria: NHC",
+  "gancho": {
+    "id": "g2",
+    "familia": "caida",
+    "elegido_por": "usuario"
+  },
+  "narracion": "La lluvia de Stan cayó sobre Guatemala sin que el huracán entrara. Cayó sobre el lago de Atitlán, en Sololá, donde el lodo de un volcán sepultó dos cantones de Santiago Atitlán: Panabaj y Tzanchaj. El centro de Stan había tocado tierra en Yucatán como tormenta tropical. El 4 de octubre entró de nuevo a México, ya como huracán, cerca de Veracruz. Se deshizo sobre las montañas de Oaxaca. Pero iba metido en una circulación mucho más grande, y esa circulación dejó la lluvia sobre Guatemala. Desde el 2 de octubre, la CONRED estaba en alerta roja. En Panabaj caía una lluvia muy fuerte. Hacia la {1:f} de la mañana del miércoles 5 de octubre llegó la primera torrentada. De madrugada, un flujo de lodo y escombros bajó de la ladera del volcán Tolimán y los sepultó. Ese mismo día, el presidente Óscar Berger declaró el estado de calamidad. Al 15 de noviembre, la CONRED contaba 670 muertos y 844 desaparecidos en todo el país. 15 de los 22 departamentos quedaron afectados. Sololá y San Marcos tuvieron más muertos que ningún otro. Los daños y las pérdidas sumaron Q7473 millones. En Panabaj, la búsqueda se suspendió ese fin de semana, y la zona quedó como camposanto. Hoy, el mapa de amenaza del Tolimán pone a Panabaj como ejemplo de lo que puede bajar de esa ladera.",
+  "hechos_voz": [
+    "tormenta-h02",
+    "tormenta-h03",
+    "tormenta-h04",
+    "tormenta-h05",
+    "tormenta-h07",
+    "tormenta-h10",
+    "tormenta-h13",
+    "tormenta-h16",
+    "panabaj-h09",
+    "panabaj-h16",
+    "panabaj-h18",
+    "panabaj-h22",
+    "panabaj-h25",
+    "panabaj-h27"
+  ],
+  "no_afirmar": [
+    "Que el centro de Stan entró a Guatemala o pasó sobre ella: la línea solo va por México (NHC, OPS/OMS; tormenta-h05, h07).",
+    "Cualquier hora en Panabaj distinta de «hacia la 1 a. m.» (panabaj-h27); más de una torrentada en pantalla.",
+    "El recorrido fino del flujo, su cauce real, su ancho, su espesor y su volumen; que el lodo cubrió todas las casas.",
+    "Un número de muertos o desaparecidos de Panabaj (todos en disputa, de una fuente o no confirmados).",
+    "Quién decidió el camposanto y la fecha exacta; que hubo decreto (panabaj-h17).",
+    "Los 230.7 mm de lluvia en Santiago Atitlán y Chuk Muk (no confirmados).",
+    "Material, forma o color de las casas; ventanas encendidas; cayucos; personas en el cantón.",
+    "Cruces, tumbas, cuerpos, máquinas o cómo está hoy el camposanto.",
+    "Cuáles son los 15 departamentos afectados (no se pintan).",
+    "Que la lluvia sobre Guatemala mide una cantidad: el área ilustra la zona, no mide.",
+    "El dibujo del mapa de amenaza del INSIVUMEH: el cauce resaltado es el del esquema, no el real."
+  ],
+  "palabra_clave": "huracán Stan",
+  "caption": {
+    "tiktok": "Huracán Stan y Panabaj: el centro nunca entró a Guatemala, su lluvia sí. Octubre de 2005, de madrugada en Santiago Atitlán. 670 muertos y 844 desaparecidos en el país (CONRED). #Guatemala #HuracanStan #Panabaj #Atitlan #historia",
+    "instagram": "Huracán Stan, octubre de 2005. El centro de la tormenta se quedó en México, pero su lluvia cayó sobre Guatemala. Hacia la {1:f} de la mañana del 5 de octubre llegó la primera torrentada a Panabaj, en Santiago Atitlán, Sololá: un flujo de lodo bajó del volcán Tolimán.\n\nAl 15 de noviembre, CONRED contaba 670 muertos y 844 desaparecidos en 15 de los 22 departamentos. Daños y pérdidas: Q7,473 millones (CEPAL).\n\n#Guatemala #HuracanStan #Panabaj #Atitlan #Solola #historia",
+    "facebook": "Huracán Stan: no entró a Guatemala, pero su lluvia sí.\n\nEn la madrugada del 5 de octubre de 2005, un flujo de lodo y escombros bajó de la ladera del volcán Tolimán y sepultó Panabaj y Tzanchaj, cantones de Santiago Atitlán. La búsqueda se suspendió ese fin de semana y la zona quedó como camposanto.\n\nSaldo nacional al 15 de noviembre (CONRED): 670 muertos, 844 desaparecidos, 15 de 22 departamentos afectados. Daños y pérdidas: Q7,473 millones (CEPAL).",
+    "shorts": "Huracán Stan: no entró a Guatemala, su lluvia sí | Panabaj 2005\nDe madrugada, el lodo del volcán Tolimán sepultó Panabaj y Tzanchaj, en Santiago Atitlán. 670 muertos y 844 desaparecidos en el país (CONRED).\n#Shorts #Guatemala #HuracanStan"
+  },
+  "portada_t": "evento",
+  "aviso": "Esquema · no a escala",
+  "id": "video3d-stan-panabaj",
+  "slug": "stan-panabaj",
+  "tema": "El día que: Stan y Panabaj, octubre de 2005 (un evento minuto a minuto)",
+  "fecha": "2026-11-29",
+  "paleta": "obsidiana",
+  "musica": "obsidiana-2",
+  "desde": null,
+  "modo": null,
+  "motor": "blender",
+  "duracion_s": 92.8,
+  "creditos_voz": 1533
+}

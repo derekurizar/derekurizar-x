@@ -1,0 +1,132 @@
+{
+ "tipo": "hospitalemergencia",
+ "clase": "pieza",
+ "cuando": "hospital público genérico desde su entrada de emergencia: edificio de 3 plantas, alero con rótulo vacío, rampa, ambulancia, bancas con familias; sale la camilla",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie de la rampa de emergencia, bajo el alero (un lugar del mundo, o [x, y] en metros en un esquema): huella ≈ 36 × 44 m por `tamano`, con el edificio 4–22 m detrás y la banqueta 12–14 m delante"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde mira la entrada (del edificio hacia la calle; grados, 0 = este, 90 = norte). De frente a la puerta, la rampa y la camilla: azimut ≈ rumbo + 90…105, elevación 8–15° (más alto, el alero tapa la puerta), dist_m 25–35, mira en «<id>.rampa»; el predio entero: elevación 25–40°, dist_m 50–70"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo el predio, el edificio, la ambulancia y su gente (1 = medidas reales; la gente va ×1.1 para leerse)"
+  },
+  "esperan": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas personas esperan en la espera techada (≈ 7 de cada 10 sentadas en las bancas, el resto de pie; algún niño). Ilustrativo: no cuenta a nadie ni dice cuánto esperan; 0 la deja vacía"
+  },
+  "personal": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "cuántas personas de blanco: la 1.ª empuja la camilla, la 2.ª camina a su lado y las demás esperan en el andén. El guardia de la puerta va siempre, aparte"
+  },
+  "ambulancia": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "una ambulancia genérica estacionada en su bahía, a un lado (franja del acento, barra de luces que destella de noche; sin letras ni cruz). No es el vehículo que llega: ese es un actor aparte que va a «<id>.llegada»"
+  },
+  "camilla_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "el segundo en que la puerta corrediza se abre y el personal sale con la camilla: baja la rampa en ≈ 5 s y se detiene junto a «<id>.llegada». Sin él, la camilla espera en el andén junto a la puerta"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: qué ventanas se encienden, tonos de losas y bancas, arbustos, copas, la ropa de las familias y quién se sienta dónde"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "hospital",
+  "tipo": "hospitalemergencia",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "esperan": 8,
+  "personal": 3,
+  "ambulancia": true,
+  "camilla_s": 0.4,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "edificio principal de tres plantas: losas que marcan los pisos, pilastras, ventanas con marco, parteluz y alféizar, pretil, tinacos, aparatos y cuarto de máquinas en la azotea",
+  "anexo de emergencia de una planta con ventanas de banda y puerta de vidrio corrediza que se abre",
+  "andén con gradas y rampa con estrías y barandas",
+  "alero sobre columnas redondas con fascia, focos y un rótulo vacío (sin texto, cruz ni logo)",
+  "calle interna de asfalto con raya discontinua, zona rayada frente a la rampa y bahía con una ambulancia genérica estacionada (franja, barra de luces, ventanas, espejos, llantas con rin)",
+  "espera techada con lámina sobre postes, tres filas de bancas de tablas, bote de basura y dispensador de agua; familias sentadas y de pie",
+  "camilla con colchón, almohada, sábana, patas en X, ruedas y barandas; personal de blanco y un guardia en la puerta",
+  "arriate con arbustos, banqueta con bordillo, tres árboles (fuera del eje de la puerta) y cuatro postes de luz"
+ ],
+ "animado": "con camilla_s la puerta corrediza se abre, el personal sale empujando la camilla, baja la rampa y se detiene junto a la llegada (quien acompaña gesticula hacia el vehículo); en la espera hablan y miran; gente pasa por la banqueta; las copas se mecen; de noche ventanas, vestíbulo, focos del alero, rótulo, postes y faros encendidos y la barra de la ambulancia destella",
+ "gente": true,
+ "distancia_m": [
+  15,
+  70
+ ],
+ "caja_m": [
+  36.5,
+  44,
+  15
+ ],
+ "poses": [
+  "sentado",
+  "de_pie",
+  "hablar",
+  "gesticular",
+  "caminar",
+  "empujar"
+ ]
+}

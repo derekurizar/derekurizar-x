@@ -1,0 +1,144 @@
+{
+ "tipo": "limite1859",
+ "clase": "pieza",
+ "cuando": "la línea Guatemala–Belice de 1859 del contorno del set: tres tramos (Sarstún, recta, norte) que se trazan en orden y luego pasan a rayas",
+ "parametros": {
+  "tramos": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [
+    "sarstun",
+    "recta",
+    "norte"
+   ],
+   "min": 1,
+   "descripcion": "qué tramos se dibujan (sarstun: de la boca río arriba hasta Gracias a Dios; recta: hasta Garbutt's Falls; norte: hasta México); siempre en ese orden"
+  },
+  "color": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "acento",
+   "valores": [
+    "acento",
+    "frontera",
+    "ruta",
+    "secundario",
+    "linea"
+   ],
+   "descripcion": "su color, del estilo: acento por defecto (es la protagonista de su historia); otro si la línea acompaña"
+  },
+  "ancho_px": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    12
+   ],
+   "defecto": 2.6,
+   "descripcion": "medio ancho de la línea en píxeles"
+  },
+  "traza_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que empieza a trazarse (sin él ni t_<tramo>, la línea ya está dibujada)"
+  },
+  "traza_hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que termina el último tramo (por defecto, 4.5 s después)"
+  },
+  "t_sarstun": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que empieza el tramo del Sarstún (para atarlo a la voz)"
+  },
+  "t_recta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que empieza la recta a Garbutt's Falls"
+  },
+  "t_norte": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que empieza el tramo al norte, hasta México"
+  },
+  "rayada_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo desde el que la línea pasa a rayas (segundo estado: la línea cuestionada); sin él, continua todo el video"
+  },
+  "raya_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    2,
+    60
+   ],
+   "defecto": 14,
+   "descripcion": "periodo de las rayas en km"
+  },
+  "brillo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un halo alrededor de la línea (de noche suma luz)"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "capa": "frontera",
+ "ejemplo": {
+  "id": "limite",
+  "tipo": "limite1859",
+  "traza_desde": 0.3,
+  "traza_hasta": 3.3,
+  "rayada_desde": 4.2
+ },
+ "nivel": "fondo",
+ "contiene": [
+  "línea del límite en tres tramos",
+  "punta que avanza al trazar",
+  "discos en los cuatro vértices",
+  "halo",
+  "borde oscuro"
+ ],
+ "animado": "los tramos se trazan con su punta clara, los vértices nacen y laten, la línea pasa a rayas",
+ "gente": false,
+ "distancia_m": [
+  120000,
+  700000
+ ],
+ "caja_m": [
+  70000,
+  220000,
+  0
+ ]
+}

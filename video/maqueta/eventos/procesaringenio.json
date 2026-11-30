@@ -1,0 +1,88 @@
+{
+ "tipo": "procesaringenio",
+ "clase": "evento",
+ "cuando": "el ingenio de azúcar por etapas sobre una ingeniocorte, cuando la voz nombra cada una; lo que corre va de la caña verde al cristal blanco",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "ingeniocorte"
+   ],
+   "requerido": true,
+   "descripcion": "la ingeniocorte cuyas estaciones (sus lugares publicados) se animan. Cámara: mira «<pieza>.<estación>» (molinos, calderas, turbina, clarificador, evaporadores, tachos, centrifugas, secadora, ensacado), azimut = rumbo + 90 ± 30, elevación 18–30°, dist_m 35–60 para una estación; mira «<pieza>.clarificador», dist_m 110–150 y elevación 30–40° para `todo`"
+  },
+  "tramo": {
+   "tipo": "texto",
+   "valores": [
+    "abrir",
+    "cerrar",
+    "descarga",
+    "picado",
+    "molinos",
+    "bagazo",
+    "vapor",
+    "clarificar",
+    "evaporar",
+    "tachos",
+    "centrifugar",
+    "secar",
+    "ensacar",
+    "todo"
+   ],
+   "requerido": true,
+   "descripcion": "la etapa que la voz nombra: abrir/cerrar (la carcasa a `a`, por la fase «abrir» de la pieza); descarga (la caña cae del volteo al conductor); picado (cuchillas que giran y la fibra que sale); molinos (masas que giran, jugo turbio que cae, agua sobre los molinos que siguen al primero, sin numerar); bagazo (a las calderas: el fuego se aviva, chispas y humo de la chimenea); vapor (a la turbina y de vuelta; la turbina gira y se encienden las lámparas); clarificar (entra la cal, el lodo baja, sale jugo claro); evaporar (el vapor pasa de un cuerpo al siguiente, sale miel ámbar); tachos (aparecen los cristales); centrifugar (canastas que giran, la miel sale por los lados); secar (tambor que gira, aire caliente a contracorriente); ensacar (el saco se llena y va a la estiba); todo (la línea entera a la vez)"
+  },
+  "a": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "solo con abrir/cerrar: hasta dónde queda la carcasa (0 cerrada, 1 abierta). Por defecto 1 al abrir y 0 al cerrar; parte de donde la dejó el abrir/cerrar anterior (o del `abierto` de la pieza)"
+  },
+  "previas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "lo que ya se activó sigue en marcha suave (menos partículas, mismo ritmo) cuando el evento termina; false: se detiene y lo que iba en los tubos termina su recorrido"
+  },
+  "resalta": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "un anillo en el acento en el suelo de la estación mientras dura el evento (no con `todo` ni abrir/cerrar)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "ingeniocorte"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "partículas que avanzan entre estaciones con el color del hilo (caña verde → fibra → jugo turbio → claro → miel ámbar → masa con puntos claros → cristal blanco; bagazo pajizo a las calderas; vapor blanco a la turbina y de vuelta) y el gesto de cada estación encima de lo que la pieza ya mueve: caña que cae, fibra que sale, jugo bajo los molinos y agua sobre los que siguen al primero, fuego que titila con chispas y humo que sube de la chimenea, lámparas que se encienden en el orden de la línea, cal que cae y lodo que baja, vapor que salta de cuerpo en cuerpo, cristales que titilan en el tacho, miel que botan las canastas, cristal que da vueltas en la secadora con aire caliente a contracorriente, cristal que cae al saco; un anillo de acento en la estación activa; la carcasa abre y cierra por la fase «abrir» de la pieza. Todo función de t (cada partícula es la m-ésima de su emisor); esquema: no mide nada",
+ "contiene": [
+  "lo que corre entre estaciones, en partículas con el color de cada etapa",
+  "caña que cae en la descarga y fibra que sale del picado",
+  "jugo turbio bajo los molinos y agua sobre los molinos que siguen al primero",
+  "fuego de las calderas, chispas y humo de la chimenea",
+  "lámparas que se encienden estación por estación",
+  "cal y lodo del clarificador, vapor de los evaporadores, cristales del tacho",
+  "miel que botan las centrífugas, cristal en la secadora y en el saco",
+  "anillo de acento en la estación activa",
+  "fases para la pieza: abrir (la carcasa), lamparas y una por tramo"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 6.0,
+  "tipo": "procesaringenio",
+  "pieza": "ingenio",
+  "tramo": "molinos"
+ }
+}

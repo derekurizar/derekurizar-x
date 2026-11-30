@@ -1,0 +1,3716 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "color",
+  "paleta": "cielo",
+  "fps": 30,
+  "duracion_s": 132.2,
+  "protagonista": "suchiate",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "SAN MARCOS · GUATEMALA",
+        "texto": "De aquí salió el 9.2 % de los que envían remesas",
+        "hasta": 6.0
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "9.2 %",
+        "rotulo": "de quienes envían remesas desde afuera son de San Marcos",
+        "fuente": "OIM",
+        "t": 2.1,
+        "hasta": 6.5
+      },
+      {
+        "valor": "53.8 %",
+        "rotulo": "de pobreza en San Marcos, debajo del promedio del país",
+        "fuente": "INE",
+        "t": 11.1,
+        "hasta": 16.6667
+      },
+      {
+        "valor": "85.35 %",
+        "rotulo": "se fue por trabajo o mejores ingresos",
+        "fuente": "OIM",
+        "t": 18.6667,
+        "hasta": 24.5667
+      },
+      {
+        "valor": "10 de 20",
+        "rotulo": "municipios con más deportados son de San Marcos",
+        "fuente": "IGM · Prensa Libre",
+        "t": 26.8333,
+        "hasta": 35.1667
+      },
+      {
+        "valor": "3 mil km",
+        "rotulo": "por México, de frontera a frontera",
+        "fuente": "MSF",
+        "t": 55.3333,
+        "hasta": 60.1
+      },
+      {
+        "valor": "300 mil",
+        "rotulo": "se van de forma irregular cada año",
+        "fuente": "Cálculo oficial · AGN",
+        "t": 60.7667,
+        "hasta": 64.3333
+      },
+      {
+        "valor": "55 %",
+        "rotulo": "pagó a un coyote · migrantes recientes de Guatemala, Honduras y El Salvador",
+        "fuente": "La Hora",
+        "t": 66.9,
+        "hasta": 74.9667
+      },
+      {
+        "valor": "US$20 mil",
+        "rotulo": "un solo caso",
+        "fuente": "La Hora",
+        "t": 75.1333,
+        "hasta": 78.5333
+      },
+      {
+        "valor": "1,233",
+        "rotulo": "migrantes muertos en las Américas en 2024",
+        "fuente": "OIM",
+        "t": 85.9,
+        "hasta": 90.1333
+      },
+      {
+        "valor": "36,113",
+        "rotulo": "encuentros con guatemaltecos, año fiscal 2025",
+        "fuente": "CBP · La Hora",
+        "t": 95.8667,
+        "hasta": 102.2333
+      },
+      {
+        "valor": "55,181",
+        "rotulo": "retornados en 2025, por aire y por tierra",
+        "fuente": "IGM",
+        "t": 106.8333,
+        "hasta": 111.4333
+      },
+      {
+        "valor": "6,043",
+        "rotulo": "retornados de San Marcos en 2025 (corte parcial)",
+        "fuente": "IGM",
+        "t": 111.8667,
+        "hasta": 115.9667
+      },
+      {
+        "valor": "73.8 %",
+        "rotulo": "de los retornados encuestados ya no quiere volver a viajar",
+        "fuente": "OIM",
+        "t": 118.9667,
+        "hasta": 123.0667
+      }
+    ],
+    "palabras": [
+      {
+        "text": "De",
+        "start": 0.0,
+        "end": 0.243
+      },
+      {
+        "text": "San",
+        "start": 0.285,
+        "end": 0.433
+      },
+      {
+        "text": "Marcos,",
+        "start": 0.496,
+        "end": 0.95
+      },
+      {
+        "text": "en",
+        "start": 0.982,
+        "end": 1.087
+      },
+      {
+        "text": "Guatemala,",
+        "start": 1.129,
+        "end": 1.646
+      },
+      {
+        "text": "salió",
+        "start": 1.678,
+        "end": 2.1
+      },
+      {
+        "text": "el",
+        "start": 2.175,
+        "end": 2.237
+      },
+      {
+        "text": "9.2 %",
+        "start": 2.343,
+        "end": 3.915
+      },
+      {
+        "text": "de",
+        "start": 4.137,
+        "end": 4.233
+      },
+      {
+        "text": "quienes",
+        "start": 4.285,
+        "end": 4.528
+      },
+      {
+        "text": "mandan",
+        "start": 4.613,
+        "end": 4.993
+      },
+      {
+        "text": "remesas.",
+        "start": 5.076,
+        "end": 5.71
+      },
+      {
+        "text": "Es",
+        "start": 6.275,
+        "end": 6.443
+      },
+      {
+        "text": "el",
+        "start": 6.496,
+        "end": 6.549
+      },
+      {
+        "text": "segundo",
+        "start": 6.602,
+        "end": 6.971
+      },
+      {
+        "text": "departamento",
+        "start": 7.013,
+        "end": 7.688
+      },
+      {
+        "text": "de",
+        "start": 7.742,
+        "end": 7.805
+      },
+      {
+        "text": "origen,",
+        "start": 7.857,
+        "end": 8.395
+      },
+      {
+        "text": "y",
+        "start": 8.501,
+        "end": 8.607
+      },
+      {
+        "text": "no",
+        "start": 8.744,
+        "end": 8.871
+      },
+      {
+        "text": "por",
+        "start": 8.934,
+        "end": 9.061
+      },
+      {
+        "text": "ser",
+        "start": 9.135,
+        "end": 9.293
+      },
+      {
+        "text": "el",
+        "start": 9.345,
+        "end": 9.398
+      },
+      {
+        "text": "más",
+        "start": 9.451,
+        "end": 9.588
+      },
+      {
+        "text": "pobre:",
+        "start": 9.652,
+        "end": 10.148
+      },
+      {
+        "text": "su",
+        "start": 10.549,
+        "end": 10.707
+      },
+      {
+        "text": "pobreza,",
+        "start": 10.76,
+        "end": 11.33
+      },
+      {
+        "text": "53.8 %,",
+        "start": 11.362,
+        "end": 13.42
+      },
+      {
+        "text": "queda",
+        "start": 13.557,
+        "end": 13.8
+      },
+      {
+        "text": "debajo",
+        "start": 13.853,
+        "end": 14.233
+      },
+      {
+        "text": "del",
+        "start": 14.275,
+        "end": 14.38
+      },
+      {
+        "text": "56 %",
+        "start": 14.412,
+        "end": 15.752
+      },
+      {
+        "text": "del",
+        "start": 15.795,
+        "end": 15.9
+      },
+      {
+        "text": "país.",
+        "start": 15.953,
+        "end": 16.459
+      },
+      {
+        "text": "Lo",
+        "start": 16.867,
+        "end": 16.983
+      },
+      {
+        "text": "que",
+        "start": 17.025,
+        "end": 17.089
+      },
+      {
+        "text": "empuja",
+        "start": 17.13,
+        "end": 17.574
+      },
+      {
+        "text": "es",
+        "start": 17.648,
+        "end": 17.722
+      },
+      {
+        "text": "el",
+        "start": 17.775,
+        "end": 17.828
+      },
+      {
+        "text": "trabajo:",
+        "start": 17.869,
+        "end": 18.482
+      },
+      {
+        "text": "el",
+        "start": 18.778,
+        "end": 18.861
+      },
+      {
+        "text": "85.35 %",
+        "start": 18.925,
+        "end": 21.226
+      },
+      {
+        "text": "de",
+        "start": 21.279,
+        "end": 21.321
+      },
+      {
+        "text": "los",
+        "start": 21.363,
+        "end": 21.459
+      },
+      {
+        "text": "que",
+        "start": 21.489,
+        "end": 21.553
+      },
+      {
+        "text": "se",
+        "start": 21.595,
+        "end": 21.669
+      },
+      {
+        "text": "fueron",
+        "start": 21.722,
+        "end": 21.997
+      },
+      {
+        "text": "buscaba",
+        "start": 22.039,
+        "end": 22.398
+      },
+      {
+        "text": "empleo",
+        "start": 22.429,
+        "end": 22.893
+      },
+      {
+        "text": "o",
+        "start": 22.968,
+        "end": 23.126
+      },
+      {
+        "text": "mejores",
+        "start": 23.231,
+        "end": 23.653
+      },
+      {
+        "text": "ingresos.",
+        "start": 23.717,
+        "end": 24.36
+      },
+      {
+        "text": "De",
+        "start": 24.768,
+        "end": 24.863
+      },
+      {
+        "text": "los",
+        "start": 24.895,
+        "end": 25.0
+      },
+      {
+        "text": "20",
+        "start": 25.042,
+        "end": 25.243
+      },
+      {
+        "text": "municipios",
+        "start": 25.285,
+        "end": 25.823
+      },
+      {
+        "text": "con",
+        "start": 25.876,
+        "end": 25.992
+      },
+      {
+        "text": "más",
+        "start": 26.045,
+        "end": 26.193
+      },
+      {
+        "text": "deportados,",
+        "start": 26.225,
+        "end": 26.921
+      },
+      {
+        "text": "10",
+        "start": 27.079,
+        "end": 27.375
+      },
+      {
+        "text": "son",
+        "start": 27.48,
+        "end": 27.692
+      },
+      {
+        "text": "de",
+        "start": 27.734,
+        "end": 27.798
+      },
+      {
+        "text": "San",
+        "start": 27.839,
+        "end": 27.977
+      },
+      {
+        "text": "Marcos.",
+        "start": 28.029,
+        "end": 28.579
+      },
+      {
+        "text": "En",
+        "start": 29.043,
+        "end": 29.149
+      },
+      {
+        "text": "Tacaná,",
+        "start": 29.201,
+        "end": 29.729
+      },
+      {
+        "text": "el",
+        "start": 29.782,
+        "end": 29.888
+      },
+      {
+        "text": "primero,",
+        "start": 29.95,
+        "end": 30.383
+      },
+      {
+        "text": "su",
+        "start": 30.415,
+        "end": 30.542
+      },
+      {
+        "text": "alcalde",
+        "start": 30.595,
+        "end": 31.028
+      },
+      {
+        "text": "lo",
+        "start": 31.069,
+        "end": 31.133
+      },
+      {
+        "text": "resume:",
+        "start": 31.196,
+        "end": 31.84
+      },
+      {
+        "text": "campesinos",
+        "start": 32.136,
+        "end": 32.737
+      },
+      {
+        "text": "sin",
+        "start": 32.769,
+        "end": 32.917
+      },
+      {
+        "text": "terreno",
+        "start": 32.969,
+        "end": 33.423
+      },
+      {
+        "text": "y",
+        "start": 33.508,
+        "end": 33.539
+      },
+      {
+        "text": "graduados",
+        "start": 33.602,
+        "end": 34.13
+      },
+      {
+        "text": "sin",
+        "start": 34.151,
+        "end": 34.289
+      },
+      {
+        "text": "trabajo.",
+        "start": 34.331,
+        "end": 34.975
+      },
+      {
+        "text": "La",
+        "start": 35.34,
+        "end": 35.435
+      },
+      {
+        "text": "salida",
+        "start": 35.478,
+        "end": 35.815
+      },
+      {
+        "text": "más",
+        "start": 35.899,
+        "end": 36.11
+      },
+      {
+        "text": "usada",
+        "start": 36.185,
+        "end": 36.618
+      },
+      {
+        "text": "hacia",
+        "start": 36.649,
+        "end": 36.86
+      },
+      {
+        "text": "México",
+        "start": 36.913,
+        "end": 37.356
+      },
+      {
+        "text": "está",
+        "start": 37.546,
+        "end": 37.82
+      },
+      {
+        "text": "en",
+        "start": 37.873,
+        "end": 37.926
+      },
+      {
+        "text": "el",
+        "start": 37.979,
+        "end": 38.031
+      },
+      {
+        "text": "mismo",
+        "start": 38.116,
+        "end": 38.39
+      },
+      {
+        "text": "departamento:",
+        "start": 38.433,
+        "end": 39.382
+      },
+      {
+        "text": "Tecún",
+        "start": 39.731,
+        "end": 40.217
+      },
+      {
+        "text": "Umán,",
+        "start": 40.248,
+        "end": 40.743
+      },
+      {
+        "text": "a",
+        "start": 40.828,
+        "end": 40.87
+      },
+      {
+        "text": "la",
+        "start": 40.933,
+        "end": 40.976
+      },
+      {
+        "text": "orilla",
+        "start": 41.008,
+        "end": 41.313
+      },
+      {
+        "text": "del",
+        "start": 41.356,
+        "end": 41.461
+      },
+      {
+        "text": "Suchiate,",
+        "start": 41.514,
+        "end": 42.242
+      },
+      {
+        "text": "la",
+        "start": 42.4,
+        "end": 42.464
+      },
+      {
+        "text": "frontera",
+        "start": 42.506,
+        "end": 42.897
+      },
+      {
+        "text": "más",
+        "start": 43.002,
+        "end": 43.213
+      },
+      {
+        "text": "transitada",
+        "start": 43.245,
+        "end": 43.889
+      },
+      {
+        "text": "con",
+        "start": 43.941,
+        "end": 44.069
+      },
+      {
+        "text": "México.",
+        "start": 44.121,
+        "end": 44.712
+      },
+      {
+        "text": "Esa",
+        "start": 45.26,
+        "end": 45.546
+      },
+      {
+        "text": "orilla",
+        "start": 45.588,
+        "end": 45.926
+      },
+      {
+        "text": "no",
+        "start": 46.084,
+        "end": 46.242
+      },
+      {
+        "text": "solo",
+        "start": 46.295,
+        "end": 46.506
+      },
+      {
+        "text": "ve",
+        "start": 46.559,
+        "end": 46.654
+      },
+      {
+        "text": "salir",
+        "start": 46.707,
+        "end": 47.013
+      },
+      {
+        "text": "gente.",
+        "start": 47.066,
+        "end": 47.804
+      },
+      {
+        "text": "Hay",
+        "start": 48.233,
+        "end": 48.402
+      },
+      {
+        "text": "un",
+        "start": 48.455,
+        "end": 48.508
+      },
+      {
+        "text": "paso",
+        "start": 48.561,
+        "end": 48.867
+      },
+      {
+        "text": "oficial,",
+        "start": 48.898,
+        "end": 49.479
+      },
+      {
+        "text": "pero",
+        "start": 49.521,
+        "end": 49.701
+      },
+      {
+        "text": "muchos",
+        "start": 49.742,
+        "end": 50.091
+      },
+      {
+        "text": "cruzan",
+        "start": 50.165,
+        "end": 50.502
+      },
+      {
+        "text": "el",
+        "start": 50.566,
+        "end": 50.619
+      },
+      {
+        "text": "río",
+        "start": 50.692,
+        "end": 50.935
+      },
+      {
+        "text": "en",
+        "start": 50.967,
+        "end": 51.02
+      },
+      {
+        "text": "balsas",
+        "start": 51.072,
+        "end": 51.4
+      },
+      {
+        "text": "de",
+        "start": 51.441,
+        "end": 51.494
+      },
+      {
+        "text": "llanta,",
+        "start": 51.516,
+        "end": 52.064
+      },
+      {
+        "text": "sin",
+        "start": 52.149,
+        "end": 52.318
+      },
+      {
+        "text": "control",
+        "start": 52.361,
+        "end": 52.698
+      },
+      {
+        "text": "migratorio.",
+        "start": 52.74,
+        "end": 53.521
+      },
+      {
+        "text": "Del",
+        "start": 53.875,
+        "end": 54.022
+      },
+      {
+        "text": "otro",
+        "start": 54.065,
+        "end": 54.223
+      },
+      {
+        "text": "lado",
+        "start": 54.265,
+        "end": 54.55
+      },
+      {
+        "text": "empiezan",
+        "start": 54.708,
+        "end": 55.194
+      },
+      {
+        "text": "unos",
+        "start": 55.299,
+        "end": 55.531
+      },
+      {
+        "text": "3",
+        "start": 55.574,
+        "end": 55.764
+      },
+      {
+        "text": "mil",
+        "start": 55.827,
+        "end": 55.975
+      },
+      {
+        "text": "kilómetros",
+        "start": 56.038,
+        "end": 56.586
+      },
+      {
+        "text": "hasta",
+        "start": 56.64,
+        "end": 56.819
+      },
+      {
+        "text": "la",
+        "start": 56.872,
+        "end": 56.935
+      },
+      {
+        "text": "otra",
+        "start": 57.019,
+        "end": 57.263
+      },
+      {
+        "text": "frontera",
+        "start": 57.305,
+        "end": 57.748
+      },
+      {
+        "text": "de",
+        "start": 57.801,
+        "end": 57.864
+      },
+      {
+        "text": "México.",
+        "start": 57.927,
+        "end": 58.55
+      },
+      {
+        "text": "Cada",
+        "start": 59.015,
+        "end": 59.289
+      },
+      {
+        "text": "año,",
+        "start": 59.331,
+        "end": 59.7
+      },
+      {
+        "text": "unos",
+        "start": 59.775,
+        "end": 59.996
+      },
+      {
+        "text": "300",
+        "start": 60.038,
+        "end": 60.661
+      },
+      {
+        "text": "mil",
+        "start": 60.766,
+        "end": 60.956
+      },
+      {
+        "text": "guatemaltecos",
+        "start": 61.009,
+        "end": 61.811
+      },
+      {
+        "text": "se",
+        "start": 61.843,
+        "end": 61.927
+      },
+      {
+        "text": "van",
+        "start": 61.98,
+        "end": 62.117
+      },
+      {
+        "text": "de",
+        "start": 62.16,
+        "end": 62.223
+      },
+      {
+        "text": "forma",
+        "start": 62.275,
+        "end": 62.539
+      },
+      {
+        "text": "irregular",
+        "start": 62.56,
+        "end": 63.067
+      },
+      {
+        "text": "a",
+        "start": 63.109,
+        "end": 63.13
+      },
+      {
+        "text": "Estados",
+        "start": 63.173,
+        "end": 63.574
+      },
+      {
+        "text": "Unidos.",
+        "start": 63.647,
+        "end": 64.175
+      },
+      {
+        "text": "Llegar",
+        "start": 64.46,
+        "end": 64.851
+      },
+      {
+        "text": "toma",
+        "start": 64.924,
+        "end": 65.093
+      },
+      {
+        "text": "de",
+        "start": 65.135,
+        "end": 65.199
+      },
+      {
+        "text": "15",
+        "start": 65.262,
+        "end": 65.59
+      },
+      {
+        "text": "días",
+        "start": 65.652,
+        "end": 65.991
+      },
+      {
+        "text": "a",
+        "start": 66.064,
+        "end": 66.085
+      },
+      {
+        "text": "un",
+        "start": 66.16,
+        "end": 66.254
+      },
+      {
+        "text": "mes,",
+        "start": 66.307,
+        "end": 66.687
+      },
+      {
+        "text": "y",
+        "start": 66.803,
+        "end": 66.866
+      },
+      {
+        "text": "de",
+        "start": 66.941,
+        "end": 66.982
+      },
+      {
+        "text": "los",
+        "start": 67.014,
+        "end": 67.109
+      },
+      {
+        "text": "migrantes",
+        "start": 67.151,
+        "end": 67.552
+      },
+      {
+        "text": "recientes",
+        "start": 67.658,
+        "end": 68.111
+      },
+      {
+        "text": "de",
+        "start": 68.133,
+        "end": 68.186
+      },
+      {
+        "text": "Guatemala,",
+        "start": 68.217,
+        "end": 68.851
+      },
+      {
+        "text": "Honduras",
+        "start": 68.882,
+        "end": 69.389
+      },
+      {
+        "text": "y",
+        "start": 69.494,
+        "end": 69.515
+      },
+      {
+        "text": "El",
+        "start": 69.558,
+        "end": 69.611
+      },
+      {
+        "text": "Salvador,",
+        "start": 69.663,
+        "end": 70.307
+      },
+      {
+        "text": "el",
+        "start": 70.465,
+        "end": 70.571
+      },
+      {
+        "text": "55 %",
+        "start": 70.613,
+        "end": 71.911
+      },
+      {
+        "text": "pagó",
+        "start": 71.985,
+        "end": 72.291
+      },
+      {
+        "text": "a",
+        "start": 72.333,
+        "end": 72.355
+      },
+      {
+        "text": "un",
+        "start": 72.418,
+        "end": 72.492
+      },
+      {
+        "text": "coyote;",
+        "start": 72.555,
+        "end": 73.21
+      },
+      {
+        "text": "un",
+        "start": 73.759,
+        "end": 73.906
+      },
+      {
+        "text": "solo",
+        "start": 73.981,
+        "end": 74.244
+      },
+      {
+        "text": "caso",
+        "start": 74.297,
+        "end": 74.581
+      },
+      {
+        "text": "contó",
+        "start": 74.624,
+        "end": 74.92
+      },
+      {
+        "text": "más",
+        "start": 75.004,
+        "end": 75.215
+      },
+      {
+        "text": "de",
+        "start": 75.257,
+        "end": 75.321
+      },
+      {
+        "text": "20",
+        "start": 75.394,
+        "end": 75.753
+      },
+      {
+        "text": "mil",
+        "start": 75.827,
+        "end": 76.017
+      },
+      {
+        "text": "dólares.",
+        "start": 76.08,
+        "end": 76.745
+      },
+      {
+        "text": "Caminan",
+        "start": 77.108,
+        "end": 77.488
+      },
+      {
+        "text": "juntos",
+        "start": 77.541,
+        "end": 77.931
+      },
+      {
+        "text": "para",
+        "start": 77.973,
+        "end": 78.111
+      },
+      {
+        "text": "protegerse:",
+        "start": 78.152,
+        "end": 78.997
+      },
+      {
+        "text": "en",
+        "start": 79.345,
+        "end": 79.441
+      },
+      {
+        "text": "la",
+        "start": 79.482,
+        "end": 79.535
+      },
+      {
+        "text": "ruta",
+        "start": 79.588,
+        "end": 79.915
+      },
+      {
+        "text": "hay",
+        "start": 79.979,
+        "end": 80.095
+      },
+      {
+        "text": "robos,",
+        "start": 80.201,
+        "end": 80.728
+      },
+      {
+        "text": "secuestros,",
+        "start": 80.833,
+        "end": 81.657
+      },
+      {
+        "text": "extorsiones",
+        "start": 81.762,
+        "end": 82.564
+      },
+      {
+        "text": "y",
+        "start": 82.628,
+        "end": 82.649
+      },
+      {
+        "text": "torturas.",
+        "start": 82.701,
+        "end": 83.409
+      },
+      {
+        "text": "En",
+        "start": 83.975,
+        "end": 84.101
+      },
+      {
+        "text": "2024",
+        "start": 84.144,
+        "end": 85.156
+      },
+      {
+        "text": "murieron",
+        "start": 85.188,
+        "end": 85.536
+      },
+      {
+        "text": "al",
+        "start": 85.589,
+        "end": 85.653
+      },
+      {
+        "text": "menos",
+        "start": 85.716,
+        "end": 86.033
+      },
+      {
+        "text": "1,233",
+        "start": 86.149,
+        "end": 87.732
+      },
+      {
+        "text": "migrantes",
+        "start": 87.785,
+        "end": 88.26
+      },
+      {
+        "text": "en",
+        "start": 88.313,
+        "end": 88.355
+      },
+      {
+        "text": "las",
+        "start": 88.396,
+        "end": 88.503
+      },
+      {
+        "text": "Américas.",
+        "start": 88.565,
+        "end": 89.674
+      },
+      {
+        "text": "En",
+        "start": 90.133,
+        "end": 90.26
+      },
+      {
+        "text": "la",
+        "start": 90.291,
+        "end": 90.334
+      },
+      {
+        "text": "frontera",
+        "start": 90.376,
+        "end": 90.745
+      },
+      {
+        "text": "de",
+        "start": 90.798,
+        "end": 90.861
+      },
+      {
+        "text": "Estados",
+        "start": 90.904,
+        "end": 91.262
+      },
+      {
+        "text": "Unidos",
+        "start": 91.347,
+        "end": 91.695
+      },
+      {
+        "text": "los",
+        "start": 91.748,
+        "end": 91.853
+      },
+      {
+        "text": "encuentran",
+        "start": 91.906,
+        "end": 92.318
+      },
+      {
+        "text": "sus",
+        "start": 92.35,
+        "end": 92.476
+      },
+      {
+        "text": "autoridades:",
+        "start": 92.529,
+        "end": 93.321
+      },
+      {
+        "text": "en",
+        "start": 93.785,
+        "end": 93.881
+      },
+      {
+        "text": "el",
+        "start": 93.933,
+        "end": 93.986
+      },
+      {
+        "text": "año",
+        "start": 94.017,
+        "end": 94.197
+      },
+      {
+        "text": "fiscal",
+        "start": 94.239,
+        "end": 94.64
+      },
+      {
+        "text": "2025",
+        "start": 94.703,
+        "end": 95.738
+      },
+      {
+        "text": "fueron",
+        "start": 95.791,
+        "end": 96.065
+      },
+      {
+        "text": "36,113",
+        "start": 96.128,
+        "end": 97.943
+      },
+      {
+        "text": "guatemaltecos,",
+        "start": 97.975,
+        "end": 98.904
+      },
+      {
+        "text": "78 %",
+        "start": 99.126,
+        "end": 100.54
+      },
+      {
+        "text": "menos",
+        "start": 100.614,
+        "end": 100.867
+      },
+      {
+        "text": "que",
+        "start": 100.91,
+        "end": 100.983
+      },
+      {
+        "text": "un",
+        "start": 101.057,
+        "end": 101.162
+      },
+      {
+        "text": "año",
+        "start": 101.215,
+        "end": 101.405
+      },
+      {
+        "text": "antes.",
+        "start": 101.448,
+        "end": 101.965
+      },
+      {
+        "text": "Muchos",
+        "start": 102.507,
+        "end": 102.951
+      },
+      {
+        "text": "vuelven.",
+        "start": 103.024,
+        "end": 103.594
+      },
+      {
+        "text": "En",
+        "start": 104.143,
+        "end": 104.312
+      },
+      {
+        "text": "2025,",
+        "start": 104.365,
+        "end": 105.727
+      },
+      {
+        "text": "Guatemala",
+        "start": 105.864,
+        "end": 106.308
+      },
+      {
+        "text": "recibió",
+        "start": 106.371,
+        "end": 106.856
+      },
+      {
+        "text": "a",
+        "start": 106.941,
+        "end": 107.014
+      },
+      {
+        "text": "55,181",
+        "start": 107.067,
+        "end": 109.4
+      },
+      {
+        "text": "retornados.",
+        "start": 109.484,
+        "end": 110.244
+      },
+      {
+        "text": "San",
+        "start": 110.592,
+        "end": 110.793
+      },
+      {
+        "text": "Marcos,",
+        "start": 110.846,
+        "end": 111.321
+      },
+      {
+        "text": "con",
+        "start": 111.363,
+        "end": 111.511
+      },
+      {
+        "text": "al",
+        "start": 111.553,
+        "end": 111.606
+      },
+      {
+        "text": "menos",
+        "start": 111.648,
+        "end": 112.007
+      },
+      {
+        "text": "6,043,",
+        "start": 112.112,
+        "end": 113.431
+      },
+      {
+        "text": "fue",
+        "start": 113.569,
+        "end": 113.738
+      },
+      {
+        "text": "el",
+        "start": 113.791,
+        "end": 113.885
+      },
+      {
+        "text": "segundo",
+        "start": 113.97,
+        "end": 114.434
+      },
+      {
+        "text": "departamento",
+        "start": 114.487,
+        "end": 115.121
+      },
+      {
+        "text": "de",
+        "start": 115.173,
+        "end": 115.226
+      },
+      {
+        "text": "origen.",
+        "start": 115.268,
+        "end": 115.796
+      },
+      {
+        "text": "Y",
+        "start": 116.14,
+        "end": 116.204
+      },
+      {
+        "text": "de",
+        "start": 116.289,
+        "end": 116.33
+      },
+      {
+        "text": "los",
+        "start": 116.372,
+        "end": 116.479
+      },
+      {
+        "text": "retornados",
+        "start": 116.584,
+        "end": 117.164
+      },
+      {
+        "text": "que",
+        "start": 117.207,
+        "end": 117.269
+      },
+      {
+        "text": "encuestó",
+        "start": 117.322,
+        "end": 117.808
+      },
+      {
+        "text": "la",
+        "start": 117.882,
+        "end": 118.029
+      },
+      {
+        "text": "OIM,",
+        "start": 118.146,
+        "end": 118.789
+      },
+      {
+        "text": "el",
+        "start": 119.011,
+        "end": 119.138
+      },
+      {
+        "text": "73.8 %",
+        "start": 119.201,
+        "end": 121.09
+      },
+      {
+        "text": "ya",
+        "start": 121.344,
+        "end": 121.449
+      },
+      {
+        "text": "no",
+        "start": 121.491,
+        "end": 121.566
+      },
+      {
+        "text": "quiere",
+        "start": 121.629,
+        "end": 121.839
+      },
+      {
+        "text": "volver",
+        "start": 121.882,
+        "end": 122.199
+      },
+      {
+        "text": "a",
+        "start": 122.241,
+        "end": 122.262
+      },
+      {
+        "text": "viajar.",
+        "start": 122.294,
+        "end": 122.874
+      },
+      {
+        "text": "Los",
+        "start": 123.268,
+        "end": 123.416
+      },
+      {
+        "text": "que",
+        "start": 123.448,
+        "end": 123.51
+      },
+      {
+        "text": "México",
+        "start": 123.553,
+        "end": 123.88
+      },
+      {
+        "text": "devuelve",
+        "start": 123.933,
+        "end": 124.27
+      },
+      {
+        "text": "por",
+        "start": 124.323,
+        "end": 124.439
+      },
+      {
+        "text": "tierra",
+        "start": 124.513,
+        "end": 124.84
+      },
+      {
+        "text": "entran",
+        "start": 124.893,
+        "end": 125.168
+      },
+      {
+        "text": "por",
+        "start": 125.22,
+        "end": 125.369
+      },
+      {
+        "text": "Tecún",
+        "start": 125.442,
+        "end": 125.769
+      },
+      {
+        "text": "Umán:",
+        "start": 125.854,
+        "end": 126.308
+      },
+      {
+        "text": "la",
+        "start": 126.656,
+        "end": 126.74
+      },
+      {
+        "text": "misma",
+        "start": 126.793,
+        "end": 127.068
+      },
+      {
+        "text": "orilla",
+        "start": 127.109,
+        "end": 127.437
+      },
+      {
+        "text": "por",
+        "start": 127.489,
+        "end": 127.617
+      },
+      {
+        "text": "donde",
+        "start": 127.679,
+        "end": 127.933
+      },
+      {
+        "text": "más",
+        "start": 128.039,
+        "end": 128.292
+      },
+      {
+        "text": "gente",
+        "start": 128.345,
+        "end": 128.661
+      },
+      {
+        "text": "sale.",
+        "start": 128.714,
+        "end": 129.379
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        48.2333,
+        90.1333
+      ]
+    },
+    "seguir": {
+      "t": 66.1,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares, ríos y lagos: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · el tramo de México no es un lugar real",
+    "cierre": {
+      "t": 127.5,
+      "frase": "Por donde más gente sale, México devuelve a los que regresan por tierra.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "mapa": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "suchiate",
+          "tipo": "rios",
+          "nombres": [
+            "Río Suchiate"
+          ],
+          "hasta_orden": 3,
+          "grosor": 2.2
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "san-marcos",
+            "tacana",
+            "malacatan",
+            "ciudad-tecun-uman",
+            "guatemala",
+            "quetzaltenango",
+            "huehuetenango"
+          ],
+          "encendidas": false
+        }
+      ],
+      "protagonista": "suchiate"
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "semilla": 14,
+      "tamano_m": 3000,
+      "horizonte": "llano",
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {
+        "orilla": {
+          "x": -500,
+          "y": 50,
+          "nombre": "Orilla"
+        },
+        "camino": {
+          "x": -420,
+          "y": 360,
+          "nombre": "Camino"
+        },
+        "valla": {
+          "x": -420,
+          "y": 610,
+          "nombre": "Valla"
+        },
+        "regreso": {
+          "x": -560,
+          "y": 413,
+          "nombre": "Regreso"
+        },
+        "bus-inicio": {
+          "x": -300,
+          "y": 296,
+          "nombre": "Bus"
+        },
+        "inicio-1": {
+          "x": -460,
+          "y": 368.0,
+          "nombre": "Inicio"
+        },
+        "inicio-2": {
+          "x": -463,
+          "y": 369.35,
+          "nombre": "Inicio"
+        },
+        "inicio-3": {
+          "x": -466,
+          "y": 370.7,
+          "nombre": "Inicio"
+        },
+        "inicio-4": {
+          "x": -469,
+          "y": 372.05,
+          "nombre": "Inicio"
+        }
+      },
+      "piezas": [
+        {
+          "id": "cruce",
+          "tipo": "orillabalsas",
+          "lugar": [
+            -500,
+            50
+          ],
+          "rumbo": 90,
+          "tamano": 1,
+          "ancho_rio_m": 80,
+          "balsas": 5,
+          "por_balsa": 3,
+          "balseros": true,
+          "impulso": "a_pie",
+          "gente_orilla": 10,
+          "vendedores": 3,
+          "ciclo_s": 14,
+          "semilla": 1
+        },
+        {
+          "id": "frontera-norte",
+          "tipo": "vallafrontera",
+          "lugar": [
+            -420,
+            610
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "largo_m": 360,
+          "alto_m": 6,
+          "patrullas": 3,
+          "agentes": 5,
+          "grupo": 10,
+          "llegada_s": 42,
+          "suelo": "pasto",
+          "bus": false,
+          "semilla": 1
+        },
+        {
+          "id": "via",
+          "tipo": "carretera",
+          "camino": "camino",
+          "carriles": 2,
+          "bordillo": true
+        },
+        {
+          "id": "migrante-1",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-1",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "caminar",
+          "variante": 1
+        },
+        {
+          "id": "migrante-2",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-2",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "caminar",
+          "variante": 2
+        },
+        {
+          "id": "migrante-3",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-3",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "cargar",
+          "variante": 3
+        },
+        {
+          "id": "migrante-4",
+          "tipo": "actor",
+          "objeto": "migrante",
+          "camino": "via.carril-1",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "inicio-4",
+              "vel_kmh": 3.5
+            }
+          ],
+          "tamano": 1.8,
+          "pose": "caminar",
+          "variante": 4
+        },
+        {
+          "id": "bus-regreso",
+          "tipo": "actor",
+          "objeto": "buspasajeros",
+          "camino": "via.carril-2",
+          "claves": [
+            {
+              "t": 0,
+              "lugar": "bus-inicio"
+            }
+          ]
+        },
+        {
+          "id": "casa-0",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -500,
+            409.6
+          ],
+          "rumbo": 270,
+          "variante": 0
+        },
+        {
+          "id": "casa-1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -470,
+            402.1
+          ],
+          "rumbo": 270,
+          "variante": 1
+        },
+        {
+          "id": "casa-2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -445,
+            384.85
+          ],
+          "rumbo": 270,
+          "variante": 2
+        },
+        {
+          "id": "casa-3",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -410,
+            375.1
+          ],
+          "rumbo": 270,
+          "variante": 3
+        },
+        {
+          "id": "casa-4",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -385,
+            357.85
+          ],
+          "rumbo": 270,
+          "variante": 4
+        },
+        {
+          "id": "casa-5",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -355,
+            350.35
+          ],
+          "rumbo": 270,
+          "variante": 5
+        },
+        {
+          "id": "arbol-0",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -490,
+            367.1
+          ],
+          "variante": 0
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -462,
+            349.5
+          ],
+          "variante": 1
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -438,
+            333.7
+          ],
+          "variante": 2
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -420,
+            335.6
+          ],
+          "variante": 3
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -398,
+            320.7
+          ],
+          "variante": 4
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -372,
+            304.0
+          ],
+          "variante": 5
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -350,
+            304.1
+          ],
+          "variante": 6
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -330,
+            290.1
+          ],
+          "variante": 7
+        },
+        {
+          "id": "casa-b0",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -140,
+            197.6
+          ],
+          "rumbo": 90,
+          "variante": 6
+        },
+        {
+          "id": "casa-b1",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -110,
+            176.1
+          ],
+          "rumbo": 90,
+          "variante": 7
+        },
+        {
+          "id": "casa-b2",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -85,
+            172.85
+          ],
+          "rumbo": 90,
+          "variante": 8
+        },
+        {
+          "id": "casa-b3",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -40,
+            144.59999999999997
+          ],
+          "rumbo": 90,
+          "variante": 9
+        },
+        {
+          "id": "casa-b4",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -15,
+            141.34999999999997
+          ],
+          "rumbo": 90,
+          "variante": 10
+        },
+        {
+          "id": "casa-b5",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            20,
+            117.59999999999997
+          ],
+          "rumbo": 90,
+          "variante": 11
+        },
+        {
+          "id": "arbol-b0",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -160,
+            250.6
+          ],
+          "variante": 8
+        },
+        {
+          "id": "arbol-b1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -125,
+            240.85
+          ],
+          "variante": 9
+        },
+        {
+          "id": "arbol-b2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -95,
+            233.35
+          ],
+          "variante": 10
+        },
+        {
+          "id": "arbol-b3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -70,
+            210.1
+          ],
+          "variante": 11
+        },
+        {
+          "id": "arbol-b4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -30,
+            198.09999999999997
+          ],
+          "variante": 12
+        },
+        {
+          "id": "arbol-b5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            0,
+            190.59999999999997
+          ],
+          "variante": 13
+        },
+        {
+          "id": "arbol-b6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            35,
+            162.84999999999997
+          ],
+          "variante": 14
+        },
+        {
+          "id": "arbol-n0",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -520,
+            442.6
+          ],
+          "variante": 20
+        },
+        {
+          "id": "arbol-n1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -495,
+            440.35
+          ],
+          "variante": 21
+        },
+        {
+          "id": "arbol-n2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -470,
+            438.1
+          ],
+          "variante": 22
+        },
+        {
+          "id": "arbol-n3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            411.1
+          ],
+          "variante": 23
+        },
+        {
+          "id": "arbol-n4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -425,
+            408.85
+          ],
+          "variante": 24
+        },
+        {
+          "id": "arbol-n5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -400,
+            406.6
+          ],
+          "variante": 25
+        },
+        {
+          "id": "arbol-n6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -378,
+            378.7
+          ],
+          "variante": 26
+        },
+        {
+          "id": "arbol-n7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -352,
+            376.0
+          ],
+          "variante": 27
+        },
+        {
+          "id": "arbol-n8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -330,
+            375.1
+          ],
+          "variante": 28
+        },
+        {
+          "id": "arbol-n9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -305,
+            345.85
+          ],
+          "variante": 29
+        },
+        {
+          "id": "arbol-g0",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -590,
+            506.1
+          ],
+          "rumbo": 270,
+          "variante": 40
+        },
+        {
+          "id": "arbol-g1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -562,
+            499.5
+          ],
+          "rumbo": 270,
+          "variante": 41
+        },
+        {
+          "id": "arbol-g2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -534,
+            492.9
+          ],
+          "rumbo": 270,
+          "variante": 42
+        },
+        {
+          "id": "arbol-g3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -506,
+            471.3
+          ],
+          "rumbo": 270,
+          "variante": 43
+        },
+        {
+          "id": "arbol-g4",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -478,
+            464.7
+          ],
+          "rumbo": 270,
+          "variante": 44
+        },
+        {
+          "id": "arbol-g5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            443.1
+          ],
+          "rumbo": 270,
+          "variante": 45
+        },
+        {
+          "id": "arbol-g6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -422,
+            436.5
+          ],
+          "rumbo": 270,
+          "variante": 46
+        },
+        {
+          "id": "arbol-g7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -394,
+            429.9
+          ],
+          "rumbo": 270,
+          "variante": 47
+        },
+        {
+          "id": "arbol-g8",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -366,
+            408.3
+          ],
+          "rumbo": 270,
+          "variante": 48
+        },
+        {
+          "id": "arbol-g9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -338,
+            401.7
+          ],
+          "rumbo": 270,
+          "variante": 49
+        },
+        {
+          "id": "arbol-g10",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -310,
+            380.1
+          ],
+          "rumbo": 270,
+          "variante": 50
+        },
+        {
+          "id": "arbol-g11",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -282,
+            373.5
+          ],
+          "rumbo": 270,
+          "variante": 51
+        },
+        {
+          "id": "arbol-g12",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -578,
+            529.7
+          ],
+          "rumbo": 270,
+          "variante": 52
+        },
+        {
+          "id": "arbol-g13",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -550,
+            508.1
+          ],
+          "rumbo": 270,
+          "variante": 53
+        },
+        {
+          "id": "arbol-g14",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -522,
+            501.5
+          ],
+          "rumbo": 270,
+          "variante": 54
+        },
+        {
+          "id": "arbol-g15",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -494,
+            494.9
+          ],
+          "rumbo": 270,
+          "variante": 55
+        },
+        {
+          "id": "arbol-g16",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -466,
+            473.3
+          ],
+          "rumbo": 270,
+          "variante": 56
+        },
+        {
+          "id": "arbol-g17",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -438,
+            466.7
+          ],
+          "rumbo": 270,
+          "variante": 57
+        },
+        {
+          "id": "arbol-g18",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -410,
+            445.1
+          ],
+          "rumbo": 270,
+          "variante": 58
+        },
+        {
+          "id": "arbol-g19",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -382,
+            438.5
+          ],
+          "rumbo": 270,
+          "variante": 59
+        },
+        {
+          "id": "arbol-g20",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -354,
+            431.9
+          ],
+          "rumbo": 270,
+          "variante": 60
+        },
+        {
+          "id": "arbol-g21",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -326,
+            410.29999999999995
+          ],
+          "rumbo": 270,
+          "variante": 61
+        },
+        {
+          "id": "arbol-g22",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -298,
+            403.7
+          ],
+          "rumbo": 270,
+          "variante": 62
+        },
+        {
+          "id": "arbol-g23",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -270,
+            382.1
+          ],
+          "rumbo": 270,
+          "variante": 63
+        },
+        {
+          "id": "arbol-g24",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -590,
+            549.1
+          ],
+          "rumbo": 270,
+          "variante": 64
+        },
+        {
+          "id": "arbol-g25",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -562,
+            542.5
+          ],
+          "rumbo": 270,
+          "variante": 65
+        },
+        {
+          "id": "arbol-g26",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -534,
+            520.9
+          ],
+          "rumbo": 270,
+          "variante": 66
+        },
+        {
+          "id": "arbol-g27",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -506,
+            514.3
+          ],
+          "rumbo": 270,
+          "variante": 67
+        },
+        {
+          "id": "arbol-g28",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -478,
+            507.7
+          ],
+          "rumbo": 270,
+          "variante": 68
+        },
+        {
+          "id": "arbol-g29",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            486.1
+          ],
+          "rumbo": 270,
+          "variante": 69
+        },
+        {
+          "id": "arbol-g30",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -422,
+            479.5
+          ],
+          "rumbo": 270,
+          "variante": 70
+        },
+        {
+          "id": "arbol-g31",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -394,
+            457.9
+          ],
+          "rumbo": 270,
+          "variante": 71
+        },
+        {
+          "id": "arbol-g32",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -366,
+            451.3
+          ],
+          "rumbo": 270,
+          "variante": 72
+        },
+        {
+          "id": "arbol-g33",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -338,
+            444.7
+          ],
+          "rumbo": 270,
+          "variante": 73
+        },
+        {
+          "id": "arbol-g34",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -310,
+            423.1
+          ],
+          "rumbo": 270,
+          "variante": 74
+        },
+        {
+          "id": "arbol-g35",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -282,
+            416.5
+          ],
+          "rumbo": 270,
+          "variante": 75
+        },
+        {
+          "id": "arbol-g36",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -578,
+            572.7
+          ],
+          "rumbo": 270,
+          "variante": 76
+        },
+        {
+          "id": "arbol-g37",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -550,
+            551.1
+          ],
+          "rumbo": 270,
+          "variante": 77
+        },
+        {
+          "id": "arbol-g38",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -522,
+            544.5
+          ],
+          "rumbo": 270,
+          "variante": 78
+        },
+        {
+          "id": "arbol-g39",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -494,
+            522.9
+          ],
+          "rumbo": 270,
+          "variante": 79
+        },
+        {
+          "id": "arbol-g40",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -466,
+            516.3
+          ],
+          "rumbo": 270,
+          "variante": 80
+        },
+        {
+          "id": "arbol-g41",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -438,
+            509.7
+          ],
+          "rumbo": 270,
+          "variante": 81
+        },
+        {
+          "id": "arbol-g42",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -410,
+            488.1
+          ],
+          "rumbo": 270,
+          "variante": 82
+        },
+        {
+          "id": "arbol-g43",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -382,
+            481.5
+          ],
+          "rumbo": 270,
+          "variante": 83
+        },
+        {
+          "id": "arbol-g44",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -354,
+            459.9
+          ],
+          "rumbo": 270,
+          "variante": 84
+        },
+        {
+          "id": "arbol-g45",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -326,
+            453.29999999999995
+          ],
+          "rumbo": 270,
+          "variante": 85
+        },
+        {
+          "id": "arbol-g46",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -298,
+            446.7
+          ],
+          "rumbo": 270,
+          "variante": 86
+        },
+        {
+          "id": "arbol-g47",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -270,
+            425.1
+          ],
+          "rumbo": 270,
+          "variante": 87
+        },
+        {
+          "id": "arbol-g48",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -590,
+            592.1
+          ],
+          "rumbo": 270,
+          "variante": 88
+        },
+        {
+          "id": "arbol-g49",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -562,
+            585.5
+          ],
+          "rumbo": 270,
+          "variante": 89
+        },
+        {
+          "id": "arbol-g50",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -534,
+            563.9
+          ],
+          "rumbo": 270,
+          "variante": 90
+        },
+        {
+          "id": "arbol-g51",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -506,
+            557.3
+          ],
+          "rumbo": 270,
+          "variante": 91
+        },
+        {
+          "id": "arbol-g52",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -478,
+            535.7
+          ],
+          "rumbo": 270,
+          "variante": 92
+        },
+        {
+          "id": "arbol-g53",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -450,
+            529.1
+          ],
+          "rumbo": 270,
+          "variante": 93
+        },
+        {
+          "id": "arbol-g54",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -422,
+            522.5
+          ],
+          "rumbo": 270,
+          "variante": 94
+        },
+        {
+          "id": "arbol-g55",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -394,
+            500.9
+          ],
+          "rumbo": 270,
+          "variante": 95
+        },
+        {
+          "id": "arbol-g56",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -366,
+            494.3
+          ],
+          "rumbo": 270,
+          "variante": 96
+        },
+        {
+          "id": "arbol-g57",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -338,
+            472.7
+          ],
+          "rumbo": 270,
+          "variante": 97
+        },
+        {
+          "id": "arbol-g58",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -310,
+            466.1
+          ],
+          "rumbo": 270,
+          "variante": 98
+        },
+        {
+          "id": "arbol-g59",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -282,
+            459.5
+          ],
+          "rumbo": 270,
+          "variante": 99
+        },
+        {
+          "id": "arbol-g60",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -578,
+            600.7
+          ],
+          "rumbo": 270,
+          "variante": 0
+        },
+        {
+          "id": "arbol-g61",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -550,
+            594.1
+          ],
+          "rumbo": 270,
+          "variante": 1
+        },
+        {
+          "id": "arbol-g62",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -522,
+            587.5
+          ],
+          "rumbo": 270,
+          "variante": 2
+        },
+        {
+          "id": "arbol-g63",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -494,
+            565.9
+          ],
+          "rumbo": 270,
+          "variante": 3
+        },
+        {
+          "id": "arbol-g64",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -466,
+            559.3
+          ],
+          "rumbo": 270,
+          "variante": 4
+        },
+        {
+          "id": "arbol-g65",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -438,
+            537.7
+          ],
+          "rumbo": 270,
+          "variante": 5
+        },
+        {
+          "id": "arbol-g66",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -410,
+            531.1
+          ],
+          "rumbo": 270,
+          "variante": 6
+        },
+        {
+          "id": "arbol-g67",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -382,
+            524.5
+          ],
+          "rumbo": 270,
+          "variante": 7
+        },
+        {
+          "id": "arbol-g68",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -354,
+            502.9
+          ],
+          "rumbo": 270,
+          "variante": 8
+        },
+        {
+          "id": "arbol-g69",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -326,
+            496.29999999999995
+          ],
+          "rumbo": 270,
+          "variante": 9
+        },
+        {
+          "id": "arbol-g70",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -298,
+            474.7
+          ],
+          "rumbo": 270,
+          "variante": 10
+        },
+        {
+          "id": "arbol-g71",
+          "tipo": "actor",
+          "objeto": "casa",
+          "lugar": [
+            -270,
+            468.1
+          ],
+          "rumbo": 270,
+          "variante": 11
+        },
+        {
+          "id": "camion-parado",
+          "tipo": "actor",
+          "objeto": "camionsacos",
+          "lugar": [
+            -395,
+            349.35
+          ],
+          "rumbo": 336
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1.0,
+          "radio_m": 1400,
+          "semilla": 14
+        }
+      ],
+      "protagonista": "migrante-1",
+      "escena": {
+        "que_pasa": "Del otro lado del río la gente cruza en balsas de llanta y sigue a pie, en grupo, por una carretera; en la frontera de Estados Unidos hay una valla con patrullas, y un bus vuelve en sentido contrario con retornados (solo ilustra a los que México devuelve por tierra).",
+        "quien": "personas migrantes que caminan juntas, balseros y gente en la orilla, agentes genéricos junto a la valla (muñecos sin rostro ni insignia)",
+        "con_que": "balsas de tablas sobre cámaras de llanta, mochilas, la carretera, la valla de barrotes con su camino de patrulla, camionetas genéricas, un bus",
+        "se_mueve": "las balsas que cruzan y descargan gente; el grupo de cuatro que camina por la vía; las camionetas que llegan a la valla y el grupo que espera; el bus que avanza hacia el cruce",
+        "sostiene": [
+          {
+            "que": "balsas de dos cámaras de llanta con tablas encima",
+            "hecho": "visual-camino-h01"
+          },
+          {
+            "que": "balsas que llevan personas y bultos, varios viajes",
+            "hecho": "visual-camino-h02"
+          },
+          {
+            "que": "el cruce sin control migratorio",
+            "hecho": "ruta-h03"
+          },
+          {
+            "que": "el grupo que camina junto por México",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "personas a pie por una carretera",
+            "hecho": "visual-camino-h05"
+          },
+          {
+            "que": "valla de barrotes verticales con camino, luces y cámaras",
+            "hecho": "visual-camino-h06"
+          },
+          {
+            "que": "el bus de retornados por tierra",
+            "hecho": "visual-camino-h07"
+          },
+          {
+            "que": "el orden balsa, camino a pie, valla y bus de regreso",
+            "hecho": "visual-camino-h08"
+          },
+          {
+            "que": "agentes, camionetas y lo que pasa en el encuentro con la patrulla",
+            "generico": true
+          },
+          {
+            "que": "la luz de día (ninguna fuente dice la hora)",
+            "generico": true
+          },
+          {
+            "que": "mochilas, ropa y cuántas personas caminan o cruzan",
+            "generico": true
+          },
+          {
+            "que": "el campo con pasto, árboles, casas y el camión parado junto a la vía",
+            "generico": true
+          },
+          {
+            "que": "el balsero que empuja desde el agua (la vara no está confirmada)",
+            "generico": true
+          }
+        ]
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "mapa-1",
+      "mundo": "mapa",
+      "desde": 0.0,
+      "hasta": 49.5333,
+      "camara": [
+        {
+          "mira": [
+            -91.0,
+            15.2
+          ],
+          "dist_km": 650,
+          "azimut": 0,
+          "elevacion": 62,
+          "t": 0.0
+        },
+        {
+          "mira": "san-marcos",
+          "dist_km": 90,
+          "azimut": -10,
+          "elevacion": 40,
+          "t": 5.7
+        },
+        {
+          "mira": "san-marcos",
+          "dist_km": 110,
+          "azimut": 15,
+          "elevacion": 50,
+          "t": 16.4667
+        },
+        {
+          "mira": "san-marcos",
+          "dist_km": 80,
+          "azimut": 0,
+          "elevacion": 44,
+          "t": 17.7667
+        },
+        {
+          "mira": "san-marcos",
+          "dist_km": 60,
+          "azimut": -20,
+          "elevacion": 40,
+          "t": 24.3667
+        },
+        {
+          "mira": "san-marcos",
+          "dist_km": 70,
+          "azimut": -25,
+          "elevacion": 44,
+          "t": 26.0333
+        },
+        {
+          "mira": "tacana",
+          "dist_km": 35,
+          "azimut": -20,
+          "elevacion": 40,
+          "t": 29.0333
+        },
+        {
+          "mira": "tacana",
+          "dist_km": 40,
+          "azimut": -10,
+          "elevacion": 38,
+          "t": 34.9667
+        },
+        {
+          "mira": [
+            -91.97,
+            14.82
+          ],
+          "dist_km": 100,
+          "azimut": -10,
+          "elevacion": 46,
+          "t": 37.8667
+        },
+        {
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 80,
+          "azimut": -15,
+          "elevacion": 48,
+          "t": 41.5
+        },
+        {
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 40,
+          "azimut": -25,
+          "elevacion": 40,
+          "t": 47.8
+        },
+        {
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 28,
+          "azimut": -30,
+          "elevacion": 34,
+          "t": 48.4667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "encender",
+          "lugares": [
+            "san-marcos"
+          ],
+          "dur": 2.0,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.6,
+          "t": 0.0
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.0,
+          "t": 10.5333
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 2.0,
+          "t": 17.7667
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "san-marcos",
+          "dur": 1.2,
+          "t": 26.0333
+        },
+        {
+          "tipo": "encender",
+          "lugares": [
+            "tacana"
+          ],
+          "dur": 1.5,
+          "t": 29.0333
+        },
+        {
+          "tipo": "mudar",
+          "desde": "san-marcos",
+          "hacia": "ciudad-tecun-uman",
+          "pieza": "pueblos",
+          "altura_km": 10,
+          "dur": 2.6,
+          "t": 37.8667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "suchiate",
+          "lugar": "ciudad-tecun-uman",
+          "dur": 2.4,
+          "t": 41.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "san-marcos",
+          "texto": "San Marcos",
+          "sub": "Departamento",
+          "t": 0.0333,
+          "hasta": 6.0
+        },
+        {
+          "lugar": "san-marcos",
+          "texto": "San Marcos",
+          "sub": "Departamento",
+          "t": 17.5333,
+          "hasta": 24.5667
+        },
+        {
+          "lugar": "tacana",
+          "texto": "Tacaná",
+          "sub": "Primero en tasa de deportados",
+          "t": 28.8,
+          "hasta": 35.1667
+        },
+        {
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Tecún Umán",
+          "sub": "Ayutla, San Marcos",
+          "t": 39.4667,
+          "hasta": 48.2333
+        }
+      ]
+    },
+    {
+      "id": "camino-2",
+      "mundo": "camino",
+      "desde": 49.5333,
+      "hasta": 123.0667,
+      "camara": [
+        {
+          "mira": "cruce.rio",
+          "dist_m": 70,
+          "azimut": -60,
+          "elevacion": 16,
+          "t": 49.5333
+        },
+        {
+          "mira": "cruce.llegada",
+          "dist_m": 90,
+          "azimut": -45,
+          "elevacion": 20,
+          "t": 53.5333
+        },
+        {
+          "mira": "cruce.monte",
+          "dist_m": 90,
+          "azimut": -10,
+          "elevacion": 20,
+          "t": 56.6333
+        },
+        {
+          "mira": {
+            "actor": "migrante-1"
+          },
+          "dist_m": 26,
+          "azimut": 0,
+          "elevacion": 11,
+          "mira_lev_m": 1.4,
+          "t": 64.1667
+        },
+        {
+          "mira": {
+            "actor": "migrante-1"
+          },
+          "dist_m": 15,
+          "azimut": -15,
+          "elevacion": 10,
+          "mira_lev_m": 1.4,
+          "t": 72.0
+        },
+        {
+          "mira": {
+            "actor": "migrante-1"
+          },
+          "dist_m": 22,
+          "azimut": 15,
+          "elevacion": 10,
+          "mira_lev_m": 1.4,
+          "t": 76.7333
+        },
+        {
+          "mira": {
+            "actor": "migrante-2"
+          },
+          "dist_m": 16,
+          "azimut": 45,
+          "elevacion": 9,
+          "mira_lev_m": 1.4,
+          "t": 83.4
+        },
+        {
+          "mira": [
+            -435,
+            420
+          ],
+          "dist_m": 130,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 89.6667
+        },
+        {
+          "mira": "frontera-norte.grupo",
+          "dist_m": 160,
+          "azimut": 5,
+          "elevacion": 14,
+          "mira_lev_m": 3,
+          "t": 92.3333
+        },
+        {
+          "mira": "frontera-norte.grupo",
+          "dist_m": 32,
+          "azimut": 10,
+          "elevacion": 10,
+          "mira_lev_m": 2,
+          "t": 95.8
+        },
+        {
+          "mira": [
+            -360,
+            400
+          ],
+          "dist_m": 140,
+          "azimut": 25,
+          "elevacion": 20,
+          "t": 101.9667
+        },
+        {
+          "mira": {
+            "actor": "bus-regreso"
+          },
+          "dist_m": 55,
+          "azimut": 40,
+          "elevacion": 20,
+          "t": 109.5
+        },
+        {
+          "mira": {
+            "actor": "bus-regreso"
+          },
+          "dist_m": 26,
+          "azimut": 55,
+          "elevacion": 16,
+          "mira_lev_m": 2,
+          "t": 115.8
+        },
+        {
+          "mira": {
+            "actor": "bus-regreso"
+          },
+          "dist_m": 26,
+          "azimut": 70,
+          "elevacion": 16,
+          "mira_lev_m": 2,
+          "t": 122.8667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "frontera-norte",
+          "dur": 2.0,
+          "t": 92.3333
+        },
+        {
+          "tipo": "mover",
+          "actor": "bus-regreso",
+          "a": "regreso",
+          "dur": 19,
+          "t": 102.5
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "cruce.llegada",
+          "texto": "Cruce en balsa",
+          "sub": "Esquema",
+          "t": 50.7333,
+          "hasta": 53.7
+        },
+        {
+          "lugar": "frontera-norte.valla",
+          "texto": "La valla",
+          "sub": "Esquema",
+          "alto": 50,
+          "t": 92.1,
+          "hasta": 96.4667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "mapa-3",
+      "mundo": "mapa",
+      "desde": 123.0667,
+      "hasta": 132.2,
+      "camara": [
+        {
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 75,
+          "azimut": -25,
+          "elevacion": 46,
+          "t": 123.0667
+        },
+        {
+          "mira": "ciudad-tecun-uman",
+          "dist_km": 70,
+          "azimut": -15,
+          "elevacion": 46,
+          "t": 126.6667
+        },
+        {
+          "mira": [
+            -91.97,
+            14.82
+          ],
+          "dist_km": 140,
+          "azimut": -10,
+          "elevacion": 42,
+          "t": 129.3667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "resaltar",
+          "pieza": "suchiate",
+          "lugar": "ciudad-tecun-uman",
+          "dur": 2.4,
+          "t": 125.4333
+        },
+        {
+          "tipo": "encender",
+          "lugares": [
+            "ciudad-tecun-uman"
+          ],
+          "dur": 1.5,
+          "t": 126.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "ciudad-tecun-uman",
+          "texto": "Tecún Umán",
+          "sub": "Frontera con México",
+          "t": 125.2,
+          "hasta": 132.2
+        }
+      ],
+      "transicion": "fundido"
+    }
+  ]
+}

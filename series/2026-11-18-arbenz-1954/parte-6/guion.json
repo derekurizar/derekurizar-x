@@ -1,0 +1,381 @@
+{
+ "id": "2026-11-18-arbenz-1954-parte-6",
+ "tipo": "historia",
+ "slug": "arbenz-1954-parte-6",
+ "tema": "Árbenz 1954 y la United Fruit: cómo derrocaron un gobierno",
+ "fecha": "2026-11-18",
+ "pregunta": "¿Qué le diría Árbenz al país antes de irse?",
+ "arco": "caída: el mecanismo de un derrocamiento, del motivo a la renuncia y a los archivos que lo confesaron",
+ "actos": [
+  {
+   "numero": 2,
+   "anio": "1954",
+   "titulo": "Las juntas",
+   "escena": 6
+  },
+  {
+   "numero": 3,
+   "anio": "1954-1997",
+   "titulo": "Los archivos",
+   "escena": 11
+  }
+ ],
+ "capitulos": [],
+ "narracion": [
+  {
+   "acto": 1,
+   "texto": "Tras Árbenz, una junta llegó en un avión estadounidense. A gobernar Guatemala. La CIA escribiría en secreto cómo cayó Árbenz. Pero antes, la noche del 27 de junio. Con el coronel Castillo Armas invadiendo desde Honduras, el presidente Árbenz habló por TGW, la radio del gobierno: Han tomado de pretexto al comunismo. La verdad es muy otra. La verdad hay que buscarla en los intereses financieros de la compañía frutera. Y entonces, Árbenz anunció: He determinado abandonar el poder y poner el mando del ejecutivo de la nación en manos de mi amigo el coronel Carlos Enrique Díaz. Minutos después, Díaz tomó el micrófono: asumía el poder y seguiría combatiendo."
+  },
+  {
+   "acto": 2,
+   "texto": "Al día siguiente, a Díaz lo obligaron a entregar el poder a un triunvirato. El 3 de julio, otra junta llegó desde El Salvador en un avión militar norteamericano, con el embajador Peurifoy y Castillo Armas. La presidía el coronel Elfego Monzón. Para septiembre, Castillo Armas era presidente. Quedaba en juego la tierra campesina. Pero ya en julio, la junta de Monzón dijo que suspendía la reforma agraria. Y la policía de Castillo Armas arrestó a miles de campesinos que intentaron quedarse en su tierra. Monzón dijo: debo decirles con pena que ya no tenemos cárceles para albergarlos."
+  },
+  {
+   "acto": 3,
+   "texto": "Árbenz salió al exilio y murió en 1971, lejos de Guatemala. Pero en 1994, la CIA escribió la historia secreta del golpe. La liberó en 1997, entre unas 1,400 páginas. Según esa historia, la CIA le dijo al presidente Eisenhower que en la invasión murió un solo rebelde, pero sus registros contaban al menos 4 docenas. Eisenhower respondió: Incredible. Así cayó: en 1952, la reforma agraria golpeó a la frutera. En 1953, Eisenhower autorizó PB Success y la CIA aprobó su dinero. En 1954, la radio de la CIA mintió, Castillo Armas invadió, los jefes del ejército planeaban tomar el poder y Árbenz renunció. En 2011, el Estado le pidió perdón a la familia de Árbenz por su derrocamiento. Hoy, los guatemaltecos todavía oyen su voz en la grabación de TGW."
+  }
+ ],
+ "hilos": [
+  {
+   "id": "p6h1",
+   "escena": 4
+  },
+  {
+   "id": "p6h2",
+   "escena": 10
+  },
+  {
+   "id": "p6h3",
+   "escena": 13
+  }
+ ],
+ "secuencias": [
+  [
+   2,
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12,
+   13,
+   14
+  ]
+ ],
+ "paleta": "maiz",
+ "musica": "corrupcion-investigacion",
+ "voz": {
+  "voice_id": "8mBRP99B2Ng2QwsJMFQl",
+  "nombre": "El Faraon 4",
+  "modelo": "eleven_multilingual_v2",
+  "idioma": "es"
+ },
+ "velocidad": 1.1,
+ "creditos_voz": 1918,
+ "duracion_s": 155.7,
+ "critica": {
+  "veredicto": "corregir",
+  "vuelta": 2,
+  "puntajes": {
+   "gancho": 3,
+   "tension": 4,
+   "claridad": 3,
+   "flujo": 3,
+   "precision": 4,
+   "cierre": 4,
+   "recompensa": 3
+  }
+ },
+ "gancho": {
+  "familia": "paradoja",
+  "visual": "foto",
+  "pantalla": "Tras Árbenz, un avión",
+  "linea": "estadounidense, a gobernar Guatemala",
+  "id": "g5",
+  "elegido_por": "usuario",
+  "recomendado": "g5"
+ },
+ "promesa": {
+  "texto": "La CIA escribiría en secreto cómo cayó Árbenz.",
+  "pregunta": "¿Qué contó la CIA sobre la caída de Árbenz?",
+  "forma": "secreto",
+  "en": 2,
+  "pago": 13,
+  "revela": 2
+ },
+ "bisagra": {
+  "texto": "Quedaba en juego la tierra campesina.",
+  "forma": "apuesta",
+  "en": 8,
+  "pago": 9
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "tipo": "gancho",
+   "pantalla": "Tras Árbenz, una junta llegó en un avión estadounidense. A gobernar Guatemala.",
+   "voz": "Tras Árbenz, una junta llegó en un avión estadounidense. A gobernar Guatemala.",
+   "dur": 6.108,
+   "hechos": [],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 2,
+   "tipo": "foto",
+   "pantalla": "La CIA escribiría en secreto cómo cayó Árbenz. Pero antes, la noche del 27 de junio.",
+   "voz": "La CIA escribiría en secreto cómo cayó Árbenz. Pero antes, la noche del veintisiete de junio.",
+   "dur": 6.421,
+   "hechos": [
+    "was-h21"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 3,
+   "tipo": "cita",
+   "pantalla": "Con el coronel Castillo Armas invadiendo desde Honduras, el presidente Árbenz habló por TGW, la radio del gobierno: Han tomado de pretexto al comunismo. La verdad es muy otra. La verdad hay que buscarla en los intereses financieros de la compañía frutera.",
+   "voz": "Con el coronel Castillo Armas invadiendo desde Honduras, el presidente Árbenz habló por TGW, la radio del gobierno: Han tomado de pretexto al comunismo. La verdad es muy otra. La verdad hay que buscarla en los intereses financieros de la compañía frutera.",
+   "dur": 20.103,
+   "hechos": [
+    "cai-h23"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 4,
+   "tipo": "cita",
+   "pantalla": "Y entonces, Árbenz anunció: He determinado abandonar el poder y poner el mando del ejecutivo de la nación en manos de mi amigo el coronel Carlos Enrique Díaz.",
+   "voz": "Y entonces, Árbenz anunció: He determinado abandonar el poder y poner el mando del ejecutivo de la nación en manos de mi amigo el coronel Carlos Enrique Díaz.",
+   "dur": 13.582,
+   "hechos": [
+    "cai-h01",
+    "leg-h25"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 5,
+   "tipo": "foto",
+   "pantalla": "Minutos después, Díaz tomó el micrófono: asumía el poder y seguiría combatiendo.",
+   "voz": "Minutos después, Díaz tomó el micrófono: asumía el poder y seguiría combatiendo.",
+   "dur": 6.122,
+   "hechos": [
+    "tie-h36"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Gobierno de Guatemala · Public domain",
+     "origen": "commons",
+     "licencia": "Public domain"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 6,
+   "tipo": "golpe",
+   "pantalla": "Al día siguiente, a Díaz lo obligaron a entregar el poder a un triunvirato.",
+   "voz": "Al día siguiente, a Díaz lo obligaron a entregar el poder a un triunvirato.",
+   "dur": 4.708,
+   "hechos": [
+    "leg-h28"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 7,
+   "tipo": "explica",
+   "pantalla": "El 3 de julio, otra junta llegó desde El Salvador en un avión militar norteamericano, con el embajador Peurifoy y Castillo Armas. La presidía el coronel Elfego Monzón.",
+   "voz": "El tres de julio, otra junta llegó desde El Salvador en un avión militar norteamericano, con el embajador Peurifoy y Castillo Armas. La presidía el coronel Elfego Monzón.",
+   "dur": 12.347,
+   "hechos": [
+    "cai-h11",
+    "cai-h13"
+   ],
+   "fotos": [],
+   "animacion": "embudo-filtro",
+   "mecanismo": "embudo"
+  },
+  {
+   "n": 8,
+   "tipo": "explica",
+   "pantalla": "Para septiembre, Castillo Armas era presidente. Quedaba en juego la tierra campesina.",
+   "voz": "Para septiembre, Castillo Armas era presidente. Quedaba en juego la tierra campesina.",
+   "dur": 6.15,
+   "hechos": [
+    "cai-h12"
+   ],
+   "fotos": [],
+   "animacion": "embudo-filtro",
+   "mecanismo": "embudo"
+  },
+  {
+   "n": 9,
+   "tipo": "golpe",
+   "pantalla": "Pero ya en julio, la junta de Monzón dijo que suspendía la reforma agraria.",
+   "voz": "Pero ya en julio, la junta de Monzón dijo que suspendía la reforma agraria.",
+   "dur": 4.911,
+   "hechos": [
+    "leg-h31",
+    "cai-h14"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 10,
+   "tipo": "cita",
+   "pantalla": "Y la policía de Castillo Armas arrestó a miles de campesinos que intentaron quedarse en su tierra. Monzón dijo: debo decirles con pena que ya no tenemos cárceles para albergarlos.",
+   "voz": "Y la policía de Castillo Armas arrestó a miles de campesinos que intentaron quedarse en su tierra. Monzón dijo: debo decirles con pena que ya no tenemos cárceles para albergarlos.",
+   "dur": 12.746,
+   "hechos": [
+    "leg-h33",
+    "leg-h32"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 11,
+   "tipo": "foto",
+   "pantalla": "Árbenz salió al exilio y murió en 1971, lejos de Guatemala.",
+   "voz": "Árbenz salió al exilio y murió en mil novecientos setenta y uno, lejos de Guatemala.",
+   "dur": 5.94,
+   "hechos": [
+    "leg-h39"
+   ],
+   "fotos": [
+    {
+     "credito": "Foto: Prensa Libre",
+     "origen": "medio",
+     "licencia": "© Prensa Libre (crédito en pantalla)"
+    }
+   ],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 12,
+   "tipo": "golpe",
+   "pantalla": "Pero en 1994, la CIA escribió la historia secreta del golpe.",
+   "voz": "Pero en mil novecientos noventa y cuatro, la CIA escribió la historia secreta del golpe.",
+   "dur": 5.486,
+   "hechos": [
+    "leg-h36"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 13,
+   "tipo": "cita",
+   "pantalla": "La liberó en 1997, entre unas 1,400 páginas. Según esa historia, la CIA le dijo al presidente Eisenhower que en la invasión murió un solo rebelde, pero sus registros contaban al menos 4 docenas. Eisenhower respondió: Incredible.",
+   "voz": "La liberó en mil novecientos noventa y siete, entre unas mil cuatrocientas páginas. Según esa historia, la CIA le dijo al presidente Eisenhower que en la invasión murió un solo rebelde, pero sus registros contaban al menos cuatro docenas. Eisenhower respondió: Incredible.",
+   "dur": 19.267,
+   "hechos": [
+    "was-h26",
+    "cai-h20",
+    "tie-h11"
+   ],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  },
+  {
+   "n": 14,
+   "tipo": "explica",
+   "pantalla": "Así cayó: en 1952, la reforma agraria golpeó a la frutera. En 1953, Eisenhower autorizó PB Success y la CIA aprobó su dinero. En 1954, la radio de la CIA mintió, Castillo Armas invadió, los jefes del ejército planeaban tomar el poder y Árbenz renunció.",
+   "voz": "Así cayó: en mil novecientos cincuenta y dos, la reforma agraria golpeó a la frutera. En mil novecientos cincuenta y tres, Eisenhower autorizó PB Success y la CIA aprobó su dinero. En mil novecientos cincuenta y cuatro, la radio de la CIA mintió, Castillo Armas invadió, los jefes del ejército planeaban tomar el poder y Árbenz renunció.",
+   "dur": 22.75,
+   "hechos": [
+    "tie-h01",
+    "ope-h20",
+    "ope-h01",
+    "leg-h11",
+    "tie-h37",
+    "leg-h19",
+    "tie-h30",
+    "cai-h01"
+   ],
+   "fotos": [],
+   "animacion": "cronologia",
+   "mecanismo": "cronologia"
+  },
+  {
+   "n": 15,
+   "tipo": "cierre",
+   "pantalla": "En 2011, el Estado le pidió perdón a la familia de Árbenz por su derrocamiento. Hoy, los guatemaltecos todavía oyen su voz en la grabación de TGW.",
+   "voz": "En dos mil once, el Estado le pidió perdón a la familia de Árbenz por su derrocamiento. Hoy, los guatemaltecos todavía oyen su voz en la grabación de TGW.",
+   "dur": 12.685,
+   "hechos": [],
+   "fotos": [],
+   "animacion": null,
+   "mecanismo": null
+  }
+ ],
+ "cierre": {
+  "rotulo": "Lo que dejó",
+  "resumen": [
+   "Árbenz renunció por radio",
+   "La reforma quedó suspendida",
+   "La CIA lo contó en 1997"
+  ],
+  "texto": "En 2011, el Estado le pidió perdón a la familia de Árbenz por su derrocamiento. Hoy, los guatemaltecos todavía oyen su voz en la grabación de TGW.",
+  "tipo": "remate",
+  "forma": "legado",
+  "final": "Hoy, los guatemaltecos todavía oyen su voz en la grabación de TGW.",
+  "consecuencia": {
+   "quien": "guatemaltecos",
+   "verbo": "oyen"
+  },
+  "hechos": [
+   "leg-h40"
+  ],
+  "fuente": "Prensa Libre",
+  "id": "c1",
+  "elegido_por": "usuario",
+  "recomendado": "c1"
+ },
+ "caption": {
+  "tiktok": "Serie · Parte 6 de 6: La voz de la renuncia · Árbenz por la radio\nÁrbenz renunció por radio el 27 de junio de 1954. Después vinieron las juntas, Castillo Armas y la reforma agraria suspendida; en 1997, la CIA liberó su historia interna.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #Guatemala1954 #historia",
+  "instagram": "Serie · Parte 6 de 6: La voz de la renuncia · Árbenz por la radio\nLa voz de Árbenz en TGW, las cuatro juntas militares, los campesinos presos y las 1,400 páginas que la CIA liberó en 1997: el final de la serie.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.\n#Guatemala #Arbenz #Guatemala1954 #historia",
+  "facebook": "Serie · Parte 6 de 6: La voz de la renuncia · Árbenz por la radio\nÁrbenz dejó el poder por la radio en 1954. Qué vino después en Guatemala y qué contó la propia CIA en los archivos que liberó en 1997. Fuentes en el primer comentario.\n¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.",
+  "shorts": "Árbenz renuncia por la radio: así terminó 1954 (6/6) #Shorts\nLa renuncia de Árbenz, las juntas y la historia interna de la CIA. #Guatemala"
+ }
+}

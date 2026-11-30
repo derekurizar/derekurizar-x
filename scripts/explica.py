@@ -244,6 +244,7 @@ def cmd_preparar(a):
         st["realizacion"] = VD.realizacion_de("explica", getattr(a, "realizacion", None))
     st.update({"tipo": "explica", "slug": slug, "tema": a.tema, "fecha": datetime.date.today().isoformat(),
                "hilo": VD.rel(os.path.join(trabajo, "base")), "paleta": paleta, "musica": pista["id"], "musica_forzada": a.musica,
+               "musica_provisional": None if a.musica else pista["id"],   # m316
                "duracion": clave, "objetivo_s": objetivo, "ganchos_recientes": rec_g, "cierres_recientes": rec_c,
                "animaciones_recientes": [] if a.fixture else animaciones_recientes(slug),
                "promesas_recientes": [] if a.fixture else VD.promesas_recientes(slug), "modo": modo})
@@ -358,7 +359,7 @@ def revisar_eje(v, propios=()):
             if est == "en_disputa" and len((x.get("nota") or "").strip()) < 10:
                 fallas.append("E2 %s: en_disputa lleva la nota con la diferencia (la voz la atribuye)" % xid)
             citas = " ".join(HI.plano(f.get("cita")) for _, _, f in validas)
-            nums = [(round(float(m.group().replace(",", "")), 6), None) for m in HI.RE_NUMERO.finditer(citas)]
+            nums = HI.numeros_cita(citas)   # m069/m368: palabras, mixtos y separadores mezclados
             if clase == "afirmaciones":
                 if x.get("tipo") not in TIPOS_AFIRMACION:
                     fallas.append("E2 %s: tipo %s" % (xid, "|".join(TIPOS_AFIRMACION)))
@@ -596,7 +597,9 @@ def consolidar(trabajo):
         st["musica"] = VD.elegir_musica(paleta, st.get("musica_forzada"))["id"]
         cambia = True
     pt = None if st.get("musica_forzada") or not enc.get("musica_tema") else VD.elegir_musica_tema(enc["musica_tema"], st.get("slug"))
-    if pt and pt["id"] != st.get("musica") and st.get("musica_tema") != enc["musica_tema"]:
+    # m316: también si la pista de ahora no es del tema (la provisional de preparar, o la que dejó un cambio de paleta)
+    if pt and pt["id"] != st.get("musica") and (st.get("musica_tema") != enc["musica_tema"]
+                                                  or enc["musica_tema"] not in HI.temas_de_pista(st.get("musica"))):
         st["musica"], st["musica_tema"] = pt["id"], enc["musica_tema"]
         cambia = True
     if cambia:
@@ -1067,6 +1070,8 @@ def cmd_guion(a):
     f_verdad, ilustrativas = revisar_verdad(g, X, trabajo)
     fallas += f_verdad
     fallas += revisar_narracion(g, VD.estado(trabajo))
+    if VD.es_mesa(VD.estado(trabajo)):   # H36 (m289, m314, m318, m332, m344): los pasos de un tablero, a ≤ 4 s en la voz estimada
+        fallas += HI.gate_nuevo(HI.huecos_tablero(g.get("escenas") or []), trabajo)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):   # las FALLA de video.py (V1–V5, V9, F1–F8, E5, E11, E12) van también al RETORNO
         rc = VD.cmd_guion(argparse.Namespace(trabajo=trabajo, check=True))
@@ -1079,6 +1084,9 @@ def cmd_guion(a):
     if fallas and rc == 0 and os.path.exists(loc):
         os.remove(loc)   # una locución que no pasó E1–E12 no se graba
     ok = rc == 0 and not fallas
+    am = HI.aviso_musica(trabajo)   # m316: la música por tema, no la provisional de preparar
+    if am:
+        print(am)
     if ok:
         L = leer(loc)
         for le in L["escenas"]:
@@ -1535,7 +1543,7 @@ def cmd_entregar(a):
         "escenas": escenas, "cierre": g.get("cierre"), "caption": g.get("caption"), "modo": MODO}
     VD.con_eleccion(entrega, trabajo, g)   # quién eligió el gancho y el cierre, y qué recomendaba el crítico
     escribir(os.path.join(destino, "guion.json"), entrega)
-    open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8").write(fuentes_md(st, escenas_g, X))
+    open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8").write(HI.con_geodatos(fuentes_md(st, escenas_g, X), trabajo))   # m191: «Geodatos: …» de las maquetas del plano
     open(os.path.join(destino, "ejemplos.md"), "w", encoding="utf-8").write(ejemplos_md(st, X))
     print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Shorts) + video_4x5.mp4 (feed) · caption.md · fuentes.md · ejemplos.md%s"
           % (VD.rel(destino), entrega["duracion_s"], "" if entrega["creditos_voz"] is None else " · %s créditos de voz" % entrega["creditos_voz"]))

@@ -25,13 +25,13 @@ Subcomandos (TRABAJO = sesiones/<slug>/video):
   voz TRABAJO [--pendientes | --solo N,N]   imprime JSON con la voz y el texto de cada nodo TTS (--pendientes: solo los que faltan o cambiaron)
   variante TRABAJO [--cerrar]  versión B con el segundo gancho: variante_b/ con la voz y los clips de las demás escenas;
         imprime solo el nodo de voz de la escena 1; --cerrar copia su video a salida/video_b.mp4
-  descargar TRABAJO --estado ESTADO.json [...] | --estado -   el estado de creative_get_flow_run_status (voz y Scribe; si el
+  descargar TRABAJO --estado ESTADO.json [...] | --estado CARPETA/ | --estado -   el estado de creative_get_flow_run_status (voz y Scribe; si el
         MCP lo devolvió en línea, se pega tal cual —con texto alrededor, en bloques del MCP o varios seguidos— en un
         archivo o por stdin; valen las `words` en línea; lo mínimo: generations, media y transcripts) →
         audio/voz_N.mp3 (por el prompt), palabras_N.json (por el id de generación) y creditos.json (créditos cobrados)
   descargar TRABAJO --voz URLS.json | --palabras URLS.json   respaldo: {"<n>": "<url>"} → voz_N.mp3 | palabras_N.json
   voz-falsa TRABAJO            tono por palabra + tiempos sintéticos (fixture, 0 créditos)
-  tiempos TRABAJO              atempo 1.1, alineación por palabra (V6), eventos y efectos por escena, V10 → escenas.json;
+  tiempos TRABAJO              atempo 1.1 (salvo los tramos de audio/archivo_N.json, m427), alineación por palabra (V6), eventos y efectos por escena, V10 → escenas.json;
         con la voz REAL repite V9 (el gancho: aviso de 6.0 a 6.5 s, falla por encima) y P5 (la escena 2: aviso de 12 a 13 s)
   grabar TRABAJO [--fps 30] [--solo 1,3] [--formato 4:5]   clips por escena (Playwright) + V7 + V13 (zona segura); 4:5 = 1080×1350 para el feed en clips_4x5/
   montar TRABAJO [--sin-bucle]   voz + música con ducking + efectos + loudnorm en 2 pasadas (V8), cierre en bucle (el primer
@@ -632,6 +632,11 @@ def mayuscula_inicial(segs):
         previo += v
 
 
+# m310: la letra suelta en la voz («la t» → «la te») vive en numeros_es, con las cifras en palabras; /video-3d y
+# /youtube-long la usan desde ahí.
+RE_LETRA_MINUSCULA, RE_LETRA_TRAS_ARTICULO, letras_sueltas = NE.RE_LETRA_MINUSCULA, NE.RE_LETRA_TRAS_ARTICULO, NE.letras_sueltas
+
+
 def con_breaks(voz):
     """El prompt de ElevenLabs: cada marca de pausa como <break time="…s" />."""
     def tipo(m):
@@ -1183,8 +1188,25 @@ def promesas_recientes(slug_actual, n=ROTACION_PROMESAS, piezas=None):
 AVISOS_PROMESA = []
 
 
-def segundos_voz(texto):
-    """Segundos estimados de una voz (con las cifras ya en palabras)."""
+# m409 (2026-11-19, video3d): las enumeraciones («Estanzuela, …; Morazán, …») y los dos puntos alargan la locución: se
+# estimaron 74 s y la voz real duró 87.8 s. Cada «;» o «:» suma PAUSA_PUNTO_COMA_S y cada coma de una enumeración (una
+# oración con dos comas o más) PAUSA_COMA_ENUM_S
+PAUSA_PUNTO_COMA_S, PAUSA_COMA_ENUM_S = 0.4, 0.3
+
+
+def pausas_de_puntuacion(texto):
+    """m409: segundos que suman «;», «:» y las comas de enumeración (≥ 2 comas en la misma oración)."""
+    t = texto or ""
+    s = PAUSA_PUNTO_COMA_S * len(re.findall(r"[;:](?=\s|$)", t))
+    for oracion in re.split(r"[.?!…;:](?=\s|$)", t):
+        comas = len(re.findall(r",(?=\s)", oracion))
+        s += PAUSA_COMA_ENUM_S * comas if comas >= 2 else 0
+    return s
+
+
+def segundos_voz(texto, pausas=False):
+    """Segundos estimados de una voz (con las cifras ya en palabras). `pausas` (m409) suma las de «;», «:» y las
+    enumeraciones: lo usa /video-3d (C3D9); los demás flujos tienen sus topes (SE7, H…) calibrados sin ellas."""
     t = sin_pausas(texto or "")
     NE.AVISOS.clear()
     try:
@@ -1192,7 +1214,7 @@ def segundos_voz(texto):
     except ValueError:
         n = len(t)
     NE.AVISOS.clear()
-    return n / CPS
+    return n / CPS + (pausas_de_puntuacion(t) if pausas else 0.0)
 
 
 # P6 (2026-11-10, decisión del usuario): `promesa.pregunta` es la pregunta concreta que el video responde; va EN
@@ -1761,6 +1783,10 @@ def cmd_preparar(a):
     previo = os.path.join(trabajo, "video.json")
     # quién dibuja: se fija al crear el TRABAJO; uno empezado con un motor termina con él (sin la clave = el motor propio)
     st["realizacion"] = getattr(a, "realizacion", None) or ((leer(previo).get("realizacion") or "propio") if os.path.exists(previo) else realizacion_de("video"))
+    # m218: la fecha del TRABAJO (los gates con corte por fecha, como V19 obligatoria); uno ya empezado conserva la suya
+    fecha_previa = leer(previo).get("fecha") if os.path.exists(previo) else datetime.date.today().isoformat()
+    if fecha_previa:
+        st["fecha"] = fecha_previa
     escribir(os.path.join(trabajo, "video.json"), st)
     for aviso in rebasar_tarjetas(hilo_dir, trabajo):
         print("AVISO tarjetas: " + aviso, file=sys.stderr)
@@ -2538,7 +2564,7 @@ def palabras_clave(x):
 
 def revisar_palabra_clave(clave, voz, pantalla_textos, captions, max_s=PALABRA_CLAVE_S, plataformas=PALABRA_CLAVE_PLATAFORMAS,
                           codigo="V19", donde="la pantalla de la escena 1"):
-    """V19 (opcional, SEO): la palabra clave (string o lista de alias; sin tildes ni mayúsculas) suena en la voz de la
+    """V19 (SEO; obligatoria desde m218, ver revisar_clave_obligatoria): la palabra clave (string o lista de alias; sin tildes ni mayúsculas) suena en la voz de la
     escena 1 antes de `max_s`, se lee en algún texto de pantalla de la escena 1 y abre la 1.ª línea del caption de cada
     plataforma pedida (`shorts`: su título, la 1.ª línea). `voz` es el texto hablado de la escena 1 (se estima con CPS:
     caracteres antes de la clave / CPS) o la lista de palabras con tiempos [{text, start}] (tiempos reales); `voz=None` no
@@ -2593,6 +2619,34 @@ def revisar_palabra_clave(clave, voz, pantalla_textos, captions, max_s=PALABRA_C
     return f
 
 
+# V19 obligatoria (m218, 2026-11-18): 0 de 49 guiones entregados declaraban la palabra clave y la búsqueda de TikTok pesa
+# en los primeros ≈ 100 caracteres del caption. Desde V19_OBLIGATORIA_DESDE todo guion la declara (`palabra_clave`, 1–3
+# palabras, la que la gente busca) y el caption de TikTok la trae en sus primeros CLAVE_CAPTION_CAR caracteres; un TRABAJO
+# con fecha anterior solo recibe AVISO (sus guiones ya estaban aprobados).
+V19_OBLIGATORIA_DESDE = "2026-11-18"
+CLAVE_CAPTION_CAR = 100
+
+
+def revisar_clave_obligatoria(clave, captions, fecha=None, codigo="V19"):
+    """m218: la palabra clave declarada y en los primeros CLAVE_CAPTION_CAR caracteres de caption.tiktok → (fallas, avisos).
+    Con `fecha` (la del TRABAJO) anterior a V19_OBLIGATORIA_DESDE, lo que falle sale en avisos."""
+    f = []
+    claves = palabras_clave(clave)
+    if not claves:
+        f.append(codigo + " falta `palabra_clave` en guion.json (1–3 palabras, la que la gente busca: «terremoto de 1976»; "
+                 "obligatoria desde el %s, m218)" % V19_OBLIGATORIA_DESDE)
+    else:
+        tk = str((captions or {}).get("tiktok") or "").strip()
+        if not tk:
+            f.append(codigo + " falta caption.tiktok (la palabra clave va en sus primeros %d caracteres)" % CLAVE_CAPTION_CAR)
+        elif _busca_clave(_tokens_clave(tk[:CLAVE_CAPTION_CAR]), claves) is None:
+            f.append(codigo + " caption.tiktok: la palabra clave «%s» no está en sus primeros %d caracteres (la búsqueda de "
+                     "TikTok pesa ahí; m218)" % ("» / «".join(claves), CLAVE_CAPTION_CAR))
+    if f and str(fecha or "") < V19_OBLIGATORIA_DESDE:   # sin fecha = un TRABAJO de /video anterior a m218
+        return [], f
+    return f, []
+
+
 def pantalla_escena1(e):
     """Los textos que se leen en pantalla en la escena 1 (V19): pantalla, línea, golpe, título, término, pregunta,
     el titular de una foto y el chip."""
@@ -2616,7 +2670,7 @@ ESCENA_CLAVES = {
          "resumen_serie saldo ventana",
     "l": "afirma afirmaciones aristas barras capas de_cada diputados dividida etiquetas fases focos fotos hechos lados nodos opciones paga pasos personas piezas puntos ruta "
          "renglones sfx tomas",
-    "d": "adivina chip cifra cinetico grafico rotulo rotulos umbral visual_datos",
+    "d": "adivina audio chip cifra cinetico grafico rotulo rotulos umbral visual_datos",
 }
 _TIPOS_V24 = {"s": (str,), "i": (int,), "n": (int, float), "b": (bool,), "l": (list,), "d": (dict,)}
 _NOMBRE_V24 = {"s": "texto", "i": "entero", "n": "número", "b": "true/false", "l": "lista", "d": "objeto"}
@@ -2740,7 +2794,7 @@ def cmd_guion(a):
             texto = con_pausa_de_revelado(texto)
         NE.AVISOS.clear()
         try:
-            segs = NE.segmentos(texto)
+            segs = letras_sueltas(NE.segmentos(texto))   # m310: «la t» → «la te» en la voz
         except ValueError as ex:
             fallas.append("V3 escena %d: %s" % (i, ex))
             continue
@@ -2912,11 +2966,16 @@ def cmd_guion(a):
         if sin:
             fallas.append("V2 %s: números sin respaldo: %s" % (etiqueta, ", ".join(map(str, sin))))
 
-    # V19 (opcional): la palabra clave SEO en la voz de la escena 1 (≤ 3 s estimados), en su pantalla y en la 1.ª línea
-    # de los captions; solo si guion.json o video.json declaran `palabra_clave`
+    # V19: la palabra clave SEO en la voz de la escena 1 (≤ 3 s estimados), en su pantalla y en la 1.ª línea
+    # de los captions, si guion.json o video.json declaran `palabra_clave` (declararla es obligatorio desde m218, abajo)
     claves = palabras_clave(g.get("palabra_clave") or st.get("palabra_clave"))
     if claves and escenas and loc and not st.get("departamento"):
         fallas.extend(revisar_palabra_clave(claves, loc[0]["voz"], pantalla_escena1(escenas[0]), g.get("caption") or {}))
+    # V19 obligatoria (m218): declarada y en los primeros 100 caracteres del caption de TikTok (trabajos desde el 2026-11-18)
+    if not st.get("piezas_sueltas"):
+        f_clave, av_clave = revisar_clave_obligatoria(claves, g.get("caption") or {}, st.get("fecha"))
+        fallas.extend(f_clave)
+        avisos.extend(av_clave)
     # /departamento: D1–D7 y D9 (D1–D3 son V19 con el nombre del departamento y sus alias; D8 corre en tiempos)
     if st.get("departamento"):
         d_f, d_av = DP.validar(g, st, leer(os.path.join(RAIZ, st["hilo"], "datos.json")), leer(os.path.join(RAIZ, st["hilo"], "hilo.json")),
@@ -3320,7 +3379,7 @@ def revisar_gancho(e, st, valores, cifras, titulares, e2=None):
     f += ["V9 " + x for x in pausas_mal_puestas(texto)]
     NE.AVISOS.clear()
     try:
-        segs = NE.segmentos(texto)
+        segs = letras_sueltas(NE.segmentos(texto))   # m310
     except ValueError as ex:
         return f + ["V3 %s" % ex], [], ""
     f += ["V3 %s" % x for x in NE.AVISOS]
@@ -4436,7 +4495,16 @@ def cmd_descargar(a):
         except ValueError as ex:
             return falla(str(ex))
     if a.estado:
-        return descargar_estado(trabajo, [f if f == "-" else os.path.abspath(f) for f in a.estado])
+        # m441: una carpeta vale por todos sus archivos (el estado de cada lote o de cada parte guardado aparte)
+        archivos = []
+        for f in a.estado:
+            if f != "-" and os.path.isdir(f):
+                archivos += sorted(os.path.join(os.path.abspath(f), x) for x in os.listdir(f) if x.endswith((".json", ".txt")))
+            else:
+                archivos.append(f if f == "-" else os.path.abspath(f))
+        if not archivos:
+            return falla("--estado: la carpeta no tiene archivos .json ni .txt")
+        return descargar_estado(trabajo, archivos)
     origen, tipo = (a.voz, "voz") if a.voz else (a.palabras, "palabras")
     for n, url in sorted(leer(origen).items(), key=lambda kv: int(kv[0])):
         (bajar_voz if tipo == "voz" else bajar_palabras)(trabajo, n, url)
@@ -4677,6 +4745,43 @@ def alinear_linea(palabras_linea, pal, t_ini, t_fin):
             for j, (w, t) in enumerate(zip(palabras_linea, out))], k_ult
 
 
+def inicios_pasos(pasos_txt, pal, ini, fin_voz, n=0):
+    """Cuándo entra cada paso de una escena explica: cuando la voz lo dice; los que la voz no dice literal se reparten
+    entre sus vecinos (≥ 0.3 s entre pasos). m343 (2026-11-17, Banco Industrial): cada paso se alinea POR SEPARADO y en
+    orden, desde la palabra donde terminó el anterior. Alinear todos juntos hacía calzar «BI» + «El Salvador» con un «BI,
+    el grupo…» seis segundos después (el bloque de dos palabras ganaba al «BI» suelto de su sitio). Avisa si un paso
+    queda > 3 s después de la primera vez (desde el paso anterior) que la voz dice su primera palabra."""
+    n_p = len(pasos_txt)
+    starts, desde = [None] * n_p, 0
+    for k, paso in enumerate(pasos_txt):
+        resto = pal[desde:]
+        if not paso.split() or not resto:
+            continue
+        al, k_ult = alinear_linea(paso.split(), resto, ini, max(ini + 0.4, fin_voz - 0.3))
+        primera = next((w for w in al if w.get("dicha")), None)
+        if primera is None:
+            continue
+        starts[k] = max(ini, primera["start"] - 0.1)
+        p0 = _norm(paso.split()[0])
+        antes = next((w for w in resto if p0 and _norm(w["text"]) == p0), None)
+        if antes is not None and primera["start"] - antes["start"] > 3.0:
+            print("AVISO E%d explica: el paso «%s» entra a %.1f s, %.1f s después de la primera vez que la voz dice «%s» "
+                  "(m343: revisa que el paso diga sus palabras en el orden de la voz)"
+                  % (n, paso, primera["start"], primera["start"] - antes["start"], paso.split()[0]))
+        if k_ult is not None:
+            desde += k_ult + 1
+    for k in range(n_p):
+        if starts[k] is None:
+            a = next((starts[j] for j in range(k - 1, -1, -1) if starts[j] is not None), None)
+            b = next(((j, starts[j]) for j in range(k + 1, n_p) if starts[j] is not None), None)
+            a = ini if a is None else a
+            bj, bt = b if b else (n_p, max(a + 0.6, fin_voz - 0.5))
+            starts[k] = a + (bt - a) * 1 / (bj - k + 1)
+    for k in range(1, n_p):
+        starts[k] = max(starts[k], starts[k - 1] + 0.3)
+    return starts
+
+
 def indice_frase(pal, frase):
     """Índice del token de la voz donde empieza `frase` (sus 2 primeras palabras, normalizadas), o None."""
     ws = [_norm(w) for w in dicho(frase).split() if _norm(w)]
@@ -4758,6 +4863,18 @@ APRETAR_DB, APRETAR_MIN_S, APRETAR_DEJA_S = -35, 0.06, 0.03   # silencio que cue
 # palabras de la misma cifra o el mismo nombre, más que la juntura normal del habla de corrido
 APRETAR_DENTRO_S, APRETAR_ENTRE_S = 0.10, 0.08
 NEXOS_NOMBRE = {"de", "del", "la", "las", "los"}               # «Pérez de Antón», «Los Angeles Times»
+# m335 (2026-11-17, Litegua): siglas que la voz dice por su forma larga y que Scribe deja escritas como sigla («S.A.»
+# dura lo de «sociedad anónima»): V16 mide su largo contra la forma larga y no aprieta el silencio entre sus palabras
+SIGLAS_FORMA_LARGA = {"SA": "sociedad anónima", "SRL": "sociedad de responsabilidad limitada",
+                      "CV": "capital variable", "Ltda": "limitada", "Cía": "compañía", "Hnos": "hermanos"}
+
+
+def sigla_dicha_aparte(texto):
+    """m284 y m335: ¿la palabra de Scribe es una sigla que se dice en varios golpes de voz? Una con «&» («E&N» = «e
+    ene») o una de SIGLAS_FORMA_LARGA («S.A.» = «sociedad anónima»): el silencio entre sus partes es el del habla, no
+    un corte de la voz, y V16 no lo aprieta."""
+    t = texto or ""
+    return "&" in t or re.sub(r"[^\wáéíóúñü]", "", t) in SIGLAS_FORMA_LARGA
 
 
 def silencios(ruta):
@@ -4814,14 +4931,19 @@ def unidades_continuas(e, ws):
     return uni
 
 
-def apretar_voz(src, ws, e, dst_wav):
+def apretar_voz(src, ws, e, dst_wav, fijos=()):
     """V16: quita el silencio que la voz metió DENTRO de una palabra («B…BC») o entre dos palabras de la misma cifra o
     del mismo nombre («dos mil… dos»): lo deja en APRETAR_DEJA_S. Escribe dst_wav (sin tocar src) y devuelve las
-    palabras con sus tiempos movidos, lo recortado [{palabra, quitado_s}] y los avisos de palabra alargada sin silencio."""
+    palabras con sus tiempos movidos, lo recortado [{palabra, quitado_s}], los avisos de palabra alargada sin silencio y
+    los tramos `fijos` (m427: audio de archivo, [inicio, fin]; ahí no se aprieta ni se avisa nada) en el tiempo apretado."""
     uni = unidades_continuas(e, ws)
     cortes, recortes = [], []
     for a, b in silencios(src):
+        if en_tramo(a, b, fijos):
+            continue   # m427: el silencio del audio de archivo es del documento, no un corte de la voz
         dentro = next((w for w in ws if a >= w["start"] + 0.03 and b <= w["end"] - 0.05), None) if b - a >= APRETAR_DENTRO_S else None
+        if dentro is not None and sigla_dicha_aparte(dentro.get("text")):
+            dentro = None   # m284/m335: «e … ene», «sociedad … anónima»: la pausa es del habla, no un corte
         entre = next((i for i in range(len(ws) - 1) if uni[i] and uni[i] == uni[i + 1]
                       and ws[i]["end"] - 0.05 <= (a + b) / 2 <= ws[i + 1]["start"] + 0.05), None) if b - a >= APRETAR_ENTRE_S else None
         if dentro is None and entre is None:
@@ -4843,20 +4965,22 @@ def apretar_voz(src, ws, e, dst_wav):
     # alargada sin silencio: una palabra de cifra o de nombre que dura mucho más de lo que pide su largo
     sil = silencios(dst_wav) if cortes else silencios(src)
     avisos = []
-    for w, u in zip(movidas, uni):
-        if not u:
+    for w, w0, u in zip(movidas, ws, uni):
+        if not u or en_tramo(w0["start"], w0["end"], fijos):
             continue
         limpio = re.sub(r"[^\wáéíóúñü]", "", w["text"])
         tabla = NE.sigla_de(limpio)
         sigla = limpio.isupper() and 2 <= len(limpio) <= 5
-        if tabla and tabla[1] == "palabra":   # V20: se dice de corrido, dura lo de una palabra
+        if limpio in SIGLAS_FORMA_LARGA:   # m335: «S.A.» dicha «sociedad anónima» dura lo de su forma larga
+            esperado = 0.085 * len(SIGLAS_FORMA_LARGA[limpio].replace(" ", "")) + 0.1 * len(SIGLAS_FORMA_LARGA[limpio].split())
+        elif tabla and tabla[1] == "palabra":   # V20: se dice de corrido, dura lo de una palabra
             esperado = SIGLA_S_LETRA * len(limpio) + SIGLA_S_BASE
         else:
             esperado = 0.3 * len(limpio) if sigla else 0.085 * len(limpio) + 0.1
         dur = (w["end"] - w["start"]) - sum(max(0.0, min(b, w["end"]) - max(a, w["start"])) for a, b in sil)
         if dur > 0.5 and dur > 1.6 * esperado:
             avisos.append("«%s» dura %.2f s (esperado ≈ %.2f s)" % (limpio, dur, esperado))
-    return movidas, recortes, avisos
+    return movidas, recortes, avisos, [(mover(x), mover(y)) for x, y in fijos]
 
 
 # ---------- V20: una sigla que se dice como palabra («Cicig») no puede sonar deletreada ----------
@@ -4909,22 +5033,79 @@ def siglas_deletreadas(ws, n):
     return out
 
 
+# ---------- m427: tramos de audio de archivo (una cita con su audio real, m421) ----------
+# `audio/archivo_N.json` = {"tramos": [[inicio_s, fin_s], …]} en segundos de voz_N.mp3 tal como quedó (antes de
+# `tiempos`): lo que cae dentro no se acelera (atempo) ni se aprieta ni se mide (V16, V20, V23). Lo escribe quien mete
+# el audio de archivo en voz_N.mp3 (historia.py, escena `cita` con `audio`); referencias/flujo-video.md § V16.
+def tramos_archivo(trabajo, n):
+    """[(inicio, fin)] ordenados de audio/archivo_N.json (vacío si no hay); un tramo mal escrito es un error."""
+    ruta = os.path.join(trabajo, "audio", "archivo_%d.json" % n)
+    if not os.path.exists(ruta):
+        return []
+    d = leer(ruta)
+    tramos = d.get("tramos") if isinstance(d, dict) else d
+    out = []
+    for t in tramos or []:
+        if not (isinstance(t, (list, tuple)) and len(t) == 2 and 0 <= float(t[0]) < float(t[1])):
+            raise ValueError("%s: cada tramo es [inicio_s, fin_s] con inicio < fin (hay %r)" % (rel(ruta), t))
+        out.append((float(t[0]), float(t[1])))
+    return sorted(out)
+
+
+def en_tramo(a, b, tramos):
+    """¿El intervalo [a, b] toca algún tramo de archivo?"""
+    return any(a < y and b > x for x, y in tramos)
+
+
+def tiempo_acelerado(t, tramos, velocidad=VELOCIDAD):
+    """El segundo t del audio apretado, en el audio final: fuera de los tramos de archivo corre a `velocidad`; dentro, 1:1."""
+    out, pos = 0.0, 0.0
+    for x, y in tramos:
+        if t <= x:
+            break
+        out += (x - pos) / velocidad + (min(t, y) - x)
+        pos = min(t, y)
+        if t <= y:
+            return out
+    return out + (t - pos) / velocidad
+
+
+def acelerar(wav, dst, tramos):
+    """atempo a VELOCIDAD salvo en los tramos de archivo (m427), que pasan tal cual."""
+    if not tramos:
+        ff("-i", wav, "-af", "atempo=%s" % VELOCIDAD, "-c:a", "libmp3lame", "-b:a", "192k", dst)
+        return
+    cortes, pos = [], 0.0
+    for x, y in tramos:
+        if x > pos:
+            cortes.append((pos, x, True))
+        cortes.append((x, y, False))
+        pos = y
+    cortes.append((pos, None, True))
+    partes = ["[0:a]atrim=start=%.4f%s,asetpts=PTS-STARTPTS%s[p%d]" % (a, ":end=%.4f" % b if b is not None else "",
+              ",atempo=%s" % VELOCIDAD if rapido else "", k) for k, (a, b, rapido) in enumerate(cortes)]
+    filtro = ";".join(partes) + ";" + "".join("[p%d]" % k for k in range(len(cortes))) + "concat=n=%d:v=0:a=1[out]" % len(cortes)
+    ff("-i", wav, "-filter_complex", filtro, "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", dst)
+
+
 def voz_de_escena(trabajo, e):
     """V16 + atempo: aprieta la voz de la escena (voz_N.mp3 queda intacto) y la acelera a VELOCIDAD en voz_N_r.mp3.
     Devuelve las palabras habladas en el tiempo final, lo recortado y los avisos (lo comparten /video y
-    /historia)."""
+    /historia). Los tramos de audio de archivo (audio/archivo_N.json, m427) no se aprietan, ni se aceleran, ni se miden."""
     n = e["n"]
     audio = os.path.join(trabajo, "audio")
     src, wav, dst = [os.path.join(audio, x % n) for x in ("voz_%d.mp3", "voz_%d_apretada.wav", "voz_%d_r.mp3")]
     ws = sin_etiquetas(leer(os.path.join(audio, "palabras_%d.json" % n)))
-    V20_FALLAS.extend(siglas_deletreadas(ws, n))
-    V20_FALLAS.extend(voz_trabada(ws, n, silencios(src)))   # V23 (va en la misma lista: fallas de la voz real)
-    ws, recortes, avisos = apretar_voz(src, ws, e, wav)
-    ff("-i", wav, "-af", "atempo=%s" % VELOCIDAD, "-c:a", "libmp3lame", "-b:a", "192k", dst)
+    fijos = tramos_archivo(trabajo, n)
+    medibles = [w for w in ws if not en_tramo(w["start"], w["end"], fijos)]
+    V20_FALLAS.extend(siglas_deletreadas(medibles, n))
+    V20_FALLAS.extend(voz_trabada(medibles, n, silencios(src)))   # V23 (va en la misma lista: fallas de la voz real)
+    ws, recortes, avisos, fijos = apretar_voz(src, ws, e, wav, fijos)   # fijos: ya en el tiempo del audio apretado
+    acelerar(wav, dst, fijos)
     os.remove(wav)
     for r in recortes:
         print("V16 E%d «%s» −%.2f s de silencio dentro del nombre o la cifra (apretado)" % (n, r["palabra"], r["quitado_s"]))
-    habladas = [dict(w, start=w["start"] / VELOCIDAD, end=w["end"] / VELOCIDAD) for w in ws]
+    habladas = [dict(w, start=tiempo_acelerado(w["start"], fijos), end=tiempo_acelerado(w["end"], fijos)) for w in ws]
     return habladas, recortes, ["V16 E%d %s: suena alargada sin silencio · retoma esa escena (voz --sueltas %d)" % (n, x, n)
                                 for x in avisos]
 
@@ -5162,28 +5343,8 @@ def cmd_tiempos(a):
             if previos:
                 S["continua"] = True
             ini = TRANSICION + 0.3
-            # cada paso entra cuando la voz lo dice: los pasos seguidos se alinean juntos con la voz (monótono) y cada uno
-            # toma su primera palabra dicha; los que la voz no dice literal se reparten entre sus vecinos
-            ws, de = [], []
-            for k, paso in enumerate(ex.get("pasos") or []):
-                for w in paso.split():
-                    ws.append(w)
-                    de.append(k)
-            al, _ = alinear_linea(ws, pal, ini, max(ini + 0.4, fin_voz - 0.3))
-            n_p = len(ex.get("pasos") or [])
-            starts = [None] * n_p
-            for w, k in zip(al, de):
-                if w.get("dicha") and starts[k] is None:
-                    starts[k] = max(ini, w["start"] - 0.1)
-            for k in range(n_p):
-                if starts[k] is None:
-                    a = next((starts[j] for j in range(k - 1, -1, -1) if starts[j] is not None), None)
-                    b = next(((j, starts[j]) for j in range(k + 1, n_p) if starts[j] is not None), None)
-                    a = ini if a is None else a
-                    bj, bt = b if b else (n_p, max(a + 0.6, fin_voz - 0.5))
-                    starts[k] = a + (bt - a) * 1 / (bj - k + 1)
-            for k in range(1, n_p):
-                starts[k] = max(starts[k], starts[k - 1] + 0.3)
+            # cada paso entra cuando la voz lo dice; los que la voz no dice literal se reparten entre sus vecinos.
+            starts = inicios_pasos(ex.get("pasos") or [], pal, ini, fin_voz, n)
             pasos = [{"texto": x, "start": 0.0} for x in previos] + \
                 [{"texto": x, "start": round(t, 3)} for x, t in zip(ex.get("pasos") or [], starts)]
             S["T"] = {"ini": round(ini, 3), "pasos": pasos, "fin": round(fin_voz, 3), "dur": dur}
@@ -6038,12 +6199,45 @@ def clave_fonetica(texto):
     return re.sub(r"s$", "", t)
 
 
+# m284 (2026-11-16, Tortrix): una sigla con «&» («E&N», «AT&T») se lee letra por letra, sin la «y»: la voz dijo «e ene» y
+# la escucha esperaba «e n» (falso aviso en 6 escenas). Las vocales se dicen como suenan; las consonantes, por su nombre.
+NOMBRE_LETRA_ESCUCHA = dict(NE.NOMBRES_LETRA, A="a", E="e", I="i", O="o", U="u", Y="ye")
+RE_SIGLA_Y = re.compile(r"(?<![\w&])([A-ZÑ]{1,3}(?:&[A-ZÑ]{1,3})+)(?![\w&])")
+# m241 (2026-11-15, Pollo Pinulito): whisper escribe en inglés lo que suena igual: la voz dice «tuit» y whisper «tweet»
+OIDO_IGUAL = {"tweet": "tuit", "tweets": "tuits", "twitter": "tuiter", "tweetear": "tuitear"}
+
+
+def sigla_con_y(t):
+    """m284: «E&N» → «e ene», «AT&T» → «a te te» (como se dice: letra por letra, la «&» no suena)."""
+    return RE_SIGLA_Y.sub(lambda m: " ".join(NOMBRE_LETRA_ESCUCHA.get(c, c) for c in m.group(1) if c != "&"), t or "")
+
+
+# m426 (2026-11-19, serie): whisper escribe «el 1º de mayo» y la voz dijo «primero»: los ordinales con º/ª, a palabras
+ORDINALES_ESCUCHA = ["primer", "segund", "tercer", "cuart", "quint", "sext", "séptim", "octav", "noven", "décim"]
+RE_ORDINAL = re.compile(r"\b(10|[1-9])\s?([º°ª])")
+# m436/m440 (2026-11-19, serie): whisper pega la letra a los dígitos («S24» por «Ese veinticuatro», «ca2» por «CA-dos»)
+RE_LETRAS_DIGITOS = re.compile(r"\b(?!Q\d)([A-Za-zÑñ]{1,3})(?=\d)")   # «Q250» no: es dinero (numeros_es lo dice)
+
+
+def ordinal_a_palabras(m):
+    """m426: «1º» → «primero», «2ª» → «segunda», «3º» → «tercero»."""
+    return ORDINALES_ESCUCHA[int(m.group(1)) - 1] + ("a" if m.group(2) == "ª" else "o")
+
+
+def letra_por_nombre(toks):
+    """m436: una letra suelta vale lo mismo que su nombre («s» ≡ «ese»): para cotejar «S24» con «Ese veinticuatro»."""
+    return [tokens_escucha(NOMBRE_LETRA_ESCUCHA.get(w.upper(), w))[0] if len(w) == 1 and w.isalpha() else w for w in toks]
+
+
 def tokens_escucha(texto, oido=False):
     """Palabras comparables: minúsculas, sin tildes ni puntuación, sin género en los numerales (una/uno → un,
     doscientas → doscientos). En lo oído, antes, el punto de miles de whisper («4.464», «12.878») se quita, la coma
-    decimal («1,8») pasa a punto y los dígitos a palabras con numeros_es, igual que la locución."""
+    decimal («1,8») pasa a punto, los ordinales («1º», «2ª») a palabras (m426), las letras pegadas a dígitos se separan
+    («S24» → «S 24», m436) y los dígitos a palabras con numeros_es, igual que la locución."""
     t = texto or ""
     if oido:
+        t = RE_ORDINAL.sub(ordinal_a_palabras, t)
+        t = RE_LETRAS_DIGITOS.sub(r"\1 ", t)
         # whisper escribe en romanos los siglos y los ordinales («siglo XIX»): a dígitos, y luego a palabras
         t = re.sub(r"\b[IVX]{2,}\b", lambda m: str(romano_a_entero(m.group(0)) or m.group(0)), t)
         t = re.sub(r"(?<![\d.])\d{1,3}(?:\.\d{3})+(?![.,]?\d)", lambda m: m.group(0).replace(".", ""), t)
@@ -6054,9 +6248,11 @@ def tokens_escucha(texto, oido=False):
         except ValueError:
             pass
         NE.AVISOS.clear()
+    t = sigla_con_y(t)   # m284: «E&N» → «e ene» (en lo esperado y en lo oído)
     t = unicodedata.normalize("NFKD", t.lower())
     t = "".join(c for c in t if not unicodedata.combining(c))
-    return [re.sub(r"cientas$", "cientos", _GENERO.get(w, w)) for w in re.findall(r"[a-z0-9]+", t)]
+    return [re.sub(r"cientas$", "cientos", _GENERO.get(w, OIDO_IGUAL.get(w, w) if oido else w))
+            for w in re.findall(r"[a-z0-9]+", t)]
 
 
 _PEQUENOS = {}
@@ -6141,6 +6337,8 @@ def comparar_escucha(segmentos, oido, omitir=None, scribe=None):
         num = any(numerico[i] for i in resto)
         if not num and resto and j2 > j1 and clave_fonetica("".join(esperado[i] for i in resto)) == clave_fonetica("".join(oidos[j1:j2])):
             continue   # suena igual (homófonos, palabras juntas o separadas): whisper lo escribió distinto, la voz lo dijo bien
+        if resto and j2 > j1 and letra_por_nombre([esperado[i] for i in resto]) == letra_por_nombre(oidos[j1:j2]):
+            continue   # m436: «ese» y «s» (whisper escribió «S24» por «Ese veinticuatro»): la letra suena como su nombre
         if resto and j2 > j1 and hora_equivalente([esperado[i] for i in resto], oidos[j1:j2]):
             continue   # m038: «las diez y cinco» (la forma antigua de las 10:05) que whisper oye como «las 15»
         distintos += max(len(resto), j2 - j1) if resto else 0
@@ -6180,7 +6378,7 @@ def cmd_whisper(a):
     return 0
 
 
-ESCUCHA_REGLAS = 2   # versión de las reglas de cotejo: al cambiarlas, lo ya oído se vuelve a cotejar (sin volver a correr whisper)
+ESCUCHA_REGLAS = 3   # (3: m284 siglas con &, m241 «tweet») versión de las reglas de cotejo: al cambiarlas, lo ya oído se vuelve a cotejar (sin volver a correr whisper)
 RE_NOMBRE = re.compile(r"[A-ZÁÉÍÓÚÑ][\wáéíóúñüÁÉÍÓÚÑ'’-]*")
 RE_ORACION = re.compile(r"[.!?…:;]+|[¿¡«»\"“”()\[\]—–]|\n")
 PARTICULAS_NOMBRE = ("de", "del", "la", "las", "los")
@@ -6336,6 +6534,7 @@ def cmd_escuchar(a):
         print("AVISO V11: sin whisper-cli o sin modelo (%s): la escucha se salta · brew install whisper-cpp · make whisper" % rel(modelo))
         return 0
     solo = {int(x) for x in a.solo.split(",")} if a.solo else None
+    a_mano = {int(x) for x in a.oido.split(",")} if getattr(a, "oido", None) else set()
     ruta = os.path.join(trabajo, "audio", "escucha.json")
     informe = leer(ruta) if os.path.exists(ruta) else {"escenas": {}}
     informe.setdefault("escenas", {})
@@ -6355,6 +6554,10 @@ def cmd_escuchar(a):
         if reg is None:
             escribir(ruta, informe)   # lo ya oído en esta corrida no se pierde
             return falla("whisper-cli falló en E%d: %s" % (n, error))
+        previo = informe["escenas"].get(str(n)) or {}
+        visto = reg["huella_audio"] if n in a_mano else previo.get("a_mano")
+        if visto and visto == reg["huella_audio"]:   # m426: `--oido N` = esta voz ya se oyó a mano y está bien
+            reg = dict(reg, a_mano=visto, faltas=[], avisos=list(reg["avisos"]) + ["revisada a mano: %s" % f for f in reg["faltas"]])
         informe["escenas"][str(n)] = reg
         reusadas += como != "whisper"
         oidas += como == "whisper"
@@ -6794,6 +6997,8 @@ def main():
     p.add_argument("--solo", help="escenas, p. ej. 2,5")
     p.add_argument("--modelo", help="modelo ggml (por defecto el de make whisper o HILOS_WHISPER)")
     p.add_argument("--de-nuevo", dest="de_nuevo", action="store_true", help="vuelve a escuchar también las escenas que no cambiaron (por defecto se reusa audio/escucha.json por huella)")
+    p.add_argument("--oido", help="escenas que alguien oyó a mano y están bien, p. ej. 3,10 (m426): sus faltas de V11 pasan a "
+                   "aviso mientras su voz no cambie (queda en audio/escucha.json como a_mano = huella del audio)")
     sub.add_parser("whisper", help="baja el modelo ggml-small de whisper.cpp una sola vez")
     p = sub.add_parser("montar")
     p.add_argument("trabajo")
@@ -6802,8 +7007,8 @@ def main():
     p = sub.add_parser("descargar")
     p.add_argument("trabajo")
     x = p.add_mutually_exclusive_group(required=True)
-    x.add_argument("--estado", nargs="+", help="estado de creative_get_flow_run_status (uno o varios archivos, o «-» = stdin): "
-                   "JSON tal cual o el texto pegado con lo que traiga alrededor")
+    x.add_argument("--estado", nargs="+", help="estado de creative_get_flow_run_status (uno o varios archivos, una carpeta con "
+                   "ellos —m441—, o «-» = stdin): JSON tal cual o el texto pegado con lo que traiga alrededor")
     x.add_argument("--nodos", help='el estado llegó en el chat: JSON {"s1": {"voz": url, "palabras": url, "creditos": n}, "7": {…}} con las '
                    "dos URL de cada nodo de `voz` (el resto sale de locucion.json)")
     x.add_argument("--voz")

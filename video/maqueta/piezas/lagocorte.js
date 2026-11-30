@@ -13,7 +13,8 @@
 // - CON VIDA (seek puro, todo de t): el cardumen se mece junto y cada pez baten la cola y cabecea; la barda y la basura
 //   suben y bajan con el oleaje; el carrizo, las plantas del fondo y las copas se mecen; partículas que flotan en el agua.
 // - «resaltar» la pieza: las fibras se encienden en el acento una tras otra (de izquierda a derecha) en lo que dura el
-//   resalte y se quedan encendidas; antes no se ven (un pez marcado es igual a uno limpio) y los limpios siguen grises.
+//   resalte y se quedan encendidas; antes no se ven (un pez marcado es igual a uno limpio) y a la vez los limpios —los del
+//   centro del cardumen, en primer plano, pegados al vidrio— se apagan a gris parejo.
 // Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin); sin texto ni números.
 (function (MAQ) {
   const UL = 26, UR = 30, WV = 11, DB = 30, DW = 24, HT = 1.6, UO = -9, VC = 2, WC = 4.5, DC = 2.2, SUB = 0.2;
@@ -466,13 +467,17 @@
         }
         const gCuerpo = malla.geometria(cuerpo), gCola = malla.geometria(cola);
         const matPez = malla.material({});   // fuera de `mats`: el resalte no aclara los peces (los limpios se quedan como están)
+        // los limpios: el mismo pez, que se apaga a GRIS parejo (sin el lomo ni el plateado) mientras el resalte enciende las
+        // fibras de los demás; antes del resalte son iguales a todos
+        const matLimpio = malla.material({});
+        matLimpio.uniforms.cTinte.value.copy(sube(tonos.muro.clone().lerp(tonos.asfalto, 0.45), 1.25));
         // fibras: no se ven hasta que el resalte las enciende, una tras otra (aR = su turno): antes, un pez marcado es igual a uno limpio
         const uN = { value: 0 }, uBF = { value: 1 }, uPx = { value: 1 };
         const matFibra = new THREE.ShaderMaterial({ uniforms: { ...uComun(), uN, uBF, uNoche: { value: noche ? 1 : 0 }, cOn: { value: cFibra.clone() }, cOff: { value: cTracto.clone() } },
           side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4,
           vertexShader: "attribute float aR; uniform float uN; varying float vK; varying vec3 vPos; void main(){ vK = clamp(uN - aR, 0.0, 1.0); vPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
           fragmentShader: GLSL_COMUN + "uniform vec3 cOn, cOff; uniform float uBF, uNoche; varying float vK; varying vec3 vPos; void main(){ if (vK <= 0.002) discard; vec3 c = mix(cOff, cOn * (1.35 + 0.6 * uNoche) * uBF, vK); gl_FragColor = vec4(salida(niebla(c, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0); }" });
-        const matHalo = new THREE.ShaderMaterial({ uniforms: { uN, uBF, uPx, uTi, cA: { value: cFibra.clone() }, uK: { value: noche ? 0.85 : 0.7 } },
+        const matHalo = new THREE.ShaderMaterial({ uniforms: { uN, uBF, uPx, uTi, cA: { value: cFibra.clone() }, uK: { value: noche ? 0.45 : 0.35 } },   // halo suave: las hebras, no un punto
           transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
           vertexShader: "attribute float aR, aS; uniform float uN, uPx; varying float vK, vR; void main(){ vK = clamp(uN - aR, 0.0, 1.0); vR = aR; vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = vK > 0.0 ? clamp(aS * uPx / max(1e-3, -mv.z), 4.0, 90.0) : 0.0; }",
           fragmentShader: sRGB + "uniform vec3 cA; uniform float uK, uTi, uBF; varying float vK, vR; void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; if (r > 1.0) discard; float a = vK * uK * uBF * (exp(-r * r * 4.0) * 0.8 + exp(-r * r * 30.0) * 0.5) * (0.85 + 0.15 * sin(uTi * 2.2 + vR * 1.7)); if (a < 0.004) discard; gl_FragColor = vec4(srgb(cA) * a, a); }" });
@@ -515,25 +520,37 @@
         const Lb = Math.min(Lobj, N > 1 ? dmin / 1.14 : 2.2, 2.2);                           // con margen para el vaivén: nadie se toca
         // el cardumen nada hacia un lado (casi todos), y se encienden de izquierda a derecha (mirando la cara del corte)
         const rumboC = (p.semilla % 2) ? 1 : -1;
-        const orden = Array.from({ length: N }, (_, i) => i).sort((a, b) => hz(a, 150) - hz(b, 150));
+        // los LIMPIOS (sin marca) son los del centro bajo del cardumen (se ven en cualquier encuadre de los peces), separados entre
+        // sí, y nadan en PRIMER PLANO (pegados al vidrio del corte); los marcados son el resto
+        const NL = N - NM, limpio = new Array(N).fill(false);
+        if (NM > 0 && NL > 0) {
+          const zL = zc - 0.5 * SB, dL = (i) => Math.hypot((U[i] - uc) / SA, (Z[i] - zL) / SB);   // abajo al centro: lejos del pin «<id>.peces»
+          const cen = Array.from({ length: N }, (_, i) => i).sort((a, b) => dL(a) - dL(b));
+          const elegidos = [];
+          for (const i of cen) { if (elegidos.length >= NL) break; if (elegidos.every((j) => met(i, j, U, Z) > Lobj * 2.6)) elegidos.push(i); }
+          for (const i of cen) { if (elegidos.length >= NL) break; if (!elegidos.includes(i)) elegidos.push(i); }
+          for (const i of elegidos) limpio[i] = true;
+        }
+        const orden = Array.from({ length: N }, (_, i) => i).filter((i) => NL === 0 || NM === 0 ? true : !limpio[i]).sort((a, b) => hz(a, 150) - hz(b, 150));
         const marcados = orden.slice(0, NM).sort((a, b) => (U[a] - 0.25 * Z[a]) - (U[b] - 0.25 * Z[b]));
         const marca = new Array(N).fill(-1); marcados.forEach((i, k) => { marca[i] = k; });
         const peces = [];
         for (let i = 0; i < N; i++) {
           const u = U[i], z = Z[i], Lp = Lb * tam[i], dir = hz(i, 154) < 0.9 ? rumboC : -rumboC;
-          const v = -WV + 1.2 + 1.1 * hz(i, 155);
+          const v = limpio[i] ? -WV + 0.55 : -WV + 1.2 + 1.1 * hz(i, 155);      // el limpio, delante de todos
           const g = new THREE.Group(); scene.add(g);
-          const mc = new THREE.Mesh(gCuerpo, matPez); mc.frustumCulled = false; mc.renderOrder = 5; g.add(mc);
-          const mk = new THREE.Mesh(gCola, matPez); mk.frustumCulled = false; mk.renderOrder = 5; mk.position.set(xq(1) + 0.01, yc(1), 0); g.add(mk);
+          const mp = limpio[i] ? matLimpio : matPez;
+          const mc = new THREE.Mesh(gCuerpo, mp); mc.frustumCulled = false; mc.renderOrder = 5; g.add(mc);
+          const mk = new THREE.Mesh(gCola, mp); mk.frustumCulled = false; mk.renderOrder = 5; mk.position.set(xq(1) + 0.01, yc(1), 0); g.add(mk);
           if (marca[i] >= 0) {
             const fb = { pos: [], col: [], idx: [] }, nf = 2 + Math.floor(2 * hz(i, 156));
             for (let k = 0; k < nf; k++) { const s0 = 0.04 + 0.5 * hz(i * 5 + k, 157), s1 = Math.min(0.98, s0 + 0.28 + 0.2 * hz(i * 5 + k, 158));
-              for (const sd of [1, -1]) banda(fb, s0, s1, 0.03, 0.012, sd, null, 2 + k, 0.012, k * 1.7); }
+              for (const sd of [1, -1]) banda(fb, s0, s1, 0.045, 0.012, sd, null, 2 + k, 0.014, k * 1.7); }   // hebras anchas: se leen a 40 m
             const gF = new THREE.BufferGeometry(); gF.setAttribute("position", new THREE.BufferAttribute(new Float32Array(fb.pos), 3));
             gF.setAttribute("aR", new THREE.BufferAttribute(new Float32Array(fb.pos.length / 3).fill(marca[i]), 1)); gF.setIndex(fb.idx);
             const mf = new THREE.Mesh(gF, matFibra); mf.frustumCulled = false; mf.renderOrder = 6; g.add(mf);
             const gH = new THREE.BufferGeometry(); gH.setAttribute("position", new THREE.BufferAttribute(new Float32Array([0.03, yc(0.52) - 0.025, 0.12]), 3));
-            gH.setAttribute("aR", new THREE.BufferAttribute(new Float32Array([marca[i]]), 1)); gH.setAttribute("aS", new THREE.BufferAttribute(new Float32Array([0.55 * Lp * M]), 1));
+            gH.setAttribute("aR", new THREE.BufferAttribute(new Float32Array([marca[i]]), 1)); gH.setAttribute("aS", new THREE.BufferAttribute(new Float32Array([0.42 * Lp * M]), 1));
             const mh = new THREE.Points(gH, matHalo); mh.frustumCulled = false; mh.renderOrder = 11; g.add(mh);
           }
           peces.push({ g, cola: mk, u, v, z, Lp, dir, w: 0.3 + 0.25 * hz(i, 160), fc: 1.3 + 1.0 * hz(i, 161), a: hz(i, 162) * TAU, b: hz(i, 163) * TAU, cw: Lb, rh: Lb * 0.5 });
@@ -548,7 +565,7 @@
         const camisas = [tonos.mal.clone(), tonos.medio.clone(), tonos.bien.clone(), tonos.muro.clone().multiplyScalar(0.9)];
         const flP = NPe ? ctx.flota("persona", NPe, { tamano: K, lev: 0, orden: 6, semilla: p.semilla % 991, color: (i) => camisas[(i + p.semilla) % camisas.length], pose: "de_pie" }) : null;
 
-        return { id: p.id, mats, uTi, uN, uBF, uPx, NM, peces, resaltes, flP, gente, E, M, r };
+        return { id: p.id, mats, uTi, uN, uBF, uPx, NM, matLimpio, peces, resaltes, flP, gente, E, M, r };
       });
     },
     en(t, lista, ctx) {
@@ -562,6 +579,7 @@
         let n = 0;
         for (const e of s.resaltes) if (t >= e.t) n = Math.max(n, clamp((t - e.t - 0.2) / Math.max(0.5, (e.dur || 2) - 0.7), 0, 1) * s.NM);
         s.uN.value = n; s.uBF.value = 1 + 0.35 * kb;
+        s.matLimpio.uniforms.uTinte.value = s.NM ? 0.78 * clamp(n / s.NM, 0, 1) : 0;
         // los peces: se sostienen en el agua (vaivén corto), baten la cola y cabecean apenas
         for (const P of s.peces) {
           // el cardumen se mece junto (lento) y cada pez un poco por su lado: nunca tanto como para tocar a otro

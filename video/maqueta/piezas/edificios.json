@@ -17,6 +17,17 @@
    "tipo": "lugar",
    "requerido": false,
    "descripcion": "el edificio que está en ese lugar va en el acento todo el video (para uno que se nombra: `resaltar` con `elemento`)"
+  },
+  "fachadas": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "los edificios de ≥ 7 m o de ≥ 400 m² de planta llevan fachada (una fila de ventanas por piso, antepecho y parapeto) en vez de un prisma liso; de noche, parte de las filas se encienden"
+  },
+  "quitar": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "zonas de las que se sacan los edificios (otra pieza ocupa ese lugar: un cristal, una plaza): [{\"lugar\": …, \"radio_m\": 40} | {\"poligono\": [lugar o [lon, lat], …]}]; sale el que tiene un vértice o su centro adentro"
   }
  },
  "escalas": [
@@ -34,7 +45,12 @@
   "tipo": "edificios"
  },
  "nivel": "fondo",
- "contiene": [],
+ "contiene": [
+  "los edificios de OSM extruidos con su altura",
+  "fachadas con filas de ventanas por piso y antepecho (≥ 7 m o ≥ 400 m²)",
+  "parapeto alrededor del techo",
+  "ventanas encendidas de noche"
+ ],
  "animado": false,
  "gente": false,
  "distancia_m": [

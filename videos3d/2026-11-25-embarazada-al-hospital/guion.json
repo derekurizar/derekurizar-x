@@ -1,0 +1,1326 @@
+{
+  "tipo": "video3d",
+  "version": 1,
+  "estilo": {
+    "id": "noche",
+    "razon": "La idea visual es una sola línea encendida que cruza la sierra a oscuras hasta un punto de luz (el hospital): `noche` deja la ruta como lo único en el acento y da el tono grave del tema. Las escenas de cerca (la casa, el camino, el hospital y las demoras) van en `dia`: gente haciendo algo, cosas asentadas con su sombra, y que la escena humana no se lea como desastre nocturno inventado (no hay hecho que diga a qué hora empieza un parto).",
+    "confianza": "alta",
+    "candidatos": [
+      "noche",
+      "color"
+    ],
+    "propuesta_por_mundo": {
+      "verapaz": "noche",
+      "casa": "dia",
+      "camino": "dia",
+      "hospital": "dia",
+      "demoras": "dia"
+    },
+    "por_mundo": {
+      "verapaz": "noche",
+      "casa": "dia",
+      "camino": "dia",
+      "hospital": "dia",
+      "demoras": "dia"
+    }
+  },
+  "idea_visual": "La puerta de emergencia se abre para una madre que llega: el mapa enciende las 2 h 20 de viaje desde una aldea de Alta Verapaz, la casa y el camino lo cuentan, y los cuatro montones de las demoras muestran que lo que más pesa es la atención al llegar.",
+  "protagonista": "hospital",
+  "mundos": {
+    "verapaz": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3.0,
+      "estilo": "noche",
+      "protagonista": "ruta-panzamala",
+      "lugares": {
+        "panzamala": {
+          "lon": -90.034,
+          "lat": 15.452,
+          "nombre": "Panzamalá (aprox.)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        },
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal",
+          "grosor": 0.6
+        },
+        {
+          "id": "rios",
+          "tipo": "rios",
+          "hasta_orden": 2,
+          "grosor": 0.6
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": [
+            "coban",
+            "san-pedro-carcha",
+            "san-juan-chamelco",
+            "tactic",
+            "lanquin",
+            "santa-maria-cahabon",
+            "chisec"
+          ],
+          "encendidas": true
+        },
+        {
+          "id": "hospitales",
+          "tipo": "luces",
+          "lugares": [
+            "coban",
+            "santa-catalina-la-tinta",
+            "fray-bartolome-de-las-casas"
+          ],
+          "encendidas": false
+        },
+        {
+          "id": "ruta-panzamala",
+          "tipo": "ruta",
+          "lugares": [
+            "panzamala",
+            "san-pedro-carcha",
+            "coban"
+          ]
+        }
+      ]
+    },
+    "casa": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 1124,
+      "tamano_m": 600,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "casa",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 220,
+          "semilla": 1124
+        },
+        {
+          "id": "casa",
+          "tipo": "casaparto",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 270,
+          "tamano": 1,
+          "familiares": 3,
+          "vecinos": 2,
+          "sale_s": 10.4,
+          "embarazada": "recostada",
+          "semilla": 1
+        },
+        {
+          "id": "esposo",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": "casa.corredor",
+          "pose": "hablar",
+          "tamano": 1
+        }
+      ],
+      "escena": {
+        "que_pasa": "El parto empieza dentro de la casa, en la cocina con el fogón en el piso; la comadrona la atiende con la familia al lado y, cuando algo se complica, un familiar sale por la vereda.",
+        "quien": "la embarazada (genérica, muñeco sin rostro), la comadrona y la familia que acompaña (esposo, suegra)",
+        "con_que": "la casa de tablas con techo de lámina y piso de tierra, el fogón, la palangana y la lona de la comadrona, la vereda",
+        "se_mueve": "el fuego del fogón y su humo; la comadrona la atiende; un familiar sale por la puerta de la cocina y se va por la vereda; la cámara entra por el corte de la cocina y luego sigue la vereda",
+        "sostiene": [
+          {
+            "que": "en el área rural la comadrona atiende el 37.2 % de los partos",
+            "hecho": "muerte-h20"
+          },
+          {
+            "que": "casa de tablas, techo de lámina y piso de tierra",
+            "hecho": "visual-casa-h01"
+          },
+          {
+            "que": "el parto dentro de la casa, en la cocina, con el fogón en el piso",
+            "hecho": "visual-casa-h02"
+          },
+          {
+            "que": "acompañan la comadrona y la familia",
+            "hecho": "visual-casa-h03"
+          },
+          {
+            "que": "la gabacha, el recipiente de metal y la lona de la comadrona",
+            "hecho": "visual-casa-h06"
+          },
+          {
+            "que": "la milpa de maíz y frijol alrededor",
+            "hecho": "visual-casa-h10"
+          },
+          {
+            "que": "sin postes ni cables",
+            "hecho": "visual-casa-h12"
+          },
+          {
+            "que": "la forma exacta de la casa, los vecinos y la ropa de las figuras",
+            "generico": true
+          },
+          {
+            "que": "la vereda angosta y quebrada",
+            "hecho": "visual-casa-h09"
+          },
+          {
+            "que": "la cama baja de tablones (una postura entre varias)",
+            "hecho": "visual-casa-h04"
+          },
+          {
+            "que": "un familiar que sale a buscar ayuda",
+            "hecho": "visual-casa-h07"
+          },
+          {
+            "que": "el patio, la leña y las casas de los vecinos",
+            "generico": true
+          },
+          {
+            "que": "que el parto que se complica obliga a llevarla al hospital",
+            "hecho": "camino-h01"
+          }
+        ],
+        "ilustrativa": "Una casa cualquiera de aldea: no es una casa de Panzamalá ni una persona real."
+      }
+    },
+    "camino": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 2207,
+      "tamano_m": 1600,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "traslado",
+      "lugares": {
+        "salida": {
+          "x": -300,
+          "y": 0,
+          "nombre": "Salida"
+        },
+        "cuesta": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Cuesta"
+        },
+        "llegada": {
+          "x": 320,
+          "y": 40,
+          "nombre": "Llegada"
+        }
+      },
+      "piezas": [
+        {
+          "id": "camino",
+          "tipo": "caminomonte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1.2,
+          "curvas": 2,
+          "pendiente_m": 40,
+          "guardavia": false,
+          "vehiculos": 2,
+          "camion": false,
+          "superficie": "neutra",
+          "cultivo": "ninguno",
+          "semilla": 2207
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.6,
+          "radio_m": 700,
+          "semilla": 2207
+        },
+        {
+          "id": "traslado",
+          "tipo": "actor",
+          "objeto": "carro",
+          "camino": "camino.carril-1",
+          "claves": [
+            {
+              "t": 49.0,
+              "s": "4%",
+              "vel_kmh": 30
+            }
+          ],
+          "tamano": 1.5
+        }
+      ],
+      "escena": {
+        "que_pasa": "El traslado de una embarazada por un camino de montaña: dos horas hasta Carchá y veinte minutos más hasta el hospital de Cobán, según el cálculo del MSPAS.",
+        "quien": "nadie",
+        "con_que": "un vehículo genérico por un camino de montaña con curvas, entre monte y pinos (sin decir su superficie)",
+        "se_mueve": "el vehículo genérico (la familia va adentro) sube las curvas y la cámara lo sigue; en la capa corre el tiempo",
+        "sostiene": [
+          {
+            "que": "2 h 20 min de travesía estimada de Panzamalá al Hospital de Cobán",
+            "hecho": "camino-h08"
+          },
+          {
+            "que": "norma del MSPAS: 60 min a pie al primer nivel, 60 min en carro al segundo",
+            "hecho": "camino-h07"
+          },
+          {
+            "que": "las muertes durante el traslado: complicaciones referidas desde lejos, con problemas en las vías",
+            "hecho": "muerte-h12"
+          },
+          {
+            "que": "el tipo de vehículo, la forma del camino y su vegetación",
+            "generico": true
+          },
+          {
+            "que": "un camino largo de montaña como idea de distancia (sin superficie ni kilómetros)",
+            "hecho": "visual-camino-h04"
+          },
+          {
+            "que": "tiempos del MSPAS en la capa, sin velocidades",
+            "hecho": "visual-camino-h03"
+          },
+          {
+            "que": "el firme neutro del camino, las curvas, el monte, los pinos y los otros vehículos (sin decir superficie ni cultivo)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un camino de montaña cualquiera: no es la ruta real de Panzamalá ni dice si es de tierra o asfalto; el hecho es el tiempo estimado frente a la norma."
+      }
+    },
+    "hospital": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "horizonte": "montanas",
+      "semilla": 3311,
+      "tamano_m": 900,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "hospital",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "hospital",
+          "tipo": "hospitalemergencia",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "esperan": 3,
+          "personal": 3,
+          "ambulancia": false,
+          "camilla_s": 2.0,
+          "semilla": 1
+        },
+        {
+          "id": "llega",
+          "tipo": "actor",
+          "objeto": "carro",
+          "puntos": [
+            [
+              9.8,
+              -21
+            ],
+            [
+              9.6,
+              -9
+            ],
+            [
+              6.2,
+              -4.6
+            ],
+            [
+              4.25,
+              -2.2
+            ],
+            [
+              4.1,
+              1
+            ]
+          ],
+          "claves": [
+            {
+              "t": 0,
+              "s": 0
+            },
+            {
+              "t": 3.6,
+              "s": "100%"
+            }
+          ],
+          "tamano": 1
+        },
+        {
+          "id": "madre",
+          "tipo": "actor",
+          "objeto": "embarazada",
+          "lugar": [
+            2.3,
+            2.6
+          ],
+          "rumbo": 90,
+          "pose": "apoyada",
+          "tamano": 1.3
+        },
+        {
+          "id": "acompana",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            2.3,
+            2.1
+          ],
+          "rumbo": 90,
+          "pose": "de_pie",
+          "tamano": 1.3
+        }
+      ],
+      "escena": {
+        "que_pasa": "Una embarazada llega a la entrada de emergencia de un hospital público, del brazo de un familiar, junto al vehículo que la trajo; el personal sale con la camilla a recibirla.",
+        "quien": "la embarazada (genérica, muñeco sin rostro), el familiar que la acompaña y el personal que sale con la camilla",
+        "con_que": "el edificio genérico, la entrada de emergencia, la camilla, un vehículo genérico",
+        "se_mueve": "el vehículo llega y se detiene; la puerta se abre y la camilla baja la rampa; la embarazada respira apoyada del brazo del familiar",
+        "sostiene": [
+          {
+            "que": "en 2023, el 49.4 % de las muertes maternas ocurrió en hospitales públicos",
+            "hecho": "muerte-h02"
+          },
+          {
+            "que": "un hospital público con emergencia y maternidad",
+            "hecho": "visual-hospital-h02"
+          },
+          {
+            "que": "camillas como parte del equipo del hospital",
+            "hecho": "visual-hospital-h05"
+          },
+          {
+            "que": "mucha gente atendida cada día",
+            "hecho": "visual-hospital-h01"
+          },
+          {
+            "que": "el vehículo que llega (no es una ambulancia ni el modo real de traslado)",
+            "generico": true
+          },
+          {
+            "que": "el edificio, la rampa, el alero, las pocas personas en las bancas y cómo se recibe a la paciente",
+            "generico": true
+          },
+          {
+            "que": "la embarazada y quien la acompaña (figuras genéricas, no personas reales)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Un hospital público cualquiera, con el rótulo vacío: no es el Hospital Regional de Cobán."
+      },
+      "carriles": 2
+    },
+    "demoras": {
+      "escala": "esquema",
+      "receta": "plaza",
+      "horizonte": "colinas",
+      "semilla": 4404,
+      "tamano_m": 400,
+      "estilo": "dia",
+      "hora": "dia",
+      "protagonista": "demoras",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "demoras",
+          "tipo": "demoras",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "conteos": [
+            "105",
+            "40",
+            "16",
+            "239"
+          ],
+          "estaciones": [
+            "casa",
+            "cruce",
+            "camino",
+            "hospital"
+          ],
+          "llenado_s": 1.5,
+          "separacion_m": 12,
+          "destaca": 0,
+          "semilla": 1,
+          "llenan": [
+            "2.2",
+            "3.8",
+            "12.1",
+            "17.3"
+          ],
+          "tamano_figura": 3.5,
+          "arboles": 0.5
+        }
+      ],
+      "escena": {
+        "que_pasa": "Las 400 muertes maternas de 2019 se reparten en las cuatro demoras que cuenta el MSPAS: no reconocer el peligro, no decidir buscar atención, no tener acceso y no recibir atención oportuna y de calidad en el servicio.",
+        "quien": "nadie",
+        "con_que": "cuatro estaciones en fila (casa, encrucijada, tramo de camino, puerta de hospital) con su montón",
+        "se_mueve": "cada montón se llena cuando la voz lo nombra; el del acceso queda chico y el de la atención en el servicio crece hasta ser el mayor; el humo del fogón de la casa",
+        "sostiene": [
+          {
+            "que": "las cuatro demoras del MSPAS, en ese orden",
+            "hecho": "visual-demoras-h01"
+          },
+          {
+            "que": "105, 40, 16 y 239 de 400 muertes por demora (2019)",
+            "hecho": "visual-demoras-h02"
+          },
+          {
+            "que": "la forma de las estaciones y de las figuras",
+            "generico": true
+          },
+          {
+            "que": "las tres primeras del lado de la comunidad y la cuarta del lado del servicio de salud",
+            "hecho": "visual-demoras-h03"
+          },
+          {
+            "que": "la cuarta como servicio de salud en general; la puerta de hospital es convención de dibujo",
+            "hecho": "visual-demoras-h05"
+          },
+          {
+            "que": "cada figura en una sola demora (clasificación del MSPAS)",
+            "hecho": "visual-demoras-h04"
+          }
+        ],
+        "ilustrativa": "Un mecanismo: cada figura es una muerte contada por el MSPAS en 2019; las estaciones no son lugares reales."
+      }
+    }
+  },
+  "pie": "Relieve: Mapzen · Frontera: Natural Earth · Carreteras, ríos y lugares: © OpenStreetMap",
+  "gancho": {
+    "id": "g4",
+    "familia": "ruptura",
+    "elegido_por": "usuario"
+  },
+  "narracion": "En Guatemala, llegar al hospital no siempre salva a una madre. En 2023 murieron 316 mujeres por causas maternas: 49.4 % en hospitales públicos, 33 % en su casa. ¿Pesa más el camino o lo que pasa al llegar? Mira Panzamalá, un sector de San Pedro Carchá, en Alta Verapaz, con 7,893 habitantes. Su hospital es el Regional de Cobán, uno de los 3 de todo el departamento. El Ministerio de Salud calcula el viaje en 2 horas con 20 minutos. Imagina a una madre en una aldea cualquiera. En 2014-2015, en el área rural, una comadrona atendía el 37.2 % de los partos. Si el parto se complica, hay que salir hacia el hospital. La norma del Ministerio pide un servicio de primer nivel a 60 minutos a pie y uno de segundo nivel a 60 minutos en carro. Desde Panzamalá, el Ministerio estima 2 horas solo hasta la sede de salud de Carchá. En 2019, 33 mujeres murieron en el traslado: el 8 % de las muertes maternas. El Ministerio cuenta 4 demoras: no reconocer el peligro, no decidir buscar ayuda, no poder llegar y no recibir a tiempo una buena atención. En 2019, por no poder llegar murieron 16 de 400 mujeres. Por no recibir a tiempo una buena atención, 239 mujeres. Las 2 horas con 20 minutos de camino pesan. Pero en el país, lo que más madres se lleva es la atención al llegar.",
+  "escenas": [
+    {
+      "mundo": "hospital",
+      "secuencia": 1,
+      "texto": "En Guatemala, llegar al hospital no siempre salva a una madre.",
+      "titular": {
+        "kicker": "MUERTES MATERNAS · GUATEMALA",
+        "texto": "Llegar al hospital no basta"
+      },
+      "camara": [
+        {
+          "mira": "hospital.rampa",
+          "dist_m": 34,
+          "azimut": 104,
+          "elevacion": 13
+        },
+        {
+          "al": "fin",
+          "mira": "hospital.llegada",
+          "dist_m": 27,
+          "azimut": 110,
+          "elevacion": 12
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0,
+          "dur": 2.2,
+          "tipo": "resaltar",
+          "lugar": "hospital.entrada",
+          "sfx": "impacto"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "al hospital",
+          "lugar": "hospital.entrada",
+          "texto": "Emergencia",
+          "sub": "Hospital genérico"
+        }
+      ],
+      "n": 1,
+      "tipo": "gancho"
+    },
+    {
+      "n": 2,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "hospital",
+      "texto": "En 2023 murieron 316 mujeres por causas maternas: 49.4 % en hospitales públicos, 33 % en su casa.",
+      "titular": {
+        "kicker": "2023 · MUERTES MATERNAS",
+        "texto": "Dónde murieron"
+      },
+      "camara": [
+        {
+          "dice": "murieron 316 mujeres",
+          "mira": "hospital.llegada",
+          "dist_m": 32,
+          "azimut": 118,
+          "elevacion": 16
+        },
+        {
+          "al": "fin",
+          "mira": "hospital.entrada",
+          "dist_m": 40,
+          "azimut": 124,
+          "elevacion": 20
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "en hospitales públicos",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "hospital.entrada"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "316 mujeres",
+          "valor": "316",
+          "rotulo": "muertes maternas en 2023",
+          "cifra": "muerte-c01",
+          "fuente": "MSPAS vía AGN",
+          "dura": 3.2
+        },
+        {
+          "dice": "49.4 % en hospitales",
+          "valor": "49.4 %",
+          "rotulo": "en hospitales públicos",
+          "cifra": "muerte-c03",
+          "fuente": "MSPAS vía AGN",
+          "dura": 2.9
+        },
+        {
+          "dice": "33 % en su casa",
+          "valor": "33 %",
+          "rotulo": "en su casa",
+          "cifra": "muerte-c04",
+          "fuente": "MSPAS vía AGN"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "verapaz",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "¿Pesa más el camino o lo que pasa al llegar? Mira Panzamalá, un sector de San Pedro Carchá, en Alta Verapaz, con 7,893 habitantes.",
+      "titular": {
+        "kicker": "ALTA VERAPAZ",
+        "texto": "De la aldea al hospital"
+      },
+      "camara": [
+        {
+          "mira": "coban",
+          "dist_km": 160,
+          "azimut": 0,
+          "elevacion": 58
+        },
+        {
+          "dice": "Mira Panzamalá",
+          "mira": [
+            -90.17,
+            15.47
+          ],
+          "dist_km": 80,
+          "azimut": 5,
+          "elevacion": 52
+        },
+        {
+          "al": "fin",
+          "mira": [
+            -90.17,
+            15.47
+          ],
+          "dist_km": 70,
+          "azimut": 10,
+          "elevacion": 50
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Mira Panzamalá",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "panzamala",
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "Mira Panzamalá",
+          "lugar": "panzamala",
+          "texto": "Panzamalá",
+          "sub": "Ubicación aproximada"
+        },
+        {
+          "dice": "San Pedro Carchá",
+          "lugar": "san-pedro-carcha",
+          "texto": "San Pedro Carchá"
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "7,893",
+          "valor": "7,893",
+          "rotulo": "habitantes del sector",
+          "cifra": "camino-c16",
+          "fuente": "MSPAS/OPS, RISS Alta Verapaz"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "tipo": "desarrollo",
+      "acto": 1,
+      "secuencia": 1,
+      "mundo": "verapaz",
+      "texto": "Su hospital es el Regional de Cobán, uno de los 3 de todo el departamento. El Ministerio de Salud calcula el viaje en 2 horas con 20 minutos.",
+      "camara": [
+        {
+          "dice": "uno de los 3",
+          "mira": [
+            -90.1,
+            15.56
+          ],
+          "dist_km": 175,
+          "azimut": 0,
+          "elevacion": 56
+        },
+        {
+          "dice": "calcula el viaje",
+          "mira": "san-pedro-carcha",
+          "dist_km": 50,
+          "azimut": 20,
+          "elevacion": 45
+        },
+        {
+          "al": "fin",
+          "mira": "coban",
+          "dist_km": 45,
+          "azimut": 25,
+          "elevacion": 44
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "uno de los 3",
+          "dur": 2.0,
+          "tipo": "encender",
+          "lugares": [
+            "coban",
+            "santa-catalina-la-tinta",
+            "fray-bartolome-de-las-casas"
+          ]
+        },
+        {
+          "dice": "calcula el viaje",
+          "dur": 4.5,
+          "tipo": "energizar",
+          "pieza": "ruta-panzamala",
+          "desde": "panzamala",
+          "hasta": "coban",
+          "pulsos": 2
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "el Regional de Cobán",
+          "lugar": "coban",
+          "texto": "Hospital Regional de Cobán"
+        },
+        {
+          "dice": "uno de los 3",
+          "lugar": "santa-catalina-la-tinta",
+          "texto": "Hospital",
+          "dura": 2.0
+        },
+        {
+          "dice": "uno de los 3",
+          "lugar": "fray-bartolome-de-las-casas",
+          "texto": "Hospital",
+          "dura": 2.0
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "3",
+          "valor": "3",
+          "rotulo": "hospitales en Alta Verapaz",
+          "cifra": "camino-c03",
+          "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+          "dura": 4.0
+        },
+        {
+          "dice": "2 horas con 20 minutos",
+          "valor": "140 min",
+          "rotulo": "viaje estimado al hospital",
+          "cifra": "camino-c06",
+          "fuente": "MSPAS/OPS, RISS Alta Verapaz"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "casa",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Imagina a una madre en una aldea cualquiera. En 2014-2015, en el área rural, una comadrona atendía el 37.2 % de los partos.",
+      "titular": {
+        "kicker": "UNA ALDEA · ESQUEMA",
+        "texto": "El parto empieza en casa"
+      },
+      "camara": [
+        {
+          "mira": "casa.cocina",
+          "dist_m": 22,
+          "azimut": 30,
+          "elevacion": 30
+        },
+        {
+          "dice": "una comadrona",
+          "mira": "casa.cocina",
+          "dist_m": 10,
+          "azimut": 0,
+          "elevacion": 20
+        },
+        {
+          "al": "fin",
+          "mira": "casa.cocina",
+          "dist_m": 9,
+          "azimut": -10,
+          "elevacion": 18
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "una comadrona",
+          "lugar": "casa.cocina",
+          "texto": "La comadrona",
+          "sub": "en la cocina",
+          "hasta": 6,
+          "alto": 1.2
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "37.2 %",
+          "valor": "37.2 %",
+          "rotulo": "de los partos rurales, con comadrona",
+          "cifra": "muerte-c34",
+          "fuente": "ENSMI 2014-2015"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 2,
+      "mundo": "casa",
+      "texto": "Si el parto se complica, hay que salir hacia el hospital.",
+      "camara": [
+        {
+          "al": "fin",
+          "mira": "casa.cocina",
+          "dist_m": 20,
+          "azimut": 35,
+          "elevacion": 26
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "camino",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "La norma del Ministerio pide un servicio de primer nivel a 60 minutos a pie y uno de segundo nivel a 60 minutos en carro.",
+      "titular": {
+        "kicker": "UN CAMINO DE MONTAÑA · ESQUEMA",
+        "texto": "La norma: una hora"
+      },
+      "camara": [
+        {
+          "mira": {
+            "actor": "traslado"
+          },
+          "dist_m": 70,
+          "azimut": 200,
+          "elevacion": 42
+        },
+        {
+          "al": "fin",
+          "mira": {
+            "actor": "traslado"
+          },
+          "dist_m": 55,
+          "azimut": 230,
+          "elevacion": 38
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "60 minutos a pie",
+          "valor": "60 min",
+          "rotulo": "a pie, al primer nivel (norma)",
+          "cifra": "camino-c07",
+          "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+          "dura": 2.9
+        },
+        {
+          "dice": "en carro",
+          "valor": "60 min",
+          "rotulo": "en carro, al segundo nivel (norma)",
+          "cifra": "camino-c15",
+          "fuente": "MSPAS/OPS, RISS Alta Verapaz",
+          "dura": 2.9
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "camino",
+      "texto": "Desde Panzamalá, el Ministerio estima 2 horas solo hasta la sede de salud de Carchá.",
+      "camara": [
+        {
+          "dice": "2 horas solo",
+          "mira": {
+            "actor": "traslado"
+          },
+          "dist_m": 75,
+          "azimut": 270,
+          "elevacion": 35
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "2 horas",
+          "valor": "120 min",
+          "rotulo": "solo hasta la sede de Carchá (estimado)",
+          "cifra": "camino-c17",
+          "fuente": "MSPAS/OPS, RISS Alta Verapaz"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "tipo": "desarrollo",
+      "acto": 2,
+      "secuencia": 3,
+      "mundo": "camino",
+      "texto": "En 2019, 33 mujeres murieron en el traslado: el 8 % de las muertes maternas.",
+      "titular": {
+        "kicker": "2019 · EN EL TRASLADO",
+        "texto": "Murieron en el camino"
+      },
+      "camara": [
+        {
+          "mira": "camino.curva",
+          "dist_m": 200,
+          "azimut": 300,
+          "elevacion": 60
+        },
+        {
+          "al": "fin",
+          "mira": "camino.curva",
+          "dist_m": 230,
+          "azimut": 320,
+          "elevacion": 66
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "33 mujeres",
+          "valor": "33",
+          "rotulo": "muertes maternas en el traslado",
+          "cifra": "muerte-c20",
+          "fuente": "MSPAS, informe de mortalidad materna 2019",
+          "dura": 2.5
+        },
+        {
+          "dice": "8 %",
+          "valor": "8 %",
+          "rotulo": "del total de 2019",
+          "cifra": "muerte-c47",
+          "fuente": "MSPAS, informe de mortalidad materna 2019"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "demoras",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "El Ministerio cuenta 4 demoras: no reconocer el peligro, no decidir buscar ayuda, no poder llegar y no recibir a tiempo una buena atención.",
+      "titular": {
+        "kicker": "LAS 4 DEMORAS · MSPAS",
+        "texto": "Dónde se pierde el tiempo"
+      },
+      "camara": [
+        {
+          "mira": [
+            0,
+            -17
+          ],
+          "dist_m": 122,
+          "azimut": 10,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": [
+            0,
+            -17
+          ],
+          "dist_m": 116,
+          "azimut": 14,
+          "elevacion": 38
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "no reconocer el peligro",
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-1",
+          "sfx": "whoosh"
+        },
+        {
+          "dice": "no decidir buscar ayuda",
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-2"
+        },
+        {
+          "dice": "no poder llegar",
+          "dur": 1.5,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-3"
+        },
+        {
+          "dice": "no recibir a tiempo una buena atención",
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "lugar": "demoras.estacion-4"
+        }
+      ],
+      "marcas": [
+        {
+          "dice": "no reconocer el peligro",
+          "lugar": "demoras.estacion-1",
+          "texto": "Reconocer el peligro",
+          "dura": 1.6,
+          "alto": 40
+        },
+        {
+          "dice": "no decidir buscar ayuda",
+          "lugar": "demoras.estacion-2",
+          "texto": "Decidir buscar ayuda",
+          "dura": 1.55,
+          "alto": 40
+        },
+        {
+          "dice": "no poder llegar",
+          "lugar": "demoras.estacion-3",
+          "texto": "Poder llegar",
+          "dura": 1.3,
+          "alto": 40
+        },
+        {
+          "dice": "no recibir a tiempo una buena atención",
+          "lugar": "demoras.estacion-4",
+          "texto": "Recibir buena atención",
+          "alto": 150
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "tipo": "desarrollo",
+      "acto": 3,
+      "secuencia": 4,
+      "mundo": "demoras",
+      "texto": "En 2019, por no poder llegar murieron 16 de 400 mujeres. Por no recibir a tiempo una buena atención, 239 mujeres.",
+      "titular": {
+        "kicker": "2019 · CONTADAS POR DEMORA",
+        "texto": "¿Qué pesa más?"
+      },
+      "camara": [
+        {
+          "dice": "16 de 400 mujeres",
+          "mira": [
+            0,
+            -18
+          ],
+          "dist_m": 120,
+          "azimut": 5,
+          "elevacion": 42
+        },
+        {
+          "dice": "239 mujeres",
+          "mira": [
+            4,
+            -20
+          ],
+          "dist_m": 118,
+          "azimut": 18,
+          "elevacion": 40
+        },
+        {
+          "al": "fin",
+          "mira": [
+            4,
+            -20
+          ],
+          "dist_m": 115,
+          "azimut": 22,
+          "elevacion": 40
+        }
+      ],
+      "cifras": [
+        {
+          "dice": "16 de 400 mujeres",
+          "valor": "16",
+          "rotulo": "por no poder llegar (de 400)",
+          "cifra": "muerte-c23",
+          "fuente": "MSPAS, informe de mortalidad materna 2019",
+          "dura": 4.5
+        },
+        {
+          "dice": "239 mujeres",
+          "valor": "239",
+          "rotulo": "por la atención en el servicio",
+          "cifra": "muerte-c24",
+          "fuente": "MSPAS, informe de mortalidad materna 2019"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "tipo": "cierre",
+      "acto": 3,
+      "secuencia": 5,
+      "mundo": "hospital",
+      "transicion": "fundido",
+      "fundido_s": 0.6,
+      "texto": "Las 2 horas con 20 minutos de camino pesan. Pero en el país, lo que más madres se lleva es la atención al llegar.",
+      "final": "En el país, lo que más madres se lleva es la atención al llegar.",
+      "camara": [
+        {
+          "mira": "hospital.llegada",
+          "dist_m": 30,
+          "azimut": 120,
+          "elevacion": 14
+        },
+        {
+          "al": "fin",
+          "mira": "hospital.rampa",
+          "dist_m": 34,
+          "azimut": 104,
+          "elevacion": 13
+        }
+      ],
+      "eventos": [
+        {
+          "dice": "Pero en el país",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "hospital.entrada",
+          "sfx": "grave"
+        },
+        {
+          "dice": "la atención al llegar",
+          "dur": 2.4,
+          "tipo": "resaltar",
+          "lugar": "hospital.rampa"
+        }
+      ],
+      "velo_dice": "Pero en el país, lo que más",
+      "consecuencia": {
+        "mecanismo": "perdida",
+        "quien": "las madres",
+        "verbo": "se lleva"
+      }
+    }
+  ],
+  "aviso": "Esquema · lugares y personas genéricos",
+  "palabra_clave": "muertes maternas",
+  "no_afirmar": [
+    "Que el camino o la distancia es lo que más mata: la demora de acceso pesó 4 % (16 de 400) y la de atención en el servicio 59.75 % (239) en 2019.",
+    "Coordenadas exactas de Panzamalá (OSM, no confirmado): el punto es una guía aproximada de dibujo, con aviso.",
+    "Kilómetros por tramo o distancia total (camino-c19 no confirmado): solo tiempos estimados del MSPAS.",
+    "Hamaca, camilla improvisada o caminata en Panzamalá: no hay hecho que diga cómo se traslada una embarazada desde ahí (la camilla de palos es Palo Grande, Chiantla).",
+    "Que las aldeas de Panzamalá no tengan carretera, o que el camino sea de terracería.",
+    "El modo de transporte real (pick-up, ambulancia, flete): el vehículo es genérico.",
+    "Montos de flete en Alta Verapaz (los Q300–Q1,100 son de Cuilco, Huehuetenango).",
+    "El caso de Campamac como hecho: es la versión del gobernador; si se usa, atribuido. En este borrador no se usa.",
+    "Que la protagonista sea una persona real o que su caso haya ocurrido: es genérica.",
+    "Que el Hospital Regional de Cobán sea el «segundo nivel» de la norma; la norma se dice tal cual (60 min a pie al primer nivel, 60 en carro al segundo).",
+    "Ninguna cifra 2023 por demora ni por lugar de tránsito (los desgloses por demora y el 8 % en tránsito son de 2019).",
+    "La hora del parto o del viaje (no hay hecho: escenas de día).",
+    "Que las 239 de la demora 4 murieron en la puerta de un hospital o en un hospital: la demora 4 es en los servicios de salud.",
+    "Que cada mujer tuvo una sola demora: el informe dice que pueden coincidir; la figura va en una sola (clasificación del MSPAS).",
+    "Causas de la demora 4 (saturación, colas, maltrato, insumos): no se dibujan salas llenas ni esperas.",
+    "Que el camino de Panzamalá sea de terracería, asfalto o lodo: el del esquema es un firme neutro sin cultivo.",
+    "Que la casa, la comadrona o la familia sean de Panzamalá o personas reales.",
+    "Que el hospital del esquema sea el Regional de Cobán, o cómo llegó y cómo se recibe a la paciente.",
+    "Ambulancia estacionada o una espera larga en el hospital: el esquema no la dibuja (visual-hospital-h06 no confirmado)."
+  ],
+  "caption": {
+    "tiktok": "Muertes maternas en Guatemala: en 2023 murieron 316 mujeres por causas maternas, el 49.4 % en hospitales públicos y el 33 % en su casa. Desde Panzamalá (San Pedro Carchá, Alta Verapaz) el MSPAS estima 2 h 20 min hasta el Hospital Regional de Cobán; la norma pide 60 min. En 2019, 33 murieron en el traslado (8 %), 16 de 400 por no poder llegar y 239 por la atención en el servicio de salud.\n\nFuentes: MSPAS, OPS, ENSMI 2014-2015, AGN.\n\n#Guatemala #MuertesMaternas #AltaVerapaz #Salud",
+    "instagram": "¿Qué pesa más: el camino hasta el hospital o lo que pasa al llegar?\n\nDesde Panzamalá, un sector de San Pedro Carchá (Alta Verapaz) con 7,893 habitantes, el MSPAS estima 2 horas con 20 minutos hasta el Hospital Regional de Cobán, uno de los 3 hospitales del departamento. La norma pide 60 minutos a pie al primer nivel y 60 en carro al segundo. En el área rural, el 37.2 % de los partos los atiende una comadrona.\n\nEn 2019, 33 mujeres murieron en el traslado: el 8 % de las muertes maternas. El MSPAS clasifica cada muerte en 4 demoras: por no poder llegar murieron 16 de 400; por no recibir a tiempo una buena atención en el servicio, 239.\n\nLa casa, el camino y el hospital del video son esquemas genéricos.\n\nFuentes: MSPAS, OPS (RISS Alta Verapaz), ENSMI 2014-2015, AGN.\n\n#Guatemala #MuertesMaternas #AltaVerapaz #Salud #Comadronas",
+    "facebook": "Desde Panzamalá, en San Pedro Carchá, el Ministerio de Salud estima 2 horas con 20 minutos de viaje hasta el Hospital Regional de Cobán. La norma pide 60 minutos.\n\nPero el camino no es lo que más pesa. En 2019, por no poder llegar murieron 16 de 400 mujeres por causas maternas; por no recibir a tiempo una buena atención en el servicio de salud, 239. En 2023 murieron 316, el 49.4 % en hospitales públicos y el 33 % en su casa.\n\nLa casa, el camino y el hospital del video son esquemas: no son lugares ni personas reales.\n\nFuentes: MSPAS, OPS, ENSMI 2014-2015, AGN.",
+    "shorts": "Muertes maternas en Guatemala: el camino o la atención al llegar #Shorts\n\nDesde Panzamalá (Alta Verapaz), 2 h 20 min hasta el hospital de Cobán según el MSPAS. En 2019, 16 de 400 muertes maternas fueron por no poder llegar y 239 por la atención en el servicio de salud.\n\nFuentes: MSPAS, OPS, AGN.\n\n#Guatemala #MuertesMaternas #AltaVerapaz"
+  },
+  "portada_t": "evento",
+  "ajustes": [
+    {
+      "fecha": "2026-11-25",
+      "escena": 2,
+      "elemento": "cifras:1",
+      "antes": {
+        "dura": 4.0
+      },
+      "cambios": {
+        "dura": 2.9
+      },
+      "quita": [],
+      "por": "M3D5 49.4 % y 33 % a la vez con la voz real (3.7 s entre ambas)"
+    },
+    {
+      "fecha": "2026-11-25",
+      "escena": 4,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 4.5
+      },
+      "cambios": {
+        "dura": 4.0
+      },
+      "quita": [],
+      "por": "M3D5 3 y 140 min a la vez con la voz real (4.8 s entre ambas)"
+    },
+    {
+      "fecha": "2026-11-25",
+      "escena": 9,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 3.2
+      },
+      "cambios": {
+        "dura": 2.5
+      },
+      "quita": [],
+      "por": "M3D5 33 y 8 % a la vez con la voz real (2.95 s entre ambas)"
+    },
+    {
+      "fecha": "2026-11-25",
+      "escena": 10,
+      "elemento": "marcas:3",
+      "antes": {
+        "alto": 40
+      },
+      "cambios": {
+        "alto": 120
+      },
+      "quita": [],
+      "por": "M3D4 Poder llegar y Recibir buena atención se pisan"
+    },
+    {
+      "fecha": "2026-11-25",
+      "escena": 10,
+      "elemento": "marcas:3",
+      "antes": {
+        "alto": 120
+      },
+      "cambios": {
+        "alto": 150
+      },
+      "quita": [],
+      "por": "M3D4 Poder llegar y Recibir buena atención se pisan"
+    },
+    {
+      "fecha": "2026-11-25",
+      "escena": 7,
+      "elemento": "cifras:0",
+      "antes": {
+        "dura": 2.95
+      },
+      "cambios": {
+        "dura": 2.9
+      },
+      "quita": [],
+      "por": "M3D5 60 min y 60 min a la vez con la voz real: la segunda entra con «en carro»"
+    },
+    {
+      "fecha": "2026-11-25",
+      "escena": 7,
+      "elemento": "cifras:1",
+      "antes": {
+        "dice": "60 minutos en carro"
+      },
+      "cambios": {
+        "dice": "en carro"
+      },
+      "quita": [],
+      "por": "M3D5 60 min y 60 min a la vez con la voz real: la segunda entra con «en carro»"
+    }
+  ],
+  "id": "video3d-embarazada-al-hospital",
+  "slug": "embarazada-al-hospital",
+  "tema": "La embarazada de una aldea hasta el hospital más cercano",
+  "fecha": "2026-11-25",
+  "paleta": "terracota",
+  "musica": "terracota-1",
+  "desde": null,
+  "modo": null,
+  "motor": "three",
+  "duracion_s": 104.0,
+  "creditos_voz": 1558
+}

@@ -1,0 +1,2061 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 69.9333,
+  "protagonista": "trebol",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "CIUDAD DE GUATEMALA · ANTES DE 1959",
+        "texto": "Así era El Trébol",
+        "hasta": 11.6667
+      },
+      {
+        "t": 11.6667,
+        "kicker": "8 DE MARZO DE 1959",
+        "texto": "Se inaugura El Trébol",
+        "hasta": 17.4
+      },
+      {
+        "t": 38.6333,
+        "kicker": "HOY",
+        "texto": "El Trébol",
+        "hasta": 42.1667
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "3",
+        "rotulo": "puentes: Pamplona, Bolívar y Roosevelt",
+        "fuente": "Prensa Libre",
+        "t": 15.6333,
+        "hasta": 18.4333
+      },
+      {
+        "valor": "1875",
+        "rotulo": "se traza el cantón La Paz",
+        "fuente": "Prensa Libre",
+        "t": 30.5667,
+        "hasta": 38.6333
+      },
+      {
+        "valor": "2007",
+        "rotulo": "el Transmetro funciona desde",
+        "t": 41.8333,
+        "hasta": 44.0333
+      },
+      {
+        "valor": "2027",
+        "rotulo": "apertura prevista de la Línea 1",
+        "t": 46.2,
+        "hasta": 49.0
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Así",
+        "start": 0.0,
+        "end": 0.327
+      },
+      {
+        "text": "era",
+        "start": 0.391,
+        "end": 0.549
+      },
+      {
+        "text": "El",
+        "start": 0.591,
+        "end": 0.665
+      },
+      {
+        "text": "Trébol",
+        "start": 0.771,
+        "end": 1.15
+      },
+      {
+        "text": "de",
+        "start": 1.214,
+        "end": 1.277
+      },
+      {
+        "text": "Guatemala",
+        "start": 1.309,
+        "end": 1.868
+      },
+      {
+        "text": "antes",
+        "start": 1.942,
+        "end": 2.312
+      },
+      {
+        "text": "de",
+        "start": 2.354,
+        "end": 2.417
+      },
+      {
+        "text": "ser",
+        "start": 2.48,
+        "end": 2.755
+      },
+      {
+        "text": "El",
+        "start": 2.976,
+        "end": 3.155
+      },
+      {
+        "text": "Trébol.",
+        "start": 3.24,
+        "end": 3.768
+      },
+      {
+        "text": "Un",
+        "start": 4.108,
+        "end": 4.277
+      },
+      {
+        "text": "montón",
+        "start": 4.298,
+        "end": 4.688
+      },
+      {
+        "text": "de",
+        "start": 4.741,
+        "end": 4.794
+      },
+      {
+        "text": "callecitas",
+        "start": 4.836,
+        "end": 5.459
+      },
+      {
+        "text": "y",
+        "start": 5.532,
+        "end": 5.553
+      },
+      {
+        "text": "una",
+        "start": 5.607,
+        "end": 5.743
+      },
+      {
+        "text": "fábrica",
+        "start": 5.818,
+        "end": 6.251
+      },
+      {
+        "text": "de",
+        "start": 6.292,
+        "end": 6.356
+      },
+      {
+        "text": "tejidos:",
+        "start": 6.398,
+        "end": 7.052
+      },
+      {
+        "text": "así",
+        "start": 7.348,
+        "end": 7.664
+      },
+      {
+        "text": "lo",
+        "start": 7.749,
+        "end": 7.823
+      },
+      {
+        "text": "recordaba",
+        "start": 7.876,
+        "end": 8.403
+      },
+      {
+        "text": "Carlos",
+        "start": 8.477,
+        "end": 8.879
+      },
+      {
+        "text": "Haeussler,",
+        "start": 8.941,
+        "end": 9.617
+      },
+      {
+        "text": "que",
+        "start": 9.775,
+        "end": 9.881
+      },
+      {
+        "text": "dice",
+        "start": 9.934,
+        "end": 10.198
+      },
+      {
+        "text": "haberlo",
+        "start": 10.24,
+        "end": 10.62
+      },
+      {
+        "text": "diseñado.",
+        "start": 10.662,
+        "end": 11.391
+      },
+      {
+        "text": "El",
+        "start": 11.941,
+        "end": 12.11
+      },
+      {
+        "text": "8",
+        "start": 12.195,
+        "end": 12.406
+      },
+      {
+        "text": "de",
+        "start": 12.449,
+        "end": 12.501
+      },
+      {
+        "text": "marzo",
+        "start": 12.554,
+        "end": 12.849
+      },
+      {
+        "text": "de",
+        "start": 12.902,
+        "end": 12.976
+      },
+      {
+        "text": "1959",
+        "start": 13.039,
+        "end": 14.887
+      },
+      {
+        "text": "se",
+        "start": 15.045,
+        "end": 15.171
+      },
+      {
+        "text": "inauguró",
+        "start": 15.203,
+        "end": 15.615
+      },
+      {
+        "text": "con",
+        "start": 15.678,
+        "end": 15.815
+      },
+      {
+        "text": "tres",
+        "start": 15.868,
+        "end": 16.069
+      },
+      {
+        "text": "puentes.",
+        "start": 16.132,
+        "end": 16.923
+      },
+      {
+        "text": "No",
+        "start": 17.4,
+        "end": 17.664
+      },
+      {
+        "text": "era",
+        "start": 17.706,
+        "end": 17.822
+      },
+      {
+        "text": "un",
+        "start": 17.875,
+        "end": 17.938
+      },
+      {
+        "text": "cruce",
+        "start": 17.991,
+        "end": 18.318
+      },
+      {
+        "text": "cualquiera:",
+        "start": 18.361,
+        "end": 19.036
+      },
+      {
+        "text": "ahí",
+        "start": 19.385,
+        "end": 19.637
+      },
+      {
+        "text": "se",
+        "start": 19.743,
+        "end": 19.817
+      },
+      {
+        "text": "juntaban",
+        "start": 19.859,
+        "end": 20.25
+      },
+      {
+        "text": "los",
+        "start": 20.282,
+        "end": 20.387
+      },
+      {
+        "text": "caminos",
+        "start": 20.429,
+        "end": 20.788
+      },
+      {
+        "text": "del",
+        "start": 20.82,
+        "end": 20.935
+      },
+      {
+        "text": "sur",
+        "start": 21.01,
+        "end": 21.263
+      },
+      {
+        "text": "y",
+        "start": 21.337,
+        "end": 21.39
+      },
+      {
+        "text": "del",
+        "start": 21.464,
+        "end": 21.569
+      },
+      {
+        "text": "occidente,",
+        "start": 21.622,
+        "end": 22.403
+      },
+      {
+        "text": "y",
+        "start": 22.593,
+        "end": 22.656
+      },
+      {
+        "text": "la",
+        "start": 22.719,
+        "end": 22.783
+      },
+      {
+        "text": "calle",
+        "start": 22.825,
+        "end": 23.046
+      },
+      {
+        "text": "real",
+        "start": 23.121,
+        "end": 23.342
+      },
+      {
+        "text": "seguía",
+        "start": 23.416,
+        "end": 23.785
+      },
+      {
+        "text": "hasta",
+        "start": 23.806,
+        "end": 24.017
+      },
+      {
+        "text": "la",
+        "start": 24.06,
+        "end": 24.113
+      },
+      {
+        "text": "garita",
+        "start": 24.155,
+        "end": 24.493
+      },
+      {
+        "text": "del",
+        "start": 24.535,
+        "end": 24.64
+      },
+      {
+        "text": "Guarda",
+        "start": 24.704,
+        "end": 25.01
+      },
+      {
+        "text": "Viejo.",
+        "start": 25.063,
+        "end": 25.633
+      },
+      {
+        "text": "Era",
+        "start": 26.175,
+        "end": 26.375
+      },
+      {
+        "text": "una",
+        "start": 26.418,
+        "end": 26.545
+      },
+      {
+        "text": "puerta",
+        "start": 26.586,
+        "end": 26.904
+      },
+      {
+        "text": "en",
+        "start": 26.935,
+        "end": 26.987
+      },
+      {
+        "text": "pleno",
+        "start": 27.041,
+        "end": 27.294
+      },
+      {
+        "text": "descampado,",
+        "start": 27.336,
+        "end": 28.127
+      },
+      {
+        "text": "donde",
+        "start": 28.244,
+        "end": 28.465
+      },
+      {
+        "text": "paraban",
+        "start": 28.507,
+        "end": 28.845
+      },
+      {
+        "text": "mulas",
+        "start": 28.93,
+        "end": 29.31
+      },
+      {
+        "text": "y",
+        "start": 29.384,
+        "end": 29.405
+      },
+      {
+        "text": "carretas.",
+        "start": 29.468,
+        "end": 30.196
+      },
+      {
+        "text": "En",
+        "start": 30.661,
+        "end": 30.798
+      },
+      {
+        "text": "1875,",
+        "start": 30.829,
+        "end": 32.655
+      },
+      {
+        "text": "en",
+        "start": 32.697,
+        "end": 32.782
+      },
+      {
+        "text": "un",
+        "start": 32.866,
+        "end": 32.919
+      },
+      {
+        "text": "potrero",
+        "start": 32.972,
+        "end": 33.468
+      },
+      {
+        "text": "cercano,",
+        "start": 33.51,
+        "end": 34.049
+      },
+      {
+        "text": "se",
+        "start": 34.07,
+        "end": 34.165
+      },
+      {
+        "text": "trazó",
+        "start": 34.196,
+        "end": 34.513
+      },
+      {
+        "text": "el",
+        "start": 34.555,
+        "end": 34.608
+      },
+      {
+        "text": "cantón",
+        "start": 34.661,
+        "end": 35.041
+      },
+      {
+        "text": "La",
+        "start": 35.105,
+        "end": 35.178
+      },
+      {
+        "text": "Paz:",
+        "start": 35.241,
+        "end": 35.664
+      },
+      {
+        "text": "la",
+        "start": 36.065,
+        "end": 36.16
+      },
+      {
+        "text": "ciudad",
+        "start": 36.191,
+        "end": 36.571
+      },
+      {
+        "text": "crecía",
+        "start": 36.635,
+        "end": 37.131
+      },
+      {
+        "text": "hacia",
+        "start": 37.152,
+        "end": 37.415
+      },
+      {
+        "text": "el",
+        "start": 37.436,
+        "end": 37.5
+      },
+      {
+        "text": "sur.",
+        "start": 37.574,
+        "end": 38.165
+      },
+      {
+        "text": "Hoy",
+        "start": 38.633,
+        "end": 38.865
+      },
+      {
+        "text": "por",
+        "start": 38.95,
+        "end": 39.087
+      },
+      {
+        "text": "ese",
+        "start": 39.13,
+        "end": 39.288
+      },
+      {
+        "text": "nudo",
+        "start": 39.351,
+        "end": 39.636
+      },
+      {
+        "text": "pasa",
+        "start": 39.71,
+        "end": 39.984
+      },
+      {
+        "text": "el",
+        "start": 40.016,
+        "end": 40.069
+      },
+      {
+        "text": "Transmetro,",
+        "start": 40.132,
+        "end": 40.945
+      },
+      {
+        "text": "que",
+        "start": 41.103,
+        "end": 41.198
+      },
+      {
+        "text": "funciona",
+        "start": 41.241,
+        "end": 41.779
+      },
+      {
+        "text": "desde",
+        "start": 41.821,
+        "end": 42.031
+      },
+      {
+        "text": "2007;",
+        "start": 42.074,
+        "end": 43.003
+      },
+      {
+        "text": "su",
+        "start": 43.351,
+        "end": 43.499
+      },
+      {
+        "text": "Línea",
+        "start": 43.572,
+        "end": 43.879
+      },
+      {
+        "text": "12",
+        "start": 43.942,
+        "end": 44.217
+      },
+      {
+        "text": "para",
+        "start": 44.27,
+        "end": 44.449
+      },
+      {
+        "text": "ahí.",
+        "start": 44.47,
+        "end": 44.881
+      },
+      {
+        "text": "Y",
+        "start": 45.441,
+        "end": 45.515
+      },
+      {
+        "text": "para",
+        "start": 45.589,
+        "end": 45.726
+      },
+      {
+        "text": "mediados",
+        "start": 45.769,
+        "end": 46.264
+      },
+      {
+        "text": "de",
+        "start": 46.328,
+        "end": 46.391
+      },
+      {
+        "text": "2027",
+        "start": 46.444,
+        "end": 47.594
+      },
+      {
+        "text": "se",
+        "start": 47.637,
+        "end": 47.721
+      },
+      {
+        "text": "prevé",
+        "start": 47.763,
+        "end": 48.027
+      },
+      {
+        "text": "el",
+        "start": 48.111,
+        "end": 48.238
+      },
+      {
+        "text": "AeroMetro:",
+        "start": 48.322,
+        "end": 49.178
+      },
+      {
+        "text": "junto",
+        "start": 49.473,
+        "end": 49.769
+      },
+      {
+        "text": "al",
+        "start": 49.81,
+        "end": 49.874
+      },
+      {
+        "text": "nudo",
+        "start": 49.938,
+        "end": 50.275
+      },
+      {
+        "text": "ya",
+        "start": 50.529,
+        "end": 50.687
+      },
+      {
+        "text": "se",
+        "start": 50.729,
+        "end": 50.813
+      },
+      {
+        "text": "excava",
+        "start": 50.835,
+        "end": 51.299
+      },
+      {
+        "text": "su",
+        "start": 51.341,
+        "end": 51.415
+      },
+      {
+        "text": "estación.",
+        "start": 51.458,
+        "end": 52.323
+      },
+      {
+        "text": "En",
+        "start": 52.767,
+        "end": 52.893
+      },
+      {
+        "text": "agosto",
+        "start": 52.936,
+        "end": 53.263
+      },
+      {
+        "text": "se",
+        "start": 53.316,
+        "end": 53.389
+      },
+      {
+        "text": "abrió",
+        "start": 53.431,
+        "end": 53.653
+      },
+      {
+        "text": "un",
+        "start": 53.706,
+        "end": 53.759
+      },
+      {
+        "text": "paso",
+        "start": 53.822,
+        "end": 54.118
+      },
+      {
+        "text": "a",
+        "start": 54.139,
+        "end": 54.16
+      },
+      {
+        "text": "desnivel",
+        "start": 54.202,
+        "end": 54.646
+      },
+      {
+        "text": "en",
+        "start": 54.699,
+        "end": 54.74
+      },
+      {
+        "text": "la",
+        "start": 54.793,
+        "end": 54.857
+      },
+      {
+        "text": "Roosevelt,",
+        "start": 54.93,
+        "end": 55.532
+      },
+      {
+        "text": "y",
+        "start": 55.754,
+        "end": 55.817
+      },
+      {
+        "text": "el",
+        "start": 55.869,
+        "end": 55.922
+      },
+      {
+        "text": "primer",
+        "start": 55.965,
+        "end": 56.208
+      },
+      {
+        "text": "día,",
+        "start": 56.271,
+        "end": 56.577
+      },
+      {
+        "text": "según",
+        "start": 56.609,
+        "end": 56.999
+      },
+      {
+        "text": "la",
+        "start": 57.083,
+        "end": 57.263
+      },
+      {
+        "text": "PMT,",
+        "start": 57.369,
+        "end": 58.35
+      },
+      {
+        "text": "mucha",
+        "start": 58.54,
+        "end": 58.815
+      },
+      {
+        "text": "gente",
+        "start": 58.857,
+        "end": 59.141
+      },
+      {
+        "text": "lo",
+        "start": 59.184,
+        "end": 59.269
+      },
+      {
+        "text": "usó",
+        "start": 59.3,
+        "end": 59.543
+      },
+      {
+        "text": "para",
+        "start": 59.606,
+        "end": 59.743
+      },
+      {
+        "text": "esquivar",
+        "start": 59.764,
+        "end": 60.176
+      },
+      {
+        "text": "El",
+        "start": 60.229,
+        "end": 60.271
+      },
+      {
+        "text": "Trébol.",
+        "start": 60.345,
+        "end": 60.819
+      },
+      {
+        "text": "Donde",
+        "start": 61.341,
+        "end": 61.648
+      },
+      {
+        "text": "antes",
+        "start": 61.7,
+        "end": 62.038
+      },
+      {
+        "text": "se",
+        "start": 62.059,
+        "end": 62.143
+      },
+      {
+        "text": "juntaban",
+        "start": 62.175,
+        "end": 62.65
+      },
+      {
+        "text": "los",
+        "start": 62.682,
+        "end": 62.788
+      },
+      {
+        "text": "caminos",
+        "start": 62.829,
+        "end": 63.273
+      },
+      {
+        "text": "para",
+        "start": 63.326,
+        "end": 63.452
+      },
+      {
+        "text": "entrar",
+        "start": 63.473,
+        "end": 63.79
+      },
+      {
+        "text": "a",
+        "start": 63.821,
+        "end": 63.843
+      },
+      {
+        "text": "la",
+        "start": 63.885,
+        "end": 63.959
+      },
+      {
+        "text": "ciudad,",
+        "start": 63.99,
+        "end": 64.592
+      },
+      {
+        "text": "hoy",
+        "start": 64.782,
+        "end": 65.025
+      },
+      {
+        "text": "se",
+        "start": 65.13,
+        "end": 65.236
+      },
+      {
+        "text": "abren",
+        "start": 65.289,
+        "end": 65.531
+      },
+      {
+        "text": "otros",
+        "start": 65.616,
+        "end": 65.964
+      },
+      {
+        "text": "para",
+        "start": 66.028,
+        "end": 66.165
+      },
+      {
+        "text": "rodearlo.",
+        "start": 66.229,
+        "end": 67.136
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        17.4,
+        38.6333
+      ]
+    },
+    "seguir": {
+      "t": 34.9667,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Calles, edificios y lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Maqueta · no a escala",
+    "cierre": {
+      "t": 62.2667,
+      "frase": "De la puerta sur de la ciudad al nudo que hoy se esquiva.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "garita": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "lugares": {
+        "guarda-viejo": {
+          "lon": -90.5262459,
+          "lat": 14.620583,
+          "nombre": "Guarda Viejo",
+          "hecho": "antes-lugar-bolivar",
+          "precision": "aproximada: el cantón, no el punto exacto de la garita"
+        },
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "garita.garita": {
+          "lon": -90.526246,
+          "lat": 14.620583,
+          "nombre": "Garita",
+          "precision": "lugar que publica la pieza (coordenada del resolver); punto exacto no afirmado"
+        },
+        "garita.tranca": {
+          "lon": -90.526246,
+          "lat": 14.620511,
+          "nombre": "Tranca",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "garita.cruce": {
+          "lon": -90.526246,
+          "lat": 14.619588,
+          "nombre": "Cruce de caminos",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "garita.canton": {
+          "lon": -90.526979,
+          "lat": 14.621243,
+          "nombre": "Cantón",
+          "precision": "lugar que publica la pieza (coordenada del resolver); ilustrativo"
+        }
+      },
+      "piezas": [
+        {
+          "id": "garita",
+          "tipo": "garitasur",
+          "lugar": "guarda-viejo",
+          "rumbo": 90,
+          "tamano": 1,
+          "carretas": 3,
+          "mulas": 4,
+          "arrieros": 4,
+          "guardas": 2,
+          "canton": 0,
+          "tranca_s": 5,
+          "semilla": 1
+        },
+        {
+          "id": "ruta",
+          "tipo": "trazo",
+          "camino": "garita.camino-real",
+          "color": "texto"
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 700,
+          "centro": "guarda-viejo",
+          "semilla": 1
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5272,
+            14.6212
+          ],
+          "rumbo": 200,
+          "pose": "cargar",
+          "tamano": 2
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5267,
+            14.6214
+          ],
+          "rumbo": 20,
+          "pose": "rastrillar",
+          "tamano": 2
+        }
+      ],
+      "protagonista": "garita",
+      "escena": {
+        "que_pasa": "Por el Guarda Viejo se entra a la ciudad desde el sur y el occidente: mulas y carretas con mercancía llegan por la calle real y se detienen en la puerta; en un potrero cercano se trazan en 1875 las manzanas del cantón La Paz.",
+        "quien": "arrieros que llegan con sus mulas y carretas, y guardas en la puerta",
+        "con_que": "una puerta de madera con su tranca en el descampado, mulas de carga, carretas de dos ruedas, estacas y cordeles del cantón",
+        "se_mueve": "la fila de mulas y carretas avanza y se detiene en la puerta, la tranca sube y pasan una por vez; el trazo de la calle real se dibuja; el cantón se resalta",
+        "sostiene": [
+          {
+            "que": "la puerta en el camino (de madera y su tranca, forma genérica)",
+            "generico": true
+          },
+          {
+            "que": "terreno abierto a los lados, sin muro",
+            "hecho": "visual-garita-h03"
+          },
+          {
+            "que": "mulas y carretas que llegan con mercancía y se detienen en la puerta",
+            "hecho": "visual-garita-h01"
+          },
+          {
+            "que": "la entrada desde el sur y el occidente por la calle real del Guarda Viejo",
+            "hecho": "visual-garita-h05"
+          },
+          {
+            "que": "los caminos que convergían en el Trébol, sin rótulos de destino",
+            "hecho": "visual-garita-h04"
+          },
+          {
+            "que": "el cantón La Paz sobre un potrero, manzanas que se trazan en 1875",
+            "hecho": "visual-garita-h07"
+          },
+          {
+            "que": "forma de la puerta y la ramada, el punto exacto de la garita",
+            "generico": true
+          },
+          {
+            "que": "los animales de tiro de las carretas y la ropa de arrieros y guardas",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La garita se dibuja genérica: no hay foto ni grabado en fuente aceptada; el lugar es aproximado."
+      },
+      "estilo": "contorno"
+    },
+    "obra": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1,
+      "lugares": {
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "trebol.centro": {
+          "lon": -90.535066,
+          "lat": 14.613101,
+          "nombre": "El Trébol",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "trebol.puentes": {
+          "lon": -90.535482,
+          "lat": 14.613646,
+          "nombre": "Puentes",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "trebol.fabrica": {
+          "lon": -90.534898,
+          "lat": 14.614082,
+          "nombre": "Fábrica",
+          "precision": "lugar que publica la pieza (coordenada del resolver); forma y lugar ilustrativos"
+        }
+      },
+      "piezas": [
+        {
+          "id": "trebol",
+          "tipo": "trebol",
+          "lugar": [
+            -90.535066,
+            14.613101
+          ],
+          "epoca": "callecitas",
+          "fabrica": true,
+          "obreros": 8,
+          "carros": 8,
+          "semilla": 1
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.4,
+          "radio_m": 900,
+          "centro": "trebol.centro",
+          "semilla": 1
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5347,
+            14.6137
+          ],
+          "rumbo": 90,
+          "pose": "caminar",
+          "tamano": 1.25
+        },
+        {
+          "id": "vecino-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -90.5354,
+            14.6127
+          ],
+          "rumbo": 270,
+          "pose": "descargar",
+          "tamano": 1.25
+        }
+      ],
+      "protagonista": "trebol",
+      "escena": {
+        "que_pasa": "Donde convergen las calzadas se levanta el distribuidor vial; el 8 de marzo de 1959 se inaugura con tres puentes. Antes, según el recuerdo de Carlos Haeussler (alegato de un testigo), había un montón de callecitas y una fábrica de tejidos.",
+        "quien": "vecinos que caminan por las callecitas, obreros genéricos en la obra y los primeros carros",
+        "con_que": "volteos y tierra removida, pilas y tableros de concreto con asfalto, carros genéricos",
+        "se_mueve": "lo viejo se hunde, la tierra se abre, los volteos dan vueltas, suben las pilas, se tienden los tableros y entran los carros (transformar); la nave se resalta cuando la voz la recuerda y los tableros cuando se inauguran",
+        "sostiene": [
+          {
+            "que": "callecitas y una fábrica de tejidos genérica antes de la obra, rotuladas como recuerdo de Haeussler",
+            "hecho": "visual-obra-h03"
+          },
+          {
+            "que": "tres tableros de puente con superficie de asfalto sobre el nudo",
+            "hecho": "visual-obra-h01"
+          },
+          {
+            "que": "tres puentes (Pamplona, Bolívar y Roosevelt) sin decir cuál es cuál",
+            "hecho": "visual-obra-h02"
+          },
+          {
+            "que": "inauguración del 8 de marzo de 1959",
+            "hecho": "antes-h11"
+          },
+          {
+            "que": "en 1959 sin los lazos de las cuatro hojas",
+            "hecho": "visual-obra-h06"
+          },
+          {
+            "que": "el nudo como cruce de la ciudad sobre la traza OSM, sin contar ni rotular vías",
+            "hecho": "visual-obra-h09"
+          },
+          {
+            "que": "obreros, volteos y maquinaria de la obra (ninguna fuente los describe)",
+            "generico": true
+          },
+          {
+            "que": "forma, tamaño y lugar de la fábrica y de las casas",
+            "generico": true
+          },
+          {
+            "que": "los carros: cuántos, modelo y color",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La obra es genérica (ninguna fuente la describe) y la geometría del nudo sale de la traza OSM de hoy; la fábrica ilustra un recuerdo atribuido."
+      },
+      "estilo": "contorno"
+    },
+    "nudo": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "hora": "dia",
+      "lugares": {
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "complejo": {
+          "lon": -90.5371,
+          "lat": 14.6148,
+          "nombre": "Complejo El Trébol",
+          "hecho": "hoy-h08",
+          "precision": "ilustrativa: el punto exacto de la estación dentro del complejo no se afirma"
+        },
+        "trebol.centro": {
+          "lon": -90.535066,
+          "lat": 14.613101,
+          "nombre": "El Trébol",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "trebol.puentes": {
+          "lon": -90.535482,
+          "lat": 14.613646,
+          "nombre": "Puentes",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "aerometro.estacion": {
+          "lon": -90.5371,
+          "lat": 14.6148,
+          "nombre": "Estación del AeroMetro",
+          "precision": "lugar que publica la pieza (coordenada del resolver); punto exacto dentro del complejo no afirmado"
+        },
+        "calz-roosevelt": {
+          "lon": -90.537147,
+          "lat": 14.61542,
+          "nombre": "Calzada Roosevelt",
+          "precision": "punto sobre la traza OSM de la calzada (set capital, arterias)"
+        },
+        "calz-bolivar": {
+          "lon": -90.534074,
+          "lat": 14.61389,
+          "nombre": "Avenida Bolívar",
+          "precision": "punto sobre la traza OSM de la avenida, a ≈ 140 m del centro del trébol, donde empieza su carril exclusivo (set capital, arterias)"
+        },
+        "calz-aguilar": {
+          "lon": -90.535606,
+          "lat": 14.612372,
+          "nombre": "Calzada Raúl Aguilar Batres",
+          "precision": "punto sobre la traza OSM de la calzada (set capital, arterias)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles",
+          "clases": [
+            "secundaria",
+            "terciaria",
+            "residencial"
+          ]
+        },
+        {
+          "id": "via-roosevelt",
+          "tipo": "carretera",
+          "camino": "roosevelt",
+          "carriles": 6,
+          "mediana_m": 4,
+          "bordillo": true,
+          "flechas": true,
+          "flechas_m": 9,
+          "flechas_cada_m": 60
+        },
+        {
+          "id": "via-bolivar",
+          "tipo": "carretera",
+          "camino": "bolivar",
+          "carriles": 4,
+          "mediana_m": 3,
+          "bordillo": true,
+          "flechas": true,
+          "flechas_m": 9,
+          "flechas_cada_m": 60,
+          "carril_exclusivo": "izq",
+          "tono_exclusivo": "secundario",
+          "libre": [
+            "trebol.centro"
+          ],
+          "libre_m": 140,
+          "exclusivo_en_libre": true
+        },
+        {
+          "id": "via-aguilar",
+          "tipo": "carretera",
+          "camino": "aguilar-batres",
+          "carriles": 6,
+          "mediana_m": 4,
+          "bordillo": true,
+          "flechas": true,
+          "flechas_m": 9,
+          "flechas_cada_m": 60,
+          "libre": [
+            "trebol.centro"
+          ],
+          "libre_m": 140
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios",
+          "fachadas": true
+        },
+        {
+          "id": "trebol",
+          "tipo": "trebol",
+          "lugar": [
+            -90.535066,
+            14.613101
+          ],
+          "epoca": "hoy",
+          "carros": 12,
+          "semilla": 1,
+          "ceder_arterias": [
+            "roosevelt"
+          ],
+          "detalle_ramales": true,
+          "ocultar_areas_osm": true
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "via-roosevelt.carril-1",
+            "via-roosevelt.carril-2",
+            "via-roosevelt.carril-3",
+            "via-roosevelt.carril-4",
+            "via-roosevelt.carril-5",
+            "via-roosevelt.carril-6",
+            "via-bolivar.carril-2",
+            "via-bolivar.carril-3",
+            "via-bolivar.carril-4",
+            "via-aguilar.carril-1",
+            "via-aguilar.carril-2",
+            "via-aguilar.carril-3",
+            "via-aguilar.carril-4",
+            "via-aguilar.carril-5",
+            "via-aguilar.carril-6",
+            "trebol.a-aguilar-batres",
+            "trebol.a-bolivar",
+            "trebol.a-roosevelt",
+            "trebol.a-roosevelt-2",
+            "trebol.a-petapa"
+          ],
+          "tipos": {
+            "carro": 0.75,
+            "moto": 0.15,
+            "camion": 0.1
+          },
+          "densidad": 16,
+          "vel_kmh": 25
+        },
+        {
+          "id": "transmetro",
+          "tipo": "actor",
+          "objeto": "bus",
+          "camino": "via-bolivar.exclusivo-2",
+          "claves": [
+            {
+              "t": 0,
+              "s": 2450,
+              "vel_kmh": 25
+            }
+          ],
+          "tamano": 1.3
+        },
+        {
+          "id": "aerometro",
+          "tipo": "estacioncable",
+          "lugar": "complejo",
+          "rumbo": 0,
+          "tamano": 1,
+          "estado": "obra",
+          "gruas": 1,
+          "obreros": 4,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "trebol",
+      "escena": {
+        "que_pasa": "El nudo hoy: tráfico lento por las obras, el Transmetro de vía exclusiva cuya Línea 12 para en El Trébol, y la obra de la estación del AeroMetro: excavaciones y bases, sin cable ni cabinas.",
+        "quien": "conductores, el bus del Transmetro y obreros en la excavación de la estación",
+        "con_que": "carros y motos, un bus articulado sin marca, grúa y excavadora genéricas, vallas",
+        "se_mueve": "el tráfico corre en sus dos sentidos por cada calzada (carriles, línea central y mediana) y por las rampas del trébol; el bus del Transmetro baja por su carril exclusivo de la Bolívar hacia el nudo; los obreros trabajan en la excavación de la estación",
+        "sostiene": [
+          {
+            "que": "Transmetro como bus articulado de vía exclusiva, sin marca ni color",
+            "hecho": "visual-nudo-h05"
+          },
+          {
+            "que": "la estación del AeroMetro en El Trébol en obra: excavación y bases, sin cable ni cabinas",
+            "hecho": "visual-nudo-h01"
+          },
+          {
+            "que": "excavaciones profundas y bases de torres en El Trébol",
+            "hecho": "visual-nudo-h02"
+          },
+          {
+            "que": "tráfico lento por las obras",
+            "hecho": "visual-nudo-h04"
+          },
+          {
+            "que": "la grúa y los obreros de la obra",
+            "generico": true
+          },
+          {
+            "que": "cuántos carros, buses y motos, y sus colores",
+            "generico": true
+          },
+          {
+            "que": "la forma del nudo (tableros, lazos) y dónde para el bus",
+            "generico": true
+          },
+          {
+            "que": "el nombre de cada calzada (OSM) y su destino solo donde hay hecho: Roosevelt viene de Mixco, Aguilar Batres antigua carretera a Amatitlán, Bolívar hacia el Centro Cívico",
+            "hecho": "antes-h17"
+          },
+          {
+            "que": "la Línea 12 recorre la Bolívar y la Aguilar Batres (el bus va por ese eje)",
+            "hecho": "cambio-h13"
+          },
+          {
+            "que": "la Aguilar Batres es la antigua carretera a Amatitlán",
+            "hecho": "antes-h16"
+          },
+          {
+            "que": "qué carril de la Bolívar es el exclusivo y su color en pantalla",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El tráfico ilustra; ningún número de vehículos del Trébol se dice ni se ve."
+      },
+      "estilo": "dia"
+    },
+    "desnivel": {
+      "escala": "ciudad",
+      "set": "capital",
+      "exageracion": 1.5,
+      "hora": "dia",
+      "lugares": {
+        "desnivel": {
+          "lon": -90.541909,
+          "lat": 14.617636,
+          "nombre": "Roosevelt y 9a. avenida",
+          "hecho": "hoy-h01",
+          "precision": "aproximada (eje OSM del paso a desnivel)"
+        },
+        "nudo": {
+          "lon": -90.5384026,
+          "lat": 14.6157964,
+          "nombre": "El Trébol",
+          "hecho": "cambio-lugar-trebol",
+          "precision": "aproximada (OSM)"
+        },
+        "roosevelt": {
+          "lon": -90.541307,
+          "lat": 14.61755,
+          "nombre": "Calzada Roosevelt",
+          "precision": "el cruce del paso a desnivel con la Roosevelt (OSM)",
+          "hecho": "hoy-h01"
+        },
+        "desnivel.centro": {
+          "lon": -90.541729,
+          "lat": 14.617436,
+          "nombre": "Paso a desnivel",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "desnivel.entrada": {
+          "lon": -90.54294,
+          "lat": 14.616786,
+          "nombre": "Entrada",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        },
+        "desnivel.salida": {
+          "lon": -90.540684,
+          "lat": 14.61854,
+          "nombre": "Salida",
+          "precision": "lugar que publica la pieza (coordenada del resolver)"
+        }
+      },
+      "piezas": [
+        {
+          "id": "calles",
+          "tipo": "calles"
+        },
+        {
+          "id": "edificios",
+          "tipo": "edificios"
+        },
+        {
+          "id": "desnivel",
+          "tipo": "pasodesnivel",
+          "lugar": [
+            -90.541909,
+            14.617636
+          ],
+          "forma": "sobre",
+          "carros": 10,
+          "personas": 4,
+          "semilla": 1
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "desnivel.arriba-1",
+            "desnivel.arriba-2",
+            "desnivel.abajo-1",
+            "desnivel.abajo-2"
+          ],
+          "tipos": {
+            "carro": 0.85,
+            "moto": 0.15
+          },
+          "densidad": 22,
+          "vel_kmh": 40
+        }
+      ],
+      "protagonista": "desnivel",
+      "escena": {
+        "que_pasa": "En agosto de 2026 se abre el paso a desnivel de la Calzada Roosevelt: un puente elevado sobre las calzadas Roosevelt y San Juan; el primer día, según la PMT, mucha gente lo usó para evitar El Trébol.",
+        "quien": "conductores y peatones en las aceras",
+        "con_que": "carros, el puente elevado sobre pilas con viga cabezal, rampas de concreto",
+        "se_mueve": "los carros suben por la rampa, cruzan el puente sin detenerse y bajan del otro lado; abajo la Roosevelt sigue en sus dos sentidos",
+        "sostiene": [
+          {
+            "que": "puente ELEVADO sobre las calzadas San Juan y Roosevelt",
+            "hecho": "visual-desnivel-h01"
+          },
+          {
+            "que": "pilas con vigas cabezal que sostienen las losas",
+            "hecho": "visual-desnivel-h02"
+          },
+          {
+            "que": "rampas de entrada y salida de concreto",
+            "hecho": "visual-desnivel-h03"
+          },
+          {
+            "que": "la Roosevelt con dos sentidos y arriate central",
+            "hecho": "visual-desnivel-h06"
+          },
+          {
+            "que": "el primer día mucha gente evitó El Trébol, dicho por la PMT",
+            "hecho": "visual-desnivel-h09"
+          },
+          {
+            "que": "carriles, ancho, largo, barandas y color del desnivel",
+            "generico": true
+          },
+          {
+            "que": "los carros y la gente: cuántos y cómo",
+            "generico": true
+          },
+          {
+            "que": "la luz de día (se inauguró de noche: licencia de estilo)",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "El largo no se rotula (en disputa); los carros ilustran."
+      },
+      "estilo": "dia"
+    }
+  },
+  "tramos": [
+    {
+      "id": "obra-1",
+      "mundo": "obra",
+      "desde": 0.0,
+      "hasta": 22.6,
+      "camara": [
+        {
+          "mira": "trebol.centro",
+          "dist_m": 380,
+          "azimut": 30,
+          "elevacion": 34,
+          "t": 0.0
+        },
+        {
+          "mira": "trebol.centro",
+          "dist_m": 340,
+          "azimut": 40,
+          "elevacion": 32,
+          "t": 3.7667
+        },
+        {
+          "mira": "trebol.fabrica",
+          "dist_m": 220,
+          "azimut": 20,
+          "elevacion": 30,
+          "t": 4.8333
+        },
+        {
+          "mira": "trebol.fabrica",
+          "dist_m": 230,
+          "azimut": 5,
+          "elevacion": 30,
+          "t": 7.3333
+        },
+        {
+          "mira": "trebol.centro",
+          "dist_m": 240,
+          "azimut": -5,
+          "elevacion": 30,
+          "t": 11.4
+        },
+        {
+          "mira": "trebol.puentes",
+          "dist_m": 280,
+          "azimut": 40,
+          "elevacion": 26,
+          "t": 15.0333
+        },
+        {
+          "mira": "trebol.centro",
+          "dist_m": 330,
+          "azimut": 70,
+          "elevacion": 34,
+          "t": 16.9333
+        },
+        {
+          "mira": "trebol.centro",
+          "dist_m": 360,
+          "azimut": 90,
+          "elevacion": 44,
+          "t": 19.4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 17,
+          "tipo": "transformar",
+          "pieza": "trebol",
+          "lugar": "trebol.centro",
+          "de": "1950",
+          "a": "1959",
+          "orden": "azar",
+          "hundir_desde_s": 10.4,
+          "ultimo": [
+            "fabrica"
+          ],
+          "autos": 4,
+          "obreros": 10,
+          "volteos": 3,
+          "volteos_tamano": 1.8,
+          "gente_tamano": 2.4,
+          "semilla": 2
+        },
+        {
+          "dur": 2.0,
+          "tipo": "resaltar",
+          "pieza": "trebol",
+          "t": 9.7667
+        },
+        {
+          "dur": 3.0,
+          "tipo": "resaltar",
+          "pieza": "trebol",
+          "elemento": "trebol.puentes",
+          "t": 15.8667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "trebol.centro",
+          "texto": "El Trébol",
+          "t": 0.3333,
+          "hasta": 3.1667
+        },
+        {
+          "lugar": "trebol.fabrica",
+          "texto": "Así lo recordaba Carlos Haeussler",
+          "sub": "Testimonio, 1954–1955",
+          "alto": 40,
+          "t": 7.1,
+          "hasta": 11.6667
+        }
+      ]
+    },
+    {
+      "id": "garita-2",
+      "mundo": "garita",
+      "desde": 22.6,
+      "hasta": 38.6333,
+      "camara": [
+        {
+          "mira": "garita.cruce",
+          "dist_m": 260,
+          "azimut": 0,
+          "elevacion": 30,
+          "t": 22.6
+        },
+        {
+          "mira": "garita.tranca",
+          "dist_m": 160,
+          "azimut": 0,
+          "elevacion": 20,
+          "t": 25.6333
+        },
+        {
+          "mira": "garita.tranca",
+          "dist_m": 50,
+          "azimut": -20,
+          "elevacion": 10,
+          "mira_lev_m": 2,
+          "t": 28.2333
+        },
+        {
+          "mira": [
+            -90.5266,
+            14.62088
+          ],
+          "dist_m": 150,
+          "azimut": 0,
+          "elevacion": 28,
+          "t": 30.6667
+        },
+        {
+          "mira": "garita.canton",
+          "dist_m": 120,
+          "azimut": 20,
+          "elevacion": 34,
+          "t": 38.1667
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 3.0,
+          "tipo": "trazar",
+          "trazo": "ruta",
+          "t": 22.6
+        },
+        {
+          "dur": 2.6,
+          "tipo": "resaltar",
+          "lugar": "garita.canton",
+          "t": 34.5667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "garita.garita",
+          "texto": "Garita del Guarda Viejo",
+          "sub": "Entrada sur de la ciudad",
+          "alto": 30,
+          "t": 23.8,
+          "hasta": 27.4
+        },
+        {
+          "lugar": "garita.canton",
+          "texto": "Cantón La Paz",
+          "sub": "Se traza en 1875",
+          "alto": 60,
+          "t": 34.3,
+          "hasta": 38.6333
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "nudo-3",
+      "mundo": "nudo",
+      "desde": 38.6333,
+      "hasta": 52.7667,
+      "camara": [
+        {
+          "mira": [
+            -90.535411,
+            14.612761
+          ],
+          "dist_m": 235,
+          "azimut": -20,
+          "elevacion": 48,
+          "t": 38.6333
+        },
+        {
+          "mira": [
+            -90.535411,
+            14.612761
+          ],
+          "dist_m": 228,
+          "azimut": -18,
+          "elevacion": 46,
+          "t": 42.0667
+        },
+        {
+          "mira": [
+            -90.5349,
+            14.6132
+          ],
+          "dist_m": 222,
+          "azimut": -16,
+          "elevacion": 39,
+          "t": 43.3667
+        },
+        {
+          "mira": [
+            -90.5349,
+            14.6132
+          ],
+          "dist_m": 215,
+          "azimut": -15,
+          "elevacion": 39,
+          "t": 44.8667
+        },
+        {
+          "mira": [
+            -90.535066,
+            14.613101
+          ],
+          "dist_m": 232,
+          "azimut": -32,
+          "elevacion": 56,
+          "t": 46.4333
+        },
+        {
+          "mira": "aerometro.estacion",
+          "dist_m": 170,
+          "azimut": 8,
+          "elevacion": 33,
+          "t": 49.4667
+        },
+        {
+          "mira": "aerometro.estacion",
+          "dist_m": 150,
+          "azimut": 10,
+          "elevacion": 32,
+          "t": 50.5333
+        },
+        {
+          "mira": "aerometro.estacion",
+          "dist_m": 120,
+          "azimut": 15,
+          "elevacion": 32,
+          "t": 52.3333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 0.8,
+          "tipo": "aparecer",
+          "pieza": "transmetro",
+          "t": 40.0
+        },
+        {
+          "dur": 2.233,
+          "tipo": "resaltar",
+          "pieza": "aerometro",
+          "t": 50.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "calz-aguilar",
+          "texto": "Calzada Raúl Aguilar Batres",
+          "sub": "Antigua carretera a Amatitlán",
+          "alto": 14,
+          "t": 38.6333,
+          "hasta": 41.6333
+        },
+        {
+          "lugar": "calz-bolivar",
+          "texto": "Avenida Bolívar",
+          "sub": "Hacia el Centro Cívico",
+          "alto": 8,
+          "t": 43.1,
+          "hasta": 45.7
+        },
+        {
+          "lugar": "calz-roosevelt",
+          "texto": "Calzada Roosevelt",
+          "sub": "Viene de Mixco",
+          "alto": 14,
+          "t": 49.2333,
+          "hasta": 52.7667
+        },
+        {
+          "lugar": "aerometro.estacion",
+          "texto": "AeroMetro",
+          "sub": "Estación en obra",
+          "alto": 30,
+          "t": 50.2667,
+          "hasta": 52.7667
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "etiqueta",
+          "sigue": {
+            "actor": "transmetro"
+          },
+          "texto": "Transmetro",
+          "sub": "Bus de vía exclusiva",
+          "t": 43.1,
+          "hasta": 45.2667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "desnivel-4",
+      "mundo": "desnivel",
+      "desde": 52.7667,
+      "hasta": 61.0667,
+      "camara": [
+        {
+          "mira": "desnivel.centro",
+          "dist_m": 150,
+          "azimut": 145,
+          "elevacion": 22,
+          "t": 52.7667
+        },
+        {
+          "mira": "desnivel.centro",
+          "dist_m": 145,
+          "azimut": 140,
+          "elevacion": 22,
+          "t": 54.6333
+        },
+        {
+          "mira": "desnivel.centro",
+          "dist_m": 140,
+          "azimut": 125,
+          "elevacion": 22,
+          "t": 56.6
+        },
+        {
+          "mira": "desnivel.centro",
+          "dist_m": 150,
+          "azimut": 110,
+          "elevacion": 24,
+          "t": 60.8333
+        }
+      ],
+      "eventos": [
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "desnivel",
+          "t": 53.7
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "desnivel.centro",
+          "texto": "Paso a desnivel",
+          "sub": "Calzada Roosevelt y 9a. avenida",
+          "alto": 12,
+          "t": 53.4667,
+          "hasta": 56.9667
+        },
+        {
+          "lugar": "desnivel.centro",
+          "texto": "Mucha gente evitó El Trébol",
+          "sub": "Según la PMT, primer día",
+          "alto": 170,
+          "t": 56.3667,
+          "hasta": 61.0667
+        }
+      ],
+      "transicion": "fundido"
+    },
+    {
+      "id": "obra-5",
+      "mundo": "obra",
+      "desde": 61.0667,
+      "hasta": 69.9333,
+      "camara": [
+        {
+          "mira": "trebol.centro",
+          "dist_m": 380,
+          "azimut": 30,
+          "elevacion": 34,
+          "t": 61.0667
+        },
+        {
+          "mira": "trebol.centro",
+          "dist_m": 330,
+          "azimut": 45,
+          "elevacion": 40,
+          "t": 64.7667
+        },
+        {
+          "mira": "trebol.centro",
+          "dist_m": 360,
+          "azimut": 55,
+          "elevacion": 42,
+          "t": 67.1333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 61.0667,
+          "dur": 2.5,
+          "tipo": "transformar",
+          "pieza": "trebol",
+          "lugar": "trebol.centro",
+          "de": "1950",
+          "a": "1959",
+          "orden": "centro-afuera",
+          "hundir_desde_s": 0.8,
+          "autos": 6,
+          "obreros": 6,
+          "volteos": 2,
+          "semilla": 2,
+          "volteos_tamano": 1.8,
+          "gente_tamano": 2.4,
+          "ultimo": [
+            "fabrica"
+          ]
+        },
+        {
+          "dur": 2.5,
+          "tipo": "resaltar",
+          "pieza": "trebol",
+          "t": 64.7667
+        }
+      ],
+      "transicion": "corte"
+    }
+  ]
+}

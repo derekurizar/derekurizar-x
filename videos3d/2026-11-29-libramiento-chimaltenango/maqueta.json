@@ -1,0 +1,2195 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "plano",
+  "paleta": "atitlan",
+  "fps": 30,
+  "duracion_s": 95.3667,
+  "protagonista": "talud",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "LIBRAMIENTO DE CHIMALTENANGO · ESQUEMA",
+        "texto": "La lluvia entra arriba y sale por el corte",
+        "hasta": 5.0
+      },
+      {
+        "t": 28.8667,
+        "kicker": "28 DE SEPTIEMBRE DE 2019 · KM 61",
+        "texto": "El cerro cae sobre la vía",
+        "hasta": 34.0667
+      },
+      {
+        "t": 65.2333,
+        "kicker": "CHIMALTENANGO",
+        "texto": "El Libramiento",
+        "hasta": 68.2333
+      },
+      {
+        "t": 77.1,
+        "kicker": "KM 51 · ESQUEMA",
+        "texto": "Grietas de lado a lado",
+        "hasta": 80.7
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "70",
+        "rotulo": "m de alto",
+        "fuente": "CIV vía Prensa Libre",
+        "t": 9.0,
+        "hasta": 10.8
+      },
+      {
+        "valor": "75",
+        "rotulo": "grados",
+        "fuente": "CIV vía Prensa Libre",
+        "t": 11.9,
+        "hasta": 14.0
+      },
+      {
+        "valor": "2019",
+        "rotulo": "abril: se habilita al tránsito",
+        "fuente": "Prensa Libre",
+        "t": 15.6667,
+        "hasta": 18.6667
+      },
+      {
+        "valor": "60",
+        "rotulo": "mm en un día",
+        "fuente": "Insivumeh vía La Hora",
+        "t": 23.5333,
+        "hasta": 25.5333
+      },
+      {
+        "valor": "30",
+        "rotulo": "mm el fin de semana del derrumbe",
+        "fuente": "Insivumeh vía La Hora",
+        "t": 25.9667,
+        "hasta": 28.8667
+      },
+      {
+        "valor": "km 61",
+        "rotulo": "Libramiento de Chimaltenango",
+        "t": 32.8333,
+        "hasta": 37.2
+      },
+      {
+        "valor": "4",
+        "rotulo": "movimientos de masa activos",
+        "t": 45.7333,
+        "hasta": 48.7333
+      },
+      {
+        "valor": "40",
+        "rotulo": "grados",
+        "fuente": "CIV vía Prensa Libre",
+        "t": 59.7,
+        "hasta": 62.3
+      },
+      {
+        "valor": "80,000",
+        "rotulo": "m³ de tierra",
+        "fuente": "CIV vía Prensa Libre",
+        "t": 62.4667,
+        "hasta": 65.2333
+      },
+      {
+        "valor": "14.5 km",
+        "rotulo": "de libramiento",
+        "t": 70.1,
+        "hasta": 72.7
+      },
+      {
+        "valor": "km 48",
+        "rotulo": "de la CA-1, donde empieza",
+        "t": 73.5667,
+        "hasta": 77.1
+      },
+      {
+        "valor": "km 51",
+        "rotulo": "del Libramiento",
+        "t": 79.3333,
+        "hasta": 81.1333
+      },
+      {
+        "valor": "4",
+        "rotulo": "carriles agrietados",
+        "t": 82.2333,
+        "hasta": 84.0333
+      }
+    ],
+    "palabras": [
+      {
+        "text": "En",
+        "start": 0.0,
+        "end": 0.126
+      },
+      {
+        "text": "Guatemala,",
+        "start": 0.169,
+        "end": 0.771
+      },
+      {
+        "text": "a",
+        "start": 0.824,
+        "end": 0.865
+      },
+      {
+        "text": "un",
+        "start": 0.95,
+        "end": 1.066
+      },
+      {
+        "text": "cerro",
+        "start": 1.119,
+        "end": 1.425
+      },
+      {
+        "text": "cortado",
+        "start": 1.477,
+        "end": 1.963
+      },
+      {
+        "text": "del",
+        "start": 2.016,
+        "end": 2.122
+      },
+      {
+        "text": "Libramiento",
+        "start": 2.164,
+        "end": 2.765
+      },
+      {
+        "text": "le",
+        "start": 2.828,
+        "end": 2.892
+      },
+      {
+        "text": "brotó",
+        "start": 2.924,
+        "end": 3.24
+      },
+      {
+        "text": "agua",
+        "start": 3.304,
+        "end": 3.515
+      },
+      {
+        "text": "por",
+        "start": 3.557,
+        "end": 3.673
+      },
+      {
+        "text": "la",
+        "start": 3.715,
+        "end": 3.789
+      },
+      {
+        "text": "cara.",
+        "start": 3.842,
+        "end": 4.306
+      },
+      {
+        "text": "Esa",
+        "start": 4.615,
+        "end": 4.858
+      },
+      {
+        "text": "cara",
+        "start": 4.91,
+        "end": 5.142
+      },
+      {
+        "text": "es",
+        "start": 5.195,
+        "end": 5.269
+      },
+      {
+        "text": "la",
+        "start": 5.322,
+        "end": 5.385
+      },
+      {
+        "text": "pared",
+        "start": 5.439,
+        "end": 5.702
+      },
+      {
+        "text": "que",
+        "start": 5.755,
+        "end": 5.818
+      },
+      {
+        "text": "dejó",
+        "start": 5.86,
+        "end": 6.092
+      },
+      {
+        "text": "la",
+        "start": 6.145,
+        "end": 6.209
+      },
+      {
+        "text": "obra",
+        "start": 6.293,
+        "end": 6.515
+      },
+      {
+        "text": "al",
+        "start": 6.536,
+        "end": 6.609
+      },
+      {
+        "text": "partir",
+        "start": 6.673,
+        "end": 7.106
+      },
+      {
+        "text": "el",
+        "start": 7.148,
+        "end": 7.211
+      },
+      {
+        "text": "cerro:",
+        "start": 7.275,
+        "end": 7.823
+      },
+      {
+        "text": "cortes",
+        "start": 8.372,
+        "end": 8.805
+      },
+      {
+        "text": "de",
+        "start": 8.858,
+        "end": 8.91
+      },
+      {
+        "text": "hasta",
+        "start": 8.953,
+        "end": 9.185
+      },
+      {
+        "text": "70",
+        "start": 9.238,
+        "end": 9.787
+      },
+      {
+        "text": "metros",
+        "start": 9.839,
+        "end": 10.188
+      },
+      {
+        "text": "de",
+        "start": 10.24,
+        "end": 10.304
+      },
+      {
+        "text": "alto",
+        "start": 10.378,
+        "end": 10.769
+      },
+      {
+        "text": "y,",
+        "start": 11.064,
+        "end": 11.222
+      },
+      {
+        "text": "en",
+        "start": 11.254,
+        "end": 11.38
+      },
+      {
+        "text": "un",
+        "start": 11.486,
+        "end": 11.559
+      },
+      {
+        "text": "tramo,",
+        "start": 11.612,
+        "end": 12.003
+      },
+      {
+        "text": "a",
+        "start": 12.045,
+        "end": 12.109
+      },
+      {
+        "text": "75",
+        "start": 12.161,
+        "end": 13.079
+      },
+      {
+        "text": "grados.",
+        "start": 13.122,
+        "end": 13.702
+      },
+      {
+        "text": "La",
+        "start": 14.275,
+        "end": 14.369
+      },
+      {
+        "text": "carretera",
+        "start": 14.412,
+        "end": 14.813
+      },
+      {
+        "text": "se",
+        "start": 14.865,
+        "end": 14.939
+      },
+      {
+        "text": "abrió",
+        "start": 14.992,
+        "end": 15.214
+      },
+      {
+        "text": "en",
+        "start": 15.256,
+        "end": 15.309
+      },
+      {
+        "text": "abril",
+        "start": 15.362,
+        "end": 15.636
+      },
+      {
+        "text": "de",
+        "start": 15.699,
+        "end": 15.847
+      },
+      {
+        "text": "2019",
+        "start": 15.932,
+        "end": 17.093
+      },
+      {
+        "text": "sobre",
+        "start": 17.145,
+        "end": 17.409
+      },
+      {
+        "text": "una",
+        "start": 17.473,
+        "end": 17.652
+      },
+      {
+        "text": "zona",
+        "start": 17.725,
+        "end": 18.0
+      },
+      {
+        "text": "de",
+        "start": 18.043,
+        "end": 18.105
+      },
+      {
+        "text": "recarga",
+        "start": 18.169,
+        "end": 18.613
+      },
+      {
+        "text": "hídrica:",
+        "start": 18.634,
+        "end": 19.298
+      },
+      {
+        "text": "ahí",
+        "start": 19.932,
+        "end": 20.248
+      },
+      {
+        "text": "la",
+        "start": 20.354,
+        "end": 20.438
+      },
+      {
+        "text": "lluvia",
+        "start": 20.47,
+        "end": 20.797
+      },
+      {
+        "text": "se",
+        "start": 20.85,
+        "end": 20.935
+      },
+      {
+        "text": "mete",
+        "start": 20.997,
+        "end": 21.24
+      },
+      {
+        "text": "en",
+        "start": 21.283,
+        "end": 21.335
+      },
+      {
+        "text": "la",
+        "start": 21.388,
+        "end": 21.462
+      },
+      {
+        "text": "tierra.",
+        "start": 21.505,
+        "end": 22.243
+      },
+      {
+        "text": "El",
+        "start": 22.7,
+        "end": 22.848
+      },
+      {
+        "text": "13",
+        "start": 22.89,
+        "end": 23.133
+      },
+      {
+        "text": "de",
+        "start": 23.185,
+        "end": 23.238
+      },
+      {
+        "text": "septiembre",
+        "start": 23.27,
+        "end": 23.755
+      },
+      {
+        "text": "cayeron",
+        "start": 23.797,
+        "end": 24.115
+      },
+      {
+        "text": "60",
+        "start": 24.177,
+        "end": 24.685
+      },
+      {
+        "text": "milímetros",
+        "start": 24.726,
+        "end": 25.317
+      },
+      {
+        "text": "de",
+        "start": 25.36,
+        "end": 25.413
+      },
+      {
+        "text": "lluvia,",
+        "start": 25.445,
+        "end": 25.961
+      },
+      {
+        "text": "y",
+        "start": 26.12,
+        "end": 26.173
+      },
+      {
+        "text": "otros",
+        "start": 26.225,
+        "end": 26.457
+      },
+      {
+        "text": "30",
+        "start": 26.5,
+        "end": 26.848
+      },
+      {
+        "text": "el",
+        "start": 26.88,
+        "end": 26.943
+      },
+      {
+        "text": "fin",
+        "start": 27.048,
+        "end": 27.26
+      },
+      {
+        "text": "de",
+        "start": 27.302,
+        "end": 27.365
+      },
+      {
+        "text": "semana",
+        "start": 27.418,
+        "end": 27.808
+      },
+      {
+        "text": "del",
+        "start": 27.851,
+        "end": 27.956
+      },
+      {
+        "text": "derrumbe.",
+        "start": 28.019,
+        "end": 28.642
+      },
+      {
+        "text": "El",
+        "start": 29.099,
+        "end": 29.237
+      },
+      {
+        "text": "sábado",
+        "start": 29.289,
+        "end": 29.596
+      },
+      {
+        "text": "28",
+        "start": 29.638,
+        "end": 30.145
+      },
+      {
+        "text": "de",
+        "start": 30.187,
+        "end": 30.239
+      },
+      {
+        "text": "septiembre,",
+        "start": 30.282,
+        "end": 30.852
+      },
+      {
+        "text": "a",
+        "start": 30.873,
+        "end": 30.905
+      },
+      {
+        "text": "menos",
+        "start": 30.947,
+        "end": 31.189
+      },
+      {
+        "text": "de",
+        "start": 31.231,
+        "end": 31.295
+      },
+      {
+        "text": "seis",
+        "start": 31.359,
+        "end": 31.611
+      },
+      {
+        "text": "meses",
+        "start": 31.686,
+        "end": 31.991
+      },
+      {
+        "text": "de",
+        "start": 32.023,
+        "end": 32.076
+      },
+      {
+        "text": "abrirse,",
+        "start": 32.119,
+        "end": 32.719
+      },
+      {
+        "text": "en",
+        "start": 32.857,
+        "end": 32.952
+      },
+      {
+        "text": "el",
+        "start": 32.994,
+        "end": 33.058
+      },
+      {
+        "text": "kilómetro",
+        "start": 33.099,
+        "end": 33.554
+      },
+      {
+        "text": "61,",
+        "start": 33.607,
+        "end": 34.557
+      },
+      {
+        "text": "el",
+        "start": 34.715,
+        "end": 34.841
+      },
+      {
+        "text": "cerro",
+        "start": 34.915,
+        "end": 35.21
+      },
+      {
+        "text": "se",
+        "start": 35.263,
+        "end": 35.338
+      },
+      {
+        "text": "vino",
+        "start": 35.39,
+        "end": 35.569
+      },
+      {
+        "text": "abajo",
+        "start": 35.611,
+        "end": 35.929
+      },
+      {
+        "text": "sobre",
+        "start": 35.97,
+        "end": 36.181
+      },
+      {
+        "text": "los",
+        "start": 36.224,
+        "end": 36.329
+      },
+      {
+        "text": "carriles.",
+        "start": 36.371,
+        "end": 36.984
+      },
+      {
+        "text": "Después,",
+        "start": 37.432,
+        "end": 37.906
+      },
+      {
+        "text": "con",
+        "start": 37.938,
+        "end": 38.065
+      },
+      {
+        "text": "drones,",
+        "start": 38.096,
+        "end": 38.603
+      },
+      {
+        "text": "Conred",
+        "start": 38.708,
+        "end": 39.131
+      },
+      {
+        "text": "vio",
+        "start": 39.205,
+        "end": 39.374
+      },
+      {
+        "text": "agua",
+        "start": 39.415,
+        "end": 39.585
+      },
+      {
+        "text": "salir",
+        "start": 39.626,
+        "end": 39.901
+      },
+      {
+        "text": "por",
+        "start": 39.954,
+        "end": 40.049
+      },
+      {
+        "text": "la",
+        "start": 40.091,
+        "end": 40.155
+      },
+      {
+        "text": "pared",
+        "start": 40.207,
+        "end": 40.503
+      },
+      {
+        "text": "desde",
+        "start": 40.535,
+        "end": 40.735
+      },
+      {
+        "text": "el",
+        "start": 40.756,
+        "end": 40.83
+      },
+      {
+        "text": "suelo",
+        "start": 40.904,
+        "end": 41.21
+      },
+      {
+        "text": "saturado.",
+        "start": 41.252,
+        "end": 41.959
+      },
+      {
+        "text": "Las",
+        "start": 42.36,
+        "end": 42.508
+      },
+      {
+        "text": "bermas",
+        "start": 42.561,
+        "end": 42.867
+      },
+      {
+        "text": "estaban",
+        "start": 42.952,
+        "end": 43.363
+      },
+      {
+        "text": "fisuradas:",
+        "start": 43.415,
+        "end": 44.165
+      },
+      {
+        "text": "en",
+        "start": 44.566,
+        "end": 44.672
+      },
+      {
+        "text": "500",
+        "start": 44.735,
+        "end": 45.274
+      },
+      {
+        "text": "metros",
+        "start": 45.336,
+        "end": 45.643
+      },
+      {
+        "text": "había",
+        "start": 45.685,
+        "end": 45.928
+      },
+      {
+        "text": "4",
+        "start": 45.981,
+        "end": 46.286
+      },
+      {
+        "text": "movimientos",
+        "start": 46.318,
+        "end": 46.941
+      },
+      {
+        "text": "de",
+        "start": 46.994,
+        "end": 47.046
+      },
+      {
+        "text": "masa",
+        "start": 47.11,
+        "end": 47.416
+      },
+      {
+        "text": "activos.",
+        "start": 47.447,
+        "end": 48.303
+      },
+      {
+        "text": "Conred",
+        "start": 48.767,
+        "end": 49.284
+      },
+      {
+        "text": "e",
+        "start": 49.369,
+        "end": 49.474
+      },
+      {
+        "text": "Insivumeh",
+        "start": 49.506,
+        "end": 50.371
+      },
+      {
+        "text": "lo",
+        "start": 50.477,
+        "end": 50.624
+      },
+      {
+        "text": "asociaron",
+        "start": 50.667,
+        "end": 51.205
+      },
+      {
+        "text": "a",
+        "start": 51.258,
+        "end": 51.279
+      },
+      {
+        "text": "la",
+        "start": 51.321,
+        "end": 51.384
+      },
+      {
+        "text": "geología",
+        "start": 51.448,
+        "end": 52.049
+      },
+      {
+        "text": "y",
+        "start": 52.155,
+        "end": 52.208
+      },
+      {
+        "text": "el",
+        "start": 52.26,
+        "end": 52.345
+      },
+      {
+        "text": "agua",
+        "start": 52.45,
+        "end": 52.64
+      },
+      {
+        "text": "de",
+        "start": 52.682,
+        "end": 52.735
+      },
+      {
+        "text": "la",
+        "start": 52.778,
+        "end": 52.851
+      },
+      {
+        "text": "zona,",
+        "start": 52.904,
+        "end": 53.327
+      },
+      {
+        "text": "alteradas",
+        "start": 53.548,
+        "end": 54.086
+      },
+      {
+        "text": "por",
+        "start": 54.139,
+        "end": 54.245
+      },
+      {
+        "text": "la",
+        "start": 54.287,
+        "end": 54.329
+      },
+      {
+        "text": "excavación,",
+        "start": 54.35,
+        "end": 55.089
+      },
+      {
+        "text": "y",
+        "start": 55.248,
+        "end": 55.31
+      },
+      {
+        "text": "a",
+        "start": 55.374,
+        "end": 55.395
+      },
+      {
+        "text": "la",
+        "start": 55.438,
+        "end": 55.511
+      },
+      {
+        "text": "lluvia.",
+        "start": 55.543,
+        "end": 56.281
+      },
+      {
+        "text": "El",
+        "start": 56.733,
+        "end": 56.955
+      },
+      {
+        "text": "arreglo",
+        "start": 56.997,
+        "end": 57.314
+      },
+      {
+        "text": "que",
+        "start": 57.345,
+        "end": 57.409
+      },
+      {
+        "text": "anunció",
+        "start": 57.43,
+        "end": 57.831
+      },
+      {
+        "text": "el",
+        "start": 57.873,
+        "end": 57.915
+      },
+      {
+        "text": "ministro:",
+        "start": 57.968,
+        "end": 58.686
+      },
+      {
+        "text": "acostar",
+        "start": 58.844,
+        "end": 59.382
+      },
+      {
+        "text": "el",
+        "start": 59.425,
+        "end": 59.478
+      },
+      {
+        "text": "talud",
+        "start": 59.541,
+        "end": 59.889
+      },
+      {
+        "text": "de",
+        "start": 59.963,
+        "end": 60.048
+      },
+      {
+        "text": "75",
+        "start": 60.09,
+        "end": 60.987
+      },
+      {
+        "text": "a",
+        "start": 61.04,
+        "end": 61.071
+      },
+      {
+        "text": "40",
+        "start": 61.103,
+        "end": 61.514
+      },
+      {
+        "text": "grados",
+        "start": 61.557,
+        "end": 61.947
+      },
+      {
+        "text": "y",
+        "start": 62.169,
+        "end": 62.242
+      },
+      {
+        "text": "sacar",
+        "start": 62.317,
+        "end": 62.622
+      },
+      {
+        "text": "80,000",
+        "start": 62.707,
+        "end": 63.351
+      },
+      {
+        "text": "metros",
+        "start": 63.425,
+        "end": 63.783
+      },
+      {
+        "text": "cúbicos",
+        "start": 63.868,
+        "end": 64.332
+      },
+      {
+        "text": "de",
+        "start": 64.385,
+        "end": 64.46
+      },
+      {
+        "text": "tierra.",
+        "start": 64.501,
+        "end": 65.061
+      },
+      {
+        "text": "Ese",
+        "start": 65.408,
+        "end": 65.682
+      },
+      {
+        "text": "cerro",
+        "start": 65.725,
+        "end": 66.158
+      },
+      {
+        "text": "está",
+        "start": 66.242,
+        "end": 66.506
+      },
+      {
+        "text": "en",
+        "start": 66.559,
+        "end": 66.611
+      },
+      {
+        "text": "el",
+        "start": 66.675,
+        "end": 66.728
+      },
+      {
+        "text": "Libramiento",
+        "start": 66.781,
+        "end": 67.424
+      },
+      {
+        "text": "de",
+        "start": 67.477,
+        "end": 67.541
+      },
+      {
+        "text": "Chimaltenango,",
+        "start": 67.593,
+        "end": 68.627
+      },
+      {
+        "text": "que",
+        "start": 68.817,
+        "end": 68.912
+      },
+      {
+        "text": "construyó",
+        "start": 68.965,
+        "end": 69.492
+      },
+      {
+        "text": "Conasa:",
+        "start": 69.567,
+        "end": 70.211
+      },
+      {
+        "text": "14.5",
+        "start": 70.348,
+        "end": 71.661
+      },
+      {
+        "text": "kilómetros",
+        "start": 71.714,
+        "end": 72.221
+      },
+      {
+        "text": "de",
+        "start": 72.263,
+        "end": 72.327
+      },
+      {
+        "text": "4",
+        "start": 72.38,
+        "end": 72.686
+      },
+      {
+        "text": "carriles",
+        "start": 72.717,
+        "end": 73.213
+      },
+      {
+        "text": "desde",
+        "start": 73.435,
+        "end": 73.678
+      },
+      {
+        "text": "el",
+        "start": 73.699,
+        "end": 73.751
+      },
+      {
+        "text": "kilómetro",
+        "start": 73.804,
+        "end": 74.269
+      },
+      {
+        "text": "48,",
+        "start": 74.301,
+        "end": 75.24
+      },
+      {
+        "text": "en",
+        "start": 75.398,
+        "end": 75.578
+      },
+      {
+        "text": "El",
+        "start": 75.683,
+        "end": 75.831
+      },
+      {
+        "text": "Tejar.",
+        "start": 75.915,
+        "end": 76.654
+      },
+      {
+        "text": "Y",
+        "start": 77.1,
+        "end": 77.237
+      },
+      {
+        "text": "no",
+        "start": 77.395,
+        "end": 77.544
+      },
+      {
+        "text": "fue",
+        "start": 77.649,
+        "end": 77.86
+      },
+      {
+        "text": "la",
+        "start": 77.913,
+        "end": 77.997
+      },
+      {
+        "text": "única",
+        "start": 78.103,
+        "end": 78.451
+      },
+      {
+        "text": "falla:",
+        "start": 78.515,
+        "end": 79.021
+      },
+      {
+        "text": "en",
+        "start": 79.316,
+        "end": 79.412
+      },
+      {
+        "text": "el",
+        "start": 79.465,
+        "end": 79.527
+      },
+      {
+        "text": "kilómetro",
+        "start": 79.58,
+        "end": 80.045
+      },
+      {
+        "text": "51,",
+        "start": 80.065,
+        "end": 80.921
+      },
+      {
+        "text": "el",
+        "start": 80.953,
+        "end": 81.047
+      },
+      {
+        "text": "asfalto",
+        "start": 81.111,
+        "end": 81.459
+      },
+      {
+        "text": "se",
+        "start": 81.501,
+        "end": 81.585
+      },
+      {
+        "text": "agrietó",
+        "start": 81.606,
+        "end": 82.082
+      },
+      {
+        "text": "en",
+        "start": 82.135,
+        "end": 82.187
+      },
+      {
+        "text": "los",
+        "start": 82.229,
+        "end": 82.366
+      },
+      {
+        "text": "4",
+        "start": 82.472,
+        "end": 82.799
+      },
+      {
+        "text": "carriles.",
+        "start": 82.842,
+        "end": 83.454
+      },
+      {
+        "text": "Un",
+        "start": 83.867,
+        "end": 84.057
+      },
+      {
+        "text": "cerro",
+        "start": 84.109,
+        "end": 84.416
+      },
+      {
+        "text": "partido",
+        "start": 84.469,
+        "end": 84.975
+      },
+      {
+        "text": "casi",
+        "start": 85.059,
+        "end": 85.387
+      },
+      {
+        "text": "en",
+        "start": 85.439,
+        "end": 85.482
+      },
+      {
+        "text": "vertical",
+        "start": 85.524,
+        "end": 86.126
+      },
+      {
+        "text": "deja",
+        "start": 86.199,
+        "end": 86.463
+      },
+      {
+        "text": "salir",
+        "start": 86.506,
+        "end": 86.769
+      },
+      {
+        "text": "el",
+        "start": 86.812,
+        "end": 86.865
+      },
+      {
+        "text": "agua",
+        "start": 86.928,
+        "end": 87.149
+      },
+      {
+        "text": "por",
+        "start": 87.192,
+        "end": 87.298
+      },
+      {
+        "text": "la",
+        "start": 87.339,
+        "end": 87.392
+      },
+      {
+        "text": "pared,",
+        "start": 87.445,
+        "end": 87.899
+      },
+      {
+        "text": "y",
+        "start": 88.036,
+        "end": 88.11
+      },
+      {
+        "text": "la",
+        "start": 88.184,
+        "end": 88.248
+      },
+      {
+        "text": "pared",
+        "start": 88.3,
+        "end": 88.617
+      },
+      {
+        "text": "cede.",
+        "start": 88.649,
+        "end": 89.187
+      },
+      {
+        "text": "Cada",
+        "start": 89.651,
+        "end": 89.979
+      },
+      {
+        "text": "lluvia",
+        "start": 89.999,
+        "end": 90.432
+      },
+      {
+        "text": "vuelve",
+        "start": 90.485,
+        "end": 90.822
+      },
+      {
+        "text": "a",
+        "start": 90.854,
+        "end": 90.875
+      },
+      {
+        "text": "meter",
+        "start": 90.918,
+        "end": 91.213
+      },
+      {
+        "text": "agua",
+        "start": 91.277,
+        "end": 91.54
+      },
+      {
+        "text": "en",
+        "start": 91.572,
+        "end": 91.646
+      },
+      {
+        "text": "ese",
+        "start": 91.709,
+        "end": 91.878
+      },
+      {
+        "text": "cerro.",
+        "start": 91.92,
+        "end": 92.564
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        4.4667,
+        22.7,
+        56.7333
+      ]
+    },
+    "seguir": {
+      "t": 47.7,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares y carreteras: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · no a escala",
+    "cierre": {
+      "t": 91.7,
+      "frase": "Cada lluvia vuelve a meter agua en ese cerro.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "chimal": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 3,
+      "estilo": "color",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "carreteras",
+          "tipo": "carreteras",
+          "clase": "troncal"
+        },
+        {
+          "id": "frontera",
+          "tipo": "frontera"
+        }
+      ],
+      "protagonista": "carreteras"
+    },
+    "talud": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "carriles": 4,
+      "horizonte": "montanas",
+      "tamano_m": 1600,
+      "semilla": 7,
+      "estilo": "plano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "talud",
+          "tipo": "taludcorte",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "alto_m": 70,
+          "angulo": 75,
+          "angulo_final": 40,
+          "epoca": "corte",
+          "bermas": 3,
+          "carriles": 4,
+          "mediana_m": 2,
+          "concreto": true,
+          "muros": true,
+          "nivel": 0.35,
+          "corte_lateral": true,
+          "vehiculos": 0,
+          "lluvia": 0,
+          "semilla": 1
+        },
+        {
+          "id": "trafico",
+          "tipo": "flujo",
+          "carriles": [
+            "talud.carril-1",
+            "talud.carril-2",
+            "talud.carril-3",
+            "talud.carril-4"
+          ],
+          "tipos": {
+            "carro": 0.8,
+            "camion": 0.2
+          },
+          "densidad": 14,
+          "vel_kmh": 55,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.5,
+          "radio_m": 500,
+          "semilla": 3
+        }
+      ],
+      "protagonista": "talud",
+      "escena": {
+        "que_pasa": "Una carretera de cuatro carriles pasa al pie de un cerro cortado en pared (hasta 70 m, a 75°) con bermas; llueve, el agua entra por arriba, el cerro se satura, brota por la pared y las bermas se fisuran; una masa de tierra y concreto cae sobre los carriles y el tráfico de esos carriles se detiene. El arreglo (acostar el corte a 40°) solo se anunció: se cuenta con la cámara de perfil, no se dibuja hecho.",
+        "quien": "nadie",
+        "con_que": "carros y camiones en los carriles",
+        "se_mueve": "el tráfico que pasa y se detiene ante el derrumbe; la lluvia; el nivel del agua que sube dentro del cerro y los hilos que brotan; la masa que cae",
+        "sostiene": [
+          {
+            "que": "cortes de hasta 70 m de alto a 75 grados",
+            "hecho": "hundimiento-h24"
+          },
+          {
+            "que": "talud casi vertical, 75 grados",
+            "hecho": "visual-talud-h05"
+          },
+          {
+            "que": "un corte hecho rompiendo el cerro desde cero",
+            "hecho": "visual-talud-h11"
+          },
+          {
+            "que": "revestimiento de concreto en las bermas y la parte baja, húmedo",
+            "hecho": "visual-talud-h01"
+          },
+          {
+            "que": "campo agrícola arriba del corte, sin cultivo preciso",
+            "hecho": "visual-talud-h03"
+          },
+          {
+            "que": "un solo material de suelo arenoso, sin estratos",
+            "hecho": "visual-talud-h04"
+          },
+          {
+            "que": "mañana de lluvia",
+            "hecho": "visual-talud-h08"
+          },
+          {
+            "que": "cuatro carriles, dos por calzada",
+            "hecho": "geo-h28"
+          },
+          {
+            "que": "la zona de recarga donde entra la lluvia",
+            "hecho": "hundimiento-h23"
+          },
+          {
+            "que": "lluvia de 60 mm y 30 mm antes del derrumbe",
+            "hecho": "hundimiento-h21"
+          },
+          {
+            "que": "agua que brota del suelo saturado en las bermas",
+            "hecho": "hundimiento-h05"
+          },
+          {
+            "que": "bermas con fisuras; cuatro movimientos de masa",
+            "hecho": "hundimiento-h04"
+          },
+          {
+            "que": "el cerro cae sobre los carriles y se cierra el paso",
+            "hecho": "hundimiento-h02"
+          },
+          {
+            "que": "número y ancho de las bermas, carriles cubiertos por la masa, colores y número de carros, árboles",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico del corte: no reproduce la geometría del km 61; solo el alto, el ángulo y el orden de los hechos verificados."
+      }
+    },
+    "asfalto": {
+      "escala": "esquema",
+      "receta": "carretera",
+      "carriles": 4,
+      "horizonte": "colinas",
+      "tamano_m": 600,
+      "semilla": 11,
+      "estilo": "plano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "via",
+          "tipo": "carretera",
+          "camino": "eje",
+          "carriles": 4,
+          "mediana_m": 2,
+          "flechas": true
+        },
+        {
+          "id": "trafico51",
+          "tipo": "flujo",
+          "carriles": [
+            "via.carril-1",
+            "via.carril-2",
+            "via.carril-3",
+            "via.carril-4"
+          ],
+          "densidad": 36,
+          "vel_kmh": 50,
+          "semilla": 5,
+          "tipos": {
+            "carro": 0.6,
+            "camion": 0.2,
+            "bus": 0.1,
+            "moto": 0.1
+          }
+        },
+        {
+          "id": "ambiente51",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 1,
+          "radio_m": 140,
+          "semilla": 4
+        },
+        {
+          "id": "conred-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            6,
+            -12
+          ],
+          "rumbo": 200,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "conred-2",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            8,
+            -13
+          ],
+          "rumbo": 30,
+          "pose": "gesticular",
+          "tamano": 1.3
+        },
+        {
+          "id": "conred-3",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -7,
+            -12.5
+          ],
+          "rumbo": 160,
+          "pose": "hablar",
+          "tamano": 1.3
+        },
+        {
+          "id": "arbol-1",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -58.549278064435626,
+            21.2
+          ],
+          "rumbo": 353,
+          "tamano": 1.6,
+          "variante": 8
+        },
+        {
+          "id": "arbol-2",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -51.20626407373137,
+            15.3
+          ],
+          "rumbo": 127,
+          "tamano": 1.4,
+          "variante": 2
+        },
+        {
+          "id": "arbol-3",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -42.18558571330702,
+            16.1
+          ],
+          "rumbo": 126,
+          "tamano": 1.3,
+          "variante": 1
+        },
+        {
+          "id": "arbol-4",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -35.92131486246659,
+            20.7
+          ],
+          "rumbo": 110,
+          "tamano": 1.3,
+          "variante": 2
+        },
+        {
+          "id": "arbol-5",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -22.40564729022515,
+            24.2
+          ],
+          "rumbo": 81,
+          "tamano": 1.5,
+          "variante": 1
+        },
+        {
+          "id": "arbol-6",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -14.2952848772033,
+            16.4
+          ],
+          "rumbo": 64,
+          "tamano": 1.1,
+          "variante": 0
+        },
+        {
+          "id": "arbol-7",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            -7.707112984651607,
+            17.1
+          ],
+          "rumbo": 84,
+          "tamano": 1.6,
+          "variante": 4
+        },
+        {
+          "id": "arbol-8",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            1.1933359595786093,
+            18.1
+          ],
+          "rumbo": 347,
+          "tamano": 1.4,
+          "variante": 2
+        },
+        {
+          "id": "arbol-9",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            13.14385164664145,
+            24.4
+          ],
+          "rumbo": 196,
+          "tamano": 1.2,
+          "variante": 5
+        },
+        {
+          "id": "arbol-10",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            23.61475593502977,
+            19.1
+          ],
+          "rumbo": 135,
+          "tamano": 1.1,
+          "variante": 4
+        },
+        {
+          "id": "arbol-11",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            30.516847551020227,
+            23.2
+          ],
+          "rumbo": 305,
+          "tamano": 1.4,
+          "variante": 5
+        },
+        {
+          "id": "arbol-12",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            38.13210814379981,
+            15.7
+          ],
+          "rumbo": 156,
+          "tamano": 1.4,
+          "variante": 5
+        },
+        {
+          "id": "arbol-13",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            47.83523009887349,
+            16.8
+          ],
+          "rumbo": 90,
+          "tamano": 1.1,
+          "variante": 0
+        },
+        {
+          "id": "arbol-14",
+          "tipo": "actor",
+          "objeto": "arbol",
+          "lugar": [
+            56.145864390353005,
+            24.5
+          ],
+          "rumbo": 206,
+          "tamano": 1.1,
+          "variante": 6
+        }
+      ],
+      "protagonista": "via",
+      "escena": {
+        "que_pasa": "El asfalto de un tramo de cuatro carriles aparece agrietado de borde a borde en ambos sentidos; los carros siguen pasando.",
+        "quien": "personal de Conred y de las autoridades que llegaron al sitio, mirando las grietas desde el borde",
+        "con_que": "carros que siguen pasando",
+        "se_mueve": "las fisuras que corren de borde a borde y el tráfico que sigue circulando",
+        "sostiene": [
+          {
+            "que": "grietas en los cuatro carriles, en ambos sentidos",
+            "hecho": "visual-asfalto-h01"
+          },
+          {
+            "que": "fisuras de distintos tamaños, sin grada ni hundimiento",
+            "hecho": "visual-asfalto-h02"
+          },
+          {
+            "que": "de día",
+            "hecho": "visual-asfalto-h03"
+          },
+          {
+            "que": "bosque genérico cerca de la vía",
+            "hecho": "visual-asfalto-h09"
+          },
+          {
+            "que": "Conred, bomberos y policías en el sitio, a la orilla",
+            "hecho": "visual-asfalto-h06"
+          },
+          {
+            "que": "cuatro carriles, dos por calzada",
+            "hecho": "geo-h28"
+          },
+          {
+            "que": "el tráfico, sus colores y cuántos carros; la forma y el largo de las fisuras",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Solo el hecho de las grietas del km 51; ninguna causa se dibuja (ni caverna, ni relleno, ni cajas taponadas)."
+      }
+    }
+  },
+  "tramos": [
+    {
+      "id": "talud-1",
+      "mundo": "talud",
+      "desde": 0.0,
+      "hasta": 65.2333,
+      "camara": [
+        {
+          "mira": "talud.cima",
+          "azimut": 55,
+          "elevacion": 20,
+          "dist_m": 420,
+          "t": 0.0
+        },
+        {
+          "mira": "talud.pie",
+          "azimut": 55,
+          "elevacion": 16,
+          "dist_m": 200,
+          "t": 4.3
+        },
+        {
+          "mira": "talud.cara",
+          "azimut": 80,
+          "elevacion": 12,
+          "dist_m": 320,
+          "t": 13.7
+        },
+        {
+          "mira": "talud.cima",
+          "azimut": 50,
+          "elevacion": 36,
+          "dist_m": 380,
+          "t": 22.2333
+        },
+        {
+          "mira": "talud.cara",
+          "azimut": 50,
+          "elevacion": 18,
+          "dist_m": 420,
+          "t": 28.6333
+        },
+        {
+          "mira": "talud.carriles",
+          "azimut": 75,
+          "elevacion": 52,
+          "dist_m": 130,
+          "t": 37.0
+        },
+        {
+          "mira": "talud.berma-2",
+          "azimut": 95,
+          "elevacion": 15,
+          "dist_m": 220,
+          "t": 42.3667
+        },
+        {
+          "mira": "talud.cara",
+          "azimut": 90,
+          "elevacion": 16,
+          "dist_m": 300,
+          "t": 48.3
+        },
+        {
+          "mira": "talud.cara",
+          "azimut": 130,
+          "elevacion": 24,
+          "dist_m": 450,
+          "t": 56.2667
+        },
+        {
+          "mira": "talud.cara",
+          "azimut": 150,
+          "elevacion": 12,
+          "dist_m": 340,
+          "t": 58.8333
+        },
+        {
+          "mira": "talud.cara",
+          "azimut": 145,
+          "elevacion": 10,
+          "dist_m": 320,
+          "t": 65.0667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 6,
+          "tipo": "saturar",
+          "pieza": "talud",
+          "lluvia": 0.8,
+          "nivel_final": 0.85,
+          "brota": true,
+          "queda": true,
+          "semilla": 1,
+          "sfx": "roce"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "talud.cara",
+          "dur": 2.6,
+          "t": 4.6
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "talud.cima",
+          "dur": 3.0,
+          "t": 17.7333
+        },
+        {
+          "tipo": "saturar",
+          "pieza": "talud",
+          "lluvia": 0.9,
+          "nivel_final": 0.95,
+          "brota": true,
+          "queda": true,
+          "semilla": 2,
+          "dur": 6.0,
+          "sfx": "roce",
+          "t": 23.8
+        },
+        {
+          "tipo": "deslave",
+          "pieza": "talud",
+          "desde": "berma-2",
+          "pie": "pie",
+          "cubre_carriles": 2,
+          "ancho_m": 40,
+          "flujo": "trafico",
+          "frena": "cubiertos",
+          "semilla": 1,
+          "dur": 4.0,
+          "sfx": "impacto",
+          "t": 34.7
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "talud.berma-2",
+          "dur": 2.4,
+          "t": 42.3667
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "talud",
+          "dur": 3.0,
+          "t": 53.5333
+        },
+        {
+          "tipo": "perfilplan",
+          "pieza": "talud",
+          "angulo": 40,
+          "cuna": true,
+          "semilla": 1,
+          "dur": 4.0,
+          "sfx": "grave",
+          "t": 58.8333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "talud.berma-1",
+          "texto": "Brota agua",
+          "sub": "por la pared del corte",
+          "t": 2.5667,
+          "hasta": 14.0
+        },
+        {
+          "lugar": "talud.berma-1",
+          "texto": "Agua del suelo saturado",
+          "sub": "Conred, con drones",
+          "t": 38.9667,
+          "hasta": 43.2667
+        },
+        {
+          "lugar": "talud.cara",
+          "texto": "Agua dentro del cerro",
+          "sub": "Conred e Insivumeh",
+          "t": 51.0667,
+          "hasta": 56.7333
+        }
+      ],
+      "anotaciones": [
+        {
+          "tipo": "medida",
+          "en": "talud.cara",
+          "radio_m": 35,
+          "forma": "regla",
+          "rotulo": "Hasta 70 m",
+          "t": 8.7,
+          "hasta": 14.0
+        },
+        {
+          "tipo": "etiqueta",
+          "sigue": "talud.cima",
+          "texto": "Zona de recarga hídrica",
+          "sub": "Insivumeh",
+          "t": 17.4667,
+          "hasta": 22.7
+        },
+        {
+          "tipo": "pulso",
+          "sobre": [
+            "talud.berma-1",
+            "talud.berma-2",
+            "talud.berma-3",
+            "talud.cara"
+          ],
+          "radio_m": 14,
+          "periodo_s": 1.4,
+          "anillos": 2,
+          "t": 45.7333,
+          "hasta": 48.7667
+        }
+      ]
+    },
+    {
+      "id": "chimal-2",
+      "mundo": "chimal",
+      "desde": 65.2333,
+      "hasta": 77.1,
+      "camara": [
+        {
+          "mira": "chimaltenango",
+          "dist_km": 90,
+          "azimut": 0,
+          "elevacion": 60,
+          "t": 65.2333
+        },
+        {
+          "mira": "chimaltenango",
+          "dist_km": 40,
+          "azimut": -10,
+          "elevacion": 50,
+          "t": 70.3333
+        },
+        {
+          "mira": "el-tejar",
+          "dist_km": 28,
+          "azimut": -15,
+          "elevacion": 46,
+          "t": 76.6667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 65.2333,
+          "tipo": "resaltar",
+          "lugar": "chimaltenango",
+          "dur": 2.5,
+          "sfx": "whoosh"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "el-tejar",
+          "dur": 2.5,
+          "t": 73.8
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "el-tejar",
+          "texto": "El Tejar",
+          "sub": "Inicio de la obra",
+          "t": 73.2,
+          "hasta": 77.1
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "asfalto-3",
+      "mundo": "asfalto",
+      "desde": 77.1,
+      "hasta": 83.6667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 30,
+          "elevacion": 24,
+          "dist_m": 44,
+          "t": 77.1
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 20,
+          "elevacion": 26,
+          "dist_m": 46,
+          "t": 83.4667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "agrietarvia",
+          "pieza": "via",
+          "en": 0.5,
+          "carriles": "todos",
+          "largo_m": 25,
+          "fisuras": 4,
+          "grada": false,
+          "semilla": 1,
+          "dur": 2.2,
+          "sfx": "roce",
+          "t": 80.9667
+        }
+      ],
+      "transicion": "corte"
+    },
+    {
+      "id": "talud-4",
+      "mundo": "talud",
+      "desde": 83.6667,
+      "hasta": 95.3667,
+      "camara": [
+        {
+          "mira": "talud.cara",
+          "azimut": 70,
+          "elevacion": 16,
+          "dist_m": 300,
+          "t": 83.6667
+        },
+        {
+          "mira": "talud.carriles",
+          "azimut": 70,
+          "elevacion": 50,
+          "dist_m": 150,
+          "t": 92.5667
+        }
+      ],
+      "eventos": [
+        {
+          "t": 83.6667,
+          "tipo": "saturar",
+          "pieza": "talud",
+          "lluvia": 0.7,
+          "nivel_final": 0.85,
+          "brota": true,
+          "queda": true,
+          "semilla": 3,
+          "dur": 5.0,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "resaltar",
+          "lugar": "talud.cara",
+          "dur": 2.4,
+          "t": 86.2
+        },
+        {
+          "tipo": "deslave",
+          "pieza": "talud",
+          "desde": "berma-2",
+          "pie": "pie",
+          "cubre_carriles": 2,
+          "ancho_m": 40,
+          "flujo": "trafico",
+          "frena": "cubiertos",
+          "semilla": 2,
+          "dur": 3.5,
+          "t": 88.0333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "talud.pie",
+          "texto": "Brota agua",
+          "sub": "por la pared del corte",
+          "t": 85.9333,
+          "hasta": 89.6
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

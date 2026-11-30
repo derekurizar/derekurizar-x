@@ -265,7 +265,9 @@
     "sombra_contacto": 0.22,
     "nubes": 0.75,
     "sombras": 0.45,
-    "volumen": 0.3
+    "volumen": 0.3,
+    "contraste_lejos": 0.5,
+    "textura": 1.0
    },
    "capa": {
     "sombra": "#16181D",
@@ -368,7 +370,7 @@
    "id": "contorno",
    "motor": "three",
    "nombre": "Contorno",
-   "cuando": "Cómic: colores planos y saturados con línea de tinta. Para temas ligeros, rankings y explicaciones con humor.",
+   "cuando": "Ilustración con línea de tinta y colores planos. Para un tiempo que ya no existe (el antes de un antes y ahora, una escena de época), para personajes y para un mapa que se lee como lámina: quita el realismo para que se note que es una reconstrucción. En la escena de cerca (`ciudad`, `esquema`) todo lleva su silueta y sus aristas en tinta; siempre de día (sin `hora`).",
    "colores": {
     "fondo": "#F3E7C9",
     "fondo2": "#E9D8AE",
@@ -441,7 +443,13 @@
      "relieve": 0.0,
      "luz": 0.0
     },
-    "resalte_px": 320
+    "resalte_px": 320,
+    "arista_px": 1.1,
+    "tinta": {
+     "px": 1.7,
+     "fuerza": 0.9,
+     "arista": 0.004
+    }
    },
    "capa": {
     "sombra": "#16130F",
@@ -459,7 +467,7 @@
    "id": "voxel",
    "motor": "three",
    "nombre": "Voxel",
-   "cuando": "El mundo en cubos: videojuego. Para públicos jóvenes, cifras que se apilan y temas que aguantan un tono de juego.",
+   "cuando": "El mundo en cubos. Para lo que se cuenta o se apila (¿cuánto es eso?: montones, pilas, filas, celdas que se llenan o se apagan) y para mapas de país donde importa la cantidad y no la forma. De cerca los bloques se afinan solos (hasta ≈ 700 m) y un lago queda entero; lo que mide menos que eso (un monumento, un edificio) sigue sin leerse en cubos.",
    "colores": {
     "fondo": "#CFE3F0",
     "fondo2": "#B9D2E5",
@@ -550,7 +558,7 @@
    "id": "plano",
    "motor": "three",
    "nombre": "Plano",
-   "cuando": "Plano técnico: línea clara sobre azul, curvas de nivel y retícula. Para infraestructura, obras, redes y datos de ingeniería.",
+   "cuando": "Plano técnico: línea clara sobre azul, curvas de nivel y retícula. Para infraestructura, obras, redes, límites y cortes de un mecanismo (por dentro, lo que hay debajo). Va mejor de cerca o a media distancia; de lejos, sin curvas (`mundo.capas`).",
    "colores": {
     "fondo": "#0A1A2F",
     "fondo2": "#0A1A2F",
@@ -641,7 +649,7 @@
    "id": "arquitecto",
    "motor": "blender",
    "nombre": "Arquitecto",
-   "cuando": "Maqueta blanca de estudio: todo blanco mate con sombras suaves de verdad y SOLO el protagonista en color. Para obras, territorio y lugares donde importa la forma; serio y limpio.",
+   "cuando": "Maqueta blanca de estudio: todo blanco mate con sombras suaves de verdad y SOLO el protagonista en color. Para el mundo `pais` cuando importa la forma del territorio y una sola línea o ruta en color; serio y limpio. Solo dibuja rutas, líneas, fronteras, fallas y luces.",
    "colores": {
     "fondo": "#E6E3DD",
     "mesa": "#D0CCC3",
@@ -728,7 +736,7 @@
    "id": "diorama",
    "motor": "blender",
    "nombre": "Diorama",
-   "cuando": "Miniatura: el país recortado en una base con canto, sobre un fondo de estudio, con colores de maqueta y foco corto en lo que mira la cámara. Para historias de un lugar concreto, con cariño.",
+   "cuando": "Miniatura: el país recortado en una base con canto, sobre un fondo de estudio, con colores de maqueta y foco corto en lo que mira la cámara. Para el mundo `pais` de una historia de un lugar concreto (un volcán, un lago, una cuenca) o la portada de una serie; solo dibuja rutas, líneas, fronteras, fallas y luces.",
    "colores": {
     "fondo": "#CFC8BC",
     "mesa": "#E4DFD6",
@@ -823,7 +831,7 @@
    "id": "papel",
    "motor": "blender",
    "nombre": "Papel",
-   "cuando": "Papel recortado: el relieve en capas de cartulina (curvas de nivel), colores apagados, canto claro y sombras de contacto. Para historia y cultura, con tono artesanal.",
+   "cuando": "Papel recortado: el relieve en capas de cartulina (curvas de nivel), colores apagados, canto claro y sombras de contacto. Para el mapa de época de una historia o una efeméride (el mundo `pais`); solo dibuja rutas, líneas, fronteras, fallas y luces.",
    "colores": {
     "fondo": "#E9E1D2",
     "mesa": "#7FA3B5",

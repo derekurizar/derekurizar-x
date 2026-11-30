@@ -1,0 +1,2223 @@
+{
+ "version": 1,
+ "_comentario": "Módulos de la mesa de archivo (los escribe el mesa-constructor; lo escribe SOLO scripts/mesa_modulo.py registrar).",
+ "modulos": [
+  {
+   "id": "cheque",
+   "clase": "objeto",
+   "descripcion": "Un cheque de papel (ilustración, sin banco, firma ni cuenta) se desliza sobre la mesa; el monto se escribe a mano en su casilla cuando la voz lo dice, la fecha se teclea abajo y un sello de origen cae al final.",
+   "cuando": "La voz nombra un cheque o un pago concreto (cuánto, cuándo y de dónde llegó); vuelve como callback con «escrito»: true para que el cheque aparezca ya lleno, sin repetir la escritura.",
+   "parametros": {
+    "monto": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "El monto como se escribe, ≤ 12 caracteres («US$40,000»), con respaldo de las cifras."
+    },
+    "monto_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que se escribe el monto."
+    },
+    "fecha": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La fecha del cheque, ≤ 22 caracteres («13 de mayo de 2009»), con respaldo."
+    },
+    "fecha_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que se teclea la fecha."
+    },
+    "origen": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "De dónde llegó, ≤ 16 caracteres («desde Panamá»): va como sello sobre el cheque."
+    },
+    "origen_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que cae el sello de origen."
+    },
+    "marca": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La marca de ilustración (si no viene, «Ilustración»)."
+    },
+    "escrito": {
+     "tipo": "booleano",
+     "requerido": false,
+     "descripcion": "Callback: el cheque vuelve a entrar ya lleno (monto, fecha y sello puestos), sin repetir la escritura."
+    },
+    "respaldo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Nota interna para el gate: de dónde salen monto, fecha y origen. No se dibuja."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "monto": "US$40,000",
+     "fecha": "13 de mayo de 2009",
+     "origen": "desde Panamá",
+     "marca": "Ilustración"
+    }
+   },
+   "tamano": [
+    760,
+    380
+   ],
+   "fondo": "ninguno",
+   "sonido": "papel",
+   "sonidos": [
+    {
+     "id": "marcador",
+     "en": "monto",
+     "si_no": 0.8
+    },
+    {
+     "id": "teclas",
+     "en": "fecha",
+     "si_no": 1.7
+    },
+    {
+     "id": "sello",
+     "en": "origen",
+     "si_no": 2.5
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/cheque.js",
+   "huella": "9c0c459460b0b8e9"
+  },
+  {
+   "id": "cuantasveces",
+   "clase": "cifra",
+   "descripcion": "Un área de borde punteado con su rótulo («Zona afectada · 780 km²») se llena, una por una y contando, con copias de una forma conocida; abajo, ×N en grande y qué es, con su medida.",
+   "cuando": "La voz da un tamaño que no se imagina (un área, una superficie) y lo cuenta en algo conocido: cuántos lagos de Atitlán, estadios o cuadras caben; el cociente y las dos medidas con respaldo.",
+   "parametros": {
+    "area_texto": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "El rótulo del área con su medida, ≤ 30 caracteres («Zona afectada · 780 km²»)."
+    },
+    "forma": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "atitlan (silueta APROXIMADA del lago, un pictograma, no un mapa) · estadio (óvalo con su cancha) · cuadra (manzana con calles)."
+    },
+    "veces": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "Cuántas copias caben, entero de 2 a 12: el cociente de las dos medidas, redondeado como lo dice la voz (con su cálculo en el respaldo)."
+    },
+    "texto": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "Qué es cada copia, de 2 a 5 palabras («el lago de Atitlán»)."
+    },
+    "sub": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La medida de cada copia en chico, ≤ 30 caracteres («cada lago, unos 130 km²»)."
+    },
+    "veces_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que empieza el conteo (las veces que cabe)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "area_texto": "Zona afectada · 780 km²",
+     "forma": "atitlan",
+     "veces": 6,
+     "texto": "el lago de Atitlán",
+     "sub": "cada lago, unos 130 km²"
+    }
+   },
+   "ejemplos": [
+    {
+     "datos": {
+      "area_texto": "Zona 1 · 1.2 km²",
+      "forma": "estadio",
+      "veces": 8,
+      "texto": "el estadio Mateo Flores",
+      "sub": "cada estadio, unos 0.15 km²"
+     }
+    },
+    {
+     "datos": {
+      "area_texto": "El basurero · 22 manzanas",
+      "forma": "cuadra",
+      "veces": 11,
+      "texto": "una cuadra del centro",
+      "sub": "cada cuadra, unos 10,000 m²"
+     }
+    }
+   ],
+   "tamano": [
+    700,
+    620
+   ],
+   "fondo": "ninguno",
+   "sonido": "pulso",
+   "sonidos": [
+    {
+     "id": "tic",
+     "en": "veces",
+     "si_no": 0.6,
+     "por": "veces",
+     "reparte": 1.8,
+     "paso_min": 0.16,
+     "paso_max": 0.32,
+     "max": 12
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/cuantasveces.js",
+   "huella": "2961eadc5a875742"
+  },
+  {
+   "id": "disco",
+   "clase": "objeto",
+   "descripcion": "Un disco compacto sale de su sobre girando y se detiene; al lado, cuántos (×N) y qué eran.",
+   "cuando": "La voz nombra copias en disco, un CD o un DVD (las copias de un video, un archivo entregado en disco).",
+   "parametros": {
+    "cantidad": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Cuántos discos (×N). Con respaldo: la voz lo dice o está en los hechos."
+    },
+    "cantidad_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que aparece la cantidad."
+    },
+    "texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué eran, de 1 a 4 palabras («copias del video»)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "cantidad": 150,
+     "texto": "copias del video"
+    }
+   },
+   "tamano": [
+    780,
+    420
+   ],
+   "fondo": "ninguno",
+   "sonido": "disco",
+   "sonidos": [],
+   "creado": "2026-11-18",
+   "autor": "semilla de la propuesta «Mesa dinámica»",
+   "modulo": "video/mesa/modulos/disco.js",
+   "huella": "715e7aeedae2db50"
+  },
+  {
+   "id": "flujo",
+   "clase": "grafica",
+   "descripcion": "¿Quién elige a quién?: de 2 a 4 fichas en vertical unidas por flechas que se trazan; junto a cada flecha, cuántos pasan (puntos que se llenan) y su rótulo; la última, en el acento, es lo que resulta.",
+   "cuando": "La voz cuenta una cadena de elección o de filtro (postulación → Congreso → Corte; quién propone, quién vota, quién queda) y cuántos pasan en cada paso.",
+   "parametros": {
+    "cajas": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "De 2 a 4 cajas de arriba abajo: {nombre (1–4 palabras: quién es), que (1–5 palabras: qué hace)}; la última es lo que resulta y va en el acento."
+    },
+    "pasos": {
+     "tipo": "lista",
+     "requerido": false,
+     "descripcion": "Uno por flecha (cajas − 1): {cantidad (entero 1–60, opcional: un punto por cada uno, con respaldo), texto (rótulo de 1–3 palabras: «26 candidatos», «elige 13»)}."
+    },
+    "fuente": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La fuente, en letra chica al pie («Constitución Política, artículo 215»)."
+    },
+    "caja2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que nombran la caja 2: la primera flecha se traza, sus puntos se llenan y la caja aterriza."
+    },
+    "caja3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que nombran la caja 3 (segunda flecha)."
+    },
+    "caja4_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que nombran la caja 4 (tercera flecha)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "cajas": [
+      {
+       "nombre": "Comisión de Postulación",
+       "que": "Propone una lista"
+      },
+      {
+       "nombre": "Congreso",
+       "que": "Vota y elige"
+      },
+      {
+       "nombre": "Corte Suprema de Justicia",
+       "que": "13 magistrados"
+      }
+     ],
+     "pasos": [
+      {
+       "cantidad": 26,
+       "texto": "26 candidatos"
+      },
+      {
+       "cantidad": 13,
+       "texto": "elige 13"
+      }
+     ],
+     "fuente": "Constitución Política, artículo 215"
+    }
+   },
+   "tamano": [
+    600,
+    640
+   ],
+   "fondo": "ninguno",
+   "sonido": "papel",
+   "sonidos": [
+    {
+     "id": "tic",
+     "en": "caja2"
+    },
+    {
+     "id": "tic",
+     "en": "caja3"
+    },
+    {
+     "id": "tic",
+     "en": "caja4"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/flujo.js",
+   "huella": "4f5520bb716e0e39"
+  },
+  {
+   "id": "linea",
+   "clase": "grafica",
+   "descripcion": "Gráfica de línea en tarjeta oscura: la línea se dibuja con la voz, una marca punteada con etiqueta de papel señala el año del quiebre y al final queda el punto con la cifra en grande.",
+   "cuando": "La voz cuenta cómo cambió algo a lo largo de los años (3 a 30 años), nombra el año en que cambió el rumbo y dice cuánto cambió en total.",
+   "parametros": {
+    "serie": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "De 3 a 30 puntos {anio, valor} en orden de año; valores crudos en la unidad de la fuente, con respaldo."
+    },
+    "unidad": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué mide la línea y en qué unidad, arriba a la izquierda («Índice (2015 = 100)»); ≤ 30 caracteres."
+    },
+    "marca_anio": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "El año de la marca punteada; dentro de la serie (si cae fuera, no hay marca)."
+    },
+    "marca_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta de papel de la marca, de 1 a 4 palabras («El quiebre»)."
+    },
+    "marca_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que entra la marca; la línea se detiene en ese año hasta oírlas."
+    },
+    "final": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La cifra que resume, ya formateada («+86 %»); con respaldo. Va en grande arriba a la derecha."
+    },
+    "final_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que la línea llega al final y entra la cifra."
+    },
+    "desde_cero": {
+     "tipo": "booleano",
+     "requerido": false,
+     "descripcion": "true (por defecto): la escala empieza en 0; false: en el mínimo de la serie, con el corte del eje a la vista."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "serie": [
+      {
+       "anio": 2015,
+       "valor": 100
+      },
+      {
+       "anio": 2016,
+       "valor": 104
+      },
+      {
+       "anio": 2017,
+       "valor": 109
+      },
+      {
+       "anio": 2018,
+       "valor": 112
+      },
+      {
+       "anio": 2019,
+       "valor": 118
+      },
+      {
+       "anio": 2020,
+       "valor": 121
+      },
+      {
+       "anio": 2021,
+       "valor": 152
+      },
+      {
+       "anio": 2022,
+       "valor": 170
+      },
+      {
+       "anio": 2023,
+       "valor": 178
+      },
+      {
+       "anio": 2024,
+       "valor": 186
+      }
+     ],
+     "unidad": "Índice (2015 = 100)",
+     "marca_anio": 2020,
+     "marca_texto": "El quiebre",
+     "final": "+86 %",
+     "desde_cero": true
+    }
+   },
+   "tamano": [
+    760,
+    520
+   ],
+   "fondo": "ninguno",
+   "sonido": "marcador",
+   "sonidos": [
+    {
+     "id": "pulso",
+     "en": "final"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/linea.js",
+   "huella": "b337cf7eb98f2079"
+  },
+  {
+   "id": "medidor",
+   "clase": "cifra",
+   "descripcion": "Medidor semicircular con la franja de la meta o del límite en papel: la aguja sube al valor con un leve rebote, lo que se pasa del límite se pinta en el acento y debajo queda el valor en grande.",
+   "cuando": "La voz dice un valor frente a una meta, un rango o un límite (inflación frente a la meta, un contaminante frente a la norma) y lo que importa es si se pasa.",
+   "parametros": {
+    "valor": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "Dónde queda la aguja, crudo y en la unidad de la escala; con respaldo."
+    },
+    "texto_valor": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "El valor como se lee en grande debajo («6.5 %»)."
+    },
+    "min": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "El inicio de la escala (por defecto 0); se lee en el extremo izquierdo."
+    },
+    "max": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "El final de la escala; se lee en el extremo derecho. Si el valor lo pasa, la aguja queda en el tope."
+    },
+    "meta_desde": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Dónde empieza la franja de la meta; sin él, la franja es una raya fina en `meta_hasta` (un límite solo)."
+    },
+    "meta_hasta": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "Dónde termina la meta o el límite; lo que la aguja pase de aquí se pinta en el acento."
+    },
+    "meta_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La meta con quien la fija, en JetBrains Mono («La meta: 4 % ± 1 (Banco de Guatemala)»); ≤ 52 caracteres (dos líneas)."
+    },
+    "valor_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que la aguja cruza la meta y entra el valor."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "valor": 6.5,
+     "texto_valor": "6.5 %",
+     "min": 0,
+     "max": 10,
+     "meta_desde": 3,
+     "meta_hasta": 5,
+     "meta_texto": "La meta: 4 % ± 1 (Banco de Guatemala)"
+    }
+   },
+   "tamano": [
+    600,
+    560
+   ],
+   "fondo": "ninguno",
+   "sonido": "riser",
+   "sonidos": [
+    {
+     "id": "impacto",
+     "en": "valor"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/medidor.js",
+   "huella": "6dcf261a4dc541ed"
+  },
+  {
+   "id": "miniavion",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: un avión monomotor genérico, sin insignias ni bandera, cruza unas cuadras y suelta panfletos que caen meciéndose y quedan en el acento sobre techos y calles; el avión frena quieto con su rótulo.",
+   "cuando": "La voz cuenta que un avión pasó sobre una ciudad y soltó algo (panfletos, volantes, propaganda, una advertencia): un sobrevuelo de intimidación o de campaña; ilustración genérica, nunca un modelo real ni la ciudad real.",
+   "parametros": {
+    "avion_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que el avión entra en cuadro (si no viene, a los 0.9 s)."
+    },
+    "panfletos_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que empiezan a caer los panfletos (si no viene, 0.9 s después del avión; el vuelo se alarga para que los suelte en el aire)."
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta del avión, ≤ 16 caracteres (p. ej. «Sin bandera»); entra cuando el avión queda quieto."
+    },
+    "texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué soltó, abajo a la derecha, ≤ 22 caracteres (p. ej. «Bombas panfleteras»); entra cuando los panfletos tocan el suelo."
+    },
+    "cantidad": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Cuántas hojas se dibujan (8–28, por defecto 18). Es dibujo, no dato: nunca se muestra como cifra."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "Sin bandera",
+     "texto": "Bombas panfleteras"
+    }
+   },
+   "tamano": [
+    640,
+    580
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "papel",
+     "en": "panfletos",
+     "si_no": 1.8,
+     "desfase": 1.1
+    }
+   ],
+   "creado": "2026-11-19",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/miniavion.js",
+   "huella": "f2f08a36b663bb79"
+  },
+  {
+   "id": "minibalanza",
+   "clase": "miniatura",
+   "descripcion": "Una balanza de platillos en 3D, de frente: las carpetas de cada lado caen en su platillo cuando la voz lo nombra y el brazo se asienta nivelado (nadie decide) o hacia el lado que pesa más; sello opcional.",
+   "cuando": "La voz pone dos lados frente a frente (fiscalía y defensa, dos versiones, dos cifras) y dice si algo ya inclinó la balanza; nivelada para un caso abierto, inclinada solo si un dato con respaldo pesa más.",
+   "parametros": {
+    "izquierda": {
+     "tipo": "objeto",
+     "requerido": true,
+     "descripcion": "{rotulo: ≤ 18 caracteres («Fiscalía»), peso: 1–4 carpetas que caen en su platillo (2 por defecto)}."
+    },
+    "derecha": {
+     "tipo": "objeto",
+     "requerido": true,
+     "descripcion": "{rotulo: ≤ 18 caracteres («Defensa»), peso: 1–4 carpetas (2 por defecto)}. El número de carpetas no inclina nada: inclina el estado."
+    },
+    "estado": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "nivelada (por defecto: nadie decide) · izquierda · derecha (ese lado pesa más y baja; solo si un dato lo sostiene)."
+    },
+    "sello": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Un sello neutro arriba, ≤ 24 caracteres («El juez aún no decide»), 0.35 s después del estado."
+    },
+    "izquierda_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz nombra el lado izquierdo: su rótulo entra y sus carpetas caen."
+    },
+    "derecha_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz nombra el lado derecho."
+    },
+    "estado_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz dice cómo está el caso: el brazo se asienta (y cae el sello)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "izquierda": {
+      "rotulo": "Fiscalía",
+      "peso": 3
+     },
+     "derecha": {
+      "rotulo": "Defensa",
+      "peso": 2
+     },
+     "estado": "nivelada",
+     "sello": "El juez aún no decide"
+    }
+   },
+   "tamano": [
+    540,
+    500
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "papel",
+     "en": "izquierda",
+     "si_no": 0.6
+    },
+    {
+     "id": "papel",
+     "en": "derecha",
+     "si_no": 1.4
+    },
+    {
+     "id": "sello",
+     "en": "estado",
+     "si_no": 2.5,
+     "si": "sello",
+     "desfase": 0.35
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minibalanza.js",
+   "huella": "44651c8f409a1a47"
+  },
+  {
+   "id": "minicelular",
+   "clase": "miniatura",
+   "descripcion": "Un celular genérico low poly (ilustración, sin marca) cae boca arriba sobre la mesa y rebota; con la voz su pantalla se enciende en el acento y sale un aviso con el texto corto de «pantalla».",
+   "cuando": "La voz nombra un teléfono o lo que entró en él (una llamada, un mensaje, un número, la hora de un aviso): el objeto que empieza la historia o la prueba de un caso.",
+   "parametros": {
+    "pantalla": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "lo que dice la pantalla, corto (≤ 22 caracteres): «Llamada entrante», «23:58», un número"
+    },
+    "enciende_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "las palabras de la voz con que la pantalla se enciende (si no, 1.8 s después de caer)"
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "qué es, arriba a la izquierda: «El celular del alcalde» (≤ 28 caracteres)"
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "pantalla": "Llamada entrante",
+     "rotulo": "El teléfono del despacho"
+    }
+   },
+   "tamano": [
+    760,
+    640
+   ],
+   "fondo": "ninguno",
+   "sonido": "disco",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "enciende",
+     "si_no": 1.8
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minicelular.js",
+   "huella": "8b4c77eef210fe9a"
+  },
+  {
+   "id": "minicementera",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: una finca con su horno de cal de piedra que humea; con la voz se levanta al lado una fábrica de cemento (horno rotatorio, torre, silos y chimenea) que pasa al acento con su etiqueta.",
+   "cuando": "La voz cuenta que un lugar pequeño y artesanal se volvió industria (un horno de cal que se hace fábrica de cemento, un taller que se hace planta); ilustración genérica, nunca la réplica de la planta real.",
+   "parametros": {
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El nombre del lugar, chico, arriba a la izquierda (≤ 24 caracteres); la marca «Ilustración» va siempre."
+    },
+    "antes": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta del horno chico, en papel (≤ 16 caracteres; por defecto «Horno de cal»)."
+    },
+    "despues": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta de la fábrica, en el acento (≤ 20 caracteres; por defecto «Fábrica de cemento»)."
+    },
+    "despues_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que se levanta la fábrica (si no viene, a los 3 s de entrar)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "Finca La Pedrera",
+     "antes": "Horno de cal",
+     "despues": "Fábrica de cemento"
+    }
+   },
+   "tamano": [
+    620,
+    540
+   ],
+   "fondo": "ninguno",
+   "sonido": "alfiler",
+   "sonidos": [
+    {
+     "id": "carpeta",
+     "en": "despues",
+     "si_no": 3.0
+    },
+    {
+     "id": "lampara",
+     "en": "despues",
+     "si_no": 3.0,
+     "desfase": 0.75
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/minicementera.js",
+   "huella": "a45bced2e9a09959"
+  },
+  {
+   "id": "minideptos",
+   "clase": "miniatura",
+   "descripcion": "Los 22 departamentos como mosaico 3D de prismas hexagonales (Petén arriba, el Pacífico abajo) que suben según su valor; el nombrado pasa al acento con su cifra. «Mosaico · no a escala».",
+   "cuando": "La voz compara a los 22 departamentos en una sola medida (una tasa, una población, un monto) y nombra a uno: el más alto, el más bajo o el suyo; los 22 valores con respaldo.",
+   "parametros": {
+    "valores": {
+     "tipo": "objeto",
+     "requerido": true,
+     "descripcion": "{departamento: número} de los 22 (nombre con o sin tildes; el que falte queda como zócalo gris sin altura). La altura es proporcional al valor (el mayor = el más alto)."
+    },
+    "destaca": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "El departamento que la voz nombra: el único en el acento, con su cifra encima."
+    },
+    "destaca_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que encienden el destacado (si no viene, a los 2.3 s de entrar)."
+    },
+    "unidad": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Lo que sigue a la cifra del destacado («habitantes», «por cada mil»)."
+    },
+    "destaca_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La cifra tal como se escribe en pantalla, si no basta el valor con su unidad («41 por cada mil»)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "valores": {
+      "Guatemala": 3015081,
+      "Alta Verapaz": 1215038,
+      "Huehuetenango": 1170669,
+      "San Marcos": 1032277,
+      "Quiché": 949261,
+      "Quetzaltenango": 799101,
+      "Escuintla": 733181,
+      "Chimaltenango": 615776,
+      "Suchitepéquez": 554695,
+      "Petén": 545600,
+      "Jutiapa": 488395,
+      "Sololá": 421583,
+      "Totonicapán": 418569,
+      "Chiquimula": 415063,
+      "Izabal": 408688,
+      "Santa Rosa": 396607,
+      "Jalapa": 342923,
+      "Sacatepéquez": 330469,
+      "Retalhuleu": 326828,
+      "Baja Verapaz": 299476,
+      "Zacapa": 245374,
+      "El Progreso": 176632
+     },
+     "destaca": "Alta Verapaz",
+     "unidad": "habitantes"
+    }
+   },
+   "tamano": [
+    560,
+    520
+   ],
+   "fondo": "ninguno",
+   "sonido": "pulso",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "destaca",
+     "si_no": 2.3
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minideptos.js",
+   "huella": "5032992232849175"
+  },
+  {
+   "id": "miniedificio",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: un edificio público genérico sube piso por piso sobre su zócalo (vestíbulo de vidrio, marquesina, azotea con tanque); el piso que la voz nombra enciende sus ventanas en el acento con su etiqueta.",
+   "cuando": "La voz dice adónde llegó algo dentro de una institución (una denuncia al tercer piso, una oficina, un despacho) o qué tan grande es su sede en pisos; edificio de ilustración, nunca la réplica de la sede real.",
+   "parametros": {
+    "pisos": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "Cuántos pisos tiene, de 2 a 8 (el primero es la planta baja)."
+    },
+    "piso": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "El piso que se enciende (1 = planta baja); vacío: ninguno."
+    },
+    "piso_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que se enciende ese piso (si no viene, al terminar de armarse)."
+    },
+    "piso_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta del piso, ≤ 14 caracteres (por defecto «Piso N»; p. ej. «3.er piso»)."
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Lo que es, arriba (≤ 30 caracteres, p. ej. «Ministerio Público»); la marca «Ilustración» va siempre."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "pisos": 5,
+     "piso": 3,
+     "piso_texto": "3.er piso",
+     "rotulo": "Ministerio Público"
+    }
+   },
+   "tamano": [
+    700,
+    760
+   ],
+   "fondo": "ninguno",
+   "sonido": "carpeta",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "piso",
+     "si_no": 2.4
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/miniedificio.js",
+   "huella": "7e4ec612386841f7"
+  },
+  {
+   "id": "miniexpedientes",
+   "clase": "miniatura",
+   "descripcion": "Carpetas de expediente 3D (kraft, papeles, pestaña) que caen una sobre otra hasta su número cuando la voz dice la cifra; al lado, un contador sube con cada carpeta hasta la cantidad exacta, con su rótulo.",
+   "cuando": "La voz da un volumen de papeles o de casos (documentos reunidos, denuncias, expedientes, folios) y el tamaño de la pila hace sentir la cifra; la cantidad con respaldo, cada = cuántos por carpeta.",
+   "parametros": {
+    "cantidad": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "La cifra real (cruda): el contador termina exactamente en ella."
+    },
+    "cada": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Cuántos van en cada carpeta: carpetas = cantidad / cada, redondeado, entre 1 y 40 (sin cada, una carpeta por unidad)."
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué se cuenta, bajo la cifra («documentos», «denuncias»)."
+    },
+    "cantidad_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que hacen caer la pila y arrancar el contador (si no, al entrar)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "cantidad": 10000,
+     "cada": 1000,
+     "rotulo": "documentos"
+    }
+   },
+   "tamano": [
+    560,
+    480
+   ],
+   "fondo": "ninguno",
+   "sonido": "carpeta",
+   "sonidos": [
+    {
+     "id": "hojas",
+     "en": "cantidad",
+     "si_no": 0.4
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/miniexpedientes.js",
+   "huella": "b066cd21555b2d50"
+  },
+  {
+   "id": "minigaraje",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: una casa de ciudad cae; la cortina del garaje se enrolla y adentro hay una tienda (rollos de tela, mostrador, tijera de sastre); con la voz el garaje pasa al acento.",
+   "cuando": "La voz cuenta que un negocio empezó en casa (en el garaje, en la sala, en un cuarto que daba a la calle): la primera tienda de una empresa o de una familia; ilustración genérica, nunca la casa real.",
+   "parametros": {
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué es, arriba a la izquierda, ≤ 26 caracteres: «La primera tienda · 1953» (el año con respaldo); la marca «Ilustración» va siempre."
+    },
+    "enciende_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que el garaje se enciende en el acento (si no viene, a los 3 s de entrar)."
+    },
+    "etiqueta": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta junto al garaje encendido, ≤ 16 caracteres (por defecto «El garaje»)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "La primera tienda · 1953"
+    }
+   },
+   "tamano": [
+    600,
+    560
+   ],
+   "fondo": "ninguno",
+   "sonido": "carpeta",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "enciende",
+     "si_no": 3.0
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/minigaraje.js",
+   "huella": "f62b037fa2741025"
+  },
+  {
+   "id": "minihemiciclo",
+   "clase": "miniatura",
+   "descripcion": "El pleno del Congreso en 3D: 160 curules en seis gradas; los votos se encienden con la voz (a favor en el acento, ausentes en gris, en contra en tinta), una línea marca el umbral y cae el sello del resultado.",
+   "cuando": "La voz cuenta una votación del Congreso frente a su umbral (81 mayoría absoluta, 107 dos tercios): cuántos a favor, cuántos en contra y si alcanzó; las cifras salen de votos_ley.csv con respaldo.",
+   "parametros": {
+    "total": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Las curules del pleno (160 por defecto)."
+    },
+    "a_favor": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "Votos a favor (con respaldo): se encienden en el acento desde la izquierda, por tandas, y el contador los cuenta."
+    },
+    "en_contra": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Votos en contra (con respaldo): se encienden en tinta desde el extremo derecho."
+    },
+    "ausentes": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Ausentes (con respaldo), en gris junto a los de a favor; lo que falte hasta el total queda sin voto (claro)."
+    },
+    "umbral": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "Los votos que hacían falta: 81 (mayoría absoluta, por defecto) o 107 (dos tercios). Una línea radial y su rótulo marcan esa curul."
+    },
+    "resultado": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El sello al final, ≤ 14 caracteres: «Aprobada» o «No alcanzó». Sin él, no hay sello."
+    },
+    "umbral_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz dice el umbral («hacían falta 81»): la línea crece."
+    },
+    "a_favor_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz dice los votos a favor: las curules se encienden y el contador corre."
+    },
+    "en_contra_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz dice los votos en contra."
+    },
+    "ausentes_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz dice los ausentes (si no viene, junto con los de en contra)."
+    },
+    "resultado_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que la voz dice el resultado: cae el sello."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "total": 160,
+     "a_favor": 92,
+     "en_contra": 10,
+     "ausentes": 58,
+     "umbral": 81,
+     "resultado": "Aprobada"
+    }
+   },
+   "tamano": [
+    780,
+    620
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "voto",
+     "en": "a_favor",
+     "si_no": 1.0
+    },
+    {
+     "id": "voto",
+     "en": "en_contra",
+     "si_no": 2.9
+    },
+    {
+     "id": "mazo",
+     "en": "resultado",
+     "si_no": 4.0,
+     "si": "resultado"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minihemiciclo.js",
+   "huella": "38bc398889b6a5e9"
+  },
+  {
+   "id": "minilocales",
+   "clase": "miniatura",
+   "descripcion": "Locales low poly (bistró con toldo, café, quiosco de mostrador) que brotan uno por unidad en 1–3 hileras cuando la voz nombra cada grupo; al lado, el contador de cada hilera sube a su cifra. Ilustración.",
+   "cuando": "La voz cuenta cuántos locales o puntos de venta tiene un negocio, por tipo (4 bistrós, 7 cafés, 7 quioscos), y la cifra de cada tipo es el dato; cantidades con respaldo, ≤ 12 dibujados por hilera.",
+   "parametros": {
+    "grupos": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "1 a 3 hileras en orden de la voz: [{rotulo, cantidad, forma?}]; forma = bistro|cafe|quiosco (si falta, se deduce del rótulo o por orden). Más de 12 se dibujan 12 y el contador llega a la cifra exacta."
+    },
+    "grupo1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que hacen brotar la primera hilera (si no, al entrar)."
+    },
+    "grupo2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que hacen brotar la segunda hilera (si no, 1.6 s después de la primera)."
+    },
+    "grupo3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que hacen brotar la tercera hilera (si no, 1.6 s después de la segunda)."
+    },
+    "fuente": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Línea pequeña de fuente al pie de la pieza (opcional; el pie del video ya la lleva)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "grupos": [
+      {
+       "rotulo": "bistrós",
+       "cantidad": 4
+      },
+      {
+       "rotulo": "cafés",
+       "cantidad": 7
+      },
+      {
+       "rotulo": "quioscos de café exprés",
+       "cantidad": 7
+      }
+     ],
+     "fuente": "Revista E&N, 19 de noviembre de 2015"
+    }
+   },
+   "tamano": [
+    780,
+    600
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "alfiler",
+     "en": "grupo1",
+     "si_no": 0.4
+    },
+    {
+     "id": "alfiler",
+     "en": "grupo2",
+     "si_no": null
+    },
+    {
+     "id": "alfiler",
+     "en": "grupo3",
+     "si_no": null
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minilocales.js",
+   "huella": "a0cdc75af32d4aee"
+  },
+  {
+   "id": "minimesarestaurante",
+   "clase": "miniatura",
+   "descripcion": "Mesa de restaurante low poly (ilustración, sin marca) con molcajete, salsas y un pastel con vela; con la voz el mesero muele el guacamol y cae un sombrero de charro sobre la silla.",
+   "cuando": "La voz cuenta la costumbre de la mesa en un restaurante (lo que se prepara frente al cliente, el cumpleañero con su sombrero): una escena de todos los días, genérica, nunca la réplica de un local real.",
+   "parametros": {
+    "guacamol_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "las palabras de la voz con que entra la mano y muele en el molcajete (si no, 1.0 s después de caer)"
+    },
+    "sombrero_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "las palabras de la voz con que cae el sombrero de charro sobre la silla (si no, 3.0 s después de caer)"
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "qué es, arriba a la izquierda: «En la mesa» (≤ 28 caracteres)"
+    },
+    "guacamol_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "etiqueta junto al molcajete, corta (≤ 18 caracteres): «Guacamol al momento»"
+    },
+    "sombrero_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "etiqueta junto a la silla, corta (≤ 18 caracteres): «Sombrero de charro»"
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "En la mesa",
+     "guacamol_texto": "Guacamol al momento",
+     "sombrero_texto": "Sombrero de charro"
+    }
+   },
+   "tamano": [
+    620,
+    560
+   ],
+   "fondo": "ninguno",
+   "sonido": "carpeta",
+   "sonidos": [
+    {
+     "id": "roce",
+     "en": "guacamol",
+     "si_no": 1.0
+    },
+    {
+     "id": "whoosh",
+     "en": "sombrero",
+     "si_no": 3.0
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minimesarestaurante.js",
+   "huella": "759a12a443e41bc0"
+  },
+  {
+   "id": "minimonedas",
+   "clase": "miniatura",
+   "descripcion": "Dos o tres torres de monedas 3D que se apilan moneda por moneda hasta su monto cuando la voz nombra cada una; la altura es proporcional al valor y la cifra va encima. Con gana_dice, la mayor pasa al acento.",
+   "cuando": "La voz compara dos o tres montos de dinero (un año contra otro, lo que cuesta frente a lo que se gana, un presupuesto frente a otro) y la diferencia de tamaño es el dato.",
+   "parametros": {
+    "torres": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "2 o 3 {rotulo (año o quién, corto), valor (número crudo: da la altura), texto (la cifra en pantalla: «Q15,000»)}, en el orden en que la voz las dice."
+    },
+    "torre1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que apilan la primera torre (si no viene, al entrar)."
+    },
+    "torre2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las que apilan la segunda (si no, 1 s después)."
+    },
+    "torre3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las que apilan la tercera (si no, 2 s después)."
+    },
+    "gana_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que encienden la torre mayor en el acento; sin ellas ninguna se enciende."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "torres": [
+      {
+       "rotulo": "2010",
+       "valor": 8000,
+       "texto": "Q8,000"
+      },
+      {
+       "rotulo": "2024",
+       "valor": 15000,
+       "texto": "Q15,000"
+      }
+     ]
+    }
+   },
+   "tamano": [
+    520,
+    500
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "voto",
+     "en": "torre1",
+     "si_no": 0.3
+    },
+    {
+     "id": "voto",
+     "en": "torre2",
+     "si_no": 1.3
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minimonedas.js",
+   "huella": "c4b461bed92bb51d"
+  },
+  {
+   "id": "minipanaderia",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: una panadería de barrio de una planta (ilustración sin marca) se arma: toldo a rayas, vitrina con panes y, al fondo, un horno de leña cuya boca se enciende en el acento con la voz; rótulo de papel debajo.",
+   "cuando": "La voz sitúa un negocio de pan o un comienzo pequeño (una panadería de barrio, dónde y cuándo empezó) o nombra su horno o su vitrina; es una ilustración, nunca la réplica de un local real.",
+   "parametros": {
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El rótulo de papel debajo de la miniatura (lugar · año), corto: ≤ 30 caracteres."
+    },
+    "enciende": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La parte que pasa al acento: «horno» (la boca y el fuego), «vitrina» (los panes) o «toldo»; sin él, nada se enciende."
+    },
+    "enciende_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz que encienden esa parte (si no viene, 2.2 s después de entrar)."
+    },
+    "etiqueta": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El texto de la etiqueta junto a la parte encendida (por defecto «El horno», «La vitrina» o «El toldo»)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "Ciudad de Guatemala · 1974",
+     "enciende": "horno"
+    }
+   },
+   "tamano": [
+    600,
+    560
+   ],
+   "fondo": "ninguno",
+   "sonido": "alfiler",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "enciende",
+     "si_no": 2.2,
+     "si": "enciende"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/minipanaderia.js",
+   "huella": "6566af58a995dcfe"
+  },
+  {
+   "id": "miniplanta",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: una planta industrial genérica (patio, chimenea, alambiques y columnas de cobre, tanques) donde caen 1 a 3 naves de techo a dos aguas; la nave que la voz nombra pasa al acento con su etiqueta de papel.",
+   "cuando": "La voz dice dónde se hace algo (una destilería, una fábrica, un ingenio) y nombra lo que se produce en cada nave o lo que se hace «junto a…»; ilustración sin marcas, nunca la réplica de la planta real.",
+   "parametros": {
+    "naves": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "1 a 3 naves en el orden en que la voz las nombra: {texto} con la etiqueta (≤ 14 caracteres); la primera es la principal y entra con la pieza."
+    },
+    "nave1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que se enciende la primera nave (si no viene, a los 1.2 s de entrar)."
+    },
+    "nave2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que cae y se enciende la segunda nave (si no viene, a los 2.6 s)."
+    },
+    "nave3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que cae y se enciende la tercera nave (si no viene, a los 3.8 s)."
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El nombre del lugar, abajo a la izquierda (≤ 28 caracteres); la marca «Ilustración» va siempre."
+    },
+    "respaldo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El hecho y la fuente que respaldan lo que se nombra (no se dibuja)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "Centro de Producción Mixco",
+     "naves": [
+      {
+       "texto": "Quezalteca"
+      },
+      {
+       "texto": "Zacapaneca"
+      },
+      {
+       "texto": "Guatemalteca"
+      }
+     ]
+    }
+   },
+   "tamano": [
+    700,
+    600
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "nave1",
+     "si_no": 1.2
+    },
+    {
+     "id": "lampara",
+     "en": "nave2",
+     "si_no": 2.6
+    },
+    {
+     "id": "lampara",
+     "en": "nave3",
+     "si_no": 3.8
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/miniplanta.js",
+   "huella": "fa3296f018f95689"
+  },
+  {
+   "id": "miniplaza",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: la plaza de un pueblo que se arma (casas de teja una a una, iglesia con cúpulas, municipalidad con portales, fuente, kiosco y árboles); la parte que la voz nombra pasa al acento con su etiqueta.",
+   "cuando": "La voz sitúa lo que pasó en la plaza de un pueblo o nombra uno de sus edificios (la iglesia, la fuente, el kiosco, la municipalidad, una casa); es una ilustración genérica, nunca la réplica de un lugar real.",
+   "parametros": {
+    "enciende": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué se pinta en el acento: iglesia | fuente | casa | kiosco | municipalidad (vacío: nada)."
+    },
+    "enciende_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que se enciende esa parte (si no viene, a los 3 s de entrar)."
+    },
+    "etiqueta": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta junto a lo encendido, ≤ 18 caracteres (por defecto «La iglesia», «La fuente»…)."
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El nombre del lugar, chico, arriba a la izquierda (≤ 24 caracteres); la marca «Ilustración» va siempre."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "enciende": "iglesia",
+     "rotulo": "San Juan Comalapa"
+    }
+   },
+   "tamano": [
+    560,
+    520
+   ],
+   "fondo": "ninguno",
+   "sonido": "alfiler",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "enciende",
+     "si_no": 3.0
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/miniplaza.js",
+   "huella": "dd320f72775c5121"
+  },
+  {
+   "id": "miniradio",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Un radio de onda corta de los años cincuenta (ilustración low poly, sin marca) cae sobre la mesa; con la voz el dial se enciende en el acento y la aguja corre hasta la emisora de la etiqueta.",
+   "cuando": "La voz nombra una radio o una emisora (una transmisión clandestina, un discurso por radio, la estación que todos oían): el aparato que lleva la voz de la historia; ilustración genérica, nunca el aparato real.",
+   "parametros": {
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "el nombre de la emisora o lo que se oía, en la etiqueta de papel (≤ 28 caracteres): «Voz de la Liberación»"
+    },
+    "enciende_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "las palabras de la voz con que el dial se enciende y la aguja busca la estación (si no, 1.8 s después de caer)"
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "rotulo": "Voz de la Liberación"
+    }
+   },
+   "tamano": [
+    760,
+    600
+   ],
+   "fondo": "ninguno",
+   "sonido": "disco",
+   "sonidos": [
+    {
+     "id": "lampara",
+     "en": "enciende",
+     "si_no": 1.8
+    },
+    {
+     "id": "tic",
+     "en": "enciende",
+     "si_no": 1.8,
+     "desfase": 1.4
+    }
+   ],
+   "creado": "2026-11-19",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/miniradio.js",
+   "huella": "78d5329c40747564"
+  },
+  {
+   "id": "minirecorrido",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: unas cuadras se levantan; un bus, carro o moto low poly va del alfiler A al B por las calles dejando la ruta trazada en el acento; origen y destino entran con la voz.",
+   "cuando": "La voz cuenta un trayecto de todos los días o un traslado (el bus sale de un lugar y llega a otro, cuánto tarda); la traza es un esquema de ilustración, nunca el recorrido real calle por calle.",
+   "parametros": {
+    "vehiculo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "bus | carro | moto (por defecto bus)."
+    },
+    "desde": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "El origen, ≤ 16 caracteres (p. ej. «Mixco»)."
+    },
+    "hasta": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "El destino, ≤ 16 caracteres (p. ej. «Zona 1»); entra cuando el vehículo llega."
+    },
+    "sale_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que el vehículo arranca (si no viene, a los 1.6 s)."
+    },
+    "llega_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que llega a B (el viaje dura de sale a llega, al menos 1.2 s; si no viene, 2.6 s)."
+    },
+    "texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Lo que dura o cuesta el viaje, abajo a la derecha (≤ 14 caracteres, con respaldo; p. ej. «1 h 30 min»)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "vehiculo": "bus",
+     "desde": "Mixco",
+     "hasta": "Zona 1",
+     "texto": "1 h 30 min"
+    }
+   },
+   "tamano": [
+    600,
+    480
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "alfiler",
+     "en": "llega",
+     "si_no": 4.2
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/minirecorrido.js",
+   "huella": "c11f3aaf55bd58ae"
+  },
+  {
+   "id": "minisucursales",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Grupos de locales genéricos 3D (fachada, toldo a rayas, rótulo sin marca) que se levantan uno por uno, contando, hasta su cantidad cuando la voz la dice; el grupo «destaca» pasa al acento. Ilustración.",
+   "cuando": "La voz dice cuántas sucursales, tiendas o restaurantes hay en dos o tres lugares (países, ciudades, años); cantidades con respaldo (más de 30 se dibujan en grupos; el contador llega exacto).",
+   "parametros": {
+    "grupos": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "2 o 3 {rotulo (país, ciudad o año, corto), cantidad (número entero con respaldo)}, en el orden en que la voz los dice."
+    },
+    "destaca": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El rótulo del grupo que pasa al acento (toldos y cifra) al completarse; sin él, ninguno se enciende."
+    },
+    "grupo1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que levantan el primer grupo (si no viene, al entrar)."
+    },
+    "grupo2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las que levantan el segundo (si no, 1.9 s después)."
+    },
+    "grupo3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las que levantan el tercero (si no, 3.8 s después)."
+    },
+    "destaca_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que encienden el grupo destacado (si no, al terminar de levantarse)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "grupos": [
+      {
+       "rotulo": "Guatemala",
+       "cantidad": 20
+      },
+      {
+       "rotulo": "El Salvador",
+       "cantidad": 6
+      }
+     ],
+     "destaca": "El Salvador"
+    }
+   },
+   "tamano": [
+    760,
+    520
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "voto",
+     "en": "grupo1",
+     "si_no": 0.3
+    },
+    {
+     "id": "voto",
+     "en": "grupo2",
+     "si_no": 2.2
+    },
+    {
+     "id": "tic",
+     "en": "grupo2",
+     "si_no": 2.2,
+     "desfase": 1.1
+    }
+   ],
+   "modulo": "video/mesa/modulos/minisucursales.js",
+   "huella": "34c49838984c0930"
+  },
+  {
+   "id": "minitanque",
+   "clase": "miniatura",
+   "descripcion": "Tanque de vidrio low poly: cae con el agua a «desde» %; con la voz la llave gira y el nivel baja o sube a «hasta» %; la cifra cuenta pegada al nivel y una huella marca dónde estaba.",
+   "cuando": "La voz dice cuánto queda o cuánto se llenó de algo en porcentaje (un presupuesto que se ejecuta o se vacía, un embalse que se llena, una meta cumplida); las dos cifras con respaldo.",
+   "parametros": {
+    "desde": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "el nivel de partida, en % (0–100)"
+    },
+    "hasta": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "el nivel al que llega, en % (0–100): la cifra que queda en grande"
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "qué mide el tanque, corto: «Presupuesto ejecutado», «Nivel del embalse» (≤ 24 caracteres)"
+    },
+    "hasta_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "las palabras de la voz con que el nivel empieza a moverse (si no, 1.1 s después de aterrizar)"
+    },
+    "acento": {
+     "tipo": "booleano",
+     "requerido": false,
+     "descripcion": "true: el agua va en el acento (cuando el líquido es lo que la voz nombra); por defecto, color agua"
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "desde": 100,
+     "hasta": 38,
+     "rotulo": "Presupuesto que queda",
+     "acento": false
+    }
+   },
+   "tamano": [
+    600,
+    560
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "riser",
+     "en": "hasta",
+     "si_no": 1.1
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "motor": "three",
+   "modulo": "video/mesa/modulos/minitanque.js",
+   "huella": "4721e08bfbbff34f"
+  },
+  {
+   "id": "minitiendas",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Tiendas genéricas 3D iguales brotan una a una en filas sobre una losa mientras un contador sube a la cantidad exacta; la última cae aparte, pasa al acento y queda con su etiqueta. Ilustración.",
+   "cuando": "La voz dice cuántas tiendas o locales llegó a tener un negocio y nombra una (la número N); una sola cantidad con respaldo (más de 48, en tandas). Para 2–3 lugares, minisucursales.",
+   "parametros": {
+    "cantidad": {
+     "tipo": "numero",
+     "requerido": true,
+     "descripcion": "Cuántas tiendas (entero, con respaldo); el contador llega a este número."
+    },
+    "cantidad_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que empiezan a levantar las tiendas (si no viene, al entrar)."
+    },
+    "rotulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Qué se cuenta, bajo el contador (tiendas, sucursales, locales)."
+    },
+    "destaca_texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "La etiqueta de la última tienda, la que la voz nombra (≤ 30 caracteres); sin ella, la última solo pasa al acento."
+    },
+    "destaca_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras que encienden la última (si no, al caer)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "cantidad": 40,
+     "rotulo": "tiendas",
+     "destaca_texto": "Tienda 40 · Casa Pavón"
+    }
+   },
+   "tamano": [
+    640,
+    560
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "voto",
+     "en": "cantidad",
+     "si_no": 0.3
+    },
+    {
+     "id": "tic",
+     "en": "cantidad",
+     "si_no": 0.3,
+     "desfase": 2.4
+    },
+    {
+     "id": "lampara",
+     "en": "destaca",
+     "si_no": 2.9
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/minitiendas.js",
+   "huella": "8c85b04cded73744"
+  },
+  {
+   "id": "minitrenbus",
+   "clase": "miniatura",
+   "motor": "three",
+   "descripcion": "Miniatura 3D: carretera y vía de tren paralelas bajan a una franja de mar con pasajeros esperando entre las dos; el bus y el tren ruedan a la par con la voz y los pasajeros pasan al acento.",
+   "cuando": "La voz pone a dos transportes a competir por la misma gente o la misma ruta (el bus contra el tren, la carretera contra la vía); ilustración genérica, sin marcas ni la ruta real.",
+   "parametros": {
+    "bus": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El rótulo del bus, ≤ 14 caracteres (por defecto «El bus»)."
+    },
+    "tren": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El rótulo del tren, ≤ 14 caracteres (por defecto «El tren»)."
+    },
+    "texto": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Lo que se disputan, arriba a la izquierda (≤ 28 caracteres; p. ej. «Los mismos pasajeros»); entra cuando los pasajeros se encienden."
+    },
+    "destino": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "Un rótulo pequeño junto al mar (≤ 12 caracteres; p. ej. «Al mar»)."
+    },
+    "bus_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que el bus cae en su carril y arranca (si no viene, a los 1.2 s)."
+    },
+    "tren_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que el tren cae en la vía y arranca (si no viene, 0.8 s después del bus)."
+    },
+    "pasajeros_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras con que los pasajeros pasan al acento y entra el texto (si no viene, cuando los dos se detienen)."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "bus": "El bus",
+     "tren": "El tren",
+     "texto": "Los mismos pasajeros",
+     "destino": "Al mar"
+    }
+   },
+   "tamano": [
+    700,
+    500
+   ],
+   "fondo": "ninguno",
+   "sonido": "whoosh",
+   "sonidos": [
+    {
+     "id": "whoosh",
+     "en": "tren",
+     "si_no": 2.0
+    },
+    {
+     "id": "pulso",
+     "en": "pasajeros",
+     "si_no": 4.8
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/minitrenbus.js",
+   "huella": "4e20f27198ba15a5"
+  },
+  {
+   "id": "reloj",
+   "clase": "animacion",
+   "descripcion": "Un reloj de pared cuyas agujas corren de una hora a la siguiente cuando la voz la dice (el minutero da las vueltas que pasan); cada hora deja su renglón debajo.",
+   "cuando": "La voz cuenta una noche o un día por sus horas (se abre la sesión, llega el dictamen, se vota): 2 a 4 momentos en orden, con la hora de cada uno respaldada.",
+   "parametros": {
+    "horas": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "De 2 a 4 {hora: «HH:MM» en 24 h (con respaldo), texto: qué pasó, ≤ 24 caracteres}, en orden; si una pasa de medianoche, el reloj sigue adelante."
+    },
+    "hora1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que se escribe el primer renglón (el reloj ya marca esa hora)."
+    },
+    "hora2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que las agujas corren a la segunda hora."
+    },
+    "hora3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que las agujas corren a la tercera hora."
+    },
+    "hora4_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que las agujas corren a la cuarta hora."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "horas": [
+      {
+       "hora": "21:30",
+       "texto": "se abre la sesión"
+      },
+      {
+       "hora": "23:10",
+       "texto": "llega el dictamen"
+      },
+      {
+       "hora": "23:58",
+       "texto": "se vota"
+      }
+     ]
+    }
+   },
+   "tamano": [
+    600,
+    700
+   ],
+   "fondo": "ninguno",
+   "sonido": "tictac",
+   "sonidos": [
+    {
+     "id": "tic",
+     "en": "hora1"
+    },
+    {
+     "id": "tic",
+     "en": "hora2"
+    },
+    {
+     "id": "tic",
+     "en": "hora3"
+    },
+    {
+     "id": "tic",
+     "en": "hora4"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/reloj.js",
+   "huella": "cefe037ed076dd1a"
+  },
+  {
+   "id": "rutadinero",
+   "clase": "grafica",
+   "descripcion": "«Siga el dinero»: de 2 a 4 fichas en zigzag (quién da y quién recibe); entre cada par se traza una flecha, billetes con «Q» viajan por ella y el monto aterriza junto a la flecha.",
+   "cuando": "La voz sigue un dinero de mano en mano (fondo público → empresa → cuenta; quién le pagó a quién y cuánto), un tramo por frase.",
+   "parametros": {
+    "nodos": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "De 2 a 4 fichas en el orden del dinero: [{\"nombre\": ≤ 18 caracteres, \"rol\": ≤ 16 («Institución», «Proveedor», «En el extranjero»)}]. Solo actores con respaldo en los hechos."
+    },
+    "montos": {
+     "tipo": "lista",
+     "requerido": false,
+     "descripcion": "Un texto por tramo, como se lee («Q12 millones», ≤ 14 caracteres), con respaldo en las cifras; \"\" deja ese tramo sin etiqueta."
+    },
+    "tramo1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que entra la segunda ficha y se traza la primera flecha."
+    },
+    "tramo2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que entra la tercera ficha y se traza la segunda flecha."
+    },
+    "tramo3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que entra la cuarta ficha y se traza la tercera flecha."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "nodos": [
+      {
+       "nombre": "Fondo público",
+       "rol": "Institución"
+      },
+      {
+       "nombre": "Empresa A",
+       "rol": "Proveedor"
+      },
+      {
+       "nombre": "Cuenta B",
+       "rol": "En el extranjero"
+      }
+     ],
+     "montos": [
+      "Q12 millones",
+      "Q9 millones"
+     ]
+    }
+   },
+   "tamano": [
+    760,
+    620
+   ],
+   "fondo": "ninguno",
+   "sonido": "billetes",
+   "sonidos": [
+    {
+     "id": "tic",
+     "en": "tramo1"
+    },
+    {
+     "id": "tic",
+     "en": "tramo2"
+    },
+    {
+     "id": "tic",
+     "en": "tramo3"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/rutadinero.js",
+   "huella": "346e01bd36ce725f"
+  },
+  {
+   "id": "ticket",
+   "clase": "cifra",
+   "descripcion": "Un ticket de caja que se imprime renglón por renglón (lo comprado y su monto), con el total en letra doble al final y un marcador de acento que cae sobre el renglón que importa.",
+   "cuando": "La voz cuenta lo que se paga en una compra de todos los días (la canasta, un recibo, cuánto de lo pagado es impuesto o sobreprecio) y un renglón del ticket es el dato.",
+   "parametros": {
+    "titulo": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El encabezado, ≤ 18 caracteres («TIENDA · TICKET»; si no viene, «TICKET»). Nunca el nombre de un comercio real."
+    },
+    "renglones": {
+     "tipo": "lista",
+     "requerido": true,
+     "descripcion": "De 2 a 8 renglones [{\"texto\": ≤ 18 caracteres, \"monto\": como se imprime, «Q15.00»}], cada monto con respaldo. El módulo no suma."
+    },
+    "total": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El total como se imprime («Q112.00»), con respaldo: lo trae el plano, el módulo no lo calcula."
+    },
+    "destaca": {
+     "tipo": "objeto",
+     "requerido": false,
+     "descripcion": "El renglón que importa, {\"texto\", \"monto\"}: si su texto es el de un renglón (o «Total»), el marcador cae sobre ese; si no, se imprime bajo el total («IVA incluido (12 %)», «Q12.00»)."
+    },
+    "destaca_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que el marcador cae sobre el renglón que importa."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "titulo": "TIENDA · TICKET",
+     "renglones": [
+      {
+       "texto": "Arroz",
+       "monto": "Q15.00"
+      },
+      {
+       "texto": "Frijol",
+       "monto": "Q14.00"
+      },
+      {
+       "texto": "Aceite",
+       "monto": "Q29.00"
+      },
+      {
+       "texto": "Huevos",
+       "monto": "Q36.00"
+      },
+      {
+       "texto": "Tortillas",
+       "monto": "Q18.00"
+      }
+     ],
+     "total": "Q112.00",
+     "destaca": {
+      "texto": "IVA incluido (12 %)",
+      "monto": "Q12.00"
+     }
+    }
+   },
+   "tamano": [
+    440,
+    660
+   ],
+   "fondo": "ninguno",
+   "sonido": "impresora",
+   "sonidos": [
+    {
+     "id": "marcador",
+     "en": "destaca"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/ticket.js",
+   "huella": "6c3cad7407e1c4d7"
+  },
+  {
+   "id": "versiones",
+   "clase": "otro",
+   "descripcion": "Dos versiones de lo mismo en dos columnas iguales: los argumentos de cada lado caen como fichas cuando la voz los dice, alternando; abajo, el estado del caso como sello neutro. Nada marca quién tiene razón.",
+   "cuando": "La voz contrapone dos posturas sin resolverlas (fiscalía y defensa, gobierno y oposición, denuncia y respuesta) y el caso sigue abierto o lo decide otro.",
+   "parametros": {
+    "izquierda": {
+     "tipo": "objeto",
+     "requerido": true,
+     "descripcion": "{titulo (2–4 palabras: «Según la fiscalía»), argumentos (lista de 1 a 3, cada uno de 2–5 palabras, con respaldo)}."
+    },
+    "derecha": {
+     "tipo": "objeto",
+     "requerido": true,
+     "descripcion": "{titulo («Según la defensa»), argumentos (lista de 1 a 3)}; mismo trato que la izquierda."
+    },
+    "estado": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "El estado del caso en 2–6 palabras neutras («El juez aún no decide»); nunca un veredicto que la fuente no da."
+    },
+    "estado_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que cae el sello del estado."
+    },
+    "izq1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que cae el primer argumento de la izquierda."
+    },
+    "izq2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "… el segundo argumento de la izquierda."
+    },
+    "izq3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "… el tercer argumento de la izquierda."
+    },
+    "der1_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "Las palabras de la voz con que cae el primer argumento de la derecha."
+    },
+    "der2_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "… el segundo argumento de la derecha."
+    },
+    "der3_dice": {
+     "tipo": "dice",
+     "requerido": false,
+     "descripcion": "… el tercer argumento de la derecha."
+    }
+   },
+   "ejemplo": {
+    "datos": {
+     "izquierda": {
+      "titulo": "Según la fiscalía",
+      "argumentos": [
+       "Hubo transferencias",
+       "Hay dos testigos"
+      ]
+     },
+     "derecha": {
+      "titulo": "Según la defensa",
+      "argumentos": [
+       "Eran pagos legales",
+       "No hay firma suya"
+      ]
+     },
+     "estado": "El juez aún no decide"
+    }
+   },
+   "tamano": [
+    760,
+    600
+   ],
+   "fondo": "ninguno",
+   "sonido": "papel",
+   "sonidos": [
+    {
+     "id": "sello",
+     "en": "estado"
+    }
+   ],
+   "creado": "2026-11-18",
+   "autor": "mesa-constructor",
+   "modulo": "video/mesa/modulos/versiones.js",
+   "huella": "65b4d495bfc6c94c"
+  }
+ ]
+}

@@ -10,6 +10,9 @@ El paso de voz de todos los flujos de video (`/video`, `/historia`, `/serie`, `/
 
 - Carga con **una sola** llamada a ToolSearch: `creative_create_flow`, `creative_add_flow_node`,
   `creative_run_flow_nodes`, `creative_get_flow_run_status` y `creative_transcribe_audio`.
+- **Qué conector** (m286, 2026-11-16): si el MCP local `elevenlabs` pide volver a iniciar sesión (solo ofrece
+  `authenticate`), no te detengas: usa el conector `mcp__claude_ai_ElevenLabs__*`, que trae las mismas herramientas
+  `creative_*`, con este mismo protocolo (misma voz, mismo modelo, `generations_count: 1`, lotes y `descargar`).
 - Di al usuario los caracteres de voz (`locucion.json → caracteres`; ≈ 1 crédito por carácter).
 - `python3 scripts/<script> voz <TRABAJO>` imprime la voz (`voice_id`) y un `prompt` por **nodo**: una secuencia de
   2–5 escenas grabada de corrido (`locucion.json → secuencias`) o una escena suelta (el gancho, el cierre, las que
@@ -30,32 +33,50 @@ El paso de voz de todos los flujos de video (`/video`, `/historia`, `/serie`, `/
 
 ## Descargar
 
-Lo normal, y lo más corto: escribe `<TRABAJO>/audio/nodos.json` con las dos URL de cada nodo
+**El camino principal** (m441, 2026-11-20): el estado del MCP guardado en archivo, sin copiar URL a mano.
+
+1. Con la voz completa, **todas** las transcripciones en **una sola pasada**: un `creative_transcribe_audio` por nodo,
+   uno tras otro y sin sondear entre ellos (0 créditos).
+2. **Una sola** `creative_get_flow_run_status` con las sesiones de voz y de Scribe (≤ 20 ids por llamada; con más, en
+   lotes, la voz de cada nodo con su Scribe en el mismo lote). Si la respuesta es grande, la herramienta la guarda en
+   un archivo: ese es el que se pasa. Si llega en el chat, se pega como venga en `<TRABAJO>/audio/estado/<lote>.json`
+   (con texto alrededor o varias respuestas seguidas valen; se usan `generations[]`, `media[]` y `transcripts[]`).
+3. `python3 scripts/<script> descargar <TRABAJO> --estado <TRABAJO>/audio/estado/` (una carpeta vale por todos sus
+   `.json` y `.txt`; también archivos sueltos `--estado A B …` o stdin `--estado -`). En una serie, un archivo de estado
+   por parte, cada uno en la carpeta de su parte.
+
+`descargar` baja cada nodo por su prompt, **corta** cada secuencia en sus escenas con los tiempos de Scribe
+(`audio/secuencias.json`), escribe `palabras_N.json` y suma `audio/creditos.json` (repetir un archivo no suma dos
+veces). Falla si una transcripción no casa con ninguna escena; exit 1 lista lo que falta.
+
+Respaldo, cuando el estado no se puede guardar: `<TRABAJO>/audio/nodos.json` con las dos URL de cada nodo
 
 ```json
 {"s1": {"voz": "<content_url>", "palabras": "<words_download_url>", "creditos": 177}, "7": {"voz": "…", "palabras": "…", "creditos": 92}}
 ```
 
-(la clave es el id del nodo que imprimió `voz`: `s1` una secuencia, `7` la escena 7) y corre
+(la clave es el id del nodo que imprimió `voz`: `s1` una secuencia, `7` la escena 7) y
+`descargar <TRABAJO> --nodos <TRABAJO>/audio/nodos.json`; el resto sale de `locucion.json`.
 
-```
-python3 scripts/<script> descargar <TRABAJO> --nodos <TRABAJO>/audio/nodos.json
-```
+## Grafías para la voz
 
-El resto del estado sale de `locucion.json`. `descargar` baja cada nodo, **corta** cada secuencia en sus escenas con
-los tiempos de Scribe (`audio/secuencias.json`), escribe `palabras_N.json` y suma `audio/creditos.json`. Exit 1 lista
-lo que falta.
-
-La otra vía, con el estado entero del MCP: **una sola** `creative_get_flow_run_status` con las sesiones de voz y de
-Scribe (≤ 20 ids por llamada; con más, en lotes, la voz de cada nodo con su Scribe en el mismo lote) y
-`descargar <TRABAJO> --estado A [B …]`. Si la respuesta es grande, la herramienta la guarda en un archivo: ese es el
-que se pasa. Si llega en el chat, vale pegada como venga en `<TRABAJO>/audio/estado.json` (con texto alrededor,
-varias respuestas seguidas, o por stdin con `--estado -`); se usan `generations[]`, `media[]` y `transcripts[]`.
-`descargar` falla si una transcripción no casa con ninguna escena.
+`design/voz/grafias.json` (m424) dice cómo se **escribe en el prompt** una palabra que la voz lee mal: `PBSUCCESS` en
+pantalla → `PB Success` en la voz (deletreada duraba 2.6 s; así, 1.2 s). La clave se busca como palabra entera y con
+sus mayúsculas; `scripts/numeros_es.py` la vuelve un segmento propio (como una sigla de `SIGLAS`), así que **solo
+cambia la voz**: pantalla, subtítulos y gates siguen con la clave, y V11 coteja con la grafía. Una grafía nueva se
+suma con su `por_que` (fecha y lo medido) después de probarla en una retoma corta. Las siglas que se dicen como palabra
+o deletreadas siguen en `SIGLAS` de `numeros_es.py` (V20).
 
 ## Retomas
 
-- Una escena que no se alinea en `tiempos` (V6) o falla la escucha (V11): se regraba **solo ese nodo** (1 toma), se
-  transcribe y se pasa por `descargar` (actualiza esa escena y suma sus créditos); luego `tiempos` otra vez.
+- **Una retoma cambia el texto** (m423, 2026-11-20): `eleven_multilingual_v2` es determinista y el mismo prompt da el
+  mismo audio (la retoma de P2 E8 por V16 costó 239 créditos y salió idéntica). Antes de regrabar se cambia la grafía
+  de lo que falló (una sigla en `design/voz/grafias.json` o `SIGLAS`, una coma, el orden de la frase) con `aplicar` o
+  un retoque del guion; si nada se puede cambiar, no se regraba: va al reporte y el usuario la oye.
+- Una escena que no se alinea en `tiempos` (V6) o falla la escucha (V11): se regraba **solo ese nodo** (1 toma, con el
+  texto cambiado), se transcribe y se pasa por `descargar` (actualiza esa escena y suma sus créditos); luego `tiempos`
+  otra vez.
+- Una escena que alguien oyó y está bien aunque V11 falle (whisper la escribió raro): `python3 scripts/<script>
+  escuchar <TRABAJO> --oido N[,N]` (m426) la da por buena mientras su voz no cambie, sin gastar.
 - Si falla la frontera de una secuencia: se regraba entera, o esas escenas con `voz --sueltas`.
 - Una segunda falla de V11 en la misma escena no se insiste: va al reporte y el usuario la oye.

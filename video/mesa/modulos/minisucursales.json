@@ -1,0 +1,78 @@
+{
+ "id": "minisucursales",
+ "clase": "miniatura",
+ "motor": "three",
+ "descripcion": "Grupos de locales genéricos 3D (fachada, toldo a rayas, rótulo sin marca) que se levantan uno por uno, contando, hasta su cantidad cuando la voz la dice; el grupo «destaca» pasa al acento. Ilustración.",
+ "cuando": "La voz dice cuántas sucursales, tiendas o restaurantes hay en dos o tres lugares (países, ciudades, años); cantidades con respaldo (más de 30 se dibujan en grupos; el contador llega exacto).",
+ "parametros": {
+  "grupos": {
+   "tipo": "lista",
+   "requerido": true,
+   "descripcion": "2 o 3 {rotulo (país, ciudad o año, corto), cantidad (número entero con respaldo)}, en el orden en que la voz los dice."
+  },
+  "destaca": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "El rótulo del grupo que pasa al acento (toldos y cifra) al completarse; sin él, ninguno se enciende."
+  },
+  "grupo1_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que levantan el primer grupo (si no viene, al entrar)."
+  },
+  "grupo2_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las que levantan el segundo (si no, 1.9 s después)."
+  },
+  "grupo3_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las que levantan el tercero (si no, 3.8 s después)."
+  },
+  "destaca_dice": {
+   "tipo": "dice",
+   "requerido": false,
+   "descripcion": "Las palabras que encienden el grupo destacado (si no, al terminar de levantarse)."
+  }
+ },
+ "ejemplo": {
+  "datos": {
+   "grupos": [
+    {
+     "rotulo": "Guatemala",
+     "cantidad": 20
+    },
+    {
+     "rotulo": "El Salvador",
+     "cantidad": 6
+    }
+   ],
+   "destaca": "El Salvador"
+  }
+ },
+ "tamano": [
+  760,
+  520
+ ],
+ "fondo": "ninguno",
+ "sonido": "whoosh",
+ "sonidos": [
+  {
+   "id": "voto",
+   "en": "grupo1",
+   "si_no": 0.3
+  },
+  {
+   "id": "voto",
+   "en": "grupo2",
+   "si_no": 2.2
+  },
+  {
+   "id": "tic",
+   "en": "grupo2",
+   "si_no": 2.2,
+   "desfase": 1.1
+  }
+ ]
+}

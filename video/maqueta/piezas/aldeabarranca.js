@@ -56,6 +56,10 @@
     return { VB0, base, fade, va, hw, floor, mOf, alto, vis, ur, vb, v0, v1, hroad, cone, loma };
   };
 
+  // m365: MAQ.ALDEA = {geo(W, ph) (la cuenta del terreno, espejo de aldeabarranca.py), constantes, piezas: {id: {G (el
+  // terreno ya armado: alto(u, v), va(u), hw(u), vis, ur, hroad…), W2(u, v) → [x, y] en la escena, ux, uy, M (metros →
+  // unidades), tamano, flotas}}} (se llena al armar: un evento lo lee en su armar o en aplicar, que van después)
+  MAQ.ALDEA = { geo, US, VS, HS, RB, UA, UB, VA, VB, UTOP, piezas: {} };
   MAQ.PIEZAS.aldeabarranca = {
     orden: 7,
     armar(ctx, piezas) {
@@ -658,7 +662,7 @@
             gente.push({ ru, s0: hz(i, 181), v: 1.0 + 0.35 * hz(i, 182), sg: hz(i, 183) < 0.5 ? 1 : -1, lado: (hz(i, 184) - 0.5) * 2.4 });
           }
         }
-        const flP = gente.length ? ctx.flota("persona", gente.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991,
+        const flP = gente.length ? ctx.flota("persona", gente.length, { tamano: K, orden: 6, semilla: (p.semilla * 13 + np * 7) % 991, pieza: p.id,
           pose: (i) => (gente[i] && gente[i].quieto ? "de_pie" : "caminar") }) : null;
 
         // ================= los vehículos de la carretera (van y vienen; por el puente)
@@ -667,10 +671,13 @@
         const LT = RL[RL.length - 1], LC = LT + 60;
         const veh = [];
         for (let i = 0; i < NV; i++) {
-          const fl = ctx.flota(VEH[i], 1, { tamano: K, orden: 5, luces: true, semilla: (p.semilla + i * 7) % 991,
+          const fl = ctx.flota(VEH[i], 1, { tamano: K, orden: 5, luces: true, semilla: (p.semilla + i * 7) % 991, pieza: p.id,
             color: (j, vs) => vs[(i * 3 + p.semilla) % vs.length] });
           veh.push({ fl, s0: LC * ((i * 0.29 + 0.22 + 0.06 * hz(i, 190)) % 1), v: (i === 1 || i === 2 ? 9 : 12), sg: i % 2 ? -1 : 1 });
         }
+        // m365: lo que la aldea publica para un evento del mismo tema (un alud que baja por la barranca): su terreno y dónde
+        // está; sus vecinos y vehículos van con `pieza: p.id` (un evento los retira con ctx.ocultar(p.id, zona, k))
+        MAQ.ALDEA.piezas[p.id] = { G, W2, ux, uy, M, tamano: K, flotas: [flP].concat(veh.map((v) => v.fl)).filter(Boolean) };
         return { id: p.id, M, ux, uy, W2, mats, uPx, uT, gente, flP, veh, RV, RL, LT, LC, G };
       });
     },

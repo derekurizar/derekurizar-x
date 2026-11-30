@@ -1,7 +1,8 @@
 {
  "tipo": "trebol",
  "clase": "pieza",
- "cuando": "El Trébol sobre su traza real: tableros sobre pilas, rampas y lazos, en cuatro épocas (callecitas, obra, 1959, hoy)",
+ "epocas": true,
+ "cuando": "El Trébol sobre su traza real en cuatro épocas (callecitas, obra, 1959, hoy); sus ramales «<id>.a-roosevelt»… llevan un `flujo` a cada calzada",
  "parametros": {
   "lugar": {
    "tipo": "lugar",
@@ -18,7 +19,7 @@
     "hoy"
    ],
    "defecto": "hoy",
-   "descripcion": "callecitas: sin nudo, callecitas genéricas por las calzadas que convergen, casas bajas y una nave industrial genérica · obra: tierra removida, pilas a medio hacer con varillas, tableros por tramos, cimbras genéricas y obreros · 1959: tableros nuevos sin los lazos (construidos después) y pocos carros · hoy: asfalto con rayas, barandas y postes de luz, sin rótulos de destino"
+   "descripcion": "callecitas: sin nudo, callecitas genéricas por las calzadas que convergen, casas bajas y una nave industrial genérica · obra: tierra removida, pilas a medio hacer con varillas, tableros por tramos, cimbras genéricas y obreros · 1959: tableros nuevos sin los lazos (construidos después) y pocos carros · hoy: cada vía con su asfalto de un tono, bordillo, raya de orilla y flecha de sentido, sobre una berma de pasto que tapa las calles de OSM bajo el nudo; barandas y postes de luz; sin rótulos de destino"
   },
   "fabrica": {
    "tipo": "bool",
@@ -46,6 +47,24 @@
    "defecto": 4,
    "descripcion": "en 1959 y hoy, carros genéricos que corren por las vías y suben a los tableros (ilustrativos: ni cuántos ni qué modelo)"
   },
+  "ceder_arterias": {
+   "tipo": "lista",
+   "requerido": false,
+   "defecto": [],
+   "descripcion": "las arterias del set (roosevelt, bolivar…) que dibuja otra pieza, p. ej. una `carretera` sobre la misma calzada: ahí, a ras, el trébol no pone su asfalto, bordes, rayas ni flechas (no hay dos calzadas encimadas); sus tableros sí"
+  },
+  "detalle_ramales": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "1959 y hoy (las flechas, solo hoy): cada ramal y lazo con bordillo donde va a ras y flechas de sentido en su entrada, antes de su salida y cada ≈ 70 m si es largo (uno corto, una al medio): hacia dónde va cada uno se lee en cualquier toma"
+  },
+  "ocultar_areas_osm": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "1959 y hoy: un manto de pasto opaco en la huella del nudo (a ≤ 24 m de cada vía, dentro del radio) que tapa las calles de OSM: entre dos ramales queda pasto, nunca una banda de calle; las arterias de una `carretera` y el asfalto del trébol quedan encima"
+  },
   "semilla": {
    "tipo": "entero",
    "requerido": false,
@@ -55,6 +74,12 @@
    ],
    "defecto": 1,
    "descripcion": "el azar fijo: casas, montículos, qué tramo de cada puente ya tiene tablero en obra, carros y gente"
+  },
+  "recortar_calles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: la pieza publica su huella (`_recorte`: el círculo del nudo) y `calles` no dibuja las vías de OSM dentro (sin el manto de pasto que las tapa)"
   }
  },
  "escalas": [
@@ -82,19 +107,22 @@
   "fabrica": true,
   "obreros": 6,
   "carros": 6,
-  "semilla": 1
+  "ceder_arterias": [],
+  "semilla": 1,
+  "detalle_ramales": true,
+  "ocultar_areas_osm": true
  },
  "nivel": "escenario",
  "contiene": [
   "las vías del nudo sobre su traza de OpenStreetMap (autopistas, rampas y lazos a 240 m del centro), con su ancho",
   "tableros de concreto sobre pilas redondas con viga cabezal donde una vía pasa sobre otra (altura y número ilustrativos)",
   "rampas macizas que bajan del tablero al suelo y los lazos del trébol (en 1959 sin los lazos)",
-  "hoy: asfalto con rayas de orilla y de carril, pretiles con baranda y postes de luz; 1959: concreto nuevo y pretil bajo",
-  "obra: tierra removida, rampas de tierra, pilas a medio hacer con varillas, cimbras de madera bajo los tramos sin tablero, montículos y tablones, focos de obra",
+  "hoy: cada ramal y lazo separado de los demás (donde se incorpora, su asfalto nace en la orilla de la otra vía, sin dos asfaltos encimados), con bordillo, raya de orilla continua, raya de carril si es ancha y flechas de sentido pintadas en su salida y antes de su final; una berma de pasto bajo cada vía a ras y un manto de pasto opaco en la huella del nudo que tapa las calles de OSM (sin bandas de calle entre los ramales); pretiles con baranda y postes de luz; 1959: concreto nuevo, pretil bajo y la misma berma",
+  "obra: tierra removida en franjas planas pegadas al suelo (cada vía su capa), rampas de tierra, pilas a medio hacer con varillas, cimbras de madera bajo los tramos sin tablero, montones de tierra chicos y bajos repartidos y tablones, focos de obra; con un «transformar» encima, las callecitas se meten bajo su tierra",
   "callecitas: calles angostas por donde convergen las calzadas, casas bajas y una nave industrial genérica con dientes de sierra, ventanas, chimenea y patio",
   "carros, obreros y gente que camina"
  ],
- "animado": "los carros corren por las vías y suben a los tableros (posición = función de t); los obreros cargan, rastrillan o van y vienen; la gente camina por las callecitas; la chimenea de la nave humea; «resaltar» enciende el nudo entero, con `elemento` «<id>.puentes» los tableros (sin decir cuál es cuál) y con «<id>.fabrica» la nave; de noche, postes de luz con su charco, ventanas de la nave y focos de obra",
+ "animado": "los carros corren por las vías en su sentido y suben a los tableros (posición = función de t); los obreros cargan, rastrillan o van y vienen; la gente camina por las callecitas; la chimenea de la nave humea; «resaltar» enciende el nudo entero, con `elemento` «<id>.puentes» los tableros (sin decir cuál es cuál) y con «<id>.fabrica» la nave; de noche, postes de luz con su charco, ventanas de la nave y focos de obra",
  "gente": true,
  "distancia_m": [
   150,

@@ -1,0 +1,121 @@
+{
+ "tipo": "sombrear",
+ "clase": "evento",
+ "cuando": "la sombra de lluvia por fases: el aire húmedo entra, sube la cresta, llueve en la ladera, baja cálido y seca el valle",
+ "parametros": {
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "entrar",
+    "subir",
+    "llover",
+    "bajar",
+    "secar",
+    "todo"
+   ],
+   "descripcion": "qué fase dibuja este evento (las anteriores quedan hechas); `todo` corre las cinco en su duración. Cada fase queda quieta al terminar"
+  },
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "sombralluvia"
+   ],
+   "requerido": false,
+   "descripcion": "la sombralluvia sobre la que corre: de ella salen la entrada, la cresta y el valle; recibe en ctx.cuadro.sombrear[pieza] el avance de cada fase"
+  },
+  "entrada": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "de dónde entra el aire húmedo (un punto en el mar, [lon, lat] o un id); manda sobre el de la pieza; sin pieza es requerido"
+  },
+  "valle": {
+   "tipo": "lugar",
+   "requerido": false,
+   "descripcion": "el valle seco del otro lado de la cresta (su centro, [lon, lat] o un id); manda sobre el de la pieza; sin pieza es requerido"
+  },
+  "cresta": {
+   "tipo": "puntos",
+   "requerido": false,
+   "min": 2,
+   "descripcion": "la cresta que el aire cruza [[lon, lat], …]; sin ella (ni pieza), la cresta es lo más alto del relieve entre la entrada y el valle"
+  },
+  "crestas": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "con pieza: los nombres de sus crestas que cuentan (por defecto, todas); el aire cruza la primera que corta su camino"
+  },
+  "ancho_km": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    10,
+    200
+   ],
+   "defecto": 50,
+   "descripcion": "ancho del frente de aire (las bandas a lo ancho del corte)"
+  },
+  "intensidad": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "cuánta nube y cuánta lluvia (ilustra, no mide milímetros)"
+  },
+  "queda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: lo dibujado se queda (quieto) hasta el final; false: se desvanece al terminar"
+  }
+ },
+ "escalas": [
+  "pais"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "nivel": "evento",
+ "contiene": [
+  "bandas de aire húmedo en flechas (frías, azul) que entran desde el mar",
+  "el aire que trepa la ladera de barlovento hasta la cresta",
+  "nubes que se forman sobre la ladera y la cresta, nunca del lado seco",
+  "lluvia en celdas que cae de las nubes a la ladera (no pareja)",
+  "bosque verde de la ladera húmeda con sus copas",
+  "el aire que baja cálido (naranja), sin nube, por sotavento",
+  "el valle seco teñido pardo con monte bajo genérico"
+ ],
+ "animado": "las flechas corren con el aire, las nubes se forman del pie a la cresta y la lluvia cae mientras dura un evento; al terminar cada fase todo frena y queda quieto (A1); el valle se tiñe pardo de a poco",
+ "gente": false,
+ "distancia_m": [
+  80000,
+  400000
+ ],
+ "caja_m": [
+  180000,
+  60000,
+  6000
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "sombrear",
+  "fase": "todo",
+  "entrada": [
+   -88.62,
+   15.86
+  ],
+  "valle": [
+   -89.62,
+   14.95
+  ],
+  "ancho_km": 50,
+  "intensidad": 0.8
+ }
+}

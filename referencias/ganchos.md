@@ -118,6 +118,10 @@ El icono (`icono`) va solo con el visual `cifra`.
 | R12 | **Primer cuadro lleno**: la cifra o el visual están desde el cuadro 0 (miniatura del feed y vuelta del bucle) | render + aviso V15 de `revisar` |
 | R14 | **Sujeto reconocible** (medido, §1): la `pantalla` nombra a alguien o algo (la marca, la persona, el lugar, el objeto), nunca es solo una cifra («Penal para 960», no «960»); la primera oración de la voz dice el sujeto antes que la primera cifra («La Cajita Feliz tiene dos creadores», no «Seis de cada siete…»); ni pantalla, ni línea ni voz abren con una fórmula genérica («¿Sabías que…?», «Esta es la historia…», «Datos de…»). `/sabias` exento (su pantalla es fija, S2); en un gancho dictado por el usuario queda de aviso | gate (`video.py`, `historia.py`) + crítico (que el sujeto se reconozca) |
 | R13 | — retirada (2026-11-14, con el modo mito) | — |
+| R15 | **Nada de parte contado llano** (m287, Tortrix): la voz, la pantalla y la línea no narran como hecho un hecho `en_disputa` ni un alegato, una estimación o una opinión («Tortrix nació para los escolares» era lo que dijeron sus gerentes); va atribuido en la misma oración («dicen sus gerentes…») o se elige otro momento. Solo en `ganchos --check` de `/historia` y de las series sobre su motor: el gancho ya elegido no se tumba en el guion | gate (`historia.py ganchos --check`) |
+
+La voz del gancho se oye una vez: una letra suelta la lee el script por su nombre («la t» → «la te», m310) y una sigla
+con «&» va por su nombre completo o «E y N» (m284).
 
 Fuera de reglas, para elegir entre candidatos: un gancho que funciona en la cuenta de otra persona sobre otro tema no
 basta; gana el que mejor contesta **¿qué ve el pulgar en el segundo 1 y por qué se queda en el 3?**

@@ -1,0 +1,146 @@
+{
+ "tipo": "sacosazucar",
+ "clase": "pieza",
+ "cuando": "«¿cuánto azúcar es eso?»: patio con sacos claros de 50 kg en bloques de tarimas que suben capa por capa, camión y estibadores; sube con crecer (caida: false)",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la estiba ([x, y] en metros en un esquema, [lon, lat] en una ciudad); el patio, el camión y la gente quedan alrededor (el andén de carga hacia v−, a la derecha de `rumbo`)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el largo de la estiba (grados; 0 = este, 90 = norte). El camión queda a la derecha del rumbo: para verlo todo de frente, azimut ≈ rumbo + 90 + 180 (con rumbo 0, azimut 0: el ojo al sur)"
+  },
+  "largo_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    4,
+    40
+   ],
+   "defecto": 14,
+   "descripcion": "el largo de la estiba en metros (se parte en bloques de ≈ 4.5 m con pasillos de 0.9 m)"
+  },
+  "ancho_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    3,
+    20
+   ],
+   "defecto": 7,
+   "descripcion": "el fondo de la estiba en metros (de 9 m para arriba, dos filas de bloques)"
+  },
+  "alto_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    1,
+    10
+   ],
+   "defecto": 4.5,
+   "descripcion": "el alto de la estiba llena (f = 1), en metros; ilustrativo: la medida que cuenta va en la capa 2D"
+  },
+  "inicio": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la fracción del alto con que arranca (0 = el patio vacío; 1 = llena). El evento `crecer` (con `caida: false`) la mueve; sin él se queda en `inicio`"
+  },
+  "acento": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: un filo en el acento rodea la cima de cada bloque y sube con ella (la estiba protagonista)"
+  },
+  "camion": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el camión genérico de plataforma con sacos al pie de la estiba (false: el andén vacío y sin estibadores)"
+  },
+  "personas": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    2
+   ],
+   "defecto": 2,
+   "descripcion": "estibadores genéricos que bajan un saco del camión al hombro y lo dejan al pie de la estiba (solo con camión)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: tono y acomodo de cada saco, vetas de las tarimas, manchas del patio"
+  }
+ },
+ "escalas": [
+  "esquema",
+  "ciudad"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona"
+ ],
+ "ejemplo": {
+  "id": "sacos",
+  "tipo": "sacosazucar",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "largo_m": 14,
+  "ancho_m": 7,
+  "alto_m": 4.5,
+  "inicio": 0.62,
+  "acento": true,
+  "camion": true,
+  "personas": 2,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "bloques de tarimas de madera (largueros y tablero) con sacos claros lisos de 50 kg, sin marca ni texto, en camadas trabadas que cambian de sentido",
+  "cada saco como almohada (cintura ancha, costura de arriba más angosta), con su tono",
+  "patio de concreto con juntas, bordillo, franja pintada del andén y topes de llanta",
+  "camión genérico de plataforma: cabina con ventanas, cabecera, postes, llantas y dos camadas de sacos",
+  "dos estibadores (persona, pose descargar) con el saco claro al hombro y los sacos que dejan al pie",
+  "tarimas vacías apiladas",
+  "tres postes de reflector (de noche, con su mancha en el piso) y los faros del camión",
+  "filo en el acento sobre la cima de cada bloque (opcional)"
+ ],
+ "animado": "la estiba sube con el nivel de `crecer` (puro de t): en la camada que se llena cada saco aparece en su turno, cae desde 0.55 m, rebota corto al asentarse y levanta polvo; los bloques suben con un leve desfase; los estibadores bajan sacos del camión en ciclos de ≈ 7 s; de noche se encienden reflectores, cabina y faros",
+ "gente": true,
+ "poses": [
+  "descargar"
+ ],
+ "distancia_m": [
+  18,
+  70
+ ],
+ "caja_m": [
+  22,
+  19,
+  8.4
+ ]
+}

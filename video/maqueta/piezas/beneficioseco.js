@@ -507,13 +507,15 @@
         const c0 = Math.floor(hz(2, 65) * 4);
         const PS = 6.4, F1 = hz(3, 66), F3 = hz(4, 67);
         // [u, v, hacia u, hacia v, pose]
-        // quien descarga toma el costal sobre la baranda del camión (1.72 m del patio = 1.46 en sus medidas: va a ×1.1 y
-        // levantado H0) a 0.95 m (0.86); quien clasifica, frente a la mesa de 0.88 m (0.8 en sus medidas)
-        const SLOTS = [[0.4, -13.0, 0, -1, { nombre: "descargar", periodo: PS * 1.1, fase: F1, alto: 1.46, alcance: 0.86 }],
-          [XU - XA - 0.45, XV - 0.4, 1, 0, { nombre: "clasificar", mesa: 0.8 }],
-          [TU, TV - TA - 0.25, 0, 1, { nombre: "cargar", periodo: PS * 0.92, fase: F3 }],
-          [XU - XA - 0.45, XV + 0.7, 1, 0.1, { nombre: "clasificar", mesa: 0.8 }]].slice(0, NP);
-        const flP = NP ? ctx.flota("persona", NP, { tamano: K * PG, lev: H0 * K, orden: 6, semilla: (p.semilla * 11 + np * 5) % 997,
+        // m281: cada uno con su `lev` (el 6.º): quien descarga está en el PATIO, de pie en el suelo (antes iba con el lev de la
+        // galera y flotaba ≈ 8 cm); toma el costal sobre la baranda del camión (1.72 m del patio = 1.56 en sus medidas: va a
+        // ×1.1) a 0.95 m (0.86) y lo deja en una pila que crece; los demás, sobre el piso de la galera (H0); quien clasifica,
+        // frente a la mesa de 0.88 m (0.8 en sus medidas)
+        const SLOTS = [[0.4, -13.0, 0, -1, { nombre: "descargar", periodo: PS * 1.1, fase: F1, alto: 1.56, alcance: 0.86 }, 0],
+          [XU - XA - 0.45, XV - 0.4, 1, 0, { nombre: "clasificar", mesa: 0.8 }, H0 * K],
+          [TU, TV - TA - 0.25, 0, 1, { nombre: "cargar", periodo: PS * 0.92, fase: F3 }, H0 * K],
+          [XU - XA - 0.45, XV + 0.7, 1, 0.1, { nombre: "clasificar", mesa: 0.8 }, H0 * K]].slice(0, NP);
+        const flP = NP ? ctx.flota("persona", NP, { tamano: K * PG, lev: 0, orden: 6, semilla: (p.semilla * 11 + np * 5) % 997,
           color: (i) => camisas[(i + c0) % 4], pose: (i) => SLOTS[i][4] }) : null;
         // el chorro de pergamino de quien vacía en la tolva: solo en la fase en que inclina el costal
         if (NP >= 3) chorro([TU, TV - 0.35, TH + 0.25], [TU, TV - 0.1, TH - 0.1], 10, 0.4, gPerg, 0, (t) => { const f = (((t / (PS * 0.92) + F3) % 1) + 1) % 1; return f > 0.34 && f < 0.74; });
@@ -558,7 +560,7 @@
         if (s.flP) {
           s.SLOTS.forEach((sl, i) => {
             const [x, y] = s.W(sl[0], sl[1]), dx = sl[2] * s.ux - sl[3] * s.uy, dy = sl[2] * s.uy + sl[3] * s.ux, l = Math.hypot(dx, dy) || 1;
-            s.flP.poner(i, x, y, dx / l, dy / l, 1, 0, 0);
+            s.flP.poner(i, x, y, dx / l, dy / l, 1, 0, 0, { lev: sl[5] || 0 });   // m281: el lev de cada quien
           });
           s.flP.listo();
         }

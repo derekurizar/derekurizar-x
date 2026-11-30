@@ -140,6 +140,11 @@ def prueba_se19():
     gancho = {"escenas": [{"tipo": "gancho", "visual_datos": {"foto": "ori-f01"}, "texto": "Tres."}]}
     anade("SE19-foto-del-gancho", "SE19", antes, SE.fotos_repetidas(gancho, 3, t3), "ori-f01")
     ok(not SE.fotos_repetidas(guion_de(["Dos."], foto="ori-f01"), 2, os.path.join(base, "parte-2")), "SE19: la segunda parte que usa una foto ya falla (van ≤ 2 partes)")
+    # m184: una foto que solo puso el plano de las partes 1 y 2 (no su guion) también cuenta
+    for k in (1, 2):
+        with open(os.path.join(base, "parte-%d" % k, "plano.json"), "w", encoding="utf-8") as fh:
+            json.dump({"version": 1, "mesas": [{"escenas": ["e1"], "golpes": [{"tipo": "foto", "foto": "fotos/ori-f09.jpg"}]}]}, fh)
+    anade("SE19-foto-del-plano", "SE19", antes, SE.fotos_repetidas(guion_de(["Tres."], foto="ori-f09"), 3, t3), "ori-f09")
 
 
 # ---------- /congreso: CG8, CG9 (el gate corre como en test.sh: preparar con la semilla → ley --check → guion --check) ----------

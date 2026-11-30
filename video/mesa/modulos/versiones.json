@@ -1,0 +1,31 @@
+{
+ "id": "versiones",
+ "clase": "otro",
+ "descripcion": "Dos versiones de lo mismo en dos columnas iguales: los argumentos de cada lado caen como fichas cuando la voz los dice, alternando; abajo, el estado del caso como sello neutro. Nada marca quién tiene razón.",
+ "cuando": "La voz contrapone dos posturas sin resolverlas (fiscalía y defensa, gobierno y oposición, denuncia y respuesta) y el caso sigue abierto o lo decide otro.",
+ "parametros": {
+  "izquierda": {"tipo": "objeto", "requerido": true, "descripcion": "{titulo (2–4 palabras: «Según la fiscalía»), argumentos (lista de 1 a 3, cada uno de 2–5 palabras, con respaldo)}."},
+  "derecha": {"tipo": "objeto", "requerido": true, "descripcion": "{titulo («Según la defensa»), argumentos (lista de 1 a 3)}; mismo trato que la izquierda."},
+  "estado": {"tipo": "texto", "requerido": false, "descripcion": "El estado del caso en 2–6 palabras neutras («El juez aún no decide»); nunca un veredicto que la fuente no da."},
+  "estado_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que cae el sello del estado."},
+  "izq1_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que cae el primer argumento de la izquierda."},
+  "izq2_dice": {"tipo": "dice", "requerido": false, "descripcion": "… el segundo argumento de la izquierda."},
+  "izq3_dice": {"tipo": "dice", "requerido": false, "descripcion": "… el tercer argumento de la izquierda."},
+  "der1_dice": {"tipo": "dice", "requerido": false, "descripcion": "Las palabras de la voz con que cae el primer argumento de la derecha."},
+  "der2_dice": {"tipo": "dice", "requerido": false, "descripcion": "… el segundo argumento de la derecha."},
+  "der3_dice": {"tipo": "dice", "requerido": false, "descripcion": "… el tercer argumento de la derecha."}
+ },
+ "ejemplo": {"datos": {
+  "izquierda": {"titulo": "Según la fiscalía", "argumentos": ["Hubo transferencias", "Hay dos testigos"]},
+  "derecha": {"titulo": "Según la defensa", "argumentos": ["Eran pagos legales", "No hay firma suya"]},
+  "estado": "El juez aún no decide"
+ }},
+ "tamano": [760, 600],
+ "fondo": "ninguno",
+ "sonido": "papel",
+ "sonidos": [
+  {"id": "sello", "en": "estado"}
+ ],
+ "creado": "2026-11-18",
+ "autor": "mesa-constructor"
+}

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Pruebas sin red ni render de la serie 3D y del estilo dominante de /video-3d (scripts/video3d.py): `preparar --serie`
+(2 o 3 partes, la parte 2 hereda de la 1), los gates S3D1–S3D5 sobre el guion de la maqueta de prueba, la invitación en
+la voz del cierre, el letrero de la Parte 1 en la capa y C3D1 (un estilo que domina no se repite sin preguntar). Usa la
+maqueta `sesiones/_fixture_video3d` y un registro sintético. Salida: 0 ok · 1 falla."""
+import argparse
+import json
+import os
+import shutil
+import sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+import video3d as V  # noqa: E402
+
+FX = os.path.join(RAIZ, "sesiones", "_fixture_video3d")
+BASE = os.path.join(RAIZ, "sesiones", "_prueba_serie3d")
+SERIE = "zz-prueba-serie3d"
+FALLAS = []
+
+
+def ok(cond, que):
+    print(("ok    " if cond else "FALLA ") + que)
+    if not cond:
+        FALLAS.append(que)
+
+
+def limpiar():
+    shutil.rmtree(BASE, ignore_errors=True)
+    shutil.rmtree(os.path.dirname(V.ruta_plan_serie(SERIE)), ignore_errors=True)
+
+
+def preparar(slug, **kw):
+    a = dict(slug=slug, tema="tema " + slug, desde=None, paleta=None, musica_tema=None, duracion=27, trabajo=os.path.join(BASE, slug),
+             modo=None, serie=None, parte=None, de=None, titulo=None)
+    a.update(kw)
+    return V.cmd_preparar(argparse.Namespace(**a))
+
+
+def main():
+    limpiar()
+    silencio = open(os.devnull, "w")
+    salida, error = sys.stdout, sys.stderr
+    try:
+        sys.stdout = sys.stderr = silencio
+        r_sin1 = preparar("p2", serie=SERIE, parte=2, de=3, musica_tema="movimiento")
+        r_cuatro = preparar("p1", serie=SERIE, parte=1, de=4, musica_tema="movimiento")
+        r_modo = preparar("p1", serie=SERIE, parte=1, de=3, musica_tema="movimiento", modo="pueblo")
+        r_p1 = preparar("p1", serie=SERIE, parte=1, de=3, musica_tema="movimiento", titulo="La falla")
+        r_p2 = preparar("p2", serie=SERIE, parte=2, de=3)
+    finally:
+        sys.stdout, sys.stderr = salida, error
+    ok(r_sin1 == 1, "preparar: la parte 2 no se prepara sin la parte 1")
+    ok(r_cuatro == 2, "preparar: una serie 3D no pasa de 3 partes")
+    ok(r_modo == 2, "preparar: --serie no va con una saga (--modo)")
+    ok(r_p1 == 0 and r_p2 == 0, "preparar: partes 1 y 2 de 3")
+    st1, st2 = V.estado(os.path.join(BASE, "p1")), V.estado(os.path.join(BASE, "p2"))
+    ok(st2["paleta"] == st1["paleta"] and st2["musica_tema"] == "movimiento", "la parte 2 hereda la paleta y el tema de la música")
+    ok((st2.get("desde") or "").endswith("p1"), "la parte 2 toma los datos de la parte 1 (--desde)")
+    plan = V.plan_serie(SERIE)
+    ok(plan and [x["n"] for x in plan["partes"]] == [1, 2] and plan["de"] == 3, "serie.json lleva las dos partes")
+
+    # los gates sobre el guion de la maqueta de prueba, como parte 2 de 3
+    t = os.path.join(BASE, "p2")
+    shutil.copyfile(os.path.join(FX, "datos.json"), os.path.join(t, "base", "datos.json"))
+    g = json.load(open(os.path.join(FX, "guion.json"), encoding="utf-8"))
+    st = dict(json.load(open(os.path.join(FX, "video3d.json"), encoding="utf-8")), serie=st2["serie"], paleta=st2["paleta"], duracion_s=27)
+    V.escribir(os.path.join(t, "video3d.json"), st)
+    f, _, _ = V.revisar_guion(g, st, t)
+    for gate in ("S3D1", "S3D2", "S3D3", "S3D4"):
+        ok(any(x.startswith(gate) for x in f), "%s falla en un guion que no sabe que es la parte 2" % gate)
+    g["serie"] = dict(st2["serie"])
+    g["escenas"][0].setdefault("titular", {})["kicker"] = "Parte 2 de 3"
+    g["escenas"][-1]["invitacion"] = "Sígueme: en la tercera parte, por qué cayeron las casas de adobe."
+    for k in g["caption"]:
+        g["caption"][k] = g["caption"][k].rstrip() + "\nSerie · Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil."
+    f, _, loc = V.revisar_guion(g, st, t)
+    ok(not f, "el guion de la parte 2 pasa C3D y S3D (%s)" % "; ".join(f[:3]))
+    ok(isinstance(loc, dict) and loc["escenas"][-1]["voz"].endswith("casas de adobe."), "la invitación es la última oración de la voz del cierre")
+    if isinstance(loc, dict):
+        m, _, _ = V.construir(t, g, loc, real=False)
+        ok((m["capa"]["cierre"].get("nota") or "").startswith("Empieza por la Parte 1"), "la capa del cierre lleva «Empieza por la Parte 1 · fijada en mi perfil»")
+    g3 = json.loads(json.dumps(g))
+    g3["escenas"][-1]["invitacion"] = "Sigue viendo más videos."
+    ok(sum(x.startswith("S3D3") for x in V.revisar_guion(g3, st, t)[0]) >= 2, "S3D3: una invitación que no pide seguir ni nombra la parte falla")
+    g3 = json.loads(json.dumps(g))
+    g3["estilo"]["id"] = "color"
+    V.escribir(os.path.join(BASE, "p1", "guion.json"), dict(g, estilo=dict(g["estilo"], id="noche")))
+    ok(any(x.startswith("S3D5") for x in V.revisar_guion(g3, st, t)[0]), "S3D5: la parte 2 no cambia el estilo global de la parte 1")
+    sin = dict(st)
+    sin.pop("serie")
+    ok(any("invitacion" in x for x in V.revisar_guion(g, sin, t)[0]), "C3D8: `invitacion` fuera de una serie falla")
+
+    # C3D1: el estilo dominante (registro sintético)
+    real = V.hechos_3d
+    try:
+        V.hechos_3d = lambda: [{"slug": "v%d" % i, "estilo": e} for i, e in enumerate(["color", "noche", "noche", "dia", "noche", "noche"])]
+        nuevo = {"slug": "x", "fecha": V.ESTILO_DESDE}
+        ok(V.estilo_dominante(nuevo)[:2] == ("noche", 4), "estilo_dominante: noche en 4 de los últimos 6")
+        ok(V.revisar_estilo({"id": "noche", "confianza": "alta"}, nuevo), "C3D1: repetir el dominante con confianza alta falla")
+        ok(not V.revisar_estilo({"id": "noche", "confianza": "alta", "elegido_por_usuario": True}, nuevo), "C3D1: pasa si lo eligió el usuario")
+        ok(not V.revisar_estilo({"id": "papel", "confianza": "alta"}, nuevo), "C3D1: otro estilo pasa")
+        ok(not V.revisar_estilo({"id": "noche", "confianza": "alta"}, dict(nuevo, fecha="2026-11-20")), "C3D1: no aplica a un TRABAJO anterior")
+        ok(not V.revisar_estilo({"id": "noche", "confianza": "alta"}, dict(nuevo, modo="pueblo")), "C3D1: una saga tiene su canon")
+        ok(not V.revisar_estilo({"id": "noche", "confianza": "alta"}, dict(nuevo, serie={"slug": "s", "parte": 2, "de": 3})), "C3D1: la parte 2 hereda el estilo")
+        V.hechos_3d = lambda: [{"slug": "v%d" % i, "estilo": e} for i, e in enumerate(["color", "noche", "dia", "papel", "noche", "plano"])]
+        ok(V.estilo_dominante(nuevo)[0] is None, "estilo_dominante: ninguno si nadie llega a 3 de 6")
+    finally:
+        V.hechos_3d = real
+    cap = V.capacidad_estilos()
+    ok(cap.get("blender", {}).get("escalas") == ["pais"] and cap["three"]["entradas"] > cap["blender"]["entradas"], "capacidad: Blender solo dibuja el mundo pais")
+    limpiar()
+    print("\n%d falla(s)" % len(FALLAS))
+    return 1 if FALLAS else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

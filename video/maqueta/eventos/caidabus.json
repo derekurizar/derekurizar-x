@@ -1,0 +1,148 @@
+{
+ "tipo": "caidabus",
+ "clase": "evento",
+ "cuando": "un bus baja por la calzada de un barranco, rompe la baranda y cae junto al puente (no desde él) al río, boca abajo; publica «<pieza>.bus-final»",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "barrancopuente"
+   ],
+   "requerido": true,
+   "descripcion": "la barrancopuente (con `calzada: true`) por cuya calzada baja el bus y por cuya ladera de relleno cae; el bus cae río abajo del puente, en la orilla de la calzada, nunca desde el tablero"
+  },
+  "camino": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "calzada",
+   "valores": [
+    "calzada"
+   ],
+   "descripcion": "por dónde baja el bus: la calzada pegada al borde del barranco (la única por ahora); la orilla por donde sale y la caída son genéricas (ilustrativas, sin trazo real)"
+  },
+  "golpea": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    3
+   ],
+   "defecto": 2,
+   "descripcion": "cuántos vehículos roza al irse de lado (carros genéricos del lado de la ciudad que se corren, giran y frenan, con chispas y vidrios en el asfalto): el conteo ilustra lo que la voz dice; no se dibuja tipo ni marca"
+  },
+  "baranda": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "la baranda metálica genérica de la calzada queda rota donde el bus la atraviesa (rieles doblados hacia el barranco, postes vencidos); solo si la pieza tiene baranda"
+  },
+  "queda": {
+   "tipo": "texto",
+   "requerido": false,
+   "defecto": "boca_abajo",
+   "valores": [
+    "boca_abajo",
+    "de_lado"
+   ],
+   "descripcion": "cómo queda el bus en el río tras rodar ladera abajo"
+  },
+  "sumergido": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.5,
+   "descripcion": "qué parte del alto del bus queda bajo el agua del río (0.5 = medio sumergido)"
+  },
+  "polvo": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "polvo al romper la baranda, en cada rebote de la ladera y en los roces (la salpicadura del río va siempre)"
+  },
+  "faro": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "de noche, un faro de la mitad delantera queda encendido tras asentarse (cono tenue sobre el agua negra y un halo) y el bus no se hunde en lo oscuro: luz para leerlo, no un hecho; de día no cambia nada"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "velocidad de todo el movimiento: con 1, cruza la baranda a los 4 s, llega al río a los 7.6 s y se asienta a los 8.6 s; `dur` debería cubrir 9 / vel"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "azar fijo de los restos, las chispas, el polvo y los hierros"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "adelanto": {
+  "dur": 0.3
+ },
+ "usa": [
+  "buspasajeros",
+  "carro"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "el bus de pasajeros genérico (sin empresa, rótulo ni librea; carrocería en el acento) que baja por la calzada y se va de lado",
+  "los vehículos rozados: carros genéricos que se corren, giran y frenan, con chispas y vidrios en el asfalto",
+  "marcas de llanta negras en la calzada donde el bus derrapa",
+  "la baranda metálica rota: rieles doblados hacia el barranco y postes vencidos",
+  "la caída rodando por la ladera de relleno con rebotes, surcos de tierra, vidrios, láminas, un asiento y una llanta suelta que sigue rodando",
+  "el bus boca abajo (o de lado) medio sumergido en el río turbio, con el techo hundido, la trompa arrugada y partido en dos con hierros retorcidos",
+  "polvo, salpicadura y anillos en el agua",
+  "de noche: faros con su cono en el asfalto, cabina encendida que parpadea y se apaga tras caer; faros de los carros rozados; con `faro`, un faro queda encendido en el río con su cono y un halo sobre el agua"
+ ],
+ "animado": "el bus acelera por la calzada, derrapa de lado, roza a los vehículos (que se corren y frenan), revienta la baranda, rueda ladera abajo con rebotes dejando restos y cae al río con salpicadura; se asienta y se hunde hasta medio alto; ondas lentas en el agua alrededor",
+ "gente": "ninguna: sin pasajeros, cuerpos ni rostros",
+ "distancia_m": [
+  70,
+  220
+ ],
+ "caja_m": [
+  80,
+  60,
+  45
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 9.0,
+  "tipo": "caidabus",
+  "pieza": "barranco",
+  "camino": "calzada",
+  "golpea": 2,
+  "baranda": true,
+  "queda": "boca_abajo",
+  "sumergido": 0.5,
+  "polvo": true,
+  "vel": 1,
+  "semilla": 1,
+  "faro": true
+ },
+ "publica": [
+  "bus",
+  "bus-final",
+  "bus-baranda"
+ ],
+ "publica_nota": "«<pieza>.bus» cambia con t (la baranda hasta e.t + 7.6 / vel; después, el bus en el río); «<pieza>.bus-final» y «<pieza>.bus-baranda» son fijos. Para dejar el bus al centro en la frase del saldo: cámara con `mira: \"<pieza>.bus-final\"`."
+}

@@ -1,0 +1,76 @@
+# Cronología verificada · el caso Odebrecht en Guatemala
+
+La línea de tiempo de lo que cuenta el video (2026-11-18).
+
+- **2012-10-11** · El Congreso aprobó el 11 de octubre de 2012 cuatro préstamos por US$569.5 millones, entre ellos el de Odebrecht por US$399 millones para la CA-2 Occidente. · confirmado · Estrategia & Negocios (Prensa Libre), La Hora
+- **2012-10-11** · El 11 de octubre de 2012, 108 diputados votaron a favor del Decreto 29-2012, que avaló dos préstamos por 399 millones de dólares para que Odebrecht construyera la CA-2 Occidente; 54 de los votos fueron del Partido Patriota. · una fuente (La Hora) · La Hora
+- **2016** · Odebrecht admitió ante la justicia de EE. UU. pagos corruptos por unos 18 millones de dólares a funcionarios de Guatemala entre 2013 y 2015 para obtener obras públicas. · confirmado · Departamento de Justicia de EE. UU. (plea agreement, caso 16-643), La Hora
+- **2018-01** · En enero de 2018 la FECI y la CICIG revelaron el impacto del caso en el país y señalaron a Sinibaldi y a Baldizón. · confirmado · La Hora, Emisoras Unidas
+- **2018-01-24** · MP y Cicig anuncian que Odebrecht se comprometió a pagar US$17 millones 900 mil a Guatemala por los sobornos de la ampliación de la CA-2 Occidente, con dos exdirectivos como colaboradores eficaces. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2020-08-24** · En agosto de 2020 Sinibaldi, tras más de cuatro años prófugo, se entrega a la justicia en Guatemala. · confirmado · Emisoras Unidas, Voz de América
+- **2021-11** · El MP confirma una orden de captura contra el extitular de la FECI Juan Francisco Sandoval por el caso «Acuerdos Fraudulentos», por supuestas irregularidades en los acuerdos de colaboración del caso Odebrecht. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2023-07** · En julio de 2023 un juzgado de mayor riesgo cierra el caso Odebrecht contra Sinibaldi: no irá a juicio. · confirmado · Emisoras Unidas, EFE (Swissinfo)
+- **2024** · La jueza Abelina Cruz sobreseyó a Carlos Batres Gil, señalado intermediario de los sobornos, y ordenó devolverle Q4 millones embargados, pese a que la CC había confirmado su envío a juicio. · una fuente (La Hora) · La Hora
+- **2024-07-26** · La jueza Abelina Cruz dictó el sobreseimiento a favor de Manuel Baldizón en el caso Odebrecht. · confirmado · La Hora, Prensa Libre
+- **2024-07-26** · El 26 de julio de 2024 la jueza Abelina Cruz sobreseyó a Manuel Baldizón: consideró que no existían indicios para enviarlo a juicio. · confirmado · Emisoras Unidas, La Hora
+- **2024-07-26** · La jueza Abelina Cruz dictó sobreseimiento a favor de Manuel Baldizón en el caso Odebrecht: no enfrentaría juicio por lavado de dinero, asociación ilícita ni cohecho pasivo. · confirmado · Emisoras Unidas, La Hora
+- **2024-07-26** · La jueza Abelina Cruz dictó sobreseimiento a favor de Manuel Baldizón por lavado de dinero, asociación ilícita y cohecho pasivo: no irá a juicio en el caso Odebrecht. · confirmado · Emisoras Unidas, La Hora
+- **2024-07-26** · En julio de 2024 la jueza Abelina Cruz sobresee a Manuel Baldizón: no irá a juicio por el caso Odebrecht. · confirmado · Emisoras Unidas, La Hora
+- **2024-07-26** · La jueza Abelina Cruz dictó sobreseimiento a favor de Baldizón en el caso Odebrecht: no enfrentó juicio. · confirmado · Emisoras Unidas, La Hora
+- **2025-03-24** · En audiencia a puerta cerrada, la jueza Abelina Cruz sobreseyó a Carlos Batres Gil: no veía elementos para un juicio; así quedó libre de cargos. · una fuente (La Hora) · La Hora
+- **2025-06** · En junio de 2025 la Sala Primera de Apelaciones de Mayor Riesgo confirmó el cierre del caso a favor de Manuel Baldizón y rechazó la apelación del MP. · una fuente (La Hora) · La Hora
+- **2025-06-03** · El jefe de la FECI, Rafael Curruchiche, pidió órdenes de captura contra 26 personas por supuestas anomalías en los acuerdos de colaboración, sin avances en el caso de los sobornos, según La Hora. · una fuente (La Hora) · La Hora
+- **2025-12** · En diciembre de 2025 un tribunal condena a Diego Chacón Yurrita, operador de Baldizón, a 9 años de prisión y absuelve a Pablo Yanes Guerra. · una fuente (La Hora) · La Hora
+- **2025-12-01** · El 1 de diciembre de 2025 el Tribunal de Mayor Riesgo B condenó a Diego Chacón Yurrita, notario vinculado a Baldizón, a nueve años de prisión (tres por falsedad ideológica y seis por asociación ilícita). · una fuente (La Hora) · La Hora
+- **2025-12-01** · El Tribunal de Mayor Riesgo B condenó al abogado Diego Chacón Yurrita a nueve años de prisión conmutables por falsedad ideológica y asociación ilícita, con Q50 mil de reparación digna. · confirmado · Emisoras Unidas, La Hora
+- **2026** · Cruz ordenó devolver a Batres Gil Q4 millones embargados que se creía provenían de los sobornos. · una fuente (La Hora) · La Hora
+- **2026** · Abelina Cruz sobreseyó también a Carlos Batres Gil y ordenó devolverle Q4 millones embargados, pese a que la CC había confirmado su envío a juicio. · una fuente (La Hora) · La Hora
+- **2026** · En 2026 el Tribunal de Mayor Riesgo A condenó a Judith Vargas, cuñada de Baldizón, a seis años de prisión por asociación ilícita. · una fuente (La Hora) · La Hora
+- **2026** · El Tribunal de Mayor Riesgo A condenó a seis años de prisión por asociación ilícita a Judith Celina Vargas, cuñada de Baldizón. · una fuente (La Hora) · La Hora
+- **2026** · Abelina Cruz también sobresee a Carlos Batres Gil, el intermediario de los pagos, y ordena devolverle Q4 millones embargados. · una fuente (La Hora) · La Hora
+- **2026-05-17** · El fiscal general Gabriel García Luna anunció la liquidación de la FECI, la fiscalía que había dirigido Rafael Curruchiche. · confirmado · Emisoras Unidas, La Hora
+- **2026-05-17** · Gabriel García Luna tomó posesión como fiscal general en mayo de 2026 en reemplazo de Consuelo Porras. · una fuente (Emisoras Unidas) · Emisoras Unidas, Ricig (no cuenta: solo mapa)
+- **2026-05-20** · García Luna ordenó la destitución del fiscal Rafael Curruchiche, jefe de la FECI; el acuerdo 771-2026 tuvo efecto inmediato. · confirmado · La Hora, Emisoras Unidas
+- **2026-06-25** · El 25 de junio de 2026 la CC, por mayoría, confirmó el cierre del caso Odebrecht a favor de Alejandro Sinibaldi, que no enfrentará juicio. · confirmado · La Hora, Emisoras Unidas
+- **2026-06-25** · El 25 de junio de 2026 la Corte de Constitucionalidad ratificó el fallo que cerró el caso Odebrecht a favor de Sinibaldi. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2026-06-25** · La CC ratificó el cierre del caso Odebrecht a favor de Sinibaldi y rechazó las apelaciones de la PGN y del MP. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2026-06-25** · La Corte de Constitucionalidad ratificó el cierre del caso Odebrecht a favor de Alejandro Sinibaldi: declaró sin lugar las apelaciones de la PGN y del MP, y el exministro no irá a juicio. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2026-06-25** · La Corte de Constitucionalidad ratifica el cierre del caso Odebrecht a favor de Sinibaldi y rechaza las apelaciones de la PGN y del MP. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2026-06-25** · La CC rechazó las apelaciones del MP y la PGN y confirmó el cierre del caso Odebrecht a favor de Sinibaldi, que no irá a juicio. · una fuente (Emisoras Unidas) · Emisoras Unidas
+- **2026-07** · En julio de 2026, la CA-2 Occidente seguía sin terminarse: del contrato de Q3 mil millones se llegaron a pagar al menos Q1 mil 600 millones sin que la obra se culminara. · una fuente (La Hora) · La Hora
+- **2026-07-27** · La CA-2 Occidente se contrató en octubre de 2012 con Odebrecht por Q3,100 millones; se pagaron al menos Q1,600 millones. · una fuente (La Hora) · La Hora
+- **2026-07-27** · En Cocales, Patulul (Suchitepéquez), la carretera se reduce de cuatro a dos carriles y quedan vestigios de un viaducto que Odebrecht empezó y dejó a medias. · una fuente (La Hora) · La Hora
+- **2026-09** · La Cámara Penal de la CSJ rechazó el recurso de casación de la FECI contra el sobreseimiento de Baldizón, sin análisis jurídico de fondo; el MP acudió en amparo a la CC. · una fuente (La Hora) · La Hora
+- **2026-09-07** · Sinibaldi y Baldizón quedaron libres de enfrentar juicio por el caso Odebrecht en Guatemala. · confirmado · La Hora, Emisoras Unidas, Prensa Libre
+- **2026-09-07** · Fueron condenados abogados ligados a ambos: Diego Chacón Yurrita y Jorge Antillón Klüssmann por Baldizón; Juan Ignacio Florido y Juan Manuel Molina por Sinibaldi. · una fuente (La Hora) · La Hora
+- **2026-09-07** · Sinibaldi y Baldizón quedaron liberados del caso Odebrecht en Guatemala por resoluciones judiciales, sin juicio ni sentencia. · confirmado · La Hora, Emisoras Unidas
+- **2026-09-07** · Tras la salida de la jueza Erika Aifán, la Cámara Penal de la CSJ designó a Abelina Cruz como titular del Juzgado de Mayor Riesgo D, donde se ventila el caso Odebrecht. · una fuente (La Hora) · La Hora
+- **2026-10** · En octubre de 2026 la CC negó el primer amparo provisional que el MP pidió para reactivar el caso Odebrecht contra Baldizón. · una fuente (La Hora) · La Hora, CRN Noticias (cita a La Hora)
+- **2026-11-18** · La CC reiteró la negativa de amparo provisional al MP; el amparo de fondo sigue pendiente. · una fuente (La Hora) · La Hora, CRN Noticias (cita a La Hora)
+- **2026-11-18** · El 18 de noviembre de 2026 se conoció que la CC mantuvo el cierre del caso Odebrecht contra Baldizón. · confirmado · Prensa Libre, La Hora
+- **26 de julio de 2024** · Manuel Baldizón: «por fin se hizo justicia» · una fuente (Emisoras Unidas) · Emisoras Unidas
+
+## Fechas en conflicto
+
+- fis-h04 y pol-h14: el mismo hecho con años distintos
+- car-h06 y jus-h16: el mismo hecho con años distintos
+- pol-h01 y fis-h01: el mismo hecho con años distintos
+- pol-h02 y fis-h02: el mismo hecho con años distintos
+- car-h08 y pol-h14: el mismo hecho con años distintos
+- fis-h06 y car-h23: el mismo hecho con años distintos
+- fis-h06 y pol-h15: el mismo hecho con años distintos
+- fis-h06 y act-h16: el mismo hecho con años distintos
+- odb-h13 y car-h23: el mismo hecho con años distintos
+- odb-h13 y pol-h15: el mismo hecho con años distintos
+- fis-h08 y car-h22: el mismo hecho con años distintos
+- fis-h08 y pol-h22: el mismo hecho con años distintos
+- jus-h02 y fis-h11: el mismo hecho con años distintos
+- jus-h02 y act-h10: el mismo hecho con años distintos
+- jus-h02 y pol-h17: el mismo hecho con años distintos
+- pol-h26 y fis-h11: el mismo hecho con años distintos
+- car-h15 y fis-h11: el mismo hecho con años distintos
+- jus-h11 y car-h20: el mismo hecho con años distintos
+- jus-h11 y fis-h20: el mismo hecho con años distintos
+- jus-h11 y odb-h22: el mismo hecho con años distintos
+- fis-h26 y fis-h27: el mismo hecho con años distintos
+- fis-h26 y jus-h26: el mismo hecho con años distintos
