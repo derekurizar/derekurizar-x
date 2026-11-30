@@ -117,6 +117,18 @@
   "caminar",
   "sentado"
  ],
+ "necesita": [
+  {
+   "tipo": "flujo",
+   "id": "trafico",
+   "carriles": [
+    "reforma.norte-1",
+    "reforma.norte-2",
+    "reforma.sur-1",
+    "reforma.sur-2"
+   ]
+  }
+ ],
  "ejemplo": {
   "t": 0.6,
   "dur": 6.0,

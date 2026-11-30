@@ -19,7 +19,10 @@
   "blender"
  ],
  "necesita": [
-  "luces"
+  {
+   "tipo": "luces",
+   "encendidas": false
+  }
  ],
  "ejemplo": {
   "t": 3.0,

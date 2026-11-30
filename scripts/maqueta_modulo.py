@@ -183,10 +183,10 @@ def lint(clase, carpeta, tipo):
     # m280: `necesita` (opcional) = los tipos de pieza cuyo ejemplo entra en la maqueta mínima (un evento sobre las luces)
     nec = fi.get("necesita") if isinstance(fi, dict) else None
     if nec is not None:
-        if not (isinstance(nec, list) and all(isinstance(t, str) for t in nec)):
-            f.append("%s/%s.json: `necesita` es una lista de tipos de pieza del catálogo" % (carpeta, tipo))
+        if not (isinstance(nec, list) and all(isinstance(t, str) or (isinstance(t, dict) and isinstance(t.get("tipo"), str)) for t in nec)):
+            f.append("%s/%s.json: `necesita` es una lista de tipos de pieza del catálogo (o {tipo, …}: ese tipo con parámetros propios para la prueba)" % (carpeta, tipo))
         else:
-            for t in nec:
+            for t, _ in necesita_de(fi):
                 if (M3.vocabulario().get(t) or {}).get("clase") != "pieza":
                     f.append("%s/%s.json: `necesita` «%s», que no es una pieza del catálogo" % (carpeta, tipo, t))
     rg = os.path.join(M3.REGLAS_DIR, tipo + ".py")
@@ -210,6 +210,19 @@ def inyectar(fi, carpeta, tipo):
     M3.expandir_objetos(list(v.values()))   # actor y flujo aceptan el objeto nuevo antes de registrarlo
     M3._VOCAB["v"] = v
     M3._REGLAS.pop(tipo, None)
+
+
+def necesita_de(fi):
+    """`necesita` de una ficha → [(tipo de pieza, parámetros propios)]. Cada entrada es un tipo («luces»: entra su ejemplo) o
+    {tipo, …}: su ejemplo con esos parámetros encima, para que el ejemplo del módulo SE VEA en su prueba (las luces
+    apagadas que `encender` prende; el flujo sobre los carriles de la avenida que `cerrarcalle` cierra)."""
+    out = []
+    for x in (fi.get("necesita") or []) if isinstance(fi, dict) else []:
+        if isinstance(x, str):
+            out.append((x, {}))
+        elif isinstance(x, dict) and isinstance(x.get("tipo"), str):
+            out.append((x["tipo"], {k: v for k, v in x.items() if k != "tipo"}))
+    return out
 
 
 def bases_de(escala):
@@ -290,7 +303,8 @@ def _minima_sobre(m, ruta, clase, tipo, fi, V):
         if clase == "anotacion":
             ej["hasta"] = round(t0 + dur, 2)
         base_ids = {p.get("id"): p for p in (m["mundo"].get("piezas") or [])}
-        necesita = [t for t in (fi.get("necesita") or []) if t in V and V[t]["clase"] == "pieza"]
+        necesita = [t for t, _ in necesita_de(fi) if t in V and V[t]["clase"] == "pieza"]
+        propias = {ov["id"]: (t, ov) for t, ov in necesita_de(fi) if ov.get("id") and t in V and V[t]["clase"] == "pieza"}
         for nombre, d in (fi.get("parametros") or {}).items():   # las piezas a las que apunta el evento
             if d["tipo"] == "pieza" and ej.get(nombre):
                 pid = ej[nombre]
@@ -302,6 +316,10 @@ def _minima_sobre(m, ruta, clase, tipo, fi, V):
                 # m380: la pieza del ejemplo se RESPETA: su tipo es el que la ficha dice (`piezas` del parámetro o
                 # `necesita`), o el tipo que se llama como el id («pieza»: «trebol» → la pieza trebol); nunca un actor
                 # cualquiera (antes se tomaba el primer tipo en orden alfabético y la maqueta no resolvía, M3D2)
+                if pid in propias:   # la ficha dice cómo es ESA pieza en la prueba ({tipo, id, …} en `necesita`)
+                    p = copy.deepcopy(V[propias[pid][0]]["ejemplo"]); p.update(copy.deepcopy(propias[pid][1]))
+                    piezas.append(p)
+                    continue
                 tipos_ok = [t for t in (d.get("piezas") or []) if t in V] or [t for t in necesita if t in V] or \
                            ([pid] if pid in V and V[pid]["clase"] == "pieza" else [])
                 if not tipos_ok:
@@ -317,12 +335,18 @@ def _minima_sobre(m, ruta, clase, tipo, fi, V):
             ej["lugar"] = copy.deepcopy(piezas[0]["lugar"])
     # m280: `necesita` (ficha) = los tipos de pieza cuyo ejemplo entra en la maqueta mínima aunque ningún parámetro los nombre
     # (encender y parpadear prenden las luces de una pieza `luces`)
-    for t_n in fi.get("necesita") or []:
-        if t_n in V and V[t_n]["clase"] == "pieza" and t_n != tipo and not any(x.get("tipo") == t_n for x in piezas):
-            p = copy.deepcopy(V[t_n]["ejemplo"])
-            if any(x["id"] == p.get("id") for x in piezas):
-                p["id"] = "%s-%s" % (p.get("id") or t_n, len(piezas))
-            piezas.append(p)
+    for t_n, ov in necesita_de(fi):
+        if not (t_n in V and V[t_n]["clase"] == "pieza" and t_n != tipo):
+            continue
+        ya = next((x for x in piezas if (x.get("id") == ov["id"] if ov.get("id") else x.get("tipo") == t_n)), None)
+        if ya is not None:
+            ya.update(copy.deepcopy(ov))   # ya entró por un parámetro: lleva los parámetros propios de la prueba
+            continue
+        p = copy.deepcopy(V[t_n]["ejemplo"])
+        p.update(copy.deepcopy(ov))
+        if any(x["id"] == p.get("id") for x in piezas):
+            p["id"] = "%s-%s" % (p.get("id") or t_n, len(piezas))
+        piezas.append(p)
     total = round(max(4.0, t0 + dur + 1.5), 2)
     m["mundo"]["piezas"] = piezas
     m["eventos"] = [ej] if clase == "evento" else []
@@ -452,7 +476,11 @@ def encuadrar(r, R, clase, fi, V, mira=None):
         k0["mira"] = list(mira)
         que = "mira %s (--mira)" % json.dumps(list(mira))
     elif c:
-        k0["mira"] = a_mira(S, c[0], c[1])
+        cx, cy = c[0], c[1]
+        if S.escala != "pais":   # un mundo de cerca: la cámara no puede mirar fuera de su caja (M3D2)
+            x0, y0, x1, y1 = S.caja
+            cx, cy = min(max(cx, x0 + 1.0), x1 - 1.0), min(max(cy, y0 + 1.0), y1 - 1.0)
+        k0["mira"] = a_mira(S, cx, cy)
         que = "mira el ejemplo en %s" % json.dumps(k0["mira"])
     else:
         return m, foco, hoja, nota + " · cámara de la base (no se supo dónde está el ejemplo)"
@@ -739,9 +767,10 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
             ruta_v = os.path.join(dest, "maqueta_sin.json")
             with open(ruta_v, "w", encoding="utf-8") as fh:
                 json.dump(vacia, fh, ensure_ascii=False, indent=1)
-            # un evento puede no verse justo en `foco` (acelerar: la diferencia es dónde queda el carro después): se mira
-            # también el último cuadro de la hoja, y cuenta el que MÁS difiere
-            t_v = [foco] + ([hoja[-1]] if clase != "pieza" and hoja[-1] != foco and hoja[-1] in png2 else [])
+            # un evento puede no verse justo en `foco`: `acelerar` se nota en dónde queda el carro después, y `trazar` ya
+            # terminó de pintar lo que cabe en cuadro (sin el evento el trazo sale entero): se mira también al 25 % y al final,
+            # y cuenta el momento que MÁS difiere
+            t_v = [foco] + ([t_ for t_ in (hoja[1], hoja[-1]) if t_ != foco and t_ in png2] if clase != "pieza" and len(hoja) > 1 else [])
             rcv, _, pngv, outv = cuadros(ruta_v, t_v, os.path.join(dest, "sin"), "9:16", False)
             dvs = [] if rcv else [psnr(png2[t_], pngv[t_]) for t_ in t_v]
             dv = None if (rcv or any(x is None for x in dvs)) else min(dvs)
