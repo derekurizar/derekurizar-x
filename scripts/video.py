@@ -6318,6 +6318,27 @@ def contiene_seguido(toks, tramo):
     return bool(n) and any(toks[k:k + n] == tramo for k in range(len(toks) - n + 1))
 
 
+OIDOS = os.path.join(RAIZ, "design", "voz", "oidos.json")
+_OIDOS = {}
+
+
+def oidos_conocidos():
+    """m238: {nombre (tokens unidos) → {lo que whisper suele escribir (tokens unidos)}} de design/voz/oidos.json. Un nombre
+    propio bien dicho que whisper escribe distinto («Xela» → «Sheila») no es un aviso de la escucha."""
+    if "t" not in _OIDOS:
+        t = {}
+        try:
+            with open(OIDOS, encoding="utf-8") as fh:
+                for nombre, d in (json.load(fh).get("oidos") or {}).items():
+                    k = " ".join(tokens_escucha(nombre))
+                    if k:
+                        t[k] = {" ".join(tokens_escucha(x, oido=True)) for x in (d.get("oye") or [])}
+        except (OSError, ValueError, AttributeError):
+            pass
+        _OIDOS["t"] = t
+    return _OIDOS["t"]
+
+
 def comparar_escucha(segmentos, oido, omitir=None, scribe=None):
     """Compara la locución (los `segmentos` p/v/num de locucion.json) con lo que whisper oyó → (faltas, avisos,
     % de palabras distintas). Un tramo distinto que toca una palabra numérica es falta; el resto, aviso. `omitir`: una
@@ -6347,6 +6368,8 @@ def comparar_escucha(segmentos, oido, omitir=None, scribe=None):
         num = any(numerico[i] for i in resto)
         if not num and resto and j2 > j1 and clave_fonetica("".join(esperado[i] for i in resto)) == clave_fonetica("".join(oidos[j1:j2])):
             continue   # suena igual (homófonos, palabras juntas o separadas): whisper lo escribió distinto, la voz lo dijo bien
+        if not num and resto and j2 > j1 and " ".join(oidos[j1:j2]) in oidos_conocidos().get(" ".join(esperado[i] for i in resto), ()):
+            continue   # m238: un nombre propio que whisper escribe así cuando la voz lo dice bien (design/voz/oidos.json)
         if resto and j2 > j1 and letra_por_nombre([esperado[i] for i in resto]) == letra_por_nombre(oidos[j1:j2]):
             continue   # m436: «ese» y «s» (whisper escribió «S24» por «Ese veinticuatro»): la letra suena como su nombre
         if resto and j2 > j1 and hora_equivalente([esperado[i] for i in resto], oidos[j1:j2]):

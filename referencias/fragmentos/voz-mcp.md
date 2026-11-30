@@ -45,6 +45,10 @@ El paso de voz de todos los flujos de video (`/video`, `/historia`, `/serie`, `/
    `.json` y `.txt`; también archivos sueltos `--estado A B …` o stdin `--estado -`). En una serie, un archivo de estado
    por parte, cada uno en la carpeta de su parte.
 
+Si la respuesta conjunta llega al chat y no a un archivo (m494, m529, m540), no se copian URL a mano: se pega tal cual
+con `descargar <TRABAJO> --estado -` (stdin), o se pide el estado en dos llamadas (una con las sesiones de voz y otra
+con las de Scribe; `--estado` acepta las dos respuestas). `nodos.json` (abajo) queda solo como respaldo.
+
 `descargar` baja cada nodo por su prompt, **corta** cada secuencia en sus escenas con los tiempos de Scribe
 (`audio/secuencias.json`), escribe `palabras_N.json` y suma `audio/creditos.json` (repetir un archivo no suma dos
 veces). Falla si una transcripción no casa con ninguna escena; exit 1 lista lo que falta.
@@ -72,7 +76,9 @@ o deletreadas siguen en `SIGLAS` de `numeros_es.py` (V20).
 - **Una retoma cambia el texto** (m423, 2026-11-20): `eleven_multilingual_v2` es determinista y el mismo prompt da el
   mismo audio (la retoma de P2 E8 por V16 costó 239 créditos y salió idéntica). Antes de regrabar se cambia la grafía
   de lo que falló (una sigla en `design/voz/grafias.json` o `SIGLAS`, una coma, el orden de la frase) con `aplicar` o
-  un retoque del guion; si nada se puede cambiar, no se regraba: va al reporte y el usuario la oye.
+  un retoque del guion; si nada se puede cambiar, no se regraba: va al reporte y el usuario la oye. En `/video-3d`, la
+  frase se cambia con `video3d.py aplicar <TRABAJO> --voz N --cambia "…" --por-texto "…"` (texto, narración y anclas;
+  m531) y luego `voz --sueltas N`.
 - Una escena que no se alinea en `tiempos` (V6) o falla la escucha (V11): se regraba **solo ese nodo** (1 toma, con el
   texto cambiado), se transcribe y se pasa por `descargar` (actualiza esa escena y suma sus créditos); luego `tiempos`
   otra vez.
@@ -80,3 +86,5 @@ o deletreadas siguen en `SIGLAS` de `numeros_es.py` (V20).
   escuchar <TRABAJO> --oido N[,N]` (m426) la da por buena mientras su voz no cambie, sin gastar.
 - Si falla la frontera de una secuencia: se regraba entera, o esas escenas con `voz --sueltas`.
 - Una segunda falla de V11 en la misma escena no se insiste: va al reporte y el usuario la oye.
+- Un nombre propio que la voz dice bien y whisper escribe distinto («Xela» → «Sheila»): se suma el par a
+  `design/voz/oidos.json` después de oírlo (m238); la escucha lo da por igual, salvo en un número.

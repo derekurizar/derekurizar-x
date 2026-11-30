@@ -1,0 +1,7 @@
+{
+ "_comentario": "m238 · Lo que whisper suele ESCRIBIR cuando la voz dice bien un nombre propio. La escucha V11 (video.py comparar_escucha) da por igual el par nombre → oído que esté aquí, solo en palabras que no son un número. Se suma un par DESPUÉS de oírlo: la voz lo dijo bien y whisper lo escribió así (con su fecha y la pieza en `por_que`). No sirve para perdonar una voz que pronuncia mal: eso va en design/voz/grafias.json.",
+ "oidos": {
+  "Xela": {"oye": ["Sheila", "Shela", "Chela"], "por_que": "2026-11-15 (m071/m238): con el nombre en el prompt de whisper no se arregló en la voz de prueba"},
+  "Zacapa": {"oye": ["esa capa", "sa capa"], "por_que": "2026-11-15 (m071/m238): ídem"}
+ }
+}

@@ -22,6 +22,15 @@ una SAGA; el escenario es siempre el mismo pueblo y la escena la elige la forma 
 - **El gancho** es el pueblo ya armado con el evento en el cuadro cero (`marcar` con `t` 0: la mitad ya dio el paso); el
   titular lo dice sin sonido: «De cada 100 guatemaltecos, 56…». Familia `revelacion` o `contraste`.
 - **La capa dice el número:** `cifras` con el número de cada 100 y su `cifra` verificada; cada barrio o etapa con su
-  `etiqueta` o su marca. La voz dice el porcentaje de la fuente («el 56 por ciento») y la pantalla lo cuenta de cada 100.
+  `etiqueta` o su marca.
+- **La voz dice la cifra del pueblo, redonda** (m459: cuatro porcentajes con decimal alargaron la voz 5.6 s sobre un
+  objetivo de 50): «cincuenta y cuatro de cada cien», no «el 54.4 por ciento». El decimal de la fuente va en pantalla,
+  en la `cifra` o en su rótulo (el gate lo acepta: «54 de cada 100» respalda 54.4 %). Ahorra ≈ 1 s por cifra.
+- **Dos cifras en una oración** (m458: M3D5 solo lo vio con la voz real y detuvo la producción): la primera lleva
+  `hasta_dice` con la frase de la segunda (no `dura`): sale cuando entra la otra. Y en una escena de menos de 6 s el
+  rótulo de la cifra va en ≤ 5 palabras. `guion --check` y `tiempos` avisan con la `dura` que cabe (m485).
+- **El fogón y el humo** (m461): si la voz dice que el humo se queda dentro de la casa, la escena del fogón usa la pieza
+  de la casa en corte del catálogo (el humo bajo el techo) o baja el humo exterior del evento en esa escena: lo
+  dibujado no contradice la frase.
 - **Kicker de la saga:** «EL PUEBLO DE 100 · <N>» (N = el episodio: los videos de la saga ya hechos + 1, del digesto).
 - **El cierre** dice la consecuencia («en tu cuadra, más de la mitad»), no repite el número.
