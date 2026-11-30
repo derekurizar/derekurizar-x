@@ -28,6 +28,7 @@ Uso:
   video_hf.py revisar TRABAJO [--formato F]           hyperframes check + hoja de contacto por mesa
   video_hf.py audio TRABAJO                           voz + música + efectos del plano a −14 LUFS; .srt
   video_hf.py render TRABAJO [--formato F] [--calidad looks]    SIEMPRE --workers 1
+                     [--por-tramos]                              piloto: por tramos con caché (scripts/mesa_tramos.py; o MESA_TRAMOS=1)
   video_hf.py montar TRABAJO [--formato F]            salida/video.mp4 (9:16) o salida/video_4x5.mp4
 
 Exit 0 ok · 1 falla · 2 uso.
@@ -3018,11 +3019,22 @@ def cmd_render(a):
         return 0
     registro = os.path.join(P, "render", "render.log")
     limite = MS.limite_render(D)   # SIEMPRE un proceso (con varios el video tiembla) y con un límite proporcional a la duración
-    rc, vencido = MS.render_hf(P, ["--quality", a.calidad, "--workers", "1", "-o", "render/video.mp4"], limite, registro)
-    if vencido:
-        return falla(MS.texto_limite("el render %s" % a.formato, limite, D, registro))
-    if rc or not os.path.exists(out):
-        return falla("el render falló (hyperframes %s; %s)" % (HF_VERSION, rel(registro)))
+    por_tramos = getattr(a, "por_tramos", False) or os.environ.get("MESA_TRAMOS") == "1"
+    if por_tramos:
+        # piloto (m216, parte A): el mismo proyecto por tramos con caché (scripts/mesa_tramos.py); cada tramo, con el render de
+        # siempre, un proceso y en fila. Deja el mismo render/video.mp4. Sin la bandera, el camino es el de abajo, sin cambios
+        import mesa_tramos as MT
+        rc = MT.render_proyecto(P, a.calidad)
+        if rc == MT.NO_SE_PARTE:
+            por_tramos = False   # un proyecto que no se sabe partir: el render de siempre, entero
+        elif rc or not os.path.exists(out):
+            return falla("el render por tramos falló (hyperframes %s; %s)" % (HF_VERSION, rel(os.path.join(P, "render", "tramos"))))
+    if not por_tramos:
+        rc, vencido = MS.render_hf(P, ["--quality", a.calidad, "--workers", "1", "-o", "render/video.mp4"], limite, registro)
+        if vencido:
+            return falla(MS.texto_limite("el render %s" % a.formato, limite, D, registro))
+        if rc or not os.path.exists(out):
+            return falla("el render falló (hyperframes %s; %s)" % (HF_VERSION, rel(registro)))
     repartir_marca_vieja(trabajo)   # una marca general de antes de las marcas por formato: se reparte ANTES de quitar el sello de este
     if os.path.exists(sello):
         os.remove(sello)             # este render ya es de verdad; la marca de salida/ la quita `montar` cuando lo monte
@@ -3105,6 +3117,7 @@ def main():
         q.add_argument("--formato", default="9:16", choices=tuple(FORMATOS))
         if nombre == "render":
             q.add_argument("--calidad", default=os.environ.get("MESA_CALIDAD", "looks"), choices=("draft", "looks", "delivery"))
+            q.add_argument("--por-tramos", action="store_true", help="piloto (m216): render por tramos con caché, scripts/mesa_tramos.py (o MESA_TRAMOS=1)")
         q.set_defaults(fn=fn)
     q = sub.add_parser("audio")
     q.add_argument("trabajo")

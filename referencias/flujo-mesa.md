@@ -395,6 +395,61 @@ historia.py producir T                la cadena entera; se detiene si falta plan
   `importar-plano` (los golpes del 16:9 de una parte, como punto de partida), `borrador`, `digesto`, `tableros`, `maquetas`, `proyecto`,
   `revisar` (hyperframes check + hojas por mesa), `audio`, `render`, `montar`, `portada`, `contacto`.
 
+### 6b. Render por tramos (piloto, m216)
+
+**Qué es.** El render de siempre hace el video de un formato de una pieza: cambiar un rótulo rehace los ≈ 5,000 cuadros.
+`scripts/mesa_tramos.py` parte el MISMO proyecto (`hf/<fmt>/index.html`, sin tocar `armar`) en **tramos** de una o varias
+mesas, renderiza cada tramo como un proyecto derivado con el render normal (**un proceso, en fila, nunca en paralelo**) y
+los une sin recodificar (`ffmpeg -f concat -c:v copy`). Cada tramo tiene una **huella**; si ya está en la caché, no se
+renderiza. Es un **piloto apagado por defecto**: se pide con `video_hf.py render TRABAJO --por-tramos` o `MESA_TRAMOS=1`
+(`producir` y `grabar` no lo usan). Sin eso el render es el de siempre; `MESA_RENDER=0` no entra nunca a la caché; y un
+proyecto que no se sabe partir cae solo al render entero.
+
+- **Cortes** (`cortes`): un tramo por mesa; las de menos de `TRAMO_MIN_S` (6 s) se unen a la vecina; `mb` (el bucle) va
+  con el cierre. Solo se corta en una frontera **limpia**: ninguna mesa se ve a los dos lados y la que entra empieza en su
+  cuadro. HyperFrames ajusta un inicio al cuadro si está a ≤ 0.001 cuadros, y los hosts van con 4 decimales (116.001
+  cuadros: justo en el filo, lo decide el último bit): la mesa que no se ajusta entra un cuadro tarde (o la anterior
+  se queda uno más) y ahí no se corta: 7 de 24 fronteras en los dos pilotos, todas con inicio `x.x667`. Escribir los
+  hosts con 6 decimales en `armar` las dejaría todas limpias (pendiente: cambia el render de hoy).
+- **Ventana** (`ventana`): del index entero, por texto: cada clip de la raíz en los cuadros exactos en que se ve dentro
+  de [a, b), solo los hosts del tramo, los tweens cuyo destino sigue vivo y el `tl` de la raíz en tiempo ABSOLUTO detrás
+  de un proxy (`tl.time(a)` y un `main` de b−a que lo lleva a b con `to` y ease none; con `fromTo` la barra salía llena).
+  La visibilidad de cada clip (los de dentro de las mesas también) se calcula con la regla del runtime y se comprueba
+  contra el entero; si no cuadra, el tramo se une al anterior. Dos tweens de la raíz que se pisan: el roce de redondeo
+  (la barra del último acto y el `set` que la vacía para el bucle) se recorta; cualquier otro impide cortar.
+- **Huella** (`huella`): sha1 del texto de la ventana, el HTML de sus mesas, el sha1 de cada asset que citan (fotos,
+  clips de tablero y de maqueta, fuentes, GSAP, three), las versiones de HyperFrames y GSAP (`scripts/versiones.py`), la
+  calidad, FPS, W×H, los cuadros del tramo y `ESQUEMA` (subirlo invalida toda la caché).
+- **Caché**: `hf/<fmt>/render/tramos/<huella>.mp4` y `hf/<fmt>/render/tramos.json` (el manifiesto actual y el anterior:
+  volver al plano de antes no renderiza nada); lo que no está en ninguno de los dos se borra. El proyecto derivado
+  (`hf/<fmt>/tramos/tNN/`, assets enlazados) solo vive mientras se renderiza (`MESA_TRAMOS_GUARDAR=1` lo conserva) y su
+  registro queda en `render/tramos/tNN.log`.
+- **Unir** (`unir`) exige el total exacto de cuadros y un cuadro cada 1/30 s en las costuras. `mesa_tramos.py cortes T`
+  enseña el plan (tramos, huellas, qué hay en caché) sin renderizar; `comparar A B --cortes … --hoja …` da el PSNR cuadro a
+  cuadro y la hoja de costuras; `piloto T` corre la medición completa sobre una COPIA en `sesiones/_piloto_tramos/`.
+- Prueba sin render: `scripts/pruebas/mesa_tramos.py` (cortes, visibilidad por cuadro, huella, proxy con GSAP en node,
+  unir, caché con un render de mentira, bandera).
+
+**Resultado del piloto** (2026-11-30, 9:16, calidad `looks`, sobre copias; la máquina cargada y otra sesión renderizando a
+la vez). Tiempos de HyperFrames (`totalElapsedMs`, sin la fila detrás de la otra sesión); entre paréntesis, el reloj.
+
+| | `historia-litegua` (165.2 s, 17 mesas, 1 maqueta, 1 tablero, 2 miniaturas) | `serie-arbenz-1954/parte-3` (133.6 s, 11 mesas, kicker) |
+|---|---|---|
+| Tramos | 11 (de 7.2 a 28.1 s) | 7 (de 9.7 a 27.9 s) |
+| Cuadros entero / por tramos | 4957 / 4957 | 4009 / 4009 |
+| Entero | 267.4 s (279.2) | 207.4 s (209.9) |
+| En frío (todos los tramos) | 264.8 s = 0.99× (864.7: 9 de 11 tramos hicieron fila; sin fila ≈ 300 s = 1.07×) | 211.2 s = 1.02× (225.4 = 1.07×, sin fila) |
+| En caliente (un texto de una mesa) | 21.2 s = 0.08× (24.0 = 0.09×), 1 huella de 11 | 15.9 s = 0.08× (18.5 = 0.09×), 1 huella de 7 |
+| Sin cambios | 0 renders (0.9 s) | 0 renders (0.8 s) |
+| PSNR entero ↔ tramos | 52.96 dB de promedio, 42.40 de mínimo (el barrido de una mesa), 0 cuadros bajo 40 | 55.66 / 43.41, 0 bajo 40 |
+| Costuras (A−1, A, A+1) | 47.2–54.3 dB; en la hoja, iguales | 50.1–57.5 dB; en la hoja, iguales |
+| `montar` | 0 (−14.1 LUFS) | 0 (−14.1 LUFS) |
+
+**Pasa** los siete puntos en los dos. Cada tramo paga ≈ 2–3 s de arranque (npx, lint, navegador) fuera de la cuenta de
+HyperFrames. Lo que queda antes de encenderlo por defecto: medir el 4:5 y un video con `seguir` o chip «Ejemplo» partidos
+por un corte (la prueba sin render los cubre; el piloto no los tuvo), y los hosts con 6 decimales. Registros:
+`sesiones/_piloto_tramos/<trabajo>/piloto_tramos.json` y `costuras_N.jpg` (fuera de git).
+
 ## 7. Qué pasa con las reglas del motor propio
 
 - **Se conservan** (guion, voz, audio): V1–V6, V8, V9, V11, V16–V20, V23, R1–R14, P1–P6, F1–F9, H*, E*, SE*.

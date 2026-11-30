@@ -2618,6 +2618,7 @@ paso "plano del 16:9 (m447–m451): cifra sin respaldo verificado, planos de res
 paso "cierre de mejoras 2026-11-20: calendario del mismo mes (m428) y MV26, la cita con audio real se ve como grabación (m421)" python3 scripts/pruebas/mejoras_cierre_2026_11_20.py
 paso "mesa congelada (el fixture, los planos curados en 0 fallas, la pila MV9 y un negativo por gate MV1–MV19 e YT13–YT19, sin render ni trabajos)" python3 scripts/pruebas/mesa_congelada.py
 paso "núcleo mesa ↔ youtube (m216): mesa.py y mesa_nucleo.py no importan youtube ni historia en ningún nivel, un proceso limpio no los carga y los reexports son el mismo objeto" python3 scripts/pruebas/mesa_nucleo.py
+paso "render de la mesa por tramos con caché (m216, piloto; sin render): los tramos cubren [0, N), cada clip se ve en los mismos cuadros que en el entero, la huella es estable y solo cambia la del tramo mutado, unir suma cuadros y sin --por-tramos el render es el de siempre" python3 scripts/pruebas/mesa_tramos.py
 paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" python3 scripts/pruebas/gates_sin_negativo.py
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "check_docs.py D0–D7 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py

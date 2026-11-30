@@ -2376,7 +2376,7 @@
       "archivo": "scripts/video_hf.py (render) · scripts/mesa.py:162,365 · scripts/congreso.py:883",
       "problema": "Tres deudas grandes: la mesa vertical se renderiza de una pieza (cualquier cambio rehace los dos formatos enteros); `mesa.py` importa `youtube.py` y hay funciones gemelas vertical/16:9; los flujos se enganchan a video.py mutando variables globales.",
       "propuesta": "Decidir después: render por tramos con caché, separar el núcleo y un registro explícito de extensiones.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m217",
