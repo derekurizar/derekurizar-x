@@ -232,14 +232,21 @@ respaldo de esas piezas.)
 - **Qué fuentes cuentan** (`clasificar`, lista cerrada; `leer` avisa «NO CUENTA» al guardar):
   - oficial: gob.gt, MP, CICIG, organismos (OEA, CIJ `icj-cij.org`), el Hansard del Parlamento británico
     (`api.parliament.uk`) y la oficina de prensa de Belice (`pressoffice.gov.bz`: gobierno de la parte, respalda solo la
-    postura de Belice; m414);
+    postura de Belice; m414); las agencias de la ONU con dominio propio (UNFPA, UNICEF, OMS/OPS, PMA, ACNUR, OIT; m486)
+    y el USDA (`usda.gov`, m523);
   - medio: la lista de `scripts/fuentes_web.py` (`MEDIOS`) más prensa internacional y de negocios (Forbes, E&N, Bloomberg y Bloomberg Línea,
     NYT, El País, Axios, Chicago Tribune…), un grupo por casa editorial;
-  - **agencia**: una nota firmada por AP, EFE, Reuters o AFP («(AP)», «Por/By Associated Press» en el texto guardado)
-    cuenta como la agencia aunque la publique otro diario. Dos diarios con el mismo cable no son independientes;
-  - académica: `.edu`, SciELO, JSTOR, Britannica, ASIL (`asil.org`)…;
+  - **agencia**: una nota firmada por AP, EFE, Reuters o AFP («(AP)», «Por/By Associated Press» arriba, o su crédito al
+    pie del texto: «(EFE)» cerrando el último párrafo, «Fuente: EFE», «Con información de AFP»; m530) cuenta como la
+    agencia aunque la publique otro diario. Dos diarios con el mismo cable no son independientes; una mención de la
+    agencia en el cuerpo o el crédito de una foto no cuentan;
+  - académica: `.edu`, `.ac.uk`, SciELO, JSTOR, Britannica, Springer, ASIL (`asil.org`)…;
   - archivo y museos: archive.org, hemerotecas, Library of Congress, The Henry Ford, Smithsonian;
-  - empresa: los `dominios_propios` del encuadre, solo para su propia historia.
+  - empresa: los `dominios_propios` del encuadre (en /video-3d, los de `video3d.json`), solo para su propia historia;
+    `leer <url> --trabajo <TRABAJO>` dice si cuenta;
+  - geodato (m473): un set propio (`design/sets3d/<set>/<capa>.json`) respalda una medida como `una_fuente`, solo con
+    su `calculo` y `tipo_hecho: "estimacion"`; no lleva cita y nunca completa las dos fuentes de «confirmado». La API de
+    OSM, Nominatim u Overpass no es fuente de ningún hecho (m493).
   
   No cuentan: Wikipedia, revistas de curiosidades (Mental Floss), blogs ni foros.
 - Cada número y cada **año** de la voz, la pantalla y los captions están en un hecho, una frase o una cifra

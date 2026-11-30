@@ -5203,7 +5203,7 @@
       "archivo": "scripts/historia.py",
       "problema": "hechos --check no admite un geodato medido sobre un set de OSM (design/sets3d/<set>/*.json) como fuente: la CA-2 que no entra a la capital (48.5 km del Palacio) quedó descartada aunque el video la dibuja.",
       "propuesta": "Clase de fuente geodato: un set de design/sets3d con su calculo entra como una_fuente de tipo estimacion.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m474",
@@ -5214,7 +5214,7 @@
       "archivo": "scripts/historia.py",
       "problema": "hechos --check falla H1 con un rango [min, max] (1.3–1.7 millones de vehículos) y una cita corta falla sin decir que es por la longitud mínima.",
       "propuesta": "Aceptar valor [min, max] y nombrar el mínimo de caracteres en el mensaje de la cita.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m475",
@@ -5346,7 +5346,7 @@
       "archivo": "scripts/historia.py",
       "problema": "El informe de mortalidad materna 2019 del MSPAS solo se pudo leer en la copia de guatemala.unfpa.org (el MSPAS bloquea con Cloudflare); hubo que crear un encuadre.json en un TRABAJO 3D solo para declarar dominios_propios",
       "propuesta": "Permitir `dominios_propios` en video3d.json (o un `--dominio` en datos/hechos) sin encuadre; o aceptar agencias de la ONU que alojan documentos oficiales como copia de oficial",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m487",
@@ -5423,7 +5423,7 @@
       "archivo": "scripts/historia.py",
       "problema": "El geo-investigador guardó Nominatim y Overpass como evidencia y el verificador tuvo que bajarlos a no_confirmado (leer da 404 con esas URL y la puerta no los admite como fuente).",
       "propuesta": "Que `hechos --check` avise en el investigador que OSM/Nominatim/Overpass solo sirven como `lugares` aproximados, nunca como fuente; y que el brief de geo en flujo-video3d.md lo diga.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m494",
@@ -5577,7 +5577,7 @@
       "archivo": "scripts/video3d.py preparar",
       "problema": "En un TRABAJO 3D el informe anual de EEGSA (fuente primaria de su propia red) salía «NO CUENTA» en historia.py leer: hubo que crear un encuadre.json mínimo con dominios_propios.",
       "propuesta": "preparar --dominios-propios eegsa.com (o datos.json → dominios_propios) que historia.py lea en un TRABAJO 3D.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m508",
@@ -5698,7 +5698,7 @@
       "archivo": "referencias/flujo-video3d.md",
       "problema": "El gate de fuentes rechaza agies.org (la asociación autora de las NSE) sin un encuadre.json; en un TRABAJO 3D no hay encuadre y hubo que crearlo a mano con dominios_propios.",
       "propuesta": "Documentar en «El brief de la investigación» que el verificador puede pedir dominios_propios y que la sesión crea encuadre.json solo con esa clave, o una opción video3d.py preparar --dominio-propio.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m519",
@@ -5753,7 +5753,7 @@
       "archivo": "scripts/historia.py (clases de fuente de `leer`)",
       "problema": "El reporte GAIN del USDA (apps.fas.usda.gov) y el sitio de Asazgua (guatecana.com) no cuentan como fuente: 29 cifras del eje cifras (40 % de consumo interno, 52 mil empleos, 992.4 MW, hectáreas) quedaron no_confirmado aunque el USDA es oficial.",
       "propuesta": "Sumar apps.fas.usda.gov a la clase oficial (y decidir si el sitio gremial cuenta como una_fuente); así esas cifras pasan a una_fuente sin más cambios.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m524",
@@ -5830,7 +5830,7 @@
       "archivo": "scripts/verificacion.py",
       "problema": "En Stan/Panabaj muchos hechos quedaron no_confirmado solo porque el gate no reconoce como fuente books.ed.ac.uk, link.springer.com ni cooperativa.cl (cable de EFE): libros académicos y agencias quedan fuera",
       "propuesta": "Sumar editoriales académicas (books.ed.ac.uk, link.springer.com) a la lista de fuentes y reconocer un cable de agencia (EFE, AP, AFP) por la firma en el texto, no solo por el dominio",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m531",

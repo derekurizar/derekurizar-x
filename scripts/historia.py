@@ -14,7 +14,8 @@ Guía: referencias/flujo-historia.md.
 Subcomandos (TRABAJO = sesiones/historia-<slug>/):
   preparar <tema> [--slug S] [--trabajo DIR] [--paleta P] [--musica ID] [--fixture]   crea TRABAJO y video.json
         (--fixture copia la maqueta de sesiones/_fixture_historia y dibuja sus fotos)
-  leer URL [--buscar CITA] [--otra-vez]   guarda el texto de una fuente (HTML, PDF o su copia en Wayback) en sesiones/_descargas/historia/
+  leer URL [--buscar CITA] [--otra-vez] [--trabajo TRABAJO]   guarda el texto de una fuente (HTML, PDF o su copia en Wayback) en
+        sesiones/_descargas/historia/ y dice si cuenta (--trabajo: también con los dominios_propios de ese TRABAJO)
   commons BUSQUEDA                lista fotos de Wikimedia Commons con su licencia (✓ libre / ✗ no se usa)
   foto TRABAJO --id ID (--commons "File:…" | --de-fuente URL | --url U --credito "Foto: …" --origen oficial|medio|empresa) --descripcion D
         [--referencia | --protagonista] [--fecha F] [--lugar L] [--retrato-de PERSONA] [--encaje contener] [--extmetadata JSON]
@@ -237,7 +238,16 @@ OTROS_OFICIALES = {"cicig.org": "CICIG", "un.org": "ONU", "oas.org": "OEA", "wor
                    "pressoffice.gov.bz": "Gobierno de Belice (oficina de prensa)",
                    # /video-3d geotérmica de Zunil (2026-11-29): la IFC y la MIGA (Grupo Banco Mundial) publican la
                    # ficha del proyecto Orzunil y salían «NO CUENTA»
-                   "ifc.org": "IFC (Grupo Banco Mundial)", "miga.org": "MIGA (Grupo Banco Mundial)"}
+                   "ifc.org": "IFC (Grupo Banco Mundial)", "miga.org": "MIGA (Grupo Banco Mundial)",
+                   # m523 (/video-3d azúcar, 2026-11-29): los reportes GAIN del Servicio Agrícola Exterior del USDA
+                   # (apps.fas.usda.gov) salían «NO CUENTA». El sitio de un gremio (guatecana.com) NO va aquí: es la
+                   # fuente propia de su tema y se declara en dominios_propios
+                   "usda.gov": "USDA (Departamento de Agricultura de EE. UU.)",
+                   # m486 (/video-3d, 2026-11-25): agencias de la ONU con dominio propio que publican (o alojan la copia
+                   # de) documentos oficiales: el informe de mortalidad materna del MSPAS solo se pudo leer en
+                   # guatemala.unfpa.org. un.org, undp.org, fao.org, iom.int, cepal.org y unesco.org ya estaban
+                   "unfpa.org": "UNFPA", "unicef.org": "UNICEF", "who.int": "OMS", "paho.org": "OPS", "wfp.org": "PMA",
+                   "unhcr.org": "ACNUR", "acnur.org": "ACNUR", "ilo.org": "OIT"}
 ACADEMICAS = {"scielo.org", "jstor.org", "redalyc.org", "dialnet.unirioja.es", "persee.fr", "openedition.org",
               "flacso.edu.gt", "asies.org.gt", "icefi.org", "avancso.org.gt", "cirma.org.gt", "academia.edu",
               "britannica.com", "copernicus.org",
@@ -252,12 +262,23 @@ ACADEMICAS = {"scielo.org", "jstor.org", "redalyc.org", "dialnet.unirioja.es", "
               "cambridge.org", "science.org", "par.nsf.gov",
               # 2026-11-29 (/video-3d geotérmica de Zunil): los papers técnicos de geotermia (Geothermal Rising/GRC en
               # mygeoenergynow.org) y los informes del programa de geotermia de la ONU en Islandia (UNU-GTP, en orkustofnun.is)
-              "mygeoenergynow.org", "orkustofnun.is"}
+              "mygeoenergynow.org", "orkustofnun.is",
+              # m530 (/video-3d Stan/Panabaj, 2026-11-29): libros y revistas de Springer (link.springer.com); las
+              # universidades británicas van por sufijo (.ac.uk, como .edu: books.ed.ac.uk) en clasificar_dominio
+              "springer.com"}
 # m358: fuentes que viven bajo un dominio genérico (un bucket): se aceptan por dominio + prefijo de ruta, nunca todo el
 # dominio (storage.googleapis.com aloja cualquier cosa). → clase
 RUTAS_FUENTE = {"storage.googleapis.com/earthenginepartners-hansen": "academica",
                 # las actas del Simposio de Investigaciones Arqueológicas en Guatemala (MUNAE, Ministerio de Cultura)
                 "mesoweb.com/Simposio": "academica"}   # Hansen et al., Global Forest Change
+# m473: un GEODATO medido sobre un set propio (design/sets3d/<set>/<capa>.json: lo baja build_set3d.py con su
+# fuente.json) es una clase de fuente aparte: respalda solo una medida con su `calculo` y tipo_hecho «estimacion», como
+# una_fuente (nunca suma un grupo para «confirmado»), y no lleva cita literal (no es un documento)
+RE_GEODATO = re.compile(r"design/sets3d/([a-z0-9_-]+)/[A-Za-z0-9_-]+\.json")
+# m493: la API de OpenStreetMap no es una fuente de hechos (y `leer` da 404 con esas URL)
+RE_OSM = re.compile(r"(?:^|\.)openstreetmap\.org$|^nominatim\.|(?:^|\.)overpass-api\.de$|^overpass[.-]")
+AVISO_OSM = ("OSM/Nominatim/Overpass solo sirven como `lugares` aproximados, nunca como fuente de un hecho; un geodato medido "
+             "se respalda con el set de design/sets3d y su `calculo`")
 # archivos, hemerotecas y museos (instituciones, no sitios de aficionados)
 ARCHIVOS = {"archive.org", "hemeroteca.prensalibre.com", "elpais.com/hemeroteca", "newspapers.com", "loc.gov",
             "archivohistoricopn.org", "nsarchive.gwu.edu", "nsarchive2.gwu.edu", "thehenryford.org", "si.edu",
@@ -281,6 +302,32 @@ AGENCIAS = (("ap", r"\(AP\)|" + FIRMA + r"(?:Associated Press|AP)\b"), ("efe", r
             ("reuters", r"\(Reuters\)|" + FIRMA + r"Reuters\b"),
             ("afp", r"\(AFP\)|" + FIRMA + r"(?:AFP|Agence France-Presse)\b"))
 AGENCIA_CARACTERES = 2500   # la firma de la agencia va arriba (byline o entradilla)
+# m530 (cooperativa.cl con un cable de EFE, 2026-11-29): el crédito de la agencia también puede ir AL PIE del texto.
+# Conservador: solo un crédito («Fuente: EFE» en su línea, «Con información de AFP» al final de su línea, la agencia
+# sola en la última línea, «EFE» / «(EFE)» / «Agencia EFE», o «(EFE)» cerrando el último párrafo, que es como firma un
+# cable) y solo después del cuerpo de la nota (≥ PIE_PARRAFOS párrafos DISTINTOS de ≥ PIE_PARRAFO_CARACTERES antes).
+# Salvo «Con información de», son también como se acredita una foto, así que además piden que debajo ya no siga el
+# cuerpo (ningún párrafo de ≥ PIE_PARRAFO_CARACTERES después) y, la agencia sola o entre paréntesis, ir pegada a un
+# párrafo de ≥ PIE_CIERRE_CARACTERES que cierra con punto. Una mención en el cuerpo («según dijo a EFE», «la agencia
+# EFE informó»), «Foto: EFE» y el crédito bajo una foto (npr.org: pie de foto + «Reuters») no cuentan. El texto de un
+# PDF (líneas cortadas por pdftotext) no tiene párrafos largos: ahí solo vale la firma de arriba. Lo que queda sin
+# cubrir: una foto de agencia al final de la nota, con un pie largo y sin nada debajo
+AGENCIA_NOMBRES = (("ap", r"(?:The[ \t]+)?Associated[ \t]+Press|AP"), ("efe", r"EFE"), ("reuters", r"Reuters"),
+                   ("afp", r"AFP|Agence[ \t]+France-Presse"))
+_AG_UNA = r"(?:%s)" % "|".join(rx for _, rx in AGENCIA_NOMBRES)
+_AG_DE = r"(?:(?i:(?:la[ \t]+|las[ \t]+)?agencias?[ \t]+(?:de[ \t]+noticias[ \t]+)?))?"
+_AG_MAS = r"(?:[ \t]*(?:,|/|(?i:y|e|and))[ \t]*" + _AG_UNA + r")*"   # «EFE y AFP», «AP/Reuters»: manda la primera
+_AG_FIN = r"[ \t]*\)?[ \t]*\.?[ \t]*$"
+_AG_CIERRE = ".!?»”\")"
+PIE_AGENCIA = (   # (patrón con el grupo «ag»; el párrafo del cuerpo que pide: None | encima | linea; pide que el cuerpo no siga debajo)
+    (re.compile(r"^[ \t]*(?i:fuentes?|cr[eé]ditos?)[ \t]*:[ \t]*" + _AG_DE + r"(?P<ag>" + _AG_UNA + r")" + _AG_MAS + _AG_FIN, re.M), None, True),
+    (re.compile(r"(?:^|[.!?»”\"][ \t]+)[ \t]*\(?[ \t]*(?i:con[ \t]+informaci[oó]n[ \t]+de|with[ \t]+information[ \t]+from)[ \t]+"
+                + _AG_DE + r"(?P<ag>" + _AG_UNA + r")" + _AG_MAS + _AG_FIN, re.M), None, False),
+    (re.compile(r"^[ \t]*[(\[—–-]?[ \t]*(?:(?i:agencia)[ \t]+)?(?P<ag>" + _AG_UNA + r")[ \t]*[)\]]?[ \t]*\.?[ \t]*$", re.M), "encima", True),
+    (re.compile(r"[.!?»”\"][ \t]*\((?P<ag>" + _AG_UNA + r")\)[ \t]*\.?[ \t]*$", re.M), "linea", True))
+RE_AGENCIA_NOMBRE = re.compile(r"\b" + _AG_UNA + r"\b")   # cada vez que el texto nombra una agencia: solo esa línea se mira
+PIE_PARRAFOS, PIE_PARRAFO_CARACTERES, PIE_CIERRE_CARACTERES = 3, 150, 80
+AGENCIA_LECTURA = 200_000   # tope de lo que se lee de un texto guardado para buscar el crédito al pie (una nota no pasa de ahí)
 DESCARGAS = os.environ.get("HISTORIA_DESCARGAS") or os.path.join(RAIZ, "sesiones", "_descargas", "historia")   # la variable: pruebas
 # el nombre del medio para el crédito de una og:image (foto --de-fuente); lo que no está aquí sale con su dominio
 NOMBRES_MEDIOS = {"prensalibre.com": "Prensa Libre", "guatevision.com": "Guatevisión", "soy502.com": "Soy502", "republica.gt": "República",
@@ -461,20 +508,45 @@ def copiar_fixture(trabajo):
 
 
 # ---------- leer una fuente (HTML, PDF o Wayback) ----------
+def agencia_al_pie(texto):
+    """m530: la agencia de un crédito al pie del texto («Fuente: EFE», «Con información de AFP», «EFE» sola en la última
+    línea, «(EFE)» cerrando el último párrafo) o None. Solo créditos y solo debajo del cuerpo de la nota: ver PIE_AGENCIA."""
+    for m0 in RE_AGENCIA_NOMBRE.finditer(texto):
+        ini = texto.rfind("\n", 0, m0.start()) + 1
+        fin = texto.find("\n", m0.end())
+        fin = len(texto) if fin < 0 else fin
+        linea = texto[ini:fin]
+        for rx, parrafo, pide_final in PIE_AGENCIA:
+            m = rx.search(linea)
+            if not m or m.start("ag") != m0.start() - ini:
+                continue   # la línea no es un crédito, o su crédito es de la agencia que va primero («EFE y AFP»)
+            antes = [x.strip() for x in texto[:ini].split("\n") if x.strip()]
+            if len({x for x in antes if len(x) >= PIE_PARRAFO_CARACTERES}) < PIE_PARRAFOS:
+                continue   # arriba del cuerpo: el crédito de una foto (su pie repetido cuenta una vez), un menú, una etiqueta
+            pegado = linea[:m.start("ag")].rstrip(" \t(") if parrafo == "linea" else antes[-1] if parrafo else None
+            if parrafo and not (len(pegado) >= PIE_CIERRE_CARACTERES and pegado[-1] in _AG_CIERRE):
+                continue   # la agencia sola vale pegada al último párrafo, no en una lista de enlaces
+            if pide_final and any(len(x.strip()) >= PIE_PARRAFO_CARACTERES for x in texto[fin:].split("\n")):
+                continue   # el cuerpo sigue debajo: es el crédito de una foto intercalada, no el de la nota
+            return next(g for g, nombre in AGENCIA_NOMBRES if re.fullmatch(nombre, m.group("ag")))
+    return None
+
+
 def agencia_de(archivo):
-    """La agencia que firma el texto guardado («(AP)», «Associated Press», «(EFE)», «(Reuters)», «(AFP)») en sus primeros
-    caracteres, o None."""
+    """La agencia que firma el texto guardado, o None: «(AP)», «Por Associated Press», «(EFE)», «(Reuters)», «(AFP)» en sus
+    primeros caracteres, o su crédito al pie del texto (m530: agencia_al_pie)."""
     ruta = os.path.join(RAIZ, archivo or "")
     if not archivo or not os.path.isfile(ruta):
         return None
-    cabeza = open(ruta, encoding="utf-8", errors="replace").read(AGENCIA_CARACTERES)
-    return next((g for g, rx in AGENCIAS if re.search(rx, cabeza)), None)
+    texto = open(ruta, encoding="utf-8", errors="replace").read(AGENCIA_LECTURA)
+    return next((g for g, rx in AGENCIAS if re.search(rx, texto[:AGENCIA_CARACTERES])), None) or agencia_al_pie(texto)
 
 
 def clasificar(url, propios=(), archivo=None):
     """(clase, grupo): oficial | medio | academica | archivo | empresa, o (None, dominio) si no cuenta. Una copia de
     Wayback cuenta como su original; Wikipedia nunca cuenta. Con el texto guardado (`archivo`), una nota firmada por una
-    agencia cuenta como la agencia (medio, grupo de la agencia) aunque la publique un diario fuera de la lista."""
+    agencia cuenta como la agencia (medio, grupo de la agencia) aunque la publique un diario fuera de la lista. La clase
+    «geodato» (m473) no sale de aquí: la da revisar_fuentes, que conoce la cifra y su `calculo` (geodato_de)."""
     m = re.match(r"https?://web\.archive\.org/web/[^/]+/(.+)$", url or "")
     if m:
         return clasificar(m.group(1), propios, archivo)
@@ -504,11 +576,42 @@ def clasificar_dominio(url, propios=()):
         for k, v in tabla.items():
             if d == k or d.endswith("." + k):
                 return clase, (v if clase == "medio" else k)
-    if d.endswith(".edu") or ".edu." in d or any(d == k or d.endswith("." + k) for k in ACADEMICAS):
+    if d.endswith(".edu") or ".edu." in d or d.endswith(".ac.uk") or any(d == k or d.endswith("." + k) for k in ACADEMICAS):
         return "academica", d
     if any(d == k.split("/")[0] or d.endswith("." + k.split("/")[0]) for k in ARCHIVOS):
         return "archivo", d
     return None, d
+
+
+def es_osm(url):
+    """m493: la url es de OpenStreetMap, Nominatim u Overpass (sirven para `lugares` aproximados, nunca como fuente)."""
+    return bool(RE_OSM.search(FW.dominio(url)))
+
+
+def geodato_de(f):
+    """m473: (ruta relativa, set) si la fuente da como `archivo` o como `url` un set propio
+    (design/sets3d/<set>/<capa>.json), o None. No mira si el archivo existe: eso lo falla revisar_fuentes."""
+    for k in ("archivo", "url"):
+        r = str((f or {}).get(k) or "").strip()
+        if os.path.isabs(r):
+            r = os.path.relpath(r, RAIZ)
+        m = RE_GEODATO.fullmatch(r[2:] if r.startswith("./") else r)
+        if m:
+            return m.group(0), m.group(1)
+    return None
+
+
+def valores_de_cifra(c):
+    """m474: los números de `valor` → [v] si es un número, [mínimo, máximo] si es un rango de dos números con
+    mínimo < máximo («1.3–1.7 millones de vehículos»), [] si no es ninguno de los dos."""
+    def num(x):
+        return isinstance(x, (int, float)) and not isinstance(x, bool)
+    v = (c or {}).get("valor")
+    if num(v):
+        return [float(v)]
+    if isinstance(v, (list, tuple)) and len(v) == 2 and num(v[0]) and num(v[1]) and v[0] < v[1]:
+        return [float(v[0]), float(v[1])]
+    return []
 
 
 def ruta_fuente(url):
@@ -596,16 +699,34 @@ def leer_url(url, otra_vez=False):
 
 
 def cmd_leer(a):
+    osm = es_osm(a.url)
+    if osm:   # m493: antes de bajar nada (con esas URL `leer` suele dar 404)
+        print("NO CUENTA: %s" % AVISO_OSM)
     try:
         meta = leer_url(a.url, a.otra_vez)
     except RuntimeError as ex:
         return falla("%s: usa otra fuente" % ex)
+    # la clase se calcula con las tablas de hoy (lo guardado puede ser de antes de sumar un dominio) y, con --trabajo, con
+    # los dominios propios de ese TRABAJO (m486, m507, m518): el encuadre de /historia o video3d.json en /video-3d. Lo
+    # guardado no se toca: la caché es de todos los trabajos
+    if getattr(a, "trabajo", None) and not os.path.isdir(a.trabajo):
+        print("ERROR: leer --trabajo: no existe %s" % a.trabajo, file=sys.stderr)
+        return 2
+    propios = (encuadre(os.path.abspath(a.trabajo)).get("dominios_propios") or []) if getattr(a, "trabajo", None) else []
+    meta = dict(meta, clase=clasificar(a.url, propios, meta.get("archivo"))[0], agencia=agencia_de(meta.get("archivo")))
     if meta["caracteres"] < 400:
         print("AVISO: solo %d caracteres de texto (la página se arma con JavaScript o bloquea): usa otra fuente o su PDF" % meta["caracteres"])
-    if meta["clase"] is None:
+    if meta["clase"] is None and osm:
+        pass   # ya se dijo arriba
+    elif meta["clase"] is None:
         print("NO CUENTA: %s no es oficial, medio de la lista, agencia, academia, archivo ni museo%s. Sirve como mapa: "
-              "busca y guarda la fuente que cita (o la empresa, si el encuadre la declara en dominios_propios)"
-              % (meta["dominio"], "; Wikipedia: lee y cita sus referencias" if "wikipedia" in meta["dominio"] else ""))
+              "busca y guarda la fuente que cita. Si es el sitio de la empresa, el gremio o la institución de la que trata la "
+              "pieza, cuenta como fuente propia cuando el TRABAJO lo declara en dominios_propios (el encuadre en /historia; "
+              "`video3d.py preparar --dominio-propio %s` en /video-3d): compruébalo con `leer <url> --trabajo <TRABAJO>`"
+              % (meta["dominio"], "; Wikipedia: lee y cita sus referencias" if "wikipedia" in meta["dominio"] else "", meta["dominio"]))
+    elif meta["clase"] == "empresa":
+        print("CUENTA como fuente propia (clase «empresa»): %s está en dominios_propios de %s; respalda lo que la empresa, el "
+              "gremio o la institución dice de sí misma" % (meta["dominio"], VD.rel(os.path.abspath(a.trabajo))))
     elif meta.get("agencia"):
         print("cuenta como la agencia «%s» (firma en el texto), no como %s" % (meta["agencia"], meta["dominio"]))
     print(json.dumps(meta, ensure_ascii=False, indent=1))
@@ -973,8 +1094,32 @@ def texto_de(archivo):
 
 
 def encuadre(trabajo):
+    """encuadre.json del TRABAJO, o {}. En un TRABAJO de /video-3d (que no lleva encuadre), `dominios_propios` sale de
+    video3d.json si el encuadre no lo trae (m486, m507, m518: `video3d.py preparar --dominio-propio`)."""
     ruta = os.path.join(trabajo, "encuadre.json")
-    return leer(ruta) if os.path.exists(ruta) else {}
+    enc = leer(ruta) if os.path.exists(ruta) else {}
+    if not enc.get("dominios_propios") and es_video3d(trabajo):
+        propios = dominios_video3d(trabajo)
+        if propios:
+            enc = dict(enc, dominios_propios=propios)
+    return enc
+
+
+def dominios_video3d(trabajo):
+    """La lista `dominios_propios` de TRABAJO/video3d.json, cada uno como dominio pelado («https://www.EEGSA.com/x» →
+    «eegsa.com»); lo que no es un dominio se ignora."""
+    try:
+        st = leer(os.path.join(trabajo, "video3d.json"))
+    except (OSError, ValueError):
+        return []
+    lista = st.get("dominios_propios") if isinstance(st, dict) else None
+    out = []
+    for x in lista if isinstance(lista, list) else [lista] if isinstance(lista, str) else []:
+        d = str(x or "").strip().lower()
+        d = FW.dominio(d if "//" in d else "https://" + d)
+        if re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", d) and d not in out:
+            out.append(d)
+    return out
 
 
 def es_video3d(trabajo):
@@ -983,28 +1128,50 @@ def es_video3d(trabajo):
     return os.path.exists(os.path.join(trabajo, "video3d.json")) and not os.path.exists(os.path.join(trabajo, "video.json"))
 
 
-def revisar_fuentes(item, propios, fallas, avisos, etiqueta):
-    """Cada fuente con su texto guardado y la cita literal dentro → [(clase, grupo, fecha)] de las que cuentan y el
-    texto de todas."""
+def revisar_fuentes(item, propios, fallas, avisos, etiqueta, geodatos=False):
+    """Cada fuente con su texto guardado y la cita literal dentro → [(clase, grupo, fuente)] de las que cuentan y el
+    texto de todas. Con `geodatos` (el gate de /historia y /video-3d), un set de design/sets3d cuenta como clase
+    «geodato» si el ítem trae `calculo` y tipo_hecho «estimacion» (m473)."""
     validas, textos = [], []
     for f in item.get("fuentes") or []:
+        geo = geodato_de(f) if geodatos else None   # solo en el gate de /historia y /video-3d (explica.py no lo pide)
+        if geo:   # m473: un set propio no es un documento: no lleva cita literal, pero sí archivo y `calculo`
+            if not os.path.isfile(os.path.join(RAIZ, geo[0])):
+                fallas.append("H2 %s: el geodato %s no existe (un set propio es design/sets3d/<set>/<capa>.json)" % (etiqueta, geo[0]))
+            elif not str(item.get("calculo") or "").strip() or item.get("tipo_hecho") != "estimacion":
+                avisos.append("%s: el geodato %s no cuenta: un set de design/sets3d solo respalda una medida con su `calculo` "
+                              "(qué se midió, entre qué puntos y cómo) y tipo_hecho «estimacion»" % (etiqueta, geo[0]))
+            else:
+                validas.append(("geodato", "geodato:" + geo[1], f))
+            continue
+        osm = es_osm(f.get("url"))
         t = texto_de(f.get("archivo"))
         if t is None:
-            fallas.append("H2 %s: la fuente %s no tiene archivo local (python3 scripts/historia.py leer <url>)" % (etiqueta, f.get("url")))
+            fallas.append("H2 %s: la fuente %s no tiene archivo local (%s)" % (
+                etiqueta, f.get("url"), "quítala de `fuentes`: " + AVISO_OSM if osm else "python3 scripts/historia.py leer <url>"))
             continue
         textos.append(t)
-        c = plano(f.get("cita"))
-        if len(c) < CITA_MIN or c not in t:
-            fallas.append("H2 %s: la cita de %s no está en su texto guardado (cópiala tal cual, ≥ %d caracteres)"
-                          % (etiqueta, f.get("medio") or FW.dominio(f.get("url")), CITA_MIN))
+        c, de = plano(f.get("cita")), f.get("medio") or FW.dominio(f.get("url"))
+        if len(c) < CITA_MIN:   # m474: dos causas, dos mensajes
+            fallas.append("H2 %s: la cita de %s es demasiado corta (%d < %d caracteres): copia el fragmento completo que lo dice"
+                          % (etiqueta, de, len(c), CITA_MIN))
+            continue
+        if c not in t:
+            fallas.append("H2 %s: la cita de %s no está en su texto guardado (cópiala tal cual)" % (etiqueta, de))
             continue
         clase, grupo = clasificar(f.get("url"), propios, f.get("archivo"))
         if clase is None:
-            avisos.append("%s: %s no cuenta para confirmar (no es oficial, medio de la lista, academia, archivo ni la "
-                          "empresa del encuadre)" % (etiqueta, FW.dominio(f.get("url"))))
+            avisos.append("%s: %s no cuenta para confirmar (%s)" % (etiqueta, FW.dominio(f.get("url")), AVISO_OSM if osm else
+                          "no es oficial, medio de la lista, academia, archivo ni la empresa del encuadre"))
             continue
         validas.append((clase, grupo, f))
     return validas, " ".join(textos)
+
+
+def grupos_de(validas):
+    """Los grupos independientes de las fuentes que cuentan. Un geodato (m473) respalda una medida como una_fuente,
+    pero no es un grupo: nunca completa las dos fuentes de «confirmado»."""
+    return {g for k, g, _ in validas if k != "geodato"}
 
 
 def numeros_de(texto):
@@ -1026,13 +1193,13 @@ RE_DICE_PAIS = re.compile(r"\b(?:todo el|al|del|el) pa[ií]s\b|\bnacional(?:es|m
 def alcance_contra_pantalla(escenas, H):
     """m152: una escena que dice «el país» o «nacional» (golpe, titular, pantalla, línea o voz) con una cifra cuyo `alcance`
     no es nacional (departamental, metropolitano, sin_dato) → AVISO: la cifra es de una parte, la frase la vuelve de todos."""
-    cifras = [c for c in H.get("cifras") or [] if c.get("alcance") and c["alcance"] != "nacional" and isinstance(c.get("valor"), (int, float))]
+    cifras = [c for c in H.get("cifras") or [] if c.get("alcance") and c["alcance"] != "nacional" and valores_de_cifra(c)]
     for i, e in enumerate(escenas, 1):
         textos = " ".join(str(e.get(k) or "") for k in ("golpe", "titular", "pantalla", "linea", "texto"))
         m = RE_DICE_PAIS.search(textos)
         if not m:
             continue
-        cerca = [c for c in cifras if c["id"] in (e.get("cifras") or []) or VD.escribe_numero(float(c["valor"]), [textos])]
+        cerca = [c for c in cifras if c["id"] in (e.get("cifras") or []) or any(VD.escribe_numero(x, [textos]) for x in valores_de_cifra(c))]
         for c in cerca[:1]:
             print("AVISO H4 escena %d: dice «%s» con la cifra %s («%s»), cuyo alcance es %s: di de dónde es (la metrópoli, el "
                   "departamento) o usa una cifra nacional" % (i, m.group(), c["id"], c.get("texto"), c["alcance"]))
@@ -1073,15 +1240,16 @@ def revisar_eje(v, trabajo, propios):
             fallas.append("H1 %s: fecha YYYY[-MM[-DD]] y precision %s" % (hid, "|".join(PRECISIONES)))
         if not 10 <= len(h.get("texto") or "") <= HECHO_CARACTERES:
             fallas.append("H1 %s: texto de 10–%d caracteres (qué pasó, quién, dónde)" % (hid, HECHO_CARACTERES))
-        validas, _ = revisar_fuentes(h, propios, fallas, avisos, hid)
-        grupos = {g for _, g, _ in validas}
+        validas, _ = revisar_fuentes(h, propios, fallas, avisos, hid, geodatos=True)
+        grupos = grupos_de(validas)
         nota = (h.get("nota") or "").strip()
         if est == "confirmado" and len(grupos) < 2:
             fallas.append("H2 %s: confirmado pide 2 fuentes independientes (grupos distintos: un documento oficial, la "
                           "empresa o la academia y otra que lo respalde); tiene %s" % (hid, ", ".join(sorted(grupos)) or "ninguna válida"))
         if est == "una_fuente":
             if not validas:
-                fallas.append("H2 %s: una_fuente pide 1 fuente válida (oficial, medio de la lista, academia, archivo o la empresa)" % hid)
+                fallas.append("H2 %s: una_fuente pide 1 fuente válida (oficial, medio de la lista, academia, archivo, la empresa o un "
+                              "geodato de design/sets3d con su `calculo`)" % hid)
             elif len(grupos) >= 2:
                 fallas.append("H2 %s: tiene fuentes de %d grupos (%s): es confirmado, o en_disputa si difieren"
                               % (hid, len(grupos), ", ".join(sorted(grupos))))
@@ -1106,9 +1274,11 @@ def revisar_eje(v, trabajo, propios):
         if anio and h.get("precision") != "aprox" and not de_anio:
             fallas.append("H2 %s: el año %s no está en ninguna cita (ni es el año de publicación de la fuente): cita el "
                           "fragmento que lo dice o pon precision aprox" % (hid, anio))
+        # m473: la medida de un geodato no está en ninguna cita: la trae su `calculo`
+        medidos = numeros_cita(str(h.get("calculo") or "")) if any(k == "geodato" for k, _, _ in validas) else []
         for tok, val, _ in numeros_de(h.get("texto")):
-            if VM.sueltos_prensa(tok, numeros_cita(citas)):
-                fallas.append("H2 %s: el número «%s» del texto no está en sus citas" % (hid, tok))
+            if VM.sueltos_prensa(tok, numeros_cita(citas) + medidos):
+                fallas.append("H2 %s: el número «%s» del texto no está en sus citas%s" % (hid, tok, " ni en su `calculo`" if medidos else ""))
     for c in v.get("cifras") or []:
         cid, est = c.get("id") or "?", c.get("estado")
         if not re.fullmatch(r"%s-c\d{2}" % re.escape(eje), cid):
@@ -1120,8 +1290,9 @@ def revisar_eje(v, trabajo, propios):
             fallas.append("H1 %s: tipo_hecho %s" % (cid, " | ".join(TIPOS_HECHO)))
         if est == "no_confirmado":
             continue
-        if not isinstance(c.get("valor"), (int, float)) or isinstance(c.get("valor"), bool):
-            fallas.append("H1 %s: valor numérico" % cid)
+        vals = valores_de_cifra(c)   # m474: un número o un rango [mínimo, máximo]
+        if not vals:
+            fallas.append("H1 %s: valor numérico, o un rango [mínimo, máximo] de dos números con mínimo < máximo" % cid)
             continue
         # m152: de qué territorio es una cifra de % del PIB, población o vehículos («cerca del 10 % del PIB» del Plan Maestro
         # era de la metrópoli y el golpe dijo «lo pierde todo el país»)
@@ -1130,14 +1301,18 @@ def revisar_eje(v, trabajo, propios):
         elif not c.get("alcance") and RE_PIDE_ALCANCE.search(" ".join(str(c.get(k) or "") for k in ("concepto", "unidad", "texto"))):
             avisos.append("H1 %s: «%s» es de PIB, población o vehículos: registra «alcance» (%s) para que el guion no lo "
                           "cuente como de todo el país si no lo es" % (cid, c.get("texto"), " | ".join(ALCANCES)))
-        validas, _ = revisar_fuentes(c, propios, fallas, avisos, cid)
-        grupos, clases = {g for _, g, _ in validas}, {k for k, _, _ in validas}
+        validas, _ = revisar_fuentes(c, propios, fallas, avisos, cid, geodatos=True)
+        grupos, clases = grupos_de(validas), {k for k, _, _ in validas}
         if est == "confirmado" and len(grupos) < 2 and not clases & {"oficial", "academica"}:
-            fallas.append("H2 %s: una cifra confirmada pide 2 fuentes independientes o una oficial o académica" % cid)
+            fallas.append("H2 %s: una cifra confirmada pide 2 fuentes independientes o una oficial o académica%s"
+                          % (cid, " (un geodato de design/sets3d respalda una_fuente, no confirmado)" if "geodato" in clases else ""))
         if est in ("una_fuente", "en_disputa") and not validas:
             fallas.append("H2 %s: %s pide ≥ 1 fuente válida" % (cid, est))
         nums = [x for _, _, f in validas for x in numeros_cita(f.get("cita") or "")] + numeros_cita(c.get("transcripcion") or "")
-        if VM.sueltos_prensa(c.get("texto") or "", [(round(float(c["valor"]), 6), VM.factor_unidad(c.get("unidad"))), (round(float(c["valor"]), 6), None)]):
+        suyos = [(round(x, 6), fac) for x in vals for fac in (VM.factor_unidad(c.get("unidad")), None)]
+        if len(vals) == 2:   # un rango escribe la escala una vez («1.3–1.7 millones», «de 40 a 52 mil»): el extremo sin ella también vale
+            suyos += [(round(x / e, 6), None) for x in vals for e in (1e3, 1e6, 1e9) if abs(x) >= e]
+        if VM.sueltos_prensa(c.get("texto") or "", suyos):
             fallas.append("H2 %s: «%s» no es su valor %s" % (cid, c.get("texto"), c["valor"]))
         elif (c.get("calculo") or "").strip():
             # regla de oro 1: una cifra derivada (una distancia calculada desde coordenadas verificadas) no está en
@@ -1163,9 +1338,15 @@ def revisar_eje(v, trabajo, propios):
             fallas.append("H3 caso %s: persona, estado_actual (condenado, absuelto, proceso abierto, prófugo…) y fecha_consulta" % (x.get("persona") or "?"))
             continue
         f = x.get("fuente") or {}
-        t = texto_de(f.get("archivo"))
-        if t is None or len(plano(f.get("cita"))) < CITA_MIN or plano(f.get("cita")) not in t:
-            fallas.append("H3 caso %s: el estado actual con su fuente guardada y la cita literal" % x["persona"])
+        t, cita = texto_de(f.get("archivo")), plano(f.get("cita"))
+        if t is None:
+            fallas.append("H3 caso %s: el estado actual con su fuente guardada y la cita literal (python3 scripts/historia.py leer <url>)" % x["persona"])
+        elif len(cita) < CITA_MIN:   # m474
+            fallas.append("H3 caso %s: el estado actual con su fuente guardada y la cita literal: la cita es demasiado corta "
+                          "(%d < %d caracteres)" % (x["persona"], len(cita), CITA_MIN))
+        elif cita not in t:
+            fallas.append("H3 caso %s: el estado actual con su fuente guardada y la cita literal: la cita no está en su texto "
+                          "guardado (cópiala tal cual)" % x["persona"])
     return fallas, avisos
 
 
@@ -1211,8 +1392,8 @@ def reclasificar(trabajo, eje=None, aplicar=False):
             for x in v.get(k) or []:
                 if x.get("estado") != "en_disputa":
                     continue
-                validas, _ = revisar_fuentes(x, propios, [], [], x.get("id") or "?")
-                grupos = {g for _, g, _ in validas}
+                validas, _ = revisar_fuentes(x, propios, [], [], x.get("id") or "?", geodatos=True)
+                grupos = grupos_de(validas)
                 nota = (x.get("nota") or "").strip()
                 if len(grupos) == 1 and not RE_DISCREPANCIA.search(nota):
                     n_c += 1
@@ -1459,6 +1640,10 @@ def consolidar(trabajo):
     for c in H["cifras"]:
         cifras.append({"id": c["id"], "concepto": c.get("concepto") or c.get("texto"), "valor": c["valor"], "unidad": c.get("unidad") or "",
                        "periodo": str(c.get("anio") or ""), "veredicto": "verificada", "url": ((c.get("fuentes") or [{}])[0]).get("url")})
+        vals = valores_de_cifra(c)
+        if len(vals) == 2:   # m474: un rango respalda sus dos extremos (video.py lee `partes`); `valor` queda en el mínimo
+            lo, hi = c["valor"]
+            cifras[-1].update(valor=lo, rango=[lo, hi], partes=[{"nombre": "mínimo", "valor": lo}, {"nombre": "máximo", "valor": hi}])
     for x in H["hechos"] + H["citas"]:
         for k, (tok, val, despues) in enumerate(numeros_de(x.get("texto")), 1):
             cifras.append({"id": "%s-n%d" % (x["id"], k), "concepto": x.get("texto"), "valor": val, "unidad": unidad_de(despues),
@@ -3399,7 +3584,7 @@ def avisos_dominios(trabajo, enc):
 def cmd_encuadre(a):
     trabajo = os.path.abspath(a.trabajo)
     enc = encuadre(trabajo)
-    if not enc:
+    if not enc or not os.path.exists(os.path.join(trabajo, "encuadre.json")):
         return falla("falta %s/encuadre.json" % VD.rel(trabajo))
     f = revisar_encuadre(enc) + revisar_paleta(enc, trabajo)
     for x in avisos_dominios(trabajo, enc):   # m243
@@ -5591,13 +5776,17 @@ def cmd_digesto(a):
                ] + obligatorios_del_eje(enc, a.eje) + [
                "- Ids libres desde (cuentan hallazgos y verificación; no reuses uno ya usado, m150): %s" % " · ".join(ids_libres(trabajo, a.eje)),
                "- Fuentes sugeridas: %s" % "; ".join(eje.get("fuentes") or []),
-               "- Dominios de la empresa o institución protagonista (cuentan como fuente propia): %s" % ", ".join(enc.get("dominios_propios") or []) or "—",
+               "- Dominios de la empresa, el gremio o la institución de la que trata la pieza (cuentan como fuente propia; compruébalo "
+               "con `leer <url> --trabajo %s`): %s" % (VD.rel(trabajo), ", ".join(enc.get("dominios_propios") or []) or "—"),
                ] + ([
                "- Video 3D: SIN fotos (`fotos: []`; H7 y H12 no aplican). Lo que se dibuja también se afirma: cada punto va en "
                "`lugares` {id: <eje>-lugar-<x>, nombre, coords: [lon, lat], precision, evidencia: [{url, medio, archivo, cita, fecha}]} "
                "(Nominatim de OpenStreetMap vale como «aproximada»), y cada distancia, altura o dirección es un hecho o una cifra con "
                "su cita (una distancia calculada desde coordenadas lleva `calculo`). Los AÑOS que la voz va a decir salen de las "
-               "fechas de los hechos: que la cita de cada fecha contenga el año."] if es3d else [
+               "fechas de los hechos: que la cita de cada fecha contenga el año.",
+               "- Geodatos: %s. La medida va como cifra `una_fuente` con tipo_hecho «estimacion», su `calculo` (qué se midió, "
+               "entre qué puntos y cómo, con el resultado) y fuentes [{archivo: \"design/sets3d/<set>/<capa>.json\", medio: "
+               "\"<fuente del set, de su fuente.json>\", fecha}] (sin cita: no es un documento)." % AVISO_OSM] if es3d else [
                "- Protagonista: %s" % (" / ".join(enc.get("protagonista") or []) or "FALTA en el encuadre"),
                "- Fotos que hacen falta (encuadre.fotos_clave; la PRIMERA es la del protagonista y es obligatoria, H12): %s"
                % ("; ".join(enc.get("fotos_clave") or []) or "la imagen del protagonista (%s)" % " / ".join(enc.get("protagonista") or [])),
@@ -5629,8 +5818,10 @@ def cmd_digesto(a):
                             "  " + linea_de_fuente(trabajo, m, pr)]
         out += ["", "## Clases de fuente que cuentan", "- oficial: *.gob.gt, %s, %s" % (", ".join(sorted(FW.OFICIALES)), ", ".join(sorted(OTROS_OFICIALES))),
                 "- medio (dominio → grupo): %s" % ", ".join("%s→%s" % kv for kv in sorted({**FW.MEDIOS, **INTERNACIONALES}.items())),
-                "- academica: *.edu, %s · archivo: %s (Wayback cuenta como su original)" % (", ".join(sorted(ACADEMICAS)), ", ".join(sorted(ARCHIVOS))),
-                "- Wikipedia NO cuenta: úsala para llegar a sus referencias."]
+                "- academica: *.edu, *.ac.uk, %s · archivo: %s (Wayback cuenta como su original)" % (", ".join(sorted(ACADEMICAS)), ", ".join(sorted(ARCHIVOS))),
+                "- empresa: los dominios propios del TRABAJO (arriba), solo para lo que dice de sí misma · geodato: un set de "
+                "design/sets3d con `calculo` y tipo_hecho «estimacion» (solo una_fuente)",
+                "- Wikipedia NO cuenta: úsala para llegar a sus referencias. %s." % AVISO_OSM]
         print("\n".join(out))
         return 0
     H = historia_de(trabajo)
@@ -6097,6 +6288,8 @@ def main():
     q.add_argument("--realizacion", choices=VD.REALIZACIONES, help="quién dibuja el video: mesa (la mesa de archivo en HyperFrames; por defecto) o propio")
     q = sub.add_parser("leer")
     q.add_argument("url")
+    q.add_argument("--trabajo", help="clasifica también con los dominios_propios de ese TRABAJO (encuadre.json, o video3d.json en /video-3d): "
+                                     "el sitio de la empresa, el gremio o la institución cuenta como fuente propia (m486, m507, m518)")
     q.add_argument("--buscar")
     q.add_argument("--contexto", help="imprime las oraciones completas del texto guardado que contienen este término (m174)")
     q.add_argument("--otra-vez", action="store_true")

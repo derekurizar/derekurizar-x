@@ -61,6 +61,14 @@ Los agentes de /historia esperan un `encuadre.json`; en /video-3d no lo hay, as�
   `fuentes[{url, medio, archivo, cita, fecha}]`, `valor` y `unidad` en las cifras. **Cada número que la voz pueda decir
   va en su propia cifra**, aunque salga de la misma cita: el numerador, el denominador y el porcentaje («68 de 70 peces»
   y «97.14 %» son tres cifras) (m327). Una cifra derivada lleva `calculo`.»
+- **Fuente propia** (m486, m507, m518): el sitio de la empresa, el gremio o la institución de la que trata el video
+  (`eegsa.com`, `agies.org`, `guatecana.com`) es fuente primaria de lo que dice de sí misma y se declara con
+  `video3d.py preparar --dominio-propio <dominio>` (o añadiendo la lista `dominios_propios` a `video3d.json`): `historia.py
+  leer <url> --trabajo <TRABAJO>` y `hechos --check` la cuentan como «empresa». Ya no hace falta un `encuadre.json` a mano.
+- **Geodatos** (m473, m493): OSM/Nominatim/Overpass solo sirven como `lugares` aproximados, nunca como fuente de un
+  hecho; un geodato medido (una distancia, un largo) se respalda con el set de `design/sets3d` y su `calculo`: cifra
+  `una_fuente` con `tipo_hecho: "estimacion"`, `calculo` y `fuentes: [{archivo: "design/sets3d/<set>/<capa>.json", medio}]`
+  (sin cita). Un rango va como `valor: [mínimo, máximo]` (m474).
 - **Sumar:** `video3d.py datos <TRABAJO> --sumar verificacion_<eje>.json` lee ese archivo tal cual (m325): `confirmado`
   y `una_fuente` entran como `verificada` (`una_fuente: true` la segunda), con `valor_final = valor` y la url, la cita y
   el archivo de la primera fuente que cuente (las marcadas «NO CUENTA» se ignoran; `texto` hace de `concepto` si falta);

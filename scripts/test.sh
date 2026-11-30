@@ -1973,7 +1973,29 @@ paso "historia.py encajar: un gráfico apaisado queda entero en el marco de 9:16
 hechos_negativos() {
   local S="$TMP/hhech"; rm -rf "$S"; cp -R "$HT" "$S"
   python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["hechos"][0]["fuentes"][0]["cita"]="Marta Pérez fundó una pizzería en 1952"; json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
-  python3 scripts/historia.py hechos "$S" --check --eje ori | grep -q "H2 ori-h01: la cita de" || { echo "cita fuera del texto no falló"; return 1; }
+  python3 scripts/historia.py hechos "$S" --check --eje ori | grep -q "H2 ori-h01: la cita de .* no está en su texto guardado" || { echo "cita fuera del texto no falló"; return 1; }
+  cp "$HT/verificacion_ori.json" "$S/"
+  # m474: la cita corta tiene su propio mensaje (con el mínimo), distinto del de la cita que no está
+  python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["hechos"][0]["fuentes"][0]["cita"]="En 1952"; json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
+  python3 scripts/historia.py hechos "$S" --check --eje ori > "$TMP/hcorta.out" 2>&1
+  grep -q "H2 ori-h01: la cita de .* es demasiado corta (7 < 20 caracteres)" "$TMP/hcorta.out" && ! grep -q "ori-h01: la cita de .* no está en su texto guardado" "$TMP/hcorta.out" || { echo "la cita corta no dio su mensaje"; return 1; }
+  cp "$HT/verificacion_ori.json" "$S/"
+  # m474: valor [mínimo, máximo] pasa H1; [máximo, mínimo] no
+  python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["cifras"][0]["valor"]=[4500, 5200]; json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
+  python3 scripts/historia.py hechos "$S" --check --eje ori > "$TMP/hrango.out" 2>&1 || { echo "un rango [mínimo, máximo] no pasó"; cat "$TMP/hrango.out"; return 1; }
+  python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["cifras"][0]["valor"]=[5200, 4500]; json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
+  python3 scripts/historia.py hechos "$S" --check --eje ori | grep -q "H1 ori-c01: valor numérico, o un rango \[mínimo, máximo\]" || { echo "un rango [máximo, mínimo] pasó H1"; return 1; }
+  cp "$HT/verificacion_ori.json" "$S/"
+  # m473: un geodato (set de design/sets3d) cuenta como una_fuente solo con calculo y tipo_hecho estimacion
+  python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["cifras"][0].update(texto="48.5 km", valor=48.5, unidad="km", estado="una_fuente", tipo_hecho="estimacion", calculo="haversine del Palacio Nacional a la CA-2 en carreteras.json = 48.5 km", fuentes=[{"medio": "OpenStreetMap (set guatemala)", "archivo": "design/sets3d/guatemala/carreteras.json"}]); json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
+  python3 scripts/historia.py hechos "$S" --check --eje ori > "$TMP/hgeo.out" 2>&1 || { echo "un geodato con calculo y estimacion no contó"; cat "$TMP/hgeo.out"; return 1; }
+  python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["cifras"][0].pop("calculo"); json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
+  python3 scripts/historia.py hechos "$S" --check --eje ori > "$TMP/hgeo.out" 2>&1
+  grep -q "FALLA H2 ori-c01: una_fuente pide ≥ 1 fuente válida" "$TMP/hgeo.out" && grep -q "AVISO ori-c01: el geodato design/sets3d/guatemala/carreteras.json no cuenta" "$TMP/hgeo.out" || { echo "un geodato sin calculo contó"; return 1; }
+  # m493: una URL de Nominatim no cuenta y lleva su aviso
+  python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["cifras"][0]["fuentes"]=[{"medio": "Nominatim", "url": "https://nominatim.openstreetmap.org/search?q=Palacio+Nacional", "cita": "Palacio Nacional de la Cultura"}]; json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
+  python3 scripts/historia.py hechos "$S" --check --eje ori > "$TMP/hosm.out" 2>&1
+  grep -q "FALLA H2 ori-c01: la fuente https://nominatim.openstreetmap.org/.*OSM/Nominatim/Overpass solo sirven como \`lugares\` aproximados, nunca como fuente de un hecho" "$TMP/hosm.out" && grep -q "FALLA H2 ori-c01: una_fuente pide ≥ 1 fuente válida" "$TMP/hosm.out" || { echo "Nominatim contó o no dio su aviso"; return 1; }
   cp "$HT/verificacion_ori.json" "$S/"
   python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_ori.json")); v["hechos"][1]["fuentes"]=v["hechos"][1]["fuentes"][:1]; json.dump(v, open(S+"/verificacion_ori.json","w"))' "$S"
   python3 scripts/historia.py hechos "$S" --check --eje ori | grep -q "H2 ori-h02: confirmado pide 2 fuentes" || { echo "una fuente confirmó"; return 1; }
@@ -1994,7 +2016,7 @@ hechos_negativos() {
   python3 scripts/historia.py hechos "$S" --reclasificar --aplicar | grep -q "CAMBIA cas-h03" || { echo "--aplicar no cambió cas-h03"; return 1; }
   python3 -c 'import json,sys; S=sys.argv[1]; v=json.load(open(S+"/verificacion_cas.json")); assert next(x for x in v["hechos"] if x["id"]=="cas-h03")["estado"]=="una_fuente"' "$S"
 }
-paso "historia.py hechos --check: cita fuera del texto, una sola fuente, año fuera de la cita, justicia sin casos, una_fuente con dos grupos (H2, H3); --reclasificar propone y --aplicar escribe" hechos_negativos
+paso "historia.py hechos --check: cita fuera del texto, cita corta, rango [mín, máx] y al revés, geodato con y sin calculo, Nominatim, una sola fuente, año fuera de la cita, justicia sin casos, una_fuente con dos grupos (H1–H3); --reclasificar propone y --aplicar escribe" hechos_negativos
 paso "historia.py encuadre --check: sin espina, hilos fuera de rango o el protagonista como personaje falla" bash -c "S='$TMP/henc'; rm -rf \"\$S\"; cp -R '$HT' \"\$S\"; python3 -c 'import json,sys; d=sys.argv[1]; e=json.load(open(d+\"/encuadre.json\")); e[\"espina\"].pop(\"climax\"); e[\"hilos\"]=e[\"hilos\"][:1]; e[\"personajes\"].append({\"nombre\": \"La Espiga\", \"presentacion\": \"la panadería\"}); json.dump(e, open(d+\"/encuadre.json\",\"w\"), ensure_ascii=False)' \"\$S\"; python3 scripts/historia.py encuadre \"\$S\" --check > '$TMP/henc.out' 2>&1; grep -q 'espina.climax' '$TMP/henc.out' && grep -q '1 hilos' '$TMP/henc.out' && grep -q 'es el protagonista' '$TMP/henc.out' && ! python3 scripts/historia.py consolidar \"\$S\" >/dev/null 2>&1"
 paso "historia.py narracion --check sobre la maqueta: 0 fallas e imprime palabras, conectores, personajes e hilos" bash -c "python3 scripts/historia.py narracion '$HT' --check > '$TMP/narr.out' && grep -q 'acto 1 · ' '$TMP/narr.out' && grep -q 'personaje Marta Pérez: nombrado y presentado' '$TMP/narr.out' && grep -q 'hilo h2 .*fuera del video' '$TMP/narr.out' && grep -q 'narracion ok' '$TMP/narr.out'"
 paso "licencias de Commons: CC BY-SA y dominio público sí; NC, ND y no libre no (H7)" python3 -c 'import sys; sys.path.insert(0,"scripts"); import historia as H
@@ -2002,16 +2024,34 @@ m=lambda l, a="Autor": {"LicenseShortName": {"value": l}, "Artist": {"value": a}
 assert H.licencia(m("CC BY-SA 4.0"))[0] and H.licencia(m("Public domain", ""))[0] and H.licencia(m("CC0"))[0] and H.licencia(m("CC BY 2.0"))[0]
 assert not H.licencia(m("CC BY-NC-SA 4.0"))[0] and not H.licencia(m("CC BY-ND 3.0"))[0] and not H.licencia(m(""))[0]
 assert not H.licencia(dict(m("CC BY-SA 4.0"), NonFree={"value": "true"}))[0]'
-paso "clasificar: Wikipedia no cuenta; Wayback cuenta como su original; academia y organismos sí" python3 -c 'import sys; sys.path.insert(0,"scripts"); import historia as H
+paso "clasificar: Wikipedia no cuenta; Wayback cuenta como su original; academia y organismos sí (USDA, UNFPA, Springer, .ac.uk); un gremio solo como dominio propio; OSM nunca" python3 -c 'import sys; sys.path.insert(0,"scripts"); import historia as H
 assert H.clasificar("https://es.wikipedia.org/wiki/Guatemala")[0] is None
 assert H.clasificar("https://web.archive.org/web/2015/https://www.prensalibre.com/x") == ("medio", "prensa-libre")
-assert H.clasificar("https://www.cicig.org/x")[0] == "oficial" and H.clasificar("https://www.scielo.org/x")[0] == "academica"'
+assert H.clasificar("https://www.cicig.org/x")[0] == "oficial" and H.clasificar("https://www.scielo.org/x")[0] == "academica"
+assert H.clasificar("https://apps.fas.usda.gov/x") == ("oficial", "usda.gov") and H.clasificar("https://guatemala.unfpa.org/x") == ("oficial", "unfpa.org")
+assert H.clasificar("https://link.springer.com/x")[0] == "academica" and H.clasificar("https://books.ed.ac.uk/x")[0] == "academica"
+assert H.clasificar("https://www.guatecana.com/x")[0] is None and H.clasificar("https://www.guatecana.com/x", ["guatecana.com"]) == ("empresa", "guatecana.com")
+assert H.clasificar("https://nominatim.openstreetmap.org/search?q=x")[0] is None and H.es_osm("https://overpass-api.de/api/interpreter") and not H.es_osm("https://www.prensalibre.com/x")'
 paso "clasificar: Forbes México, E&N, Bloomberg Línea y museos cuentan; Mental Floss no; una nota firmada por AP en otro diario cuenta como ap" bash -c "printf 'Happy Meals\nBy Associated Press\nKANSAS CITY (AP) texto' > '$TMP/ap.txt'; printf 'Foto: Fulano, Associated Press\ntexto local' > '$TMP/foto_ap.txt'; python3 -c 'import sys; sys.path.insert(0,\"scripts\"); import historia as H
 assert H.clasificar(\"https://www.forbes.com.mx/x\") == (\"medio\", \"forbes\") and H.clasificar(\"https://www.revistaeyn.com/x\") == (\"medio\", \"eyn\")
 assert H.clasificar(\"https://www.bloomberglinea.com/x\")[0] == \"medio\" and H.clasificar(\"https://www.thehenryford.org/x\")[0] == \"archivo\"
 assert H.clasificar(\"https://www.mentalfloss.com/x\")[0] is None and H.clasificar(\"https://www.deseret.com/x\")[0] is None
 assert H.clasificar(\"https://www.deseret.com/x\", (), sys.argv[1]) == (\"medio\", \"ap\")
 assert H.clasificar(\"https://www.deseret.com/x\", (), sys.argv[2])[0] is None' '$TMP/ap.txt' '$TMP/foto_ap.txt'"
+paso "clasificar: el crédito de una agencia al pie del texto («Fuente: EFE», «Con información de AFP», «(EFE)» al cierre) cuenta como la agencia; una mención suelta de «EFE» en el cuerpo, no (m530)" python3 -c 'import os, sys, tempfile; sys.path.insert(0,"scripts"); import historia as H
+d = tempfile.mkdtemp(prefix="pie_agencia_")
+p = ["Parte %d del cable. " % k + "La búsqueda sigue entre el lodo y las lluvias no dan tregua a los socorristas. " * 3 + "Fin del parte %d." % k for k in range(1, 15)]
+def nota(nombre, texto):
+    r = os.path.join(d, nombre); open(r, "w", encoding="utf-8").write(texto); return r
+u, cuerpo, pie = "https://www.cooperativa.cl/x", "\n\n".join(p), "\n\nTemas relacionados\n\nLluvias\n"
+assert len(cuerpo) > H.AGENCIA_CARACTERES + 500 and H.clasificar(u)[0] is None
+assert H.clasificar(u, (), nota("a.txt", cuerpo + "\n\nFuente: EFE" + pie)) == ("medio", "efe")
+assert H.clasificar(u, (), nota("b.txt", cuerpo + "\n\nCon información de AFP" + pie)) == ("medio", "afp")
+assert H.clasificar(u, (), nota("c.txt", cuerpo + " (EFE)" + pie)) == ("medio", "efe")
+assert H.clasificar(u, (), nota("d.txt", cuerpo + "\n\nEFE" + pie)) == ("medio", "efe")
+assert H.clasificar(u, (), nota("e.txt", cuerpo.replace("Fin del parte 14.", "Así lo dijo a EFE el alcalde.") + pie))[0] is None
+assert H.clasificar(u, (), nota("f.txt", cuerpo + "\n\nFoto: EFE" + pie))[0] is None
+assert H.clasificar(u, (), nota("g.txt", "\n\n".join(p[:10]) + "\n\nEFE\n\n" + "\n\n".join(p[10:]) + pie))[0] is None'
 paso "validate.py M10: un registro de historia sin campos, con slug repetido y sin su entrega falla" bash -c "R='$TMP/m10'; rm -rf \"\$R\"; mkdir -p \"\$R/memoria\" \"\$R/design/musica\"; cp design/musica/catalogo.json \"\$R/design/musica/\"; printf '{\"historias\": [{\"id\": \"a\", \"slug\": \"x\", \"fecha\": \"2026-01-01\", \"ruta\": \"historias/no-existe\", \"paleta\": \"maiz\", \"musica\": \"maiz-1\", \"duracion_s\": 150, \"estado\": \"listo\", \"frases\": {}}, {\"id\": \"b\", \"slug\": \"x\", \"estado\": \"raro\"}]}' > \"\$R/memoria/historias.json\"; python3 -c 'import sys; sys.path.insert(0,\"scripts\"); import validate as V; V.RAIZ=sys.argv[1]; V.validar_historias({\"maiz\"}); e=\" | \".join(V.ERRORES); assert \"M10 historias[1] sin ruta\" in e and \"slug repetido x\" in e and \"sin guion.json\" in e and \"estado\" in e, e' \"\$R\""
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   make historia-fixture (RAPIDO=1)"; else
   paso "make historia-fixture (maqueta 9:16 y 4:5, V7, V13, V8)" bash -c 'make historia-fixture >/dev/null && ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 sesiones/_fixture_historia/trabajo/salida/video_4x5.mp4 | grep -q "video,1080,1350"'
@@ -2579,6 +2619,7 @@ paso "check_docs.py: cada regla D0–D7 muerde (negativos sobre una raíz fabric
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py
 paso "voz 2026-11-20 (m409 pausas en segundos_voz, m424 grafías, m426 ordinales y --oido, m436/m440 letras pegadas a dígitos, m438 «Q250 mil», m427 tramos de archivo)" python3 scripts/pruebas/voz_mejoras.py
 paso "historia · mejoras del 2026-11-20 (m383 caption en probar/aplicar, m385 gancho primero y V9 real, m414 dominios, m421 cita con audio de archivo, m434 campos y «cuenta», m439 pasos adelantados)" python3 scripts/pruebas/historia_mejoras_2026_11_20.py
+paso "ola 2 · fuentes y verificación (m523 USDA, m486 agencias de la ONU, m530 Springer, .ac.uk y el crédito de agencia al pie, dominios_propios de video3d.json y leer --trabajo, m473 geodato, m493 aviso de OSM, m474 rangos y mensajes de la cita)" python3 scripts/pruebas/fuentes_ola2.py
 paso "resto · costos y agenda (costo.py --registrar → memoria/costos.json, M22, medianas medidas en las órdenes, memoria.py marca la agenda al registrar)" python3 scripts/pruebas/resto_costos.py
 paso "maqueta3d.py catalogo --check: design/sets3d/vocabulario.json al día con las fichas" python3 scripts/maqueta3d.py catalogo --check
 paso "vocabulario de la maqueta: catálogo, fichas, validador genérico, Blender solo-three y módulos del proyecto" python3 scripts/pruebas/maqueta_registro.py
