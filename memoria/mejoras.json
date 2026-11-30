@@ -6127,6 +6127,83 @@
       "archivo": "scripts/test.sh",
       "problema": "Editar test.sh mientras corre `make test` le corta una línea a bash a media lectura («command not found»): con dos sesiones en el mismo árbol puede dar un fallo falso.",
       "propuesta": "Que test.sh se copie a un temporal y se ejecute desde ahí (o que `make test` lo haga).",
+      "estado": "hecha"
+    },
+    {
+      "id": "m558",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "El video se entregó con 62 de 101 s sobre el mapa del país con líneas finas (escenas 1–4, 7–8 y 12): ningún gate medía cuánto se queda el mapa ni que el video abriera de cerca; el usuario pidió verlo primero en 3D como es y el mapa solo un momento.",
+      "propuesta": "Gate C3D20 «el mapa es un momento» (revisar_mapa en guion --check y tiempos): sin mapa_razon, ≤ 8 s seguidos, ≤ 20 % del video y sin abrir en el mapa; con mapa_razon > 30 %, el usuario ve el storyboard antes de la voz. Regla en flujo-video3d.md, el director, el crítico (3C10) y el comando.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m559",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "aplicar",
+      "archivo": "scripts/video3d.py",
+      "problema": "`aplicar` no puede quitar un elemento entero (una marca que sobra): solo cambia o quita claves. La marca del cierre que quedaba detrás del texto final hubo que reubicarla (otro lugar y otra ventana) en vez de quitarla.",
+      "propuesta": "`aplicar --escena N --elemento marcas:0 --borrar` (con rastro en guion.ajustes y los mismos gates), el espejo de `--agregar`.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m560",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "El director puso en el cierre una marca que nace en la misma frase que el velo (`velo_dice`): queda detrás del texto final los últimos 6 s y ningún gate lo ve.",
+      "propuesta": "En guion --check: una marca o anotación de etiqueta del cierre cuya ventana empieza en o después del velo es falla (o se recorta sola al segundo del velo).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m561",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "constructor",
+      "archivo": "scripts/maqueta_modulo.py",
+      "problema": "`check` siempre apunta la cámara al centro del ejemplo: en un escenario grande (embalsecanon) lo que pide el brief (la cortina, las compuertas) queda fuera de cuadro en la hoja.",
+      "propuesta": "Campo `prueba_camara` en la ficha (mira un lugar publicado, con azimut y dist) para que la hoja muestre lo que importa.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m562",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "vocabulario",
+      "archivo": "video/maqueta/piezas/embalsecanon.js",
+      "problema": "La pieza dibuja su valle y su desfogue por parámetros (claro/aclara_desde, desfogue_desde) y no lee las fases del evento `embalsar`; además `lev` de _lugares no significa lo mismo en hidroelectrica (sobre el suelo del mundo) que en embalsecanon (sobre el relieve).",
+      "propuesta": "Que embalsecanon lea ctx.fase(pieza, 'valle'|'desfogar') y fijar en el contrato una sola convención para `lev`.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m563",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "vocabulario",
+      "archivo": "video/maqueta/piezas/lineatransmision.js",
+      "problema": "La pieza no publica sus conductores: el evento `transmitir` recalcula torres, flecha y pórticos con las funciones públicas y se desfasaría si la geometría de la pieza cambia; las torres de celosía se ven finas a tamaño de teléfono.",
+      "propuesta": "Publicar MAQ.LINEATRANSMISION.piezas[id].conductores (principal, llegadas, torres, nodo, barras) y que transmitir los lea; engrosar el trazo de las torres con la distancia de cámara.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m564",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "area": "vocabulario",
+      "archivo": "video/maqueta/piezas/embalsecanon.js",
+      "problema": "El mundo del embalse quedó en 3 de 5 en detalle, vida y realismo: laderas pálidas, poca vegetación y nadie en cuadro.",
+      "propuesta": "Más vegetación de ladera seca y matorral, textura de roca en el cañón y vida mínima (una lancha, el camino de acceso) con referencia visual.",
       "estado": "pendiente"
     }
   ]

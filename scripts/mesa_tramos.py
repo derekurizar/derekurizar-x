@@ -103,7 +103,7 @@ def texto_de(p):
         return fh.read()
 
 
-# ---------- la regla de visibilidad del runtime de HyperFrames (0.9.28), en cuadros ----------
+# ---------- la regla de visibilidad del runtime de HyperFrames (la versión fijada en versiones.py), en cuadros ----------
 def _ajusta(x):
     """`dy` del runtime: un tiempo a ≤ 0.001 cuadros de un cuadro ES ese cuadro. Mismas operaciones y mismo orden (doble
     precisión): un tiempo de 4 decimales cae justo en el filo (116.001 cuadros) y lo decide el último bit."""

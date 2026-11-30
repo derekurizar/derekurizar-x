@@ -1452,7 +1452,10 @@ def odometro(pid, v, vueltas=2):
             continue
         seq = list(range(10)) * min(vueltas, k) + list(range(int(c) + 1))
         cid = "%s-o%d" % (pid, k)
-        out.append('<span class="odo"><b id="%s">%s</b></span>' % (cid, "".join("<i>%d</i>" % d for d in seq)))
+        # cada dígito declara su capa intencional: los que no están en la ventana quedan recortados por `.odo`, pero para
+        # `hyperframes check` siguen «debajo» de lo que haya detrás (el clip de una maqueta 3D: 12 errores text_occluded
+        # en video-fixture-maqueta); la marca no se hereda del contenedor de la pieza
+        out.append('<span class="odo"><b id="%s">%s</b></span>' % (cid, "".join("<i data-layout-allow-occlusion>%d</i>" % d for d in seq)))
         cols.append((cid, len(seq)))
         k += 1
     return "".join(out), cols

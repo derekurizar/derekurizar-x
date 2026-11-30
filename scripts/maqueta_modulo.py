@@ -748,8 +748,15 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
             R["avisos"].append("la pieza «%s» (%s) no tiene x/y ni polígono y no publica `_cosas`: la escena viva (M3D15–M3D16) la mide "
                                "en 0 %% aunque la hoja se vea llena; publica sus partes con volumen en `_cosas` desde "
                                "scripts/maqueta_tipos/%s.py (maqueta_escena.cosas_pieza / agrupar)" % (pid, tipo, tipo))
-    # 1) seek directo: una página nueva que solo dibuja `foco`
-    rc1, s1, png1, out1 = cuadros(ruta, [foco], os.path.join(dest, "directo"), "9:16", False)
+    # 1) seek directo: una página nueva que solo dibuja `foco`. Va SIN el ensayo de m512 (`_prueba.tiempos` vacío): el
+    # ensayo dibuja antes todos los cuadros de la hoja, y un módulo que acumula estado hasta un tope (un contador que se
+    # satura) llegaría a `foco` igual de gastado en las dos páginas: la pureza no lo vería y la hoja saldría «vacía»
+    ruta_d = ruta
+    if isinstance(m.get("_prueba"), dict):
+        ruta_d = os.path.join(dest, "maqueta_directo.json")
+        with open(ruta_d, "w", encoding="utf-8") as fh:
+            json.dump(dict(m, _prueba={"tiempos": []}), fh, ensure_ascii=False, indent=1)
+    rc1, s1, png1, out1 = cuadros(ruta_d, [foco], os.path.join(dest, "directo"), "9:16", False)
     # 2) recorrido: la misma página dibuja antes, foco y después (más los de la hoja): foco llega tras otro seek
     ts2 = sorted(set(hoja) | {antes, foco, despues})
     rc2, s2, png2, out2 = cuadros(ruta, ts2, os.path.join(dest, "9x16"), "9:16", True)

@@ -747,7 +747,7 @@ r = " ".join(H.revisar_red({"escenas": [red]}, Hx))
 assert "3 nodos de nivel 0" in r and "no tiene un hecho publicable" in r and "atribuida" in r and "no atribuye" in r, r
 fila = dict(red, nodos=[{"id": "a", "personaje": "Ana Ruiz", "nivel": 0}, {"id": "l", "personaje": "Luis Gómez", "nivel": 1}, {"id": "m", "personaje": "Ministerio Público", "nivel": 2}])
 assert "es una fila, no un organigrama" in " ".join(H.revisar_red({"escenas": [fila]}, Hx))'
-paso "H27 vias: la red de la capital está al día; capa sin `dice`, arteria y lugar que no existen, dato sin fuente y red que no existe → H27" python3 -c '
+paso "H27 vias: la red de la capital está al día; capa sin «dice», arteria y lugar que no existen, dato sin fuente y red que no existe → H27" python3 -c '
 import subprocess, sys; sys.path.insert(0, "scripts"); import historia as H
 assert subprocess.run([sys.executable, "scripts/build_vias.py", "capital", "--check"], capture_output=True).returncode == 0
 ok = {"tipo": "vias", "red_vial": "capital", "titulo": "Las entradas", "fuente": "Emixtra",
@@ -2597,7 +2597,7 @@ check_js() {
 paso "reglas del 2026-11-10 (srt, V25, P6, V5 cifras, tics, H25, H26, SE1, efectos y transiciones del largo)" python3 scripts/pruebas/reglas_2026_11_10.py
 paso "ola 1 · video (gancho y escena 2 con la voz real, música única, rotación sobre el feed, quién eligió, TM0, podar-intermedios)" python3 scripts/pruebas/ola1_video.py
 paso "extensiones de video.py (m216): lo que enchufa cada flujo sigue igual al congelado, registrar_flujo solo admite su lista cerrada y nadie muta un global de video.py por fuera" python3 scripts/pruebas/extensiones_video.py
-paso "ola 1 · anclas (un `dice` resuelve igual en la mesa, en /video-3d y en los tableros)" python3 scripts/pruebas/ola1_anclas.py
+paso "ola 1 · anclas (un «dice» resuelve igual en la mesa, en /video-3d y en los tableros)" python3 scripts/pruebas/ola1_anclas.py
 paso "ola 1 · mesa (marca de render de prueba por formato, avisos «sin datos», GSAP local, límite del render, notas de /congreso)" python3 scripts/pruebas/ola1_mesa.py
 paso "la mesa con oficio (2026-11-18): regla, hilo, luz y módulo con sus gates, sonidos por pieza, entradas que no se repiten, Portada A" python3 scripts/pruebas/mesa_oficio.py
 paso "3c · miniaturas 3D (tope por video, three.js solo si hace falta) y /congreso con el pleno 3D y sus votos oficiales (CG11)" python3 scripts/pruebas/mesa_miniatura.py
