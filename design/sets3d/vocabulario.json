@@ -14036,6 +14036,14 @@
     "three",
     "blender"
    ],
+   "camara_prueba": {
+    "mira": [
+     -90.83,
+     14.48
+    ],
+    "elevacion": 22,
+    "dist": 70
+   },
    "ejemplo": {
     "id": "volcanes",
     "tipo": "volcanes",
@@ -14379,13 +14387,16 @@
    "motores": [
     "three"
    ],
+   "camara_prueba": {
+    "elevacion": 32,
+    "dist": 320
+   },
    "ejemplo": {
     "t": 9,
     "dur": 2,
     "tipo": "acelerar",
     "flujo": "trafico",
-    "en": "60%",
-    "vel_kmh": 70
+    "vel_kmh": 120
    },
    "modulo": "eventos/acelerar.js",
    "reglas": "scripts/maqueta_tipos/acelerar.py"
@@ -14971,6 +14982,9 @@
    "motores": [
     "three",
     "blender"
+   ],
+   "necesita": [
+    "luces"
    ],
    "ejemplo": {
     "t": 1.0,

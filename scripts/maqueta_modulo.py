@@ -445,6 +445,9 @@ def encuadrar(r, R, clase, fi, V, mira=None):
     CF = S.ficha["camara"]
     k0 = dict(m["camara"][0], t=0.0)
     c = centro_ejemplo(R, clase, m, foco)
+    cp_mira = (fi.get("camara_prueba") or {}).get("mira") if isinstance(fi.get("camara_prueba"), dict) else None
+    if mira is None and cp_mira is not None:   # la ficha dice adónde mirar (una pieza sin x/y de la que no se sabe el centro: volcanes)
+        mira = cp_mira
     if mira is not None:
         k0["mira"] = list(mira)
         que = "mira %s (--mira)" % json.dumps(list(mira))
@@ -736,8 +739,12 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
             ruta_v = os.path.join(dest, "maqueta_sin.json")
             with open(ruta_v, "w", encoding="utf-8") as fh:
                 json.dump(vacia, fh, ensure_ascii=False, indent=1)
-            rcv, _, pngv, outv = cuadros(ruta_v, [foco], os.path.join(dest, "sin"), "9:16", False)
-            dv = None if rcv else psnr(png1[foco], pngv[foco])
+            # un evento puede no verse justo en `foco` (acelerar: la diferencia es dónde queda el carro después): se mira
+            # también el último cuadro de la hoja, y cuenta el que MÁS difiere
+            t_v = [foco] + ([hoja[-1]] if clase != "pieza" and hoja[-1] != foco and hoja[-1] in png2 else [])
+            rcv, _, pngv, outv = cuadros(ruta_v, t_v, os.path.join(dest, "sin"), "9:16", False)
+            dvs = [] if rcv else [psnr(png2[t_], pngv[t_]) for t_ in t_v]
+            dv = None if (rcv or any(x is None for x in dvs)) else min(dvs)
             if rcv or dv is None:
                 R["avisos"].append("no se pudo comparar con la maqueta sin el módulo (no resuelve sin él): mira la hoja")
             elif dv == float("inf"):

@@ -18,6 +18,9 @@
   "three",
   "blender"
  ],
+ "necesita": [
+  "luces"
+ ],
  "ejemplo": {
   "t": 1.0,
   "dur": 2.0,

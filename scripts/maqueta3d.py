@@ -2354,10 +2354,11 @@ def revisar_ficha(fi, clase, tipo, ruta_js):
                     f.append("%s.campos.%s: claves desconocidas %s" % (q, cn, ", ".join(sorted(set(cd) - CLAVES_PARAM))))
     # m513, m510: cómo se prueba el módulo en `maqueta_modulo.py check` (opcionales)
     cp = fi.get("camara_prueba")
-    if cp is not None and not (isinstance(cp, dict) and cp and not set(cp) - {"azimut", "elevacion", "dist"}
-                               and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in cp.values())
+    if cp is not None and not (isinstance(cp, dict) and cp and not set(cp) - {"azimut", "elevacion", "dist", "mira"}
+                               and all(isinstance(v, (int, float)) and not isinstance(v, bool) for k, v in cp.items() if k != "mira")
+                               and ("mira" not in cp or isinstance(cp["mira"], str) or (isinstance(cp["mira"], list) and len(cp["mira"]) == 2))
                                and 5 <= cp.get("elevacion", 40) <= 89 and cp.get("dist", 1) > 0):
-        f.append("%s.json: `camara_prueba` es {azimut, elevacion (5–89), dist (en la unidad de la escala)}: la cámara con que el check dibuja la hoja" % que)
+        f.append("%s.json: `camara_prueba` es {mira (un lugar o [lon, lat] / [x, y]), azimut, elevacion (5–89), dist (en la unidad de la escala)}: la cámara con que el check dibuja la hoja" % que)
     bp = fi.get("base_prueba")
     if bp is not None and not (isinstance(bp, str) and os.path.isfile(os.path.join(os.path.dirname(FIXTURE), bp + ".json"))):
         f.append("%s.json: `base_prueba` es el nombre de un fixture de video/maqueta/fixture/ (sin .json): la base sobre la que el check prueba el ejemplo" % que)

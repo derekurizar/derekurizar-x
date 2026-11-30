@@ -48,12 +48,15 @@
  "motores": [
   "three"
  ],
+ "camara_prueba": {
+  "elevacion": 32,
+  "dist": 320
+ },
  "ejemplo": {
   "t": 9,
   "dur": 2,
   "tipo": "acelerar",
   "flujo": "trafico",
-  "en": "60%",
-  "vel_kmh": 70
+  "vel_kmh": 120
  }
 }

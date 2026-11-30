@@ -78,6 +78,11 @@
   "three",
   "blender"
  ],
+ "camara_prueba": {
+  "mira": [-90.83, 14.48],
+  "elevacion": 22,
+  "dist": 70
+ },
  "ejemplo": {
   "id": "volcanes",
   "tipo": "volcanes",
