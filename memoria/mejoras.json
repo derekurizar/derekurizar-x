@@ -6007,6 +6007,127 @@
       "problema": "eird.org tuvo el informe de Mitch que sostuvo varias cifras y no está en la lista de fuentes.",
       "propuesta": "Sumar eird.org (UNDRR Américas) a desastres.",
       "estado": "hecha"
+    },
+    {
+      "id": "m547",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "nucleo",
+      "archivo": "video/maqueta/motor.js",
+      "problema": "Resto de m510: no hay `ctx.foco(pos, dir, cono, alcance)` (un haz que alumbre superficies). Pide uniformes nuevos en el shader común (GLSL_COMUN) y hoy ningún módulo lo usa.",
+      "propuesta": "Hacerlo cuando una pieza lo pida de verdad, con su módulo de prueba; el modelo es U_SOMBRA y niebla().",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m548",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "piezas",
+      "archivo": "scripts/maqueta_tipos/lidar.py",
+      "problema": "lidar.py busca `tamano_m` en la pieza resuelta (que trae L y M): el parche del lidar mide 360 m sobre una selva de 1,200. Arreglarlo es una línea, pero re-encuadra el video entregado mirador-lidar.",
+      "propuesta": "Decidir con el usuario: leer L / M de la pieza (y fijar el valor viejo en la maqueta entregada) o dejarlo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m549",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "piezas",
+      "archivo": "video/maqueta/piezas/faldacanton.js",
+      "problema": "faldacanton y faldalago son la misma ladera (91 líneas distintas en JS, 14 en Python); ya no se pisan (cada una publica lo suyo y las dos dan MAQ.LADERAS), pero siguen siendo dos módulos.",
+      "propuesta": "Dejar faldacanton como alias fino que delega en faldalago, comprobando stan-panabaj y cuatro-capitales cuadro a cuadro.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m550",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "piezas",
+      "archivo": "video/maqueta/eventos/agrietar.js",
+      "problema": "`redbarrio` y `aldeabarranca` aún no publican sus casas con ctx.publicarCasas (agrietar conserva el adivinado por vértices como repliegue); `sacudircasas` mide cada casa con todo vértice que cae en su radio, árboles incluidos; `callecorte`, `fugar` e `hidroelectrica` leen ctx.cuadro.fases[id] con `in` en vez de ctx.faseEscrita.",
+      "propuesta": "Migrarlas a los canales del núcleo (publicarCasas, faldas firmes, faldas de fase) y quitar el repliegue.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m551",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "motor Blender",
+      "archivo": "scripts/maqueta_blender.py",
+      "problema": "De m192 quedó sin comprobar con render: el video completo en 4:5 y el de diorama y arquitecto, la ventana fina con MAQUETA_BLENDER_PROCESOS > 1, dos rupturas a la vez y los volcanes dentro de la ventana (su pie toma el color de la textura gruesa).",
+      "propuesta": "Comprobarlo en el próximo video real en un estilo de Blender, antes de la voz.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m552",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "gates",
+      "archivo": "scripts/maqueta_escena.py",
+      "problema": "Videos entregados antes de la vara de la escena viva (el-trebol, 2026-11-17) fallan M3D15–M3D16 si se vuelve a correr `maqueta3d.py check` (10 fallas): un retoque suyo se toparía con gates que no existían.",
+      "propuesta": "Que la vara aplique por fecha del TRABAJO (como OLA_I_DESDE) o anotar en videos3d.json que esas piezas se retocan con la vara de su día.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m553",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "ola-i-2026-11-30",
+      "area": "piezas",
+      "archivo": "videos3d/2026-11-29-ingenio-por-dentro/maqueta.json",
+      "problema": "Con m525 (el ingenio obedece a su evento), el último tramo del video entregado (92–99.7 s) deja de echar humo por la chimenea si se vuelve a renderizar: solo trae `abrir` + `vapor`, sin el paso `bagazo`.",
+      "propuesta": "Si se retoca ese video, sumar un `procesaringenio` con `bagazo` a ese tramo.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m554",
+      "fecha": "2026-11-30",
+      "flujo": "video",
+      "pieza": "ola-i-2026-11-30",
+      "area": "render",
+      "archivo": "scripts/mesa_tramos.py · scripts/video_hf.py (armar)",
+      "problema": "El render por tramos (m216) quedó como opción (`--por-tramos` / MESA_TRAMOS=1). Para encenderlo en trabajos nuevos falta: medir el 4:5 con render, medir un video con «Sígueme» o chip «Ejemplo» partidos por un corte, y decidir los hosts con 6 decimales: 7 de 24 fronteras de mesa caen en el filo del ajuste a cuadro de HyperFrames (inicio x.x667 escrito con 4 decimales) y ahí la mesa entra un cuadro tarde, también en el render de hoy.",
+      "propuesta": "Escribir los hosts con %.6f en armar (cambia un cuadro en esas fronteras: comprobar con un render entero), medir lo que falta y fijar TRAMOS_DESDE con trabajo_nuevo().",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m555",
+      "fecha": "2026-11-30",
+      "flujo": "video",
+      "pieza": "ola-i-2026-11-30",
+      "area": "gates",
+      "archivo": "scripts/verificacion.py (sueltos, ESCALA)",
+      "problema": "`sueltos` lee «m» y «mm» tras un número como millones: «163 m» (metros) en un texto escrito cuenta como 163 millones sin respaldo. El caption de /video-3d lo esquiva escribiendo la unidad entera antes de cotejar; los demás flujos no.",
+      "propuesta": "Que la «m» minúscula sin moneda ni «de quetzales» delante se lea como metros en sueltos (y «M» mayúscula como millones), con sus negativos.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m556",
+      "fecha": "2026-11-30",
+      "flujo": "video",
+      "pieza": "ola-i-2026-11-30",
+      "area": "fuentes",
+      "archivo": "scripts/historia.py (agencia_al_pie)",
+      "problema": "Con el crédito de agencia al pie (m530), cuatro notas ya guardadas que contaban como medio pasan a contar como la agencia (Emisoras Unidas ×2 y Prensa Libre → EFE; Expansión → AFP): un hecho «confirmado» con Prensa Libre + EFE como dos grupos fallaría H2 si se vuelve a revisar.",
+      "propuesta": "Es lo correcto (el mismo cable es una fuente), pero conviene revisar esos hechos si se retoca su historia.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m557",
+      "fecha": "2026-11-30",
+      "flujo": "video",
+      "pieza": "ola-i-2026-11-30",
+      "area": "pruebas",
+      "archivo": "scripts/test.sh",
+      "problema": "Editar test.sh mientras corre `make test` le corta una línea a bash a media lectura («command not found»): con dos sesiones en el mismo árbol puede dar un fallo falso.",
+      "propuesta": "Que test.sh se copie a un temporal y se ejecute desde ahí (o que `make test` lo haga).",
+      "estado": "pendiente"
     }
   ]
 }
