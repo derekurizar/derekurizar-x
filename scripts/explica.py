@@ -67,8 +67,8 @@ FORMATOS = {"corto": ("explica-corto", 60, 0.25, (125, 150), (105, 175)),
             "serie": ("explica-serie", 90, 0.22, (190, 250), (170, 265))}
 DURACION_DEFECTO, DURACION_MAX_S = "medio", 180
 for _d, (_k, _s, _tol, _p, _pd) in FORMATOS.items():
-    VD.DURACIONES[_k] = {"s": _s, "tarjetas": (0, {"corto": 3, "medio": 5, "largo": 7, "serie": 4}[_d]),
-                         "golpes": (0, {"corto": 4, "medio": 7, "largo": 9, "serie": 6}[_d]), "tol": _tol}
+    VD.registrar_duracion(_k, {"s": _s, "tarjetas": (0, {"corto": 3, "medio": 5, "largo": 7, "serie": 4}[_d]),
+                               "golpes": (0, {"corto": 4, "medio": 7, "largo": 9, "serie": 6}[_d]), "tol": _tol})
 CLAVE_DE = {v[0]: k for k, v in FORMATOS.items()}
 TIPOS_PROPIOS = ("cuenta",)
 TIPOS = VD.TIPOS + TIPOS_PROPIOS   # W13: espejo literal en .claude/workflows/explica.js
@@ -662,20 +662,17 @@ def aplicar_extension(trabajo):
     fijar_modo(trabajo)
     if ORIGINALES:
         return
-    ORIGINALES.update(estructura=VD.validar_estructura)
-    VD.NARRACION_VIDEO = False   # la narración la revisa revisar_narracion (E9), con los topes de /explica
-    VD.TIPOS = VD.TIPOS + tuple(t for t in TIPOS_PROPIOS if t not in VD.TIPOS)
-    VD.CARACTERES.update(CARACTERES)
-    VD.CARACTERES.update(CARACTERES_VIDEO_EN_EXPLICA)
-    VD.SIN_HUECO = VD.SIN_HUECO + TIPOS_PROPIOS
-    VD.FAMILIAS, VD.VISUALES = FAMILIAS, VISUALES
-    VD.VISUALES_DE = dict(VD.VISUALES_DE, **VISUALES_DE)
-    VD.ROTACION_FAMILIAS = ROTACION_FAMILIAS
-    VD.RE_GUATEMALA = re.compile(r"\bguatemal\w*|\bchap[ií]n\w*|\bquetzal\w*", re.I)
-    VD.POST_CONSTRUCTORES.append(post_explica)
-    VD.validar_estructura = estructura
-    VD.CONSTRUCTORES.update(cuenta=t_cuenta)
-    VD.TRANSICION_DE.update(cuenta="texto")
+    orig = VD.registrar_flujo(
+        "explica",
+        ajustes={"NARRACION_VIDEO": False,   # la narración la revisa revisar_narracion (E9), con los topes de /explica
+                 "FAMILIAS": FAMILIAS, "VISUALES": VISUALES, "ROTACION_FAMILIAS": ROTACION_FAMILIAS,
+                 "RE_GUATEMALA": re.compile(r"\bguatemal\w*|\bchap[ií]n\w*|\bquetzal\w*", re.I)},
+        tipos=TIPOS_PROPIOS, caracteres={**CARACTERES, **CARACTERES_VIDEO_EN_EXPLICA}, sin_hueco=TIPOS_PROPIOS,
+        visuales_de=VISUALES_DE,
+        constructores={"cuenta": t_cuenta}, transicion_de={"cuenta": "texto"},
+        post_constructores=(post_explica,),
+        reemplazos={"validar_estructura": estructura})
+    ORIGINALES.update(estructura=orig["validar_estructura"])
 
 
 def rotulo_de(e):

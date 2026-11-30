@@ -29,13 +29,12 @@ import sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import video as VD   # noqa: E402
+import mesa_nucleo as NU   # noqa: E402  (lo común con /youtube-long: sin importar youtube.py, m216)
+from mesa_nucleo import DATOS_ILEGIBLES, _AVISADOS, avisar, aviso_datos, segmentos   # noqa: E402,F401  (se reexportan: MS.aviso_datos, MS.segmentos…)
 from versiones import HF, HF_VERSION, GSAP_JS   # noqa: E402,F401  (las versiones fijadas viven en scripts/versiones.py, y solo ahí)
 
 FPS = 30
-# Lo que de verdad pasa al leer los datos de un gate: el archivo no está (OSError), no es JSON (ValueError) o es JSON con otra
-# forma (falta una clave, llega una lista donde iba un objeto). Se atrapa SOLO eso y siempre con `aviso_datos`: un gate sin
-# datos no se calla. Un error de programación (NameError, ImportError…) no se atrapa: revienta a la vista.
-DATOS_ILEGIBLES = (OSError, ValueError, LookupError, TypeError, AttributeError)
+# `DATOS_ILEGIBLES`, `avisar` y `aviso_datos` (un gate sin datos avisa, nunca se calla) viven en scripts/mesa_nucleo.py
 CARPETAS_NOTAS = tuple(os.path.join(RAIZ, "sesiones", "_descargas", d) for d in ("historia", "congreso"))   # `historia.py leer` y `congreso.py leer`
 RENDER_LIMITE_BASE_S = 600   # lo fijo de un render de HyperFrames: bajar el paquete la primera vez, arrancar Chrome, codificar
 RENDER_LIMITE_POR_S = 20     # y por segundo de video: con un proceso va a ≈ 1.6× la duración (medido); a 20× está colgado
@@ -128,27 +127,6 @@ def falla(m):
     return 1
 
 
-_AVISADOS = set()
-
-
-def avisar(m):
-    """Un AVISO por stderr, una sola vez por proceso (las medidas de una pieza se piden muchas veces)."""
-    if m not in _AVISADOS:
-        _AVISADOS.add(m)
-        print("AVISO " + m, file=sys.stderr)
-    return m
-
-
-def aviso_datos(avisos, gate, que, ex):
-    """Un gate se queda sin sus datos (DATOS_ILEGIBLES): se dice cuál y por qué, nunca se calla. El aviso queda en `avisos`
-    (la lista de ctx["avisos"]: `revisar` la suma a los suyos y sale en `plano --check`) y además sale por stderr, una vez
-    por proceso, para los comandos que arman el contexto sin correr el gate (digesto, proyecto). → el texto."""
-    m = "%s sin datos: %s (%s: %s)" % (gate, que, type(ex).__name__, ex)
-    if avisos is not None and m not in avisos:
-        avisos.append(m)
-    return avisar(m)
-
-
 def numeros_respaldo(vals):
     """Los valores con respaldo como números sueltos, para cotejar lo que una pieza pone en pantalla: de cada (valor, factor
     de la unidad) —lo que da VD.valores_respaldo— el valor y el valor por su factor, y cada uno también como lo redondea una
@@ -212,11 +190,6 @@ def buscar(S, dice, desde=0):
             if ws[j:j + len(q)] == q:
                 return j, T[j][1], T[j + len(q) - 1][1]
     return None
-
-
-def segmentos(S):
-    import youtube as YT
-    return YT.segmentos(S)
 
 
 def resolver(ctx, P):
@@ -507,7 +480,6 @@ def texto_nota(n):
 def revisar(ctx, P, mesas=None, f0=None):
     """YT13–YT19 sobre el plano → (fallas, avisos, medidas)."""
     mini_vistas = []   # 3c: las miniaturas 3D del video (≤ MINIATURAS_MAX)
-    import youtube as YT
     es, offs = ctx["es"], ctx["offs"]
     (MESA_S, MESA_PIEZAS, HUECO_MAX_S, ENTRE_GOLPES_S, PIEZA_NUEVA_MIN, ARCHIVO_MIN, TIPOS_MIN, TEXTO_SEGUIDOS, FOTO_USOS_MAX, FOTO_SEPARACION_S, TIPOS, ARCHIVO,
      SOLO_TEXTO, PROPIAS) = (regla(ctx, n) for n in ("MESA_S", "MESA_PIEZAS", "HUECO_MAX_S", "ENTRE_GOLPES_S", "PIEZA_NUEVA_MIN", "ARCHIVO_MIN", "TIPOS_MIN",
@@ -516,7 +488,7 @@ def revisar(ctx, P, mesas=None, f0=None):
         mesas, f0 = resolver(ctx, P)
     f, av = list(f0 or []), []
     F = fichas(ctx["trabajo"])
-    elenco = ctx["elenco"] if "elenco" in ctx else YT.elenco_serie(ctx["Y"])
+    elenco = ctx["elenco"] if "elenco" in ctx else NU.elenco_serie(ctx["Y"])
     nombres = {VD._plano(c) for p in elenco for c in p["claves"]} | {VD._plano(p["nombre"]) for p in elenco}
     # el protagonista del encuadre también es alguien a quien la voz nombra (caso Rosenberg, 2026-11-17: sin esto, su
     # retrato en el gancho caía en YT16/MV4 aunque la voz dijera «Rodrigo Rosenberg» y el gancho exige su foto, H12)
@@ -533,7 +505,7 @@ def revisar(ctx, P, mesas=None, f0=None):
     else:                   # el 16:9: las cifras verificadas de cada parte de la serie
         sin_leer = []
         try:
-            vals = numeros_respaldo(YT.valores_de(ctx["Y"], sin_leer))
+            vals = numeros_respaldo(NU.valores_de(ctx["Y"], sin_leer))
         except DATOS_ILEGIBLES as ex:
             vals, sin_leer = [], [("la serie (su estado no trae las partes)", ex)]
         for donde, ex in sin_leer:
@@ -545,7 +517,7 @@ def revisar(ctx, P, mesas=None, f0=None):
     # verificados de las escenas de la mesa (su texto, su fecha, sus citas, sus actores)
     todo_dicho = {x for S in es for w in S.get("palabras") or [] for x in numeros(w["text"])} | {EN_PALABRAS[t] for S in es for t, _ in toks_de(S) if t in EN_PALABRAS}
     try:
-        H = ctx["hechos"] if "hechos" in ctx else YT.hechos_serie(ctx["Y"])
+        H = ctx["hechos"] if "hechos" in ctx else NU.hechos_serie(ctx["Y"])
         hechos_de = ctx["hechos_de"] if "hechos_de" in ctx else {
             e.get("id"): e.get("hechos") or [] for e in leer(os.path.join(ctx["trabajo"], "indice.json")).get("escenas") or []}
     except DATOS_ILEGIBLES as ex:

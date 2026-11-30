@@ -40,7 +40,7 @@ import video as VD  # noqa: E402
 
 # ---- formato (decisiones del usuario, 2026-10-29): «no tiene que durar mucho», 20–30 s, siempre animado ----
 OBJETIVO_S, TOL = 25, 0.2                      # V4: 20–30 s estimados
-VD.DURACIONES["sabias"] = {"s": OBJETIVO_S, "tarjetas": (1, 1), "golpes": (0, 1), "tol": TOL}
+VD.registrar_duracion("sabias", {"s": OBJETIVO_S, "tarjetas": (1, 1), "golpes": (0, 1), "tol": TOL})
 ESCENAS = (2, 3)                               # gancho + la tarjeta del dato + a lo más un apoyo (más el cierre)
 CIFRA_TARJETA_S = 2.5                          # la cifra de la tarjeta entra cuando la voz la dice: si llega tarde, la tarjeta queda vacía
 TARJETA_TIPOS = ("tarjeta", "tiempo", "ranking", "mapa")   # la escena 2: la tarjeta del dato o su escena a pantalla completa
@@ -251,13 +251,14 @@ def aplicar_extension():
     conclusiones, la oración del gancho más larga, la estructura S1 y el gancho S2–S3 en lugar de los de /video."""
     if ORIGINALES:
         return
-    ORIGINALES.update(estructura=VD.validar_estructura, reglas=VD.reglas_gancho)
-    VD.NARRACION_VIDEO = False
-    VD.CIERRE_ANTES_S = 0.0           # el cierre es una sola pantalla: la frase final es toda su voz
-    VD.GANCHO_ORACION_S = GANCHO_ORACION_S
-    VD.NO_APLICA_REAL.append(de_video_que_no_aplica)   # sin promesa: P5 tampoco se mide sobre la voz real
-    VD.validar_estructura = estructura
-    VD.reglas_gancho = reglas_gancho
+    orig = VD.registrar_flujo(
+        "sabias",
+        ajustes={"NARRACION_VIDEO": False,
+                 "CIERRE_ANTES_S": 0.0,           # el cierre es una sola pantalla: la frase final es toda su voz
+                 "GANCHO_ORACION_S": GANCHO_ORACION_S},
+        no_aplica_real=(de_video_que_no_aplica,),   # sin promesa: P5 tampoco se mide sobre la voz real
+        reemplazos={"validar_estructura": estructura, "reglas_gancho": reglas_gancho})
+    ORIGINALES.update(estructura=orig["validar_estructura"], reglas=orig["reglas_gancho"])
 
 
 def de_video_que_no_aplica(x):

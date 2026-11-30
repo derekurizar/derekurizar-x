@@ -83,12 +83,13 @@ import fuentes_web as FW  # noqa: E402
 import numeros_es as NE  # noqa: E402
 import verificacion as VM  # noqa: E402
 import video as VD  # noqa: E402
+from mesa_nucleo import INSTITUCION, es_persona, claves_personaje, retrato_de_personaje  # noqa: E402,F401  (las personas: núcleo común con la mesa)
 
 # ---- formato (decisiones del usuario, 2026-10-24) ----
 OBJETIVO_S, DURACION_MAX_S = 150, 180       # «regularmente 2 o 3 minutos»; 180 s es el tope de YouTube Shorts
 OBJETIVO_MIN_S, OBJETIVO_AVISO_S = 135, 165  # «apunta a 150 (135–165)»: el gate avisa (H5) si pasa de 165; 180 es para emergencias
 OBJETIVO_DURO_S = 170   # H5 falla por encima (m023, m033, m052: guiones de 176 s aprobados y recortados después con un retoque)
-VD.DURACIONES["historia"] = {"s": OBJETIVO_S, "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2}   # V4: 120–180 s
+VD.registrar_duracion("historia", {"s": OBJETIVO_S, "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2})   # V4: 120–180 s
 # la narración de corrido (v3, 2026-10-27): la voz real va a ≈ 145 palabras por minuto (medido: 416 palabras en 172 s),
 # así que 150 s son ≈ 360 palabras; PALABRAS orienta (aviso fuera), PALABRAS_DURO falla
 PALABRAS, PALABRAS_DURO = (320, 400), (280, 400)   # m242 (2026-11-17): > 400 palabras falla (antes 410; Pinulito 403, 167 s)
@@ -127,7 +128,7 @@ def aplicar_formato(trabajo):
     if (st.get("formato") or "historia") == "historia" and str(st.get("fecha") or "9") < GATES_1117_DESDE:
         fo["PALABRAS_DURO"] = (fo["PALABRAS_DURO"][0], max(fo["PALABRAS_DURO"][1], 410))   # m242: lo ya aprobado no se tumba
     globals().update(fo)
-    VD.DURACIONES["historia"] = {"s": fo["OBJETIVO_S"], "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2 if fo["OBJETIVO_S"] >= 150 else 0.22}
+    VD.registrar_duracion("historia", {"s": fo["OBJETIVO_S"], "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2 if fo["OBJETIVO_S"] >= 150 else 0.22})
     return st
 TIPOS_PROPIOS = ("foto", "cita", "capitulo", "red", "vias", "lupa", "deptos", "pagina", "cortina", "archivo", "bandos")   # «vias» = el mapa vial real por capas (H27, 2026-11-12); «toma» (clips de video) retirada el 2026-11-06: muchas veces sin coherencia; una cita o una foto
 # «toma» queda solo para que un guion viejo con esa escena llegue al gate TM0 (y falle ahí, con su mensaje)
@@ -1775,21 +1776,23 @@ def aplicar_extension(trabajo):
     TRABAJO_ACTUAL, H_ACTUAL = trabajo, historia_de(trabajo)
     if ORIGINALES:
         return
-    ORIGINALES.update(visual=VD.visual_del_gancho, reglas=VD.reglas_gancho, estructura=VD.validar_estructura, colores=VD.colores)
-    VD.NARRACION_VIDEO = False   # la narración de /historia la revisa revisar_narracion (H15–H19), no V17–V18
-    VD.TIPOS = VD.TIPOS + tuple(t for t in TIPOS_PROPIOS if t not in VD.TIPOS)
-    VD.FAMILIAS = FAMILIAS   # las familias libres del gate G (con la rotación R9) son las de /historia, no las de /video
-    VD.CARACTERES.update(CARACTERES)
-    VD.CARACTERES.update(CARACTERES_VIDEO_EN_HISTORIA)
-    VD.SIN_HUECO = VD.SIN_HUECO + TIPOS_PROPIOS
-    VD.POST_CONSTRUCTORES.append(post_historia)
-    VD.ICONO_TIPOS = VD.ICONO_TIPOS + ("foto",)   # la foto sin imagen va con su icono (o el mapa)
-    VD.visual_del_gancho = visual_del_gancho
-    VD.reglas_gancho = reglas_gancho
-    VD.validar_estructura = estructura
-    VD.colores = colores_con_realce
-    VD.CONSTRUCTORES.update(gancho=t_gancho, foto=t_foto, cita=t_cita, capitulo=t_capitulo, red=t_red, vias=t_vias, lupa=t_lupa, deptos=t_deptos, pagina=t_pagina, cortina=t_cortina, archivo=t_archivo, bandos=t_bandos)
-    VD.TRANSICION_DE.update(foto="tarjeta", cita="texto", capitulo="completa", red="completa", vias="completa", lupa="tarjeta", deptos="completa", pagina="texto", cortina="tarjeta", archivo="tarjeta", bandos="completa")
+    orig = VD.registrar_flujo(
+        "historia",
+        ajustes={"NARRACION_VIDEO": False,   # la narración de /historia la revisa revisar_narracion (H15–H19), no V17–V18
+                 "FAMILIAS": FAMILIAS},      # las familias libres del gate G (con la rotación R9) son las de /historia, no las de /video
+        tipos=TIPOS_PROPIOS, caracteres={**CARACTERES, **CARACTERES_VIDEO_EN_HISTORIA}, sin_hueco=TIPOS_PROPIOS,
+        icono_tipos=("foto",),               # la foto sin imagen va con su icono (o el mapa)
+        post_constructores=(post_historia,),
+        constructores={"gancho": t_gancho, "foto": t_foto, "cita": t_cita, "capitulo": t_capitulo, "red": t_red, "vias": t_vias,
+                       "lupa": t_lupa, "deptos": t_deptos, "pagina": t_pagina, "cortina": t_cortina, "archivo": t_archivo,
+                       "bandos": t_bandos},
+        transicion_de={"foto": "tarjeta", "cita": "texto", "capitulo": "completa", "red": "completa", "vias": "completa",
+                       "lupa": "tarjeta", "deptos": "completa", "pagina": "texto", "cortina": "tarjeta", "archivo": "tarjeta",
+                       "bandos": "completa"},
+        reemplazos={"visual_del_gancho": visual_del_gancho, "reglas_gancho": reglas_gancho, "validar_estructura": estructura,
+                    "colores": colores_con_realce})
+    ORIGINALES.update(visual=orig["visual_del_gancho"], reglas=orig["reglas_gancho"], estructura=orig["validar_estructura"],
+                      colores=orig["colores"])
 
 
 def colores_con_realce(paleta):
@@ -3839,48 +3842,9 @@ def cmd_ganchos(a):
 
 
 # ---------- personas: el retrato de cada personaje y la tarjeta de su primera mención (H21, H22) ----------
-INSTITUCION = re.compile(r"\b(ministerio|comisi[oó]n|tribunal|congreso|corte|sala|fiscal[ií]a|gobierno|juzgado|polic[ií]a|"
-                         r"contralor[ií]a|superintendencia|organismo|banco|universidad|empresa|partido|ej[eé]rcito|naciones)\b", re.I)
+# `INSTITUCION`, `es_persona`, `claves_personaje` y `retrato_de_personaje` viven en scripts/mesa_nucleo.py (las usa también el
+# elenco de la mesa y de /youtube-long, que así no importan este módulo; m216) y se reexportan arriba con el mismo nombre
 TARJETA_S, TARJETAS_POR_ESCENA, TARJETA_SEPARA_S, CARGO_MAX = 2.2, 2, 1.2, 28
-
-
-def es_persona(p):
-    """Un personaje es una persona (lleva retrato y tarjeta) si el encuadre lo dice (tipo) o, sin tipo, si su nombre
-    tiene al menos dos palabras con mayúscula, ninguna sigla y nada de institución."""
-    if p.get("tipo"):
-        return p["tipo"] == "persona"
-    nom = (p.get("nombre") or "").strip()
-    pal = nom.split()
-    return len(pal) >= 2 and not INSTITUCION.search(nom) and not any(w.isupper() and len(w) > 1 for w in pal) \
-        and sum(1 for w in pal if w[:1].isupper()) >= 2
-
-
-def claves_personaje(p):
-    # de una persona, un alias sin nombre propio («el presidente») no la identifica: «el presidente Bernardo Arévalo»
-    # sacaba la tarjeta de Laugerud (terremoto P4). Las instituciones sí conservan los suyos («el Comité»)
-    genero = (p.get("tipo") == "persona") if p.get("tipo") else es_persona(p)
-    return [VD._plano(p["nombre"])] + [VD._plano(a) for a in p.get("alias") or [] if (a or "").strip()
-                                       and not (genero and not any(c.isupper() for c in a))]
-
-
-def retrato_de_personaje(p, fotos):
-    """(archivo, foco, foto_id, evidencia) del retrato de un personaje: una cara de una foto marcada con su nombre
-    (historia.py focos --persona) o una foto con su retrato_de (y su única cara); None si no hay."""
-    claves = set(claves_personaje(p))
-    for fid, rec in fotos.items():
-        for f in rec.get("focos") or []:
-            if f.get("persona") and VD._plano(f["persona"]) in claves:
-                return rec.get("archivo"), f, fid, " ".join(filter(None, [f.get("evidencia"), rec.get("descripcion"), rec.get("retrato_evidencia")]))
-    for fid, rec in fotos.items():
-        # una foto de un proceso (audiencia, captura) nunca es el retrato de su ficha: insinúa culpa fuera de la escena
-        # que cuenta ese proceso (H7c; Sandra Torres en una audiencia de 2020, caso Rosenberg, 2026-11-17)
-        if rec.get("proceso"):
-            continue
-        if rec.get("retrato_de") and VD._plano(rec["retrato_de"]) in claves:
-            fs = rec.get("focos") or []
-            return rec.get("archivo"), (fs[0] if len(fs) == 1 else None), fid, \
-                " ".join(filter(None, [rec.get("retrato_evidencia"), rec.get("descripcion")]))
-    return None
 
 
 def primeras_menciones(g, personajes):

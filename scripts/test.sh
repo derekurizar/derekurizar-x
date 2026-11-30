@@ -2596,6 +2596,7 @@ check_js() {
 }
 paso "reglas del 2026-11-10 (srt, V25, P6, V5 cifras, tics, H25, H26, SE1, efectos y transiciones del largo)" python3 scripts/pruebas/reglas_2026_11_10.py
 paso "ola 1 · video (gancho y escena 2 con la voz real, música única, rotación sobre el feed, quién eligió, TM0, podar-intermedios)" python3 scripts/pruebas/ola1_video.py
+paso "extensiones de video.py (m216): lo que enchufa cada flujo sigue igual al congelado, registrar_flujo solo admite su lista cerrada y nadie muta un global de video.py por fuera" python3 scripts/pruebas/extensiones_video.py
 paso "ola 1 · anclas (un `dice` resuelve igual en la mesa, en /video-3d y en los tableros)" python3 scripts/pruebas/ola1_anclas.py
 paso "ola 1 · mesa (marca de render de prueba por formato, avisos «sin datos», GSAP local, límite del render, notas de /congreso)" python3 scripts/pruebas/ola1_mesa.py
 paso "la mesa con oficio (2026-11-18): regla, hilo, luz y módulo con sus gates, sonidos por pieza, entradas que no se repiten, Portada A" python3 scripts/pruebas/mesa_oficio.py
@@ -2616,6 +2617,7 @@ paso "mejoras de la mesa 2026-11-20 (m391–m452): cita con sello, oclusión del
 paso "plano del 16:9 (m447–m451): cifra sin respaldo verificado, planos de respaldo, hojas viejas, x/y de una sola pieza" python3 scripts/pruebas/youtube_plano.py
 paso "cierre de mejoras 2026-11-20: calendario del mismo mes (m428) y MV26, la cita con audio real se ve como grabación (m421)" python3 scripts/pruebas/mejoras_cierre_2026_11_20.py
 paso "mesa congelada (el fixture, los planos curados en 0 fallas, la pila MV9 y un negativo por gate MV1–MV19 e YT13–YT19, sin render ni trabajos)" python3 scripts/pruebas/mesa_congelada.py
+paso "núcleo mesa ↔ youtube (m216): mesa.py y mesa_nucleo.py no importan youtube ni historia en ningún nivel, un proceso limpio no los carga y los reexports son el mismo objeto" python3 scripts/pruebas/mesa_nucleo.py
 paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" python3 scripts/pruebas/gates_sin_negativo.py
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "check_docs.py D0–D7 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py

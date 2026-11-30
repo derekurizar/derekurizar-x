@@ -3,7 +3,11 @@
 El video vertical dibujado como el 16:9 de `/youtube-long`: una mesa fija donde **entra lo que la voz nombra**. Decisión
 del usuario (2026-11-14), tras aprobar el lienzo «Animador vertical» en Claude Design. Motor: HyperFrames
 (`scripts/video_hf.py`; núcleo común con el 16:9 en `scripts/mesa.py`). El motor propio (`video/*.html` +
-`scripts/video_grabar.js`) sigue vivo para los flujos sin migrar y para grabar los tableros.
+`scripts/video_grabar.js`) sigue vivo para los flujos sin migrar y para grabar los tableros. Lo que la mesa y
+`/youtube-long` usan los dos (los tramos de voz `segmentos`, el elenco, los hechos y el respaldo de una serie, quién es
+persona, el aviso de un gate sin datos) vive en `scripts/mesa_nucleo.py`, que solo necesita `video`: `mesa.py` no importa
+`youtube.py` ni `historia.py`, y los tres reexportan esas funciones con su nombre de siempre (m216). La mezcla de audio
+(voz, música por capítulo con ducking y efectos del plano) vive en `scripts/mezcla.py`; `youtube.py` la reexporta.
 
 **Estado (2026-11-14).** El usuario aprobó los pilotos (Bancafé parte 1 y La Línea parte 3) y pidió aplicar lo mismo a
 los demás flujos «con las reglas, animaciones y todo», sin otro piloto. Todos los flujos de video nacen en mesa (los

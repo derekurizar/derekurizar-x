@@ -350,6 +350,77 @@ CONSTRUCTORES["gancho"] = t_gancho_foto
 SIN_HUECO = ("cierre", "explica")
 
 
+# ---------- registro explícito de extensiones (m216) ----------
+# Un flujo que reusa este gate y estos tiempos (/historia, /explica, /congreso, /sabias) se enchufa SOLO por aquí:
+# `registrar_duracion` al importarse y `registrar_flujo` en su `aplicar_extension`. Nadie asigna desde fuera un global de
+# este módulo (lo vigila scripts/pruebas/extensiones_video.py, que además congela lo que deja enchufado cada flujo).
+AJUSTABLES = ("NARRACION_VIDEO", "CIERRE_ANTES_S", "GANCHO_ORACION_S", "FAMILIAS", "VISUALES", "ROTACION_FAMILIAS", "RE_GUATEMALA")
+REEMPLAZABLES = ("validar_estructura", "reglas_gancho", "visual_del_gancho", "colores")
+FLUJOS_REGISTRADOS = {}   # nombre → {"originales": {función: la que había}, "registro": qué enchufó}, en orden de llegada
+
+
+def registrar_duracion(clave, valor):
+    """El formato de duración de un flujo (V4): DURACIONES[clave] = {s, tarjetas, golpes[, tol]}. Se puede volver a
+    llamar con otro valor (/historia lo cambia al abrir un TRABAJO de /serie): manda el último."""
+    DURACIONES[clave] = valor
+
+
+def registrar_flujo(nombre, *, tipos=(), caracteres=None, sin_hueco=(), icono_tipos=(), transiciones=None, constructores=None,
+                    transicion_de=None, post_constructores=(), no_aplica_real=(), visuales_de=None, ajustes=None, reemplazos=None):
+    """Enchufa lo propio de un flujo y devuelve {nombre de función: la función que había} de lo reemplazado (el flujo la
+    llama desde la suya). Una vez por proceso y por `nombre`: la segunda llamada no toca nada y devuelve lo mismo.
+
+      tipos               tipos de escena propios → TIPOS (sin repetir los que ya están)
+      caracteres          {tipo: (mín, máx)} de voz → CARACTERES (pisa los de /video que el flujo cambia)
+      sin_hueco           tipos sin el hueco estimado de V9 → SIN_HUECO
+      icono_tipos         tipos que admiten `icono` → ICONO_TIPOS
+      transiciones        {clave: xfade} → TRANSICIONES
+      constructores       {tipo: f(S, e, ps, pal, fin_voz, dur, g)} → CONSTRUCTORES
+      transicion_de       {tipo: clave de TRANSICIONES} → TRANSICION_DE
+      post_constructores  f(S, e, ps, pal, fin_voz, dur, g, ev, sfx) tras cualquier escena → POST_CONSTRUCTORES
+      no_aplica_real      f(línea) → True si esa medida sobre la voz real no le toca → NO_APLICA_REAL
+      visuales_de         {familia: visuales} que se mezclan con VISUALES_DE
+      ajustes             {global: valor}, solo los de AJUSTABLES
+      reemplazos          {función: la del flujo}, solo las de REEMPLAZABLES
+
+    Una clave fuera de esas dos listas es ValueError y no deja nada a medias. No hay «desregistrar»: un proceso corre un
+    flujo. Si en un mismo proceso se registra un segundo flujo DISTINTO, entra encima del primero (sus `originales` son
+    las funciones del primero): ningún camino del framework lo hace, pero no es un error."""
+    ajustes, reemplazos = dict(ajustes or {}), dict(reemplazos or {})
+    post_constructores, no_aplica_real = tuple(post_constructores), tuple(no_aplica_real)
+    malas = [k for k in ajustes if k not in AJUSTABLES] + [k for k in reemplazos if k not in REEMPLAZABLES]
+    if malas:
+        raise ValueError("registrar_flujo(%r): %s no se puede enchufar (ajustes: %s · reemplazos: %s)"
+                         % (nombre, ", ".join(malas), ", ".join(AJUSTABLES), ", ".join(REEMPLAZABLES)))
+    sin_llamar = [k for k, f in reemplazos.items() if not callable(f)]
+    if sin_llamar:
+        raise ValueError("registrar_flujo(%r): %s no es una función" % (nombre, ", ".join(sin_llamar)))
+    if nombre in FLUJOS_REGISTRADOS:
+        return dict(FLUJOS_REGISTRADOS[nombre]["originales"])
+    G = globals()
+    originales = {k: G[k] for k in reemplazos}
+    G.update(ajustes)
+    G["TIPOS"] = TIPOS + tuple(t for t in tipos if t not in TIPOS)
+    CARACTERES.update(caracteres or {})
+    G["SIN_HUECO"] = SIN_HUECO + tuple(sin_hueco)
+    G["ICONO_TIPOS"] = ICONO_TIPOS + tuple(icono_tipos)
+    TRANSICIONES.update(transiciones or {})
+    CONSTRUCTORES.update(constructores or {})
+    TRANSICION_DE.update(transicion_de or {})
+    POST_CONSTRUCTORES.extend(post_constructores)
+    NO_APLICA_REAL.extend(no_aplica_real)
+    if visuales_de:
+        G["VISUALES_DE"] = dict(VISUALES_DE, **visuales_de)
+    G.update(reemplazos)
+    FLUJOS_REGISTRADOS[nombre] = {"originales": originales, "registro": {
+        "tipos": list(tipos), "caracteres": sorted(caracteres or {}), "sin_hueco": list(sin_hueco), "icono_tipos": list(icono_tipos),
+        "transiciones": sorted(transiciones or {}), "constructores": sorted(constructores or {}),
+        "transicion_de": sorted(transicion_de or {}), "post_constructores": len(post_constructores),
+        "no_aplica_real": len(no_aplica_real), "visuales_de": sorted(visuales_de or {}),
+        "ajustes": sorted(ajustes), "reemplazos": sorted(reemplazos)}}
+    return dict(originales)
+
+
 def animaciones_catalogo():
     """{id: entrada} de video/animaciones/catalogo.json (vacío si aún no hay biblioteca)."""
     ruta = os.path.join(ANIMACIONES_DIR, "catalogo.json")

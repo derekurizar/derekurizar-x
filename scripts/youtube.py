@@ -92,6 +92,14 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import video as VD  # noqa: E402
 import numeros_es as NE  # noqa: E402
+import mesa_nucleo as NU  # noqa: E402
+# el núcleo que comparten /youtube-long y la mesa de archivo (m216): vive en scripts/mesa_nucleo.py y aquí se reexporta
+# con el mismo nombre (YT.segmentos, YT.elenco_serie…), así ningún llamador cambia
+from mesa_nucleo import (DATOS_ILEGIBLES, es_nombre, hechos_serie, fotos_serie, valores_de, elenco_serie, nombradas,   # noqa: E402,F401
+                         SEGMENTO_OBJETIVO_S, SEGMENTO_MIN_S, CLAUSULA_MIN_S, CLAUSULA, TRAS_NO_PARTIR, NO_ABRE, RE_FIN_ORACION,
+                         FOTO_ID, foto_id, segmentos, claves_visuales)
+# la mezcla de audio (la usan también el vertical y /video-3d) vive en scripts/mezcla.py y se reexporta igual
+from mezcla import pistas_paleta, musica_por_capitulo, mezclar_voz, pista_final   # noqa: E402,F401
 
 # ---------- constantes (espejo en .claude/workflows/youtube.js: W14) ----------
 PUENTE_ORACIONES, PUENTE_CARACTERES = 2, 160      # YT3
@@ -129,14 +137,9 @@ def leer(p):
         return json.load(fh)
 
 
-# Lo que pasa al leer los datos de un gate: el archivo no está, no es JSON o es JSON con otra forma (= mesa.DATOS_ILEGIBLES).
-DATOS_ILEGIBLES = (OSError, ValueError, LookupError, TypeError, AttributeError)
-
-
 def aviso_datos(gate, que, ex):
     """Un gate se queda sin sus datos: se dice cuál y por qué (AVISO por stderr, una vez por proceso), nunca se calla."""
-    import mesa as MS   # aquí y no arriba: mesa.py importa este módulo dentro de sus funciones
-    return MS.aviso_datos(None, gate, que, ex)
+    return NU.aviso_datos(None, gate, que, ex)
 
 
 def escribir(p, obj):
@@ -495,11 +498,6 @@ def tramo_de(toks, texto):
     return (hits[0], hits[0] + len(ws) - 1), None
 
 
-def es_nombre(w):
-    t = w["text"].strip("«»“”\"(")
-    return bool(t) and t[0].isupper()
-
-
 def intervalo_corte(toks, i0, i1):
     """[c0, c1) en segundos de la escena: del medio del silencio antes del tramo al medio del silencio después."""
     c0 = (toks[i0 - 1]["end"] + toks[i0]["start"]) / 2 if i0 > 0 else max(0.0, toks[i0]["start"] - 0.05)
@@ -686,55 +684,6 @@ def secuencia(M, Y, por_id, S_de):
 def silencio_de(Y):
     """El silencio mínimo para cortar (YT6): 80 ms con la voz real; la maqueta (voz falsa, pausas uniformes) baja a 50."""
     return Y.get("silencio_corte_s") or SILENCIO_CORTE_S
-
-
-def hechos_serie(Y):
-    """{id: hecho} de la cronología verificada de la serie (historia.json del TRABAJO base). Sin historia.json (un flujo sin
-    cronología) no hay hechos; si está y no se puede leer, se avisa: los gates que cotejan con los hechos quedan sin ellos."""
-    try:
-        f = os.path.join(RAIZ, Y["base"], "historia.json")
-    except TypeError:   # sin TRABAJO base
-        return {}
-    if not os.path.exists(f):
-        return {}
-    try:
-        return {h["id"]: h for h in leer(f).get("hechos") or []}
-    except DATOS_ILEGIBLES as ex:
-        aviso_datos("YT3/YT16", "no se pudieron leer los hechos verificados (%s); lo que una unión o una pieza diga solo pasa si la voz "
-                                "lo dice" % os.path.relpath(f, RAIZ), ex)
-        return {}
-
-
-def fotos_serie(Y):
-    out = {}
-    for p in Y["partes"]:
-        for j in glob.glob(os.path.join(RAIZ, p["trabajo"], "fotos", "*.json")):
-            try:
-                r = leer(j)
-            except (OSError, ValueError):
-                continue
-            if r.get("archivo"):
-                out.setdefault(r.get("id") or os.path.basename(j)[:-5], dict(r, _trabajo=p["trabajo"]))
-    return out
-
-
-def valores_de(Y, sin_leer=None):
-    """Las cifras verificadas de todas las partes de la serie: [(valor, factor de la unidad)] (VD.valores_respaldo). Una
-    parte cuyos datos no se pueden leer no se calla: queda en `sin_leer` [(trabajo, error)] si se pasa la lista (mesa.revisar
-    la vuelve aviso de su gate) o sale como AVISO; sin sus cifras, YT3, YT10 e YT16 no tienen contra qué cotejar un número."""
-    vals = []
-    for p in Y["partes"]:
-        try:
-            st = leer(os.path.join(RAIZ, p["trabajo"], "video.json"))
-            v, _, _ = VD.valores_respaldo(st["hilo"])
-            vals += v
-        except DATOS_ILEGIBLES as ex:
-            donde = (p.get("trabajo") if isinstance(p, dict) else None) or "una parte sin `trabajo`"
-            if sin_leer is not None:
-                sin_leer.append((donde, ex))
-            else:
-                aviso_datos("YT3/YT10", "no se pudo leer el respaldo de las cifras de %s; los números que solo estén ahí no se cotejan" % donde, ex)
-    return vals
 
 
 def oraciones(t):
@@ -1491,59 +1440,7 @@ def escena_capitulo(it, n, anios):
 # ---------- el expediente en pantalla (16:9): margen y tablero ----------
 
 
-def elenco_serie(Y):
-    """Las personas de la serie (los `personajes` del encuadre de cada parte que son persona), una vez cada una, con su
-    retrato y el foco de su cara: [{nombre, corto, cargo, claves, foto, foco}]."""
-    import historia as HI
-    fotos = fotos_serie(Y)
-    out, vistos = [], set()
-    for p_ in Y["partes"]:
-        f = os.path.join(RAIZ, p_["trabajo"], "encuadre.json") if p_.get("trabajo") else None
-        if not f or not os.path.exists(f):
-            continue
-        for p in leer(f).get("personajes") or []:
-            if not isinstance(p, dict) or not (p.get("nombre") or "").strip() or not HI.es_persona(p):
-                continue
-            k = VD._plano(p["nombre"])
-            if k in vistos:
-                continue
-            vistos.add(k)
-            r = HI.retrato_de_personaje(p, fotos)
-            alias = [a for a in p.get("alias") or [] if (a or "").strip() and a[:1].isupper()]
-            pal = p["nombre"].split()
-            corto = alias[0] if alias else (" ".join(pal[1:]) if len(pal) >= 3 else pal[-1])
-            out.append({"nombre": p["nombre"], "corto": corto, "cargo": (p.get("cargo") or p.get("presentacion") or "").strip()[:60],
-                        "claves": sorted(set(HI.claves_personaje(p)), key=len, reverse=True),
-                        "foto": r[0] if r else None, "foco": r[1] if r else None})
-    # si se tiene la foto, se agrega (decisión del usuario, 2026-11-17, caso Rosenberg): una persona con retrato bajado
-    # (`retrato_de`, sin `proceso`) que no está entre los personajes también entra al elenco, para que su ficha lleve su
-    # cara y no solo el nombre (Luis Mendizábal y Mario David García salían sin foto)
-    for fid, rec in sorted(fotos.items()):
-        nom = (rec.get("retrato_de") or "").strip()
-        if not nom or rec.get("proceso") or VD._plano(nom) in vistos:
-            continue
-        vistos.add(VD._plano(nom))
-        pal = nom.split()
-        fs = rec.get("focos") or []
-        out.append({"nombre": nom, "corto": " ".join(pal[1:]) if len(pal) >= 3 else pal[-1], "cargo": "",
-                    "claves": sorted({VD._plano(nom), VD._plano(pal[-1])} if len(pal) > 1 else {VD._plano(nom)}, key=len, reverse=True),
-                    "foto": rec.get("archivo"), "foco": fs[0] if len(fs) == 1 else None})
-    return out
-
-
-def nombradas(S, elenco):
-    """{índice de la persona: [segundos]}: cuándo la voz de la escena nombra a cada una (nombre o alias)."""
-    pal = S.get("palabras") or []
-    ws = [VD._plano(w["text"]) for w in pal]
-    out, tomadas = {}, set()
-    for i, p in enumerate(elenco):
-        for c in p["claves"]:
-            toks = c.split()
-            for j in range(len(ws) - len(toks) + 1):
-                if ws[j:j + len(toks)] == toks and not tomadas & set(range(j, j + len(toks))):
-                    tomadas |= set(range(j, j + len(toks)))
-                    out.setdefault(i, []).append(round(pal[j]["start"], 3))
-    return {i: sorted(v) for i, v in out.items()}
+# `elenco_serie` y `nombradas` viven en scripts/mesa_nucleo.py (se reexportan arriba)
 
 
 SFX_LARGO_POR_MIN = 6.0                            # el video largo no suena como un Short: ≤ 6 efectos por minuto
@@ -1623,98 +1520,8 @@ def sin_kicker_serie(ctx):
 # Decisión del usuario (2026-11-13): dinamismo es que ENTRE en pantalla lo que la voz nombra (mesa de archivo en HyperFrames),
 # nunca mover la cámara para aparentar ritmo. Aquí quedan solo los tramos de voz; el plano, sus gates (YT13–YT19) y el
 # render viven en youtube_hf.py.
-SEGMENTO_OBJETIVO_S = 5.0  # se parte una oración de más de esto (YT14: ningún hueco de más de 6 s sin un golpe)
-SEGMENTO_MIN_S = 2.2        # un segmento de imagen más corto que esto se une al anterior (un corte cada 2 s marea)
-CLAUSULA_MIN_S = 1.5       # una coma parte una oración larga si deja ≥ esto a cada lado
-CLAUSULA = {"para", "pero", "porque", "que", "cuando", "donde", "mientras", "aunque", "sin", "desde", "hasta", "como",
-            "y", "pues", "tras", "antes", "despues", "luego", "entonces"}
-# m167: sin coma ni cláusula, la imagen no cambia tras una palabra que pide la siguiente («desde 1995 Bancafé le | pedía
-# préstamos»): ni tras un artículo, un pronombre átono, una preposición o una contracción, ni dentro de un nombre o una cifra
-TRAS_NO_PARTIR = {"el", "la", "los", "las", "lo", "un", "una", "unos", "unas", "le", "les", "se", "me", "te", "nos", "os",
-                  "de", "del", "al", "a", "en", "con", "por", "para", "sin", "sobre", "entre", "su", "sus", "mi", "mis", "tu", "tus",
-                  "este", "esta", "estos", "estas", "ese", "esa", "esos", "esas", "aquel", "aquella", "que", "y", "o", "e", "u", "ni",
-                  "no", "muy", "mas", "cada", "otro", "otra", "otros", "otras", "todo", "toda", "todos", "todas", "cuyo", "cuya"}
-# y se prefiere que el tramo nuevo empiece con una palabra con contenido (un sustantivo o un verbo), no con otra de estas
-NO_ABRE = TRAS_NO_PARTIR - {"de", "del", "al", "a", "en", "con", "por", "para", "sin", "sobre", "entre", "que", "y", "ni", "no"}
-RE_FIN_ORACION = re.compile(r"[.?!…:;»\"]$")
+# `segmentos` con sus constantes, `foto_id` y `claves_visuales` viven en scripts/mesa_nucleo.py (se reexportan arriba)
 RE_ANIO = re.compile(r"^\D*(1[89]|20)\d\d\D*$")
-FOTO_ID = re.compile(r"(?:^|/)([a-z]{2,6}-f\d{2})\.(?:jpe?g|png|webp)$")
-
-
-def foto_id(ruta):
-    m = FOTO_ID.search(ruta or "")
-    return m.group(1) if m else None
-
-
-def segmentos(S, cambio=None, minimo=SEGMENTO_MIN_S):
-    """Los tramos de imagen de una escena: [{k, t, texto}]. Cada oración de la voz abre uno; una oración de más de
-    `cambio` s se parte en la coma más cercana a su mitad (la imagen cambia con lo que se dice, nunca por reloj); un tramo
-    de menos de `minimo` s se une al anterior."""
-    cambio = cambio or SEGMENTO_OBJETIVO_S
-    P = S.get("palabras") or []
-    if not P:
-        return [{"k": 0, "t": 0.0, "texto": ""}]
-    cortes = [0] + [i for i in range(1, len(P)) if RE_FIN_ORACION.search(P[i - 1]["text"].strip())]
-    dur = S.get("dur") or P[-1]["end"]
-
-    def t_de(i):
-        return 0.0 if i == 0 else max(0.0, P[i]["start"] - 0.12)
-
-    def partir(i0, i1):   # [i0, i1) en palabras
-        t0, t1 = t_de(i0), (t_de(i1) if i1 < len(P) else dur)
-        if t1 - t0 <= cambio:
-            return [i0]
-        fin = t_de(i1) if i1 < len(P) else dur
-        cabe = lambda j, m: t_de(j) - t0 >= m and fin - t_de(j) >= m   # noqa: E731
-        def suelta(j):   # m167: P[j-1] no pide a P[j] (artículo, átono, preposición) y no parte un nombre ni una cifra
-            return VD._plano(P[j - 1]["text"]) not in TRAS_NO_PARTIR and not (es_nombre(P[j - 1]) and es_nombre(P[j])) \
-                and not (P[j - 1].get("num") and P[j].get("num"))
-        comas = [j for j in range(i0 + 1, i1) if P[j - 1]["text"].strip().endswith(",") and cabe(j, CLAUSULA_MIN_S)]
-        if not comas:   # sin coma útil: el inicio de una cláusula («para tapar…», «pero no…», «desde 1995…»)
-            comas = [j for j in range(i0 + 1, i1) if VD._plano(P[j]["text"]) in CLAUSULA and cabe(j, minimo) and suelta(j)]
-        if not comas:   # último recurso: la palabra más cercana a la mitad (un tramo nunca pasa del objetivo), pero
-            # nunca tras un artículo o un átono, y mejor antes de un sustantivo o un verbo (m167)
-            todas = [j for j in range(i0 + 1, i1) if cabe(j, CLAUSULA_MIN_S)]
-            sueltas = [j for j in todas if suelta(j)]
-            comas = [j for j in sueltas if VD._plano(P[j]["text"]) not in NO_ABRE] or sueltas or todas
-        if not comas:
-            return [i0]
-        mid = (t0 + t1) / 2
-        j = min(comas, key=lambda x: abs(t_de(x) - mid))
-        return partir(i0, j) + partir(j, i1)
-
-    oraciones_ = []   # una oración muy corta («Era Refco:») va con la siguiente; luego se parten las largas
-    for i in cortes:
-        if not oraciones_ or t_de(i) - t_de(oraciones_[-1]) >= minimo:
-            oraciones_.append(i)
-    if len(oraciones_) > 1 and (dur - t_de(oraciones_[-1])) < CLAUSULA_MIN_S:
-        oraciones_.pop()
-    inicios = []
-    for a_, b_ in zip(oraciones_, oraciones_[1:] + [len(P)]):
-        inicios += partir(a_, b_)
-    out = [{"k": k, "t": round(t_de(i), 3), "i": i} for k, i in enumerate(inicios)]
-    # la cola sin voz (una animación o una tarjeta que sigue tras la última palabra) también cambia
-    fin_voz = S.get("fin_voz") or P[-1]["end"]
-    if dur - out[-1]["t"] > cambio and dur - fin_voz >= CLAUSULA_MIN_S and fin_voz + 0.2 - out[-1]["t"] >= CLAUSULA_MIN_S:
-        out.append({"k": len(out), "t": round(fin_voz + 0.2, 3), "i": len(P)})
-    for j, s in enumerate(out):
-        i1 = out[j + 1]["i"] if j + 1 < len(out) else len(P)
-        s["texto"] = " ".join(w["text"] for w in P[s.pop("i"):i1])
-        s["hasta"] = round(out[j + 1]["t"], 3) if j + 1 < len(out) else round(dur, 3)
-    return out
-
-
-def claves_visuales(escenas):
-    """A cada escena, la clave estable con que imagenes.json la nombra: Pk.eN, o puente-1, puente-2, promesa."""
-    vistos = {}
-    for S in escenas:
-        o = S.get("origen") or "E%d" % S["n"]
-        if o.startswith("P") and "." in o:
-            S["clave"] = o
-        else:
-            vistos[o] = vistos.get(o, 0) + 1
-            S["clave"] = o if o == "promesa" else "%s-%d" % (o, vistos[o])
-    return escenas
 
 
 def ficha_foto(trabajo, fid):
@@ -2029,122 +1836,11 @@ def cmd_grabar(a):
     return 0
 
 
-def pistas_paleta(Y):
-    cat = leer(os.path.join(RAIZ, "design", "musica", "catalogo.json"))["pistas"]
-    base = Y.get("musica")
-    # la música va por TEMA (H8m): con `musica_tema`, todas las pistas de ese tema (la de la serie primero) alternan por
-    # capítulo; dos pistas de la paleta repetidas siete veces cansan en 12 minutos
-    if Y.get("musica_tema"):
-        fam = [p for p in cat if Y["musica_tema"] in (p.get("temas") or [])]
-        fam.sort(key=lambda p: (p["id"] != base, p["id"]))
-        if len(fam) > 1:
-            return fam
-    pal = next((p["paleta"] for p in cat if p["id"] == base), Y.get("paleta"))
-    ids = [base] + [p["id"] for p in cat if p.get("paleta") == pal and p["id"] != base]
-    return [next(p for p in cat if p["id"] == i) for i in ids if any(p["id"] == i for p in cat)]
-
-
-def musica_por_capitulo(Y, caps, total, segs):
-    """La música del video: una pista por capítulo, alternando las de la paleta, fundidas 2 s en cada rótulo."""
-    pistas = pistas_paleta(Y)
-    trozos = []
-    for j, c in enumerate(caps):
-        t0 = c["t"]
-        t1 = caps[j + 1]["t"] if j + 1 < len(caps) else total
-        p = pistas[j % len(pistas)]
-        out = os.path.join(segs, "musica_%d.wav" % (j + 1))
-        VD.musica_bucle(os.path.join(RAIZ, "design", "musica", p["archivo"]), (t1 - t0) + 2.0, out)
-        trozos.append(out)
-    fondo = os.path.join(segs, "musica.wav")
-    if len(trozos) == 1:
-        shutil.copy(trozos[0], fondo)
-        return fondo, [pistas[0]["id"]]
-    fc, prev = "", "[0:a]"
-    for i in range(1, len(trozos)):
-        out = "[m%d]" % i
-        fc += "%s[%d:a]acrossfade=d=2:c1=tri:c2=tri%s;" % (prev, i, out)
-        prev = out
-    fc += "%satrim=0:%.3f[m]" % (prev, total)
-    VD.ff(*sum([["-i", x] for x in trozos], []), "-filter_complex", fc, "-map", "[m]", "-ar", "48000", fondo)
-    return fondo, [pistas[j % len(pistas)]["id"] for j in range(len(caps))]
-
-
-def mezclar_voz(trabajo, E, offs, D, segs):
-    """Todas las voces (y el audio original de una toma) en una pista, por lotes de 40 entradas."""
-    voces = [(os.path.join(trabajo, "audio", "voz_%d_r.mp3" % e["n"]), o) for e, o in zip(E["escenas"], offs)]
-    for e, o in zip(E["escenas"], offs):
-        if (e.get("toma") or {}).get("wav"):
-            voces.append((os.path.join(trabajo, e["toma"]["wav"]), o + e["toma"]["t"]))
-    lotes = []
-    for k in range(0, len(voces), 40):
-        grupo = voces[k:k + 40]
-        fc = "".join("[%d:a]aresample=48000,aformat=channel_layouts=stereo,adelay=%s:all=1[v%d];" % (i, VD.muestras(o), i)
-                     for i, (_, o) in enumerate(grupo))
-        fc += "".join("[v%d]" % i for i in range(len(grupo))) + "amix=inputs=%d:duration=longest:normalize=0,apad=whole_dur=%.3f[vz]" % (len(grupo), D)
-        out = os.path.join(segs, "voz_%d.wav" % (k // 40 + 1))
-        VD.ff(*sum([["-i", v] for v, _ in grupo], []), "-filter_complex", fc, "-map", "[vz]", "-ar", "48000", out)
-        lotes.append(out)
-    voz = os.path.join(segs, "voz.wav")
-    if len(lotes) == 1:
-        shutil.copy(lotes[0], voz)
-    else:
-        VD.ff(*sum([["-i", x] for x in lotes], []), "-filter_complex",
-              "".join("[%d:a]" % i for i in range(len(lotes))) + "amix=inputs=%d:duration=longest:normalize=0,atrim=0:%.3f[vz]" % (len(lotes), D),
-              "-map", "[vz]", "-ar", "48000", voz)
-    return voz
+# `pistas_paleta`, `musica_por_capitulo`, `mezclar_voz` y `pista_final` viven en scripts/mezcla.py (se reexportan arriba)
 
 
 def srt(E, offs, salida):
     open(salida, "w", encoding="utf-8").write(VD.texto_srt(E["escenas"], offs))
-
-
-def pista_final(voz, fondo, efectos, D, segs):
-    """La mezcla de un video de mesa: la voz nivelada, la música con ducking y los efectos del plano ([(t, id)], tres tomas de
-    cada uno) a −14 LUFS → segs/mezcla_final.wav. La usan el 16:9 (cmd_audio) y el vertical (scripts/video_hf.py).
-    → (ruta, medición, número de efectos)."""
-    gv = VD.VOZ_LUFS - VD.medir(voz)["input_i"]
-    cat = {x["id"]: x for x in leer(os.path.join(VD.SFX_DIR, "catalogo.json"))["efectos"]}
-    # «_silencio» (la mesa con oficio, 2026-11-18): la música calla 0.6 s antes de una revelación (el golpe `silencio` del plano)
-    silencios = sorted(t for t, i in efectos if i == "_silencio" and 0 <= t < D - 1.0)
-    calla = "".join(",volume=0:enable='between(t,%.3f,%.3f)'" % (t, t + 0.6) for t in silencios)
-    efectos = sorted((t, i) for t, i in efectos if i in cat and 0 <= t < D - 0.2)
-    tasas = [1.0, 0.94, 1.06]   # tres tomas del mismo efecto: el mismo papel en cada entrada delata la plantilla
-    fx = os.path.join(segs, "efectos.wav")
-    if efectos:
-        lotes = []
-        for k in range(0, len(efectos), 40):
-            grupo = efectos[k:k + 40]
-            fc = "".join("[%d:a]aformat=channel_layouts=stereo,asetrate=%d,aresample=48000,adelay=%s:all=1,volume=%ddB[f%d];" % (
-                j, int(48000 * tasas[(k + j) % 3]), VD.muestras(t), cat[i]["ganancia_db"] + (3 if i == "papel" else 0), j) for j, (t, i) in enumerate(grupo))
-            fc += "".join("[f%d]" % j for j in range(len(grupo))) + "amix=inputs=%d:duration=longest:normalize=0,apad=whole_dur=%.3f[a]" % (len(grupo), D)
-            out = os.path.join(segs, "efectos_%d.wav" % (k // 40 + 1))
-            VD.ff(*sum([["-i", os.path.join(VD.SFX_DIR, cat[i]["archivo"])] for _, i in grupo], []), "-filter_complex", fc, "-map", "[a]",
-                  "-ar", "48000", out)
-            lotes.append(out)
-        if len(lotes) == 1:
-            VD.ff("-i", lotes[0], "-t", "%.3f" % D, "-ar", "48000", fx)
-        else:
-            VD.ff(*sum([["-i", x] for x in lotes], []), "-filter_complex",
-                  "".join("[%d:a]" % i for i in range(len(lotes))) + "amix=inputs=%d:duration=longest:normalize=0,atrim=0:%.3f[a]" % (len(lotes), D),
-                  "-map", "[a]", "-ar", "48000", fx)
-    else:
-        VD.ff("-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "%.3f" % D, fx)
-    fc = ("[0:a]volume=%.2fdB,asplit=2[v][k];"
-          "[1:a]aformat=channel_layouts=stereo,volume=%s,afade=t=in:st=0:d=1,afade=t=out:st=%.2f:d=4%s[m0];"
-          "[m0][k]sidechaincompress=%s[m];[v][m][2:a]amix=inputs=3:duration=first:normalize=0[a]" % (gv, VD.MUSICA_VOLUMEN, D - 4, calla, VD.DUCK))
-    mezcla = os.path.join(segs, "mezcla.wav")
-    VD.ff("-i", voz, "-i", fondo, "-i", fx, "-filter_complex", fc, "-map", "[a]", "-ar", "48000", mezcla)
-    m1 = VD.medir(mezcla)
-    final = os.path.join(segs, "mezcla_final.wav")
-    filtro = "loudnorm=I=%s:TP=-1.5:LRA=11:measured_I=%.2f:measured_TP=%.2f:measured_LRA=%.2f:measured_thresh=%.2f:offset=%.2f:linear=true%s"
-    datos = (VD.LUFS, m1["input_i"], m1["input_tp"], m1["input_lra"], m1["input_thresh"], m1["target_offset"])
-    VD.ff("-i", mezcla, "-af", filtro % (datos + ("",)), "-ar", "48000", final)
-    mf = VD.medir(final)
-    if mf["input_tp"] > VD.TP_MAX:
-        print("AVISO pico %.1f dBTP: se rehace la pista con limitador" % mf["input_tp"])
-        VD.ff("-i", mezcla, "-af", filtro % (datos + (",alimiter=limit=0.79:level=false",)), "-ar", "48000", final)
-        mf = VD.medir(final)
-    return final, mf, len(efectos)
 
 
 def cmd_audio(a):

@@ -1,0 +1,3514 @@
+{
+ "apilado": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre",
+    "foto",
+    "cita",
+    "capitulo",
+    "toma",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos",
+    "cuenta",
+    "hemiciclo"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "archivo": [
+     50,
+     320
+    ],
+    "bandos": [
+     60,
+     320
+    ],
+    "capitulo": [
+     10,
+     90
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "cita": [
+     30,
+     210
+    ],
+    "cortina": [
+     50,
+     300
+    ],
+    "cuenta": [
+     30,
+     260
+    ],
+    "definicion": [
+     30,
+     200
+    ],
+    "deptos": [
+     60,
+     320
+    ],
+    "escala": [
+     30,
+     200
+    ],
+    "explica": [
+     40,
+     260
+    ],
+    "foto": [
+     30,
+     210
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     130
+    ],
+    "hemiciclo": [
+     40,
+     260
+    ],
+    "lupa": [
+     60,
+     320
+    ],
+    "mapa": [
+     40,
+     260
+    ],
+    "pagina": [
+     60,
+     320
+    ],
+    "ranking": [
+     40,
+     260
+    ],
+    "red": [
+     60,
+     320
+    ],
+    "tarjeta": [
+     40,
+     260
+    ],
+    "tiempo": [
+     40,
+     260
+    ],
+    "toma": [
+     20,
+     280
+    ],
+    "vias": [
+     60,
+     320
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 0.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos",
+    "cuenta",
+    "hemiciclo"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "archivo": "historia.t_archivo",
+    "bandos": "historia.t_bandos",
+    "capitulo": "historia.t_capitulo",
+    "cita": "historia.t_cita",
+    "cortina": "historia.t_cortina",
+    "cuenta": "explica.t_cuenta",
+    "deptos": "historia.t_deptos",
+    "foto": "historia.t_foto",
+    "gancho": "congreso.t_gancho",
+    "hemiciclo": "congreso.t_hemiciclo",
+    "lupa": "historia.t_lupa",
+    "pagina": "historia.t_pagina",
+    "red": "historia.t_red",
+    "vias": "historia.t_vias"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "historia",
+    "explica-corto",
+    "explica",
+    "explica-largo",
+    "explica-serie",
+    "congreso",
+    "sabias"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "congreso": {
+     "golpes": [
+      0,
+      3
+     ],
+     "s": 50,
+     "tarjetas": [
+      0,
+      0
+     ],
+     "tol": 0.14
+    },
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "explica": {
+     "golpes": [
+      0,
+      7
+     ],
+     "s": 120,
+     "tarjetas": [
+      0,
+      5
+     ],
+     "tol": 0.25
+    },
+    "explica-corto": {
+     "golpes": [
+      0,
+      4
+     ],
+     "s": 60,
+     "tarjetas": [
+      0,
+      3
+     ],
+     "tol": 0.25
+    },
+    "explica-largo": {
+     "golpes": [
+      0,
+      9
+     ],
+     "s": 165,
+     "tarjetas": [
+      0,
+      7
+     ],
+     "tol": 0.1
+    },
+    "explica-serie": {
+     "golpes": [
+      0,
+      6
+     ],
+     "s": 90,
+     "tarjetas": [
+      0,
+      4
+     ],
+     "tol": 0.22
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 150,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.2
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    },
+    "sabias": {
+     "golpes": [
+      0,
+      1
+     ],
+     "s": 25,
+     "tarjetas": [
+      1,
+      1
+     ],
+     "tol": 0.2
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "pregunta",
+    "tu",
+    "escala",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 6.5
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion",
+    "foto"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "congreso.de_video_que_no_aplica",
+    "sabias.de_video_que_no_aplica"
+   ]
+  },
+  "ORIGINALES": {
+   "congreso": {
+    "estructura": "explica.estructura",
+    "reglas": "historia.reglas_gancho"
+   },
+   "explica": {
+    "estructura": "historia.estructura"
+   },
+   "historia": {
+    "colores": "video.colores",
+    "estructura": "video.validar_estructura",
+    "reglas": "video.reglas_gancho",
+    "visual": "video.visual_del_gancho"
+   },
+   "sabias": {
+    "estructura": "congreso.estructura",
+    "reglas": "congreso.reglas_gancho"
+   }
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "historia.post_historia",
+    "explica.post_explica"
+   ]
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*|\\bquetzal\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos",
+    "cuenta",
+    "hemiciclo",
+    "foto",
+    "cita"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos",
+    "cuenta",
+    "hemiciclo"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle",
+    "portal"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "portal": "fade",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos",
+    "cuenta",
+    "hemiciclo"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "archivo": "tarjeta",
+    "bandos": "completa",
+    "capitulo": "completa",
+    "cita": "texto",
+    "cortina": "tarjeta",
+    "cuenta": "texto",
+    "deptos": "completa",
+    "foto": "tarjeta",
+    "hemiciclo": "portal",
+    "lupa": "tarjeta",
+    "pagina": "texto",
+    "red": "completa",
+    "vias": "completa"
+   }
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": false,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "historia.colores_con_realce"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "sabias.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "sabias.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "historia.visual_del_gancho"
+  }
+ },
+ "congreso": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre",
+    "hemiciclo",
+    "foto",
+    "cita"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "cita": [
+     30,
+     210
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     230
+    ],
+    "foto": [
+     30,
+     210
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     110
+    ],
+    "hemiciclo": [
+     40,
+     260
+    ],
+    "mapa": [
+     40,
+     230
+    ],
+    "ranking": [
+     40,
+     230
+    ],
+    "tarjeta": [
+     40,
+     230
+    ],
+    "tiempo": [
+     40,
+     230
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 0.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "hemiciclo",
+    "foto",
+    "cita"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "cita": "historia.t_cita",
+    "foto": "historia.t_foto",
+    "gancho": "congreso.t_gancho",
+    "hemiciclo": "congreso.t_hemiciclo"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "congreso",
+    "historia"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "congreso": {
+     "golpes": [
+      0,
+      3
+     ],
+     "s": 50,
+     "tarjetas": [
+      0,
+      0
+     ],
+     "tol": 0.14
+    },
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 150,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.2
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 4.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "congreso.de_video_que_no_aplica"
+   ]
+  },
+  "ORIGINALES": {
+   "congreso": {
+    "estructura": "video.validar_estructura",
+    "reglas": "video.reglas_gancho"
+   },
+   "historia": {}
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica",
+    "hemiciclo",
+    "foto",
+    "cita"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "hemiciclo",
+    "foto",
+    "cita"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle",
+    "portal"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "portal": "fade",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "hemiciclo",
+    "foto",
+    "cita"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "cita": "texto",
+    "foto": "tarjeta",
+    "hemiciclo": "portal"
+   }
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "video.colores"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "congreso.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "congreso.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "video.visual_del_gancho"
+  }
+ },
+ "explica": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre",
+    "cuenta"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "cuenta": [
+     30,
+     260
+    ],
+    "definicion": [
+     30,
+     200
+    ],
+    "escala": [
+     30,
+     200
+    ],
+    "explica": [
+     40,
+     260
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     130
+    ],
+    "mapa": [
+     40,
+     230
+    ],
+    "ranking": [
+     40,
+     230
+    ],
+    "tarjeta": [
+     40,
+     260
+    ],
+    "tiempo": [
+     40,
+     260
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 3.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "cuenta"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "cuenta": "explica.t_cuenta",
+    "gancho": "video.t_gancho_foto"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "historia",
+    "explica-corto",
+    "explica",
+    "explica-largo",
+    "explica-serie"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "explica": {
+     "golpes": [
+      0,
+      7
+     ],
+     "s": 120,
+     "tarjetas": [
+      0,
+      5
+     ],
+     "tol": 0.25
+    },
+    "explica-corto": {
+     "golpes": [
+      0,
+      4
+     ],
+     "s": 60,
+     "tarjetas": [
+      0,
+      3
+     ],
+     "tol": 0.25
+    },
+    "explica-largo": {
+     "golpes": [
+      0,
+      9
+     ],
+     "s": 165,
+     "tarjetas": [
+      0,
+      7
+     ],
+     "tol": 0.1
+    },
+    "explica-serie": {
+     "golpes": [
+      0,
+      6
+     ],
+     "s": 90,
+     "tarjetas": [
+      0,
+      4
+     ],
+     "tol": 0.22
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 150,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.2
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "pregunta",
+    "tu",
+    "escala",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 4.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "ORIGINALES": {
+   "explica": {
+    "estructura": "video.validar_estructura"
+   },
+   "historia": {}
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "explica.post_explica"
+   ]
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*|\\bquetzal\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica",
+    "cuenta"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cuenta"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "cuenta"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "cuenta": "texto"
+   }
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": false,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "video.colores"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "video.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "explica.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "video.visual_del_gancho"
+  }
+ },
+ "historia": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre",
+    "foto",
+    "cita",
+    "capitulo",
+    "toma",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "archivo": [
+     50,
+     320
+    ],
+    "bandos": [
+     60,
+     320
+    ],
+    "capitulo": [
+     10,
+     90
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "cita": [
+     30,
+     280
+    ],
+    "cortina": [
+     50,
+     300
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "deptos": [
+     60,
+     320
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     260
+    ],
+    "foto": [
+     40,
+     280
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     130
+    ],
+    "lupa": [
+     60,
+     320
+    ],
+    "mapa": [
+     40,
+     260
+    ],
+    "pagina": [
+     60,
+     320
+    ],
+    "ranking": [
+     40,
+     260
+    ],
+    "red": [
+     60,
+     320
+    ],
+    "tarjeta": [
+     40,
+     260
+    ],
+    "tiempo": [
+     40,
+     260
+    ],
+    "toma": [
+     20,
+     280
+    ],
+    "vias": [
+     60,
+     320
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 3.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "archivo": "historia.t_archivo",
+    "bandos": "historia.t_bandos",
+    "capitulo": "historia.t_capitulo",
+    "cita": "historia.t_cita",
+    "cortina": "historia.t_cortina",
+    "deptos": "historia.t_deptos",
+    "foto": "historia.t_foto",
+    "gancho": "historia.t_gancho",
+    "lupa": "historia.t_lupa",
+    "pagina": "historia.t_pagina",
+    "red": "historia.t_red",
+    "vias": "historia.t_vias"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "historia"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 150,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.2
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "resultado",
+    "paradoja",
+    "contraste",
+    "misterio",
+    "personaje",
+    "lugar",
+    "pregunta",
+    "escala"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 4.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion",
+    "foto"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "ORIGINALES": {
+   "historia": {
+    "colores": "video.colores",
+    "estructura": "video.validar_estructura",
+    "reglas": "video.reglas_gancho",
+    "visual": "video.visual_del_gancho"
+   }
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "historia.post_historia"
+   ]
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "archivo": "tarjeta",
+    "bandos": "completa",
+    "capitulo": "completa",
+    "cita": "texto",
+    "cortina": "tarjeta",
+    "deptos": "completa",
+    "foto": "tarjeta",
+    "lupa": "tarjeta",
+    "pagina": "texto",
+    "red": "completa",
+    "vias": "completa"
+   }
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "historia.colores_con_realce"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "historia.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "historia.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "historia.visual_del_gancho"
+  }
+ },
+ "historia-serie": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre",
+    "foto",
+    "cita",
+    "capitulo",
+    "toma",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "archivo": [
+     50,
+     320
+    ],
+    "bandos": [
+     60,
+     320
+    ],
+    "capitulo": [
+     10,
+     90
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "cita": [
+     30,
+     280
+    ],
+    "cortina": [
+     50,
+     300
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "deptos": [
+     60,
+     320
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     260
+    ],
+    "foto": [
+     40,
+     280
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     130
+    ],
+    "lupa": [
+     60,
+     320
+    ],
+    "mapa": [
+     40,
+     260
+    ],
+    "pagina": [
+     60,
+     320
+    ],
+    "ranking": [
+     40,
+     260
+    ],
+    "red": [
+     60,
+     320
+    ],
+    "tarjeta": [
+     40,
+     260
+    ],
+    "tiempo": [
+     40,
+     260
+    ],
+    "toma": [
+     20,
+     280
+    ],
+    "vias": [
+     60,
+     320
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 3.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "archivo": "historia.t_archivo",
+    "bandos": "historia.t_bandos",
+    "capitulo": "historia.t_capitulo",
+    "cita": "historia.t_cita",
+    "cortina": "historia.t_cortina",
+    "deptos": "historia.t_deptos",
+    "foto": "historia.t_foto",
+    "gancho": "historia.t_gancho",
+    "lupa": "historia.t_lupa",
+    "pagina": "historia.t_pagina",
+    "red": "historia.t_red",
+    "vias": "historia.t_vias"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "historia"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 90,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.22
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "resultado",
+    "paradoja",
+    "contraste",
+    "misterio",
+    "personaje",
+    "lugar",
+    "pregunta",
+    "escala"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 4.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion",
+    "foto"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "ORIGINALES": {
+   "historia": {
+    "colores": "video.colores",
+    "estructura": "video.validar_estructura",
+    "reglas": "video.reglas_gancho",
+    "visual": "video.visual_del_gancho"
+   }
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "historia.post_historia"
+   ]
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "foto",
+    "cita",
+    "capitulo",
+    "red",
+    "vias",
+    "lupa",
+    "deptos",
+    "pagina",
+    "cortina",
+    "archivo",
+    "bandos"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "archivo": "tarjeta",
+    "bandos": "completa",
+    "capitulo": "completa",
+    "cita": "texto",
+    "cortina": "tarjeta",
+    "deptos": "completa",
+    "foto": "tarjeta",
+    "lupa": "tarjeta",
+    "pagina": "texto",
+    "red": "completa",
+    "vias": "completa"
+   }
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "historia.colores_con_realce"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "historia.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "historia.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "historia.visual_del_gancho"
+  }
+ },
+ "importar": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     230
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     110
+    ],
+    "mapa": [
+     40,
+     230
+    ],
+    "ranking": [
+     40,
+     230
+    ],
+    "tarjeta": [
+     40,
+     230
+    ],
+    "tiempo": [
+     40,
+     230
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 3.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "gancho": "video.t_gancho_foto"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "historia",
+    "explica-corto",
+    "explica",
+    "explica-largo",
+    "explica-serie",
+    "congreso",
+    "sabias"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "congreso": {
+     "golpes": [
+      0,
+      3
+     ],
+     "s": 50,
+     "tarjetas": [
+      0,
+      0
+     ],
+     "tol": 0.14
+    },
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "explica": {
+     "golpes": [
+      0,
+      7
+     ],
+     "s": 120,
+     "tarjetas": [
+      0,
+      5
+     ],
+     "tol": 0.25
+    },
+    "explica-corto": {
+     "golpes": [
+      0,
+      4
+     ],
+     "s": 60,
+     "tarjetas": [
+      0,
+      3
+     ],
+     "tol": 0.25
+    },
+    "explica-largo": {
+     "golpes": [
+      0,
+      9
+     ],
+     "s": 165,
+     "tarjetas": [
+      0,
+      7
+     ],
+     "tol": 0.1
+    },
+    "explica-serie": {
+     "golpes": [
+      0,
+      6
+     ],
+     "s": 90,
+     "tarjetas": [
+      0,
+      4
+     ],
+     "tol": 0.22
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 150,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.2
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    },
+    "sabias": {
+     "golpes": [
+      0,
+      1
+     ],
+     "s": 25,
+     "tarjetas": [
+      1,
+      1
+     ],
+     "tol": 0.2
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 4.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": true
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "ORIGINALES": {
+   "congreso": {},
+   "explica": {},
+   "historia": {},
+   "sabias": {}
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [],
+   "tipo": "dict",
+   "valor": {}
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "video.colores"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "video.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "video.validar_estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "video.visual_del_gancho"
+  }
+ },
+ "sabias": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     230
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     110
+    ],
+    "mapa": [
+     40,
+     230
+    ],
+    "ranking": [
+     40,
+     230
+    ],
+    "tarjeta": [
+     40,
+     230
+    ],
+    "tiempo": [
+     40,
+     230
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 0.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "gancho": "video.t_gancho_foto"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "sabias"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    },
+    "sabias": {
+     "golpes": [
+      0,
+      1
+     ],
+     "s": 25,
+     "tarjetas": [
+      1,
+      1
+     ],
+     "tol": 0.2
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 6.5
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "sabias.de_video_que_no_aplica"
+   ]
+  },
+  "ORIGINALES": {
+   "sabias": {
+    "estructura": "video.validar_estructura",
+    "reglas": "video.reglas_gancho"
+   }
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [],
+   "tipo": "dict",
+   "valor": {}
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "video.colores"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "sabias.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "sabias.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "video.visual_del_gancho"
+  }
+ },
+ "video": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     230
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     110
+    ],
+    "mapa": [
+     40,
+     230
+    ],
+    "ranking": [
+     40,
+     230
+    ],
+    "tarjeta": [
+     40,
+     230
+    ],
+    "tiempo": [
+     40,
+     230
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 3.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "gancho": "video.t_gancho_foto"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 4.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": true
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "ORIGINALES": {},
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [],
+   "tipo": "dict",
+   "valor": {}
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "video.colores"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "video.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "video.validar_estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "video.visual_del_gancho"
+  }
+ }
+}

@@ -73,7 +73,7 @@ LEY_ORGANICA = {"url": "https://www.oas.org/es/sla/dlc/mesicic/docs/mesicic5_gtm
 # ---- formato (decisión del usuario, 2026-11-04): menos de un minuto ----
 OBJETIVO_S, TOL = 50, 0.14            # V4: 43–57 s estimados
 TECHO_S = 59.5                        # CG7: duración real (con el bucle) por debajo del minuto
-VD.DURACIONES["congreso"] = {"s": OBJETIVO_S, "tarjetas": (0, 0), "golpes": (0, 3), "tol": TOL}
+VD.registrar_duracion("congreso", {"s": OBJETIVO_S, "tarjetas": (0, 0), "golpes": (0, 3), "tol": TOL})
 ESCENAS = (4, 8)                      # gancho … (más el cierre)
 TIPOS_PROPIOS = ("hemiciclo", "foto", "cita")
 CARACTERES = {"hemiciclo": (40, 260), "foto": (30, 210), "cita": (30, 210)}
@@ -901,18 +901,16 @@ def aplicar_extension(trabajo):
     HI.H_ACTUAL = {"fotos": VD.fotos_trabajo(trabajo), "citas": LEY.get("citas") or [], "hechos": [], "cifras": {}}
     if ORIGINALES:
         return
-    ORIGINALES.update(estructura=VD.validar_estructura, reglas=VD.reglas_gancho)
-    VD.NARRACION_VIDEO = False
-    VD.CIERRE_ANTES_S = 0.0
-    VD.TIPOS = VD.TIPOS + tuple(t for t in TIPOS_PROPIOS if t not in VD.TIPOS)
-    VD.CARACTERES.update(CARACTERES)
-    VD.SIN_HUECO = VD.SIN_HUECO + TIPOS_PROPIOS
-    VD.TRANSICIONES["portal"] = "fade"
-    VD.CONSTRUCTORES.update(gancho=t_gancho, hemiciclo=t_hemiciclo, foto=HI.t_foto, cita=HI.t_cita)
-    VD.TRANSICION_DE.update(hemiciclo="portal", foto="tarjeta", cita="texto")
-    VD.NO_APLICA_REAL.append(de_video_que_no_aplica)   # sin promesa: P5 tampoco se mide sobre la voz real
-    VD.validar_estructura = estructura
-    VD.reglas_gancho = reglas_gancho
+    orig = VD.registrar_flujo(
+        "congreso",
+        ajustes={"NARRACION_VIDEO": False, "CIERRE_ANTES_S": 0.0},
+        tipos=TIPOS_PROPIOS, caracteres=CARACTERES, sin_hueco=TIPOS_PROPIOS,
+        transiciones={"portal": "fade"},
+        constructores={"gancho": t_gancho, "hemiciclo": t_hemiciclo, "foto": HI.t_foto, "cita": HI.t_cita},
+        transicion_de={"hemiciclo": "portal", "foto": "tarjeta", "cita": "texto"},
+        no_aplica_real=(de_video_que_no_aplica,),   # sin promesa: P5 tampoco se mide sobre la voz real
+        reemplazos={"validar_estructura": estructura, "reglas_gancho": reglas_gancho})
+    ORIGINALES.update(estructura=orig["validar_estructura"], reglas=orig["reglas_gancho"])
 
 
 def de_video_que_no_aplica(x):
