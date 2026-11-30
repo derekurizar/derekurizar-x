@@ -480,8 +480,10 @@ def encuadrar(r, R, clase, fi, V, mira=None):
     if mira is None and cp_mira is not None:   # la ficha dice adónde mirar (una pieza sin x/y de la que no se sabe el centro: volcanes)
         mira = cp_mira
     if mira is not None:
-        k0["mira"] = list(mira)
-        que = "mira %s (--mira)" % json.dumps(list(mira))
+        # m561: `camara_prueba.mira` puede ser un LUGAR (del set o de los que publica la pieza: «presa», «<id>.presa»), para
+        # que la hoja de un escenario grande muestre lo que pide el brief; una lista son coordenadas
+        k0["mira"] = mira if isinstance(mira, str) else list(mira)
+        que = "mira %s (%s)" % (json.dumps(k0["mira"], ensure_ascii=False), "`camara_prueba` de la ficha" if mira is cp_mira else "--mira")
     elif c:
         cx, cy = c[0], c[1]
         if S.escala != "pais":   # un mundo de cerca: la cámara no puede mirar fuera de su caja (M3D2)

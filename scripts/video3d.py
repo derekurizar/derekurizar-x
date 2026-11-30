@@ -36,6 +36,7 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
                                      cámara que falla, el rango de azimut y elevación que pasa; con una marca, su `alto`
                                      y su ventana (m471)
   aplicar TRABAJO --escena N --agregar CLASE --set CLAVE=VALOR …   un elemento NUEVO en la escena (m514)
+  aplicar TRABAJO --escena N --elemento CLASE:I --borrar            quita ese elemento entero (m559)
   aplicar TRABAJO --elemento caption --set tiktok="…"              el texto de publicación, sin tocar los tiempos (m467)
   aplicar TRABAJO --voz N --cambia "frase" --por-texto "frase"     cambia una frase de la voz y sus anclas; luego se regraba (m531)
   aplicar TRABAJO --sugerir bucle    el cierre termina en el encuadre del gancho, si pasa los gates (C3D10, m460)
@@ -1150,6 +1151,20 @@ def revisar_guion(g, st, trabajo):
         # m371: cuándo entra el velo (opcional): una frase que la voz del cierre dice o segundos desde que empieza
         if c.get("velo_dice") and not buscar(estimadas(xc["voz"]), c["velo_dice"], c.get("velo_vez", 1)):
             fallas.append("C3D2 el cierre: `velo_dice` «%s» no es una frase que su voz dice" % c["velo_dice"])
+        # m560: una marca (o una anotación con texto) del cierre que nace en la frase del velo, o después, vive entera
+        # detrás de la frase final: nadie la lee (chixoy-hasta-tu-casa, 2026-11-30: los últimos 6 s). Falla en los
+        # TRABAJOS de la ola I; en los anteriores, aviso
+        pv = buscar(estimadas(xc["voz"]), c["velo_dice"], c.get("velo_vez", 1)) if c.get("velo_dice") else None
+        for clase_v in ("marcas", "anotaciones") if pv else ():
+            for i_v, o_v in enumerate(c.get(clase_v) or []):
+                if not (isinstance(o_v, dict) and o_v.get("dice") and (o_v.get("texto") or "").strip()):
+                    continue
+                po = buscar(estimadas(xc["voz"]), o_v["dice"], o_v.get("vez", 1))
+                if po and po[0] >= pv[0]:
+                    (fallas if de_ola_i(st) else avisos).append(
+                        "C3D8 el cierre: %s:%d «%s» nace en «%s», cuando ya entró el velo («%s»): queda detrás de la frase final. Ánclala "
+                        "antes del velo, atrasa `velo_dice` o quítala (aplicar --escena %s --elemento %s:%d --borrar)"
+                        % (clase_v, i_v, o_v["texto"].strip()[:40], o_v["dice"], c["velo_dice"], c.get("n"), clase_v, i_v))
         vd = c.get("velo_desde_s")
         if vd is not None and not (isinstance(vd, (int, float)) and not isinstance(vd, bool) and vd >= 0):
             fallas.append("C3D8 `velo_desde_s` va en segundos (≥ 0) desde que empieza el cierre")
@@ -2630,6 +2645,48 @@ def aplicar_caption(a, trabajo, ruta, original, g):
     return 0
 
 
+def aplicar_borrar(a, trabajo, ruta, original, g):
+    """m559: quita un elemento ENTERO de una escena (la marca que sobra), el espejo de --agregar: --escena N --elemento
+    CLASE:I --borrar. Rastro en guion.ajustes (`antes` guarda el elemento, `borrado: true`) y los mismos gates; si fallan,
+    se deshace. Con voz real se queda si solo quedan fallas que ya estaban (y al menos una menos), como un ajuste."""
+    clase, _, idx = (a.elemento or "").partition(":")
+    if a.escena is None or clase not in CLASES_AGREGAR or not idx.isdigit():
+        return falla("--borrar va con --escena N y --elemento CLASE:I (CLASE en %s)" % ", ".join(CLASES_AGREGAR))
+    if a.set or a.quitar or getattr(a, "agregar", None) or getattr(a, "sugerir", None):
+        return falla("--borrar quita el elemento entero: no va con --set, --quitar, --agregar ni --sugerir")
+    esc_n = next((e for e in g.get("escenas") or [] if isinstance(e, dict) and e.get("n") == a.escena), None)
+    lista = (esc_n or {}).get(clase)
+    if not isinstance(lista, list) or int(idx) >= len(lista):
+        return falla("la escena %s no tiene %s" % (a.escena, a.elemento))
+    antes = lista.pop(int(idx))
+    if not lista:
+        esc_n.pop(clase, None)
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": a.escena, "elemento": a.elemento, "antes": antes,
+                                        "cambios": {}, "quita": [], "borrado": True, "por": a.por or ""})
+    escribir(ruta, g)
+    ruta_t = os.path.join(trabajo, "tiempos.json")
+    con_voz = os.path.exists(ruta_t) and bool(leer(ruta_t).get("real"))
+    pasos = [["guion", trabajo, "--check"]] + ([["tiempos", trabajo]] if con_voz else [])
+    paso, fallas = gates_aplicar(pasos, con_voz)
+    if paso:
+        nuevo = open(ruta, encoding="utf-8").read()
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        _, previas = gates_aplicar(pasos, con_voz)   # deja locucion.json, tiempos.json y maqueta.json como estaban
+        if not (con_voz and paso[0] == "tiempos" and set(fallas) < set(previas)):
+            print("\n".join(fallas)[:3000])
+            return falla("`%s` falla sin %s: deshecho (guion.json como estaba)" % (paso[0], a.elemento))
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(nuevo)
+        gates_aplicar(pasos, con_voz)
+        print("elemento borrado · escena %d · %s · arregla %d falla(s); quedan %d que ya estaban:\n%s"
+              % (a.escena, a.elemento, len(set(previas) - set(fallas)), len(fallas), "\n".join(fallas)[:2000]))
+        return 0
+    print("elemento borrado · escena %d · %s · %s ok (los índices de %s que le seguían bajan uno)"
+          % (a.escena, a.elemento, " + ".join(p_[0] for p_ in pasos), clase))
+    return 0
+
+
 def cmd_aplicar(a):
     """m303: un ajuste de lo que se VE en un guion que ya tiene voz (la ventana de una marca, una clave de cámara, la
     duración de un titular) sin editar guion.json a mano ni lanzar un retoque del Workflow por un campo. Solo toca los
@@ -2643,6 +2700,8 @@ def cmd_aplicar(a):
         return aplicar_voz(a, trabajo, ruta, original, g)
     if getattr(a, "sugerir", None) == "bucle":
         return aplicar_bucle(a, trabajo, ruta, original, g)
+    if getattr(a, "borrar", False):
+        return aplicar_borrar(a, trabajo, ruta, original, g)
     if getattr(a, "agregar", None):
         # m514: un elemento NUEVO (el rótulo que faltaba) sin lanzar al director: se añade vacío al final de su lista y
         # los --set lo llenan; mismo rastro (antes: null) y mismo deshacer si los gates fallan
@@ -2846,6 +2905,7 @@ def main():
     s.add_argument("--escena", type=int, help="la escena del elemento (no va con portada_t)")
     s.add_argument("--elemento", help="CLASE:I (camara:1, marcas:0, cifras:0, eventos:2, anotaciones:0), titular, portada_t (m415: --set valor=S) o caption (m467: --set tiktok=\"…\")")
     s.add_argument("--agregar", metavar="CLASE", help="m514: crea un elemento nuevo de esa clase en la escena (marcas, cifras, anotaciones, eventos, camara) con los --set")
+    s.add_argument("--borrar", action="store_true", help="m559: quita el elemento entero (--escena N --elemento CLASE:I), con rastro y los mismos gates")
     s.add_argument("--voz", type=int, metavar="N", help="m531: cambia una frase de la VOZ de la escena N (con --cambia y --por-texto) y sus anclas; después se regraba esa escena")
     s.add_argument("--cambia", help="con --voz: la frase de hoy, literal")
     s.add_argument("--por-texto", dest="por_texto", help="con --voz: la frase nueva")

@@ -135,6 +135,33 @@ rc, sal = aplicar(T2, escena=3, agregar="eventos", set=["tipo=no-existe", "dur=1
 ok(rc == 1 and len(leer(os.path.join(T2, "guion.json"))["escenas"][2]["eventos"]) == n_ev + 1, "m514: un evento que no está en el catálogo se deshace: %s" % sal[-300:])
 rc, sal = aplicar(T2, escena=3, agregar="titular", set=["texto=x"])
 ok(rc == 1, "m514: --agregar solo crea elementos de lista")
+# ---- m559: --borrar quita un elemento entero con rastro (el espejo de --agregar); mal pedido o fuera de rango, no toca nada
+rc, sal = aplicar(T2, escena=3, elemento="eventos:%d" % n_ev, borrar=True)
+g2 = leer(os.path.join(T2, "guion.json"))
+ok(rc == 0 and len(g2["escenas"][2].get("eventos") or []) == n_ev and g2["ajustes"][-1].get("borrado") is True
+   and (g2["ajustes"][-1]["antes"] or {}).get("tipo") == "resaltar", "m559: aplicar --borrar debía quitar el evento con rastro: %s" % sal[-400:])
+antes_txt = open(os.path.join(T2, "guion.json"), encoding="utf-8").read()
+rc, sal = aplicar(T2, escena=3, elemento="eventos:99", borrar=True)
+ok(rc != 0 and open(os.path.join(T2, "guion.json"), encoding="utf-8").read() == antes_txt, "m559: borrar un índice que no existe falla sin tocar el guion")
+rc, sal = aplicar(T2, escena=3, elemento="eventos:0", borrar=True, set=["dur=1.0"])
+ok(rc != 0 and open(os.path.join(T2, "guion.json"), encoding="utf-8").read() == antes_txt, "m559: --borrar no va con --set")
+rc, sal = aplicar(T2, escena=3, elemento="titular", borrar=True)
+ok(rc != 0, "m559: --borrar solo quita elementos de lista")
+rc, sal = aplicar(T2, escena=1, elemento="camara:0", borrar=True)   # el gancho sin su primera clave de cámara no pasa los gates
+ok(rc != 0 and open(os.path.join(T2, "guion.json"), encoding="utf-8").read() == antes_txt, "m559: un borrado que rompe los gates se deshace: rc %s · %s" % (rc, sal[-300:]))
+# ---- m560: una marca del cierre que nace con el velo (o después) queda detrás de la frase final
+def _velo(dice_marca):
+    def cambio(g):
+        c = next(e for e in g["escenas"] if e.get("tipo") == "cierre")
+        c["velo_dice"] = "debajo de"
+        c["marcas"] = [dict(copy.deepcopy(g["escenas"][1]["marcas"][0]), dice=dice_marca)]
+    return cambio
+fa, _ = revisar(_velo("los mismos pueblos"))
+ok(hay(fa, "cuando ya entró el velo"), "m560: una marca del cierre anclada después del velo debía fallar: %s" % fa[-3:])
+fa, av = revisar(_velo("los mismos pueblos"), st=ST)
+ok(not hay(fa, "cuando ya entró el velo") and hay(av, "cuando ya entró el velo"), "m560: en un TRABAJO anterior a la ola I es aviso")
+fa, av = revisar(_velo("La falla"))
+ok(not hay(fa + av, "cuando ya entró el velo"), "m560: una marca que nace antes del velo no cuenta")
 # ---- m471: --sugerir con una marca prueba otros `alto` y deja el guion como estaba
 antes = open(os.path.join(T2, "guion.json"), encoding="utf-8").read()
 V3.SUGERIR_ALTO, V3.SUGERIR_DURA = (60,), (2.0,)

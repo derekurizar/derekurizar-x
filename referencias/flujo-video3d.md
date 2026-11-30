@@ -339,6 +339,8 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
   deja solo si pasa los gates (C3D10, m460).
 - **`--agregar CLASE`** (`marcas`, `cifras`, `anotaciones`, `eventos`, `camara`): crea un elemento nuevo en la escena con
   sus `--set`; mismo rastro (`antes: null`) y mismo deshacer (m514).
+- **`--elemento CLASE:I --borrar`:** quita ese elemento entero (la marca que sobra), con rastro (`borrado: true`) y los
+  mismos gates (m559). Una marca del cierre que nace con el velo, o después, falla C3D8: queda detrás de la frase final (m560).
 - **`--elemento caption --set tiktok="…"`:** corrige el texto de publicación sin tocar los tiempos (m467).
 - **`--elemento mundos.<mundo>.<pieza> --set RUTA=VALOR`** (o `mundo.<pieza>` con un solo mundo): ajusta una pieza de
   mundo; `RUTA` es un parámetro o un camino dentro de él (`claves:2.t=31.5`, `claves:0.dice="tocó tierra"`). **Una clave

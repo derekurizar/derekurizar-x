@@ -487,7 +487,8 @@ elementos; un texto numérico («105») también vale.
 sobre el que se arma su maqueta mínima (`"esquema_liso"`: un suelo liso, sin la autopista de `esquema_carretera`; m510)
 y `camara_prueba: {mira, azimut, elevacion, dist}` = la cámara de su hoja (una pieza en corte o de frente no se lee con
 azimut 0 y elevación 40; `mira` dice adónde mirar cuando la pieza no tiene `x`/`y` y el check no sabe dónde está, como
-`volcanes`; m513). El `ejemplo` tiene que verse SOLO: un evento que depende de otro (`acelerar` suelta lo que un `frenar`
+`volcanes`, y puede ser un lugar con nombre, también de los que publica la pieza: `"mira": "presa"` enseña la cortina de
+un escenario grande en vez de su centro; m513, m561). El `ejemplo` tiene que verse SOLO: un evento que depende de otro (`acelerar` suelta lo que un `frenar`
 detuvo) lleva un ejemplo que cambie algo sin él, y uno que actúa sobre una pieza la declara en `necesita`: el tipo
 («luces»: entra su ejemplo) o `{tipo, …}` con los parámetros que esa pieza lleva EN LA PRUEBA (las luces apagadas que
 `encender` prende; el flujo sobre los carriles de la avenida que `cerrarcalle` cierra). Un evento que necesita que otro haya pasado antes lo declara en `prepara` (la lista de eventos

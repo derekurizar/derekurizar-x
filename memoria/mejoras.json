@@ -6149,7 +6149,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "`aplicar` no puede quitar un elemento entero (una marca que sobra): solo cambia o quita claves. La marca del cierre que quedaba detrás del texto final hubo que reubicarla (otro lugar y otra ventana) en vez de quitarla.",
       "propuesta": "`aplicar --escena N --elemento marcas:0 --borrar` (con rastro en guion.ajustes y los mismos gates), el espejo de `--agregar`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m560",
@@ -6160,7 +6160,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "El director puso en el cierre una marca que nace en la misma frase que el velo (`velo_dice`): queda detrás del texto final los últimos 6 s y ningún gate lo ve.",
       "propuesta": "En guion --check: una marca o anotación de etiqueta del cierre cuya ventana empieza en o después del velo es falla (o se recorta sola al segundo del velo).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m561",
@@ -6171,7 +6171,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "`check` siempre apunta la cámara al centro del ejemplo: en un escenario grande (embalsecanon) lo que pide el brief (la cortina, las compuertas) queda fuera de cuadro en la hoja.",
       "propuesta": "Campo `prueba_camara` en la ficha (mira un lugar publicado, con azimut y dist) para que la hoja muestre lo que importa.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m562",
