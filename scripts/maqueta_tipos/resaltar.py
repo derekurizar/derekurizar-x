@@ -16,7 +16,10 @@ def resolver(e, X, que):
     if e.get("lugar") is None:
         raise X.m3.Falla("M3D2", "%s: resaltar lleva `pieza` (el id de una pieza) o `lugar` (%s)" % (que, "un lugar del set, de mundo.lugares o [lon, lat]"))
     l = X.lugar(e["lugar"], que)
-    return {"lugar": e["lugar"] if isinstance(e["lugar"], str) else "", "x": l["x"], "y": l["y"]}
+    r = {"lugar": e["lugar"] if isinstance(e["lugar"], str) else "", "x": l["x"], "y": l["y"]}
+    if l.get("lev"):    # m503: un lugar que una pieza publica a una altura (un tablero): el halo va ahí, no en el suelo de abajo
+        r["lev"] = l["lev"]
+    return r
 
 
 def _donde(e, G):

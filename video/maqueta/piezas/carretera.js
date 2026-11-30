@@ -6,6 +6,10 @@
 // pieza cruza a nivel (las rampas de un trébol), `libre` deja la vía lisa (salvo el exclusivo, con `exclusivo_en_libre`). Sus caminos («<id>», «<id>.carril-k»,
 // «<id>.exclusivo-1/2») ya vienen en ctx.caminos. «resaltar» la pieza aviva sus líneas; con `elemento`, la vía entera se
 // enciende en el acento.
+// PUENTES (m503): donde su arteria pasa por un puente tendido del set (`p.puentes`: los planos que resuelve
+// scripts/maqueta_tipos/_tablero.py), la vía entera —asfalto, acera, rayas, flechas, separadores— va por el TABLERO y no por
+// el fondo del barranco, con su losa, sus vigas, sus pilas y su barandal (MAQ.TABLERO, en calles.js: la pieza lo declara en
+// `usa`). Sin puentes, todo queda como antes.
 (function (MAQ) {
   function correr(pts, d) {            // la polilínea corrida d unidades a su izquierda (como desplazar() en esquema.py)
     return pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
@@ -52,7 +56,21 @@
       const cerca = ctx.escala === "esquema", hVia = cerca ? 0.12 : 0.6, hMed = cerca ? 0.2 : 0.75, hRaya = cerca ? 0.16 : 1.1, hEnc = cerca ? 0.14 : 1.3;
       const hTinte = hVia + (cerca ? 0.01 : 0.05), hPint = hVia + (cerca ? 0.02 : 0.1), hAcera = hVia + 0.18;
       // un vértice con su color, posado sobre el suelo del mundo + lev
-      const V = (acc, x, y, lev, c) => { acc.pos.push(x, ctx.suelo(x, y) + lev, -y); acc.col.push(c.r, c.g, c.b); return acc.pos.length / 3 - 1; };
+      // m503: `piso` es el de la pieza que se arma: null (el suelo del mundo) o, si pasa por un puente, su tablero
+      const T = MAQ.TABLERO; let piso = null;
+      const V = (acc, x, y, lev, c) => { acc.pos.push(x, (piso || ctx.suelo)(x, y) + lev, -y); acc.col.push(c.r, c.g, c.b); return acc.pos.length / 3 - 1; };
+      const banda = (acc, pts, ancho, lev, paso, color) => { if (piso) T.banda(ctx, acc, pts, ancho, lev, paso, color, piso); else malla.banda(acc, pts, ancho, lev, paso, color); };
+      const poli = (acc, flat, lev, color) => {       // como malla.poligono, sobre el piso de la pieza
+        if (!piso) return malla.poligono(acc, flat, lev, color);
+        const pts = []; for (let i = 0; i + 1 < flat.length; i += 2) pts.push(new ctx.THREE.Vector2(flat[i], flat[i + 1]));
+        if (pts.length < 3) return;
+        if (ctx.THREE.ShapeUtils.isClockWise(pts)) pts.reverse();
+        const base = acc.pos.length / 3;
+        for (const q of pts) { acc.pos.push(q.x, piso(q.x, q.y) + lev, -q.y); acc.col.push(color.r, color.g, color.b); }
+        for (const t of ctx.THREE.ShapeUtils.triangulateShape(pts, [])) acc.idx.push(base + t[0], base + t[1], base + t[2]);
+      };
+      // una línea que va por el tablero lleva su altura por punto (el quinto valor de pegar, m372), sobre el suelo del mundo
+      const subir = (pts) => !piso ? pts : T.densa(pts, 8, piso.zona).map((q) => [q[0], q[1], undefined, 0, piso(q[0], q[1]) - ctx.suelo(q[0], q[1]) + ctx.relieve(q[0], q[1])]);
       // una pared vertical a lo largo de pts, de lev0 a lev1, sombreada por su normal (a la izquierda de la marcha si s > 0)
       function pared(acc, pts, lev0, lev1, color, s) {
         const d = densa(pts, 12);
@@ -81,7 +99,7 @@
         const P = (u, v) => [x + dx * u - dy * v, y + dy * u + dx * v];
         const a = 0.075 * L, h = 0.36 * L, w = 0.2 * L, u0 = -L / 2, u1 = L / 2 - h, u2 = L / 2;
         const pts = [P(u0, -a), P(u1, -a), P(u1, -w), P(u2, 0), P(u1, w), P(u1, a), P(u0, a)];
-        malla.poligono(acc, pts.flat(), lev, color);
+        poli(acc, pts.flat(), lev, color);
       }
       return piezas.map((p, ip) => {
         const n2 = p.carriles / 2, w = p.ancho_carril, med = p.mediana, ancho = p.carriles * w + med + 2.4;
@@ -89,9 +107,11 @@
         // `exclusivo_en_libre`: el carril exclusivo (su tinte y sus separadores) sigue pintado dentro de los lugares libres,
         // donde el bus que corre por él cruza el nudo (sin acera ni flechas: eso sigue liso)
         const libreExc = p.exclusivo_en_libre ? [] : libre;
+        const PU = T && p.puentes && p.puentes.length ? p.puentes.map(T.plano) : [];
+        piso = PU.length ? T.piso(ctx, PU) : null;
         const acc = malla.nueva();
-        malla.banda(acc, p.eje, ancho, hVia, 15, tonos.asfalto);
-        if (med > 1.2) malla.banda(acc, p.eje, med - 0.6, hMed, 15, tonos.verde.clone().lerp(tonos.asfalto, 0.4));
+        banda(acc, p.eje, ancho, hVia, 15, tonos.asfalto);
+        if (med > 1.2) banda(acc, p.eje, med - 0.6, hMed, 15, tonos.verde.clone().lerp(tonos.asfalto, 0.4));
         // el centro del carril k (1…N) y su sentido: los 1…N/2 a la derecha del eje, en su sentido; los demás, al revés
         const centroK = (k) => k <= n2 ? -(med / 2 + (k - 0.5) * w) : med / 2 + (k - n2 - 0.5) * w;
         // la acera y el bordillo, a cada lado (fuera de los lugares libres)
@@ -101,14 +121,19 @@
             const borde = correr(p.eje, s * ancho / 2), afuera = correr(p.eje, s * (ancho / 2 + anchoAc));
             for (const tr of fuera(borde, libre, 6)) {
               pared(acc, tr, hVia - 0.05, hAcera, canto, -s);                     // la cara del bordillo hacia la calzada
-              malla.banda(acc, correr(tr, s * 0.15), 0.3, hAcera + 0.005, 6, canto);  // su canto, más claro
+              banda(acc, correr(tr, s * 0.15), 0.3, hAcera + 0.005, 6, canto);  // su canto, más claro
             }
-            for (const tr of fuera(correr(p.eje, s * (ancho / 2 + anchoAc / 2)), libre, 6)) malla.banda(acc, tr, anchoAc - 0.3, hAcera, 8, acera);
+            for (const tr of fuera(correr(p.eje, s * (ancho / 2 + anchoAc / 2)), libre, 6)) banda(acc, tr, anchoAc - 0.3, hAcera, 8, acera);
             for (const tr of fuera(afuera, libre, 6)) pared(acc, tr, -0.2, hAcera, acera.clone().multiplyScalar(0.85), s);   // la cara de afuera, al suelo
           }
         }
         const mat = malla.material({ desfase: 2 });
         malla.poner(acc, mat, 2);
+        // la obra de sus puentes: losa, vigas, pilas, estribos, barandal y terraplenes (lo que las calles ya pusieron no se repite)
+        let matObra = null;
+        if (piso) { const ob = malla.nueva();
+          PU.forEach((P, k) => { const tr = T.enZona(p.eje, P); if (tr.length > 1) T.obra(ctx, ob, tr, T.medioCarretera(p), P, p.id + ":" + k, p.bordillo ? hAcera : hVia); });
+          if (ob.pos.length) { matObra = malla.material({}); malla.poner(ob, matObra, 2); } }
         // lo pintado y lo que va encima de la calzada: el tinte del exclusivo, sus separadores y las flechas
         const pin = malla.nueva(), sep = malla.nueva();
         const tono = (tonos[p.tono_exclusivo] || tonos.secundario).clone();
@@ -116,7 +141,7 @@
           const tinte = tonos.asfalto.clone().lerp(tono, ES.noche ? 0.42 : 0.55), bloque = tonos.borde.clone().lerp(tono, 0.4);
           for (const k of exc) {
             const c = centroK(k);
-            for (const tr of fuera(correr(p.eje, c), libreExc, 6)) malla.banda(pin, tr, w - 0.2, hTinte, 8, tinte);
+            for (const tr of fuera(correr(p.eje, c), libreExc, 6)) banda(pin, tr, w - 0.2, hTinte, 8, tinte);
             // separadores en los bordes del carril que dan a otro carril (no a la orilla ni a una mediana alzada)
             for (const lado of [-1, 1]) {
               const b = c + lado * w / 2, orilla = Math.abs(Math.abs(b) - (med / 2 + n2 * w)) < 0.01, junto = Math.abs(Math.abs(b) - med / 2) < 0.01;
@@ -139,7 +164,7 @@
         if (pin.pos.length) { matPin = malla.material({ desfase: 3 }); malla.poner(pin, matPin, 3); }
         if (sep.pos.length) { matSep = malla.material({ desfase: 1 }); malla.poner(sep, matSep, 3); }
         const A = CFG.ruta.ancho, L = [];
-        const linea = (pts, color, ancho_px, alfa, extra) => { const c = ctx.cinta(ctx.pegar(pts, 8, hRaya), color, ancho_px, alfa, 6, extra); L.push(c); return c; };
+        const linea = (pts, color, ancho_px, alfa, extra) => { const c = ctx.cinta(ctx.pegar(subir(pts), 8, hRaya), color, ancho_px, alfa, 6, extra); L.push(c); return c; };
         // la central: doble si no hay mediana; si la hay, sus dos orillas
         for (const s of [1, -1]) linea(correr(p.eje, s * Math.max(0.25, med / 2)), central, A * 0.75, 0.95);
         for (const s of [1, -1]) {
@@ -149,10 +174,10 @@
         ctx.linea(p.id, L[0]);
         let enc = null;
         if (ctx.M.eventos.some((e) => e.pieza === p.id && e.indice !== undefined)) {
-          const a = malla.nueva(); malla.banda(a, p.eje, ancho + 2, hEnc, 15, tonos.acento);
+          const a = malla.nueva(); banda(a, p.eje, ancho + 2, hEnc, 15, tonos.acento);
           enc = malla.material({ alfa: 0, desfase: 3 }); malla.poner(a, enc, 5);
         }
-        return { id: p.id, mats: [mat, matPin, matSep].filter(Boolean), enc };
+        return { id: p.id, mats: [mat, matPin, matSep, matObra].filter(Boolean), enc };
       });
     },
     en(t, lista, ctx) {

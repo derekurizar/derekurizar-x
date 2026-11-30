@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "_comentario": "Caso de prueba del TABLERO de un puente (m503) sobre el set capital-norte: la cámara baja hacia el puente Belice (CA-9 Norte, zona 6; el lugar sale de sus vías de OpenStreetMap) de ≈ 3000 m a ≈ 600 m. Las calzadas de la capa calles y la carretera `atlantico` cruzan el barranco por su tablero (losa, vigas, pilas, barandal y terraplenes de acceso) y un bus lo cruza por un carril. No es un video: los textos son de relleno.",
+  "estilo": "color",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 14.0,
+  "protagonista": "atlantico",
+  "mundo": {
+    "escala": "ciudad",
+    "set": "capital-norte",
+    "exageracion": 1.5,
+    "piezas": [
+      {
+        "id": "parques",
+        "tipo": "zona",
+        "area": "parques",
+        "tono": "verde",
+        "opacidad": 0.5,
+        "borde": false
+      },
+      {
+        "id": "agua",
+        "tipo": "agua"
+      },
+      {
+        "id": "calles",
+        "tipo": "calles"
+      },
+      {
+        "id": "atlantico",
+        "tipo": "carretera",
+        "camino": "atlantico",
+        "carriles": 4
+      },
+      {
+        "id": "edificios",
+        "tipo": "edificios"
+      },
+      {
+        "id": "bus",
+        "tipo": "actor",
+        "objeto": "bus",
+        "camino": "atlantico.carril-1",
+        "tamano": 2,
+        "claves": [
+          {
+            "t": 0,
+            "s": 10,
+            "vel_kmh": 45
+          }
+        ]
+      }
+    ]
+  },
+  "camara": [
+    {
+      "t": 0.0,
+      "mira": "puente-belice",
+      "dist_m": 3000,
+      "azimut": 0,
+      "elevacion": 58
+    },
+    {
+      "t": 5.0,
+      "mira": "puente-belice",
+      "dist_m": 1300,
+      "azimut": -18,
+      "elevacion": 38
+    },
+    {
+      "t": 9.0,
+      "mira": "puente-belice",
+      "dist_m": 600,
+      "azimut": -32,
+      "elevacion": 24
+    },
+    {
+      "t": 14.0,
+      "mira": "puente-belice",
+      "dist_m": 600,
+      "azimut": -42,
+      "elevacion": 20
+    }
+  ],
+  "eventos": [
+    {
+      "t": 0.0,
+      "dur": 2.6,
+      "tipo": "resaltar",
+      "lugar": "puente-belice"
+    },
+    {
+      "t": 4.0,
+      "dur": 3.0,
+      "tipo": "resaltar",
+      "pieza": "atlantico",
+      "elemento": "puente-belice"
+    }
+  ],
+  "marcas": [
+    {
+      "t": 3.0,
+      "hasta": 8.5,
+      "lugar": "puente-belice",
+      "texto": "Puente Belice",
+      "sub": "prueba"
+    }
+  ],
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "hasta": 3.0,
+        "kicker": "Maqueta de prueba",
+        "texto": "El norte de la capital"
+      }
+    ],
+    "cifras": [],
+    "palabras": [],
+    "progreso": {
+      "actos": [
+        0.0,
+        6.0
+      ]
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Calles, edificios y lugares: © OpenStreetMap (ODbL)",
+    "handle": "@DerekUrizar",
+    "seguir": {
+      "t": 3.0,
+      "dur": 2.0
+    },
+    "cierre": {
+      "t": 10.8,
+      "frase": "Esto es una prueba.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  }
+}

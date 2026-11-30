@@ -4994,7 +4994,7 @@
       "archivo": "scripts/maqueta_tipos/trebol.py",
       "problema": "m375 dejó bridge/nivel de OSM marcados en calles.json (49 puentes, 105 niveles), pero trebol.py aún deduce los niveles de los cruces.",
       "propuesta": "Que trebol.py lea `puente` y `nivel` de calles.json.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m455",
@@ -5533,7 +5533,7 @@
       "archivo": "scripts/build_set3d.py",
       "problema": "El set capital termina en lon -90.49 y deja fuera el puente Belice (zona 6, -90.485). El lugar real tuvo que ir como esquema.",
       "propuesta": "Ampliar la caja hacia el este (zonas 6, 17 y 18) o sumar un set de barrancos del norte de la ciudad, para poder dibujar el lugar real.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m504",

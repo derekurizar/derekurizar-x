@@ -1,14 +1,17 @@
 """Pieza «trebol»: el nudo de El Trébol sobre su traza REAL de OpenStreetMap (capa `calles` del set de ciudad), con volumen:
 las vías del nudo (clase autopista y primaria dentro de RADIO m del centro), sus cruces a desnivel y la altura de cada
-tramo. OSM (calles.json) no trae qué vía es puente: la altura es ILUSTRATIVA y sale de la traza (no se afirma cuántos
-tableros, niveles ni lazos tiene el nudo ni cuál es Pamplona, Bolívar o Roosevelt):
+tramo. QUÉ VÍA PASA ARRIBA en cada cruce sale de la fuente cuando la trae (m454: las marcas `puente` y `nivel` de
+calles.json, el bridge y el layer de OpenStreetMap, m375); donde no, se deduce de la traza. La altura en metros sigue siendo
+ILUSTRATIVA (no se afirma cuántos tableros tiene el nudo ni cuál es Pamplona, Bolívar o Roosevelt):
 
 1. El CENTRO: cerca de `lugar` (hasta 900 m), el punto de las autopistas donde más vías con nombre distinto se juntan a
    menos de 90 m (ahí convergen las calzadas); luego el promedio de los puntos de autopista a menos de 140 m.
 2. Las VÍAS: cada vía de la capa con algún punto a menos de RADIO m, recortada al círculo y remuestreada cada ≤ 6 m. Un
    LAZO es una vía corta que gira más de 200° (las hojas del trébol).
-3. Los CRUCES: dos vías que se cortan lejos de sus extremos (no es una incorporación). Se colorean por BFS desde la vía más
-   larga (abajo); la otra va ARRIBA. Si las dos ya están del mismo lado, sube la más corta.
+3. Los CRUCES: dos vías que se cortan lejos de sus extremos (no es una incorporación). Si en el cruce una de las dos lleva
+   en la fuente un nivel más alto que la otra (`nivel`, o `puente` = 1; sin marca, 0), ESA va arriba (y si la de abajo ya
+   va en un nivel ≥ 1, la de arriba sube dos). Si la fuente no las distingue, el respaldo: se colorean por BFS desde la vía
+   más larga (abajo) y la otra va ARRIBA; si las dos ya están del mismo lado, sube la más corta.
 4. La ALTURA de cada muestra: el máximo de H − pendiente·(d − meseta) desde cada cruce donde la vía va arriba (d por el
    grafo de las vías: sigue por las incorporaciones, así una rampa que se une a un tablero llega a su altura) y nunca más
    que pendiente·(d − meseta) desde cada cruce donde va abajo (el techo: la de abajo pasa a ras).
@@ -213,7 +216,26 @@ def _alturas(vias, cruces):
     return out
 
 
-def _nudo(cosidas, cx, cy):
+def _nivel_fuente(marcas, x, y, dx, dy):
+    """m454 · El nivel que la fuente da a la vía que pasa por (x, y) en la dirección (dx, dy): el de la marca (`nivel`, o 1 si
+    solo dice `puente`) del tramo de calles.json que pasa a ≤ 4 m y corre a lo largo de ella; 0 si ninguna (a ras)."""
+    L = math.hypot(dx, dy) or 1.0
+    dx, dy = dx / L, dy / L
+    mejor = None
+    for pts, nivel in marcas or ():
+        for a, b in zip(pts, pts[1:]):
+            ex, ey = b[0] - a[0], b[1] - a[1]
+            l2 = ex * ex + ey * ey
+            if l2 <= 0:
+                continue
+            h = min(1.0, max(0.0, ((x - a[0]) * ex + (y - a[1]) * ey) / l2))
+            if math.hypot(x - a[0] - ex * h, y - a[1] - ey * h) <= 4.0 and abs(ex * dx + ey * dy) / math.sqrt(l2) >= 0.8:
+                if mejor is None or abs(nivel) > abs(mejor):
+                    mejor = nivel
+    return mejor or 0
+
+
+def _nudo(cosidas, cx, cy, marcas=None):
     # ---- las vías del nudo
     vias, clases = [], []
     for cl, pts in cosidas:
@@ -261,7 +283,15 @@ def _nudo(cosidas, cx, cy):
                     lado[v] = 1 - lado[w]
                     cola.append(v)
     cruces = []
+    rumbo = lambda c, i: (c[min(len(c) - 1, i + 1)][0] - c[max(0, i - 1)][0], c[min(len(c) - 1, i + 1)][1] - c[max(0, i - 1)][1])
     for a, b, x, y, ia, ib in pares:
+        # m454: primero la fuente. Si las marcas de OSM ponen a una de las dos en un nivel más alto, esa va arriba
+        na, nb = (_nivel_fuente(marcas, x, y, *rumbo(vias[w], i)) for w, i in ((a, ia), (b, ib))) if marcas else (0, 0)
+        if na != nb:
+            up, dn, iu, idn = (a, b, ia, ib) if na > nb else (b, a, ib, ia)
+            h, hd = (H2, H1) if min(na, nb) >= 1 else (H1, 0.0)
+            cruces.append({"arriba": up, "abajo": dn, "i_arriba": iu, "i_abajo": idn, "h": h, "h_abajo": hd, "x": x, "y": y, "fuente": True})
+            continue
         if lado[a] != lado[b]:
             up, dn, iu, idn, h, hd = (a, b, ia, ib, H1, 0.0) if lado[a] == 1 else (b, a, ib, ia, H1, 0.0)
         else:                                       # del mismo lado: sube la más corta, un nivel más
@@ -289,11 +319,14 @@ def resolver(p, X, que):
 
     cosidas = _coser([(q["clase"], q["puntos"]) for q in calles if q["clase"] in ("autopista", "primaria")
                       and min(math.hypot(a[0] - cx, a[1] - cy) for a in q["puntos"]) < RADIO + 300])
-    vias, clases, lazo, largo, cruces = _nudo(cosidas, cx, cy)
+    # m454: lo que la fuente dice de cada tramo (bridge y layer de OSM, ya en calles.json): [(puntos, nivel)]
+    marcas = [(q["puntos"], int(q.get("nivel") or 1)) for q in calles if (q.get("puente") or q.get("nivel")) and len(q["puntos"]) >= 2
+              and min(math.hypot(a[0] - cx, a[1] - cy) for a in q["puntos"]) < RADIO + 300]
+    vias, clases, lazo, largo, cruces = _nudo(cosidas, cx, cy, marcas)
     if len(cruces) >= 2:                          # el centro de verdad: el medio de los cruces
         cx = sum(c["x"] for c in cruces) / len(cruces)
         cy = sum(c["y"] for c in cruces) / len(cruces)
-        vias, clases, lazo, largo, cruces = _nudo(cosidas, cx, cy)
+        vias, clases, lazo, largo, cruces = _nudo(cosidas, cx, cy, marcas)
     if len(vias) < 2:
         raise X.m3.Falla("M3D2", "%s: el nudo cerca de `lugar` no tiene vías en el set %s" % (que, S.id))
     z = _alturas(vias, cruces)

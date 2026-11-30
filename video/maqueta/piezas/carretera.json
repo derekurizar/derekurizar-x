@@ -1,7 +1,7 @@
 {
  "tipo": "carretera",
  "clase": "pieza",
- "cuando": "una calle o autopista que se lee como vía: carriles, acera, flechas de sentido y un carril exclusivo de bus (sus caminos tienen nombre)",
+ "cuando": "una calle o autopista que se lee como vía: carriles, acera, flechas y un carril exclusivo de bus (caminos con nombre; cruza un barranco por su puente)",
  "parametros": {
   "camino": {
    "tipo": "texto",
@@ -150,7 +150,8 @@
   "línea central",
   "flechas de sentido",
   "carril exclusivo",
-  "separadores"
+  "separadores",
+  "tablero de puente con pilas y barandal"
  ],
  "animado": false,
  "gente": false,

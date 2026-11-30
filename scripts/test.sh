@@ -2631,13 +2631,15 @@ paso "maqueta_modulo.py check --sin-render sobre eventos/onda y piezas/ruta" bas
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py pureza con render (RAPIDO=1)"; else
   paso "maqueta_modulo.py: pureza (seek doble) en eventos/onda y negativo de un módulo impuro (render)" python3 scripts/pruebas/maqueta_orquestacion.py --render
 fi
-paso "maqueta 3D: mundos pais, ciudad y esquema (escalas, recetas deterministas, M3D12, cámara por escala, set capital)" python3 scripts/pruebas/maqueta_mundos.py
+paso "maqueta 3D: mundos pais, ciudad y esquema (escalas, recetas deterministas, M3D12, cámara por escala, sets de ciudad, el tablero de un puente m503 y los niveles del trébol m454)" python3 scripts/pruebas/maqueta_mundos.py
 paso "maqueta 3D: varios mundos por video en tramos (M3D13, partir, capa global, aviso por ventana, C3D12 y construir en video3d.py)" python3 scripts/pruebas/maqueta_tramos.py
 paso "maqueta 3D: la escena viva (fichas con nivel/contiene/animado/gente, M3D15–M3D19 con negativos, C3D14–C3D18 en video3d.py)" python3 scripts/pruebas/maqueta_escena.py
 paso "maqueta 3D: el relieve de pieza (perfil, plano, malla), los lugares que publica una pieza, el flujo que se ve, el aviso M3D20 y la maqueta mínima del banco" python3 scripts/pruebas/maqueta_relieve.py
 paso "maqueta 3D: sintaxis del motor y de sus módulos (node --check sobre motor.js, capa.js y cada <clase>/<tipo>.js)" bash -c 'd=$(mktemp -d); rc=0; for f in video/maqueta/motor.js video/maqueta/capa.js video/maqueta/placa.js video/maqueta/*/*.js; do case "$f" in */three/*) continue;; esac; cp "$f" "$d/x.mjs"; node --check "$d/x.mjs" >/dev/null 2>"$d/err" || { echo "FALLA sintaxis: $f"; head -4 "$d/err"; rc=1; }; done; exit $rc'
 paso "maqueta 3D: los casos de los mundos nuevos pasan M3D1–M3D12" sh -c 'python3 scripts/maqueta3d.py check video/maqueta/fixture/esquema_carretera.json && python3 scripts/maqueta3d.py check video/maqueta/fixture/ciudad_capital.json'
 paso "set de ciudad capital completo" python3 scripts/build_set3d.py capital --check
+paso "set de ciudad capital-norte completo (el puente Belice con sus vías de OSM y su tramo marcado puente)" python3 scripts/build_set3d.py capital-norte --check
+paso "maqueta 3D: el caso del puente Belice (calles y carretera por el tablero) pasa M3D en 9:16 y 4:5" python3 scripts/maqueta3d.py check video/maqueta/fixture/ciudad_norte.json
 paso "maqueta 3D: lo que se mueve (flujo de Newell cerrado en t, cola hacia atrás sin atravesarse, cámara que sigue, anclas, respaldo de anotaciones)" python3 scripts/pruebas/maqueta_movimiento.py
 paso "maqueta 3D: el caso tráfico pasa M3D en 9:16 y 4:5" python3 scripts/maqueta3d.py check video/maqueta/fixture/trafico.json
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py flujo con render (RAPIDO=1)"; else

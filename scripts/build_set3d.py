@@ -9,6 +9,7 @@ uso:
   python3 scripts/build_set3d.py norte                Guatemala + México + el sur de EE. UU. (escala pais, ≈ 2.2 km por celda)
   python3 scripts/build_set3d.py capital              un set de ciudad (escala «ciudad»): design/sets3d/capital/
   python3 scripts/build_set3d.py capital --capa niveles     marca puentes y niveles (bridge/layer de OSM) en calles.json
+  python3 scripts/build_set3d.py capital-norte        el norte de la capital (zonas 1, 2, 5, 6 y 17): los barrancos y el puente Belice
   python3 scripts/build_set3d.py --lista              los sets que sabe armar, con su escala
 
 Dos tipos de set (la ESCALA del mundo que los usa, `mundo.escala` del maqueta.json; fuente.json → escala):
@@ -38,7 +39,9 @@ Dos tipos de set (la ESCALA del mundo que los usa, `mundo.escala` del maqueta.js
                                  una altura modesta por defecto (marcados: `con_altura` cuenta los que traen dato)
     agua.json                    lagos y estanques (polígonos) y ríos (líneas)
     zonas.json                   parques y áreas verdes (polígonos, con su nombre si lo tienen)
-    lugares.json                 los lugares de la receta de las vías y los nodos con nombre (barrios, zonas, hitos)
+    lugares.json                 los lugares de la receta de las vías, los nodos con nombre (barrios, zonas, hitos) y los
+                                 `lugares_extra` del set: un lugar que es una VÍA y no un nodo (un puente), con el id de sus
+                                 vías de OSM, la etiqueta que lo identifica, su largo y sus dos extremos
   fuente.json                    fuente, licencia, fecha de descarga y atribución de cada capa; `pie` y `pie_claves` (lo
                                  que el pie del video tiene que nombrar, M3D7)
 
@@ -46,7 +49,7 @@ Las descargas quedan en sesiones/_descargas/sets3d/<set>/ (caché: no se vuelve 
 reintenta con calma en varios espejos). El render del video nunca llama a la red: solo lee design/sets3d/<set>/.
 Python stdlib; decodifica los PNG de los mosaicos con ffmpeg. Salida: 0 ok · 1 falla · 2 uso incorrecto.
 """
-import argparse, datetime, json, math, os, re, struct, subprocess, sys, time, unicodedata, urllib.parse, urllib.request, zlib
+import argparse, contextlib, datetime, io, json, math, os, re, struct, subprocess, sys, time, unicodedata, urllib.parse, urllib.request, zlib
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTE = "set3d-build/1.0 (stdlib urllib)"
@@ -142,6 +145,30 @@ SETS = {
         # arterias con nombre que la receta de las vías no trae (m353): se arman de los tramos de la capa calles con esos
         # nombres (su eje, sin red): `--capa arterias` las rehace sobre el calles.json ya escrito
         "arterias_calles": [{"id": "reforma", "nombre": "Avenida La Reforma", "nombres": ["Avenida Reforma"], "clases": ["primaria"]}],
+    },
+    # m503: el NORTE de la capital (≈ 6.5 × 7.2 km): el centro histórico al oeste y, hacia el este, los barrancos del río Las
+    # Vacas con el puente Belice (CA-9 Norte, zona 6), que `capital` deja fuera (termina en lon −90.49); llega a las zonas 5
+    # y 17. Es un set APARTE y no una caja más grande: ampliar `capital` movería su origen (el centro de la caja) y su altura
+    # base (`base_m`, el punto más bajo) en las maquetas ya entregadas. Las dos cajas se traslapan entre lon −90.515 y −90.49
+    # (zonas 1, 2 y 5). El puente queda hacia el centro (a ≈ 40 m del eje norte-sur y ≈ 370 m al sur del centro), con el
+    # barranco entero y sus dos estribos. De la receta de vías solo pasa por aquí la arteria `atlantico`, que empieza en el
+    # estribo oeste del puente (ahí empieza el nombre «Ruta al Atlántico» en OSM) y sigue 3.9 km al este.
+    "capital-norte": {
+        "escala": "ciudad",
+        "nombre": "Ciudad de Guatemala (norte: barrancos y puente Belice)",
+        "caja": {"lon_min": -90.515, "lon_max": -90.455, "lat_min": 14.620, "lat_max": 14.685},
+        "celda_m": 15,
+        "zoom": 14,
+        "vias": "capital",                   # la misma receta de vías: trae la arteria `atlantico` (la CA-9 Norte)
+        "altura_defecto_m": 6.0,
+        "m_por_nivel": 3.0,
+        "edificio_min_m2": 15,
+        "lugares_obligatorios": ["puente-belice"],
+        # un lugar que es una VÍA y no un nodo: su punto sale de la geometría de sus vías de OSM (no de una coordenada escrita).
+        # Verificado en Overpass el 2026-11-30 (sesiones/_descargas/sets3d/capital-norte/overpass_puente_belice.json): las dos
+        # calzadas de la Ruta al Atlántico (highway = trunk, ref = CA-9 Nor), bridge = yes, layer = 1, 248 m cada una
+        "lugares_extra": [{"id": "puente-belice", "nombre": "Puente Belice", "clase": "puente", "osm_vias": [65624266, 65624269],
+                           "etiqueta": ["bridge:name", "Puente Belice"]}],
     },
 }
 DESFASE_M = 8000      # la altura se guarda como metros + DESFASE (el fondo del mar llega a −8000: la fosa se ve)
@@ -1370,7 +1397,8 @@ def capas_ciudad(sid, S, cache, salida):
     arterias = {}
     for a in receta["arterias"]:
         try:
-            r = BV.arteria(els, xy_lienzo, rc, a)
+            with contextlib.redirect_stderr(io.StringIO()):   # build_vias avisa «FALLA» y sale: aquí no es una falla
+                r = BV.arteria(els, xy_lienzo, rc, a)
         except SystemExit:   # la arteria no pasa por esta caja
             continue
         nums = [float(v) for v in re.findall(r"-?[0-9.]+", r["d"])]
@@ -1462,6 +1490,45 @@ def capas_ciudad(sid, S, cache, salida):
             continue
         clase = t.get("place") or t.get("amenity") or t.get("tourism")
         lugares[lid] = {"nombre": t["name"], "lon": round(e["lon"], 6), "lat": round(e["lat"], 6), "clase": clase, "peso": peso.get(clase, 0.5)}
+    # m503 · `lugares_extra`: un lugar que es una VÍA y no un nodo (un puente). Su punto es el medio de sus vías de OSM y sus
+    # extremos, los de esas vías: nada se escribe a mano. Cada vía tiene que seguir en la fuente con la etiqueta que la
+    # identifica (un id de OSM se puede reusar o partir): si no, el set no se arma
+    vias_osm = {e["id"]: e for e in els if e.get("type") == "way" and e.get("geometry")}
+    for ex in S.get("lugares_extra") or []:
+        clave, valor = ex["etiqueta"]
+        vs = []
+        for wid in ex["osm_vias"]:
+            e = vias_osm.get(wid)
+            if e is None or e.get("tags", {}).get(clave) != valor:
+                raise RuntimeError("lugares_extra «%s»: la vía %d de OpenStreetMap %s: verifica el lugar otra vez en la fuente"
+                                   % (ex["id"], wid, "ya no está en la caja" if e is None else "ya no lleva %s = %s" % (clave, valor)))
+            vs.append(e)
+        medios, cabos, largos = [], [[], []], []
+        for e in vs:
+            g = [(p["lon"], p["lat"]) for p in e["geometry"] if p]
+            m = [xy(*q) for q in g]
+            d = [math.hypot(b_[0] - a_[0], b_[1] - a_[1]) for a_, b_ in zip(m, m[1:])]
+            L, s_ = sum(d), 0.0
+            largos.append(L)
+            for (a_, b_), dd in zip(zip(g, g[1:]), d):       # el punto medio a lo largo de la vía
+                if s_ + dd >= L / 2:
+                    u = (L / 2 - s_) / (dd or 1)
+                    medios.append((a_[0] + (b_[0] - a_[0]) * u, a_[1] + (b_[1] - a_[1]) * u))
+                    break
+                s_ += dd
+            # sus dos cabos, cada uno con el cabo más cercano de la primera vía (las calzadas van en sentidos contrarios)
+            ref = [vs[0]["geometry"][0], vs[0]["geometry"][-1]]
+            for q in (g[0], g[-1]):
+                k = min((0, 1), key=lambda i: math.hypot(*[a_ - b_ for a_, b_ in zip(xy(*q), xy(ref[i]["lon"], ref[i]["lat"]))]))
+                cabos[k].append(q)
+        if not all(cabos) or not all(dentro(xy(*q)) for q in medios + cabos[0] + cabos[1]):
+            raise RuntimeError("lugares_extra «%s»: sus vías no caben enteras en la caja del set" % ex["id"])
+        prom = lambda qs: [round(sum(q[0] for q in qs) / len(qs), 6), round(sum(q[1] for q in qs) / len(qs), 6)]
+        lon, lat = prom(medios)
+        lugares[ex["id"]] = {"nombre": ex["nombre"], "lon": lon, "lat": lat, "clase": ex.get("clase", "via"), "peso": 1.0,
+                             "osm": ["way/%d" % w for w in ex["osm_vias"]], "etiqueta": "%s = %s" % (clave, valor),
+                             "largo_m": entero(sum(largos) / len(largos)), "extremos": [prom(cabos[0]), prom(cabos[1])],
+                             "fuente": "OpenStreetMap: el medio de %s (%s = %s)" % (" y ".join("way/%d" % w for w in ex["osm_vias"]), clave, valor)}
     with open(os.path.join(salida, "lugares.json"), "w", encoding="utf-8") as f:
         json.dump({"set": sid, "lugares": lugares}, f, ensure_ascii=False, indent=0, separators=(",", ":"))
     print("lugares: %d" % len(lugares))
@@ -1543,6 +1610,20 @@ def revisar_ciudad(sid):
     for i, l in L.items():
         if not (c["lon_min"] <= l["lon"] <= c["lon_max"] and c["lat_min"] <= l["lat"] <= c["lat_max"]):
             falla("lugares: «%s» cae fuera de la caja" % i)
+    # m503: un lugar extra (una vía: un puente) trae de dónde salió y, si es un puente, su tramo marcado `puente` en calles.json
+    # (sin la marca, las piezas `calles` y `carretera` no tienden tablero y la vía baja al fondo del barranco)
+    xy = proyector_m(S)
+    for ex in S.get("lugares_extra") or []:
+        l = L.get(ex["id"])
+        if not l:
+            continue
+        if not (l.get("osm") and l.get("fuente") and len(l.get("extremos") or []) == 2):
+            falla("lugares: «%s» (lugar extra) no trae sus vías de OSM, su fuente y sus dos extremos" % ex["id"])
+        elif ex.get("clase") == "puente":
+            x, y = xy(l["lon"], l["lat"])
+            cerca = [q for q in C["calles"] if q.get("puente") and min(math.hypot(p[0] - x, p[1] - y) for p in q["puntos"]) <= l.get("largo_m", 0) / 2 + 30]
+            if not cerca:
+                falla("calles: ningún tramo marcado `puente` junto a «%s»: sin la marca la vía no cruza por su tablero" % ex["id"])
     Fu = carga("fuente.json")
     if Fu.get("escala") != "ciudad":
         falla("fuente.json: `escala` debe ser «ciudad»")
@@ -1672,6 +1753,20 @@ def revisar(sid):
     for i, l in L.items():
         if not (c["lon_min"] <= l["lon"] <= c["lon_max"] and c["lat_min"] <= l["lat"] <= c["lat_max"]):
             falla("lugares: «%s» cae fuera de la caja" % i)
+    # m503: un lugar extra (una vía: un puente) trae de dónde salió y, si es un puente, su tramo marcado `puente` en calles.json
+    # (sin la marca, las piezas `calles` y `carretera` no tienden tablero y la vía baja al fondo del barranco)
+    xy = proyector_m(S)
+    for ex in S.get("lugares_extra") or []:
+        l = L.get(ex["id"])
+        if not l:
+            continue
+        if not (l.get("osm") and l.get("fuente") and len(l.get("extremos") or []) == 2):
+            falla("lugares: «%s» (lugar extra) no trae sus vías de OSM, su fuente y sus dos extremos" % ex["id"])
+        elif ex.get("clase") == "puente":
+            x, y = xy(l["lon"], l["lat"])
+            cerca = [q for q in C["calles"] if q.get("puente") and min(math.hypot(p[0] - x, p[1] - y) for p in q["puntos"]) <= l.get("largo_m", 0) / 2 + 30]
+            if not cerca:
+                falla("calles: ningún tramo marcado `puente` junto a «%s»: sin la marca la vía no cruza por su tablero" % ex["id"])
     Fu = carga("fuente.json")
     detalle = revisar_detalle(sid, S, d, carga, falla)
     for k in ("relieve", "fallas", "frontera", "lugares") + tuple(detalle):

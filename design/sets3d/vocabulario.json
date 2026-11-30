@@ -2407,7 +2407,7 @@
   {
    "tipo": "calles",
    "clase": "pieza",
-   "cuando": "la red de calles de una ciudad o de un esquema, por clase: el tejido sobre el que pasa todo",
+   "cuando": "la red de calles de una ciudad o de un esquema, por clase: el tejido sobre el que pasa todo (un puente de la fuente cruza su barranco por el tablero)",
    "parametros": {
     "clases": {
      "tipo": "lista",
@@ -2453,7 +2453,9 @@
     ]
    },
    "nivel": "fondo",
-   "contiene": [],
+   "contiene": [
+    "tableros de puente (donde la fuente los marca y el claro lo pide)"
+   ],
    "animado": false,
    "gente": false,
    "modulo": "piezas/calles.js",
@@ -3171,7 +3173,7 @@
   {
    "tipo": "carretera",
    "clase": "pieza",
-   "cuando": "una calle o autopista que se lee como vía: carriles, acera, flechas de sentido y un carril exclusivo de bus (sus caminos tienen nombre)",
+   "cuando": "una calle o autopista que se lee como vía: carriles, acera, flechas y un carril exclusivo de bus (caminos con nombre; cruza un barranco por su puente)",
    "parametros": {
     "camino": {
      "tipo": "texto",
@@ -3320,7 +3322,8 @@
     "línea central",
     "flechas de sentido",
     "carril exclusivo",
-    "separadores"
+    "separadores",
+    "tablero de puente con pilas y barandal"
    ],
    "animado": false,
    "gente": false,

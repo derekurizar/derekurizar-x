@@ -779,13 +779,25 @@ objeto que el resolver y los gates usan (`suelo`, `dentro`, `punto`, `lugares`, 
   dirección unitaria). Vienen de la receta del esquema y de cada `carretera` (`<id>`, `<id>.carril-k`).
 - `ctx.lugares = {id: {x, y, nombre}}`: los del mundo (ciudad y esquema) y los de `mundo.lugares`.
 
-**Sets de ciudad** (`scripts/build_set3d.py <set>`; el primero, `capital`: el centro de la Ciudad de Guatemala, zonas 1–5,
-8–11 y 13, ≈ 6.5 × 7.2 km, 1 MB). Todo en metros locales (`x = (lon − lon0)·m_lon`, `y = (lat − lat0)·m_lat`; la
+**Sets de ciudad** (`scripts/build_set3d.py <set>`; `maqueta3d.py sets` los lista). Hay dos, de ≈ 6.5 × 7.2 km cada uno, y
+se elige por lo que cubre:
+- `capital` (1 MB): el centro de la Ciudad de Guatemala, zonas 1–5, 8–11 y 13 (El Trébol, la Reforma, el Centro Histórico,
+  el puente del Incienso); siete arterias. Es el de siempre: lo que cabe en él va en él.
+- `capital-norte` (0.7 MB, m503): el norte, del Centro Histórico a los barrancos del río Las Vacas (zonas 1, 2, 5, 6 y 17), con
+  el **puente Belice** hacia el centro de la caja y la CA-9 Norte (arteria `atlantico`, que empieza en el estribo oeste del
+  puente). Para lo que `capital` deja fuera al este de lon −90.49. Es un set aparte y no una caja más grande: ampliar
+  `capital` le movería el origen y la altura base a las maquetas ya entregadas. Los dos se traslapan en las zonas 1, 2 y 5,
+  pero sus metros locales no son los mismos: un mundo usa UN set (un lugar va por `lon`/`lat` o por su id).
+
+Todo en metros locales (`x = (lon − lon0)·m_lon`, `y = (lat − lat0)·m_lat`; la
 proyección en `relieve.json`): `relieve.png` (Mapzen terrarium z14, ≈ 15 m por celda, `base_m`), `calles.json` (por clase y
 las arterias con nombre de la receta de `design/vias/<vias>.fuente.json`, de la misma consulta y caché de
 `build_vias.py`), `edificios.json` (`[altura_m, x0, y0, …]`: `height`, o `building:levels` × 3 m; sin dato, 6 m),
-`agua.json`, `zonas.json` (parques y áreas verdes, con id por su nombre) y `lugares.json` (los de la receta de las vías y
-los nodos con nombre). Atribución en `fuente.json` («© OpenStreetMap», ODbL; Mapzen); el pie la nombra (M3D7). La caja de
+`agua.json`, `zonas.json` (parques y áreas verdes, con id por su nombre) y `lugares.json` (los de la receta de las vías,
+los nodos con nombre y los `lugares_extra` del set: un lugar que es una VÍA y no un nodo, como `puente-belice`, cuyo punto
+sale del medio de sus vías de OSM y trae sus ids, la etiqueta que lo identifica, su largo y sus dos extremos; se verifica
+como una cifra y `--check` exige su tramo marcado `puente`). Cada tramo de `calles.json` lleva `puente` y `nivel` si la
+fuente los trae (bridge y layer de OSM). Atribución en `fuente.json` («© OpenStreetMap», ODbL; Mapzen); el pie la nombra (M3D7). La caja de
 `design/vias/capital.json` (26 × 34 km) se dejó para las vías: con calles menores y edificios pesaría decenas de MB.
 
 **Recetas de esquema** (`mundo.receta`; `semilla`, `tamano_m`, `carriles`, `manzana_m`, `altura_max_m`). Las calcula
@@ -809,7 +821,25 @@ uno en el acento; en contorno y plano, sus aristas en línea), `agua`, `zona` (u
 mundo o «parques», o `puntos`), `carretera` (carriles, línea central y orillas sobre el eje de la receta o una arteria del
 set). `resaltar` con `pieza` + `elemento` (un lugar) enciende en el acento el edificio o la calle de ese lugar (o la
 carretera entera). Casos de prueba: `video/maqueta/fixture/esquema_carretera.json` y `ciudad_capital.json` (los revisa
-`maqueta3d.py prueba`; sus negativos, `scripts/pruebas/maqueta_mundos.py`).
+`maqueta3d.py prueba`; sus negativos, `scripts/pruebas/maqueta_mundos.py`) y `ciudad_norte.json` (el puente Belice).
+
+**El tablero de un puente** (m503; `scripts/maqueta_tipos/_tablero.py` y `MAQ.TABLERO` en `piezas/calles.js`). Una vía
+posada sobre el suelo bajaría al fondo del barranco que su puente cruza. Donde la capa calles marca un tramo `puente` y
+bajo la recta entre sus dos cabos quedan ≥ 6 m de claro, `calles` y `carretera` lo **tienden**: la vía va por un plano de
+estribo a estribo, con su losa, sus vigas (más hondas sobre las pilas), sus pilas hasta el suelo, sus estribos y su
+barandal. Sobre suelo plano (un paso a desnivel: el relieve no trae su terraplén) nada cambia.
+- Las dos calzadas de un puente (paralelas a < 40 m) y la `carretera` que pasa por ellas comparten UN plano; una vía partida
+  en varios tramos de OSM es una sola recta. Lo que se encima no repite barandal, vigas ni pilas.
+- **El estribo.** El relieve (≈ 15–30 m por celda) redondea el borde del barranco: en el cabo del puente el suelo ya va cuesta
+  abajo (en el puente Belice, 13 m por debajo del borde). El plano sale de donde el acceso deja de subir (hasta 80 m por la
+  vía que sigue del puente) y entre ese punto y el cabo la vía va sobre un **terraplén** con sus muros. El tablero, sus
+  pilas y su barandal van solo entre los dos cabos que da OSM: el largo del puente no se toca.
+- **Lo que pasa por encima va por el tablero**: los caminos de la `carretera` («<id>», «<id>.carril-k») llevan su altura por
+  punto (`[x, y, s, 0, z]`), así un `actor`, un `flujo` o un `trazo` lo cruzan; y los lugares del mundo que caen sobre el
+  tablero se publican con su `lev`: una marca, la cámara o un «resaltar» que nombran `puente-belice` miran el tablero.
+- El plano nunca queda bajo tierra (donde el suelo sube sobre él, la vía sigue el suelo). La altura sale del relieve: el
+  video no afirma cuántos metros tiene el puente ni cuántas pilas (las pilas son genéricas, cada ≈ 42–90 m).
+`trebol` lee de la misma fuente qué vía pasa arriba en cada cruce (`puente` y `nivel`, m454) y solo deduce donde no la trae.
 
 ## Motor Blender (`scripts/maqueta_blender.py` + `video/maqueta/placa.js`)
 

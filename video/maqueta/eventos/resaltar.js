@@ -33,7 +33,7 @@
         (ctx.cuadro.elementos[e.pieza] = ctx.cuadro.elementos[e.pieza] || []).push({ i: e.indice, k: suave(0, 0.3, tr) * suave(e.dur, e.dur - 0.4, tr) });
       } else if (e.pieza) ctx.cuadro.brillo[e.pieza] = 1 + 0.9 * suave(0, 0.3, tr) * suave(e.dur, e.dur - 0.4, tr) * (0.8 + 0.2 * Math.cos(tr / 1.2 * Math.PI * 2));
       if (e.pieza === undefined && st.n < NRES) {
-        const A = st.resaltes.geometry.attributes, p = ctx.V3(e.x, e.y, 0.5);
+        const A = st.resaltes.geometry.attributes, p = ctx.V3(e.x, e.y, 0.5 + (e.lev || 0));   // e.lev (m503): el lugar va sobre un tablero
         A.position.setXYZ(st.n, p.x, p.y, p.z); A.aFase.setX(st.n, tr / 1.25); A.aK.setX(st.n, suave(0, 0.25, tr) * suave(e.dur, e.dur - 0.4, tr)); st.n++;
       }
       if (e.lugar) for (const l of ctx.luces) if (l.id === e.lugar) l.v = Math.max(l.v, 1) + 1.2;

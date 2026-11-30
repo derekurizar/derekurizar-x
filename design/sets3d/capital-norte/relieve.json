@@ -1,0 +1,52 @@
+{
+ "set": "capital-norte",
+ "archivo": "relieve.png",
+ "ancho": 431,
+ "alto": 479,
+ "caja": {
+  "lon_min": -90.515,
+  "lon_max": -90.455,
+  "lat_min": 14.62,
+  "lat_max": 14.685
+ },
+ "desfase_m": 8000,
+ "codificacion": "altura_m = R*256 + G - desfase_m; fila 0 = norte; la celda es el centro de su casilla",
+ "min_m": 1267,
+ "max_m": 1652,
+ "proyeccion": {
+  "lon0": -90.485,
+  "lat0": 14.6525,
+  "km_lon": 107.6996,
+  "km_lat": 110.574,
+  "m_lon": 107699.63,
+  "m_lat": 110574.0
+ },
+ "muestras": [
+  [
+   61,
+   95,
+   1488
+  ],
+  [
+   215,
+   239,
+   1412
+  ],
+  [
+   323,
+   159,
+   1571
+  ],
+  [
+   143,
+   383,
+   1478
+  ],
+  [
+   426,
+   4,
+   1473
+  ]
+ ],
+ "base_m": 1267
+}
