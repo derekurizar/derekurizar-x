@@ -189,6 +189,10 @@ def lint(clase, carpeta, tipo):
             for t, _ in necesita_de(fi):
                 if (M3.vocabulario().get(t) or {}).get("clase") != "pieza":
                     f.append("%s/%s.json: `necesita` «%s», que no es una pieza del catálogo" % (carpeta, tipo, t))
+    prep = fi.get("prepara") if isinstance(fi, dict) else None
+    if prep is not None and not (clase == "evento" and isinstance(prep, list) and prep
+                                 and all(isinstance(e, dict) and (M3.vocabulario().get(e.get("tipo")) or {}).get("clase") == "evento" for e in prep)):
+        f.append("%s/%s.json: `prepara` (solo eventos) es la lista de eventos del catálogo que van ANTES del ejemplo en su prueba ({tipo, t, dur, …})" % (carpeta, tipo))
     rg = os.path.join(M3.REGLAS_DIR, tipo + ".py")
     if os.path.isfile(rg):
         try:
@@ -349,7 +353,10 @@ def _minima_sobre(m, ruta, clase, tipo, fi, V):
         piezas.append(p)
     total = round(max(4.0, t0 + dur + 1.5), 2)
     m["mundo"]["piezas"] = piezas
-    m["eventos"] = [ej] if clase == "evento" else []
+    # `prepara` (ficha de un evento): lo que tiene que pasar ANTES para que su ejemplo exista (cocinas marca las casas de un
+    # barrio: sin un `gente` repartir antes no hay barrios). Entran en la prueba con y sin el módulo
+    prepara = [dict(copy.deepcopy(e), t=float(e.get("t", 0.0)), dur=float(e.get("dur", 0.3))) for e in (fi.get("prepara") or []) if isinstance(e, dict)]
+    m["eventos"] = (prepara + [ej]) if clase == "evento" else []
     m["anotaciones"] = [ej] if clase == "anotacion" else []
     m["marcas"] = []
     m["camara"] = [dict(m["camara"][0], t=0.0)]          # cámara quieta: la prueba mira el módulo, no el vuelo

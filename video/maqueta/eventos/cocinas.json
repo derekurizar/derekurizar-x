@@ -64,7 +64,24 @@
   "s": 0.3
  },
  "necesita": [
-  "pueblo"
+  {
+   "tipo": "pueblo",
+   "objeto": "casa"
+  }
+ ],
+ "prepara": [
+  {
+   "t": 0,
+   "dur": 0.4,
+   "tipo": "gente",
+   "pieza": "pueblo",
+   "accion": "repartir",
+   "grupos": [
+    "54:acento",
+    "38:crema",
+    "8:gris"
+   ]
+  }
  ],
  "nivel": "evento",
  "contiene": [
