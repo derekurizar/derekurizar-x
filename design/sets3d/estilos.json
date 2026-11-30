@@ -709,7 +709,9 @@
      "flechas_px": 34,
      "emision": 0.75,
      "difuso": 0.3,
-     "flechas_emision": 0.0
+     "flechas_emision": 0.0,
+     "suelo": 0.4,
+     "suelo_km": 6
     }
    },
    "blender": {
@@ -730,7 +732,8 @@
     "radio": 10,
     "velo": 0.8,
     "sombra_op": 0.55,
-    "vineta_op": 0
+    "vineta_op": 0,
+    "sub_no": 0.66
    }
   },
   {
@@ -797,7 +800,9 @@
      "flechas_px": 34,
      "emision": 0.6,
      "difuso": 0.5,
-     "flechas_emision": 0.0
+     "flechas_emision": 0.0,
+     "suelo": 0.55,
+     "suelo_km": 6
     }
    },
    "blender": {
@@ -807,6 +812,9 @@
     "relieve": "base",
     "base_margen_km": 30,
     "base_grosor_km": 55,
+    "base_cuadro": 0.6,
+    "base_alcance": 2.0,
+    "base_pais": 0.6,
     "escalon_mar_km": 0.8,
     "mar_rugosidad": 0.28,
     "especular": 0.35,
@@ -825,7 +833,8 @@
     "radio": 12,
     "velo": 0.8,
     "sombra_op": 0.8,
-    "vineta_op": 0
+    "vineta_op": 0,
+    "sub_no": 0.66
    }
   },
   {
@@ -891,7 +900,9 @@
      "flechas_px": 34,
      "emision": 0.0,
      "difuso": 1.0,
-     "flechas_emision": 0.0
+     "flechas_emision": 0.0,
+     "suelo": 0.5,
+     "suelo_km": 6
     }
    },
    "blender": {
@@ -912,7 +923,13 @@
     "oclusion": 1.6,
     "oclusion_km": 8,
     "sombra_suave": 6,
-    "linea": "cinta"
+    "linea": "cinta",
+    "fino": {
+     "desde_km": 250,
+     "px": 3,
+     "max_k": 8,
+     "max_vertices": 6000000
+    }
    },
    "capa": {
     "sombra": "#F3ECDD",
@@ -923,7 +940,8 @@
     "radio": 4,
     "velo": 0.84,
     "sombra_op": 0.95,
-    "vineta_op": 0
+    "vineta_op": 0,
+    "sub_no": 0.66
    }
   }
  ]

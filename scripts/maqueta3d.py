@@ -622,6 +622,72 @@ def proyector(c, W, H, sube=0.0):
     return p
 
 
+def huella_camara(c, aspecto, abajo=-1.0, arriba=1.0, ancho=1.0, alcance=None, n=7, suelo=None):
+    """La HUELLA de la cámara `c` (la de `camara_en`) en el suelo: dónde cae, en el plano z = c["alt"], la parte del cuadro
+    [−ancho, ancho] × [abajo, arriba] (en medios anchos y medias alturas de cuadro alrededor del punto que mira la cámara;
+    el cuadro entero de un formato con desplazamiento de lente va de −1 − 2·sube/H a 1 − 2·sube/H) → [(x, y), …] de una
+    rejilla de n × n rayos. `aspecto` = ancho / alto del cuadro. Un rayo que no toca el suelo antes de `alcance` (unidades
+    del mundo, desde el ojo) se corta ahí: cerca del horizonte la huella no tiene fin. Con `suelo` ((x, y) → altura), cada
+    rayo se afina dos veces contra la altura del terreno donde cayó (un valle delante de lo que se mira queda más cerca
+    de la cámara que el plano). Es la inversa de `proyector`."""
+    ex, ey, ez = ojo_de(c)
+    fx, fy, fz = c["x"] - ex, c["y"] - ey, c["alt"] - ez
+    m = math.sqrt(fx * fx + fy * fy + fz * fz) or 1e-9; fx, fy, fz = fx / m, fy / m, fz / m
+    rx, ry = fy, -fx
+    m = math.hypot(rx, ry) or 1e-9; rx, ry = rx / m, ry / m
+    ux, uy, uz = ry * fz, -rx * fz, rx * fy - ry * fx
+    foco, alto = 1 / math.tan(math.radians(c["fov"]) / 2), ez - c["alt"]
+    tope = alcance if alcance is not None else 40.0 * max(c["dist"], 1e-6)
+    pts = []
+    for a in range(n):
+        yn = abajo + (arriba - abajo) * a / (n - 1)
+        for b in range(n):
+            xn = (2.0 * b / (n - 1) - 1) * ancho * aspecto
+            dx, dy, dz = fx * foco + rx * xn + ux * yn, fy * foco + ry * xn + uy * yn, fz * foco + uz * yn
+            m = math.sqrt(dx * dx + dy * dy + dz * dz)
+            s = min(tope, alto * m / -dz) if dz < 0 and alto > 0 else tope
+            for _ in range(2 if suelo and dz < 0 else 0):
+                s = min(tope, max(0.0, (ez - suelo(ex + dx / m * s, ey + dy / m * s)) * m / -dz))
+            pts.append((ex + dx / m * s, ey + dy / m * s))
+    return pts
+
+
+def base_diorama(S, camara, marcas, BL, aspecto=0.8):
+    """[motor blender, relieve «base»] LA BASE del diorama (m192): el trozo del set que se recorta en una base con canto.
+    Es la caja de las huellas de la cámara en todo el tramo (cada 0.25 s; la parte `base_cuadro` del cuadro alrededor de lo
+    que mira, hasta `base_alcance` veces su distancia, con el formato más ancho: 4:5, o el lienzo si lo es más) más las
+    marcas y un margen (3 % del lado, sin pasar de `base_margen_km`), ajustada a celdas del relieve y recortada al set. Si
+    esa caja cubre casi todo el país (`base_pais` de la caja de su frontera), la base es la caja de la frontera más
+    `base_margen_km`: el país entero recortado. El canto es proporcional: 0.1 × el lado mayor, entre 6 km y `base_grosor_km`.
+    Lo usan `resolver` (el aviso de lo que cae fuera) y scripts/maqueta_blender.py (la malla): una sola cuenta.
+    → {caja: (x0, y0, x1, y1) km, celdas: (i0, j0, i1, j1) del relieve, grosor_km, margen_km, origen: «camara» | «pais»}"""
+    q, alc = float(BL.get("base_cuadro", 0.6)), float(BL.get("base_alcance", 2.0))
+    mg_max, g_max, casi = float(BL.get("base_margen_km", 30)), float(BL.get("base_grosor_km", 55)), float(BL.get("base_pais", 0.6))
+    RW, RH = S.relieve["ancho"], S.relieve["alto"]
+    pts = [(k["x"], k["y"]) for k in marcas or []]
+    if camara:
+        t0, t1 = camara[0]["t"], camara[-1]["t"]
+        n = max(1, int(math.ceil((t1 - t0) / 0.25)))
+        for k in range(n + 1):
+            c = camara_en(camara, t0 + (t1 - t0) * k / n)
+            pts += huella_camara(c, max(float(aspecto), 0.8), -q, q, q, alc * c["dist"], suelo=S.suelo)
+    fr = [S.xy(p[0], p[1]) for an in getattr(S, "frontera", None) or [] for p in an]
+    F = (min(p[0] for p in fr), min(p[1] for p in fr), max(p[0] for p in fr), max(p[1] for p in fr)) if fr else S.caja
+    C = (min(p[0] for p in pts), min(p[1] for p in pts), max(p[0] for p in pts), max(p[1] for p in pts)) if pts else F
+    comun = max(0.0, min(C[2], F[2]) - max(C[0], F[0])) * max(0.0, min(C[3], F[3]) - max(C[1], F[1]))
+    if comun >= casi * max(1e-9, (F[2] - F[0]) * (F[3] - F[1])):
+        origen, mg, C = "pais", mg_max, F
+    else:
+        origen, mg = "camara", min(mg_max, 0.03 * max(C[2] - C[0], C[3] - C[1]))
+    i0, i1 = max(0, int((C[0] - mg - S.x0) / S.cx)), min(RW, int((C[2] + mg - S.x0) / S.cx) + 1)
+    j0, j1 = max(0, int((S.y1 - C[3] - mg) / S.cy)), min(RH, int((S.y1 - C[1] + mg) / S.cy) + 1)
+    i0, j0 = max(0, min(i0, RW - 8)), max(0, min(j0, RH - 8))            # fuera del set: la orilla del set que le queda más cerca
+    i1, j1 = min(RW, max(i1, i0 + 8)), min(RH, max(j1, j0 + 8))
+    caja = (S.x0 + (i0 + 0.5) * S.cx, S.y1 - (j1 - 0.5) * S.cy, S.x0 + (i1 - 0.5) * S.cx, S.y1 - (j0 + 0.5) * S.cy)   # los centros de las celdas de la orilla
+    grosor = min(g_max, max(6.0, 0.1 * max(caja[2] - caja[0], caja[3] - caja[1])))
+    return {"caja": tuple(round(v, 3) for v in caja), "celdas": (i0, j0, i1, j1), "grosor_km": round(grosor, 3), "margen_km": round(mg, 3), "origen": origen}
+
+
 # ---------- resolver: maqueta.json → lo que dibuja el motor ----------
 def resolver(m, formato, avisos=None):
     """Convierte el maqueta.json en la estructura resuelta (window.MAQUETA). Lanza Falla(gate, mensaje) si algo que
@@ -871,14 +937,17 @@ def resolver(m, formato, avisos=None):
         anotaciones.append(resolver_entrada(validar_campos(o, f, que, por_id, avisos), f, que, X, r))
         ahora["t"] = None
 
-    # [motor blender, relieve «base»] el diorama recorta la caja del país: lo que cae fuera queda sobre el piso del estudio
+    # [motor blender, relieve «base»] el diorama recorta su base (`base_diorama`: lo que ve la cámara en el tramo, o la caja
+    # del país si lo ve casi entero): lo que cae fuera queda sobre el piso del estudio
     if est["motor"] == "blender" and (est.get("blender") or {}).get("relieve") == "base":
-        cj, mg = S.fuente["caja"], float(est["blender"].get("base_margen_km", 30))
-        (bx0, by0), (bx1, by1) = S.xy(cj["lon_min"], cj["lat_min"]), S.xy(cj["lon_max"], cj["lat_max"])
-        dentro_base = lambda o: bx0 - mg <= o["x"] <= bx1 + mg and by0 - mg <= o["y"] <= by1 + mg
+        BD = base_diorama(S, camara, marcas, est["blender"], Z["W"] / Z["H"])
+        bx0, by0, bx1, by1 = BD["caja"]
+        dentro_base = lambda o: bx0 <= o["x"] <= bx1 and by0 <= o["y"] <= by1
         fuera_b = ["la marca «%s»" % k["texto"] for k in marcas if not dentro_base(k)] + ["la clave de cámara %d" % n for n, k in enumerate(camara) if not dentro_base(k)]
         if fuera_b:
-            avisos.append("estilo %s: la base del diorama es la caja del país (más %g km) y %s cae(n) fuera de ella, sobre el piso del estudio" % (est["id"], mg, ", ".join(fuera_b)))
+            avisos.append("estilo %s: la base del diorama es %s (%d × %d km) y %s cae(n) fuera de ella, sobre el piso del estudio" % (
+                est["id"], "la caja del país (más %g km)" % BD["margen_km"] if BD["origen"] == "pais" else "lo que ve la cámara en el tramo",
+                round(bx1 - bx0), round(by1 - by0), ", ".join(fuera_b)))
 
     # capa
     C = m.get("capa") or {}
@@ -891,12 +960,16 @@ def resolver(m, formato, avisos=None):
             "pie_ventanas": C.get("pie_ventanas")}       # … y el pie de fuentes solo mientras se ve un mapa
     # … y la tinta de la capa, la del estilo del mundo que se ve en cada ventana ([[desde, hasta, estilo], …] → sus variables)
     capa["tinta_ventanas"] = []
+    # `capa.sub_no` (m192: la opacidad de las palabras aún no dichas del subtítulo; sin la clave, el .38 de capa.css): la
+    # variable --subs-no solo viaja si el estilo de la capa o el de alguna ventana la define; entonces va en TODAS las ventanas
+    con_sub_no = any(((catalogo_estilos().get(e2) or {}).get("capa") or {}).get("sub_no") is not None for e2 in [est["id"]] + [v[2] for v in C.get("tinta_ventanas") or []])
     for v in C.get("tinta_ventanas") or []:
         c2 = (catalogo_estilos().get(v[2]) or {}).get("capa")
         if c2:
             capa["tinta_ventanas"].append({"desde": float(v[0]), "hasta": float(v[1]), "vars": {
                 "ink": color(c2["ink"]), "tinta": color(c2["tinta"]), "sombra": color(c2["sombra"]), "tarjeta-bg": color(c2["tarjeta_bg"]),
-                "tarjeta-ink": color(c2["tarjeta_ink"]), "sombra-op": c2.get("sombra_op", 1), "vineta-op": c2.get("vineta_op", 1)}})
+                "tarjeta-ink": color(c2["tarjeta_ink"]), "sombra-op": c2.get("sombra_op", 1), "vineta-op": c2.get("vineta_op", 1),
+                **({"subs-no": c2.get("sub_no", 0.38)} if con_sub_no else {})}})
     for o in capa["titulares"] + capa["cifras"] + ([C["seguir"]] if C.get("seguir") else []) + ([C["cierre"]] if C.get("cierre") else []):
         sfx_ok(o, "capa")
     ci = C.get("cierre")
@@ -1581,6 +1654,9 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     for k in ("barra_y", "tit_y", "tit_px", "cifra_fin", "cifra_px", "rotulo_px", "cifra_ancho", "fila_y", "subs_y", "subs_px", "pie_y", "marca_px", "seguir_y",
               "seguir_der", "cierre_y", "cierre_gap", "frase_px", "red_px", "red_txt", "red_gap", "sombra_arriba", "sombra_abajo"):
         vars_css[k.replace("_", "-")] = "%dpx" % Z[k]
+    sub_no = ((catalogo_estilos().get(R["estilo"]) or {}).get("capa") or {}).get("sub_no")
+    if sub_no is not None:   # m192: solo si el estilo la define (los de fondo claro); sin ella capa.css deja su .38
+        vars_css["subs-no"] = sub_no
     raiz_css = ":root { " + " ".join("--%s: %s;" % kv for kv in vars_css.items()) + " }"
 
     def clip(i, ini, d, pista, dentro, clase="marco"):

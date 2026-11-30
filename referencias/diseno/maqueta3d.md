@@ -881,6 +881,11 @@ proyecto de HyperFrames (plantilla.html con <video id="placa"> + capa.js + placa
 - **Capa en tinta:** los tres estilos son de fondo claro, así que su bloque `capa` invierte los papeles: `ink` oscuro
   (titulares, cifras, subtítulos, pie, barra), `sombra` y el velo del cierre del color claro del estilo, `tinta` crema
   (el texto sobre lo que va en tinta: la palabra que suena, el botón). El acento sigue siendo solo del protagonista.
+  **`capa.sub_no`** (0.66 en los tres; m192) es la opacidad de las palabras aún no dichas del subtítulo: con el .38 de
+  `capa.css` el contraste sobre lo más claro de estos fondos era ≈ 2.3:1 y con 0.66 es ≈ 5:1 (sobre las tierras de
+  color, de ≈ 2.1 a ≈ 3.7–4.3, antes de la sombra de la capa, que aclara esa banda). `maqueta3d.py` emite la variable
+  `--subs-no` solo si el estilo define la clave (en `:root`, y en cada ventana de `tinta_ventanas` cuando el estilo de la
+  capa o el de algún tramo la define: la de un mundo de three la devuelve a .38); un estilo de three no la lleva y no cambia.
 - **Mismo cuadro, no mismos bytes:** en la prueba anterior de estos estilos (`sesiones/_video3d/antigua/estilos/
   blender/NOTAS.md`) dos renders del mismo cuadro diferían en ±1 nivel en algunos píxeles (el denoise de Cycles y la
   oclusión en pantalla de Eevee). Con este motor **no se volvió a medir**; por eso ninguna prueba compara hashes de la
@@ -894,7 +899,7 @@ proyecto de HyperFrames (plantilla.html con <video id="placa"> + capa.js + placa
 | | `arquitecto` | `diorama` | `papel` |
 |---|---|---|---|
 | Motor | Cycles en GPU (Metal), 16 muestras + OpenImageDenoise | Eevee, 32 muestras, foco con jitter | Eevee, 24 muestras, oclusión en pantalla |
-| Relieve (`blender.relieve`) | `liso`: malla 720×675 con sombreado suave; **el mar, un escalón de 2.5 km por debajo** de la costa (la costa se lee por su sombra) | `base`: **la caja del país** (`fuente.json → caja`) más 30 km, **recortada en una base de 55 km de canto** en tres estratos, sobre un piso de estudio claro; el mar es resina (brilla) | `capas`: el relieve suavizado y **partido en cartulinas cada 600 m** (3 km de maqueta con exageración 5; el mar baja en 3 capas cada 1,500 m); el corte de cada capa ocupa ≈ 3 celdas |
+| Relieve (`blender.relieve`) | `liso`: malla 720×675 con sombreado suave; **el mar, un escalón de 2.5 km por debajo** de la costa (la costa se lee por su sombra) | `base`: **lo que ve la cámara en el tramo** (o la caja de la frontera más 30 km, si ve casi todo el país: ver «La base del diorama»), **recortado en una base con canto** (0.1 × el lado, de 6 a 55 km) en tres estratos, sobre un piso de estudio claro; el mar es resina (brilla) | `capas`: el relieve suavizado y **partido en cartulinas cada 600 m** (3 km de maqueta con exageración 5; el mar baja en 3 capas cada 1,500 m); el corte de cada capa ocupa ≈ 3 celdas; de cerca, una **ventana fina** (ver «`papel` de cerca») |
 | Color | Todo blanco mate cálido; fuera del país y el mar, un tono más gris. **Solo el protagonista en el acento** (con luz propia: se lee igual a la sombra) | Tinta por altura de maqueta escolar (verde, paja, café); fuera del país, sin pintar | Cartulinas apagadas por nivel (salvia, paja, terracota), fuera del país crema; **canto claro** en cada corte y grano de papel |
 | Luz | Sol bajo (36°) de penumbra ancha + cielo parejo, un rebote: oclusión y sombras del trazado de rayos | Luz de estudio suave; **foco en lo que mira la cámara** y apertura calculada por cuadro para ≈ 44 px de desenfoque en el infinito | Sol bajo (34°) y duro + oclusión del material: sombra de contacto en cada capa |
 | Pueblos (`luces`) | Bloques blancos, como edificios de maqueta | Bloques crema con algo de luz propia | Cuadritos de cartulina |
@@ -907,8 +912,13 @@ proyecto de HyperFrames (plantilla.html con <video id="placa"> + capa.js + placa
   lo lejano se ve más fino. Son mallas con sombra: una montaña delante puede tapar un tramo (three dibuja la falla
   encendida siempre encima).
 - **`ruptura`**: la línea encendida es un tubo (o una cinta) del acento que crece desde el origen, cada frente a su
-  ritmo, con una bolita en cada frente. No hay halo ni «recién roto más caliente»; en `arquitecto` la luz propia del
-  tubo tiñe apenas el blanco de alrededor, en `diorama` y `papel` no alumbra el suelo.
+  ritmo, con una bolita en cada frente. **El halo** (m192) usa las variables de three.js, `cfg.falla.suelo` (la fuerza:
+  `uGlow`) y `suelo_km` (el alcance: `uSigma`), y su misma curva (`exp(−d/σ)·0.75 + exp(−d/0.22σ)·0.6`), pero va
+  **pintado** en el relieve (mezcla hacia el acento si la falla es la protagonista, hacia `secundario` si no; tope 0.9),
+  como la onda: sobre un fondo claro la luz sumada no se ve. Solo junto al tramo ya roto y nunca antes de que la ruptura
+  empiece: la distancia es `hypot(d, max(0, lo − s, s − hi))`, con `d` y `s` (los km a lo largo del trazo del punto más
+  cercano) en dos texturas a media resolución y `lo`, `hi` y la fuerza puestos por cuadro. Con `suelo: 0` no hay halo.
+  No hay «recién roto más caliente» (el `cal` de three).
 - **`onda`**: un anillo **pintado** sobre el relieve (mezcla hacia el color `onda` del estilo) que crece; no suma luz.
   Al pasar, los bloques de los pueblos crecen un momento.
 - **`encender` / `apagar` / `parpadear`**: los pueblos son bloques, no puntos de luz: apagado es un bloque bajo y del
@@ -919,19 +929,43 @@ proyecto de HyperFrames (plantilla.html con <video id="placa"> + capa.js + placa
   blanco y papel, blanco en el diorama); una pieza engorda mientras dura.
 - **Sin niebla ni fondo que se funde:** el mundo termina en la mesa (`arquitecto`, `papel`: la orilla de la caja se
   funde en `borde_km` con el color de la mesa) o en el canto de la base (`diorama`).
-- **`diorama`: la base es la caja del país.** Un lugar o una marca fuera de ella (un pueblo de Honduras lejos de la
-  frontera) cae sobre el piso del estudio; con el país entero en 9:16 los cantos de los lados quedan fuera de cuadro
-  (se ven el de arriba y el de abajo; en 4:5 y en lienzos anchos se ve la base entera).
+- **La base del diorama** (m192; `maqueta3d.base_diorama`, una sola cuenta para el aviso de `check` y para la malla).
+  Es la caja de las **huellas de la cámara** en todo el tramo (cada 0.25 s; la parte `blender.base_cuadro` = 0.6 del
+  cuadro alrededor de lo que mira, hasta `base_alcance` = 2 veces su distancia, afinada contra el terreno y con el
+  formato más ancho: la misma base en 9:16 y en 4:5) más las marcas y un margen (3 % del lado, sin pasar de
+  `base_margen_km`), ajustada a celdas y recortada al set. Si esa caja cubre `base_pais` = 0.6 o más de la caja de la
+  frontera, la base es **la caja de la frontera más `base_margen_km`** (antes se leía `fuente.json → caja`, que hoy es la
+  caja del relieve: la base era el set entero). El canto mide 0.1 × el lado mayor, entre 6 km y `base_grosor_km`. Como
+  la base guarda el 60 % del cuadro, **en el plano más abierto del tramo se ven sus cantos** (el de abajo siempre; los
+  de los lados, en 4:5) y al acercarse la cámara salen de cuadro. Las líneas (falla, frontera, ruta, línea, ríos,
+  carreteras) se cortan en su orilla y los pueblos de fuera no se dibujan; una marca o una clave de cámara fuera de ella
+  (con la caja del país: un pueblo de Honduras lejos de la frontera) cae sobre el piso del estudio y `check` lo avisa.
+  Con el país entero en 9:16 los cantos de los lados quedan fuera de cuadro (en 4:5 y en lienzos anchos se ve la base entera).
 - **`papel`: las alturas van por escalones.** La superficie queda hasta 1.5 km (de maqueta) por encima o por debajo de
   la altura real, y las marcas se proyectan con la altura real: el ancla puede quedar unos píxeles fuera del suelo en
-  un plano muy cercano. Las piezas sí se posan en la superficie visible. **En planos cercanos (≈ 250 km o menos) el
-  corte de las capas sale dentado**: la malla es la rejilla del relieve (celdas de 0.7 km) y no da para un canto limpio.
+  un plano muy cercano. Las piezas sí se posan en la superficie visible.
+- **`papel` de cerca: la ventana fina** (m192; `blender.fino: {desde_km: 250, px: 3, max_k: 8, max_vertices: 6000000}`,
+  `maqueta_blender.ventana_fina`). La malla ya es la rejilla del relieve (celdas de 0.7 km): a menos de ≈ 250 km una
+  celda mide de 6 a 24 px y el corte de las capas salía dentado; bajar `paso` no sirve, hay que interpolar. Se muestrea
+  la cámara cada 0.25 s de **todo el tramo** (nunca de los cuadros pedidos: un cuadro suelto y cada proceso de
+  `MAQUETA_BLENDER_PROCESOS` ven la misma malla); si alguna muestra baja de `desde_km`, la ventana es la caja de lo que
+  el cuadro ve en esas muestras hasta `desde_km` del ojo, y K (2, 4 u 8) el menor factor con el que una celda mide `px`
+  píxeles o menos (baja si la ventana pasa de `max_vertices`). Dentro, el relieve se sobremuestrea K veces y se suaviza
+  con el mismo redondeo en km, y se recalculan niveles, canto y color; la ventana lleva su textura de color, su canto
+  se lee de la normal suave, su orilla baja a la malla gruesa (que deja el hueco) y las piezas se posan en ella.
+  **Con la cámara siempre a `desde_km` o más no hay ventana y la malla es exactamente la de antes** (los tramos ya
+  entregados a 260 km o más salen idénticos, byte a byte). Límite: a menos de ≈ 60 km la celda fina (K = 8, 90 m) ya mide
+  más de `px`, y a esa escala el relieve entero cabe en una o dos cartulinas: `papel` es un estilo de mapa, no de cerca.
 - **Color (sin comprobar):** la prueba anterior midió que la cadena placa → HyperFrames → mp4 oscurecía ≈ 1.5 %. Aquí
   la placa se codifica con matriz y etiquetas BT.709 para evitarlo, pero **el color final no se cotejó contra los PNG**.
 - **Sin probar:** la ruta sin Blender instalado (el mensaje de `cuadro`/`render` y el salto de `prueba`), un render
   completo en 4:5, un render completo de `arquitecto` o `diorama` en 9:16 (solo cuadros sueltos y, de `arquitecto`, un
   clip de 4 s en modo pieza), `prueba --blender-render`, otras paletas que `obsidiana`, la frontera o las luces como
-  protagonista, dos fallas a la vez y `encendidas: false`.
+  protagonista, dos fallas a la vez y `encendidas: false`. De m192 (2026-11-30): la ventana fina y la base por cámara
+  se miraron en hojas de 9:16 y 4:5 (el fixture y una variante de 60 a 20 km) y la ventana, además, en un render
+  completo de `papel` 9:16; quedan sin probar la ventana fina con `MAQUETA_BLENDER_PROCESOS` > 1 (la cuenta es la misma
+  por construcción), con volcanes dentro (su pie toma el color de la textura gruesa), el halo de dos rupturas a la vez
+  o de una falla secundaria, y el modo pieza con la base por cámara.
 
 ### Tiempos (M4 Max, 1080×1920; medidos el 2026-11-14)
 
@@ -951,6 +985,12 @@ PNG: ≈ 5 s por segundo de video, contra ≈ 1.8 de three.js). Un clip de 4 s e
 61 s (0.43 s por cuadro de placa + 9 s de capa). Frente a three.js (≈ 1.8 s por segundo de video) el motor Blender
 cuesta **≈ 12–16 veces más**: un video de 45 s en los dos formatos son ≈ 30–45 min.
 
+- **Con la ventana fina de `papel`** (medido el 2026-11-30, con la máquina cargada por otros renders): armar la escena
+  pasa de 0.8 a ≈ 2 s (una ventana de 1,733 × 1,445 vértices, K = 4) y la placa cuesta ≈ 1.0 s por cuadro. El fixture
+  completo en `papel`, 9:16 (13 s, 390 cuadros, cámara a 170–190 km a mitad del video): 448 s = placa 403 s (1.03 s por
+  cuadro) + capa 2D 45 s; el cuadro 150 del mp4 es el mismo que el cuadro suelto 150 (PSNR 40.6 dB, contra 21.1 dB del
+  vecino): un cuadro suelto y el render entero ven la misma malla. La base del diorama por cámara es más chica que el
+  set: su malla (≈ 60 × 90 celdas a 20–60 km) se arma en 0.2 s.
 - **La primera vez que Cycles corre en una máquina compila los kernels de Metal: ≈ 3.5 min** con Blender al 0 % de
   CPU (parece colgado; no lo es). Queda en caché: después arranca en segundos. Solo afecta a `arquitecto`. (Dato de la
   prueba anterior; en esta máquina los kernels ya estaban compilados y no se volvió a ver.)

@@ -14,8 +14,9 @@ de falla, cámara con su altura, colores del estilo y de la paleta), la función
 proyección (`proyector`, con la que comprueba que la cámara de Blender cae en el mismo píxel). Aquí solo se DIBUJA:
 
   1) relieve: el PNG del set → malla (numpy), con una forma por estilo (`blender.relieve` en design/sets3d/estilos.json):
-     liso (arquitecto: maqueta blanca, el mar un escalón abajo) · base (diorama: el país recortado en una base con canto
-     sobre un fondo de estudio, foco corto) · capas (papel: curvas de nivel recortadas en cartulina)
+     liso (arquitecto: maqueta blanca, el mar un escalón abajo) · base (diorama: lo que ve la cámara —o el país— recortado
+     en una base con canto sobre un fondo de estudio, foco corto: maqueta3d.base_diorama) · capas (papel: curvas de nivel
+     recortadas en cartulina; de cerca, una ventana más fina que la rejilla del set: `ventana_fina`)
   2) piezas: falla (tubo o cinta posado en el terreno), frontera, ruta (rayas), linea (con trazar), luces (bloques por pueblo)
      y la geografía del set: rios y carreteras (cintas por clase), lagos (losas planas con su orilla), volcanes (conos por macizo)
   3) cuadro: `mundo_en(t)` pone la cámara del contrato y el estado de cada evento (ruptura, onda, deslizar, encender,
@@ -76,6 +77,54 @@ def azar(i, k=0):
     h = (h * 0x2c1b3c6d) & M32
     h ^= h >> 12
     return h / 4294967296
+
+
+def ventana_fina(R):
+    """`papel` de cerca (m192): la VENTANA del relieve que se dibuja más fino que la rejilla del set, o None.
+
+    La malla de `papel` ya está a la resolución nativa del relieve (≈ 0.7 km por celda): a menos de `blender.fino.desde_km`
+    una celda mide 6 px o más y el corte de cada cartulina sale dentado. Bajar `paso` no sirve; hay que interpolar. Se
+    muestrea la cámara cada 0.25 s de TODO el tramo (nunca de `--cuadros`: un cuadro suelto y cada proceso de
+    MAQUETA_BLENDER_PROCESOS ven la misma malla); si alguna muestra baja de `desde_km`, la ventana es la caja de lo que el
+    cuadro ve en esas muestras hasta `desde_km` del ojo (más allá la celda gruesa ya mide poco), con el formato más ancho
+    (4:5, o el lienzo si lo es más), y K (2, 4 u 8, sin pasar de `max_k`) el menor factor con el que una celda mide `px`
+    píxeles o menos a la distancia más corta; si la ventana pasa de `max_vertices`, K baja. Sin la clave `fino`, con otro
+    relieve que «capas» o con la cámara siempre a `desde_km` o más: None, y la malla es exactamente la de siempre.
+    → {k, celdas: (i0, j0, i1, j1) (los vértices de la rejilla del relieve que la limitan), caja: (x0, y0, x1, y1) km, dist_min_km}"""
+    BL = R.get("blender") or {}
+    F = BL.get("fino")
+    if not F or BL.get("relieve") != "capas" or not R.get("camara"):
+        return None
+    S, Z = R["_set"], R["zona"]
+    desde, px, max_k, max_v = float(F.get("desde_km", 250)), float(F.get("px", 3)), int(F.get("max_k", 8)), float(F.get("max_vertices", 6e6))
+    paso = max(1, int(BL.get("paso", 2)))
+    RW, RH = S.relieve["ancho"], S.relieve["alto"]
+    sube, aspecto = 2.0 * (Z["H"] / 2 - Z["centro_y"]) / Z["H"], max(Z["W"] / Z["H"], 0.8)
+    n = max(1, int(math.ceil(R["dur"] / 0.25)))
+    pts, dmin, celda_px = [], None, 0.0
+    for k in range(n + 1):
+        c = M3D.camara_en(R["camara"], R["dur"] * k / n)
+        if c["dist_km"] >= desde:
+            continue
+        dmin = c["dist_km"] if dmin is None else min(dmin, c["dist_km"])
+        celda_px = max(celda_px, max(S.cx, S.cy) * Z["H"] / (2 * c["dist_km"] * math.tan(math.radians(c["fov"]) / 2)))
+        pts += M3D.huella_camara(c, aspecto, -1 - sube, 1 - sube, 1.0, desde * c["dist"] / c["dist_km"], n=9)
+    if not pts:
+        return None
+    K = next((k for k in (2, 4, 8) if k <= max_k and celda_px / k <= px), max([k for k in (2, 4, 8) if k <= max_k] or [2]))
+    mg = 4 * paso                                                # un margen de celdas: la orilla de la ventana baja a la malla gruesa
+    tope_i, tope_j = (RW - 1) // paso * paso, (RH - 1) // paso * paso   # el último vértice de la malla gruesa
+    i0 = min(max(0, int(math.floor((min(q[0] for q in pts) - S.x0) / S.cx - 0.5)) - mg), tope_i) // paso * paso
+    j0 = min(max(0, int(math.floor((S.y1 - max(q[1] for q in pts)) / S.cy - 0.5)) - mg), tope_j) // paso * paso
+    i1 = min(tope_i, -(-(max(0, int(math.ceil((max(q[0] for q in pts) - S.x0) / S.cx - 0.5))) + mg) // paso) * paso)
+    j1 = min(tope_j, -(-(max(0, int(math.ceil((S.y1 - min(q[1] for q in pts)) / S.cy - 0.5))) + mg) // paso) * paso)
+    if i1 - i0 < 8 * paso or j1 - j0 < 8 * paso:                 # lo que se ve de cerca cae fuera del set
+        return None
+    while K > 2 and ((i1 - i0) * K + 1) * ((j1 - j0) * K + 1) > max_v:
+        K //= 2
+    x = lambda i: S.x0 + (i + 0.5) * S.cx
+    y = lambda j: S.y1 - (j + 0.5) * S.cy
+    return {"k": K, "celdas": (i0, j0, i1, j1), "caja": (round(x(i0), 3), round(y(j1), 3), round(x(i1), 3), round(y(j0), 3)), "dist_min_km": round(dmin, 3)}
 
 
 def main():
@@ -191,16 +240,20 @@ def main():
                         Mk[j, i0:i1] = 1 - Mk[j, i0:i1]
         return desenfocar(Mk, 0.8)
     PAIS = mascara_pais()
-    TIERRA = (ALT > 0).astype(np.float32)
 
     class Rejilla:
-        """Un campo sobre un recorte de la rejilla del relieve (cada `paso` celdas): la superficie que de verdad se ve."""
-        def __init__(self, G, i0=0, j0=0, paso=1):
+        """Un campo sobre un recorte de la rejilla del relieve (cada `paso` celdas): la superficie que de verdad se ve.
+        Con `x` e `y` explícitos (km; `y` decrece con la fila), una rejilla regular cualquiera: la ventana fina de `papel`."""
+        def __init__(self, G, i0=0, j0=0, paso=1, x=None, y=None):
             self.G, self.paso = np.ascontiguousarray(G, dtype=np.float32), paso
             self.ny, self.nx = self.G.shape
-            self.x = XS[i0:i0 + self.nx * paso:paso]
-            self.y = YS[j0:j0 + self.ny * paso:paso]
-            self.dx, self.dy = S.cx * paso, S.cy * paso
+            if x is None:
+                self.x = XS[i0:i0 + self.nx * paso:paso]
+                self.y = YS[j0:j0 + self.ny * paso:paso]
+                self.dx, self.dy = S.cx * paso, S.cy * paso
+            else:
+                self.x, self.y = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64)
+                self.dx, self.dy = float(self.x[1] - self.x[0]), float(self.y[0] - self.y[1])
 
         def en(self, x, y):
             """Bilineal en (x, y) km (vale con arreglos)."""
@@ -211,6 +264,29 @@ def main():
             G = self.G
             return (G[j, i] * (1 - u) + G[j, i + 1] * u) * (1 - v) + (G[j + 1, i] * (1 - u) + G[j + 1, i + 1] * u) * v
 
+    class Compuesta(Rejilla):
+        """La superficie con la ventana fina dentro (m192): la malla, el canto y los límites son los de la rejilla gruesa;
+        la altura (`en`: donde se posan las piezas), dentro de la ventana, la de la fina."""
+        def __init__(self, gruesa, fina):
+            self.__dict__.update(gruesa.__dict__)
+            self.fina = fina
+
+        def en(self, x, y):
+            x, y, f = np.asarray(x, dtype=np.float64), np.asarray(y, dtype=np.float64), self.fina
+            dentro = (x >= f.x[0]) & (x <= f.x[-1]) & (y >= f.y[-1]) & (y <= f.y[0])
+            return np.where(dentro, f.en(x, y), Rejilla.en(self, x, y))
+
+    def remuestrear(G, fi, fj):
+        """Un campo del relieve en los índices fraccionarios fi (columnas) y fj (filas), bilineal → (len(fj), len(fi)).
+        Fuera del set vale la orilla."""
+        fi, fj = np.clip(fi, 0, G.shape[1] - 1), np.clip(fj, 0, G.shape[0] - 1)
+        i, j = np.minimum(fi.astype(int), G.shape[1] - 2), np.minimum(fj.astype(int), G.shape[0] - 2)
+        u, v = (fi - i).astype(np.float32)[None, :], (fj - j).astype(np.float32)[:, None]
+        ja = int(j.min())
+        F = G[ja:int(j.max()) + 2]
+        F = F[:, i] * (1 - u) + F[:, i + 1] * u
+        return (F[j - ja] * (1 - v) + F[j - ja + 1] * v).astype(np.float32)
+
     def mezcla(a, b, f):
         """Mezcla dos colores lineales (tuplas) con un campo f → arreglo (…, 3)."""
         a, b = np.asarray(a[:3], np.float32), np.asarray(b[:3], np.float32)
@@ -220,83 +296,134 @@ def main():
     i0 = j0 = 0
     i1, j1 = RW, RH
     ALTV = ALT
+    sm = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
+    FINA = VF = None                                                         # la ventana fina de `papel` (m192): su superficie y dónde cae
     if FORMA == "capas":
         # papel: el relieve suavizado (el recorte a mano redondea) y partido en niveles; cada nivel es una cartulina
-        ALTV = desenfocar(ALT, float(BL.get("redondeo", 1.4)))
+        RED = float(BL.get("redondeo", 1.4))
+        ALTV = desenfocar(ALT, RED)
         d_t, d_m, n_mar = float(BL["capa_m"]), float(BL["capa_mar_m"]), int(BL["capas_mar"])
-        U = np.where(ALTV > 0, ALTV / d_t, np.maximum(ALTV / d_m, -(n_mar - 0.001))).astype(np.float32)   # «coordenada de nivel»
-        gy, gx = np.gradient(U)
-        ancho = np.clip(0.5 * float(BL.get("canto_celdas", 2.0)) * np.hypot(gx, gy) * PASO, 0.03, 0.5)   # el canto ocupa ≈ 2 celdas de malla: curva limpia
-        q = U - np.round(U)
         dz = d_t / 1000.0 * EXAG                                             # grosor de una cartulina (km de maqueta)
-        ZV = (dz * (np.round(U) - 0.5 + np.clip(q / (2 * ancho) + 0.5, 0, 1))).astype(np.float32)   # la meseta del nivel k queda a (k + 0.5)·dz
-        NIVEL = np.floor(U)
+        kmax = max(1, int(float(S.relieve["max_m"]) / d_t))
+
+        def capas_de(A, k):
+            """El relieve suavizado A (m) → (la altura de la malla en cartulinas, el nivel de cada punto). `k`: cuántas
+            celdas de A mide una celda de la malla gruesa (PASO en la rejilla del set; en la ventana fina, su K): el
+            canto de cada corte mide lo mismo en kilómetros en las dos."""
+            U = np.where(A > 0, A / d_t, np.maximum(A / d_m, -(n_mar - 0.001))).astype(np.float32)   # «coordenada de nivel»
+            gy, gx = np.gradient(U)
+            ancho = np.clip(0.5 * float(BL.get("canto_celdas", 2.0)) * np.hypot(gx, gy) * k, 0.03, 0.5)   # el canto ocupa ≈ 2 celdas de malla: curva limpia
+            q = U - np.round(U)
+            return (dz * (np.round(U) - 0.5 + np.clip(q / (2 * ancho) + 0.5, 0, 1))).astype(np.float32), np.floor(U)   # la meseta del nivel k queda a (k + 0.5)·dz
+        ZV, NIVEL = capas_de(ALTV, PASO)
         z_base = float(dz * (-n_mar + 0.5))
     else:
+        NIVEL = None
         ZV = (np.maximum(ALT, 0) / 1000.0 * EXAG).astype(np.float32)
         esc = float(BL.get("escalon_mar_km", 0.0))
         if esc:                                                              # el mar, un escalón por debajo de la costa
             ZV = np.where(ALT > 0, ZV, -esc).astype(np.float32)
         z_base = -esc
         if FORMA == "base":
-            c, mg = S.fuente["caja"], float(BL.get("base_margen_km", 30))
-            bx0, by0 = S.xy(c["lon_min"], c["lat_min"])
-            bx1, by1 = S.xy(c["lon_max"], c["lat_max"])
-            i0 = max(0, int((bx0 - mg - S.x0) / S.cx)); i1 = min(RW, int((bx1 + mg - S.x0) / S.cx) + 1)
-            j0 = max(0, int((S.y1 - by1 - mg) / S.cy)); j1 = min(RH, int((S.y1 - by0 + mg) / S.cy) + 1)
-            z_base = -float(BL["base_grosor_km"])
+            # diorama: la base es lo que ve la cámara en el tramo (o la caja del país, si lo ve casi entero): maqueta3d.base_diorama
+            BASE = M3D.base_diorama(S, R["camara"], R["marcas"], BL, W / H)
+            i0, j0, i1, j1 = BASE["celdas"]
+            z_base = -float(BASE["grosor_km"])
     SUP = Rejilla(ZV[j0:j1:PASO, i0:i1:PASO], i0, j0, PASO)                  # la superficie visible: en ella se posan las piezas
 
     def sup(x, y, lev=0.0):
         return float(SUP.en(x, y)) + lev
 
     # ------------------------------------------------------------------ el color del relieve: una textura por estilo
-    hN = np.clip(ALTV / float(S.relieve["max_m"]), 0, 1)
-    hondo = np.clip(-ALT / 6000.0, 0, 1)
-    sm = lambda a, b, x: (lambda u: u * u * (3 - 2 * u))(np.clip((x - a) / (b - a), 0, 1))
-    if FORMA == "capas":
-        kmax = max(1, int(float(S.relieve["max_m"]) / d_t))
-        tk = np.clip(NIVEL / kmax, 0, 1)
-        tierra_c = np.where((tk > 0.42)[..., None], mezcla(lin(COL["tierra_media"]), lin(COL["tierra_alta"]), np.clip((tk - 0.42) / 0.58, 0, 1)),
-                            mezcla(lin(COL["tierra_baja"]), lin(COL["tierra_media"]), np.clip(tk / 0.42, 0, 1)))
-        mar_c = mezcla(lin(COL["mar"]), lin(COL["mar_hondo"]), np.clip((-NIVEL - 1) / max(1, n_mar - 1), 0, 1))
-        es_tierra = (NIVEL >= 0).astype(np.float32)
-    else:
-        tierra_c = mezcla(lin(COL["tierra_baja"]), lin(COL["tierra_media"]), sm(0.0, 0.38, hN))
-        tierra_c = tierra_c + (np.asarray(lin(COL["tierra_alta"])[:3], np.float32) - tierra_c) * sm(0.38, 1.0, hN)[..., None]
-        mar_c = mezcla(lin(COL["mar"]), lin(COL["mar_hondo"]), sm(0.0, 0.62, hondo))
-        es_tierra = TIERRA
-    fuera = (1 - PAIS) * (1 - float(CFG.get("fuera", 0.5)))                  # cuánto se va la tierra de fuera del país hacia `fuera`
-    tierra_c = tierra_c + (np.asarray(lin(COL["fuera"])[:3], np.float32) - tierra_c) * fuera[..., None]
-    TEX = np.empty((RH, RW, 4), np.float32)
-    TEX[..., :3] = mar_c + (tierra_c - mar_c) * es_tierra[..., None]
-    if FORMA != "base" and float(CFG.get("borde_km", 0)) > 0:    # la orilla de la caja se funde con la mesa (el diorama se corta: no)
-        orilla = np.minimum(np.minimum(XS - S.x0, S.x1 - XS)[None, :], np.minimum(YS - S.y0, S.y1 - YS)[:, None])
-        mesa3 = np.asarray(lin(COL["mesa"])[:3], np.float32)
-        TEX[..., :3] = mesa3 + (TEX[..., :3] - mesa3) * sm(0.0, float(CFG["borde_km"]), orilla)[..., None]
-    TEX[..., 3] = es_tierra
-    img = bpy.data.images.new("relieve_color", RW, RH, alpha=True, float_buffer=True, is_data=True)
-    img.alpha_mode = "CHANNEL_PACKED"
-    img.pixels.foreach_set(TEX[::-1].ravel())                                # la fila 0 de Blender es la de abajo (sur)
-    img.pack()
+    def color_relieve(suave_m, cruda_m, nivel, pais, xs, ys):
+        """La textura de color de un campo del relieve (filas × columnas × 4; el alfa es «tierra»): el relieve suavizado y
+        el crudo (m), el nivel de cada punto (capas), la máscara del país y los km de columnas y filas. Vale para la
+        rejilla del set y para la ventana fina."""
+        hN = np.clip(suave_m / float(S.relieve["max_m"]), 0, 1)
+        hondo = np.clip(-cruda_m / 6000.0, 0, 1)
+        if FORMA == "capas":
+            tk = np.clip(nivel / kmax, 0, 1)
+            tierra_c = np.where((tk > 0.42)[..., None], mezcla(lin(COL["tierra_media"]), lin(COL["tierra_alta"]), np.clip((tk - 0.42) / 0.58, 0, 1)),
+                                mezcla(lin(COL["tierra_baja"]), lin(COL["tierra_media"]), np.clip(tk / 0.42, 0, 1)))
+            mar_c = mezcla(lin(COL["mar"]), lin(COL["mar_hondo"]), np.clip((-nivel - 1) / max(1, n_mar - 1), 0, 1))
+            es_tierra = (nivel >= 0).astype(np.float32)
+        else:
+            tierra_c = mezcla(lin(COL["tierra_baja"]), lin(COL["tierra_media"]), sm(0.0, 0.38, hN))
+            tierra_c = tierra_c + (np.asarray(lin(COL["tierra_alta"])[:3], np.float32) - tierra_c) * sm(0.38, 1.0, hN)[..., None]
+            mar_c = mezcla(lin(COL["mar"]), lin(COL["mar_hondo"]), sm(0.0, 0.62, hondo))
+            es_tierra = (cruda_m > 0).astype(np.float32)
+        fuera = (1 - pais) * (1 - float(CFG.get("fuera", 0.5)))              # cuánto se va la tierra de fuera del país hacia `fuera`
+        tierra_c = tierra_c + (np.asarray(lin(COL["fuera"])[:3], np.float32) - tierra_c) * fuera[..., None]
+        T = np.empty(suave_m.shape + (4,), np.float32)
+        T[..., :3] = mar_c + (tierra_c - mar_c) * es_tierra[..., None]
+        if FORMA != "base" and float(CFG.get("borde_km", 0)) > 0:    # la orilla de la caja se funde con la mesa (el diorama se corta: no)
+            orilla = np.minimum(np.minimum(xs - S.x0, S.x1 - xs)[None, :], np.minimum(ys - S.y0, S.y1 - ys)[:, None])
+            mesa3 = np.asarray(lin(COL["mesa"])[:3], np.float32)
+            T[..., :3] = mesa3 + (T[..., :3] - mesa3) * sm(0.0, float(CFG["borde_km"]), orilla)[..., None]
+        T[..., 3] = es_tierra
+        return T
 
-    # distancia (km) de cada punto del relieve a una cadena de falla: para las ondas que salen «de todo el trazo»
-    def textura_distancia(nombre, cad):
+    def imagen_color(nombre, T):
+        im = bpy.data.images.new(nombre, T.shape[1], T.shape[0], alpha=True, float_buffer=True, is_data=True)
+        im.alpha_mode = "CHANNEL_PACKED"
+        im.pixels.foreach_set(T[::-1].ravel())                               # la fila 0 de Blender es la de abajo (sur)
+        im.pack()
+        return im
+    TEX = color_relieve(ALTV, ALT, NIVEL, PAIS, XS, YS)
+    img = imagen_color("relieve_color", TEX)
+
+    # ------------------------------------------------------------------ papel de cerca: la ventana fina (m192)
+    # Dentro de la ventana el relieve se sobremuestrea K veces (bilineal) y se suaviza con el mismo redondeo en km: los
+    # cortes de las cartulinas salen curvas limpias y no la escalera de las celdas del set. La ventana lleva SU textura de
+    # color (la gruesa no casa con sus cortes), su orilla baja a la superficie gruesa (sin costura) y las piezas se posan
+    # en ella (`SUP` compuesta). Sin ventana no se toca nada: la malla y el material son los de siempre.
+    VF = ventana_fina(R) if FORMA == "capas" else None
+    if VF:
+        KF = VF["k"]
+        wi0, wj0, wi1, wj1 = VF["celdas"]
+        pad = int(math.ceil(3 * RED)) + 2                                    # celdas de más para suavizar: la orilla no ve el borde del recorte
+        fi = wi0 + np.arange(-pad * KF, (wi1 - wi0 + pad) * KF + 1) / KF
+        fj = wj0 + np.arange(-pad * KF, (wj1 - wj0 + pad) * KF + 1) / KF
+        rec = (slice(pad * KF, -pad * KF), slice(pad * KF, -pad * KF))
+        ALTF = desenfocar(remuestrear(ALT, fi, fj), RED * KF)
+        ZF, NIVF = capas_de(ALTF, KF * PASO)
+        ALTF, ZF, NIVF, fi, fj = ALTF[rec], ZF[rec], NIVF[rec], fi[rec[1]], fj[rec[0]]
+        XF, YF = XS[0] + fi * S.cx, YS[0] - fj * S.cy
+        ZG = SUP.en(XF[None, :], YF[:, None]).astype(np.float32)             # la superficie gruesa bajo la ventana
+        a_or = np.minimum(np.minimum(np.arange(ZF.shape[1]), ZF.shape[1] - 1 - np.arange(ZF.shape[1]))[None, :],
+                          np.minimum(np.arange(ZF.shape[0]), ZF.shape[0] - 1 - np.arange(ZF.shape[0]))[:, None]).astype(np.float32)
+        ZF = (ZG + (ZF - ZG) * sm(0.0, 2.0 * KF * PASO, a_or)).astype(np.float32)   # en la orilla, la altura de la malla gruesa: sin costura
+        del ZG, a_or
+        FINA = Rejilla(ZF, x=XF, y=YF)
+        img_f = imagen_color("relieve_color_fino", color_relieve(ALTF, remuestrear(ALT, fi, fj), NIVF, remuestrear(PAIS, fi, fj), XF, YF))
+        SUP = Compuesta(SUP, FINA)
+
+    # distancia (km) de cada punto del relieve a una cadena de falla: para las ondas que salen «de todo el trazo». Con
+    # `con_s`, además la s (km a lo largo del trazo) de su punto más cercano, en otra imagen: para el halo de la ruptura,
+    # que solo alumbra junto al tramo ya roto → (distancia, s)
+    def textura_distancia(nombre, cad, con_s=False):
         gx, gy = XS[::2][None, :], YS[::2][:, None]
         D = np.full((gy.shape[0], gx.shape[1]), 1e9, np.float32)
+        SM = np.zeros(D.shape, np.float32) if con_s else None
         for a, b in zip(cad, cad[1:]):
             if a[3]:
                 continue
             dx, dy = b[0] - a[0], b[1] - a[1]
             h = np.clip(((gx - a[0]) * dx + (gy - a[1]) * dy) / max(dx * dx + dy * dy, 1e-9), 0, 1)
-            D = np.minimum(D, np.hypot(gx - a[0] - dx * h, gy - a[1] - dy * h).astype(np.float32))
-        im = bpy.data.images.new(nombre, D.shape[1], D.shape[0], alpha=False, float_buffer=True, is_data=True)
-        px = np.empty(D.shape + (4,), np.float32)
-        px[..., 0] = px[..., 1] = px[..., 2] = D[::-1]
-        px[..., 3] = 1
-        im.pixels.foreach_set(px.ravel())
-        im.pack()
-        return im
+            d_ab = np.hypot(gx - a[0] - dx * h, gy - a[1] - dy * h).astype(np.float32)
+            if con_s:
+                SM = np.where(d_ab < D, a[2] + (b[2] - a[2]) * h, SM).astype(np.float32)
+            D = np.minimum(D, d_ab)
+
+        def imagen(nombre_, G):
+            im = bpy.data.images.new(nombre_, G.shape[1], G.shape[0], alpha=False, float_buffer=True, is_data=True)
+            px = np.empty(G.shape + (4,), np.float32)
+            px[..., 0] = px[..., 1] = px[..., 2] = G[::-1]
+            px[..., 3] = 1
+            im.pixels.foreach_set(px.ravel())
+            im.pack()
+            return im
+        return (imagen(nombre, D), imagen(nombre + "_s", SM)) if con_s else imagen(nombre, D)
 
     # ------------------------------------------------------------------ eventos (como si los de la portada ya llevaran su avance)
     EV = [dict(e) for e in R["eventos"]]
@@ -364,6 +491,16 @@ def main():
         return t
     tex = textura(img)
     color = tex.outputs["Color"]
+    if FINA is not None:
+        # la ventana fina: su imagen de color, con el centro de cada píxel en un vértice suyo; la malla fina lleva el
+        # índice de objeto 1 y la gruesa el 0: el mismo material (y los mismos valores por cuadro) para las dos
+        tf, mf, oi_fina = nn.new("ShaderNodeTexImage"), nn.new("ShaderNodeMapping"), nn.new("ShaderNodeObjectInfo")
+        tf.image, tf.extension, tf.interpolation = img_f, "EXTEND", "Linear"
+        an_f, al_f = FINA.nx * FINA.dx, FINA.ny * FINA.dy
+        mf.inputs["Scale"].default_value = (1 / an_f, 1 / al_f, 1)
+        mf.inputs["Location"].default_value = (-(float(FINA.x[0]) - FINA.dx / 2) / an_f, -(float(FINA.y[-1]) - FINA.dy / 2) / al_f, 0)
+        une(tc.outputs["Object"], mf.inputs["Vector"]); une(mf.outputs["Vector"], tf.inputs["Vector"])
+        color = mezclar(oi_fina.outputs["Object Index"], color, tf.outputs["Color"])
     if FORMA == "capas":
         # cartulina: grano fino que mueve el valor, canto claro en el corte de cada capa y sombra de contacto (oclusión)
         geo = nn.new("ShaderNodeNewGeometry")
@@ -373,7 +510,14 @@ def main():
         rg.interpolation_type = "SMOOTHSTEP"
         rg.inputs["From Min"].default_value, rg.inputs["From Max"].default_value = float(BL.get("canto_desde", 0.55)), float(BL.get("canto_hasta", 0.93))
         rg.inputs["To Min"].default_value, rg.inputs["To Max"].default_value = 1.0, 0.0
-        une(sx.outputs["Z"], rg.inputs["Value"])
+        if FINA is None:
+            une(sx.outputs["Z"], rg.inputs["Value"])
+        else:
+            # en la ventana fina el corte se lee de la normal SUAVE (la de cada cara deja dientes de una celda en el filo del
+            # canto); en la malla gruesa, la de la cara, como siempre
+            sxs = nn.new("ShaderNodeSeparateXYZ")
+            une(geo.outputs["Normal"], sxs.inputs[0])
+            une(mate("ADD", sx.outputs["Z"], mate("MULTIPLY", mate("SUBTRACT", sxs.outputs["Z"], sx.outputs["Z"]), oi_fina.outputs["Object Index"])), rg.inputs["Value"])
         f_canto = rg.outputs["Result"]
         gr = nn.new("ShaderNodeTexNoise")
         gr.inputs["Scale"].default_value = float(BL.get("grano_escala", 0.9))
@@ -403,6 +547,27 @@ def main():
     plano.inputs[1].default_value = (1, 1, 0)
     une(geo_p.outputs["Position"], plano.inputs[0])
     tex_dist, suma = {}, None
+    # el halo de la ruptura (m192): la falla encendida tiñe el suelo a su alrededor, con las variables de three.js
+    # (`cfg.falla.suelo` = uGlow, `suelo_km` = uSigma; la curva de video/maqueta/mundos/pais.js) y la distancia al tramo YA
+    # roto [lo, hi]: hypot(d, max(0, lo − s, s − hi)). Pintado, no sumado (como la onda): sobre un fondo claro la luz no
+    # se ve. lo, hi y la fuerza k los pone mundo_en en cada cuadro (k = 0 antes de que la ruptura empiece).
+    FA_SUELO, FA_SIGMA = float(CFG["falla"].get("suelo", 0.0)), max(0.1, float(CFG["falla"].get("suelo_km", 5.0)))
+    if FA_SUELO > 0:
+        tex_s = {}
+        for e in EV:
+            if e["tipo"] != "ruptura" or e.get("pieza") not in POR_ID:
+                continue
+            if e["pieza"] not in tex_s:
+                im_d, im_s = textura_distancia("dist_" + e["pieza"], POR_ID[e["pieza"]]["cadena"], con_s=True)
+                tex_dist[e["pieza"]], tex_s[e["pieza"]] = textura(im_d, cubica=True).outputs["Color"], textura(im_s).outputs["Color"]
+            d, s_ = tex_dist[e["pieza"]], tex_s[e["pieza"]]
+            e["_hlo"], e["_hhi"], e["_hk"] = valor(0), valor(0), valor(0)
+            fuera_s = mate("MAXIMUM", mate("MAXIMUM", mate("SUBTRACT", e["_hlo"].outputs[0], s_), mate("SUBTRACT", s_, e["_hhi"].outputs[0])), 0.0)
+            dl = mate("SQRT", mate("ADD", mate("MULTIPLY", d, d), mate("MULTIPLY", fuera_s, fuera_s)))
+            g = mate("ADD", mate("MULTIPLY", mate("EXPONENT", mate("MULTIPLY", dl, -1.0 / FA_SIGMA)), 0.75),
+                     mate("MULTIPLY", mate("EXPONENT", mate("MULTIPLY", dl, -1.0 / (FA_SIGMA * 0.22))), 0.6))
+            color = mezclar(mate("MINIMUM", mate("MULTIPLY", g, e["_hk"].outputs[0]), 0.9), color,
+                            lin(COL["acento"] if POR_ID[e["pieza"]]["protagonista"] else COL["secundario"]))
     for e in ONDAS:
         if e.get("pieza"):
             if e["pieza"] not in tex_dist:
@@ -423,13 +588,19 @@ def main():
     une(color, bsdf.inputs["Base Color"])
 
     # ------------------------------------------------------------------ la malla del relieve (numpy → foreach_set)
-    def malla_rejilla(nombre, G):
+    def malla_rejilla(nombre, G, hueco=None):
+        """`hueco` (a_i, a_j, b_i, b_j), en vértices de la malla: los cuadros de ahí dentro no se dibujan (los pone la ventana fina)."""
         nx, ny = G.nx, G.ny
         co = np.empty((ny, nx, 3), np.float32)
         co[..., 0], co[..., 1], co[..., 2] = G.x[None, :], G.y[:, None], G.G
         idx = np.arange(nx * ny, dtype=np.int32).reshape(ny, nx)
-        q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], axis=-1).reshape(-1)   # NO → SO → SE → NE: normal hacia arriba
-        nq = (nx - 1) * (ny - 1)
+        q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], axis=-1)   # NO → SO → SE → NE: normal hacia arriba
+        if hueco:
+            vivo = np.ones((ny - 1, nx - 1), bool)
+            vivo[hueco[1]:hueco[3], hueco[0]:hueco[2]] = False
+            q = q[vivo]
+        q = np.ascontiguousarray(q.reshape(-1))
+        nq = len(q) // 4
         me = bpy.data.meshes.new(nombre)
         me.vertices.add(nx * ny); me.loops.add(nq * 4); me.polygons.add(nq)
         me.vertices.foreach_set("co", co.ravel())
@@ -446,7 +617,11 @@ def main():
             me.polygons.foreach_set("use_smooth", np.ones(nq, dtype=bool))
         return me
 
-    objeto("relieve", malla_rejilla("relieve", SUP), mr)
+    if FINA is None:
+        objeto("relieve", malla_rejilla("relieve", SUP), mr)
+    else:
+        objeto("relieve", malla_rejilla("relieve", SUP, tuple((v - o) // PASO for v, o in zip(VF["celdas"], (i0, j0, i0, j0)))), mr)
+        objeto("relieve_fino", malla_rejilla("relieve_fino", FINA), mr).pass_index = 1
 
     def faldon(G, zb, mat):
         """Las cuatro paredes del borde de la malla, hasta zb: el canto de la maqueta."""
@@ -460,6 +635,8 @@ def main():
             for k in range(len(o) - 1):
                 C.append((b + 2 * k, b + 2 * k + 2, b + 2 * k + 3, b + 2 * k + 1))
         return objeto("canto", malla_caras("canto", V, C), mat)
+    if FINA is not None:      # un faldón corto bajo la orilla de la ventana: si un píxel se cuela por la costura, ve cartulina y no la mesa
+        faldon(FINA, float(min(FINA.G[0].min(), FINA.G[-1].min(), FINA.G[:, 0].min(), FINA.G[:, -1].min())) - dz, mr).pass_index = 1
 
     def marco(x0, y0, x1, y1, z, mat, lejos=20000.0, nombre="mesa"):
         """Un plano enorme con el hueco de la maqueta: la mesa (o el piso del estudio) llega a los bordes del cuadro."""
@@ -578,6 +755,25 @@ def main():
         xs, ys = np.asarray(xs), np.asarray(ys)
         return xs, ys, SUP.en(xs, ys) + lev, np.asarray(ss, dtype=np.float64), sl
 
+    def en_malla(ln):
+        """Corta lo que cae fuera de la malla que se ve (el diorama recorta su base): fuera no hay suelo donde posarse."""
+        x, y, z, s, sl = ln
+        ok = (x >= SUP.x[0]) & (x <= SUP.x[-1]) & (y >= SUP.y[-1]) & (y <= SUP.y[0])
+        if ok.all():
+            return ln
+        idx = [i for i in range(len(x)) if ok[i]]
+        if len(idx) < 2:
+            return None
+        return (x[idx], y[idx], z[idx], s[idx], [bool(sl[i]) or k == len(idx) - 1 or idx[k + 1] != i + 1 for k, i in enumerate(idx)])
+
+    def en_base(ln):
+        """Las líneas del diorama (falla, frontera, ruta, línea) se cortan en la orilla de su base; en los demás estilos la
+        malla es el set entero y pasan tal cual → la línea, o None si no queda nada dentro."""
+        return en_malla(ln) if FORMA == "base" else ln
+
+    def dentro_malla(x, y):
+        return FORMA != "base" or (SUP.x[0] <= x <= SUP.x[-1] and SUP.y[-1] <= y <= SUP.y[0])
+
     class Cinta:
         """Una línea como malla de sección fija («tubo» de n lados o «cinta» plana). La topología no cambia: en cada
         cuadro solo se mueven los vértices (`poner`): el radio (px → km según la cámara) y, si es una ruptura, el tramo
@@ -643,7 +839,9 @@ def main():
 
     fallas3d = {}
     for f in FALLAS:
-        ln = pegar(f["cadena"], 1.0)
+        ln = en_base(pegar(f["cadena"], 1.0))
+        if ln is None:                                            # diorama: la falla entera cae fuera de la base
+            continue
         mat_f = m_acento if f["protagonista"] else m_sec
         o = {"f": f, "dormida": Cinta("falla_" + f["id"], ln, m_dormida, FORMA_LINEA, 6, sombra=False), "rupturas": []}
         for k, e in enumerate([e for e in EV if e["tipo"] == "ruptura" and e["pieza"] == f["id"]]):
@@ -668,19 +866,21 @@ def main():
         if p["tipo"] == "frontera":
             mat_l = m_acento if p["protagonista"] else material("frontera", COL["frontera"])
             lineas[p["id"]] = {"p": p, "px": CFG["frontera"]["ancho"] * (1.7 if p["protagonista"] else 1.0), "cintas":
-                               [Cinta("frontera_%s_%d" % (p["id"], k), pegar([[q[0], q[1]] for q in an] + [[an[0][0], an[0][1]]], 1.5), mat_l, FORMA_LINEA, 5, sombra=False)
-                                for k, an in enumerate(p["anillos"])]}
+                               [Cinta("frontera_%s_%d" % (p["id"], k), ln_k, mat_l, FORMA_LINEA, 5, sombra=False)
+                                for k, ln_k in enumerate(en_base(pegar([[q[0], q[1]] for q in an] + [[an[0][0], an[0][1]]], 1.5)) for an in p["anillos"]) if ln_k is not None]}
             if p.get("vecinos"):   # bordes y costas de los países vecinos: más finos, en el color de la frontera
                 lineas[p["id"] + "/vecinos"] = {"p": p, "px": CFG["frontera"]["ancho"] * 0.8, "cintas":
-                                                 [Cinta("vecinos_%s_%d" % (p["id"], k), pegar([[q[0], q[1]] for q in ln], 1.5),
+                                                 [Cinta("vecinos_%s_%d" % (p["id"], k), ln_k,
                                                         material("frontera", COL["frontera"]), FORMA_LINEA, 5, sombra=False)
-                                                  for k, ln in enumerate(p["vecinos"])]}
+                                                  for k, ln_k in enumerate(en_base(pegar([[q[0], q[1]] for q in ln], 1.5)) for ln in p["vecinos"]) if ln_k is not None]}
         elif p["tipo"] == "ruta":
             # rayas: cada raya es un tramo propio (55 % del periodo), cortado con un «salto»
             x, y, z, s, _ = pegar(p["puntos"], 0.75)
             raya = float(CFG["ruta"].get("raya_km", 6))
             idx = [i for i in range(len(s)) if (s[i] / raya) % 1 <= 0.55]
-            ln = (x[idx], y[idx], z[idx], s[idx], [k == len(idx) - 1 or idx[k + 1] != idx[k] + 1 for k in range(len(idx))])
+            ln = en_base((x[idx], y[idx], z[idx], s[idx], [k == len(idx) - 1 or idx[k + 1] != idx[k] + 1 for k in range(len(idx))]))
+            if ln is None:
+                continue
             mat_l = m_acento if p["protagonista"] else material("ruta", COL["ruta"])
             lineas[p["id"]] = {"p": p, "px": CFG["ruta"]["ancho"] * (1.5 if p["protagonista"] else 1.0), "cintas": [Cinta("ruta_" + p["id"], ln, mat_l, FORMA_LINEA, 5, sombra=False)]}
         elif p["tipo"] == "linea":
@@ -693,6 +893,9 @@ def main():
             if raya > 0:
                 idx = [i for i in range(len(s)) if (s[i] / raya) % 1 <= 0.55]
                 ln = (x[idx], y[idx], z[idx], s[idx], [k == len(idx) - 1 or idx[k + 1] != idx[k] + 1 for k in range(len(idx))])
+            ln = en_base(ln)
+            if ln is None:
+                continue
             lineas[p["id"]] = {"p": p, "px": float(p.get("ancho", 2.4)) * (1.6 if p["protagonista"] else 1.0),
                                "cintas": [Cinta("linea_" + p["id"], ln, mat_l, FORMA_LINEA, 5, sombra=False)],
                                "trazar": [e for e in EV if e["tipo"] == "trazar" and e.get("trazo") == p["id"]]}
@@ -720,17 +923,6 @@ def main():
                 cad.append([x, y, s, 1 if i == n - 1 else 0])
             s += 1.0
         return cad if len(cad) >= 2 else None
-
-    def en_malla(ln):
-        """Corta lo que cae fuera de la malla que se ve (el diorama recorta la caja del país): fuera no hay suelo donde posarse."""
-        x, y, z, s, sl = ln
-        ok = (x >= SUP.x[0]) & (x <= SUP.x[-1]) & (y >= SUP.y[-1]) & (y <= SUP.y[0])
-        if ok.all():
-            return ln
-        idx = [i for i in range(len(x)) if ok[i]]
-        if len(idx) < 2:
-            return None
-        return (x[idx], y[idx], z[idx], s[idx], [bool(sl[i]) or k == len(idx) - 1 or idx[k + 1] != i + 1 for k, i in enumerate(idx)])
 
     AGUA = COL.get("agua") or mezcla_lin(COL["mar_hondo"], COL["ruta"], 0.25)      # el hilo del agua: el mar hondo, un poco hacia la tinta
     for p in PIEZAS:
@@ -882,6 +1074,7 @@ def main():
     if LUZ:
         LX, LY = np.array([l["x"] for l in LUZ]), np.array([l["y"] for l in LUZ])
         LZb, LP = SUP.en(LX, LY), np.array([l["peso"] for l in LUZ])
+        LDENTRO = np.array([1.0 if dentro_malla(l["x"], l["y"]) else 0.0 for l in LUZ])   # diorama: fuera de la base no hay pueblo (mismo índice: mismo azar)
         for f in FALLAS:                                         # distancia de cada pueblo a cada falla (para las ondas que salen del trazo)
             f["_dluz"] = np.array([M3D.mas_cercano(f["cadena"], l["x"], l["y"])[1] for l in LUZ])
         nl = len(LUZ)
@@ -969,6 +1162,10 @@ def main():
                         x, y = M3D.punto_en_s(o["f"]["cadena"], e["s0"] + sg * alc * u)
                         rc = FA["cabeza_px"] * k * kpp * (0.6 + 0.4 * ini * fin)
                         ob.location, ob.scale = (x, y, sup(x, y) + rn * 0.55), (rc, rc, rc)
+                        ob.hide_render = not dentro_malla(x, y)
+                if e.get("_hk"):                                  # el halo en el suelo: solo junto al tramo ya roto
+                    e["_hlo"].outputs[0].default_value, e["_hhi"].outputs[0].default_value = e["s0"] - e["km_menos"] * u, e["s0"] + e["km_mas"] * u
+                    e["_hk"].outputs[0].default_value = FA_SUELO * b * suave(0, 0.25, tr) if tr > 0 else 0.0
         for lid, o in lineas.items():
             b = brillo.get(lid, 1.0)
             dib = None
@@ -1007,6 +1204,8 @@ def main():
                     s = e["s0"] + dr * per * (j - e["_n"] / 2 + fase)
                     env = (1 - suave(medio * 0.72, medio, abs(s - e["s0"]))) * alfa
                     x, y = M3D.punto_en_s(cad, s)
+                    if not dentro_malla(x, y):
+                        env = 0.0
                     x2, y2 = M3D.punto_en_s(cad, s + 0.6)
                     x1, y1 = M3D.punto_en_s(cad, s - 0.6)
                     tx, ty = x2 - x1, y2 - y1
@@ -1036,7 +1235,7 @@ def main():
         # resaltar un lugar
         for e in RES:
             tr = t - e["t"]
-            vivo = 0 <= tr <= e["dur"]
+            vivo = 0 <= tr <= e["dur"] and dentro_malla(e["x"], e["y"])
             e["_nucleo"].hide_render = not vivo
             if not vivo:
                 for cn in e["_anillos"]:
@@ -1080,6 +1279,8 @@ def main():
                 v *= 1 + 1.5 * np.exp(-((d - o["r"]) / (5 + o["r"] * 0.05)) ** 2) * min(1, o["k"] * 2)
             LU = CFG["luces"]
             lado = np.clip(LU["km"] * (0.45 + 0.75 * LP), LU["min_px"] * kpp, LU["max_px"] * kpp) / 2 * np.where(v > 0.001, 1, 0)
+            if FORMA == "base":
+                lado = lado * LDENTRO
             lado = lado * (1 + 0.18 * np.maximum(v - 1, 0))
             alto = 2 * lado * float(LU.get("alto", 0.8)) * (0.15 + 0.85 * np.minimum(v, 1) + 0.6 * np.maximum(v - 1, 0))
             co = np.empty((len(LUZ), 8, 3))
@@ -1164,7 +1365,12 @@ def main():
                 peor = max(peor, math.hypot(v.x * W - p[0], (1 - v.y) * H - p[1]))
         return peor
     peor = max(desfase_px(n / FPS) for n in {cuadros[0], cuadros[len(cuadros) // 2], cuadros[-1]})
-    print("BUILD %s · %.2f s · malla %d×%d (paso %d) · %s %d muestras · cámara ↔ proyección: %.2f px" % (R["estilo"], time.time() - T0, SUP.nx, SUP.ny, PASO, "Cycles" if CYCLES else "Eevee", MUESTRAS, peor))
+    extra = ""
+    if FINA is not None:
+        extra = " · ventana fina %d×%d (K %d, %d × %d km, cámara a %g km)" % (FINA.nx, FINA.ny, VF["k"], round(VF["caja"][2] - VF["caja"][0]), round(VF["caja"][3] - VF["caja"][1]), VF["dist_min_km"])
+    elif FORMA == "base":
+        extra = " · base %d × %d km, canto %g km (%s)" % (round(BASE["caja"][2] - BASE["caja"][0]), round(BASE["caja"][3] - BASE["caja"][1]), BASE["grosor_km"], BASE["origen"])
+    print("BUILD %s · %.2f s · malla %d×%d (paso %d)%s · %s %d muestras · cámara ↔ proyección: %.2f px" % (R["estilo"], time.time() - T0, SUP.nx, SUP.ny, PASO, extra, "Cycles" if CYCLES else "Eevee", MUESTRAS, peor))
     if peor > 1.5:
         print("FALLA la cámara de Blender no coincide con la proyección de maqueta3d.py (%.1f px): las marcas no caerían en su lugar" % peor)
         return 1

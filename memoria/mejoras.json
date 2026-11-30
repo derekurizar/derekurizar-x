@@ -2112,7 +2112,7 @@
       "archivo": "scripts/maqueta_blender.py · design/sets3d/estilos.json",
       "problema": "El motor Blender quedó con límites vistos en las hojas: en `papel` el corte de las capas sale dentado a menos de ≈ 250 km, en `diorama` la base no se calcula desde la cámara, la `ruptura` no tiene halo, y las palabras aún no dichas del subtítulo se leen flojas sobre fondos claros. Solo se hizo un render completo (13 s en `papel`, 9:16).",
       "propuesta": "Antes del primer video real en un estilo de Blender: un render completo en 9:16 y 4:5 de ese estilo, subir la resolución de la malla en planos cercanos y dar más contraste a los subtítulos en la capa de tinta.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m193",

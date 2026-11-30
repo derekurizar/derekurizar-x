@@ -67,7 +67,7 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 #subs div { display: none; }
 #subs div.si { display: block; }
 #subs span { margin: 0 .08em; }
-#subs .no { opacity: .38; }
+#subs .no { opacity: var(--subs-no, .38); }   /* --subs-no: `capa.sub_no` del estilo (los de fondo claro la suben: m192) */
 #subs .ahora { color: var(--tinta); background: var(--ink); border-radius: 12px; padding: 0 .14em; text-shadow: none; }
 /* pie: las fuentes de los geodatos */
 #pie { position: absolute; top: var(--pie-y); left: var(--izq); width: var(--col); font: 600 20px/1.3 'JetBrains Mono', monospace; letter-spacing: .02em;
