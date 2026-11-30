@@ -4356,7 +4356,7 @@
       "archivo": "video/mesa/modulos/cuantasveces.js",
       "problema": "La silueta `atitlan` se ve como una mancha con goteras a tamaño de hoja; el constructor la rehízo sin poder mirarla otra vez.",
       "propuesta": "Revisarla en el primer video que la use (o trazarla desde el contorno OSM del lago simplificado, guardado en el módulo como path fijo).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m397",

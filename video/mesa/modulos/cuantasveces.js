@@ -39,16 +39,24 @@ MESA_MODULOS["cuantasveces"] = function (el, datos, A) {
   var ACENTO = "fill:var(--acento)";
   // ── las formas (pictogramas en el acento) ──
   var FORMAS = {
-    // el lago de Atitlán, silueta APROXIMADA: orilla norte ancha (Panajachel al noreste), el volcán San Pedro que entra
-    // por el suroeste, la bahía de Santiago al sur y el brazo de San Lucas Tolimán al sureste
-    atitlan: {w: 120, h: 88, dibujar: function (g) {
-      var P = [[12, 24], [22, 15], [36, 11], [52, 9], [66, 8], [78, 5], [88, 10], [98, 20], [106, 32], [108, 44], [102, 54],
-        [96, 62], [92, 74], [86, 80], [79, 76], [76, 64], [70, 58], [64, 60], [61, 70], [56, 77], [49, 74], [46, 63],
-        [42, 55], [34, 51], [26, 55], [18, 57], [11, 50], [8, 38]];
-      var d = suave(P);
-      sv(g, "path", {d: d}, ACENTO);
-      sv(g, "path", {d: d}, "fill:none;stroke:var(--mesa);stroke-opacity:.35;stroke-width:1.5");
-      var olas = ["M24 32 q5 -3 10 0 t10 0", "M58 20 q5 -3 10 0 t10 0", "M66 40 q5 -3 10 0 t10 0"];
+    // el lago de Atitlán: su contorno REAL (m396; la silueta dibujada a mano se veía como una mancha con goteras a tamaño
+    // de hoja). Sale de design/sets3d/guatemala/lagos.json (© OpenStreetMap), proyectado a su latitud y simplificado
+    // (Douglas-Peucker, 1.7 de 120 unidades) a 73 puntos fijos: el norte arriba, Panajachel al noreste, la bahía de
+    // Santiago Atitlán al suroeste y el brazo de San Lucas Tolimán al sureste. Va con esquinas, sin curvas inventadas
+    atitlan: {w: 120, h: 100, dibujar: function (g) {
+      var P = [[112.4, 37.9], [115, 39.5], [113.4, 45.4], [115.7, 61.2], [113.8, 63.5], [109, 62.2], [107.5, 67.3],
+        [103.3, 69.3], [105.2, 73], [101, 80.8], [96.8, 77.8], [100.5, 74.6], [98.7, 69.2], [91.7, 65.9],
+        [92.1, 58.4], [87.8, 62.7], [88.4, 59.8], [83.6, 57.7], [82.8, 52.4], [76.6, 55.3], [63.9, 54.8],
+        [60.9, 60.3], [57.2, 58.8], [55.5, 61.5], [53.4, 60.5], [54.7, 58.3], [49.7, 60.1], [51.8, 61.4],
+        [46.6, 60.4], [49, 61.9], [45.9, 65.3], [43, 62.1], [41.5, 67.9], [43.7, 69], [40, 71.1], [42, 74.2],
+        [37.7, 76.1], [37.6, 79.6], [40.5, 81.3], [26, 95.5], [25, 85.1], [34.8, 76], [35.1, 71.4], [38.1, 69.3],
+        [34.6, 65.2], [36.8, 61.5], [31.6, 52.4], [20.4, 45.6], [15.5, 37.9], [12.2, 40.7], [7.5, 39.8], [4, 34.3],
+        [6.7, 28.6], [13.2, 27.2], [19.1, 20], [21.5, 22.9], [25.4, 20.4], [28.9, 21.7], [32.9, 20.2], [32.7, 17.1],
+        [35.6, 15.3], [39.6, 17.6], [55.5, 9], [65, 10.1], [69.1, 7.4], [74.2, 9.7], [81.4, 4], [84.5, 5.3],
+        [87.7, 13], [97.8, 16.1], [100.2, 22.1], [104.3, 23.4], [105.9, 34.4]];
+      var d = "M" + P.map(function (q) { return q[0] + " " + q[1]; }).join(" L") + "Z";
+      sv(g, "path", {d: d}, ACENTO + ";stroke:var(--acento);stroke-width:1.2;stroke-linejoin:round");
+      var olas = ["M30 36 q5 -3 10 0 t10 0", "M64 24 q5 -3 10 0 t10 0", "M72 44 q5 -3 10 0 t10 0"];
       for (var i = 0; i < olas.length; i++) {
         sv(g, "path", {d: olas[i]}, "fill:none;stroke:var(--papel);stroke-opacity:.6;stroke-width:1.8;stroke-linecap:round");
       }
