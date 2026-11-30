@@ -75,6 +75,8 @@ def resolver(p, X, que):
     }
     r = {"x": round(c["x"], 2), "y": round(c["y"], 2), "n": n, "cols": cols, "filas": filas, "sep": round(s, 3), "objeto": p["objeto"],
          "capacidad": n + p["entran_max"], "tu": it, "plaza": p["plaza"], "_lugares": lug}
+    # m457: la distancia a la que se lee depende de lo que el pueblo dibuja (M3D18): personas, 20–90 m; casas, hasta 260
+    r["_distancia_m"] = list(DISTANCIA_M["casa" if r["objeto"] == "casa" else "persona"])
     if r["objeto"] == "casa":
         r["_cosas"] = _cosas_casas(r, [(0.0, None, [(q["x"], q["y"]) for q in _estado(r)[0] if q["k"] > 0.5])], um)
     return r
@@ -148,12 +150,16 @@ def _tramos(pz, gentes, np_):
     return out
 
 
+DISTANCIA_M = {"persona": (20, 90), "casa": (20, 260)}   # m457: a qué distancia se lee cada cosa que el pueblo dibuja
+
+
 def _cosas_casas(pz, tramos, um):
     l, a, h = CASA_M
     out = []
     for desde, hasta, pts in tramos:
         for x, y in pts:
             out.append(ME.cosas_pieza("casa", x, y, l, a, h, 0.0, -1.0, contiene=["casa de dos aguas (techo, cumbrera, aleros, zócalo y puerta)"],
+                                      distancia_m=list(DISTANCIA_M["casa"]),
                                       desde=round(desde, 3), **({"hasta": round(hasta, 3)} if hasta is not None else {})))
     if pz.get("plaza"):
         s = pz["sep"]

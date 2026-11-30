@@ -32,7 +32,10 @@ UMBRAL = {
     "objetos_sin_escenario": 6,
     "lejos_x": 2.0,           # M3D18: falla si lo que mira la cámara queda a más de esto × su distancia máxima
     "apoyo_m": 0.6,           # M3D19: holgura entre un actor levantado y lo que lo sostiene
+    "borde": 0.35,            # M3D21 (m519): aviso si más de esta parte del cuadro cae fuera del mundo en alguna muestra (los 85 tramos de cerca entregados al 2026-11-30 miden ≤ 0.29)
+    "borde_falla": 0.60,      # M3D21: FALLA desde aquí (más de la mitad del cuadro es suelo vacío fuera del mundo)
 }
+MARGEN_BORDE = 0.12           # el mundo dibuja su suelo algo más allá de su caja (esquema.js: 12 % del lado)
 PASO_S = 0.5                  # una muestra cada medio segundo
 REJILLA = (18, 28)            # celdas de la zona libre (ancho × alto)
 PLANAS = ("calles", "agua", "zona", "carretera", "trazo")   # piezas sin volumen
@@ -95,8 +98,10 @@ def cosas(M3, R, t):
             d0 = k.get("desde", desde)
             if (d0 is not None and t < float(d0) - 1e-6) or (k.get("hasta") is not None and t >= float(k["hasta"]) - 1e-6):
                 continue
+            # m457: cada parte trae SU distancia de lectura (`distancia_m`: las personas del pueblo se leen a 20–90 m, sus
+            # casas hasta 260); la que no la trae hereda la de la ficha de su pieza
             sub = dict(fi, tipo=k["clave"], nivel=k.get("nivel") or fi.get("nivel"), contiene=k.get("contiene") or [],
-                       gente=bool(k.get("gente")), animado=k.get("animado", False))
+                       gente=bool(k.get("gente")), animado=k.get("animado", False), distancia_m=k.get("distancia_m") or fi.get("distancia_m"))
             cosa(k["clave"], sub, k["x"], k["y"], k["l_m"] * um, k["a_m"] * um, k["h_m"] * um, k.get("dx", 1.0), k.get("dy", 0.0), base=base)
 
     for pz in R["piezas"]:
@@ -138,7 +143,10 @@ def cosas(M3, R, t):
         elif "x" in pz and "y" in pz and tipo not in PLANAS:   # una pieza puesta en un lugar (beneficio, tostaduría)
             l, a, h = (c * um for c in _caja_de(fi, float(pz.get("tamano", 1))))
             r = math.radians(float(pz.get("rumbo", 0)))
-            cosa(tipo, fi, pz["x"], pz["y"], l, a, h, math.cos(r), math.sin(r), base=bool(pz.get("relieve")))
+            # m457: la pieza resuelta puede traer SU distancia de lectura (`_distancia_m`: un pueblo de personas se lee a
+            # 20–90 m; la ficha declara la unión con el de casas, hasta 260)
+            fi_d = dict(fi, distancia_m=pz["_distancia_m"]) if pz.get("_distancia_m") else fi
+            cosa(tipo, fi_d, pz["x"], pz["y"], l, a, h, math.cos(r), math.sin(r), base=bool(pz.get("relieve")))
         elif tipo in PLANAS:
             cosa(tipo, fi, 0.0, 0.0, 0.0, 0.0, 0.0)
     # m373: un evento también puede publicar `_cosas` (lo que dibuja con volumen: la obra de transformar, los escombros de un
@@ -195,6 +203,48 @@ def _rect(c, pr, S):
 def zona_libre(Z):
     """(x0, y0, x1, y1) de la zona del cuadro donde vive el mundo: entre el titular y la banda de abajo."""
     return Z["corte"], Z["tit_y"] + 60, Z["W"] - Z["corte"], Z["fin_marcas"]
+
+
+REJILLA_BORDE = (9, 14)
+
+
+def fuera_del_mundo(M3, R, t):
+    """m519 · M3D21: (fracción del cuadro, bajo el horizonte, cuyo suelo cae fuera de la caja del mundo; fracción que es
+    suelo) en t. Un rayo por celda de la zona libre hasta el plano del suelo (a la altura de lo que la cámara mira); más
+    allá de 12 veces la distancia de la cámara es horizonte y no cuenta. La caja lleva el margen que el mundo dibuja."""
+    Z = R["zona"]
+    cam = M3.camara_en(R["camara"], t)
+    W, H, sube = Z["W"], Z["H"], Z["H"] / 2 - Z["centro_y"]
+    ex, ey, ez = M3.ojo_de(cam)
+    fx, fy, fz = cam["x"] - ex, cam["y"] - ey, cam["alt"] - ez
+    n = math.sqrt(fx * fx + fy * fy + fz * fz) or 1e-9
+    fx, fy, fz = fx / n, fy / n, fz / n
+    rx, ry = fy, -fx
+    n = math.hypot(rx, ry) or 1e-9
+    rx, ry = rx / n, ry / n
+    ux, uy, uz = ry * fz, -rx * fz, rx * fy - ry * fx
+    foco = 1 / math.tan(math.radians(cam["fov"]) / 2)
+    cx0, cy0, cx1, cy1 = R["mundo"]["caja"]
+    mg = MARGEN_BORDE * (cx1 - cx0)
+    x0, y0, x1, y1 = zona_libre(Z)
+    nx, ny = REJILLA_BORDE
+    suelo = fuera = 0
+    for j in range(ny):
+        py = y0 + (j + 0.5) * (y1 - y0) / ny
+        b = (1 - 2 * (py + sube) / H) / foco
+        for i in range(nx):
+            px = x0 + (i + 0.5) * (x1 - x0) / nx
+            a = (2 * px / W - 1) * (W / float(H)) / foco
+            dx, dy, dz = fx + a * rx + b * ux, fy + a * ry + b * uy, fz + b * uz
+            if dz >= -1e-6:
+                continue                      # cielo
+            k = (cam["alt"] - ez) / dz
+            if k > 12 * cam["dist"]:
+                continue                      # horizonte
+            gx, gy = ex + k * dx, ey + k * dy
+            suelo += 1
+            fuera += not (cx0 - mg <= gx <= cx1 + mg and cy0 - mg <= gy <= cy1 + mg)
+    return (fuera / float(nx * ny), suelo / float(nx * ny))
 
 
 def muestra(M3, R, t, pr=None):
@@ -270,7 +320,7 @@ def gates(M3, m, R):
         F("M3D17", "poca vida: algo se mueve en cuadro solo en %d %% del tramo (mínimo %d %%): gente que hace algo, un vehículo que pasa, una "
           "máquina que gira (tipos `animado` del catálogo) o un evento" % (round(100 * r["vida"]), round(100 * U["muestras_ok"])))
     # M3D18 · lo que la cámara mira, a la distancia a la que se lee (la cosa con volumen más cercana al punto que mira)
-    lejos, cerca, tot = {}, {}, 0
+    lejos, cerca, tot, dist_de = {}, {}, 0, {}
     for x in r["muestras"]:
         cs = [c for c in cosas(M3, R, x["t"]) if c["h"] > 0 and c["dist"]]
         if not cs:
@@ -279,15 +329,24 @@ def gates(M3, m, R):
         if math.hypot(c["x"] - x["mira"][0], c["y"] - x["mira"][1]) > max(c["l"], c["a"]):
             continue
         tot += 1
+        dist_de[c["clave"]] = c["dist"]
         if x["dist_m"] > c["dist"][1] * U["lejos_x"]:
             lejos[c["clave"]] = lejos.get(c["clave"], 0) + 1
         elif x["dist_m"] > c["dist"][1] or x["dist_m"] < c["dist"][0]:
             cerca[c["clave"]] = cerca.get(c["clave"], 0) + 1
     for k, n in lejos.items():
         if n / float(max(1, tot)) > 0.5:
-            d = (_ficha(M3, k).get("distancia_m") or [0, 0])
+            d = dist_de.get(k) or [0, 0]   # (antes se buscaba la ficha por la clave de la PARTE y el mensaje salía «0–0 m»)
             F("M3D18", "la cámara mira «%s» desde demasiado lejos más de la mitad del tramo: se lee a %g–%g m (acerca la cámara)" % (k, d[0], d[1]))
-    R.setdefault("_avisos_escena", []).extend("M3D18 «%s» queda fuera de su distancia de lectura en %d muestra(s)" % kv for kv in cerca.items())
+    R.setdefault("_avisos_escena", []).extend("M3D18 «%s» queda fuera de su distancia de lectura (%g–%g m) en %d muestra(s)" % ((k,) + tuple(dist_de.get(k) or (0, 0)) + (n,))
+                                              for k, n in cerca.items())
+    # M3D21 · el borde del mundo (m519: la cámara terminó mirando un lugar sin suelo y nadie lo vio): la parte del cuadro,
+    # bajo el horizonte, que cae FUERA del mundo (más allá de su caja: solo el plano exterior, sin nada)
+    peor = max((fuera_del_mundo(M3, R, x["t"]) + (x["t"],) for x in r["muestras"]), default=(0.0, 0.0, 0.0))
+    if peor[0] > U["borde"]:
+        (F if peor[0] > U["borde_falla"] else lambda g, msg: R.setdefault("_avisos_escena", []).append("%s %s" % (g, msg)))(
+            "M3D21", "en el segundo %.1f, %d %% del cuadro (lo que no es cielo) cae fuera del mundo: se ve el borde o un suelo vacío; acerca la cámara, "
+                     "bájala o mira hacia dentro del lugar (el último cuadro de cada tramo se mira en el storyboard)" % (peor[2], round(100 * peor[0])))
     # M3D19 · nada flota: un actor levantado del suelo tiene algo debajo que lo sostiene
     todas = cosas(M3, R, 0.0)
     for c in todas:

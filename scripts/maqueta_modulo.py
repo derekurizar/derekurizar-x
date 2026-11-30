@@ -252,6 +252,10 @@ def maqueta_minima(clase, tipo, fi, mira=None):
     # la base: la primera, entre las de sus escalas, sobre la que el ejemplo SE RESUELVE (un ejemplo de esquema —un camino
     # «eje», una receta— no existe en el set de una ciudad): si ninguna lo resuelve, la primera (el check dirá por qué)
     bases = [b for esc in fi["escalas"] for b in bases_de(esc)]
+    # m510, m513: la ficha puede decir sobre qué base se prueba (`base_prueba`: el nombre de un fixture, p. ej.
+    # «esquema_liso» para una pieza en corte que la autopista de esquema_carretera tapaba)
+    if fi.get("base_prueba"):
+        bases.sort(key=lambda b: os.path.splitext(os.path.basename(b[1]))[0] != fi["base_prueba"])
     if not bases:
         return None, 0, [], "no hay maqueta base de escala %s (video/maqueta/fixture/*.json con mundo.escala): pasa --maqueta" % "/".join(fi["escalas"])
     primera = None
@@ -468,6 +472,19 @@ def encuadrar(r, R, clase, fi, V, mira=None):
         k0[CF["campo"]] = round(v, 3)
         if S.escala != "pais":
             k0["elevacion"] = 40
+    # m513, m510: la cámara de prueba que declara la ficha (`camara_prueba: {azimut, elevacion, dist}`; dist en la unidad
+    # de la escala) manda sobre la calculada: una pieza en corte o de frente salía ilegible con azimut 0 y elevación 40
+    cp = fi.get("camara_prueba") if isinstance(fi.get("camara_prueba"), dict) else {}
+    for k in ("azimut", "elevacion"):
+        if isinstance(cp.get(k), (int, float)) and not isinstance(cp.get(k), bool):
+            k0[k] = cp[k]
+    if isinstance(cp.get("dist"), (int, float)) and not isinstance(cp.get("dist"), bool):
+        for campo in ("dist_m", "dist_km"):
+            k0.pop(campo, None)
+        k0[CF["campo"]] = round(min(max(float(cp["dist"]), CF["rango"][0]), CF["rango"][1]), 3)
+        de = "`camara_prueba` de la ficha"
+    if cp:
+        que += " · azimut %s, elevación %s (camara_prueba)" % (k0.get("azimut"), k0.get("elevacion"))
     m["camara"] = [k0]
     return m, foco, hoja, nota + " · cámara: %s a %s %s (%s)" % (que, k0.get(CF["campo"]), CF["unidad"], de)
 
@@ -535,7 +552,7 @@ def sin_cosas(R, tipo):
 
 
 # ---------- m299 / m374 · la carpeta del check: solo se borra lo que escribe el check ----------
-ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "maqueta.json", "maqueta_check.json", "maqueta_otra_hora.json", "check.json")
+ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "maqueta.json", "maqueta_check.json", "maqueta_otra_hora.json", "check.json", "sin", "maqueta_sin.json")
 
 
 def limpiar(dest, conservar=None):
@@ -577,6 +594,37 @@ def cuadros(ruta, tiempos, salida, formato, hoja):
     pref = M3.carpeta_de(formato)
     pngs = {round(float(t), 3): os.path.join(salida, "%s_t%07.3f.png" % (pref, round(float(t), 3))) for t in tiempos}
     return rc, seg, pngs, buf.getvalue()
+
+
+PSNR_APENAS = 48.0   # m453: con y sin el módulo, por encima de esto la diferencia es de unos pocos píxeles
+
+
+def sin_modulo(m, clase, tipo):
+    """La maqueta de prueba SIN lo que se prueba (m453) → copia, o None si no hay qué quitar: sin los eventos o las
+    anotaciones de ese tipo; sin las piezas de ese tipo (un objeto: sin la pieza que lo dibuja)."""
+    if m.get("tramos"):
+        return None
+    v = json.loads(json.dumps(m))
+    v.pop("_prueba", None)
+    if clase in ("evento", "anotacion"):
+        k = "eventos" if clase == "evento" else "anotaciones"
+        if not any(e.get("tipo") == tipo for e in v.get(k) or []):
+            return None
+        v[k] = [e for e in v.get(k) or [] if e.get("tipo") != tipo]
+        return v
+    piezas = (v.get("mundo") or {}).get("piezas") or []
+    if clase == "pieza":
+        fuera = [p for p in piezas if p.get("tipo") == tipo]
+    else:   # objeto: la pieza que lo nombra en algún parámetro
+        fuera = [p for p in piezas if any(x == tipo or (isinstance(x, list) and tipo in x) for x in p.values())]
+    if not fuera:
+        return None
+    ids = {p.get("id") for p in fuera}
+    v["mundo"]["piezas"] = [p for p in piezas if p.get("id") not in ids]
+    if v.get("protagonista") in ids:
+        v.pop("protagonista", None)
+    v["eventos"] = [e for e in v.get("eventos") or [] if e.get("pieza") not in ids]
+    return v
 
 
 def psnr(a, b):
@@ -639,6 +687,12 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
     ruta = os.path.join(dest, "maqueta.json")
     if propia == ruta:          # la --maqueta del constructor se llama así: no se pisa
         ruta = os.path.join(dest, "maqueta_check.json")
+    antes = round(max(0.0, foco - 1.1), 2)
+    despues = round(min(float(m["duracion_s"]) - 0.1, foco + 0.9), 2)
+    # m512: la maqueta de prueba dice qué cuadros se van a mirar; el motor los ensaya al cargar y un error del módulo al
+    # dibujar (que antes se quedaba en la consola, con la hoja vacía y el check en ok) hace fallar la carga
+    if not m.get("tramos"):
+        m["_prueba"] = {"tiempos": sorted(set(hoja) | {antes, foco, despues})}
     with open(ruta, "w", encoding="utf-8") as fh:
         json.dump(m, fh, ensure_ascii=False, indent=1)
     R["maqueta"] = os.path.relpath(ruta, RAIZ)
@@ -656,8 +710,6 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
             R["avisos"].append("la pieza «%s» (%s) no tiene x/y ni polígono y no publica `_cosas`: la escena viva (M3D15–M3D16) la mide "
                                "en 0 %% aunque la hoja se vea llena; publica sus partes con volumen en `_cosas` desde "
                                "scripts/maqueta_tipos/%s.py (maqueta_escena.cosas_pieza / agrupar)" % (pid, tipo, tipo))
-    antes = round(max(0.0, foco - 1.1), 2)
-    despues = round(min(float(m["duracion_s"]) - 0.1, foco + 0.9), 2)
     # 1) seek directo: una página nueva que solo dibuja `foco`
     rc1, s1, png1, out1 = cuadros(ruta, [foco], os.path.join(dest, "directo"), "9:16", False)
     # 2) recorrido: la misma página dibuja antes, foco y después (más los de la hoja): foco llega tras otro seek
@@ -676,6 +728,25 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
         R["fallas"].append("pureza: el segundo %.2f dibujado directo y tras recorrer %.2f no es el mismo cuadro (PSNR %.1f dB < %.0f): "
                            "el módulo acumula estado entre cuadros o usa azar; lo que se ve en t se calcula de t (ctx.hash para el azar)"
                            % (foco, antes, db, PSNR_MIN))
+    # m453: ¿el módulo DIBUJA algo? El cuadro `foco` de la misma maqueta sin él: si sale idéntico, la hoja está vacía (una
+    # pieza fuera de cuadro, un evento que no hace nada en su ejemplo) aunque todo lo demás pase. Solo en la maqueta mínima
+    if not maqueta:
+        vacia = sin_modulo(m, clase, tipo)
+        if vacia is not None:
+            ruta_v = os.path.join(dest, "maqueta_sin.json")
+            with open(ruta_v, "w", encoding="utf-8") as fh:
+                json.dump(vacia, fh, ensure_ascii=False, indent=1)
+            rcv, _, pngv, outv = cuadros(ruta_v, [foco], os.path.join(dest, "sin"), "9:16", False)
+            dv = None if rcv else psnr(png1[foco], pngv[foco])
+            if rcv or dv is None:
+                R["avisos"].append("no se pudo comparar con la maqueta sin el módulo (no resuelve sin él): mira la hoja")
+            elif dv == float("inf"):
+                R["fallas"].append("hoja vacía: el segundo %.2f sale IDÉNTICO con y sin %s/%s: el ejemplo de la ficha no dibuja nada en cuadro (fuera de "
+                                   "la cámara, apagado en ese segundo o sin efecto); corrige el `ejemplo`, o su `camara_prueba` / `base_prueba`" % (foco, carpeta, tipo))
+            elif dv >= PSNR_APENAS:
+                R["avisos"].append("casi no se ve: el segundo %.2f con y sin %s/%s difiere muy poco (PSNR %.1f dB ≥ %.0f): a tamaño de teléfono no "
+                                   "se va a leer; acerca la `camara_prueba` o agranda el ejemplo" % (foco, carpeta, tipo, dv, PSNR_APENAS))
+            R["presencia"] = {"t": foco, "psnr_db": "inf" if dv == float("inf") else dv}
     por = (s2 - s1) / max(1, len(ts2) - 1)
     R["s_por_cuadro"] = round(max(por, 0.0), 2)
     if por > S_POR_CUADRO_AVISO:
@@ -829,8 +900,9 @@ def main():
         return 2
     if a.cmd == "check" or rc:
         return imprimir(rc, R)
-    # m305: lo que otra sesión dejó a medio hacer (un módulo sin ficha) no bloquea el registro de ESTE módulo
-    p = subprocess.run([sys.executable, os.path.join(AQUI, "maqueta3d.py"), "catalogo", "--registrar", "--ignorar-a-medias"], capture_output=True, text=True)
+    # m305: lo que otra sesión dejó a medio hacer (un módulo sin ficha) no bloquea el registro de ESTE módulo; m466, m480,
+    # m511, m527: tampoco la ficha inválida de otro constructor ni un `usa` ajeno a medio hacer (--propio)
+    p = subprocess.run([sys.executable, os.path.join(AQUI, "maqueta3d.py"), "catalogo", "--registrar", "--propio", partir(a.modulo)[2]], capture_output=True, text=True)
     print(p.stdout.strip())
     if p.returncode:
         R["check"] = "falla"

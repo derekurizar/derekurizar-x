@@ -454,7 +454,16 @@ M3D11), `centro(pieza, G)`, `puntos(evento, u, G)` (M3D6) y `origen(evento, G)` 
 
 **El validador genérico** (`maqueta3d.validar_campos`) revisa cada pieza y cada evento contra su ficha (requerido,
 tipo, rango, valores, mínimo, a qué pieza apunta) con la descripción del parámetro en el mensaje; lo que la ficha no
-declara se avisa y se ignora.
+declara se avisa y se ignora. `lista_numeros` (m483) es una lista de números con `rango` por elemento y `min` de
+elementos; un texto numérico («105») también vale.
+
+**Cómo se prueba un módulo** (`maqueta_modulo.py check`; claves opcionales de la ficha): `base_prueba` = el fixture
+sobre el que se arma su maqueta mínima (`"esquema_liso"`: un suelo liso, sin la autopista de `esquema_carretera`; m510)
+y `camara_prueba: {azimut, elevacion, dist}` = la cámara de su hoja (una pieza en corte o de frente no se lee con azimut
+0 y elevación 40; m513). El check además: **ensaya en la carga** los cuadros de la hoja (la maqueta de prueba lleva
+`_prueba`; un error del módulo al dibujar falla con su segundo y su mensaje, `MAQ_ERROR`, en vez de dejar la hoja vacía
+y el check en ok; m512) y **compara el cuadro con y sin el módulo** (idénticos = «hoja vacía», FALLA; casi idénticos =
+aviso; m453). El ambiente que un esquema se pone solo no tumba la maqueta si no cabe: avisa (m534).
 
 **Pasos para una entrada nueva:**
 1. Escribe `video/maqueta/<clase>/<tipo>.js` y su `<tipo>.json` (copia una parecida); si hace falta,
@@ -469,8 +478,10 @@ Atajo para los pasos 2 y 3 (lo usa el agente `maqueta-constructor`, que escribe 
 algo que el catálogo no tiene): `python3 scripts/maqueta_modulo.py check <clase>/<tipo>` (lint más estricto, la ficha,
 una maqueta mínima armada con el `ejemplo`, la **pureza** —el mismo segundo dibujado directo y tras recorrer otros da el
 mismo cuadro—, el tiempo por cuadro y las hojas 9:16 y 4:5) y `registrar <clase>/<tipo>` (el check y luego `catalogo
---registrar --ignorar-a-medias`: lo que otra sesión dejó a medio hacer —un módulo sin ficha, una ficha sin módulo, unas
-reglas sueltas— avisa y queda fuera en vez de bloquear el registro; una ficha con errores sigue fallando).
+--registrar --propio <tipo>`: lo que otra sesión dejó a medio hacer —un módulo sin ficha, una ficha sin módulo, unas
+reglas sueltas— avisa y queda fuera en vez de bloquear el registro; y la ficha inválida de otro tipo o un `usa` ajeno
+hacia algo a medias avisan también y ese tipo **conserva su entrada anterior** del catálogo (m466, m480, m511, m527).
+Solo lo roto del módulo propio falla. `catalogo --check` y `--registrar` a secas siguen siendo estrictos).
 
 Ninguna entrada nueva toca `motor.js`, `maqueta3d.py` ni otra entrada: el núcleo no conoce ningún tipo. El motor
 Blender (`maqueta_blender.py`) no usa módulos: dibuja los tipos de hoy con sus propias ramas; una entrada nueva declara
@@ -587,8 +598,9 @@ menos 5 puntos (entre 70 y 90 %). La vara sube, nunca baja de los umbrales de pa
 | M3D15 · cuadro lleno | Las cajas de lo que no es fondo, proyectadas, cubren ≥ 35 % de la zona libre en ≥ 70 % de las muestras |
 | M3D16 · variedad | En ≥ 70 % de las muestras se ven ≥ 4 cosas distintas (tipos y `contiene`; todo el fondo cuenta una) con un `escenario` o ≥ 6 objetos en cuadro |
 | M3D17 · vida | En ≥ 70 % de las muestras algo en cuadro se mueve: un actor o un vehículo con velocidad, un tipo `animado` o un evento en curso |
-| M3D18 · a su distancia | Lo que la cámara mira no queda a más del doble de su `distancia_m` máxima más de la mitad del tramo (fuera de rango: aviso) |
+| M3D18 · a su distancia | Lo que la cámara mira no queda a más del doble de su `distancia_m` máxima más de la mitad del tramo (fuera de rango: aviso). La distancia es la de cada parte de `_cosas` (`distancia_m` en `cosas_pieza`) o la que la pieza resuelta trae en `_distancia_m`; si no, la de su ficha (m457: un pueblo de personas se lee a 20–90 m; uno de casas, hasta 260) |
 | M3D19 · nada flota | Un actor levantado (`lev_m`) tiene debajo algo que lo sostiene |
+| M3D21 · el borde del mundo | En ninguna muestra más de 60 % del cuadro cae, bajo el horizonte, fuera de la caja del mundo (el exterior vacío); desde 35 %, aviso. Medido sobre los 85 tramos de cerca entregados al 2026-11-30 (máximo 29 %). m519: la cámara terminó mirando un lugar sin suelo y nadie lo vio |
 
 `python3 scripts/maqueta3d.py escena MAQUETA [--mundo ID] [--hoja --salida DIR]` imprime la medida de cada tramo (aunque el
 maqueta no traiga `video`) y, con `--hoja`, 6 cuadros de cada mundo para mirarlo. Caso de prueba:

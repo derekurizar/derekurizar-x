@@ -4983,7 +4983,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "Resto de m418: `check` no avisa cuando la hoja de una pieza sale vacía (su cuadro igual al de la maqueta sin la pieza).",
       "propuesta": "En check, renderizar un cuadro sin la pieza y avisar si la hoja no cambia.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m454",
@@ -5027,7 +5027,7 @@
       "archivo": "scripts/maqueta_escena.py",
       "problema": "La distancia de lectura (M3D18) se hereda de la ficha de la pieza; pueblo declara la unión [20, 260] para personas y casas y las personas quedan con una tolerancia más amplia que la suya (20–90 m).",
       "propuesta": "Que cada parte de `_cosas` traiga su propia distancia_m y que M3D18 use esa.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m458",
@@ -5126,7 +5126,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "registrar falló porque otro constructor en paralelo dejó una ficha (danta.json) con «cuando» de más de 160 caracteres: el catálogo valida todas las fichas",
       "propuesta": "registrar valida y escribe solo la ficha propia; las ajenas inválidas, como aviso",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m467",
@@ -5280,7 +5280,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "`registrar` valida el catálogo entero: un módulo a medias de otra sesión (piezas/hidroelectrica, eventos/turbinar) bloqueó el registro de embarazada, casaparto y hospitalemergencia; uno quedó sin registrar y hubo que reintentarlo a mano",
       "propuesta": "Que `catalogo --registrar` acepte la entrada propia cuando las fallas son solo de otros tipos (aviso), o espere y reintente",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m481",
@@ -5313,7 +5313,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "El tipo `lista` de una ficha solo valida textos; demoras pasa conteos como textos",
       "propuesta": "Un tipo `lista_numeros` con min/max por elemento",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m484",
@@ -5500,7 +5500,7 @@
       "archivo": "video/maqueta/piezas/barrancopuente.json",
       "problema": "La ficha recomienda azimut rumbo+100 para ver de cerca techo-bajo-viga; con esa cámara el tablero tapa la casa (lo midió el constructor). Las que funcionan son azimut 120–150 a 32–45 m.",
       "propuesta": "Corregir la cámara sugerida de la ficha a azimut 120–150 y 32–45 m.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m501",
@@ -5621,7 +5621,7 @@
       "archivo": "scripts/maqueta3d.py",
       "problema": "catalogo --registrar falla entero si una entrada de otro constructor en paralelo está a medio escribir (casaconfinada.py sin su módulo): aisladorbase pasó su check y no quedó registrado; se registró a mano tras la corrida.",
       "propuesta": "Que catalogo --registrar escriba las entradas sanas y avise de las rotas, en vez de abortar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m512",
@@ -5632,7 +5632,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "check sale en ok aunque el módulo lance una excepción en la página (un ReferenceError dejó amplificar sin dibujar y pasó la vuelta 1 con la hoja vacía).",
       "propuesta": "Recoger pageerror/console.error del navegador y marcarlos como FALLA.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m513",
@@ -5643,7 +5643,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "La maqueta mínima del check usa siempre azimut 0 y elevación 40; piezas de corte o de frente (edificiosperiodo, aisladorbase) salen ilegibles en la hoja y el constructor tuvo que pasar --maqueta a mano.",
       "propuesta": "Permitir camara_ejemplo en la ficha y que check la use.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m514",
@@ -5709,7 +5709,7 @@
       "archivo": "referencias/roles/video3d-director.md",
       "problema": "El director llevó la cámara a un lugar sin suelo (borde del mundo) en la última frase de la escena 9 y el crítico no lo vio; lo detectó el usuario en el video entregado.",
       "propuesta": "M3D nuevo: ningún cuadro con borde del mundo o vacío visible (fracción de cielo/fondo bajo el horizonte) y que 3C revise el último cuadro de cada tramo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m520",
@@ -5731,7 +5731,7 @@
       "archivo": "video/maqueta/eventos/mover.js",
       "problema": "mover solo acepta un lugar destino (el punto más cercano del camino): no se puede pedir «2 m antes del borde» y hubo que buscar otro lugar con aplicar.",
       "propuesta": "Parámetro antes_m (o s: '40%') en mover para frenar antes del lugar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m522",
@@ -5797,7 +5797,7 @@
       "archivo": "scripts/maqueta3d.py (catalogo --registrar --ignorar-a-medias)",
       "problema": "El registro falló porque otra sesión dejó a medias eventos/geotermizar.js con un `usa` a una pieza sin ficha; --ignorar-a-medias no lo salta.",
       "propuesta": "Que --ignorar-a-medias deje fuera, con un aviso, el módulo cuyo `usa` apunta a un tipo a medio hacer.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m528",
@@ -5874,7 +5874,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "El fixture por defecto de `maqueta_modulo.py check` falla con M3D2 «_ambiente»",
       "propuesta": "Que el fixture por defecto declare su _ambiente o que M3D2 lo exima",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m535",
@@ -5973,7 +5973,7 @@
       "archivo": "scripts/maqueta_modulo.py",
       "problema": "`catalogo --registrar` falló por módulos a medio escribir de otra sesión en paralelo (eventos/procesaringenio.js, eventos/geotermizar.js).",
       "propuesta": "Que registrar valide solo el módulo que registra y avise (no falle) por los demás.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m544",

@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "_comentario": "Base de prueba de módulos sobre un suelo LISO (m510): un esquema de la receta plaza sin calles ni autopista encima, para piezas en corte o de frente que la carretera de esquema_carretera tapaba. La elige la ficha con `base_prueba: \"esquema_liso\"`. No es un video.",
+ "estilo": "noche",
+ "paleta": "obsidiana",
+ "fps": 30,
+ "duracion_s": 11.0,
+ "mundo": {
+  "escala": "esquema",
+  "receta": "plaza",
+  "semilla": 7,
+  "tamano_m": 1600,
+  "suelo": "liso",
+  "lugares": {},
+  "piezas": []
+ },
+ "camara": [
+  {
+   "t": 0.0,
+   "mira": "centro",
+   "dist_m": 120,
+   "azimut": 0,
+   "elevacion": 40
+  },
+  {
+   "t": 11.0,
+   "mira": "centro",
+   "dist_m": 90,
+   "azimut": 20,
+   "elevacion": 36
+  }
+ ],
+ "eventos": [
+  {
+   "t": 0.0,
+   "dur": 2.6,
+   "tipo": "resaltar",
+   "lugar": "centro"
+  }
+ ],
+ "marcas": [],
+ "capa": {
+  "titulares": [
+   {
+    "t": 0.0,
+    "hasta": 3.0,
+    "kicker": "Maqueta de prueba",
+    "texto": "Un suelo liso"
+   }
+  ],
+  "cifras": [],
+  "palabras": [],
+  "progreso": {
+   "actos": [
+    0.0,
+    4.0
+   ]
+  },
+  "seguir": {
+   "t": 3.0,
+   "dur": 2.0
+  },
+  "aviso": "Esquema · no es un lugar real",
+  "pie": "Ilustración: un esquema genérico, no un lugar real",
+  "handle": "@DerekUrizar",
+  "cierre": {
+   "t": 8.0,
+   "frase": "Esto es una prueba.",
+   "redes": [
+    {
+     "nombre": "TikTok",
+     "handle": "@derekurizargt"
+    },
+    {
+     "nombre": "X",
+     "handle": "@DerekUrizar"
+    }
+   ]
+  }
+ }
+}

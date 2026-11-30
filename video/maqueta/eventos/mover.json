@@ -15,6 +15,12 @@
    "tipo": "lugar",
    "requerido": true,
    "descripcion": "a dónde llega (el punto de su camino más cercano a ese lugar), al final de `dur`"
+  },
+  "antes_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [0, 500],
+   "descripcion": "metros que frena ANTES de ese lugar, hacia atrás por su camino (el carro que se detiene a 2 m del borde y no en el borde); por defecto 0"
   }
  },
  "escalas": [

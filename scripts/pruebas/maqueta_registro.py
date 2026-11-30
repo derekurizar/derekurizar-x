@@ -77,6 +77,26 @@ try:
     ok(any("onda.js: un color escrito" in x for x in fm), "registrar con a_medias: una ficha o un módulo con errores sigue fallando")
     ok(re.search(r"onda\.js: un color escrito", txt), "registrar: un color escrito a mano en un módulo no falla")
     ok(re.search(r"apagar\.js: el módulo no se registra", txt), "registrar: un módulo que no se registra no falla")
+    # m466, m480, m511, m527 · el registro de UN módulo (propio) no se cae por lo roto de otro: la ficha inválida de otro
+    # tipo y un `usa` ajeno a medio hacer avisan y ese tipo conserva su entrada anterior; lo roto del propio sí falla
+    medias_p = []
+    cat_p, fp = M3.generar_catalogo(medias_p, propio="ruta")
+    tipos_p = {e["tipo"] for e in cat_p["entradas"]}
+    ok(not fp and any("onda.js: un color escrito" in x and "no bloquea el registro de «ruta»" in x for x in medias_p),
+       "registrar --propio: el módulo roto de otro debe avisar, no fallar: %s / %s" % (fp[:3], [x for x in medias_p if "onda" in x][:2]))
+    ok({"onda", "apagar", "ruta"} <= tipos_p, "registrar --propio: el tipo ajeno roto conserva su entrada anterior del catálogo (%s)" % sorted({"onda", "apagar"} - tipos_p))
+    _, fp2 = M3.generar_catalogo([], propio="onda")
+    ok(any("onda.js: un color escrito" in x for x in fp2), "registrar --propio: lo roto del módulo PROPIO sigue fallando")
+    ficha_r = M3.cargar_json(os.path.join(falso, "piezas", "frontera.json"))
+    ficha_r["usa"] = ["suelto"]   # `usa` de otra pieza hacia un módulo a medio hacer (m527)
+    with open(os.path.join(falso, "piezas", "frontera.json"), "w", encoding="utf-8") as fh:
+        json.dump(ficha_r, fh, ensure_ascii=False)
+    medias_u = []
+    cat_u, fu = M3.generar_catalogo(medias_u, propio="ruta")
+    ok(not fu and any("frontera.js: `usa` «suelto»" in x for x in medias_u) and "frontera" in {e["tipo"] for e in cat_u["entradas"]},
+       "registrar --propio: un `usa` ajeno hacia algo a medias avisa y conserva la entrada anterior: %s / %s" % (fu[:2], [x for x in medias_u if "usa" in x][:2]))
+    _, fu2 = M3.generar_catalogo([])
+    ok(any("frontera.js: `usa` «suelto»" in x for x in fu2), "registrar (estricto): un `usa` colgado sigue fallando")
     fi = M3.cargar_json(os.path.join(falso, "piezas", "ruta.json"))
     fi["ejemplo"]["lugares"] = ["guatemala"]
     _, fy = [None, M3.revisar_ficha(fi, "pieza", "ruta", os.path.join(falso, "piezas", "ruta.js"))]

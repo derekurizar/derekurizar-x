@@ -160,6 +160,25 @@ def validar_campos(o, f, que, por_id=None, avisos=None):
                     mal(nombre, "lleva %s" % {"lugares": "lugares (ids o [lon, lat])", "lista": "textos", "puntos": "puntos [lon, lat]"}[t])
                 if len(v) < d.get("min", 0):
                     mal(nombre, "necesita al menos %d y trae %d" % (d["min"], len(v)))
+        elif t == "lista_numeros":   # m483: [n, …] con `rango` por elemento y `min` de elementos; un texto numérico («105») vale: así llegaron las maquetas ya entregadas
+            if not isinstance(v, list):
+                mal(nombre, "es una lista de números y vale %r" % (v,))
+            nums = []
+            for x in v:
+                if isinstance(x, str):
+                    try:
+                        x = float(x.strip().replace(",", ""))
+                    except ValueError:
+                        mal(nombre, "lleva números; «%s» no lo es" % x)
+                if not isinstance(x, (int, float)) or isinstance(x, bool):
+                    mal(nombre, "lleva números; vale %r" % (x,))
+                x = int(x) if float(x).is_integer() else float(x)
+                if d.get("rango") and not d["rango"][0] <= x <= d["rango"][1]:
+                    mal(nombre, "cada número va de %g a %g y trae %g" % (d["rango"][0], d["rango"][1], x))
+                nums.append(x)
+            if len(nums) < d.get("min", 0):
+                mal(nombre, "necesita al menos %d y trae %d" % (d["min"], len(nums)))
+            r[nombre] = nums
         elif t == "lista_objetos":   # m410: [{campo: valor, …}, …], cada objeto contra `campos` (como una ficha chica)
             if not (isinstance(v, list) and all(isinstance(x, dict) for x in v)):
                 mal(nombre, "es una lista de objetos {%s}; vale %r" % (", ".join(d.get("campos") or {}), v))
@@ -718,7 +737,17 @@ def resolver(m, formato, avisos=None):
             raise Falla("M3D2", "la pieza %d no tiene `id` o lo repite (%r)" % (n, pid))
         ids.add(pid)
         f = tipo_conocido(tipo, "pieza", est, que, S.escala)
-        pz = resolver_entrada(validar_campos(p, f, que, avisos=avisos), f, que, X, {"id": pid, "tipo": tipo})
+        try:
+            pz = resolver_entrada(validar_campos(p, f, que, avisos=avisos), f, que, X, {"id": pid, "tipo": tipo})
+        except Falla as e_amb:
+            # m534: el ambiente que el esquema se pone SOLO (id «_ambiente») no tumba la maqueta cuando no le queda sitio
+            # (una pieza grande ocupa todo el radio: pasaba en la maqueta mínima de maqueta_modulo.py check): se queda sin
+            # ambiente, con aviso. El que el guion declara sigue fallando.
+            if pid != "_ambiente":
+                raise
+            if avisos is not None:
+                avisos.append("el ambiente automático del esquema no cupo (%s): este mundo va sin él; si lo quieres, declara la pieza `ambiente` con su `centro` y `radio_m`" % e_amb.args[1])
+            continue
         if pz.get("_alturas"):                              # su relieve: desde aquí lo pisa todo lo demás
             RL.revisar(pz["_alturas"], que, Falla)
             S.alturas.extend(pz["_alturas"])
@@ -923,6 +952,9 @@ def resolver(m, formato, avisos=None):
         "capa_num": {k: est["capa"].get(k, 1) for k in ("sombra_op", "vineta_op")},
         "exageracion": exag, "zona": Z, "protagonista": prota, "pieza": bool(Z.get("pieza")), "anfitrion": pal["fondo"],
         "solo_mundo": bool(m.get("_tramo")),
+        # m512: la maqueta de prueba de un módulo (maqueta_modulo.py check) lleva `_prueba: {tiempos}`: el motor ensaya esos
+        # cuadros al cargar y un error del módulo deja de quedarse en la consola
+        **({"_prueba": m["_prueba"]} if isinstance(m.get("_prueba"), dict) else {}),
         **S.datos_R(),
         "mundo": dict(S.datos_mundo(), escala=S.escala, set=S.id, unidad_m=S.unidad_m, km=S.km, caja=[round(v, 3) for v in S.caja],
                       camara={"cerca": CF["cerca"], "lejos": CF["lejos"], "niebla": CF["niebla"]}, plano=S.ficha["plano"],
@@ -1989,7 +2021,10 @@ def cmd_cuadro(a):
                         proy, os.path.join(proy, "cuadro.log"))
         pngs = sorted((x for x in os.listdir(snap) if x.endswith(".png")), key=lambda x: float(re.sub(r"[^0-9.]", "", x.rsplit("s.", 1)[0]) or 0)) if os.path.isdir(snap) else []
         if p.returncode != 0 or len(pngs) != len(tiempos):
-            print("FALLA cuadro %s: hyperframes snapshot devolvió %d y %d de %d cuadros (ver %s)" % (f, p.returncode, len(pngs), len(tiempos), os.path.join(proy, "cuadro.log")))
+            # m512: lo que dijo la página (un módulo que lanzó al dibujar: «MAQ_ERROR t=… ReferenceError…») va en la falla
+            causa = next((l.strip() for l in ((p.stdout or "") + "\n" + (p.stderr or "")).splitlines() if "Snapshot failed" in l or "MAQ_ERROR" in l), "")
+            print("FALLA cuadro %s: hyperframes snapshot devolvió %d y %d de %d cuadros%s (ver %s)" % (f, p.returncode, len(pngs), len(tiempos),
+                  ": " + causa[:400] if causa else "", os.path.join(proy, "cuadro.log")))
             return 1
         salidas = []
         for t, png in zip(tiempos, pngs):
@@ -2293,6 +2328,15 @@ def revisar_ficha(fi, clase, tipo, ruta_js):
                     f.append("%s.campos.%s: lleva `tipo` (uno de los de parámetro, sin anidar lista_objetos), `requerido` y `descripcion`" % (q, cn))
                 elif set(cd) - CLAVES_PARAM - {"campos"} or "campos" in cd:
                     f.append("%s.campos.%s: claves desconocidas %s" % (q, cn, ", ".join(sorted(set(cd) - CLAVES_PARAM))))
+    # m513, m510: cómo se prueba el módulo en `maqueta_modulo.py check` (opcionales)
+    cp = fi.get("camara_prueba")
+    if cp is not None and not (isinstance(cp, dict) and cp and not set(cp) - {"azimut", "elevacion", "dist"}
+                               and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in cp.values())
+                               and 5 <= cp.get("elevacion", 40) <= 89 and cp.get("dist", 1) > 0):
+        f.append("%s.json: `camara_prueba` es {azimut, elevacion (5–89), dist (en la unidad de la escala)}: la cámara con que el check dibuja la hoja" % que)
+    bp = fi.get("base_prueba")
+    if bp is not None and not (isinstance(bp, str) and os.path.isfile(os.path.join(os.path.dirname(FIXTURE), bp + ".json"))):
+        f.append("%s.json: `base_prueba` es el nombre de un fixture de video/maqueta/fixture/ (sin .json): la base sobre la que el check prueba el ejemplo" % que)
     ad = fi.get("adelanto")
     if ad is not None and (clase != "evento" or not isinstance(ad, dict) or not ad or set(ad) - {"s", "dur"}):
         f.append("%s.json: `adelanto` (solo eventos) es {\"s\": segundos} o {\"dur\": fracción de la duración}: cuánto lleva un evento que empieza en la portada" % que)
@@ -2373,13 +2417,33 @@ def expandir_objetos(entradas):
                     d["valores"] = list(objetos)
 
 
-def generar_catalogo(a_medias=None):
+def generar_catalogo(a_medias=None, propio=None):
     """Las fichas de video/maqueta/<clase>/ → (catálogo, fallas). Cada módulo con su ficha y cada ficha con su módulo.
     a_medias (una lista): lo que está A MEDIO HACER (un módulo sin ficha, una ficha sin módulo, unas reglas sin ninguno de
     los dos: lo que deja otra sesión que construye en paralelo) va ahí y no a las fallas; nunca está en el catálogo, así
-    que dejarlo fuera no quita nada (m305). Una ficha con errores sigue fallando."""
+    que dejarlo fuera no quita nada (m305). Una ficha con errores sigue fallando.
+    propio (un tipo; m466, m480, m511, m527): el registro de UN módulo no se cae por lo que otro constructor tiene roto
+    en paralelo. Solo fallan las faltas de `propio`; la ficha inválida o ilegible de otro tipo, o un `usa` que apunta a
+    algo a medio hacer, avisan (en a_medias) y ese tipo CONSERVA su entrada anterior del catálogo (si la quitáramos, se
+    romperían los videos que lo usan); si no tenía, queda fuera."""
     entradas, f, vistos = [], [], {}
     pend = a_medias if isinstance(a_medias, list) else f
+    previas = {}
+    if propio and os.path.isfile(VOCABULARIO):
+        try:
+            previas = {e["tipo"]: e for e in cargar_json(VOCABULARIO).get("entradas") or []}
+        except (OSError, ValueError, KeyError):
+            previas = {}
+
+    def ajeno(t, faltas, carpeta):
+        """Con `propio`, las faltas de OTRO tipo no bloquean: avisan y vuelve su entrada anterior."""
+        if not propio or t == propio:
+            return False
+        pend.extend("%s (de otro módulo: no bloquea el registro de «%s»%s)" % (x, propio, "; conserva su entrada anterior" if t in previas else "; queda fuera del catálogo")
+                    for x in faltas)
+        if t in previas and previas[t].get("modulo", "").startswith(carpeta + "/"):
+            entradas.append(previas[t])
+        return True
     for clase, carpeta in CLASES.items():
         d = os.path.join(MOTOR, carpeta)
         if not os.path.isdir(d):
@@ -2392,11 +2456,15 @@ def generar_catalogo(a_medias=None):
             try:
                 fi = cargar_json(os.path.join(d, t + ".json"))
             except (OSError, ValueError) as e:
-                f.append("%s/%s.json: no se puede leer (%s)" % (carpeta, t, e)); continue
+                if not ajeno(t, ["%s/%s.json: no se puede leer (%s)" % (carpeta, t, e)], carpeta):
+                    f.append("%s/%s.json: no se puede leer (%s)" % (carpeta, t, e))
+                continue
             ff = revisar_ficha(fi, clase, t, os.path.join(d, t + ".js"))
             if t in vistos:
                 ff.append("%s/%s: el tipo «%s» ya está en %s/ (un tipo por catálogo)" % (carpeta, t, t, vistos[t]))
             vistos[t] = carpeta
+            if ff and ajeno(t, ff, carpeta):
+                continue
             f += ff
             if not ff:
                 e = dict(fi)
@@ -2406,8 +2474,25 @@ def generar_catalogo(a_medias=None):
     # `usa_objetos`: la pieza acepta CUALQUIER objeto del catálogo (actor, flujo): su lista de objetos y su `usa` salen de lo
     # registrado, así un objeto nuevo del constructor sirve sin tocar la ficha a mano
     expandir_objetos(entradas)
-    for e in entradas:
-        f += ["%s: `usa` «%s», que no está en el catálogo" % (e["modulo"], u) for u in e.get("usa") or [] if u not in vistos]
+    # `usa` se coteja contra lo que de verdad QUEDA en el catálogo (antes, contra toda ficha vista, también las inválidas:
+    # podía quedar un `usa` colgado). Con `propio`, la entrada ajena cuyo `usa` apunta a algo a medio hacer se aparta (m527)
+    while True:
+        validos = {e["tipo"] for e in entradas}
+        colgadas = [(e, [u for u in e.get("usa") or [] if u not in validos]) for e in entradas]
+        colgadas = [(e, us) for e, us in colgadas if us]
+        fuera = [e for e, _ in colgadas if propio and e["tipo"] != propio]
+        if not fuera:
+            f += ["%s: `usa` «%s», que no está en el catálogo" % (e["modulo"], u) for e, us in colgadas for u in us]
+            break
+        for e, us in colgadas:
+            if e in fuera:
+                entradas.remove(e)
+                vieja = previas.get(e["tipo"])
+                queda = bool(vieja) and all(u in validos for u in vieja.get("usa") or []) and vieja is not e
+                pend.append("%s: `usa` %s, que no está en el catálogo (de otro módulo: no bloquea el registro de «%s»; %s)"
+                            % (e["modulo"], ", ".join("«%s»" % u for u in us), propio, "conserva su entrada anterior" if queda else "queda fuera del catálogo"))
+                if queda:
+                    entradas.append(vieja)
     sueltas = sorted(n[:-3] for n in os.listdir(REGLAS_DIR) if n.endswith(".py") and not n.startswith("_") and n[:-3] not in vistos) if os.path.isdir(REGLAS_DIR) else []
     pend += ["scripts/maqueta_tipos/%s.py no tiene módulo ni ficha en video/maqueta/" % t for t in sueltas]
     orden = list(CLASES)
@@ -2498,8 +2583,13 @@ def lineas_catalogo(para="sesion", escala=None, motor=None):
 
 def cmd_catalogo(a):
     if a.registrar or a.check:
-        medias = [] if getattr(a, "ignorar_a_medias", False) else None
-        cat, fallas = generar_catalogo(medias)
+        propio = getattr(a, "propio", None)
+        if propio and not a.registrar:
+            print("ERROR --propio va con --registrar (el registro de UN módulo)"); return 2
+        medias = [] if getattr(a, "ignorar_a_medias", False) or propio else None
+        cat, fallas = generar_catalogo(medias, propio)
+        if propio and not fallas and propio not in {e["tipo"] for e in cat["entradas"]}:
+            fallas.append("«%s» no quedó en el catálogo: falta su módulo o su ficha en video/maqueta/<clase>/" % propio)
         for x in medias or []:
             print("  AVISO catálogo (a medio hacer, fuera del catálogo) %s" % x)
         for x in fallas:
@@ -2685,6 +2775,8 @@ def main():
     p.add_argument("--escala", choices=list(ESCALAS), help="solo lo de esa escala"); p.add_argument("--motor", choices=list(MOTORES), help="solo lo que dibuja ese motor")
     p.add_argument("--registrar", action="store_true", help="revisa las fichas y escribe design/sets3d/vocabulario.json (el único escritor)")
     p.add_argument("--check", action="store_true", help="falla si vocabulario.json no está al día con las fichas")
+    p.add_argument("--propio", metavar="TIPO", help="catalogo --registrar: el registro de UN módulo; lo roto de otros tipos (una ficha inválida, un `usa` a medio "
+                                                   "hacer) avisa y conserva su entrada anterior en vez de bloquear (m466, m480, m511, m527)")
     p.add_argument("--ignorar-a-medias", dest="ignorar_a_medias", action="store_true",
                    help="con --registrar: un módulo sin ficha, una ficha sin módulo o unas reglas sueltas (otra sesión construyendo) avisan y quedan fuera, en vez de fallar")
     sub.add_parser("estilos", help="el catálogo de estilos")

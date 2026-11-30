@@ -86,7 +86,7 @@ def resolver(p, X, que):
     except ValueError:
         con = None
     if not con or not 1 <= len(con) <= 6 or not all(0 <= c for c in con):
-        raise Falla("M3D2", f"{que}: «conteos» es una lista de 1 a 6 enteros ≥ 0 como textos («105»), uno por estación")
+        raise Falla("M3D2", f"{que}: «conteos» es una lista de 1 a 6 enteros ≥ 0 (105 o «105»), uno por estación")
     if sum(con) > MAX_TOTAL:
         raise Falla("M3D2", f"{que}: «conteos» suma {sum(con)} figuras; el tope es {MAX_TOTAL}")
     est = p.get("estaciones") or list(TIPOS)
@@ -100,7 +100,7 @@ def resolver(p, X, que):
         except ValueError:
             lle = None
         if lle is None or len(lle) > len(con) or not all(v >= 0 for v in lle):
-            raise Falla("M3D2", f"{que}: «llenan» es una lista de segundos como textos («2.5»), uno por montón, a lo más {len(con)}")
+            raise Falla("M3D2", f"{que}: «llenan» es una lista de segundos (2.5 o «2.5»), uno por montón, a lo más {len(con)}")
     ds = int(p.get("destaca", 0) or 0)
     if not 0 <= ds <= len(con):
         raise Falla("M3D2", f"{que}: «destaca» va de 0 (ninguno) a {len(con)}")

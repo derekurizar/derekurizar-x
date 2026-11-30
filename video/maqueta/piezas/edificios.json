@@ -25,8 +25,13 @@
    "descripcion": "los edificios de ≥ 7 m o de ≥ 400 m² de planta llevan fachada (una fila de ventanas por piso, antepecho y parapeto) en vez de un prisma liso; de noche, parte de las filas se encienden"
   },
   "quitar": {
-   "tipo": "lista",
+   "tipo": "lista_objetos",
    "requerido": false,
+   "campos": {
+    "lugar": {"tipo": "lugar", "requerido": false, "descripcion": "el centro de la zona redonda: un lugar del set o [lon, lat] (con radio_m)"},
+    "radio_m": {"tipo": "numero", "requerido": false, "rango": [1, 5000], "descripcion": "radio de la zona redonda en metros (por defecto 25)"},
+    "poligono": {"tipo": "lugares", "requerido": false, "min": 3, "descripcion": "o la zona como polígono: ≥ 3 lugares o [lon, lat]"}
+   },
    "descripcion": "zonas de las que se sacan los edificios (otra pieza ocupa ese lugar: un cristal, una plaza): [{\"lugar\": …, \"radio_m\": 40} | {\"poligono\": [lugar o [lon, lat], …]}]; sale el que tiene un vértice o su centro adentro"
   }
  },

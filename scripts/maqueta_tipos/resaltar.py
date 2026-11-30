@@ -10,7 +10,7 @@ def resolver(e, X, que):
         pz = X.por_id.get(e["pieza"]) or next((p for p in X.piezas if p["id"] == e["pieza"]), None)
         rg = X.m3.reglas(pz["tipo"]) if pz else None
         if not rg or not hasattr(rg, "elemento"):
-            raise X.m3.Falla("M3D2", "%s: `elemento` solo vale con una pieza de edificios, calles o carretera (la de «%s» no tiene elementos)" % (que, e["pieza"]))
+            raise X.m3.Falla("M3D2", "%s: `elemento` solo vale con una pieza cuyas reglas saben buscarlo (edificios, calles, carretera y las que definen `elemento`); la de «%s» no tiene elementos" % (que, e["pieza"]))
         l = X.lugar(e["elemento"], que + " → elemento")
         return {"pieza": e["pieza"], "elemento": [l["x"], l["y"]], "indice": rg.elemento(pz, l["x"], l["y"]), "x": l["x"], "y": l["y"]}
     if e.get("lugar") is None:

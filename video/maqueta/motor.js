@@ -1070,9 +1070,23 @@ window.__hf.buildReady["maqueta"] = (async () => {
   armarVocabulario();
   ponerCamara(0);
   await renderer.compileAsync(scene, camera);
+  // m512: un módulo que lanza al dibujar (un ReferenceError en su `en`) no tumbaba nada: el error se quedaba en la consola,
+  // el cuadro salía sin él y `maqueta_modulo.py check` decía ok. En la maqueta de PRUEBA (MAQUETA._prueba, solo la del
+  // check) se ensaya aquí cada cuadro de la hoja: si uno lanza, queda escrito con su segundo (MAQ_ERROR) y la carga falla.
+  // Un video no trae `_prueba`: nada cambia.
+  if (M._prueba) {
+    for (const t of M._prueba.tiempos || []) {
+      try { renderAt(t); } catch (e) {
+        window.__maqError = "MAQ_ERROR t=" + t + " " + (e && e.stack ? String(e.stack).split("\n").slice(0, 3).join(" | ") : String(e));
+        console.error(window.__maqError);
+        throw new Error(window.__maqError);
+      }
+    }
+  }
   renderAt(0);
   const px = new Uint8Array(4), gl = renderer.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);   // termina el primer cuadro
   window.__maquetaLista = true;
 })();
+if (M._prueba) window.__hf.buildReady["maqueta"].catch((e) => { if (!window.__maqError) { window.__maqError = "MAQ_ERROR carga " + (e && e.stack ? String(e.stack).split("\n").slice(0, 3).join(" | ") : String(e)); console.error(window.__maqError); } });
 window.addEventListener("hf-seek", (e) => { if (window.__maquetaLista) renderAt(e.detail.time); });
 window.__renderAt = renderAt;

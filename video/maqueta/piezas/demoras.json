@@ -29,10 +29,11 @@
    "descripcion": "escala de todo (1 = figuras de 1.7 m, casa de 6.4 × 5.2 m, hospital de 15 × 8 m y 7 m de alto con separacion_m ≥ 20; con estaciones más juntas las estaciones bajan hasta 0.6 de eso; una maqueta, no a escala)"
   },
   "conteos": {
-   "tipo": "lista",
+   "tipo": "lista_numeros",
    "requerido": true,
    "min": 1,
-   "descripcion": "1–6 enteros ≥ 0 como textos («105»), uno por estación y en su orden: cuántas figuras lleva cada montón (una por caso, exacto; suma ≤ 1200). Cada montón tiene tantas columnas como quepan en la separación (3–10) y tantas filas como pida el conteo: su largo hacia la cámara ES el conteo. Cifras con respaldo: el número va en la capa 2D, no en el 3D"
+   "rango": [0, 1200],
+   "descripcion": "1–6 enteros ≥ 0 (105; el texto «105» también vale), uno por estación y en su orden: cuántas figuras lleva cada montón (una por caso, exacto; suma ≤ 1200). Cada montón tiene tantas columnas como quepan en la separación (3–10) y tantas filas como pida el conteo: su largo hacia la cámara ES el conteo. Cifras con respaldo: el número va en la capa 2D, no en el 3D"
   },
   "estaciones": {
    "tipo": "lista",
@@ -40,9 +41,10 @@
    "descripcion": "qué dibuja cada estación, en orden: casa | cruce | camino | hospital (por defecto [casa, cruce, camino, hospital]; si faltan, «camino»). Convenciones de dibujo genéricas, no lugares reales. Las que no son hospital van sobre tierra (lado de la comunidad) y la de hospital sobre piso claro (lado del servicio), con un bordillo donde cambia"
   },
   "llenan": {
-   "tipo": "lista",
+   "tipo": "lista_numeros",
    "requerido": false,
-   "descripcion": "como textos («2.5»): el segundo en que empieza a llenarse cada montón (en orden; uno por montón, que caiga en la frase que lo nombra). El montón que no tiene segundo está lleno desde el inicio; sin `llenan`, todos llenos. Se llena desde el camino hacia la cámara y queda quieto"
+   "rango": [0, 600],
+   "descripcion": "segundos (2.5; el texto «2.5» también vale): el segundo en que empieza a llenarse cada montón (en orden; uno por montón, que caiga en la frase que lo nombra). El montón que no tiene segundo está lleno desde el inicio; sin `llenan`, todos llenos. Se llena desde el camino hacia la cámara y queda quieto"
   },
   "llenado_s": {
    "tipo": "numero",

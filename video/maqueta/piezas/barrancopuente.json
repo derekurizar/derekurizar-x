@@ -96,7 +96,7 @@
     "calzada"
    ],
    "defecto": "corte",
-   "descripcion": "qué toma pide y dónde publica el lugar «encuadre». corte: el bloque termina en paredes con capas de tierra (bloque-diagrama); mira «puente», azimut rumbo + 150, dist_m 380–520, elevación 18–28°. sector: mira «encuadre» (sector 3 de 4), azimut rumbo + 90, dist_m 70–130, elevación 12–20°. talud: la parte baja de la ladera habitada, junto al río (sector de abajo); mira «encuadre», azimut rumbo + 60, dist_m 50–90, elevación 10–18°. calzada: mira «encuadre» en la calzada río abajo del puente, azimut rumbo − 30, dist_m 60–120, elevación 15–25°. La casa bajo la viga de cerca: mira «techo-bajo-viga», azimut rumbo + 100, dist_m 30–55, elevación 8–15°. Fuera de corte la meseta baja a cero en 60 m"
+   "descripcion": "qué toma pide y dónde publica el lugar «encuadre». corte: el bloque termina en paredes con capas de tierra (bloque-diagrama); mira «puente», azimut rumbo + 150, dist_m 380–520, elevación 18–28°. sector: mira «encuadre» (sector 3 de 4), azimut rumbo + 90, dist_m 70–130, elevación 12–20°. talud: la parte baja de la ladera habitada, junto al río (sector de abajo); mira «encuadre», azimut rumbo + 60, dist_m 50–90, elevación 10–18°. calzada: mira «encuadre» en la calzada río abajo del puente, azimut rumbo − 30, dist_m 60–120, elevación 15–25°. La casa bajo la viga de cerca: mira «techo-bajo-viga», azimut rumbo + 120 a rumbo + 150, dist_m 32–45, elevación 8–15° (con rumbo + 100 el tablero tapa la casa: medido, m500). Fuera de corte la meseta baja a cero en 60 m"
   },
   "despejar": {
    "tipo": "bool",

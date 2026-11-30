@@ -1281,7 +1281,7 @@
       "calzada"
      ],
      "defecto": "corte",
-     "descripcion": "qué toma pide y dónde publica el lugar «encuadre». corte: el bloque termina en paredes con capas de tierra (bloque-diagrama); mira «puente», azimut rumbo + 150, dist_m 380–520, elevación 18–28°. sector: mira «encuadre» (sector 3 de 4), azimut rumbo + 90, dist_m 70–130, elevación 12–20°. talud: la parte baja de la ladera habitada, junto al río (sector de abajo); mira «encuadre», azimut rumbo + 60, dist_m 50–90, elevación 10–18°. calzada: mira «encuadre» en la calzada río abajo del puente, azimut rumbo − 30, dist_m 60–120, elevación 15–25°. La casa bajo la viga de cerca: mira «techo-bajo-viga», azimut rumbo + 100, dist_m 30–55, elevación 8–15°. Fuera de corte la meseta baja a cero en 60 m"
+     "descripcion": "qué toma pide y dónde publica el lugar «encuadre». corte: el bloque termina en paredes con capas de tierra (bloque-diagrama); mira «puente», azimut rumbo + 150, dist_m 380–520, elevación 18–28°. sector: mira «encuadre» (sector 3 de 4), azimut rumbo + 90, dist_m 70–130, elevación 12–20°. talud: la parte baja de la ladera habitada, junto al río (sector de abajo); mira «encuadre», azimut rumbo + 60, dist_m 50–90, elevación 10–18°. calzada: mira «encuadre» en la calzada río abajo del puente, azimut rumbo − 30, dist_m 60–120, elevación 15–25°. La casa bajo la viga de cerca: mira «techo-bajo-viga», azimut rumbo + 120 a rumbo + 150, dist_m 32–45, elevación 8–15° (con rumbo + 100 el tablero tapa la casa: medido, m500). Fuera de corte la meseta baja a cero en 60 m"
     },
     "despejar": {
      "tipo": "bool",
@@ -5324,10 +5324,14 @@
      "descripcion": "escala de todo (1 = figuras de 1.7 m, casa de 6.4 × 5.2 m, hospital de 15 × 8 m y 7 m de alto con separacion_m ≥ 20; con estaciones más juntas las estaciones bajan hasta 0.6 de eso; una maqueta, no a escala)"
     },
     "conteos": {
-     "tipo": "lista",
+     "tipo": "lista_numeros",
      "requerido": true,
      "min": 1,
-     "descripcion": "1–6 enteros ≥ 0 como textos («105»), uno por estación y en su orden: cuántas figuras lleva cada montón (una por caso, exacto; suma ≤ 1200). Cada montón tiene tantas columnas como quepan en la separación (3–10) y tantas filas como pida el conteo: su largo hacia la cámara ES el conteo. Cifras con respaldo: el número va en la capa 2D, no en el 3D"
+     "rango": [
+      0,
+      1200
+     ],
+     "descripcion": "1–6 enteros ≥ 0 (105; el texto «105» también vale), uno por estación y en su orden: cuántas figuras lleva cada montón (una por caso, exacto; suma ≤ 1200). Cada montón tiene tantas columnas como quepan en la separación (3–10) y tantas filas como pida el conteo: su largo hacia la cámara ES el conteo. Cifras con respaldo: el número va en la capa 2D, no en el 3D"
     },
     "estaciones": {
      "tipo": "lista",
@@ -5335,9 +5339,13 @@
      "descripcion": "qué dibuja cada estación, en orden: casa | cruce | camino | hospital (por defecto [casa, cruce, camino, hospital]; si faltan, «camino»). Convenciones de dibujo genéricas, no lugares reales. Las que no son hospital van sobre tierra (lado de la comunidad) y la de hospital sobre piso claro (lado del servicio), con un bordillo donde cambia"
     },
     "llenan": {
-     "tipo": "lista",
+     "tipo": "lista_numeros",
      "requerido": false,
-     "descripcion": "como textos («2.5»): el segundo en que empieza a llenarse cada montón (en orden; uno por montón, que caiga en la frase que lo nombra). El montón que no tiene segundo está lleno desde el inicio; sin `llenan`, todos llenos. Se llena desde el camino hacia la cámara y queda quieto"
+     "rango": [
+      0,
+      600
+     ],
+     "descripcion": "segundos (2.5; el texto «2.5» también vale): el segundo en que empieza a llenarse cada montón (en orden; uno por montón, que caiga en la frase que lo nombra). El montón que no tiene segundo está lleno desde el inicio; sin `llenan`, todos llenos. Se llena desde el camino hacia la cámara y queda quieto"
     },
     "llenado_s": {
      "tipo": "numero",
@@ -5966,8 +5974,30 @@
      "descripcion": "los edificios de ≥ 7 m o de ≥ 400 m² de planta llevan fachada (una fila de ventanas por piso, antepecho y parapeto) en vez de un prisma liso; de noche, parte de las filas se encienden"
     },
     "quitar": {
-     "tipo": "lista",
+     "tipo": "lista_objetos",
      "requerido": false,
+     "campos": {
+      "lugar": {
+       "tipo": "lugar",
+       "requerido": false,
+       "descripcion": "el centro de la zona redonda: un lugar del set o [lon, lat] (con radio_m)"
+      },
+      "radio_m": {
+       "tipo": "numero",
+       "requerido": false,
+       "rango": [
+        1,
+        5000
+       ],
+       "descripcion": "radio de la zona redonda en metros (por defecto 25)"
+      },
+      "poligono": {
+       "tipo": "lugares",
+       "requerido": false,
+       "min": 3,
+       "descripcion": "o la zona como polígono: ≥ 3 lugares o [lon, lat]"
+      }
+     },
      "descripcion": "zonas de las que se sacan los edificios (otra pieza ocupa ese lugar: un cristal, una plaza): [{\"lugar\": …, \"radio_m\": 40} | {\"poligono\": [lugar o [lon, lat], …]}]; sale el que tiene un vértice o su centro adentro"
     }
    },
@@ -18510,6 +18540,15 @@
      "tipo": "lugar",
      "requerido": true,
      "descripcion": "a dónde llega (el punto de su camino más cercano a ese lugar), al final de `dur`"
+    },
+    "antes_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      500
+     ],
+     "descripcion": "metros que frena ANTES de ese lugar, hacia atrás por su camino (el carro que se detiene a 2 m del borde y no en el borde); por defecto 0"
     }
    },
    "escalas": [
