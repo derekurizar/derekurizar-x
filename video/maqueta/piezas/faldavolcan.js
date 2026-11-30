@@ -43,6 +43,12 @@
   };
   // m305: la cuenta de la falda, publicada para los eventos que se posan sobre ella (alud): una sola copia en JS
   MAQ.FALDA = { alto, fase, US, HS, RB, RC };
+  // m533: la interfaz COMÚN de una ladera, por id de pieza, para los eventos que bajan por ella (alud): MAQ.LADERAS[id] =
+  // {tipo, alto(u, v) → m (el relieve de la pieza sobre el suelo del mundo, en metros locales: u hacia el volcán, v a su
+  // izquierda), ph, US, RB, HS (la cumbre, el radio de base y el alto del cono), x, y, rumbo, tamano (dónde está y cómo va
+  // girada), cauce(ph)? (su cauce en metros locales), casas?/casa?(i, hundir_m, apagar) (si sus casas se pueden hundir)}.
+  // La llenan faldavolcan, faldalago y faldacanton al armar; cada una conserva además lo suyo (MAQ.FALDA, MAQ.FALDALAGO…).
+  MAQ.LADERAS = MAQ.LADERAS || {};
 
   MAQ.PIEZAS.faldavolcan = {
     orden: 7,
@@ -139,6 +145,7 @@
 
       return piezas.map((p, np) => {
         const K = p.tamano, M = metros(1) * K, ph = fase(p.semilla), TZ = clamp(p.traza, 0, 1);
+        MAQ.LADERAS[p.id] = { tipo: "faldavolcan", alto: (u, v) => alto(u, v, ph)[0], ph, US, RB, HS, x: p.x, y: p.y, rumbo: p.rumbo, tamano: K };
         const r = p.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const moja = 1 - 0.12 * clamp(p.lluvia, 0, 1);
@@ -546,6 +553,7 @@
         const NC = casasPub.length, hund = new Float32Array(NC + 1), apag = new Float32Array(NC + 1);
         ctx.faldas = ctx.faldas || {};
         ctx.faldas[p.id] = { casas: casasPub, casa(i, hundir_m, apagar) { if (i >= 0 && i < NC) { hund[i + 1] = Math.max(hund[i + 1], hundir_m || 0); apag[i + 1] = Math.max(apag[i + 1], apagar || 0); } } };
+        MAQ.LADERAS[p.id].casas = ctx.faldas[p.id].casas; MAQ.LADERAS[p.id].casa = ctx.faldas[p.id].casa;     // m533: lo mismo, por la interfaz común
         return { id: p.id, M, ux, uy, W2, mats, matFoc, matB, matH, lluvia, uPx, uT, gente, flP, noche, matsCasa, hund, apag, brG, NC };
       });
     },

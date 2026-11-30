@@ -9,6 +9,12 @@
 // - LA OBRA: grúa torre (gira y sube el bote de concreto de la mezcladora a la losa o a la formaleta, donde lo vacía; ciclo
 //   puro de t), andamio, mezcladora con su tambor que gira, arena, sacos, carretilla, mesa de armado, varillas, formaletas,
 //   caseta, valla de lámina, reflectores y obreros sin rostro.
+// - SE INCLINA (m517): los marcos y los muros van cada uno en SUS mallas (lo de la obra, el terreno y los cimientos, en
+//   las de todos) y leen la fase «inclinar» (la fase manda): con ella la estructura se ladea hacia +u con una cizalla
+//   por altura (lo de abajo quieto, la azotea lo que más). El evento `cargar` escribe «inclinar_marcos» e «inclinar_muros»
+//   (cada sistema a su tiempo); un evento `fase` con «inclinar» ladea las dos. Publica MAQ.OBRA = {LADEO (m en la azotea
+//   con fase 1), piezas: {id: {sistemas: {marcos | muros: {uc, H, HU}}, corr(sistema, z) → m (cuánto se corre en u lo que
+//   está a la altura z EN ESTE CUADRO: lo lee `cargar` para que su trayectoria vaya pegada a la estructura)}}}.
 // Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin); sin texto ni números. La misma cuenta vive en estructuraobra.py.
 (function (MAQ) {
   const L = 48, WV = 26, D = 8, TAU = 2 * Math.PI, PISO = 3.2, HU = 7;
@@ -18,6 +24,9 @@
   const fase = (s) => ((s * 0.6180339887) % 1) * TAU;
   const sRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
   const centros = (sis) => { const d = sis.length === 2 ? 21 : 12, o = {}; for (const s of sis) o[s] = s === "marcos" ? -d : d; return o; };
+  const LADEO = 1.25;            // m517: m que se corre la azotea con la fase «inclinar» en 1 (ilustra: no es una deriva medida)
+  // m517: lo que la pieza publica para los eventos que corren sobre ella (cargar); se llena al armar
+  MAQ.OBRA = { LADEO, piezas: {} };
 
   MAQ.PIEZAS.estructuraobra = {
     orden: 7,
@@ -67,6 +76,9 @@
         const nueva = () => malla.nueva();
         const top = nueva(), marcas = nueva(), solido = nueva(), equipo = nueva(), focos = nueva(), cimi = nueva(), madera = nueva();
         const mats = [];
+        // m517: cada estructura, en SUS acumuladores (dentro de su bloque los nombres `solido`, `madera` y `equipo` son estos):
+        // así se puede ladear una sin mover la otra ni la obra
+        const PROP = { marcos: { solido: nueva(), madera: nueva(), equipo: nueva() }, muros: { solido: nueva(), madera: nueva(), equipo: nueva() } };
         // ---- primitivas (luz horneada)
         const cara = (acc, P, col, ref) => {
           const [A, B, , Dd] = P, e1 = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], e2 = [Dd[0] - A[0], Dd[1] - A[1], Dd[2] - A[2]];
@@ -150,6 +162,7 @@
         // ================= MARCOS
         const vf0 = -WV - 0.12;
         if (hasM) {
+          const solido = PROP.marcos.solido, madera = PROP.marcos.madera, equipo = PROP.marcos.equipo;      // m517
           const uc = UM, CU = [-6.6, -2.2, 2.2, 6.6], CV = [VB0 + 0.35, VM, VB1 - 0.35];
           caja(solido, uc - HU - 0.3, uc + HU + 0.3, VB0 - 0.1, VB1 + 0.3, 0, 0.15, cConcF, {});         // el piso
           for (const du of CU) for (const vv of CV) caja(solido, uc + du - 0.25, uc + du + 0.25, vv - 0.25, vv + 0.25, 0.15, N * PISO, cConc, {});
@@ -191,6 +204,7 @@
 
         // ================= MUROS
         if (hasW) {
+          const solido = PROP.muros.solido, madera = PROP.muros.madera, equipo = PROP.muros.equipo;         // m517
           const uc = UW, u0 = uc - HU, u1 = uc + HU, TH = 0.25;
           const run = (acc, alongU, f0, f1, s0, s1, z0, z1, ops, col) => {
             let c0 = s0;
@@ -307,6 +321,25 @@
         poner(cimi, { desfase: 3 }, 4);
         poner(madera, { desfase: 2 }, 4);
         poner(equipo, { desfase: 2 }, 4);
+        // m517: las mallas propias de cada estructura (mismas opciones que las de todos: sin ladeo se ven igual); su matriz
+        // la escribe `en` (una cizalla por altura), no se actualiza sola
+        const GR = {}, SISG = {};
+        for (const sn of ["marcos", "muros"]) {
+          if (CEN[sn] === undefined) continue;
+          GR[sn] = [poner(PROP[sn].solido, { desfase: 1 }, 3), poner(PROP[sn].madera, { desfase: 2 }, 4), poner(PROP[sn].equipo, { desfase: 2 }, 4)].filter(Boolean).map((q) => q.m);
+          for (const m of GR[sn]) m.matrixAutoUpdate = false;
+          SISG[sn] = { uc: CEN[sn], H: sn === "marcos" ? HM_TOP : HW_TOP, HU };
+        }
+        // cuánto va la fase de cada sistema en este cuadro: la suya («inclinar_<sistema>») si algún evento escribió alguna de
+        // las dos; si no, «inclinar» para las dos (la fase manda: sin evento, 0 = a plomo)
+        const faseDe = (sn) => {
+          const F = ctx.cuadro && ctx.cuadro.fases && ctx.cuadro.fases[p.id];
+          if (!F) return 0;
+          if ("inclinar_marcos" in F || "inclinar_muros" in F) return clamp(F["inclinar_" + sn] || 0, 0, 1);
+          return clamp(F.inclinar || 0, 0, 1);
+        };
+        MAQ.OBRA.piezas[p.id] = { sistemas: SISG, fase: faseDe,
+          corr: (sn, z) => (SISG[sn] && z > 0 ? LADEO * faseDe(sn) * z / SISG[sn].H : 0) };
         const pf = poner(focos, { desfase: 3 }, 4); if (pf) pf.mat.uniforms.uBrillo.value = 1.7;
 
         // ================= lo que se mueve (grupos en metros locales × M)
@@ -412,7 +445,8 @@
         const DEST = [];
         if (hasM) DEST.push({ u: UM + 2, v: -18.5, z: HM_TOP });
         if (hasW) DEST.push({ u: UW - 2, v: VB0 + 0.2, z: HW_TOP + 0.1 });
-        return { id: p.id, M, E, W2, ux, uy, r, mats, focoMat: pf ? pf.mat : null, noche, G, HG, DEST, gTam, gC, flP, OB, uPx, ph };
+        return { id: p.id, M, E, W2, ux, uy, r, mats, focoMat: pf ? pf.mat : null, noche, G, HG, DEST, gTam, gC, flP, OB, uPx, ph,
+          GR, SISG, faseDe, YB: y0 + D * M };
       });
     },
     en(t, lista, ctx) {
@@ -423,6 +457,11 @@
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo && m !== s.focoMat) m.uniforms.uBrillo.value = Math.max(1 + 0.3 * kb, m.uniforms.uBrillo.value > 1.9 ? 2 : 0);
         s.uPx.value = ctx.H / (2 * Math.tan(ctx.camera.fov * Math.PI / 360));
         const { E, r, noche } = s;
+        // ---- m517: cada estructura se ladea con su fase: una cizalla por altura sobre el piso de la obra (hacia +u)
+        for (const sn in s.GR) {
+          const c = LADEO * s.faseDe(sn) / s.SISG[sn].H, cx = s.ux * c, cz = -s.uy * c;
+          for (const m of s.GR[sn]) { m.matrix.set(1, cx, 0, -cx * s.YB, 0, 1, 0, 0, 0, cz, 1, -cz * s.YB, 0, 0, 0, 1); m.matrixWorldNeedsUpdate = true; }
+        }
         // ---- la grúa: baja el bote junto a la mezcladora, lo sube, gira, corre el carro, lo baja, lo vacía y vuelve
         if (s.G && s.DEST.length) {
           const g = s.G, cyc = t / PER + s.ph / TAU, n = Math.floor(cyc), f = noche ? 0.95 : cyc - n;

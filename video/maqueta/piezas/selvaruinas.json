@@ -32,7 +32,7 @@
   "terreno desnudo gris sombreado con las estructuras en el acento",
   "frente del barrido que quita la selva"
  ],
- "animado": "las copas se mecen, el agua de la aguada brilla y unas aves dan vueltas sobre el dosel; con `desnudar_s` un frente luminoso cruza el bloque, los árboles se hunden y queda el terreno desnudo con las ruinas encendidas en el acento",
+ "animado": "las copas se mecen, el agua de la aguada brilla y unas aves dan vueltas sobre el dosel; con `desnudar_s` un frente luminoso cruza el bloque, los árboles se hunden y queda el terreno desnudo con las ruinas encendidas en el acento; con un evento `lidar` sobre la pieza, las copas se apagan justo detrás de su avioneta, franja por franja (lee ctx.cuadro.lidar), y en `volver` regresan árbol por árbol; con un evento `fase` «desnudar», avanza el frente propio",
  "gente": false,
  "distancia_m": [400, 1100],
  "caja_m": [600, 600, 80]

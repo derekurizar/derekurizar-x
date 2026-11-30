@@ -3,12 +3,15 @@
 // losa se enciende de lado a lado y de cada losa sale un pulso de luz que baja piso por piso: por las cuatro columnas
 // del frente (marcos) o por los tres machones del muro del frente (muros), dejando su rastro (más intenso abajo, donde
 // se suma lo de las losas de arriba). Al llegar abajo se enciende el cimiento (zapatas, pedestales y viga de amarre; o
-// la placa con sus vigas de borde) y se queda. Mientras la fuerza actúa, un contorno fantasma de la estructura se
-// inclina apenas (y el rastro con él); al terminar vuelve a plomo.
+// la placa con sus vigas de borde) y se queda. Mientras la fuerza actúa, la ESTRUCTURA se inclina apenas (la pieza, de
+// verdad: m517) y el rastro con ella; al terminar vuelve a plomo.
 // - La geometría es la de video/maqueta/piezas/estructuraobra.js (u: de los marcos a los muros; la cara del corte es
 //   v = −WV; z sobre el piso de la obra); el centro de cada estructura y sus constantes llegan de cargar.py.
 // - Todo se dibuja en un plano justo delante de la cara del corte (v = −WV − 0.32): se lee de frente (azimut = rumbo).
-// - Escribe la fase «inclinar» de la pieza (0–1) por si la pieza la lee; hoy la pieza no se inclina (va en `nucleo`).
+// - Escribe las fases «inclinar_marcos» e «inclinar_muros» de la pieza (0–1, cada sistema en su ventana, con su vaivén) y
+//   «inclinar» (la envolvente, como antes): la `estructuraobra` las lee y se ladea; lo que el evento dibuja se corre lo
+//   mismo, con la cuenta que publica la pieza (MAQ.OBRA.piezas[id].corr(sistema, z)), no con una copia. Ya no dibuja el
+//   contorno fantasma (m517): lo que se inclina es el edificio.
 // Seek puro: cada pulso nace en un segundo fijo y su altura es función de su edad. Sin colores escritos; sin texto ni
 // números: ilustrativo (sin coeficientes, cifras de fuerza ni porcentajes de reparto).
 (function (MAQ) {
@@ -24,7 +27,6 @@
       const oscuro = ES.modo === 1, noche = !!ES.noche, vivo = oscuro || noche;
       const C = (a, b) => lin(COL[a] || COL[b] || COL.secundario);
       const cAc = C("acento"), cPulso = cAc.clone().multiplyScalar(vivo ? 1.25 : 1.1);
-      const cFant = tonos.linea.clone().lerp(cAc, 0.45);
       const cCim = cAc.clone().lerp(tonos.muro, 0.12);
       const est = [];
       // un cuadrilátero que se mueve: 4 vértices de un color; su posición se escribe cada cuadro
@@ -57,8 +59,8 @@
           const sN = a + FB * w, sp = (i) => sN + (N - 1 - i) * 0.5 * PISO / vel;   // nace el pulso de la losa i (0 = la de abajo)
           // segmentos del rastro: 0 = del cimiento al piso, k = entre la losa k−1 y la k
           const SEG = [[zf, 0]]; for (let k = 1; k <= N; k++) SEG.push([(k - 1) * PISO + (k === 1 ? 0 : 0.12), k * PISO + 0.12]);
-          const fl = malla.nueva(), ra = malla.nueva(), pu = malla.nueva(), fa = malla.nueva(), ci = malla.nueva(), vi = malla.nueva();
-          const S = { a, w, t1: a + w, fin: t1, I, H, zf, vias, ZL, vel, sp, SEG, N, uc, HU, marcos, E, PISO, pid: e.pieza, clave: e.pieza + "|" + e.t + "|" + s, queda: e.queda !== false };
+          const fl = malla.nueva(), ra = malla.nueva(), pu = malla.nueva(), ci = malla.nueva(), vi = malla.nueva();
+          const S = { a, w, t1: a + w, fin: t1, I, H, zf, vias, ZL, vel, sp, SEG, N, uc, HU, marcos, E, PISO, pid: e.pieza, clave: e.pieza + "|" + e.t + "|" + s, queda: e.queda !== false, sis: s };
           // flechas: cuerpo + punta por losa
           S.fl = ZL.map((z, i) => ({ c: reservar(fl, cAc, 0.9 + 0.1 * i / N), p: reservar(fl, cAc) }));
           // vigas que se encienden de izquierda a derecha
@@ -67,9 +69,6 @@
           S.ra = vias.map(() => SEG.map((_, k) => reservar(ra, cAc, 0.55 + 0.45 * (k === 0 ? 1 : (N - k + 1) / N))));
           // pulsos: por losa y vía
           S.pu = ZL.map(() => vias.map(() => reservar(pu, cPulso)));
-          // el contorno fantasma: líneas verticales (columnas o bordes del cajón) y una por losa
-          const VER = marcos ? CU.map((du) => uc + du) : [uc - HU, uc + HU];
-          S.VER = VER; S.fv = VER.map(() => reservar(fa, cFant)); S.fh = [0, ...ZL].map(() => reservar(fa, cFant));
           // el cimiento: lo que se enciende (cajas en la cara del corte)
           const CB = marcos
             ? [...CU.map((du) => [uc + du - 1.2, uc + du + 1.2, -2.45, -1.85]), ...CU.map((du) => [uc + du - 0.32, uc + du + 0.32, -1.85, 0]), [uc - HU, uc + HU, -0.95, -0.4]]
@@ -77,22 +76,25 @@
           S.CB = CB; S.ci = CB.map(() => reservar(ci, cCim));
           const mF = mat({ desfase: 8 }, vivo ? 1.6 : 1.25), mV = mat({ alfa: 0.85, desfase: 7 }, vivo ? 1.5 : 1.2);
           const mR = mat({ alfa: 0.5, desfase: 6 }, vivo ? 1.4 : 1.1), mP = mat({ desfase: 9 }, vivo ? 2.0 : 1.55);
-          const mA = mat({ alfa: 0.55, desfase: 5 }), mC = mat({ alfa: 0.7, desfase: 7 }, vivo ? 1.7 : 1.3);
-          S.m = { fl: malla.poner(fl, mF, 8), vi: malla.poner(vi, mV, 7), ra: malla.poner(ra, mR, 6), pu: malla.poner(pu, mP, 9), fa: malla.poner(fa, mA, 5), ci: malla.poner(ci, mC, 7) };
-          S.mat = { ra: mR, ci: mC, fa: mA, vi: mV, fl: mF };
+          const mC = mat({ alfa: 0.7, desfase: 7 }, vivo ? 1.7 : 1.3);
+          S.m = { fl: malla.poner(fl, mF, 8), vi: malla.poner(vi, mV, 7), ra: malla.poner(ra, mR, 6), pu: malla.poner(pu, mP, 9), ci: malla.poner(ci, mC, 7) };
+          S.mat = { ra: mR, ci: mC, vi: mV, fl: mF };
           est.push(S);
         });
       }
       return est;
     },
     aplicar(t, e, ctx, est) {
-      // la pieza se inclinaría por su fase «inclinar» (si la lee): la escribimos con la envolvente de la carga
+      // la pieza se inclina por sus fases (m517): la de CADA sistema, con la envolvente de su carga y un vaivén leve mientras
+      // actúa (÷ 1.12: no pasa de 1), y «inclinar», la envolvente sola, como antes. Se escriben también en 0: así la pieza
+      // sabe que este evento manda y el sistema que no carga queda a plomo
       if (!est || typeof ctx.fase !== "function") return;
       const pre = e.pieza + "|" + e.t + "|";
       for (const S of est) {
         if (S.clave.indexOf(pre) !== 0) continue;
         const k = S.I * liso(S.a + 0.1 * S.w, S.a + 0.3 * S.w, t) * (1 - liso(S.a + 0.82 * S.w, S.t1, t));
         if (k > 1e-4) ctx.fase(S.pid, "inclinar", k);
+        ctx.fase(S.pid, "inclinar_" + S.sis, k * (1 + 0.12 * Math.sin(TAU * 0.9 * (t - S.a))) / 1.12);
       }
     },
     en(t, est, ctx) {
@@ -104,10 +106,12 @@
         for (const k of Object.keys(S.m)) S.m[k].visible = visto;
         if (!visto) continue;
         const sale = S.queda ? 0 : liso(S.t1, S.t1 + 1.0, t);
-        // la inclinación: apenas, del lado al que empuja la flecha, con un vaivén leve mientras actúa
+        // la inclinación: lo que la ESTRUCTURA se corre a cada altura en este cuadro (la cuenta de la pieza: m517); sin ella
+        // (una pieza de antes), la de siempre
+        const OBP = MAQ.OBRA && MAQ.OBRA.piezas ? MAQ.OBRA.piezas[S.pid] : null;
         const envI = liso(0.1, 0.3, f) * (1 - liso(0.82, 1.0, f));
         const lean = S.I * 1.1 * envI * (1 + 0.12 * Math.sin(TAU * 0.9 * (t - a)));
-        const sh = (z) => (z > 0 ? lean * Math.pow(Math.min(1, z / H), 1.2) : 0);
+        const sh = OBP ? (z) => OBP.corr(S.sis, z) : (z) => (z > 0 ? lean * Math.pow(Math.min(1, z / H), 1.2) : 0);
         const P = {}; for (const k of Object.keys(S.m)) P[k] = S.m[k].geometry.attributes.position.array;
         const nada = (arr, q) => { const o = E(S.uc, -50); for (let i = 0; i < 4; i++) arr.set(o, (q + i) * 3); };
         // cuadrilátero inclinado (u0..u1 × z0..z1), cada esquina con su corrimiento
@@ -150,14 +154,6 @@
           });
         });
         if (S.mat.ra.uniforms && S.mat.ra.uniforms.uAlfa) S.mat.ra.uniforms.uAlfa.value = 0.5 * (1 - 0.45 * liso(0.86, 1.0, f)) * (1 - sale);
-        // ---- el contorno fantasma (solo mientras se inclina)
-        const aF = 0.55 * liso(0.08, 0.2, f) * (1 - liso(0.85, 1.0, f));
-        S.m.fa.visible = aF > 0.01;
-        if (S.mat.fa.uniforms && S.mat.fa.uniforms.uAlfa) S.mat.fa.uniforms.uAlfa.value = aF;
-        if (S.m.fa.visible) {
-          S.VER.forEach((u, i) => quad(P.fa, S.fv[i], u - 0.07, u + 0.07, 0, H));
-          [0, ...S.ZL].forEach((z, i) => quad(P.fa, S.fh[i], S.uc - S.HU, S.uc + S.HU, z - 0.06, z + 0.06));
-        }
         // ---- el cimiento: se enciende con cada pulso que llega y se queda
         let lleg = 0, dest = 0;
         S.ZL.forEach((z, i) => {

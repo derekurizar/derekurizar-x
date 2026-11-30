@@ -9,7 +9,13 @@ Las CLAVES ([{t, s | lugar | vel_kmh}], crecientes en t) fijan el estado en su s
 - después de la última, sigue a su última velocidad (0 si la última fijó posición sin velocidad) y se detiene al final del
   camino. Sin claves: quieto en el inicio. Un evento `mover` añade dos claves (de donde esté a su lugar en `dur`).
 La trayectoria que se dibuja va suavizada (`suavizado_s`): arranca y frena sin saltos. Resuelta: {objeto, camino, T, S, h,
-tamano, variante, usa}."""
+tamano, variante, usa}.
+
+`junto_a: <id de otro actor>` (m482) en vez de un camino: va AL LADO de ese actor, a `lado_m` metros (0.5; + = a su
+izquierda en la marcha, − = a su derecha), con su mismo camino, sus mismas claves y su misma velocidad (la embarazada y
+quien la acompaña: un solo juego de claves). El otro actor va ANTES en mundo.piezas y no puede ir a su vez junto a otro;
+los `mover` van sobre el otro. Resuelta además: {junto_a, lado (unidades de la escena)}; el móvil lleva el desfase
+(_movimiento.Movil.lado): la cámara y las anotaciones lo siguen donde se dibuja."""
 import math
 
 from maqueta_tipos import _movimiento as MV
@@ -19,10 +25,21 @@ from maqueta_tipos.esquema import cadena
 def resolver(p, X, que):
     u = X.S.unidad_m
     publicar = {}
-    formas = [k for k in ("camino", "desde", "puntos", "lugar") if p.get(k) is not None]
+    formas = [k for k in ("camino", "desde", "puntos", "lugar", "junto_a") if p.get(k) is not None]
     if len(formas) != 1:
-        raise X.m3.Falla("M3D2", "%s: el actor lleva UNA forma de camino: `camino`, `desde` + `hacia`, `puntos` o `lugar` (trae: %s)" % (que, ", ".join(formas) or "ninguna"))
-    if p.get("camino") is not None:
+        raise X.m3.Falla("M3D2", "%s: el actor lleva UNA forma de camino: `camino`, `desde` + `hacia`, `puntos`, `lugar` o `junto_a` (trae: %s)" % (que, ", ".join(formas) or "ninguna"))
+    lider = None
+    if p.get("junto_a") is not None:
+        # m482: junto a otro actor: su camino (el mismo nombre y la misma cadena) y, en con_eventos, su trayectoria
+        lider = (getattr(X, "actores", None) or {}).get(p["junto_a"])
+        if p["junto_a"] == p["id"] or not lider:
+            raise X.m3.Falla("M3D2", "%s: `junto_a` «%s» no es un actor que vaya ANTES en mundo.piezas (el que va al lado se declara después del que sigue)" % (que, p["junto_a"]))
+        if lider.get("junto_a"):
+            raise X.m3.Falla("M3D2", "%s: `junto_a` «%s» va a su vez junto a «%s»: apunta a ese" % (que, p["junto_a"], lider["junto_a"]))
+        if p.get("claves"):
+            X.avisos.append("%s: con `junto_a` las `claves` no se leen: va con las de «%s»" % (que, p["junto_a"]))
+        nombre, cad = lider["camino"], lider["cad"]
+    elif p.get("camino") is not None:
         nombre, cad = p["camino"], MV.camino(X, p["camino"], que)
     else:
         nombre = p["id"]
@@ -44,9 +61,13 @@ def resolver(p, X, que):
         publicar = {nombre: cad}
     if not X.m3.ficha(p["objeto"], "objeto"):
         raise X.m3.Falla("M3D2", "%s: «%s» no es un objeto del catálogo (hay: %s)" % (que, p["objeto"], ", ".join(X.m3.tipos("objeto"))))
-    X.__dict__.setdefault("actores", {})[p["id"]] = {"cad": cad, "p": p, "quieto": p.get("lugar") is not None}
+    X.__dict__.setdefault("actores", {})[p["id"]] = {"cad": cad, "p": p, "quieto": p.get("lugar") is not None, "camino": nombre,
+                                                     "junto_a": p["junto_a"] if lider else None}
     r = {"objeto": p["objeto"], "camino": nombre, "h": round(p["suavizado_s"] / 2, 3), "tamano": p["tamano"],
          "variante": int(p.get("variante", MV.hash_(len(X.piezas), 41) * 1000)), "lev": p.get("lev_m", 0), "usa": [p["objeto"]]}
+    if lider:
+        r["junto_a"] = p["junto_a"]
+        r["lado"] = round(float(p.get("lado_m", 0.5) if p.get("lado_m") is not None else 0.5) / u, 4)
     if p.get("pose"):   # la pose que se le pide al objeto (las suyas van en su ficha: `poses`)
         poses = (X.m3.ficha(p["objeto"], "objeto") or {}).get("poses") or []
         if p["pose"] not in poses:
@@ -103,6 +124,8 @@ def con_eventos(lista, eventos, X):
     u = X.S.unidad_m
     for pz in lista:
         info = X.actores[pz["id"]]
+        if info.get("junto_a"):       # m482: los que van junto a otro, después (toman su trayectoria ya hecha)
+            continue
         p, cad = info["p"], info["cad"]
         que = "pieza «%s»" % pz["id"]
         claves = [dict(k) for k in p.get("claves") or []]
@@ -116,6 +139,17 @@ def con_eventos(lista, eventos, X):
         T, S = trayectoria(claves, cad, u, X.dur + MV.T_DESPUES, X, que)
         pz["T"], pz["S"] = T, S
         X.moviles[pz["id"]] = MV.movil_de([(0, T, S)], [cad], pz["h"], X)
+    # m482: el que va `junto_a`: la trayectoria y el suavizado del otro, con su desfase lateral fijo
+    por_id = {pz["id"]: pz for pz in lista}
+    for pz in lista:
+        info = X.actores[pz["id"]]
+        if not info.get("junto_a"):
+            continue
+        otro = por_id[info["junto_a"]]
+        pz["T"], pz["S"], pz["h"] = list(otro["T"]), list(otro["S"]), otro["h"]
+        if any(e["tipo"] == "mover" and e.get("actor") == pz["id"] for e in eventos):
+            X.avisos.append("pieza «%s»: va junto a «%s»: un `mover` sobre ella no hace nada (mueve a «%s»)" % (pz["id"], otro["id"], otro["id"]))
+        X.moviles[pz["id"]] = MV.movil_de([(0, pz["T"], pz["S"])], [info["cad"]], pz["h"], X, lado=pz.get("lado", 0.0))
 
 
 def centro(pz, G):

@@ -56,6 +56,12 @@
     return pts;
   };
   MAQ.FALDALAGO = { alto, fase, orilla, cauceLocal, US, HS, RB, U_OR, HA };
+  // m533: la interfaz COMÚN de una ladera, por id de pieza, para los eventos que bajan por ella (alud): MAQ.LADERAS[id] =
+  // {tipo, alto(u, v) → m (el relieve de la pieza sobre el suelo del mundo, en metros locales: u hacia el volcán, v a su
+  // izquierda), ph, US, RB, HS (la cumbre, el radio de base y el alto del cono), x, y, rumbo, tamano (dónde está y cómo va
+  // girada), cauce(ph)? (su cauce en metros locales), casas?/casa?(i, hundir_m, apagar) (si sus casas se pueden hundir)}.
+  // La llenan faldavolcan, faldalago y faldacanton al armar; cada una conserva además lo suyo (MAQ.FALDA, MAQ.FALDALAGO…).
+  MAQ.LADERAS = MAQ.LADERAS || {};
 
   // ---- el lodo (constantes como las de alud)
   const S0 = 22, RAMPA = 14, CONVEXO = 0.55, PASO = 2.5, NW = 41;
@@ -161,6 +167,7 @@
 
       return piezas.map((p, np) => {
         const K = p.tamano, M = metros(1) * K, ph = fase(p.semilla);
+        MAQ.LADERAS[p.id] = { tipo: "faldalago", alto: (u, v) => alto(u, v, ph)[0], ph, US, RB, HS, x: p.x, y: p.y, rumbo: p.rumbo, tamano: K, cauce: cauceLocal, orilla };
         const r = p.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
         const sem = p.semilla * 7919 + np * 104729, hz = (i, k) => hash(i + sem, k);
         const LL = clamp(p.lluvia, 0, 1), moja = 1 - 0.14 * LL;

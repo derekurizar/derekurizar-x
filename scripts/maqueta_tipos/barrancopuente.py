@@ -12,6 +12,7 @@ junto al puente. Sin lugar real: el trazo es ilustrativo. Centrada en `lugar` (e
 - EL PUENTE: tablero a ZD = Z0 + 0.9 de borde a borde en v = 0, cuatro vigas de acero de canto dG(u) (más hondas sobre las
   dos pilas, u = ±UP: un voladizo), dos estribos. La CASA bajo la viga: dos plantas (lámina gris abajo, madera arriba, techo de lámina corrugada gris) con el
   techo 3 m bajo la cara inferior de la viga, en la ladera oeste (u = uh, por bisección).
+Con `resaltar` y `elemento: «<id>.techo-bajo-viga»` (m501) solo la casa bajo la viga va al acento; sin `elemento`, la pieza entera.
 La pieza PUBLICA: `_alturas` (la malla del terreno), `_lugares` (puente, tablero, viga, techo-bajo-viga, ladera,
 sector-1..N, rio, calzada, borde, vereda, encuadre; con `lev` lo que está en el aire), `_caminos` («<id>.tablero-este»,
 «<id>.tablero-oeste» y «<id>.caida» con altura por punto; «<id>.vereda»; «<id>.calzada» si la hay) y `_recorte`.
@@ -27,6 +28,7 @@ UA, VA, FD, UP, NT, HC = 240.0, 200.0, 60.0, 40.0, 10, 5.8
 ZD = Z0 + 0.9
 VEH = ("carro", "camion", "carro", "bus", "carro", "camion", "carro", "carro", "bus", "carro")
 PESADOS = ("camion", "bus")
+ELEMENTOS = (("techo-bajo-viga", 0),)      # m501: lo que `resaltar` aviva por separado (lugar que publica, índice)
 
 
 def liso(a, b, x):
@@ -251,9 +253,23 @@ def resolver(p, X, que):
         if z is not None:
             d["lev"] = round(max(0.0, z - G.alto(uu, vv)) * k, 2)
         r["_lugares"][i] = d
+    # m501: los ELEMENTOS que `resaltar` puede avivar uno por uno con `elemento: <lugar>` ([x, y, índice]; 0 = la casa bajo
+    # la viga). Viajan al motor con la pieza: barrancopuente.js lee ctx.cuadro.elementos[id] y aviva SOLO ese.
+    r["elementos"] = [[r["_lugares"][n]["x"], r["_lugares"][n]["y"], i] for n, i in ELEMENTOS if n in r["_lugares"]]
     c = mundo(0.0, 0.0)
     r["_recorte"] = {"x": round(c[0], 2), "y": round(c[1], 2), "r": round(math.hypot(UA + m, VA + m) * k, 2), "suelo": True}
     return r
+
+
+def elemento(pz, x, y):
+    """m501: el elemento de la pieza que está en ese lugar (el más cercano; hoy uno: 0 = la casa bajo la viga, el lugar
+    «<id>.techo-bajo-viga»), para `resaltar` con `elemento`: solo ese va al acento, no el barranco entero."""
+    mejor, dm = -1, 1e18
+    for ex, ey, i in pz.get("elementos", []):
+        d = math.hypot(ex - x, ey - y)
+        if d < dm:
+            mejor, dm = i, d
+    return mejor
 
 
 def centro(pz, G):

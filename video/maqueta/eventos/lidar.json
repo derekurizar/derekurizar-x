@@ -121,6 +121,16 @@
    ],
    "defecto": 1,
    "descripcion": "el azar fijo del parche (árboles, montículos)"
+  },
+  "avion_min": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    0.2
+   ],
+   "defecto": 0.04,
+   "descripcion": "lo mínimo que mide la avioneta en pantalla, como fracción del ANCHO del cuadro (0.04 ≈ 43 px en 1080): de lejos crece lo justo para no perderse a tamaño de teléfono (hasta 8 veces; maqueta, no a escala); 0 = su tamaño fijo"
   }
  },
  "escalas": [
@@ -142,7 +152,7 @@
   "ruinas en el acento: plataformas escalonadas con tres pirámides arriba y su subida, otra pirámide alta, montículos menores",
   "una calzada elevada recta entre los dos conjuntos y una aguada hundida"
  ],
- "animado": "la avioneta cruza cada franja y gira la hélice; los pulsos centellean (azar fijo por cuadro de 1/30 s); los árboles se encogen al pasar la cortina y su nube de puntos aparece y se apaga; las copas se mecen; en volver los árboles crecen uno a uno. Todo función de t",
+ "animado": "la avioneta cruza cada franja y gira la hélice; los pulsos centellean (azar fijo por cuadro de 1/30 s); los árboles se encogen al pasar la cortina y su nube de puntos aparece y se apaga; las copas se mecen; en volver los árboles crecen uno a uno. la avioneta crece lo justo cuando la cámara se aleja (`avion_min`); sobre una `selvaruinas`, las copas de la pieza se apagan justo detrás de la avioneta, franja por franja. Todo función de t",
  "gente": false,
  "distancia_m": [
   350,

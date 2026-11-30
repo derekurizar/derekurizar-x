@@ -28,6 +28,11 @@
 // las dos), sentado_escribir (sentada frente a una mesa de altura `mesa` —0.74 m—: la mano derecha escribe con el lápiz
 // sobre la hoja y la izquierda la sostiene; `banco: false`, `papel: false`). MOCHILA: `mochila: true` (o 1) en cualquier
 // pose (el actor la pide con `pose_param`).
+// m481: acostado (boca arriba, tendida a lo largo de su eje con la cabeza hacia atrás, los brazos a los lados; respira y
+// mueve apenas la cabeza; `sobre` = la altura en m de lo que la sostiene —un petate 0, un camastro 0.45—; la cama la
+// dibuja la pieza) y cuclillas (agachada con la cadera a 0.25 m y las rodillas abiertas arriba, el torso hacia adelante y
+// las dos manos ocupadas al frente a la altura `alto` —0.4 m—, que se mueven despacio: quien atiende a alguien en el
+// suelo, quien enciende un fogón; `quieto: 1` deja las manos en las rodillas).
 // Todo es función pura de t, desfasada por instancia con ctx.hash(i).
 (function (MAQ) {
   const B = (T, l, h, w, x, y, z) => new T.BoxGeometry(l, h, w).translate(x, y + h / 2, z);   // caja con la base en y
@@ -45,7 +50,7 @@
     ["bici_cuadro", "bici_rueda_t", "bici_rueda_d", "bici_biela", "patin_d", "patin_i"], ["mochila", "vara", "hacha", "tronco", "papel", "lapiz"]);
   const ZPATIN = 3.2, SK = 0.1;          // m por ciclo de zancada al patinar (con `est.dist`) · lo que suben los patines
   const POSES = ["de_pie", "caminar", "cosechar", "rastrillar", "cargar", "sorber", "sentado", "atender", "clasificar", "descargar", "sentado_sorber", "pedalear", "patinar",
-    "empujar_vara", "hachar", "empujar", "hablar", "gesticular", "sentado_escribir"];
+    "empujar_vara", "hachar", "empujar", "hablar", "gesticular", "sentado_escribir", "acostado", "cuclillas"];
   const VARA = 4.2, VARA_ARRIBA = 0.6;   // la vara del balsero: largo y lo que sobresale arriba de la mano de arriba (m)
   const MANGO = 0.82;                    // el mango del hacha: de la mano izquierda (el cabo) a la cabeza (m)
   // IK de dos huesos de la PIERNA: el pie (la suela) hacia (fx, fy) del objeto con el cuerpo corrido (dx, dy) → [rz del muslo,
@@ -230,6 +235,7 @@
       const O = E.pose && typeof E.pose === "object" ? E.pose : { nombre: E.pose || null };
       const vel = E.vel !== null && E.vel !== undefined ? E.vel : null;
       let nom = O.nombre || O.pose || null;
+      if (nom === "acostada" || nom === "recostado" || nom === "recostada") nom = "acostado";   // m481: los nombres de la embarazada valen aquí
       if (!nom || POSES.indexOf(nom) < 0) nom = vel === null || vel > 0.3 ? "caminar" : "de_pie";
       const G = {};
       for (const g of Object.keys(MAQ.OBJETOS.persona.grupos)) G[g] = [0, 0, 0, 0, 0, 0, ACC.indexOf(g) >= 0 ? 0 : 1];
@@ -566,6 +572,36 @@
         brazo("d", 0.46 + 0.1 * renglon + garabato, mesa + 0.1 + levanta, th, dy, 0.22);
         brazo("i", 0.5, mesa + 0.08, th, dy, -0.28);
         pon("cabeza", [0, 0.08 * Math.sin(TAU * renglon * 0.5), -0.42]);
+      }
+      else if (nom === "acostado") {
+        // m481: boca arriba. El cuerpo gira 90° sobre z (la cabeza queda hacia −x, el pecho hacia arriba), se centra en su
+        // lugar (los pies en +0.86 m, la cabeza en −0.87 m) y la espalda descansa en el suelo o en lo que la sostiene (`sobre`)
+        const sobre = typeof O.sobre === "number" ? O.sobre : 0, r = 0.008 * respira;
+        pon("cuerpo", [0, 0, Math.PI / 2, 0.86, 0.145 + sobre, 0]);
+        pon("torso", [0, 0, r]);
+        pon("cabeza", [0, 0.18 * mira, 0.1]);
+        pon("brazo_d", [-0.16, 0, 0.05 + r]); pon("brazo_i", [0.16, 0, 0.05 + r]);
+        pon("antebrazo_d", [0, 0, 0.14]); pon("antebrazo_i", [0, 0, 0.1]);
+        pon("pierna_d", [-0.06, 0, 0.1]); pon("pierna_i", [0.07, 0, 0.03]);
+        pon("espinilla_d", [0, 0, -0.2]); pon("espinilla_i", [0, 0, -0.06]);
+      } else if (nom === "cuclillas") {
+        // m481: en cuclillas. La cadera baja a 0.25 m, los pies quedan en el suelo un poco adelante (IK de la pierna: las
+        // rodillas suben por encima de la cadera y se abren), el torso se va hacia adelante y las manos trabajan al frente
+        const dy = 0.25 - CADERA, th = -0.42 + 0.012 * respira, quieto = +O.quieto > 0;
+        const alto = typeof O.alto === "number" && O.alto > 0 ? O.alto : 0.4;
+        const per = O.periodo || 1.7 + 0.5 * h(i, 201), w = TAU * (t / per + (O.fase || h(i, 202)));
+        pon("cuerpo", [0, 0, 0, 0, dy, 0]);
+        pon("torso", [0, 0, th]);
+        const pd = ikPierna(0.13, 0, 0, dy), pi = ikPierna(0.1, 0, 0, dy);
+        pon("pierna_d", [-0.3, 0, pd[0]]); pon("espinilla_d", [0.28, 0, pd[1]]);
+        pon("pierna_i", [0.3, 0, pi[0]]); pon("espinilla_i", [-0.28, 0, pi[1]]);
+        if (quieto) { brazo("d", 0.4, 0.44, th, dy, -0.12); brazo("i", 0.38, 0.44, th, dy, 0.12); }
+        else {
+          // las manos van y vienen cortas, alternadas (soban, acomodan, atizan): ilustra, no afirma un oficio
+          brazo("d", 0.5 + 0.045 * Math.sin(w), alto + 0.03 * Math.cos(w), th, dy, 0.1);
+          brazo("i", 0.48 - 0.04 * Math.sin(w + 0.9), alto + 0.02 + 0.025 * Math.cos(w + 0.9), th, dy, -0.1);
+        }
+        pon("cabeza", [0, 0.14 * mira, quieto ? -0.05 : -0.3]);
       }
       if (O.mochila) G.mochila[6] = 1;   // m404: la mochila, en cualquier pose
       return G;

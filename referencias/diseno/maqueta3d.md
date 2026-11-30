@@ -452,6 +452,17 @@ piezas de su tipo con los eventos ya leídos: lo que se mueve, y los lugares que
 rupturas, la simplificación de las fallas), y para los gates `tramos(pieza)` (es una línea: vale para `separada_de`,
 M3D11), `centro(pieza, G)`, `puntos(evento, u, G)` (M3D6) y `origen(evento, G)` (M3D9).
 
+**Lo que una pieza publica para sus eventos** (ola I, 2026-11-30: ningún evento copia la cuenta de su pieza). En su
+`.js`, bajo `MAQ.<TIPO>`: sus constantes, sus funciones de geometría y `piezas[id]` con el estado de cada instancia
+(`MAQ.ALDEA`, `MAQ.PUEBLO.piezas[id].estado(t)` → dónde está y de qué tono es cada casa, `MAQ.EDIFICIOSPERIODO`,
+`MAQ.GEOTERMICA.rutas()`, `MAQ.TALUDCORTE`, `MAQ.CALLECORTE`, `MAQ.SOCAVON`, `MAQ.OBRA`, `MAQ.TABLERO`). Una ladera
+publica además `MAQ.LADERAS[id]`, la interfaz común sobre la que baja `alud`. **La fase manda:** una pieza lee
+`ctx.fase(id, nombre)` de modo que el evento decide (`f > 0 ? f : lo que diga su parámetro`; nunca `max`, que impide
+cerrar), y nada suyo se mueve antes de que su evento llegue (A1, A2). El evento genérico `fase` (`{pieza, nombre, de,
+a, dur}`) mueve cualquier fase sin escribir un evento nuevo. Un actor puede ir `junto_a` otro (`lado_m`); `persona`
+tiene las poses `acostado` y `cuclillas`; `casacorte` es la casa de la saga del pueblo vista en corte (el humo bajo el
+techo).
+
 **El validador genérico** (`maqueta3d.validar_campos`) revisa cada pieza y cada evento contra su ficha (requerido,
 tipo, rango, valores, mínimo, a qué pieza apunta) con la descripción del parámetro en el mensaje; lo que la ficha no
 declara se avisa y se ignora. `lista_numeros` (m483) es una lista de números con `rango` por elemento y `min` de

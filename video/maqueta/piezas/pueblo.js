@@ -39,6 +39,13 @@
     return Object.assign({}, col, { gris: neutro(col.gris, 0.24), tenue: neutro(col.tenue, 0.32) });
   }
   const metrosDe = (ctx, v) => ctx.metros(v);
+  // m455: MAQ.PUEBLO = {piezas: {id: {estado(t) → [{x, y, tono, k, barrio, reparto, …}] (una entrada por casa o persona, en
+  // el orden de su índice: dónde está, de qué tono es, cuánto está (k: 0 fuera, 1 en la plaza) y a qué grupo del reparto
+  // vigente pertenece (`barrio`: 1…, null sin reparto; `reparto`: el número de ese reparto, 1…) en el segundo `t`), n,
+  // capacidad, sep, objeto}}}. Es la MISMA cuenta con que la pieza se dibuja (seek puro: función de t): un evento que
+  // corre sobre el pueblo (cocinas) la lee en vez de copiarla. Se llena al armar; el espejo en Python es
+  // scripts/maqueta_tipos/pueblo.py (`_estado`, `_aplicar`, `estado_en`).
+  MAQ.PUEBLO = { piezas: {} };
   MAQ.PIEZAS.pueblo = {
     orden: 40,
     armar(ctx, piezas) {
@@ -88,29 +95,35 @@
         }
         // el orden fijo en que se eligen las personas (un azar fijo por persona: las marcadas quedan regadas por el pueblo)
         const perm = Array.from({ length: N }, (_, i) => i).sort((a, b) => ctx.hash(a, 3 + np) - ctx.hash(b, 3 + np));
-        return { p, s, N, C, x0, y0, ancho, fondo, base, fl, evs, perm, montones, casas, aro };
+        const L = { p, s, N, C, x0, y0, ancho, fondo, base, fl, evs, perm, montones, casas, aro };
+        MAQ.PUEBLO.piezas[p.id] = { estado: (t) => MAQ.PIEZAS.pueblo.estado(t, L, ctx).P, n: N, capacidad: C, sep: s, objeto: p.objeto };
+        return L;
       });
     },
-    en(t, lista, ctx) {
+    // el estado del pueblo en `t` (función pura de t): {P: [{x, y, tono, k, barrio, reparto, mov, marca, esc, hop}], alto, tu}
+    estado(t, L, ctx) {
       const { clamp } = ctx, suave = (x) => ctx.suave(0, 1, x);
-      for (const L of lista) {
-        const { p, s, N, C, base, fl, evs, perm, montones } = L;
+      {
+        const { p, s, N, C, base, evs, perm } = L;
         // el estado de partida: los N en su lugar, sin marca
-        const P = Array.from({ length: C }, (_, i) => { const b = i < N ? base(i) : [L.x0 - 8 * s, L.y0]; return { x: b[0], y: b[1], tono: "gris", k: i < N ? 1 : 0, mov: 0, marca: 0, esc: 1, hop: 0 }; });
+        const P = Array.from({ length: C }, (_, i) => { const b = i < N ? base(i) : [L.x0 - 8 * s, L.y0]; return { x: b[0], y: b[1], tono: "gris", k: i < N ? 1 : 0, mov: 0, marca: 0, esc: 1, hop: 0, barrio: null, reparto: null }; });
         let alto = null;     // los montones de filas
         let tu = 0;          // m445: cuánto se ve el aro de `tu` (0–1)
+        let kRep = 0;        // m455: cuántos repartos (repartir u ordenar) van: el número del vigente
         for (const e of evs) {
           if (t < e.t) break;
           const u = clamp((t - e.t) / Math.max(0.05, e.dur));
           const presentes = P.map((q, i) => i).filter((i) => P[i].k > 0.5);
           // mueve a la persona i hacia (x, y) con su turno (j de m): llega escalonada; el tono cambia a mitad del paso
-          const ir = (i, x, y, tono, j, m, k) => {
+          // (m455: `barrio` = el grupo del reparto al que pasa, o null si lo pierde; cambia con el tono, a mitad del paso)
+          const ir = (i, x, y, tono, j, m, k, barrio) => {
             const d = m > 1 ? 0.45 * j / (m - 1) : 0, uj = suave(clamp((u - d) / 0.55)), q = P[i];
             q.hop = 0;
             const dx = x - q.x, dy = y - q.y;
             q.mov = uj > 0 && uj < 1 && Math.hypot(dx, dy) > 0.05 ? Math.atan2(dy, dx) + 10 : 0;
             q.x += dx * uj; q.y += dy * uj;
             if (tono && uj > 0.3) q.tono = tono;
+            if (barrio !== undefined && uj > 0.3) { q.barrio = barrio; q.reparto = barrio == null ? null : kRep; }
             if (k !== undefined) q.k += (k - q.k) * uj;
           };
           if (e.accion === "marcar") {
@@ -127,22 +140,23 @@
             // destinos: repartir = barrios (bloques lado a lado con una calle entre ellos); ordenar = filas centradas, de
             // atrás (el primer grupo) hacia el frente (el último), como una pirámide
             const dest = [];
+            kRep++;
             if (e.accion === "repartir") {
               const anchos = e.grupos.map(([n]) => Math.max(1, Math.ceil(Math.sqrt(n) * 0.85)));
               const total = anchos.reduce((a, b) => a + b, 0) + 1.2 * (anchos.length - 1);
               let cx = p.x - total * s / 2;
               e.grupos.forEach(([n, tono], g) => { const w = anchos[g], h = Math.ceil(n / w);
-                for (let k = 0; k < n; k++) dest.push([cx + (k % w) * s, p.y - (h - 1) * s / 2 + Math.floor(k / w) * s, tono]);
+                for (let k = 0; k < n; k++) dest.push([cx + (k % w) * s, p.y - (h - 1) * s / 2 + Math.floor(k / w) * s, tono, g + 1]);
                 cx += (w + 1.2) * s; });
             } else {
               const MAXF = 36, filas = [];
-              e.grupos.forEach(([n, tono]) => { for (let k = 0; k < n; k += MAXF) filas.push([Math.min(MAXF, n - k), tono]); });
-              filas.forEach(([n, tono], r) => { const y = p.y + ((filas.length - 1) / 2 - r) * s * 0.95;
-                for (let k = 0; k < n; k++) dest.push([p.x + (k - (n - 1) / 2) * s * 0.62, y, tono]); });
+              e.grupos.forEach(([n, tono], g) => { for (let k = 0; k < n; k += MAXF) filas.push([Math.min(MAXF, n - k), tono, g + 1]); });
+              filas.forEach(([n, tono, g], r) => { const y = p.y + ((filas.length - 1) / 2 - r) * s * 0.95;
+                for (let k = 0; k < n; k++) dest.push([p.x + (k - (n - 1) / 2) * s * 0.62, y, tono, g]); });
             }
             const quien = presentes.slice().sort((a, b) => P[a].x - P[b].x || P[a].y - P[b].y);
             const orden = dest.map((d, k) => k).sort((a, b) => dest[a][0] - dest[b][0] || dest[a][1] - dest[b][1]);
-            quien.forEach((i, j) => { const d = dest[orden[j]]; if (d) ir(i, d[0], d[1], d[2], j % 20, 20); if (u >= 1) P[i].marca = 0; });
+            quien.forEach((i, j) => { const d = dest[orden[j]]; if (d) ir(i, d[0], d[1], d[2], j % 20, 20, undefined, d[3]); if (u >= 1) P[i].marca = 0; });
           } else if (e.accion === "salen") {
             const sal = perm.slice().reverse().filter((i) => P[i].k > 0.5).slice(0, Math.max(0, presentes.length - e.quedan));
             const sx = e.hacia === "oeste" ? -1 : 1, borde = p.x + sx * (L.ancho / 2 + 10 * s);
@@ -153,7 +167,7 @@
             for (let j = 0; j < e.cuantos; j++) {
               const i = N + j, b = base(i), q = P[i];
               const d = e.cuantos > 1 ? 0.45 * j / (e.cuantos - 1) : 0;
-              if (u > d && q.k === 0) { q.k = 1; q.x = p.x + sx * (L.ancho / 2 + 10 * s); q.y = b[1]; q.esc = e.escala; q.tono = e.tono; }
+              if (u > d && q.k === 0) { q.k = 1; q.x = p.x + sx * (L.ancho / 2 + 10 * s); q.y = b[1]; q.esc = e.escala; q.tono = e.tono; q.barrio = q.reparto = null; }
               ir(i, b[0], b[1], null, j, e.cuantos);
             }
           } else if (e.accion === "filas") {
@@ -169,10 +183,17 @@
             tu = w;
           } else if (e.accion === "volver") {
             tu *= 1 - suave(clamp(u / 0.4));
-            P.forEach((q, i) => { if (i === p.tu && q.esc > 1) q.esc = 1 + (q.esc - 1) * (1 - suave(clamp(u / 0.4))); if (i < N) { const b = base(i); ir(i, b[0], b[1], "gris", i % 20, 20, 1); if (u >= 1) q.marca = 0; } else if (u >= 1) q.k = 0; });
+            P.forEach((q, i) => { if (i === p.tu && q.esc > 1) q.esc = 1 + (q.esc - 1) * (1 - suave(clamp(u / 0.4))); if (i < N) { const b = base(i); ir(i, b[0], b[1], "gris", i % 20, 20, 1, null); if (u >= 1) q.marca = 0; } else if (u >= 1) q.k = 0; });
             alto = null;
           }
         }
+        return { P, alto, tu };
+      }
+    },
+    en(t, lista, ctx) {
+      for (const L of lista) {
+        const { p, s, C, fl, montones } = L;
+        const { P, alto, tu } = MAQ.PIEZAS.pueblo.estado(t, L, ctx);
         // dibujar: cada persona en la flota de su tono (en las demás, escala 0); camina si se está moviendo
         for (let i = 0; i < C; i++) {
           // una casa que se muda (repartir, salen) se desliza sin girar: siempre de frente a la cámara

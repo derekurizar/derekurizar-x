@@ -1,5 +1,10 @@
-"""Evento «alud»: un flujo de escombros (lodo, piedras y árboles) que se desprende en lo alto de una pieza `faldavolcan`,
-baja por su cauce y se abre en un lóbulo sobre el pueblo. Sin erupción ni lava: solo lo que baja del monte.
+"""Evento «alud»: un flujo de escombros (lodo, piedras y árboles) que se desprende en lo alto de una LADERA (una pieza
+`faldavolcan`, `faldalago` o `faldacanton`), baja por su cauce y se abre en un lóbulo sobre el pueblo. Sin erupción ni
+lava: solo lo que baja del monte.
+
+La interfaz de una ladera (m533; en el motor, MAQ.LADERAS[id]): las reglas de su tipo traen `fase(semilla)`,
+`cauce_local(ph)` (el cauce en metros locales, de arriba abajo), `US` y `RB` (la cumbre y el radio de base del cono), y
+la pieza publica los lugares «ladera-alta» y «pueblo». Cualquier tipo que las traiga sirve.
 
 El camino del lodo sale de la misma cuenta que la pieza (faldavolcan.cauce_local): de `desde` (su proyección sobre el
 cauce) al final del cauce en la plaza, de ahí recto a `hacia` y, pasado `hacia`, la punta del lóbulo. Todo en METROS
@@ -12,8 +17,6 @@ centro que la pieza.
 Resuelto: {pieza, fx, fy, rumbo, tamano, semilla, k, camino [[u, v, s]], s_pie, s_hacia, s_fin, s_tope, hw0, lobulo,
 lr, arboles}."""
 import math
-
-from maqueta_tipos import faldavolcan as FV
 
 LOBULO = 175.0      # m locales: con cubre = 1, el lodo llega hasta aquí a cada lado del eje (el pueblo entero)
 S0 = 26.0           # m locales: lo que ya se desprendió en el instante 0 (la portada)
@@ -46,8 +49,9 @@ def _cerca(pts, u, v):
 def resolver(e, X, que):
     pid = e["pieza"]
     pz = X.por_id.get(pid)
-    if not pz or pz.get("tipo", "faldavolcan") != "faldavolcan" or "rumbo" not in pz:
-        raise X.m3.Falla("M3D2", "%s: `pieza` tiene que ser una faldavolcan (el alud baja por su cauce)" % que)
+    FV = X.m3.reglas(pz.get("tipo", "faldavolcan")) if pz else None
+    if not pz or "rumbo" not in pz or not FV or not all(hasattr(FV, k) for k in ("fase", "cauce_local", "US", "RB")):
+        raise X.m3.Falla("M3D2", "%s: `pieza` tiene que ser una ladera (faldavolcan, faldalago o faldacanton: el alud baja por su cauce)" % que)
     um = float(getattr(X.S, "unidad_m", 1.0) or 1.0)
     tam = float(pz["tamano"])
     k = tam / um

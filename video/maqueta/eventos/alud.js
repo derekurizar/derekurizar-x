@@ -1,5 +1,5 @@
-// Evento «alud» (ficha: alud.json; reglas: scripts/maqueta_tipos/alud.py): un flujo de escombros sobre una pieza
-// `faldavolcan`. La parte alta de la ladera se desprende y un frente de lodo pardo, con piedras, árboles arrancados,
+// Evento «alud» (ficha: alud.json; reglas: scripts/maqueta_tipos/alud.py): un flujo de escombros sobre una LADERA: una
+// pieza `faldavolcan`, `faldalago` o `faldacanton` (m533: cualquiera que publique la interfaz MAQ.LADERAS). La parte alta de la ladera se desprende y un frente de lodo pardo, con piedras, árboles arrancados,
 // techos de paja, vigas y trozos de adobe, baja por el cauce ensanchándose y se abre en un lóbulo sobre el pueblo. Lo que
 // toca queda debajo: el lodo sube alrededor de las casas hasta taparlas (y tapa con ellas la luz de sus ventanas); lo
 // cubierto queda cubierto. Sin erupción, sin lava, sin lago.
@@ -12,10 +12,17 @@
 //   techos de paja, vigas y adobes que salen del lodo y se van con él; al parar, todo queda medio enterrado.
 // Seek puro: todo sale de t − e.t (ningún estado entre cuadros); el azar es ctx.hash. Sin colores escritos.
 (function (MAQ) {
-  // ---- la falda: la cuenta que publica piezas/faldavolcan.js (MAQ.FALDA, m305); el alud siempre va sobre una faldavolcan
+  // ---- la ladera (m533): la interfaz común MAQ.LADERAS[id] que publican faldavolcan, faldalago y faldacanton al armar
+  // ({alto(u, v) → m, ph, …}): el alud baja por cualquiera. Sin ella (una maqueta de antes), la cuenta de la faldavolcan
+  // (MAQ.FALDA, m305), como siempre.
   const TAU = 2 * Math.PI;
   const fase = (s) => MAQ.FALDA.fase(s);
-  const alto = (u, v, ph) => MAQ.FALDA.alto(u, v, ph)[0];
+  const laderaDe = (e) => {
+    const L = MAQ.LADERAS && MAQ.LADERAS[e.pieza];
+    if (L && typeof L.alto === "function") return { alto: L.alto, ph: L.ph };
+    const ph = fase(e.semilla);
+    return { alto: (u, v) => MAQ.FALDA.alto(u, v, ph)[0], ph };
+  };
   // ---- el flujo (las mismas constantes que alud.py)
   const S0 = 26, RAMPA = 14, CONVEXO = 0.55, PASO = 2.5, NW = 45;
   const frente = (x, st) => { x = Math.min(1, Math.max(0, x)); return S0 + (st - S0) * (0.5 - 0.5 * Math.cos(Math.PI * Math.pow(x, 0.8))); };
@@ -25,10 +32,10 @@
   function preparar(ctx, e, ie) {
     const { THREE, malla, tonos, lin, COL, ES, hash, scene, metros } = ctx;
     const oscuro = ES.modo === 1, noche = !!ES.noche;
-    const M = metros(1) * e.tamano, ph = fase(e.semilla);
+    const M = metros(1) * e.tamano, LAD = laderaDe(e), ph = LAD.ph;
     const r = e.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
     const W2 = (u, v) => [e.fx + (u * ux - v * uy) * M, e.fy + (u * uy + v * ux) * M];
-    const suelo = (u, v) => { const [x, y] = W2(u, v); return ctx.suelo(x, y) + Math.max(0, alto(u, v, ph) - 0.6) * M; };
+    const suelo = (u, v) => { const [x, y] = W2(u, v); return ctx.suelo(x, y) + Math.max(0, LAD.alto(u, v) - 0.6) * M; };
     const hz = (i, k) => hash(i + 7703 * (ie + 1) + e.semilla * 131, k);
     const C = e.camino, SP = e.s_pie, SH = e.s_hacia, SF = e.s_fin, ST = e.s_tope;
     // el eje: punto y tangente suavizada (la ventana crece con el ancho: el lóbulo no se dobla sobre sí mismo)

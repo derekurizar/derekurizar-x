@@ -1,0 +1,110 @@
+{
+ "tipo": "casacorte",
+ "clase": "pieza",
+ "cuando": "la casa de /pueblo-100 cortada de frente: el fogón abierto adentro y el humo que se queda bajo el techo (sin gente); el humo sube o baja con la fase «humo»",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el pie del corte, al centro de la fachada cortada (un lugar del mundo, o [x, y] en metros en un esquema): la casa va 4 m hacia atrás (contra `rumbo`) y ±3.5 m a los lados, por `tamano`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 270,
+   "descripcion": "hacia dónde mira el corte (grados, 0 = este, 90 = norte; 270 = al sur, como las casas del pueblo). De frente: azimut = rumbo + 90 (con 270, azimut 0), elevación 6–14°, dist_m 14–26, mira en «<id>.humo» o «<id>.fogon»"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = la casa de la saga: 7 m de frente, muros a 3 m, cumbrera a 5.4 m)"
+  },
+  "humo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.6,
+   "descripcion": "el NIVEL base del humo: hasta dónde baja la capa desde la cumbrera (0 = un hilo arriba; 0.6 = llena el triángulo del techo; 1 = baja hasta ≈ 1.8 m, la altura de la cabeza). Ilustra, no mide. Queda quieto a ese nivel y visible desde el cuadro cero; un evento lo mueve con la fase «humo» (evento `fase`: {pieza, nombre: \"humo\", de, a}) y la fase manda: vale lo escrito aunque sea menor"
+  },
+  "fogon": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: el fogón encendido (brasas y la columna de humo que sube); false: apagado (queda la capa de `humo`, si la hay)"
+  },
+  "muebles": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "el tapesco con su petate, el banco y la carga de leña (genéricos); false: el cuarto solo con el fogón"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo de las bocanadas y los detalles"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "nivel": "escenario",
+ "contiene": [
+  "la casa de dos aguas de la saga cortada por la mitad: muros con su zócalo y el canto del corte claro, el hastial del fondo con una ventana chica",
+  "la cubierta de dos faldones (por fuera el tono del techo, por dentro tiznada) con cumbrera, viga, costaneras y tirante",
+  "piso de tierra apisonada con la mancha de tizne del fogón",
+  "el fogón abierto: tres piedras, leña en estrella, brasas que laten y la olla de barro encima",
+  "la columna de humo que sube del fogón y la capa de humo que se queda bajo el techo (bocanadas blandas y un velo en el plano del corte)",
+  "repisa con trastos, tapesco con petate, banco bajo y carga de leña junto al muro (genéricos)"
+ ],
+ "animado": "la columna de humo sube del fogón, se mece y se abre; la capa bajo el techo deriva despacio a su nivel (`humo`); las brasas laten y de noche alumbran. Con la fase «humo» (evento `fase`) la capa baja o sube: la fase manda (lee ctx.cuadro.fases[id].humo; sin evento, el nivel del parámetro, quieto)",
+ "gente": false,
+ "distancia_m": [
+  12,
+  40
+ ],
+ "caja_m": [
+  8,
+  5,
+  5.6
+ ],
+ "base_prueba": "esquema_liso",
+ "camara_prueba": {
+  "azimut": 8,
+  "elevacion": 11,
+  "dist": 27,
+  "mira": [
+   0,
+   7
+  ]
+ },
+ "ejemplo": {
+  "id": "casa",
+  "tipo": "casacorte",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 270,
+  "humo": 0.7
+ }
+}

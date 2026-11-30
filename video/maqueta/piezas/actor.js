@@ -4,7 +4,8 @@
 // la cámara lo sigue con `mira: {actor: id}` y las anotaciones se pegan a él. El protagonista va en el acento; los demás, en
 // una de las variantes del objeto. Los pilotos se avivan al frenar. «aparecer» / «desaparecer» lo hacen crecer o encogerse
 // (ctx.cuadro.vis[id]). `pose_desde`: la pose arranca en ese segundo; `pose_param`: sus parámetros (m404). Un evento lo
-// retira con ctx.ocultar(id, zona).
+// retira con ctx.ocultar(id, zona). `junto_a` (m482): va al lado de otro actor (actor.py ya le dio el camino, T, S y h de
+// ese): aquí solo se corre `lado` unidades a la izquierda de la marcha (el mismo desfase que _movimiento.Movil en Python).
 (function (MAQ) {
   MAQ.PIEZAS.actor = {
     orden: 20,
@@ -19,7 +20,8 @@
           color: (i, vs) => (p.protagonista ? ctx.tonos.acento : vs[p.variante % vs.length]) });
         // un camino con altura por punto (m378: [x, y, s, salto, z]) o con relieve solo_caminos: el actor va a esa altura
         const movil = (t) => { const [s, v] = ctx.tray.suave(r, p.h, t), q = ctx.enCamino(p.camino, s), z = ctx.alturaEnCamino(p.camino, s);
-          return { x: q.x, y: q.y, dx: q.dx, dy: q.dy, v, vis: true, z, s }; };
+          const lado = p.junto_a ? p.lado || 0 : 0;      // m482: el desfase lateral fijo de quien va junto a otro
+          return { x: q.x - q.dy * lado, y: q.y + q.dx * lado, dx: q.dx, dy: q.dy, v, vis: true, z, s }; };
         ctx.moviles[p.id] = movil;
         return { p, r, fl, movil };
       });

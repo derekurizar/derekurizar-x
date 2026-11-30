@@ -1,15 +1,17 @@
 {
  "tipo": "alud",
  "clase": "evento",
- "cuando": "un alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan con piedras y árboles y sepulta el pueblo",
+ "cuando": "alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan, faldalago o faldacanton y sepulta el pueblo",
  "parametros": {
   "pieza": {
    "tipo": "pieza",
    "piezas": [
-    "faldavolcan"
+    "faldavolcan",
+    "faldalago",
+    "faldacanton"
    ],
    "requerido": true,
-   "descripcion": "la falda de volcán por cuyo cauce baja el lodo"
+   "descripcion": "la ladera por cuyo cauce baja el lodo: una faldavolcan, una faldalago o una faldacanton (las tres publican la misma interfaz: su relieve, su cauce y los lugares «ladera-alta» y «pueblo»). Sobre faldalago o faldacanton, sin su lodo propio (`lodo_desde`): uno de los dos"
   },
   "desde": {
    "tipo": "lugar",

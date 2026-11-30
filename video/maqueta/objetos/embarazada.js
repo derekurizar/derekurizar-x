@@ -16,7 +16,7 @@
 // rollo de tela, una mano en el vientre; respira), apoyada (camina —o espera si vel = 0— colgada del brazo de otra persona
 // que va a su IZQUIERDA: el brazo izquierdo sale de lado a la altura del codo ajeno, el cuerpo cargado hacia ese lado y la
 // mano derecha en el vientre; la otra persona es otro actor `persona` a ≈ 0.5 m a su izquierda). Sin pose: caminar si
-// vel > 0.25 m/s (o si nadie la da), de_pie si no. Todo es función pura de t, desfasada por instancia con ctx.hash(i).
+// vel > 0.25 m/s (o si nadie la da), de_pie si no. `acostada` (m481: el nombre de la pose de persona) es `recostada`. Todo es función pura de t, desfasada por instancia con ctx.hash(i).
 // Sin colores escritos: todo sale de ctx.tonos, ctx.COL y ctx.lin.
 (function (MAQ) {
   const B = (T, l, h, w, x, y, z) => new T.BoxGeometry(l, h, w).translate(x, y + h / 2, z);   // caja con la base en y
@@ -172,7 +172,7 @@
       const vel = E.vel !== null && E.vel !== undefined ? E.vel : null;
       let nom = O.nombre || O.pose || null;
       if (nom === "sentado") nom = "sentada";
-      if (nom === "recostado") nom = "recostada";
+      if (nom === "recostado" || nom === "acostado" || nom === "acostada") nom = "recostada";   // m481: el nombre de persona vale aquí
       if (!nom || POSES.indexOf(nom) < 0) nom = vel === null || vel > 0.25 ? "caminar" : "de_pie";
       const G = {};
       for (const g of Object.keys(MAQ.OBJETOS.embarazada.grupos)) G[g] = [0, 0, 0, 0, 0, 0, ACC.indexOf(g) >= 0 ? 0 : 1];

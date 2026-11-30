@@ -10,6 +10,8 @@
 // tinte sigue el relieve exagerado y ninguna cumbre lo atraviesa de cerca; lleva la luz del relieve (ctx.sombra) para
 // que las laderas se lean. `bruma` (0–1) apaga la capa baja (las nubes y el blanco del suelo): con 0 quedan solo las
 // cortinas de lluvia y un tinte de agua transparente que deja leer el relieve y los lagos.
+// m533: el área también como la frontera del país o una lista de departamentos (varios anillos: llover.py manda `anillos`,
+// su `borde` de afuera y las `costuras` entre vecinos); `espesar` (0–1) hace que la lluvia empiece rala y se espese.
 // Seek puro. Sin colores escritos (ctx.COL / ctx.lin), sin texto ni números en el 3D.
 (function (MAQ) {
   const SRGB = "c = mix(c * 12.92, 1.055 * pow(c, vec3(0.41666)) - 0.055, step(0.0031308, c));";
@@ -33,6 +35,16 @@
     }
     return best;
   }
+  // m533: la distancia a una lista de lados sueltos [x0, y0, x1, y1, …] (el borde de afuera de varios anillos)
+  function distLados(x, y, sg) {
+    let best = Infinity;
+    for (let i = 0; i + 3 < sg.length; i += 4) {
+      const ax = sg[i], ay = sg[i + 1], dx = sg[i + 2] - ax, dy = sg[i + 3] - ay;
+      const u = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / ((dx * dx + dy * dy) || 1e-12)));
+      const d = Math.hypot(x - ax - u * dx, y - ay - u * dy); if (d < best) best = d;
+    }
+    return best;
+  }
   function ruidoDe(hash, k) {             // ruido de valor suave en el plano, fijo por k
     return (x, y) => {
       const ix = Math.floor(x), iy = Math.floor(y), tx = x - ix, ty = y - iy;
@@ -48,6 +60,13 @@
     const an = e.anillo, mx = e.anillo_max && e.anillo_max.length >= 6 ? e.anillo_max : null;
     const [x0, y0, x1, y1] = e.caja, lado = Math.max(x1 - x0, y1 - y0, 1);
     const B = e.bruma == null ? 1 : Math.max(0, Math.min(1, e.bruma));
+    // m533: el área puede ser VARIOS anillos (la frontera del país, unos departamentos): dentro = dentro de alguno; la
+    // distancia al borde, a los lados que dan afuera (`borde`); lo que cae en la rendija entre dos departamentos vecinos
+    // (a menos de un paso de una `costura`) cuenta como dentro. Con un solo polígono (`area`), como siempre.
+    const ANS = e.anillos && e.anillos.length ? e.anillos : null, BOR = e.borde && e.borde.length ? e.borde : null, COS = e.costura && e.costura.length ? e.costura : null;
+    const enArea0 = ANS ? (x, y) => { for (const a of ANS) if (dentro(x, y, a)) return true; return false; } : (x, y) => dentro(x, y, an);
+    const distArea = BOR ? (x, y) => distLados(x, y, BOR) : (x, y) => distAnillo(x, y, an);
+    const E = e.espesar == null ? 0 : Math.max(0, Math.min(1, e.espesar));
     // la rejilla: alineada a los vértices de la malla del relieve (centros de celda, una de cada dos) si el mundo la tiene
     const R = ctx.M && ctx.M.relieve, P = R && R.proyeccion, C = R && R.caja;
     let paso = Math.max(0.15, lado / 130), gx0 = null, gy0 = null, pasoX = paso, pasoY = paso;
@@ -72,7 +91,7 @@
     let hMax = -1e9, hMin = 1e9;
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
       const n = j * NX + i, x = GX0 + i * PX, y = GY0 + j * PY;
-      const ins = dentro(x, y, an), d = distAnillo(x, y, an), h = S(x, y);
+      const ins = enArea0(x, y) || (COS !== null && distLados(x, y, COS) < 0.75 * paso), d = distArea(x, y), h = S(x, y);
       aD[n] = Math.max(-4, Math.min(8, (ins ? d : -d) / paso));
       if (mx) { const im = dentro(x, y, mx), dm = distAnillo(x, y, mx); aM[n] = Math.max(-6, Math.min(6, (im ? dm : -dm) / (paso * 3))); }
       else aM[n] = -6;
@@ -150,12 +169,12 @@
 
     // ---- nubes (0) y gotas (1): puntos dentro del área
     const nNub = B <= 0.001 ? 0 : Math.max(Math.round(40 * B), Math.round(NNUB * B * (0.35 + 0.65 * (e.nubes == null ? 0.6 : e.nubes))));
-    const nLlu = Math.max(200, Math.round(NLLU * (0.3 + 0.7 * I)));
+    const nLlu = Math.max(200, Math.round(NLLU * (0.3 + 0.7 * I) * (1 + 0.6 * E)));   // m533: con `espesar`, gotas de más para el final
     const NP = nNub + nLlu;
     const muestra = (k, a, b) => {          // un punto dentro del área (rechazo fijo por hash)
       for (let r = 0; r < 40; r++) {
         const x = x0 + (x1 - x0) * hz(k * 41 + r, a), y = y0 + (y1 - y0) * hz(k * 41 + r, b);
-        if (dentro(x, y, an)) return [x, y];
+        if (enArea0(x, y)) return [x, y];
       }
       return [(x0 + x1) / 2, (y0 + y1) / 2];
     };
@@ -209,7 +228,7 @@
           a *= vAlfa; if (a < 0.004) discard;
           ${SRGB} gl_FragColor = vec4(c, clamp(a, 0.0, 1.0)); }` });
     const pts = new THREE.Points(geo, matP); pts.frustumCulled = false; pts.renderOrder = 12; pts.visible = false; ctx.scene.add(pts);
-    return { suelo, matS, pts, matP, A, info, nNub, nLlu, vx, vy, lado, techo, I, hz, B };
+    return { suelo, matS, pts, matP, A, info, nNub, nLlu, vx, vy, lado, techo, I, hz, B, E };
   }
 
   MAQ.EVENTOS.llover = {
@@ -238,13 +257,16 @@
       }
       // gotas: caen (con el reloj) desde la base de la nube; más densas en unas celdas y sobre el máximo
       const aLl = suave(0.1 * D, 0.1 * D + Math.max(0.3, 0.15 * D), tr) * vivo;
+      // m533: `espesar` (0–1): la lluvia empieza rala (menos gotas, más tenues) y se espesa hasta el final (más que sin él)
+      const wE = Math.min(1, Math.max(0, tr / D)), kDens = U.E > 0 ? (1 - 0.6 * U.E) + 1.5 * U.E * wE : 1;
+      const kAlfa = U.E > 0 ? 1 - 0.3 * U.E * (1 - wE) : 1;
       for (let k = 0; k < U.nLlu; k++) {
         const i = U.nNub + k, x = inf[4 * i], y = inf[4 * i + 1], top = inf[4 * i + 2], bas = inf[4 * i + 3];
         const f = (U.hz(k, 26) + reloj * (1.5 + 0.9 * U.hz(k, 27))) % 1;
         const sx = U.vx * 0.02 * U.lado * f, sy = U.vy * 0.02 * U.lado * f;      // la cortina se inclina con el viento
         A.position.setXYZ(i, x + sx, top - (top - bas) * f, -(y + sy));
-        const on = U.hz(k, 25) < 0.45 + 0.55 * U.I ? 1 : 0;
-        A.aAlfa.setX(i, 0.8 * aLl * on * A.aRot.getX(i) * (1 - suave(0.86, 1, f)) * suave(0, 0.06, f));
+        const on = U.hz(k, 25) < (0.45 + 0.55 * U.I) * kDens ? 1 : 0;
+        A.aAlfa.setX(i, 0.8 * aLl * kAlfa * on * A.aRot.getX(i) * (1 - suave(0.86, 1, f)) * suave(0, 0.06, f));
       }
       if (aNube > 0.003 || aLl > 0.003) {
         U.pts.visible = true; U.matP.uniforms.uPx.value = ctx.cuadro ? ctx.cuadro.pxKm : 1;

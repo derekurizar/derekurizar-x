@@ -18,7 +18,7 @@
  "ejemplo": {
   "objeto": "mujer"
  },
- "notas": "La versión femenina de `persona`: el mismo esqueleto, las mismas poses y accesorios (los toma de objetos/persona.js al dibujar; una pose nueva de persona vale aquí), con otra ropa y otro pelo: blusa angosta de hombros (tinte de la instancia), falda larga hasta la pantorrilla que sigue a cada pierna (segundo color, `color2` en una flota), sandalias, moño bajo y trenza a la espalda; la gabacha de `atender` va por fuera de la falda. Úsala cuando la voz habla de mujeres (madres, comadronas, enfermeras, las muertes maternas): un conteo de mujeres con `persona` se lee como hombres. En una flota de un solo tono (montones, conteos) pasa `color` y `color2`: la falda y la trenza bastan para leer la silueta. Genérica: lisa, sin bordado ni vestimenta de un pueblo, sin rostro, sin persona real. Poses y parámetros: los de persona (de_pie, caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, clasificar, descargar, sentado_sorber, pedalear, patinar, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir).",
+ "notas": "La versión femenina de `persona`: el mismo esqueleto, las mismas poses y accesorios (los toma de objetos/persona.js al dibujar; una pose nueva de persona vale aquí), con otra ropa y otro pelo: blusa angosta de hombros (tinte de la instancia), falda larga hasta la pantorrilla que sigue a cada pierna (segundo color, `color2` en una flota), sandalias, moño bajo y trenza a la espalda; la gabacha de `atender` va por fuera de la falda. Úsala cuando la voz habla de mujeres (madres, comadronas, enfermeras, las muertes maternas): un conteo de mujeres con `persona` se lee como hombres. En una flota de un solo tono (montones, conteos) pasa `color` y `color2`: la falda y la trenza bastan para leer la silueta. Genérica: lisa, sin bordado ni vestimenta de un pueblo, sin rostro, sin persona real. Poses y parámetros: los de persona (de_pie, caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, clasificar, descargar, sentado_sorber, pedalear, patinar, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir, acostado, cuclillas).",
  "nivel": "objeto",
  "contiene": [
   "blusa angosta y falda larga lisas",
@@ -52,7 +52,9 @@
   "empujar",
   "hablar",
   "gesticular",
-  "sentado_escribir"
+  "sentado_escribir",
+  "acostado",
+  "cuclillas"
  ],
  "usa": [
   "persona",

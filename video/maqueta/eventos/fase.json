@@ -1,0 +1,80 @@
+{
+ "tipo": "fase",
+ "clase": "evento",
+ "cuando": "genérico: mover con la voz la FASE de una pieza que las lee (abrir, desnudar, bajar, sacudir, humo…): de un valor a otro en `dur`, sin escribir un evento propio",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "requerido": true,
+   "descripcion": "la pieza cuya fase se mueve (su id). Tiene que LEER esa fase (su ficha lo dice: «fase `nombre`»); una pieza que no la lee no cambia"
+  },
+  "nombre": {
+   "tipo": "texto",
+   "requerido": true,
+   "descripcion": "el nombre de la fase, tal como lo lee la pieza (p. ej. selvaruinas: «desnudar»; acuiferocorte: «bajar»; suelocorte y aisladorbase: «sacudir»; ingeniocorte: «abrir»; casacorte: «humo»)"
+  },
+  "de": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "el valor al empezar (0–1)"
+  },
+  "a": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1,
+   "descripcion": "el valor al terminar (0–1). Puede ser menor que `de` (bajar), pero ctx.fase guarda el MÁXIMO del cuadro: solo baja de verdad si la pieza lee esa fase con «la fase manda» y ningún otro tipo de evento la escribe más alto"
+  },
+  "sostener": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "true: después de `dur` se queda en `a` hasta el final (o hasta el siguiente `fase` de la misma pieza y nombre, que toma el mando) · false: al terminar suelta la fase (la pieza vuelve a lo que hace sola)"
+  },
+  "curva": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "suave",
+    "lineal"
+   ],
+   "defecto": "suave",
+   "descripcion": "cómo va de `de` a `a`: suave (arranca y frena) o lineal (un barrido a velocidad constante)"
+  }
+ },
+ "escalas": [
+  "pais",
+  "ciudad",
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "necesita": [
+  "selvaruinas"
+ ],
+ "nivel": "evento",
+ "contiene": [
+  "nada propio: escribe ctx.fase(pieza, nombre, v) y la pieza dibuja lo que esa fase le pide"
+ ],
+ "animado": "la fase va de `de` a `a` en `dur` (suave o lineal) y, con `sostener`, se queda. ctx.fase guarda el MÁXIMO del cuadro (motor.js, m412): entre eventos `fase` de la misma pieza y nombre manda el último que empezó (uno posterior puede bajar lo que el anterior sostenía); contra OTRO tipo de evento que escriba la misma fase no se restan (gana el mayor); para bajar una fase que la pieza sube sola, la pieza debe leerla con «la fase manda» (lo escrito vale aunque sea menor que lo propio)",
+ "gente": "ninguna",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 3.0,
+  "tipo": "fase",
+  "pieza": "selva",
+  "nombre": "desnudar",
+  "de": 0,
+  "a": 1,
+  "curva": "lineal"
+ }
+}

@@ -114,7 +114,7 @@
   "caseta de obra, valla de lámina con postes y reflectores",
   "obreros sin rostro que cargan, extienden el concreto, arman varilla y empujan la carretilla"
  ],
- "animado": "la grúa gira, baja el bote junto a la mezcladora, lo sube y lo vacía sobre la losa de los marcos o en la formaleta de los muros (ciclo de 28 s, puro de t); el tambor de la mezcladora gira; los obreros cargan formaleta y sacos, empujan la carretilla, extienden el concreto y arman varilla; de noche la obra queda quieta con reflectores, la caseta encendida y la luz roja de la grúa",
+ "animado": "la grúa gira, baja el bote junto a la mezcladora, lo sube y lo vacía sobre la losa de los marcos o en la formaleta de los muros (ciclo de 28 s, puro de t); el tambor de la mezcladora gira; los obreros cargan formaleta y sacos, empujan la carretilla, extienden el concreto y arman varilla; de noche la obra queda quieta con reflectores, la caseta encendida y la luz roja de la grúa; con la fase «inclinar» (la escribe `cargar` por sistema, o un evento `fase`) cada estructura se ladea hacia un lado con una cizalla por altura (la base quieta, la azotea lo que más) y vuelve a plomo: la fase manda",
  "gente": true,
  "poses": [
   "atender",

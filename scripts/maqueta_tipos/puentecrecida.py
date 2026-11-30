@@ -8,7 +8,8 @@ la vega y la vega (que sube de HE0 a HE1 tierra adentro), con el barrio en u ≈
 La pieza PUBLICA:
 - `_alturas`: el suelo entero (malla: tierra, taludes, lecho y vega) y la carretera con sus terraplenes y el tablero del
   puente (perfil que vale solo para «<id>.carretera»);
-- `_lugares` (también «<id>.<lugar>»): puente, hueco, rio, barrio, casa (la primera que se lleva el agua), orilla (el borde
+- `_lugares` (también «<id>.<lugar>»): puente, hueco, rio, barrio, casa (la primera que se lleva el agua, donde está antes),
+  casa_arrastrada (m545: esa casa donde VA mientras el agua se la lleva: un lugar con tramos por tiempo), orilla (el borde
   del agua frente al barrio, a la altura final del agua), alto
   (adonde se alejan los vecinos), freno (donde para el carro);
 - `_caminos`: «<id>.carretera» (de la tierra alta a la vega por el puente);
@@ -76,7 +77,7 @@ def resolver(p, X, que):
     l = X.lugar(p["lugar"], que + " → lugar")
     r = {"x": round(l["x"], 2), "y": round(l["y"], 2)}
     for c in ("rumbo", "tamano", "nivel", "nivel_final", "crece_desde", "crece_s", "arrastra_s", "cae_puente_s", "salen_s",
-              "ventanas_s", "gente_tamano"):
+              "ventanas_s", "gente_tamano", "vecinos_min"):
         if p.get(c) is not None:
             r[c] = float(p[c])
     for c in ("casas", "arrastra_casas", "vecinos", "carros", "semilla"):
@@ -136,6 +137,27 @@ def resolver(p, X, que):
         if lev:
             d["lev"] = round(lev * k, 2)
         r["_lugares"][i] = d
+    # m545: `casa_arrastrada` = la casa que el agua se lleva, DONDE VA en cada momento (un lugar con tramos por tiempo, m443:
+    # vale el del t de quien lo nombra): una clave de cámara o una marca la encuadran al centro mientras deriva. La misma
+    # cuenta que puentecrecida.js (las casas que el agua se lleva, con arr = 0). Sin `arrastra_s`, la casa quieta.
+    u0, v0 = FILA_U[0], -26.0 - 15 * c_arr
+    tramos = [{"desde_t": 0.0, "u": u0, "v": v0}]
+    arr_s = r.get("arrastra_s")
+    if arr_s is not None and int(r.get("arrastra_casas", 1) or 0) > 0:
+        n = 16
+        for j in range(1, n + 1):
+            a = 6.4 * j / n                         # a = t − arrastra_s + 0.8: de 0 (se ladea) a 6.4 (se hunde)
+            f1, g2 = _sm(a / 1.0), _sm((a - 0.6) / 5.8)
+            tramos.append({"desde_t": max(0.0, float(arr_s) - 0.8 + a), "u": u0 - 2.4 * f1 - (u0 - (W2 - 10)) * g2,
+                           "v": v0 + (max(-15.0, v0 + 26) - v0) * g2})
+    tr = []
+    for z in tramos:
+        x, y = mundo(z["u"], z["v"])
+        if not tr or z["desde_t"] > tr[-1]["desde_t"] + 1e-6:
+            tr.append({"desde_t": round(z["desde_t"], 3), "x": round(x, 2), "y": round(y, 2)})
+        else:
+            tr[-1].update(x=round(x, 2), y=round(y, 2))
+    r["_lugares"]["casa_arrastrada"] = {"nombre": "Casa que se lleva el agua", "peso": 0.6, "x": tr[0]["x"], "y": tr[0]["y"], "tramos": tr}
     r["_caminos"] = {p["id"] + ".carretera": cadena([mundo(u, 0) for u in ru])}
     r["_recorte"] = [{"poligono": pol, "suelo": True}]
     return r

@@ -84,6 +84,24 @@
      ],
      "defecto": 0
     },
+    "junto_a": {
+     "tipo": "pieza",
+     "piezas": [
+      "actor"
+     ],
+     "requerido": false,
+     "descripcion": "en vez de un camino: va AL LADO de ese otro actor (su id; declarado antes), con su mismo camino, sus claves y su velocidad: dos que caminan juntos con un solo juego de claves (la embarazada apoyada y quien la acompaña). Los `mover` van sobre el otro"
+    },
+    "lado_m": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      -5,
+      5
+     ],
+     "defecto": 0.5,
+     "descripcion": "con `junto_a`: a cuántos metros de lado va, fijo (+ = a la izquierda del otro en su marcha, − = a su derecha)"
+    },
     "claves": {
      "tipo": "claves",
      "requerido": false,
@@ -131,7 +149,7 @@
     "pose": {
      "tipo": "texto",
      "requerido": false,
-     "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir…; mira la ficha del objeto → poses)"
+     "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir, acostado, cuclillas…; mira la ficha del objeto → poses)"
     },
     "pose_desde": {
      "tipo": "numero",
@@ -160,9 +178,11 @@
       "taza",
       "saco",
       "pila",
-      "tazax"
+      "tazax",
+      "sobre",
+      "quieto"
      ],
-     "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`"
+     "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas)"
     }
    },
    "escalas": [
@@ -1350,7 +1370,7 @@
     "en corte: las paredes del bloque con sus capas de tierra",
     "de noche: ventanas, postes del puente, faroles, puestos y faros encendidos"
    ],
-   "animado": "los vecinos suben y bajan la vereda y la escalera y caminan por la calle de arriba, los vendedores y los que platican quedan de pie (posición = función de t); los vehículos van y vienen por el tablero; la casa bajo la viga vibra cuando un camión o un bus pasa encima; el río corre con su espuma; el humo de los puestos sube; de noche las luces tiemblan",
+   "animado": "los vecinos suben y bajan la vereda y la escalera y caminan por la calle de arriba, los vendedores y los que platican quedan de pie (posición = función de t); los vehículos van y vienen por el tablero; la casa bajo la viga vibra cuando un camión o un bus pasa encima; el río corre con su espuma; el humo de los puestos sube; de noche las luces tiemblan; con `resaltar` y `elemento: «<id>.techo-bajo-viga»` solo la casa bajo la viga va al acento (sin `elemento`, la pieza entera se aviva)",
    "gente": true,
    "poses": [
     "caminar",
@@ -3542,6 +3562,118 @@
    ],
    "modulo": "piezas/casaconfinada.js",
    "reglas": "scripts/maqueta_tipos/casaconfinada.py"
+  },
+  {
+   "tipo": "casacorte",
+   "clase": "pieza",
+   "cuando": "la casa de /pueblo-100 cortada de frente: el fogón abierto adentro y el humo que se queda bajo el techo (sin gente); el humo sube o baja con la fase «humo»",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "el pie del corte, al centro de la fachada cortada (un lugar del mundo, o [x, y] en metros en un esquema): la casa va 4 m hacia atrás (contra `rumbo`) y ±3.5 m a los lados, por `tamano`"
+    },
+    "rumbo": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      360
+     ],
+     "defecto": 270,
+     "descripcion": "hacia dónde mira el corte (grados, 0 = este, 90 = norte; 270 = al sur, como las casas del pueblo). De frente: azimut = rumbo + 90 (con 270, azimut 0), elevación 6–14°, dist_m 14–26, mira en «<id>.humo» o «<id>.fogon»"
+    },
+    "tamano": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.5,
+      3
+     ],
+     "defecto": 1,
+     "descripcion": "escala de todo (1 = la casa de la saga: 7 m de frente, muros a 3 m, cumbrera a 5.4 m)"
+    },
+    "humo": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0.6,
+     "descripcion": "el NIVEL base del humo: hasta dónde baja la capa desde la cumbrera (0 = un hilo arriba; 0.6 = llena el triángulo del techo; 1 = baja hasta ≈ 1.8 m, la altura de la cabeza). Ilustra, no mide. Queda quieto a ese nivel y visible desde el cuadro cero; un evento lo mueve con la fase «humo» (evento `fase`: {pieza, nombre: \"humo\", de, a}) y la fase manda: vale lo escrito aunque sea menor"
+    },
+    "fogon": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "true: el fogón encendido (brasas y la columna de humo que sube); false: apagado (queda la capa de `humo`, si la hay)"
+    },
+    "muebles": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "el tapesco con su petate, el banco y la carga de leña (genéricos); false: el cuarto solo con el fogón"
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1,
+     "descripcion": "el azar fijo de las bocanadas y los detalles"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "nivel": "escenario",
+   "contiene": [
+    "la casa de dos aguas de la saga cortada por la mitad: muros con su zócalo y el canto del corte claro, el hastial del fondo con una ventana chica",
+    "la cubierta de dos faldones (por fuera el tono del techo, por dentro tiznada) con cumbrera, viga, costaneras y tirante",
+    "piso de tierra apisonada con la mancha de tizne del fogón",
+    "el fogón abierto: tres piedras, leña en estrella, brasas que laten y la olla de barro encima",
+    "la columna de humo que sube del fogón y la capa de humo que se queda bajo el techo (bocanadas blandas y un velo en el plano del corte)",
+    "repisa con trastos, tapesco con petate, banco bajo y carga de leña junto al muro (genéricos)"
+   ],
+   "animado": "la columna de humo sube del fogón, se mece y se abre; la capa bajo el techo deriva despacio a su nivel (`humo`); las brasas laten y de noche alumbran. Con la fase «humo» (evento `fase`) la capa baja o sube: la fase manda (lee ctx.cuadro.fases[id].humo; sin evento, el nivel del parámetro, quieto)",
+   "gente": false,
+   "distancia_m": [
+    12,
+    40
+   ],
+   "caja_m": [
+    8,
+    5,
+    5.6
+   ],
+   "base_prueba": "esquema_liso",
+   "camara_prueba": {
+    "azimut": 8,
+    "elevacion": 11,
+    "dist": 27,
+    "mira": [
+     0,
+     7
+    ]
+   },
+   "ejemplo": {
+    "id": "casa",
+    "tipo": "casacorte",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 270,
+    "humo": 0.7
+   },
+   "modulo": "piezas/casacorte.js",
+   "reglas": "scripts/maqueta_tipos/casacorte.py"
   },
   {
    "tipo": "casaparto",
@@ -6463,7 +6595,7 @@
     "caseta de obra, valla de lámina con postes y reflectores",
     "obreros sin rostro que cargan, extienden el concreto, arman varilla y empujan la carretilla"
    ],
-   "animado": "la grúa gira, baja el bote junto a la mezcladora, lo sube y lo vacía sobre la losa de los marcos o en la formaleta de los muros (ciclo de 28 s, puro de t); el tambor de la mezcladora gira; los obreros cargan formaleta y sacos, empujan la carretilla, extienden el concreto y arman varilla; de noche la obra queda quieta con reflectores, la caseta encendida y la luz roja de la grúa",
+   "animado": "la grúa gira, baja el bote junto a la mezcladora, lo sube y lo vacía sobre la losa de los marcos o en la formaleta de los muros (ciclo de 28 s, puro de t); el tambor de la mezcladora gira; los obreros cargan formaleta y sacos, empujan la carretilla, extienden el concreto y arman varilla; de noche la obra queda quieta con reflectores, la caseta encendida y la luz roja de la grúa; con la fase «inclinar» (la escribe `cargar` por sistema, o un evento `fase`) cada estructura se ladea hacia un lado con una cizalla por altura (la base quieta, la azotea lo que más) y vuelve a plomo: la fase manda",
    "gente": true,
    "poses": [
     "atender",
@@ -11418,7 +11550,7 @@
       0,
       600
      ],
-     "descripcion": "segundo en que el agua se lleva la primera casa (techo en el acento: la que se va; es la de la orilla más cerca del centro del barrio, aguas arriba: queda al centro con mira <id>.barrio, azimut rumbo + 300…330, dist_m 60–90). La crecida llega a su patio 1.2 s antes y la rodea de espuma; en `arrastra_s` ya está ladeada hacia el río, flota aguas abajo girando y se hunde antes del puente en ≈ 6 s; la siguiente 1.6 s después; queda el piso); sin él no se lleva ninguna"
+     "descripcion": "segundo en que el agua se lleva la primera casa (techo en el acento: la que se va; es la de la orilla más cerca del centro del barrio, aguas arriba: queda al centro con mira <id>.barrio, azimut rumbo + 300…330, dist_m 60–90). La crecida llega a su patio 1.2 s antes y la rodea de espuma; en `arrastra_s` ya está ladeada hacia el río, flota aguas abajo girando y se hunde antes del puente en ≈ 6 s; la siguiente 1.6 s después; queda el piso); sin él no se lleva ninguna. Para encuadrar la casa que se va: `mira: \"<id>.casa_arrastrada\"` (el lugar la sigue mientras deriva: vale donde está en el t de la clave)"
     },
     "cae_puente_s": {
      "tipo": "numero",
@@ -11497,6 +11629,16 @@
      ],
      "defecto": 1,
      "descripcion": "agranda a los vecinos para que se lean de lejos (1 = 1.75 m; 1.8–2.2 para leerlos a 60–110 m en 9:16; llevan camisas claras para leerse de noche sin linternas)"
+    },
+    "vecinos_min": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      0.15
+     ],
+     "defecto": 0.05,
+     "descripcion": "lo mínimo que mide un vecino en pantalla, como fracción del ALTO del cuadro (0.05 ≈ 96 px en 9:16): de lejos crece lo justo, hasta 1.6 veces sobre `gente_tamano`, para leerse a tamaño de teléfono, sin cambiar dónde está (maqueta, no a escala); 0 = su tamaño fijo"
     }
    },
    "escalas": [
@@ -12445,7 +12587,7 @@
     "terreno desnudo gris sombreado con las estructuras en el acento",
     "frente del barrido que quita la selva"
    ],
-   "animado": "las copas se mecen, el agua de la aguada brilla y unas aves dan vueltas sobre el dosel; con `desnudar_s` un frente luminoso cruza el bloque, los árboles se hunden y queda el terreno desnudo con las ruinas encendidas en el acento",
+   "animado": "las copas se mecen, el agua de la aguada brilla y unas aves dan vueltas sobre el dosel; con `desnudar_s` un frente luminoso cruza el bloque, los árboles se hunden y queda el terreno desnudo con las ruinas encendidas en el acento; con un evento `lidar` sobre la pieza, las copas se apagan justo detrás de su avioneta, franja por franja (lee ctx.cuadro.lidar), y en `volver` regresan árbol por árbol; con un evento `fase` «desnudar», avanza el frente propio",
    "gente": false,
    "distancia_m": [
     400,
@@ -14779,15 +14921,17 @@
   {
    "tipo": "alud",
    "clase": "evento",
-   "cuando": "un alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan con piedras y árboles y sepulta el pueblo",
+   "cuando": "alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan, faldalago o faldacanton y sepulta el pueblo",
    "parametros": {
     "pieza": {
      "tipo": "pieza",
      "piezas": [
-      "faldavolcan"
+      "faldavolcan",
+      "faldalago",
+      "faldacanton"
      ],
      "requerido": true,
-     "descripcion": "la falda de volcán por cuyo cauce baja el lodo"
+     "descripcion": "la ladera por cuyo cauce baja el lodo: una faldavolcan, una faldalago o una faldacanton (las tres publican la misma interfaz: su relieve, su cauce y los lugares «ladera-alta» y «pueblo»). Sobre faldalago o faldacanton, sin su lodo propio (`lodo_desde`): uno de los dos"
     },
     "desde": {
      "tipo": "lugar",
@@ -15463,9 +15607,9 @@
     "pulsos de luz que bajan losa por losa por las cuatro columnas del frente (marcos) o por los tres machones del muro (muros)",
     "el rastro que dejan, más intenso abajo, donde se suma lo de las losas de arriba",
     "el cimiento que se enciende con cada pulso que llega: zapatas, pedestales y viga de amarre, o la placa con sus vigas de borde",
-    "un contorno fantasma de la estructura que se inclina apenas mientras actúa la fuerza y vuelve a plomo"
+    "la inclinación de la estructura misma mientras actúa la fuerza (la pieza la lee de las fases «inclinar_marcos» e «inclinar_muros»), sin contorno fantasma"
    ],
-   "animado": "las flechas crecen, las vigas se encienden, los pulsos bajan (cada uno nace en un segundo fijo) y el cimiento se enciende pulso a pulso; al final las flechas se van y quedan el rastro tenue y el cimiento encendido, quietos (A1); todo función de t",
+   "animado": "las flechas crecen, las vigas se encienden, los pulsos bajan (cada uno nace en un segundo fijo) y el cimiento se enciende pulso a pulso; al final las flechas se van y quedan el rastro tenue y el cimiento encendido, quietos (A1); mientras la fuerza actúa, la estructura misma (la pieza) se ladea apenas con un vaivén y vuelve a plomo, y la trayectoria va pegada a ella; todo función de t",
    "gente": false,
    "distancia_m": [
     60,
@@ -15762,6 +15906,12 @@
      ],
      "defecto": 2.2,
      "descripcion": "cilindro: cuántas veces su tamaño real (0.31 × 0.62 m) para que se lea a 90–190 m (maqueta, no a escala)"
+    },
+    "seguir": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "false (lo de siempre): la señal se apaga con el primer `gente` que mueve esas casas · true: no se apaga; en cada momento la lleva la casa que ES del grupo (ese tono o ese barrio) y va con ella cuando se muda; la que deja el grupo (cambia de tono, un volver, se va) la pierde y la que entra la gana"
     }
    },
    "escalas": [
@@ -15783,7 +15933,7 @@
     "cilindro de gas de 25 lb: pie, cuerpo con costura, hombro, válvula y aro de agarre",
     "sombra de contacto del cilindro"
    ],
-   "animado": "el humo sube sin parar desde que su casa entra (de oeste a este, en el 45 % de la duración); el cilindro brota con un rebote corto; todo se apaga con el `gente` que mueve esas casas (volver, otro reparto)",
+   "animado": "el humo sube sin parar desde que su casa entra (de oeste a este, en el 45 % de la duración); el cilindro brota con un rebote corto; la señal va sobre su casa (lee el estado que publica la pieza pueblo) y se apaga con el `gente` que mueve esas casas (volver, otro reparto), salvo con `seguir`: entonces va con la casa que es del grupo cuando se muda",
    "gente": "ninguna (las casas son las del pueblo)",
    "distancia_m": 140,
    "caja_m": [
@@ -17201,6 +17351,88 @@
    "reglas": "scripts/maqueta_tipos/energizarbarrio.py"
   },
   {
+   "tipo": "fase",
+   "clase": "evento",
+   "cuando": "genérico: mover con la voz la FASE de una pieza que las lee (abrir, desnudar, bajar, sacudir, humo…): de un valor a otro en `dur`, sin escribir un evento propio",
+   "parametros": {
+    "pieza": {
+     "tipo": "pieza",
+     "requerido": true,
+     "descripcion": "la pieza cuya fase se mueve (su id). Tiene que LEER esa fase (su ficha lo dice: «fase `nombre`»); una pieza que no la lee no cambia"
+    },
+    "nombre": {
+     "tipo": "texto",
+     "requerido": true,
+     "descripcion": "el nombre de la fase, tal como lo lee la pieza (p. ej. selvaruinas: «desnudar»; acuiferocorte: «bajar»; suelocorte y aisladorbase: «sacudir»; ingeniocorte: «abrir»; casacorte: «humo»)"
+    },
+    "de": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0,
+     "descripcion": "el valor al empezar (0–1)"
+    },
+    "a": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 1,
+     "descripcion": "el valor al terminar (0–1). Puede ser menor que `de` (bajar), pero ctx.fase guarda el MÁXIMO del cuadro: solo baja de verdad si la pieza lee esa fase con «la fase manda» y ningún otro tipo de evento la escribe más alto"
+    },
+    "sostener": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "true: después de `dur` se queda en `a` hasta el final (o hasta el siguiente `fase` de la misma pieza y nombre, que toma el mando) · false: al terminar suelta la fase (la pieza vuelve a lo que hace sola)"
+    },
+    "curva": {
+     "tipo": "texto",
+     "requerido": false,
+     "valores": [
+      "suave",
+      "lineal"
+     ],
+     "defecto": "suave",
+     "descripcion": "cómo va de `de` a `a`: suave (arranca y frena) o lineal (un barrido a velocidad constante)"
+    }
+   },
+   "escalas": [
+    "pais",
+    "ciudad",
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "necesita": [
+    "selvaruinas"
+   ],
+   "nivel": "evento",
+   "contiene": [
+    "nada propio: escribe ctx.fase(pieza, nombre, v) y la pieza dibuja lo que esa fase le pide"
+   ],
+   "animado": "la fase va de `de` a `a` en `dur` (suave o lineal) y, con `sostener`, se queda. ctx.fase guarda el MÁXIMO del cuadro (motor.js, m412): entre eventos `fase` de la misma pieza y nombre manda el último que empezó (uno posterior puede bajar lo que el anterior sostenía); contra OTRO tipo de evento que escriba la misma fase no se restan (gana el mayor); para bajar una fase que la pieza sube sola, la pieza debe leerla con «la fase manda» (lo escrito vale aunque sea menor que lo propio)",
+   "gente": "ninguna",
+   "ejemplo": {
+    "t": 0.6,
+    "dur": 3.0,
+    "tipo": "fase",
+    "pieza": "selva",
+    "nombre": "desnudar",
+    "de": 0,
+    "a": 1,
+    "curva": "lineal"
+   },
+   "modulo": "eventos/fase.js",
+   "reglas": "scripts/maqueta_tipos/fase.py"
+  },
+  {
    "tipo": "florecer",
    "clase": "evento",
    "cuando": "un lago se pone verde (cianobacteria, algas): manchas verde vivo nacen en focos y se extienden en vetas sobre el agua; sin porcentaje",
@@ -18020,6 +18252,16 @@
      ],
      "defecto": 1,
      "descripcion": "el azar fijo del parche (árboles, montículos)"
+    },
+    "avion_min": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      0.2
+     ],
+     "defecto": 0.04,
+     "descripcion": "lo mínimo que mide la avioneta en pantalla, como fracción del ANCHO del cuadro (0.04 ≈ 43 px en 1080): de lejos crece lo justo para no perderse a tamaño de teléfono (hasta 8 veces; maqueta, no a escala); 0 = su tamaño fijo"
     }
    },
    "escalas": [
@@ -18041,7 +18283,7 @@
     "ruinas en el acento: plataformas escalonadas con tres pirámides arriba y su subida, otra pirámide alta, montículos menores",
     "una calzada elevada recta entre los dos conjuntos y una aguada hundida"
    ],
-   "animado": "la avioneta cruza cada franja y gira la hélice; los pulsos centellean (azar fijo por cuadro de 1/30 s); los árboles se encogen al pasar la cortina y su nube de puntos aparece y se apaga; las copas se mecen; en volver los árboles crecen uno a uno. Todo función de t",
+   "animado": "la avioneta cruza cada franja y gira la hélice; los pulsos centellean (azar fijo por cuadro de 1/30 s); los árboles se encogen al pasar la cortina y su nube de puntos aparece y se apaga; las copas se mecen; en volver los árboles crecen uno a uno. la avioneta crece lo justo cuando la cámara se aleja (`avion_min`); sobre una `selvaruinas`, las copas de la pieza se apagan justo detrás de la avioneta, franja por franja. Todo función de t",
    "gente": false,
    "distancia_m": [
     350,
@@ -18080,9 +18322,22 @@
    "parametros": {
     "area": {
      "tipo": "puntos",
-     "requerido": true,
+     "requerido": false,
      "min": 3,
-     "descripcion": "el polígono donde llueve [[lon, lat], …] (≥ 3 vértices; se cierra solo)"
+     "descripcion": "el polígono donde llueve [[lon, lat], …] (≥ 3 vértices; se cierra solo) (o `frontera: true`, o `departamentos`: una de las tres)"
+    },
+    "frontera": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "true: llueve sobre TODO el país del set (su frontera), en vez de `area`"
+    },
+    "departamentos": {
+     "tipo": "lista",
+     "requerido": false,
+     "min": 1,
+     "capa": "divisiones",
+     "descripcion": "en vez de `area`: los departamentos donde llueve, por id (GT01–GT22) o por nombre («Sololá», «San Marcos»): el área es su unión (el filo va solo por el borde de afuera)"
     },
     "area_max": {
      "tipo": "puntos",
@@ -18099,6 +18354,16 @@
      ],
      "defecto": 0.7,
      "descripcion": "cuánta lluvia cae y cuánto se tiñe el suelo (ilustra, no mide milímetros)"
+    },
+    "espesar": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0,
+     "descripcion": "la lluvia se espesa con el tiempo: 0 = pareja de principio a fin (lo de siempre); 1 = empieza rala y tenue y termina más cerrada que sin él (un temporal que arrecia)"
     },
     "tinte": {
      "tipo": "texto",
@@ -21729,7 +21994,8 @@
     "caminar",
     "sentada",
     "recostada",
-    "apoyada"
+    "apoyada",
+    "acostada"
    ],
    "modulo": "objetos/embarazada.js",
    "reglas": null
@@ -21970,7 +22236,7 @@
    "ejemplo": {
     "objeto": "mujer"
    },
-   "notas": "La versión femenina de `persona`: el mismo esqueleto, las mismas poses y accesorios (los toma de objetos/persona.js al dibujar; una pose nueva de persona vale aquí), con otra ropa y otro pelo: blusa angosta de hombros (tinte de la instancia), falda larga hasta la pantorrilla que sigue a cada pierna (segundo color, `color2` en una flota), sandalias, moño bajo y trenza a la espalda; la gabacha de `atender` va por fuera de la falda. Úsala cuando la voz habla de mujeres (madres, comadronas, enfermeras, las muertes maternas): un conteo de mujeres con `persona` se lee como hombres. En una flota de un solo tono (montones, conteos) pasa `color` y `color2`: la falda y la trenza bastan para leer la silueta. Genérica: lisa, sin bordado ni vestimenta de un pueblo, sin rostro, sin persona real. Poses y parámetros: los de persona (de_pie, caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, clasificar, descargar, sentado_sorber, pedalear, patinar, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir).",
+   "notas": "La versión femenina de `persona`: el mismo esqueleto, las mismas poses y accesorios (los toma de objetos/persona.js al dibujar; una pose nueva de persona vale aquí), con otra ropa y otro pelo: blusa angosta de hombros (tinte de la instancia), falda larga hasta la pantorrilla que sigue a cada pierna (segundo color, `color2` en una flota), sandalias, moño bajo y trenza a la espalda; la gabacha de `atender` va por fuera de la falda. Úsala cuando la voz habla de mujeres (madres, comadronas, enfermeras, las muertes maternas): un conteo de mujeres con `persona` se lee como hombres. En una flota de un solo tono (montones, conteos) pasa `color` y `color2`: la falda y la trenza bastan para leer la silueta. Genérica: lisa, sin bordado ni vestimenta de un pueblo, sin rostro, sin persona real. Poses y parámetros: los de persona (de_pie, caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, clasificar, descargar, sentado_sorber, pedalear, patinar, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir, acostado, cuclillas).",
    "nivel": "objeto",
    "contiene": [
     "blusa angosta y falda larga lisas",
@@ -22004,7 +22270,9 @@
     "empujar",
     "hablar",
     "gesticular",
-    "sentado_escribir"
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
    ],
    "usa": [
     "persona",
@@ -22033,10 +22301,10 @@
    "ejemplo": {
     "objeto": "persona"
    },
-   "notas": "Articulada con esqueleto anidado (cuerpo → torso → cabeza, brazos con codo, piernas con rodilla; IK de dos huesos para las manos). La pose la pide el actor con su parámetro `pose` (validado contra `poses`) o una pieza con ctx.flota(\"persona\", n, {pose: nombre | (i) => nombre | {nombre, periodo, fase, saco: false, banco: false}}): el objeto sincroniza el ciclo con lo de la pieza (fase y periodo) y apaga el accesorio que ella dibuja. Sin pose: caminar si vel > 0.3 m/s o si nadie da la velocidad (lo de antes), de_pie si no. Accesorios que solo salen en su pose: sombrero de ala (cosechar, rastrillar), costal (cosechar), rastrillo (rastrillar), saco (cargar; ciclo ~6 s con fases 0.1 · 0.3 · 0.76 · 0.9, como el saco de la tostaduría), vaso para llevar (sorber), delantal (atender), banco (sentado, sentado_sorber), taza con asa (sentado_sorber); descargar reusa el saco.  sentado: cadera a 0.47 m, rodillas a 90°; trae su banco salvo `banco: false` (la terraza con sus sillas). clasificar: de pie frente a una mesa de altura `mesa` (0.85 m; la orilla a ≈ 0.4 m), torso inclinado, las manos alternan barridas cortas a la altura de la mesa (periodo 1.3–1.7 s). descargar: `alto` (1.3 m) = dónde toma el costal (la plataforma o la baranda), `alcance` (0.75 m) = a cuánto está la orilla de donde se puso, `trecho` (0.9 m) = cuánto camina con él; ciclo ~7 s: se arrima y lo toma (0–0.1), lo jala al hombro (–0.28), se voltea (–0.36), camina (–0.56), se agacha y lo deja caer al frente (–0.7), se voltea y vuelve (–0.96); el costal queda en el suelo y se va en 0.9–1; `saco: false` lo apaga. sentado_sorber: como sentado (y `banco: false`), la taza en una mesa de altura `mesa` (0.74 m) a `tazax` (0.5 m) al frente, al centro; sube a la boca 0.8 s, sorbe 1.1 s, baja 0.8 s, cada 4–6 s; `taza: false` la apaga. El objeto exporta tazaArriba(t, periodo, fase) (0 en la mesa, 1 en la boca) para que la pieza que le pasa periodo y fase apague el vapor de su plato mientras la taza no está. pedalear (m353): sentada en la bicicleta de objetos/bicicleta.js (la dibuja ella misma como accesorio: un actor con objeto persona y pose pedalear es un ciclista); ruedas y bielas giran con est.dist o con vel × t (4 m/s si nadie da la velocidad). patinar (m353): patines en línea (suben 0.1 m), zancada de empuje lateral, ciclo de 3.2 m con est.dist o de 1.3–1.5 s por reloj. descargar: los costales quedan en una pila que crece (hasta 8; `pila: 0` = el costal se va como antes). Con est.dist (metros recorridos, si quien la lleva lo da) el paso de caminar va ligado al suelo. m404/m418: empujar_vara (`vara` 4.2 m de largo; ciclo ~3.4 s, `periodo`/`fase`), hachar (con su trozo al frente a 1.05 m; `tronco: false` lo apaga), empujar (`alto` 1.1 m: dónde apoya las manos), hablar y gesticular (gesticular: más amplio y con las dos manos), sentado_escribir (`mesa` 0.74 m, hoja y lápiz; `banco: false`, `papel: false`). `mochila: true` la pone en cualquier pose. Una flota puede pedir la pose con una función (i, t) → nombre u objeto (motor.js). El actor pasa los parámetros con `pose_param` ({periodo, fase, mochila: 1, mesa, alto…}; 0 apaga un accesorio).",
+   "notas": "Articulada con esqueleto anidado (cuerpo → torso → cabeza, brazos con codo, piernas con rodilla; IK de dos huesos para las manos). La pose la pide el actor con su parámetro `pose` (validado contra `poses`) o una pieza con ctx.flota(\"persona\", n, {pose: nombre | (i) => nombre | {nombre, periodo, fase, saco: false, banco: false}}): el objeto sincroniza el ciclo con lo de la pieza (fase y periodo) y apaga el accesorio que ella dibuja. Sin pose: caminar si vel > 0.3 m/s o si nadie da la velocidad (lo de antes), de_pie si no. Accesorios que solo salen en su pose: sombrero de ala (cosechar, rastrillar), costal (cosechar), rastrillo (rastrillar), saco (cargar; ciclo ~6 s con fases 0.1 · 0.3 · 0.76 · 0.9, como el saco de la tostaduría), vaso para llevar (sorber), delantal (atender), banco (sentado, sentado_sorber), taza con asa (sentado_sorber); descargar reusa el saco.  sentado: cadera a 0.47 m, rodillas a 90°; trae su banco salvo `banco: false` (la terraza con sus sillas). clasificar: de pie frente a una mesa de altura `mesa` (0.85 m; la orilla a ≈ 0.4 m), torso inclinado, las manos alternan barridas cortas a la altura de la mesa (periodo 1.3–1.7 s). descargar: `alto` (1.3 m) = dónde toma el costal (la plataforma o la baranda), `alcance` (0.75 m) = a cuánto está la orilla de donde se puso, `trecho` (0.9 m) = cuánto camina con él; ciclo ~7 s: se arrima y lo toma (0–0.1), lo jala al hombro (–0.28), se voltea (–0.36), camina (–0.56), se agacha y lo deja caer al frente (–0.7), se voltea y vuelve (–0.96); el costal queda en el suelo y se va en 0.9–1; `saco: false` lo apaga. sentado_sorber: como sentado (y `banco: false`), la taza en una mesa de altura `mesa` (0.74 m) a `tazax` (0.5 m) al frente, al centro; sube a la boca 0.8 s, sorbe 1.1 s, baja 0.8 s, cada 4–6 s; `taza: false` la apaga. El objeto exporta tazaArriba(t, periodo, fase) (0 en la mesa, 1 en la boca) para que la pieza que le pasa periodo y fase apague el vapor de su plato mientras la taza no está. pedalear (m353): sentada en la bicicleta de objetos/bicicleta.js (la dibuja ella misma como accesorio: un actor con objeto persona y pose pedalear es un ciclista); ruedas y bielas giran con est.dist o con vel × t (4 m/s si nadie da la velocidad). patinar (m353): patines en línea (suben 0.1 m), zancada de empuje lateral, ciclo de 3.2 m con est.dist o de 1.3–1.5 s por reloj. descargar: los costales quedan en una pila que crece (hasta 8; `pila: 0` = el costal se va como antes). Con est.dist (metros recorridos, si quien la lleva lo da) el paso de caminar va ligado al suelo. m404/m418: empujar_vara (`vara` 4.2 m de largo; ciclo ~3.4 s, `periodo`/`fase`), hachar (con su trozo al frente a 1.05 m; `tronco: false` lo apaga), empujar (`alto` 1.1 m: dónde apoya las manos), hablar y gesticular (gesticular: más amplio y con las dos manos), sentado_escribir (`mesa` 0.74 m, hoja y lápiz; `banco: false`, `papel: false`). `mochila: true` la pone en cualquier pose. Una flota puede pedir la pose con una función (i, t) → nombre u objeto (motor.js). El actor pasa los parámetros con `pose_param` ({periodo, fase, mochila: 1, mesa, alto…}; 0 apaga un accesorio). m481: acostado (boca arriba, la cabeza hacia atrás de su eje; `sobre` = altura en m de lo que la sostiene, 0 = el suelo; la cama o el petate los dibuja la pieza; valen también los nombres acostada y recostada) y cuclillas (cadera a 0.25 m, rodillas abiertas, el torso adelante y las manos ocupadas al frente a la altura `alto` —0.4 m—; `quieto: 1` las deja en las rodillas).",
    "nivel": "objeto",
    "contiene": [],
-   "animado": "según la pose: camina (piernas con rodilla y brazos), respira y mira alrededor de pie, cosecha (el brazo sube a la rama y baja al costal), rastrilla (el rastrillo va y viene), carga un saco hasta una tolva alta, descarga un costal de un camión (lo jala al hombro, se voltea, camina dos pasos, lo deja y vuelve), clasifica grano en una mesa (las manos alternan barridas cortas, la cabeza baja), sorbe un vaso cada 4–6 s, sentada sube la taza de la mesa a la boca cada 4–6 s, atiende con las manos al frente; pedalea (los pies siguen los pedales, ruedas y biela giran con lo recorrido) o patina (empuja de lado y se desliza, brazos que van y vienen); empuja la balsa con la vara (la hinca adelante, la empuja hacia atrás bajando las manos y la saca), hacha (alza el hacha y la deja caer sobre el trozo), empuja con las dos manos al frente (pasos cortos si avanza), habla o gesticula (las manos marcan las frases, la cabeza asiente), escribe sentada (la mano corre el renglón, la otra sostiene la hoja)",
+   "animado": "según la pose: camina (piernas con rodilla y brazos), respira y mira alrededor de pie, cosecha (el brazo sube a la rama y baja al costal), rastrilla (el rastrillo va y viene), carga un saco hasta una tolva alta, descarga un costal de un camión (lo jala al hombro, se voltea, camina dos pasos, lo deja y vuelve), clasifica grano en una mesa (las manos alternan barridas cortas, la cabeza baja), sorbe un vaso cada 4–6 s, sentada sube la taza de la mesa a la boca cada 4–6 s, atiende con las manos al frente; pedalea (los pies siguen los pedales, ruedas y biela giran con lo recorrido) o patina (empuja de lado y se desliza, brazos que van y vienen); empuja la balsa con la vara (la hinca adelante, la empuja hacia atrás bajando las manos y la saca), hacha (alza el hacha y la deja caer sobre el trozo), empuja con las dos manos al frente (pasos cortos si avanza), habla o gesticula (las manos marcan las frases, la cabeza asiente), escribe sentada (la mano corre el renglón, la otra sostiene la hoja); acostada respira y mueve apenas la cabeza; en cuclillas las manos van y vienen cortas al frente",
    "gente": true,
    "distancia_m": [
     5,
@@ -22061,7 +22329,9 @@
     "empujar",
     "hablar",
     "gesticular",
-    "sentado_escribir"
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
    ],
    "usa": [
     "bicicleta"

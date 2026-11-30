@@ -46,6 +46,12 @@
    ],
    "defecto": 2.2,
    "descripcion": "cilindro: cuántas veces su tamaño real (0.31 × 0.62 m) para que se lea a 90–190 m (maqueta, no a escala)"
+  },
+  "seguir": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "false (lo de siempre): la señal se apaga con el primer `gente` que mueve esas casas · true: no se apaga; en cada momento la lleva la casa que ES del grupo (ese tono o ese barrio) y va con ella cuando se muda; la que deja el grupo (cambia de tono, un volver, se va) la pierde y la que entra la gana"
   }
  },
  "escalas": [
@@ -67,7 +73,7 @@
   "cilindro de gas de 25 lb: pie, cuerpo con costura, hombro, válvula y aro de agarre",
   "sombra de contacto del cilindro"
  ],
- "animado": "el humo sube sin parar desde que su casa entra (de oeste a este, en el 45 % de la duración); el cilindro brota con un rebote corto; todo se apaga con el `gente` que mueve esas casas (volver, otro reparto)",
+ "animado": "el humo sube sin parar desde que su casa entra (de oeste a este, en el 45 % de la duración); el cilindro brota con un rebote corto; la señal va sobre su casa (lee el estado que publica la pieza pueblo) y se apaga con el `gente` que mueve esas casas (volver, otro reparto), salvo con `seguir`: entonces va con la casa que es del grupo cuando se muda",
  "gente": "ninguna (las casas son las del pueblo)",
  "distancia_m": 140,
  "caja_m": [

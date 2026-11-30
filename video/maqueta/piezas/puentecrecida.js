@@ -531,7 +531,8 @@
         const mP = new THREE.Points(gP, matP); mP.frustumCulled = false; mP.renderOrder = 9; scene.add(mP);
 
         return { id: p.id, p, M, r, ux, uy, W, E, base0, casas, arr, mTC, mAg, matAg, NEP, posE, aE, gE, matE, VET, ND, NSV, NVV, posD, colD, gD, cVeta, SPL, NSP, posS, aS, gS, matS,
-          veh, DIRV, STOP, VELV, RET, VEC, flV, LINT, brillos, NB, posP, aP, gP, matP, mats, noche, hz };
+          veh, DIRV, STOP, VELV, RET, VEC, flV, LINT, brillos, NB, posP, aP, gP, matP, mats, noche, hz,
+          KG, VMIN: p.vecinos_min == null ? 0.05 : clamp(+p.vecinos_min, 0, 0.15) };
       });
     },
     en(t, lista, ctx) {
@@ -650,6 +651,13 @@
             }
             const h = hG(pt[0], pt[1]);
             const [x, y] = W(pt[0], pt[1]), [dx, dy] = dirW(pt[2], pt[3]);
+            // m545: un vecino nunca mide en pantalla menos que `vecinos_min` del ALTO del cuadro (se perdían a tamaño de
+            // teléfono): crece lo justo según a qué distancia lo ve la cámara de este cuadro (hasta 1.6 veces), sin moverse
+            if (s.VMIN > 0) {
+              const cp = ctx.camera.position, dC = Math.max(1e-6, Math.hypot(x - cp.x, ctx.suelo(x, y) - cp.y, -y - cp.z));
+              const px = 1.75 * s.KG * ctx.metros(1) * (ctx.H / (2 * Math.tan(ctx.camera.fov * Math.PI / 360))) / dC;
+              k *= Math.min(1.6, Math.max(1, s.VMIN * ctx.H / Math.max(1e-6, px)));
+            }
             s.flV.poner(i, x, y, dx, dy, Math.max(1e-3, k), 0, vel, { z: zDe(h) });
             if (s.LINT) {
               const nn = Math.hypot(pt[2], pt[3]) || 1, Pl = E(pt[0] + pt[2] / nn * 0.35 - pt[3] / nn * 0.25, pt[1] + pt[3] / nn * 0.35 + pt[2] / nn * 0.25, h + 0.85);

@@ -165,7 +165,7 @@
   "en corte: las paredes del bloque con sus capas de tierra",
   "de noche: ventanas, postes del puente, faroles, puestos y faros encendidos"
  ],
- "animado": "los vecinos suben y bajan la vereda y la escalera y caminan por la calle de arriba, los vendedores y los que platican quedan de pie (posición = función de t); los vehículos van y vienen por el tablero; la casa bajo la viga vibra cuando un camión o un bus pasa encima; el río corre con su espuma; el humo de los puestos sube; de noche las luces tiemblan",
+ "animado": "los vecinos suben y bajan la vereda y la escalera y caminan por la calle de arriba, los vendedores y los que platican quedan de pie (posición = función de t); los vehículos van y vienen por el tablero; la casa bajo la viga vibra cuando un camión o un bus pasa encima; el río corre con su espuma; el humo de los puestos sube; de noche las luces tiemblan; con `resaltar` y `elemento: «<id>.techo-bajo-viga»` solo la casa bajo la viga va al acento (sin `elemento`, la pieza entera se aviva)",
  "gente": true,
  "poses": [
   "caminar",

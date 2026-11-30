@@ -334,8 +334,9 @@ class Movil:
     """Lo que se mueve de una pieza: n trayectorias (actor: 1; flujo: sus vehículos) sobre sus caminos.
     en(t, n) → (x, y, dx, dy, v, visible) con la trayectoria suavizada (la misma que dibuja motor.js)."""
 
-    def __init__(self, cadenas, tray, h, unidad_m=1.0):
+    def __init__(self, cadenas, tray, h, unidad_m=1.0, lado=0.0):
         self.cad, self.tray, self.h, self.u = cadenas, tray, h, unidad_m   # tray: [(i_cadena, T, S, F)]
+        self.lado = lado     # m482: desfase lateral fijo (unidades; + = a la izquierda de la marcha): un actor `junto_a` otro
 
     def __len__(self):
         return len(self.tray)
@@ -349,6 +350,8 @@ class Movil:
         s, v = suave(T, S, F, self.h, t)
         cad = self.cad[c]
         x, y, dx, dy = en_cadena(cad, s)
+        if self.lado:
+            x, y = x - dy * self.lado, y + dx * self.lado
         return x, y, dx, dy, v, -1e-6 <= s <= cad[-1][2] + 1e-6
 
     def cerca(self, t, x, y, carriles=None, cuantos=1):
@@ -364,8 +367,8 @@ class Movil:
         return [n for _, n in dist[:cuantos]]
 
 
-def movil_de(lista_tray, cadenas, h, X):
-    return Movil(cadenas, [(c, T, S, integral(T, S)) for c, T, S in lista_tray], h, X.S.unidad_m)
+def movil_de(lista_tray, cadenas, h, X, lado=0.0):
+    return Movil(cadenas, [(c, T, S, integral(T, S)) for c, T, S in lista_tray], h, X.S.unidad_m, lado)
 
 
 # ---------- referencias a algo que se mueve (cámara que sigue, anotaciones) ----------

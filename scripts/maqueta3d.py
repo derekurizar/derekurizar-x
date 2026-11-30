@@ -1511,6 +1511,16 @@ def gates_comunes(m, R, avisos):
 NOMBRES_REALES = {}
 
 
+CAJA_GUATEMALA = (-92.4, 13.6, -88.1, 17.9)   # lon mín, lat mín, lon máx, lat máx (con holgura)
+
+
+def en_guatemala(l):
+    """¿Un lugar de un set (con lon/lat) cae en la caja de Guatemala? Sin coordenadas, sí (un set solo de Guatemala)."""
+    if not isinstance(l.get("lon"), (int, float)) or not isinstance(l.get("lat"), (int, float)):
+        return True
+    return CAJA_GUATEMALA[0] <= l["lon"] <= CAJA_GUATEMALA[2] and CAJA_GUATEMALA[1] <= l["lat"] <= CAJA_GUATEMALA[3]
+
+
 def nombres_reales():
     """Los nombres de los lugares reales de los sets de escala pais (design/sets3d/guatemala/lugares.json), normalizados
     con espacios entre palabras: lo que un esquema no puede nombrar (M3D12)."""
@@ -1524,7 +1534,11 @@ def nombres_reales():
                 L = cargar_json(os.path.join(SETS, sid, "lugares.json"))["lugares"]
             except (OSError, ValueError, KeyError):
                 continue
-            nombres.update(norm(l.get("nombre", "")) for l in L.values())
+            # Un lugar de FUERA de Guatemala (el set `norte`: México y el sur de EE. UU.) solo cuenta si es una ciudad grande
+            # (≥ 1 millón: nadie debe llamar «Houston» a un esquema). Las chicas chocaban con nombres comunes: «Mesa»
+            # (Arizona, 515 mil) hacía fallar M3D12 en el lugar «mesa» que publica una pieza (cuatro-capitales, ya entregado)
+            nombres.update(norm(l.get("nombre", "")) for l in L.values()
+                           if en_guatemala(l) or float(l.get("poblacion") or 0) >= 1e6)
         NOMBRES_REALES["n"], NOMBRES_REALES["norm"] = {x for x in nombres if x}, norm
     return NOMBRES_REALES["n"], NOMBRES_REALES["norm"]
 

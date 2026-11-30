@@ -5005,7 +5005,7 @@
       "archivo": "video/maqueta/piezas/pueblo.js",
       "problema": "pueblo.js calcula dónde está y de qué tono es cada casa en cada cuadro, pero no lo publica; cocinas.py copia la cuenta en Python (con el hash de motor.js) y las dos copias ya no coinciden en marcar con casas. La señal (humo, cilindro) se apaga cuando las casas se mueven.",
       "propuesta": "Que pueblo publique su estado (p. ej. MAQ.PUEBLO.estado(id, t) → [{x, y, tono, k, barrio}] en JS y X.m3.reglas('pueblo') en Python) y que cocinas lo lea en vez de copiar la cuenta.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m456",
@@ -5071,7 +5071,7 @@
       "archivo": "video/maqueta/eventos/cocinas.js",
       "problema": "El crítico vio que el humo sale por encima de los techos mientras la marca dice «el humo se queda dentro» (visual-plaza-h01): lo dibujado contradice la frase.",
       "propuesta": "Una pieza «casa en corte» (fogón abierto con el humo bajo el techo, sin gente ni material) para la escena del fogón, o bajar la intensidad del humo exterior en esa escena.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m462",
@@ -5093,7 +5093,7 @@
       "archivo": "video/maqueta/eventos/ (nuevo evento fase)",
       "problema": "Ningún evento genérico cambia la fase de una pieza con la voz; selvaruinas lo resolvió con su parámetro desnudar_s",
       "propuesta": "Evento «fase» de uso general {pieza, nombre, de, a, dur} que escriba ctx.fase",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m464",
@@ -5104,7 +5104,7 @@
       "archivo": "video/maqueta/piezas/selvaruinas.js",
       "problema": "El frente con que se borra el dosel no sigue la franja de la avioneta del evento lidar (cada uno tiene su frente)",
       "propuesta": "Que selvaruinas lea ctx.cuadro.lidar[pieza] y use lagDe(s, j) de lidar.js para apagar las copas justo detrás del avión",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m465",
@@ -5115,7 +5115,7 @@
       "archivo": "video/maqueta/eventos/lidar.js",
       "problema": "La avioneta casi no se ve a tamaño de teléfono en la escena 2 (el crítico lo marcó; quedó sin arreglar)",
       "propuesta": "Tamaño mínimo del avión ≈ 4 % del ancho del cuadro en 9:16, o escala en pantalla constante",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m466",
@@ -5291,7 +5291,7 @@
       "archivo": "video/maqueta/objetos/persona.js",
       "problema": "persona no tiene poses acostado ni hincado/cuclillas: la embarazada recostada y la comadrona se dibujaron dentro del módulo como figuras quietas",
       "propuesta": "Sumar poses 'acostado' y 'cuclillas' a persona.js",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m482",
@@ -5302,7 +5302,7 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "Dos actores que caminan juntos (la embarazada apoyada y su acompañante) son sueltos y duplican claves",
       "propuesta": "Un actor `junto_a: <actor>, lado_m: 0.5` que siga a otro con desfase lateral fijo",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m483",
@@ -5511,7 +5511,7 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "resaltar con `elemento` solo sirve para edificios y calles. Para pintar la casa bajo la viga hubo que resaltar la pieza entera, y eso aviva todo lo demás.",
       "propuesta": "Un canal ctx.cuadro.elementos[pieza] con el lugar pedido, que la pieza lea.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m502",
@@ -5687,7 +5687,7 @@
       "archivo": "video/maqueta/piezas/estructuraobra.js",
       "problema": "Hornea sus estructuras en mallas compartidas y no lee fases: cargar escribe 'inclinar' pero el edificio no se inclina (se inclina un contorno fantasma del evento).",
       "propuesta": "Separar marcos y muros en grupos propios con cizalla por z al leer la fase 'inclinar', y publicar MAQ.OBRA.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m518",
@@ -5995,7 +5995,7 @@
       "archivo": "video/maqueta/piezas/puentecrecida.js",
       "problema": "En «arrasó la casa de un vecino» la casa que se va queda al borde del cuadro y las personas no se distinguen en el teléfono.",
       "propuesta": "Publicar el lugar `casa_arrastrada` para encuadrarla al centro y subir el tamaño mínimo de `vecinos` a escala legible en 9:16.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m546",

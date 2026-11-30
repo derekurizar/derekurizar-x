@@ -21,6 +21,8 @@
   const SEP = 12;                // m entre árboles (con azar fijo)
   const HB = 24;                 // m: el dosel genérico (ilustrativo, no es una altura medida)
   const AV = 2.2;                // la avioneta, más grande que su tamaño real para que se lea
+  const LARGO_AV = 8.0;          // m: el fuselaje de la avioneta (de la cola a la hélice), sin el factor AV
+  const TOPE_AV = 8;             // m465: cuántas veces puede crecer para no perderse de lejos
   const clave = (e) => e.pieza ? "p:" + e.pieza : "l:" + e.x.toFixed(2) + "," + e.y.toFixed(2);
   // el retraso (en fracciones del lado) entre la avioneta y un punto (s a lo largo, franja j): la misma fórmula en GLSL
   const GLSL_LAG = "uniform float uP, uM, uV; float lagDe(float s, float j){ float ss = mod(j, 2.0) > 0.5 ? 1.0 - s : s; return -uM + (uP - j) * (1.0 + 2.0 * uM) - ss; }";
@@ -412,8 +414,15 @@
       const j = Math.min(N - 1, Math.floor(P - 1e-6 < 0 ? 0 : P - 1e-6)), q = P - j, ida = j % 2 === 0;
       const sAv = -MARGEN + q * (1 + 2 * MARGEN), uAv = (ida ? sAv : 1 - sAv) * 2 * L - L, vC = -L + (j + 0.5) * 2 * L / N, half = L / N;
       const env = gancho ? 1 : liso(0, 0.35, tr), zAv = e.altura_m, M = it.M;
+      // m465: la avioneta nunca mide en pantalla menos que `avion_min` del ANCHO del cuadro (≈ 4 %: a tamaño de teléfono se
+      // perdía): crece lo justo según a qué distancia la ve la cámara de este cuadro (función de t: la cámara lo es)
+      let kAv = 1;
       if (e.avion !== false) {
-        const [ax, ah, az] = it.P3(uAv, vC, zAv);
+        const [ax, ah, az] = it.P3(uAv, vC, zAv), cp = ctx.camera.position;
+        const dCam = Math.max(1e-6, Math.hypot(ax - cp.x, ah - cp.y, az - cp.z)), px = LARGO_AV * AV * M * it.uPx.value / dCam;
+        const minimo = (e.avion_min == null ? 0.04 : e.avion_min) * ctx.W;
+        kAv = Math.min(TOPE_AV, Math.max(1, minimo / Math.max(1e-6, px)));
+        it.avion.scale.setScalar(kAv);
         it.avion.visible = true; it.avion.position.set(ax, ah, az);
         it.avion.rotation.set(0, it.r + (ida ? 0 : Math.PI), 0);
         it.avion.rotation.z = 0.02 * Math.sin(t * 0.9);
@@ -424,7 +433,7 @@
       // la cortina: sobre el parche, de lado a lado de la franja
       const sobre = liso(-0.02, 0.03, sAv) * (1 - liso(0.97, 1.02, sAv)) * env;
       if (sobre <= 0.01) return;
-      const [sx, sz, sy] = it.P3(uAv, vC, zAv - 1.4 * AV), cuadro = Math.floor(t * 30);
+      const [sx, sz, sy] = it.P3(uAv, vC, zAv - 1.4 * AV * kAv), cuadro = Math.floor(t * 30);
       const LP = it.gL.attributes.position.array, LA = it.gL.attributes.aA.array, DP = it.gD.attributes.position.array, DA = it.gD.attributes.aA.array, DT = it.gD.attributes.aT.array;
       for (let i = 0; i < NP; i++) {
         const f = (i + 0.5) / NP, vv = vC - half + 2 * half * f + (hz(i * 31 + cuadro, 90) - 0.5) * 2 * half / NP;

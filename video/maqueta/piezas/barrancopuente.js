@@ -11,7 +11,7 @@
 // - EL BARRIO: decenas de casas de block, madera y lámina apiñadas en terrazas, techos de lámina (algunos con maderas y
 //   sillas viejas encima), alguna con tinaco o ropa tendida; la vereda en zigzag con gradas y una escalera empinada; la
 //   calle pavimentada de arriba con puestos de comida (humo) y una iglesia pequeña. LA CASA BAJO LA VIGA: dos plantas
-//   (lámina gris abajo, madera arriba) con el techo de lámina corrugada gris 3 m bajo la viga; va en el acento al resaltar la pieza y vibra cuando pasa
+//   (lámina gris abajo, madera arriba) con el techo de lámina corrugada gris 3 m bajo la viga; va en el acento al resaltar la pieza (o ella sola, con `elemento`: m501) y vibra cuando pasa
 //   un vehículo pesado por el tablero (los suyos o los de un `flujo` por sus caminos).
 // - CON VIDA (seek puro): vecinos que suben y bajan la vereda y la escalera, vendedores, vehículos en el tablero, el río
 //   que corre, el humo de los puestos; de noche, ventanas, faroles, postes del puente y faros.
@@ -768,8 +768,12 @@
       for (const s of lista) {
         const b = ctx.cuadro.brillo[s.id], kb = b ? clamp((b - 1) / 0.9, 0, 1.2) : 0;
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = 1 + 0.25 * kb;
-        s.matP.uniforms.uTinte.value = clamp(0.8 * kb, 0, 0.8);          // la casa bajo la viga, en el acento
-        s.matP.uniforms.uBrillo.value = 1 + 0.2 * kb;
+        // m501: `resaltar` con `elemento` (el lugar «techo-bajo-viga») aviva SOLO la casa bajo la viga: ctx.cuadro.elementos[id]
+        // = [{i, k}] (i = 0: la casa); lo demás del barranco se queda como está. Sin `elemento`, la pieza entera (como antes).
+        let kc = kb;
+        for (const e of ctx.cuadro.elementos[s.id] || []) if (e.i === 0) kc = Math.max(kc, 1.2 * clamp(e.k, 0, 1));
+        s.matP.uniforms.uTinte.value = clamp(0.8 * kc, 0, 0.8);          // la casa bajo la viga, en el acento
+        s.matP.uniforms.uBrillo.value = 1 + 0.2 * kc;
         s.uPx.value = ctx.H / (2 * Math.tan(ctx.camera.fov * Math.PI / 360));
         s.uT.value = t;
         const dW = (du, dv) => [du * s.ux - dv * s.uy, du * s.uy + dv * s.ux];

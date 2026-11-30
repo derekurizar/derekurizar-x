@@ -71,9 +71,9 @@
   "pulsos de luz que bajan losa por losa por las cuatro columnas del frente (marcos) o por los tres machones del muro (muros)",
   "el rastro que dejan, más intenso abajo, donde se suma lo de las losas de arriba",
   "el cimiento que se enciende con cada pulso que llega: zapatas, pedestales y viga de amarre, o la placa con sus vigas de borde",
-  "un contorno fantasma de la estructura que se inclina apenas mientras actúa la fuerza y vuelve a plomo"
+  "la inclinación de la estructura misma mientras actúa la fuerza (la pieza la lee de las fases «inclinar_marcos» e «inclinar_muros»), sin contorno fantasma"
  ],
- "animado": "las flechas crecen, las vigas se encienden, los pulsos bajan (cada uno nace en un segundo fijo) y el cimiento se enciende pulso a pulso; al final las flechas se van y quedan el rastro tenue y el cimiento encendido, quietos (A1); todo función de t",
+ "animado": "las flechas crecen, las vigas se encienden, los pulsos bajan (cada uno nace en un segundo fijo) y el cimiento se enciende pulso a pulso; al final las flechas se van y quedan el rastro tenue y el cimiento encendido, quietos (A1); mientras la fuerza actúa, la estructura misma (la pieza) se ladea apenas con un vaivén y vuelve a plomo, y la trayectoria va pegada a ella; todo función de t",
  "gente": false,
  "distancia_m": [
   60,

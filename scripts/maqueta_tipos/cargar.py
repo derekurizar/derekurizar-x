@@ -1,7 +1,7 @@
 """Evento «cargar»: sobre una `estructuraobra`, la TRAYECTORIA DE CARGA. Una flecha horizontal entra en cada losa (mayor
 arriba), la viga de esa losa se enciende y pulsos de luz bajan losa por losa por las columnas (marcos) o por los machones
-del muro (muros) hasta el cimiento, que se enciende y se queda. Mientras la fuerza actúa, un contorno fantasma de cada
-estructura se inclina apenas. Ilustrativo: sin números, sin coeficientes, sin porcentajes de reparto.
+del muro (muros) hasta el cimiento, que se enciende y se queda. Mientras la fuerza actúa, cada estructura se inclina apenas (la pieza
+misma, por sus fases «inclinar_marcos» e «inclinar_muros»: m517; ya no hay contorno fantasma). Ilustrativo: sin números, sin coeficientes, sin porcentajes de reparto.
 
 Resuelto: {pieza, x, y, rumbo, tamano, k, pisos, sistemas (los que se dibujan), orden, intensidad, queda, semilla,
 centros {sistema: u}, L, WV, VB0, VB1, PISO, HU}. La geometría es la de scripts/maqueta_tipos/estructuraobra.py."""

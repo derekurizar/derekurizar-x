@@ -43,22 +43,39 @@
       // la luz del modelo de terreno: del noroeste y alta (escena: x este, y arriba, z = −norte)
       const LZ = [-0.5, 0.72, -0.48], LN = Math.hypot(...LZ), LD = LZ.map((x) => x / LN);
 
+      // m464: con un evento `lidar` sobre la pieza (ctx.cuadro.lidar[id]), lo que se quita va JUSTO detrás de la avioneta, franja
+      // por franja (la misma cuenta que lagDe de eventos/lidar.js: el retraso entre la avioneta y un punto, en fracciones del
+      // lado), no detrás del frente propio. pasoLidar(xz) = cuántos METROS detrás de la avioneta queda ese punto del mundo
+      // (negativo: aún no pasa). uLO = el centro del parche del lidar (x, y de la escena), uLD = su rumbo de vuelo (cos, sen),
+      // uLL = medio lado (unidades de la escena), uLK = metros por unidad, uLV = cuánto ha vuelto la selva (modo volver).
+      // El parche del lidar puede ser más chico que el bloque (su `lado_m`): lo que queda fuera cuenta como el borde de su
+      // franja (a lo ancho, la franja más cercana; a lo largo, por donde la avioneta entra o sale): al terminar el barrido no
+      // queda un árbol en pie, y antes de empezar no falta ninguno.
+      const uniLidar = () => ({ uLidar: { value: 0 }, uLO: { value: new THREE.Vector2() }, uLD: { value: new THREE.Vector2(1, 0) }, uLL: { value: 1 },
+        uLP: { value: 0 }, uLN: { value: 1 }, uLM: { value: 0.3 }, uLK: { value: 1 }, uLV: { value: 0 }, uAnchoL: { value: 1 } });
+      const GLSL_LIDAR = "uniform float uLidar, uLL, uLP, uLN, uLM, uLK, uLV, uAnchoL; uniform vec2 uLO, uLD;" +
+        " float pasoLidar(vec2 xz){ vec2 d = vec2(xz.x, -xz.y) - uLO; float lu = dot(d, uLD), lv = dot(d, vec2(-uLD.y, uLD.x));" +
+        " float s = (lu + uLL) / (2.0 * uLL); float j = clamp(floor((lv + uLL) / (2.0 * uLL) * uLN), 0.0, uLN - 1.0);" +
+        " float ss = clamp(mod(j, 2.0) > 0.5 ? 1.0 - s : s, 0.0, 1.0); return (-uLM + (uLP - j) * (1.0 + 2.0 * uLM) - ss) * 2.0 * uLL * uLK; }" +
+        // (st = el turno de ese árbol al volver, 0–1: la selva regresa árbol por árbol, como en el parche propio del lidar)
+        " float bLidar(vec2 xz, float st){ float b = clamp(pasoLidar(xz) / uAnchoL, 0.0, 1.0);" +
+        " return b * b * (3.0 - 2.0 * b) * (1.0 - smoothstep(st * 0.55, st * 0.55 + 0.45, uLV)) * step(0.5, uLidar); }";
       // ---- materiales: el terreno (dos estados + frente) y lo que se quita (árboles, arbustos, agua)
       const matTerreno = () => new THREE.ShaderMaterial({
-        uniforms: { ...uComun(), uBrillo: { value: 1 }, uFrente: { value: -1e9 }, uAnchoF: { value: 1 }, uGlowA: { value: 0 }, cGlow: { value: cFrente.clone() } },
+        uniforms: { ...uComun(), ...uniLidar(), uBrillo: { value: 1 }, uFrente: { value: -1e9 }, uAnchoF: { value: 1 }, uGlowA: { value: 0 }, cGlow: { value: cFrente.clone() } },
         side: THREE.DoubleSide,
         vertexShader: "attribute vec3 color; attribute vec3 aDes; attribute float aU; varying vec3 vCol, vDes, vPos; varying float vU;" +
           "void main(){ vCol = color; vDes = aDes; vU = aU; vec4 w = modelMatrix * vec4(position, 1.0); vPos = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
-        fragmentShader: GLSL_COMUN + "uniform float uBrillo, uFrente, uAnchoF, uGlowA; uniform vec3 cGlow; varying vec3 vCol, vDes, vPos; varying float vU;" +
-          "void main(){ float b = clamp((uFrente - vU) / uAnchoF, 0.0, 1.0); b = b * b * (3.0 - 2.0 * b);" +
+        fragmentShader: GLSL_COMUN + GLSL_LIDAR + "uniform float uBrillo, uFrente, uAnchoF, uGlowA; uniform vec3 cGlow; varying vec3 vCol, vDes, vPos; varying float vU;" +
+          "void main(){ float b = clamp((uFrente - vU) / uAnchoF, 0.0, 1.0); b = max(b * b * (3.0 - 2.0 * b), bLidar(vPos.xz, 0.5));" +
           " vec3 c = mix(vCol, vDes, b) * uBrillo; float d = (vU - uFrente + 0.5 * uAnchoF) / (0.35 * uAnchoF); float g = exp(-d * d) * uGlowA;" +
           " c += cGlow * g; gl_FragColor = vec4(salida(niebla(c, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0); }" });
       const matVeg = (mece) => new THREE.ShaderMaterial({
-        uniforms: { ...uComun(), uBrillo: { value: 1 }, uMece: { value: mece }, uFrente: { value: -1e9 }, uAnchoF: { value: 1 } },
+        uniforms: { ...uComun(), ...uniLidar(), uBrillo: { value: 1 }, uMece: { value: mece }, uFrente: { value: -1e9 }, uAnchoF: { value: 1 } },
         side: THREE.DoubleSide,
-        vertexShader: "attribute vec3 color; attribute float aMece; attribute vec3 aC; attribute float aU; attribute float aBr;" +
+        vertexShader: GLSL_LIDAR + "attribute vec3 color; attribute float aMece; attribute vec3 aC; attribute float aU; attribute float aBr;" +
           " uniform float uT, uMece, uFrente, uAnchoF; varying vec3 vCol, vPos; varying float vBr;" +
-          "void main(){ vCol = color; vBr = aBr; float b = clamp((uFrente - aU) / uAnchoF, 0.0, 1.0); float s = 1.0 - b * b * (3.0 - 2.0 * b);" +
+          "void main(){ vCol = color; vBr = aBr; float b = clamp((uFrente - aU) / uAnchoF, 0.0, 1.0); float s = 1.0 - max(b * b * (3.0 - 2.0 * b), bLidar(aC.xz, fract(sin(dot(aC.xz, vec2(12.9898, 78.233))) * 43758.5453)));" +
           " vec3 p = aC + (position - aC) * vec3(s, s * s, s); vec4 w = modelMatrix * vec4(p, 1.0); float f = aMece * uMece * s;" +
           " w.x += f * (sin(uT * 0.85 + w.x * 0.09 + w.z * 0.05) + 0.45 * sin(uT * 2.3 + w.z * 0.23));" +
           " w.z += f * 0.6 * sin(uT * 1.15 + w.x * 0.07 + 1.3); vPos = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
@@ -311,9 +328,24 @@
         // el avance del barrido: el estado, `desnudar_s` y la fase «desnudar» que escriba un evento
         let q = p.estado === "desnuda" ? 1 : 0;
         if (p.desnudar_s !== null && p.desnudar_s !== undefined) q = Math.max(q, clamp((t - p.desnudar_s) / Math.max(0.1, p.barrido_s), 0, 1));
-        if (typeof ctx.fase === "function") q = Math.max(q, clamp(+ctx.fase(s.id, "desnudar") || 0, 0, 1));
+        // m464: ¿un `lidar` barre esta pieza en este cuadro? Entonces las copas se apagan detrás de SU avioneta (la franja y el
+        // retraso que publica en ctx.cuadro.lidar[id]) y la fase «desnudar» que ese mismo evento escribe no mueve el frente
+        // propio (eran dos frentes: uno recto de oeste a este y el de la avioneta). Sin lidar, la fase vale como siempre.
+        const LD = ctx.cuadro.lidar && ctx.cuadro.lidar[s.id];
+        if (!LD && typeof ctx.fase === "function") q = Math.max(q, clamp(+ctx.fase(s.id, "desnudar") || 0, 0, 1));
         const AF = 0.12 * s.L, F = -s.HALF - AF + q * (s.L + 2 * AF) + (q >= 1 ? 1e6 : 0);
         for (const m of [s.mTer, s.mVeg]) { m.uniforms.uFrente.value = F; m.uniforms.uAnchoF.value = AF; m.uniforms.uBrillo.value = 1 + 0.35 * kb; }
+        let qL = 0;       // cuánto del parche lleva desnudo el lidar (0–1): las aves se van con él
+        for (const m of [s.mTer, s.mVeg]) {
+          const U = m.uniforms;
+          U.uLidar.value = LD ? 1 : 0;
+          if (!LD) continue;
+          const r = (LD.rumbo || 0) * Math.PI / 180, lado = LD.lado_m || s.L;
+          U.uLO.value.set(LD.x, LD.y); U.uLD.value.set(Math.cos(r), Math.sin(r)); U.uLL.value = 0.5 * lado * s.M; U.uLK.value = 1 / s.M;
+          U.uLP.value = LD.P; U.uLN.value = Math.max(1, LD.N); U.uLM.value = LD.m; U.uLV.value = clamp(LD.uV || 0, 0, 1);
+          U.uAnchoL.value = 0.05 * lado;                    // las copas se encogen en el 5 % del lado detrás de la avioneta
+          qL = clamp(LD.P / Math.max(1, LD.N), 0, 1) * (1 - U.uLV.value);
+        }
         const pasa = q > 0 && q < 1;
         s.mTer.uniforms.uGlowA.value = pasa ? (s.noche ? 0.55 : 0.4) * Math.sin(Math.PI * q) ** 0.5 : 0;
         s.mCort.visible = pasa;
@@ -323,7 +355,7 @@
           s.mCort.rotation.set(0, 0, 0);
         }
         // las aves: de día y mientras hay selva
-        const kv = 1 - clamp(q * 3, 0, 1);
+        const kv = 1 - clamp(Math.max(q, qL) * 3, 0, 1);
         s.mAves.visible = !s.noche && kv > 0.01;
         if (s.mAves.visible) {
           const pos = s.mAves.geometry.attributes.position, M = s.M;

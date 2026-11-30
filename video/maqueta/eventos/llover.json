@@ -5,9 +5,22 @@
  "parametros": {
   "area": {
    "tipo": "puntos",
-   "requerido": true,
+   "requerido": false,
    "min": 3,
-   "descripcion": "el polígono donde llueve [[lon, lat], …] (≥ 3 vértices; se cierra solo)"
+   "descripcion": "el polígono donde llueve [[lon, lat], …] (≥ 3 vértices; se cierra solo) (o `frontera: true`, o `departamentos`: una de las tres)"
+  },
+  "frontera": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "true: llueve sobre TODO el país del set (su frontera), en vez de `area`"
+  },
+  "departamentos": {
+   "tipo": "lista",
+   "requerido": false,
+   "min": 1,
+   "capa": "divisiones",
+   "descripcion": "en vez de `area`: los departamentos donde llueve, por id (GT01–GT22) o por nombre («Sololá», «San Marcos»): el área es su unión (el filo va solo por el borde de afuera)"
   },
   "area_max": {
    "tipo": "puntos",
@@ -24,6 +37,16 @@
    ],
    "defecto": 0.7,
    "descripcion": "cuánta lluvia cae y cuánto se tiñe el suelo (ilustra, no mide milímetros)"
+  },
+  "espesar": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "la lluvia se espesa con el tiempo: 0 = pareja de principio a fin (lo de siempre); 1 = empieza rala y tenue y termina más cerrada que sin él (un temporal que arrecia)"
   },
   "tinte": {
    "tipo": "texto",

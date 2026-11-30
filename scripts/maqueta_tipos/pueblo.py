@@ -82,23 +82,35 @@ def resolver(p, X, que):
     return r
 
 
-# ---------- con casas: lo que se ve con volumen (M3D15–M3D18), tramo por tramo ----------
+# ---------- la cuenta de pueblo.js (el estado de cada casa o persona), con cada `gente` terminado ----------
+# m455: esta es la ÚNICA copia en Python de la cuenta de video/maqueta/piezas/pueblo.js (que la publica en el motor como
+# MAQ.PUEBLO.piezas[id].estado(t)). La usan esta pieza (lo que se ve con volumen, tramo por tramo: M3D15–M3D18) y el
+# evento cocinas (qué casas llevan la señal). Nadie más la copia: `X.m3.reglas("pueblo")` y `estado_en`.
 def _estado(pz):
     s, cols, N, C = pz["sep"], pz["cols"], pz["n"], pz["capacidad"]
     x0, y0 = pz["x"] - (cols - 1) * s / 2, pz["y"] - (pz["filas"] - 1) * s / 2
     base = lambda i: (x0 + (i % cols) * s, y0 + (i // cols) * s)
-    return [{"x": base(i)[0], "y": base(i)[1], "k": 1 if i < N else 0, "marca": 0} for i in range(C)], base
+    P = []
+    for i in range(C):
+        b = base(i) if i < N else (x0 - 8 * s, y0)       # las que aún no entran esperan fuera, como en pueblo.js
+        P.append({"x": b[0], "y": b[1], "tono": "gris", "k": 1 if i < N else 0, "marca": 0, "barrio": None})
+    return P, base
 
 
-def _aplicar(pz, P, base, perm, e):
-    """El estado al terminar el `gente` e (u = 1), con la cuenta de pueblo.js (con casas, marcar no las mueve salvo `paso`)."""
+def _aplicar(pz, P, base, perm, e, k_rep=0):
+    """El estado al terminar el `gente` e (u = 1), con la cuenta de pueblo.js: dónde queda cada una, su tono, si está y su
+    `barrio` ((k, N): el grupo N del k-ésimo reparto; k_rep = el número de ESTE reparto). Con casas, marcar no las mueve
+    (solo cambia el tono) salvo `paso`; las personas dan medio paso al frente (0.35 con `dentro`)."""
     s, N, a = pz["sep"], pz["n"], e["accion"]
     presentes = [i for i in range(len(P)) if P[i]["k"] > 0.5]
     if a == "marcar":
         dentro = bool(e.get("dentro"))
         cand = [i for i in perm if P[i]["k"] > 0.5 and P[i]["marca"] == (1 if dentro else 0)][:int(e.get("cuantos") or 0)]
+        paso = float(e["paso"]) if e.get("paso") is not None else (0.0 if pz.get("objeto") == "casa" else (0.35 * s if dentro else 0.5 * s))
         for i in cand:
-            P[i]["y"] -= float(e.get("paso") or 0)
+            P[i]["y"] -= paso
+            if e.get("tono"):
+                P[i]["tono"] = e["tono"]
             P[i]["marca"] = 2 if dentro else 1
     elif a in ("repartir", "ordenar"):
         dest = destinos(pz, e)
@@ -106,7 +118,8 @@ def _aplicar(pz, P, base, perm, e):
         orden = sorted(range(len(dest)), key=lambda j: (dest[j][0], dest[j][1]))
         for j, i in enumerate(quien):
             if j < len(orden):
-                P[i].update(x=dest[orden[j]][0], y=dest[orden[j]][1])
+                x, y, g = dest[orden[j]]
+                P[i].update(x=x, y=y, tono=e["grupos"][g][1], barrio=(k_rep, g + 1))
             P[i]["marca"] = 0
     elif a == "salen":
         for i in [i for i in reversed(perm) if P[i]["k"] > 0.5][:max(0, len(presentes) - int(e.get("quedan") or 0))]:
@@ -115,25 +128,57 @@ def _aplicar(pz, P, base, perm, e):
         for j in range(int(e.get("cuantos") or 0)):
             if N + j < len(P):
                 b = base(N + j)
-                P[N + j].update(x=b[0], y=b[1], k=1)
+                P[N + j].update(x=b[0], y=b[1], k=1, tono=e.get("tono") or "acento", barrio=None)
     elif a == "filas":
         fondo = (pz["filas"] - 1) * s
         for j, i in enumerate(sorted(presentes, key=lambda i: (P[i]["x"], P[i]["y"]))[:100]):
-            P[i].update(x=pz["x"] + (j // 10 - 4.5) * 1.6 * s, y=pz["y"] - fondo / 2 + (j % 10) * s * 0.8)
+            P[i].update(x=pz["x"] + (j // 10 - 4.5) * 1.6 * s, y=pz["y"] - fondo / 2 + (j % 10) * s * 0.8, tono="acento" if j // 10 == 9 else "gris")
+    elif a == "tu":
+        for i in presentes:
+            P[i]["tono"] = "crema" if i == pz.get("tu") else "tenue"
     elif a == "volver":
         for i in range(len(P)):
             if i < N:
                 b = base(i)
-                P[i].update(x=b[0], y=b[1], k=1, marca=0)
+                P[i].update(x=b[0], y=b[1], tono="gris", k=1, marca=0, barrio=None)
             else:
                 P[i]["k"] = 0
+
+
+def indice_pueblo(pz, X):
+    """El número de este pueblo entre los del mundo (0, 1…): la semilla del orden fijo con que pueblo.js elige a quién marca."""
+    ids = [p["id"] for p in getattr(X, "piezas", []) if p.get("tipo") == "pueblo"]
+    return ids.index(pz["id"]) if pz["id"] in ids else 0
+
+
+def permutacion(pz, np_):
+    """El orden fijo en que se eligen las personas o casas (el `perm` de pueblo.js: ctx.hash(i, 3 + np))."""
+    return sorted(range(pz["n"]), key=lambda i: hash_js(i, 3 + np_))
+
+
+def estado_en(pz, gentes, np_, t):
+    """El estado [{x, y, tono, k, marca, barrio}] con todos los `gente` que empezaron hasta `t` ya terminados (el espejo de
+    MAQ.PUEBLO.piezas[id].estado(t) cuando ningún `gente` está a medias), el número del último reparto y los `gente` que
+    seguían moviéndose en `t`."""
+    P, base = _estado(pz)
+    perm = permutacion(pz, np_)
+    k_rep, a_medias = 0, []
+    for g in sorted(gentes, key=lambda g: g.get("t", 0)):
+        if g.get("t", 0) > t + 1e-6:
+            break
+        if g["accion"] in ("repartir", "ordenar"):
+            k_rep += 1
+        _aplicar(pz, P, base, perm, g, k_rep)
+        if g.get("t", 0) + g.get("dur", 0) > t + 0.05:
+            a_medias.append(g)
+    return P, k_rep, a_medias
 
 
 def _tramos(pz, gentes, np_):
     """[(desde, hasta, [(x, y)…])]: dónde están las casas entre un `gente` que las mueve y el siguiente (el cambio, a media
     duración del evento)."""
     P, base = _estado(pz)
-    perm = sorted(range(pz["n"]), key=lambda i: hash_js(i, 3 + np_))
+    perm = permutacion(pz, np_)
     out, desde = [], 0.0
     pos = lambda: [(q["x"], q["y"]) for q in P if q["k"] > 0.5]
     for e in gentes:

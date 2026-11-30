@@ -10,7 +10,10 @@ Dónde: sobre una pieza (`pieza`, una `selvaruinas`: su centro, su `rumbo` y su 
 su propio parche: `selva_propia`). Con pieza y `selva_propia: false` no dibuja selva ni ruinas: publica el avance en
 ctx.fase(<pieza>, "quitar" | "volver") y en ctx.cuadro.lidar[<pieza>] para que la pieza esconda y devuelva sus árboles.
 Resuelto: {pieza, x, y, rumbo_vuelo, lado_m, modo, altura_m, franjas, desde, hasta, avion, retornos, selva_propia,
-ruinas, semilla, cabo [x, y]}."""
+ruinas, semilla, cabo [x, y], avion_min (m465: lo mínimo que mide la avioneta en pantalla, fracción del ancho del cuadro)}.
+
+m464: una `selvaruinas` lee ctx.cuadro.lidar[<pieza>] y apaga sus copas justo detrás de la avioneta, franja por franja
+(el mismo retraso `lagDe` de lidar.js), en vez de mover su frente propio."""
 import math
 
 MODOS = ("quitar", "volver")
@@ -71,7 +74,8 @@ def resolver(e, X, que):
             "desde": desde, "hasta": hasta, "avion": bool(e.get("avion", True)),
             "retornos": float(e.get("retornos", 0.15)),
             "selva_propia": bool(propia) if propia is not None else not pid,
-            "ruinas": bool(e.get("ruinas", True)), "semilla": int(e.get("semilla", 1)), "cabo": cabo}
+            "ruinas": bool(e.get("ruinas", True)), "semilla": int(e.get("semilla", 1)), "cabo": cabo,
+            "avion_min": float(e.get("avion_min") if e.get("avion_min") is not None else 0.04)}
 
 
 def cerrar(lista, X):

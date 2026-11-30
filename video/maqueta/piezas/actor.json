@@ -60,6 +60,24 @@
    ],
    "defecto": 0
   },
+  "junto_a": {
+   "tipo": "pieza",
+   "piezas": [
+    "actor"
+   ],
+   "requerido": false,
+   "descripcion": "en vez de un camino: va AL LADO de ese otro actor (su id; declarado antes), con su mismo camino, sus claves y su velocidad: dos que caminan juntos con un solo juego de claves (la embarazada apoyada y quien la acompaña). Los `mover` van sobre el otro"
+  },
+  "lado_m": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    -5,
+    5
+   ],
+   "defecto": 0.5,
+   "descripcion": "con `junto_a`: a cuántos metros de lado va, fijo (+ = a la izquierda del otro en su marcha, − = a su derecha)"
+  },
   "claves": {
    "tipo": "claves",
    "requerido": false,
@@ -107,7 +125,7 @@
   "pose": {
    "tipo": "texto",
    "requerido": false,
-   "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir…; mira la ficha del objeto → poses)"
+   "descripcion": "la pose que se le pide al objeto, si las tiene (una persona: caminar, cosechar, rastrillar, cargar, sorber, sentado, atender, empujar_vara, hachar, empujar, hablar, gesticular, sentado_escribir, acostado, cuclillas…; mira la ficha del objeto → poses)"
   },
   "pose_desde": {
    "tipo": "numero",
@@ -136,9 +154,11 @@
     "taza",
     "saco",
     "pila",
-    "tazax"
+    "tazax",
+    "sobre",
+    "quieto"
    ],
-   "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`"
+   "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas)"
   }
  },
  "escalas": [

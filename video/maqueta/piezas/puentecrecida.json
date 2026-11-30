@@ -94,7 +94,7 @@
     0,
     600
    ],
-   "descripcion": "segundo en que el agua se lleva la primera casa (techo en el acento: la que se va; es la de la orilla más cerca del centro del barrio, aguas arriba: queda al centro con mira <id>.barrio, azimut rumbo + 300…330, dist_m 60–90). La crecida llega a su patio 1.2 s antes y la rodea de espuma; en `arrastra_s` ya está ladeada hacia el río, flota aguas abajo girando y se hunde antes del puente en ≈ 6 s; la siguiente 1.6 s después; queda el piso); sin él no se lleva ninguna"
+   "descripcion": "segundo en que el agua se lleva la primera casa (techo en el acento: la que se va; es la de la orilla más cerca del centro del barrio, aguas arriba: queda al centro con mira <id>.barrio, azimut rumbo + 300…330, dist_m 60–90). La crecida llega a su patio 1.2 s antes y la rodea de espuma; en `arrastra_s` ya está ladeada hacia el río, flota aguas abajo girando y se hunde antes del puente en ≈ 6 s; la siguiente 1.6 s después; queda el piso); sin él no se lleva ninguna. Para encuadrar la casa que se va: `mira: \"<id>.casa_arrastrada\"` (el lugar la sigue mientras deriva: vale donde está en el t de la clave)"
   },
   "cae_puente_s": {
    "tipo": "numero",
@@ -173,6 +173,16 @@
    ],
    "defecto": 1,
    "descripcion": "agranda a los vecinos para que se lean de lejos (1 = 1.75 m; 1.8–2.2 para leerlos a 60–110 m en 9:16; llevan camisas claras para leerse de noche sin linternas)"
+  },
+  "vecinos_min": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    0.15
+   ],
+   "defecto": 0.05,
+   "descripcion": "lo mínimo que mide un vecino en pantalla, como fracción del ALTO del cuadro (0.05 ≈ 96 px en 9:16): de lejos crece lo justo, hasta 1.6 veces sobre `gente_tamano`, para leerse a tamaño de teléfono, sin cambiar dónde está (maqueta, no a escala); 0 = su tamaño fijo"
   }
  },
  "escalas": [
