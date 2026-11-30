@@ -266,6 +266,35 @@ ok(V3.cifra_de_historia(dict(geo, tipo_hecho="acto"))[0] is None, "m473: un geod
 ok(V3.no_cuenta({"url": "https://nominatim.openstreetmap.org/search?q=puente", "cita": "x"}) and not V3.no_cuenta({"url": "https://www.ine.gob.gt/x", "cita": "x"}),
    "m493: Nominatim/Overpass/OSM nunca cuentan como fuente")
 
+# ---- m542: una clave de pieza de mundo con `dice` se ancla a la voz; aplicar toca piezas de mundo
+loc0 = V3.revisar_guion(G, ST, T0)[2]
+tl0, _, _ = V3.linea_de_tiempo(T0, loc0, False)
+por_n0 = {x["n"]: x for x in tl0}
+g9 = copy.deepcopy(G)
+g9["mundo"]["piezas"].append({"id": "centro-ciclon", "tipo": "ciclon", "claves": [{"t": 0.0, "en": [-89.1, 15.3], "kt": 80},
+                                                                                  {"t": 1.0, "dice": "cerca de Los Amates", "en": [-89.2, 15.3], "kt": 70}]})
+ga = V3.anclar_piezas(g9, por_n0)
+k1 = ga["mundo"]["piezas"][-1]["claves"][1]
+x2 = por_n0[2]
+pos = V3.buscar(x2["habladas"], "cerca de Los Amates")
+ok("dice" not in k1 and abs(k1["t"] - V3.cuadro(x2["off"] + x2["habladas"][pos[0]]["start"])) < 1e-6 and g9["mundo"]["piezas"][-1]["claves"][1]["t"] == 1.0,
+   "m542: la clave con `dice` toma el segundo en que la voz lo dice y el guion no se toca (%s)" % k1)
+ok(V3.anclar_piezas(G, por_n0) is G, "m542: sin claves con `dice`, el guion pasa tal cual")
+fa9 = V3.revisar_guion(g9, ST, T0)[0]
+ok(not hay(fa9, "C3D2 mundo"), "m542: un `dice` que una escena del mundo dice pasa C3D2: %s" % [x for x in fa9 if "C3D2 mundo" in x])
+g9["mundo"]["piezas"][-1]["claves"][1]["dice"] = "una frase que nadie dice"
+ok(hay(V3.revisar_guion(g9, ST, T0)[0], "C3D2 mundo «principal», pieza «centro-ciclon», claves[1]"), "m542: un `dice` que ninguna escena dice falla C3D2")
+T9 = trabajo("pieza")
+v3("guion", T9, "--check")
+p0 = leer(os.path.join(T9, "guion.json"))["mundo"]["piezas"][0]
+rc, sal = aplicar(T9, elemento="mundo.%s" % p0["id"], set=["puntos:0=%s" % json.dumps(p0["puntos"][0])])
+g9b = leer(os.path.join(T9, "guion.json"))
+ok(rc == 0 and g9b["ajustes"][-1]["elemento"] == "mundo.%s" % p0["id"] and "puntos:0" in g9b["ajustes"][-1]["cambios"], "m542: aplicar sobre una pieza de mundo, con rastro: %s" % sal[-300:])
+rc, sal = aplicar(T9, elemento="mundo.%s" % p0["id"], set=["puntos:0=[999, 999]"])
+ok(rc == 1 and leer(os.path.join(T9, "guion.json"))["mundo"]["piezas"][0]["puntos"][0] == p0["puntos"][0], "m542: un ajuste de pieza que rompe los gates se deshace: %s" % sal[-200:])
+rc, sal = aplicar(T9, elemento="mundo.no-existe", set=["x=1"])
+ok(rc == 1, "m542: una pieza que no existe se rechaza")
+
 # ---- m491: la voz habla de mujeres y las figuras son `persona`
 def con_personas(g):
     g["escenas"][2]["texto"] = "Y 6 de cada 10 muertos estaban lejos del epicentro: en Chimaltenango, donde las comadronas atendían."

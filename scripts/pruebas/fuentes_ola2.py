@@ -71,6 +71,8 @@ def guardada(url, texto):
 # ---------- m523, m486, m530: las tablas ----------
 for url, clase, grupo in (("https://apps.fas.usda.gov/newgainapi/api/Report/x", "oficial", "usda.gov"),
                           ("https://www.usda.gov/x", "oficial", "usda.gov"),
+                          ("https://www.eird.org/esp/revista/No1_2001/pagina9.htm", "oficial", "eird.org"),   # m546
+                          ("https://www.undrr.org/publication/x", "oficial", "undrr.org"),
                           ("https://guatemala.unfpa.org/sites/default/files/x.pdf", "oficial", "unfpa.org"),
                           ("https://data.unicef.org/x", "oficial", "unicef.org"), ("https://apps.who.int/x", "oficial", "who.int"),
                           ("https://iris.paho.org/x", "oficial", "paho.org"), ("https://www.wfp.org/x", "oficial", "wfp.org"),

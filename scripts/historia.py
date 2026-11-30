@@ -247,6 +247,9 @@ OTROS_OFICIALES = {"cicig.org": "CICIG", "un.org": "ONU", "oas.org": "OEA", "wor
                    # de) documentos oficiales: el informe de mortalidad materna del MSPAS solo se pudo leer en
                    # guatemala.unfpa.org. un.org, undp.org, fao.org, iom.int, cepal.org y unesco.org ya estaban
                    "unfpa.org": "UNFPA", "unicef.org": "UNICEF", "who.int": "OMS", "paho.org": "OPS", "wfp.org": "PMA",
+                   # m546 (Mitch 1998, 2026-11-29): el archivo de la EIRD (hoy UNDRR, la oficina de la ONU para el riesgo de
+                   # desastres) tenía el informe que sostuvo varias cifras y salía «NO CUENTA»; ReliefWeb es de OCHA
+                   "eird.org": "EIRD / UNDRR", "undrr.org": "UNDRR", "unisdr.org": "UNDRR", "reliefweb.int": "ReliefWeb (OCHA)",
                    "unhcr.org": "ACNUR", "acnur.org": "ACNUR", "ilo.org": "OIT"}
 ACADEMICAS = {"scielo.org", "jstor.org", "redalyc.org", "dialnet.unirioja.es", "persee.fr", "openedition.org",
               "flacso.edu.gt", "asies.org.gt", "icefi.org", "avancso.org.gt", "cirma.org.gt", "academia.edu",

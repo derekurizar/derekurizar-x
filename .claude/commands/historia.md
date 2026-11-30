@@ -111,7 +111,7 @@ propio». Un trabajo empezado con un motor termina con ese motor.
      realizador sin su agente triplica el contexto.
      El realizador (opus) parte de `python3 scripts/historia.py plano <TRABAJO>
      --digesto`, escribe `plano.json` y deja `python3 scripts/historia.py plano <TRABAJO> --check --hoja` (gates
-     MV1–MV14, `referencias/flujo-mesa.md`) en 0 fallas.
+     MV1–MV26, `referencias/flujo-mesa.md`) en 0 fallas.
    - **`veredicto: "plano_listo"`**: muestra al usuario `<TRABAJO>/plano.md` (la hoja de golpes: cada mesa con su
      golpe de arriba y, por oración, la pieza que entra) y sigue con el paso 7. Lee `nota` (lo que el realizador no
      pudo resolver) y `recursos` (lo que bajó: si hay fotos, repite `fotos-contacto`, paso 3). El retorno trae `juez`:

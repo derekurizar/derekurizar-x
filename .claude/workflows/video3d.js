@@ -1,7 +1,7 @@
 export const meta = {
   name: 'video3d',
   description: 'Guion de /video-3d: director (dirección visual por frase con el catálogo de la maqueta) → constructor por cada brief → ganchos 3D → selección → el usuario elige → guion y storyboard → crítico en modo 3D (≤ 2 pasadas) → 5 cierres → (al reanudar con el cierre elegido) el cierre y las mejoras aprobadas, antes de la voz. 0 créditos.',
-  whenToUse: 'Tras `video3d.py preparar` (y la investigación). Se detiene con elegir_estilo (confianza baja; reanuda con args.estilo) y con elegir_gancho (reanuda con args.gancho); al final devuelve 5 cierres. args: {trabajo, tema, angulo, serie ({slug, parte, de, titulo, puente}: una parte de una serie 3D de 2 o 3 partes, solo si el usuario la pidió), estilo (id o {mundo: estilo}), gancho, datos, pistas, correcciones_aprobadas, cierre, mejoras_aprobadas, correcciones_texto, auto, fixture, sin_referencia, desde, notas, mundos, correcciones, permitir_fallback}. Con faltan_datos (al guion le falta una cifra en base/datos.json): la sesión la suma y reanuda con args.datos. Con construir (el guion solo falla por M3D que arregla una pieza): construye y reanuda con args.pistas. Con corregir tras la crítica: si el usuario aprueba, reanuda con args.correcciones_aprobadas y sigue a los cierres. Con elegir_cierre: reanuda con args.cierre (el id c1…c5 o el texto que dicte el usuario) y, si las aprobó, args.mejoras_aprobadas (true o los números de `mejoras`) y args.correcciones_texto (lo que el usuario quiera cambiar del texto), repitiendo los demás args tal cual: el director pone el cierre, aplica las mejoras y rehace el caption ANTES de la voz y devuelve listo_para_voz. desde: "retoque_visual" + notas = cambia solo lo que se ve (con la voz ya grabada corre también tiempos; sin audio todavía, solo guion --check), aplica lo que el crítico vio (y args.correcciones) y devuelve retoque_listo. La voz y el render los hace la sesión.',
+  whenToUse: 'Tras `video3d.py preparar` (y la investigación). Se detiene con elegir_estilo (confianza baja; reanuda con args.estilo) y con elegir_gancho (reanuda con args.gancho); al final devuelve 5 cierres. args: {trabajo, tema, angulo, serie ({slug, parte, de, titulo, puente}: una parte de una serie 3D de 2 o 3 partes, solo si el usuario la pidió), estilo (id o {mundo: estilo}), gancho, datos, pistas, correcciones_aprobadas, cierre, mejoras_aprobadas, correcciones_texto, auto, fixture, sin_referencia, desde, notas, mundos, solo_mundos, correcciones, permitir_fallback}. Con faltan_datos (al guion le falta una cifra en base/datos.json): la sesión la suma y reanuda con args.datos. Con construir (el guion solo falla por M3D que arregla una pieza): construye y reanuda con args.pistas. Con corregir tras la crítica: si el usuario aprueba, reanuda con args.correcciones_aprobadas y sigue a los cierres. Con elegir_cierre: reanuda con args.cierre (el id c1…c5 o el texto que dicte el usuario) y, si las aprobó, args.mejoras_aprobadas (true o los números de `mejoras`) y args.correcciones_texto (lo que el usuario quiera cambiar del texto), repitiendo los demás args tal cual: el director pone el cierre, aplica las mejoras y rehace el caption ANTES de la voz y devuelve listo_para_voz. desde: "retoque_visual" + notas = cambia solo lo que se ve (con la voz ya grabada corre también tiempos; sin audio todavía, solo guion --check), aplica lo que el crítico vio (y args.correcciones) y devuelve retoque_listo; con args.solo_mundos (ids) la crítica y las correcciones se quedan en esos mundos y lo que se vea en otros vuelve en `fuera_de_alcance`, sin aplicar. La voz y el render los hace la sesión.',
   phases: [
     { title: 'Dirección', detail: 'video3d-director: direccion.json con la idea visual, el criterio (lugar o mecanismo), los mundos que la historia necesite (cada uno con su escala: pais, ciudad o esquema; tantos como haga falta, y se puede volver a uno), el estilo con razón y confianza, el borrador de la narración y el verbo visual del catálogo por frase; lo que el catálogo no tiene va en briefs[]' },
     { title: 'Referencia visual', detail: 'un historia-verificador por mundo de cerca (≤ 3 a la vez): cómo se ve ese lugar en la realidad, qué pasa ahí, con qué, y qué no se puede afirmar → verificacion_visual_<mundo>.json (los hechos que sostienen cada escena, C3D15)' },
@@ -194,7 +194,7 @@ const S = {
       escenas: { type: 'array', items: { type: 'object', required: ['mundo', ...PUNTAJES_ESCENA],
         properties: { mundo: { type: 'string' }, ...Object.fromEntries(PUNTAJES_ESCENA.map((k) => [k, { type: 'integer', minimum: 1, maximum: 5 }])), que_falta: { type: 'string' } } } },
       faltas: { type: 'array', items: { type: 'object', required: ['regla', 'gravedad', 'que', 'arreglo'],
-        properties: { escena: { type: ['integer', 'null'] }, regla: { type: 'string', pattern: '^(3C1[0-3]|3C[1-9]|C1[0-2]|C[1-9])$' }, gravedad: { type: 'string', enum: ['bloquea', 'mejora'] },
+        properties: { escena: { type: ['integer', 'null'] }, mundo: { type: 'string' }, regla: { type: 'string', pattern: '^(3C1[0-3]|3C[1-9]|C1[0-2]|C[1-9])$' }, gravedad: { type: 'string', enum: ['bloquea', 'mejora'] },
           que: { type: 'string' }, arreglo: { type: 'string' }, probado: { type: 'boolean' } } } } },
   },
   cierres: {
@@ -290,6 +290,12 @@ if (A.desde === 'retoque_visual') {
   // args.mundos [{id, escala, para}]: los lugares de cerca que el video tiene o va a tener (la sesión los lee del guion y
   // de las notas); cada uno pasa por la referencia visual antes de que el director toque nada
   let REFERENCIA_TXT = '', REFERENCIA_POR = {}
+  // m544: args.solo_mundos (ids, de cualquier escala) = el ALCANCE del retoque. La crítica y sus correcciones se quedan en esos
+  // mundos; lo que el crítico vea en otro vuelve en `fuera_de_alcance` sin aplicar (un retoque de caribe y regreso corrigió
+  // también rio-hondo). Sin solo_mundos, el retoque es del video entero, como siempre.
+  const ALCANCE = (Array.isArray(A.solo_mundos) ? A.solo_mundos : []).map((m) => String((m && m.id) || m || '').trim()).filter(Boolean)
+  const dentro = (mundo) => !ALCANCE.length || !mundo || ALCANCE.includes(mundo)
+  const ALCANCE_TXT = ALCANCE.length ? `ALCANCE DEL RETOQUE: SOLO los mundos ${ALCANCE.join(', ')} y las escenas que pasan en ellos; los demás mundos NO se tocan. ` : ''
   const cercaR = (Array.isArray(A.mundos) ? A.mundos : []).filter((m) => m && m.id && m.escala !== 'pais')
   if (cercaR.length && !A.sin_referencia && !A.fixture) {
     phase('Referencia visual')
@@ -306,7 +312,7 @@ if (A.desde === 'retoque_visual') {
   const tandasR = cercaR.length >= TANDA_DESDE ? cercaR.map((_, i) => i).filter((i) => i % TANDA_MUNDOS === 0).map((i) => cercaR.slice(i, i + TANDA_MUNDOS)) : [null]
   const referenciaDe = (tanda) => tanda ? tanda.map((m) => REFERENCIA_POR[m.id]).filter(Boolean).join(' ‖ ') : REFERENCIA_TXT
   const directivaRetoque = (extra, tanda, n) => DIRECTOR +
-    `MODO RETOQUE VISUAL. LA VOZ NO SE TOCA (si ya está grabada, no se regraba): no cambies ni una palabra de ningún \`texto\`, ni el número de escenas, ni n, tipo, acto, secuencia, el titular y la voz del gancho ni el \`final\` del cierre. Cambia SOLO lo visual (mundos con su ficha \`escena\`, su hora y su estilo; el mundo de cada escena y sus \`cambios\`; cámaras, eventos, marcas, anotaciones). NOTAS DEL USUARIO: «${notas}». ` +
+    `MODO RETOQUE VISUAL. LA VOZ NO SE TOCA (si ya está grabada, no se regraba): no cambies ni una palabra de ningún \`texto\`, ni el número de escenas, ni n, tipo, acto, secuencia, el titular y la voz del gancho ni el \`final\` del cierre. Cambia SOLO lo visual (mundos con su ficha \`escena\`, su hora y su estilo; el mundo de cada escena y sus \`cambios\`; cámaras, eventos, marcas, anotaciones). ${ALCANCE_TXT}NOTAS DEL USUARIO: «${notas}». ` +
     `Itera con python3 scripts/video3d.py guion ${trabajo} --check hasta 0, ${TIEMPOS_R}; después python3 scripts/video3d.py storyboard ${trabajo} y python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas; mira la hoja de cada mundo. ` +
     (tanda ? `EN ESTA PASADA (${n + 1} de ${tandasR.length}) trabaja SOLO estos mundos y las escenas que pasan en ellos: ${tanda.map((m) => m.id).join(', ')}. Los demás mundos y sus escenas NO se tocan (los hace otra pasada); las hojas, solo las de tus mundos. ` : '') +
     (referenciaDe(tanda) ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar; suma sus verificacion_visual_<mundo>.json con video3d.py datos si traen cifras): ${referenciaDe(tanda)} ` : '') +
@@ -332,19 +338,23 @@ if (A.desde === 'retoque_visual') {
   phase('Crítica')
   const CR = await agentRol(
     `MODO 3D (${guia('video-critico', '3d')}), ACOTADO A LO VISUAL de un retoque: TRABAJO = ${trabajo}. La voz y el texto no se juzgan. Lee ${trabajo}/guion.json, ${trabajo}/direccion.json y UNA hoja por mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg (python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json imprime la medida de cada tramo). ` +
-      `NOTAS DEL USUARIO que el retoque debía cumplir: «${notas}». Puntúa cada mundo de cerca en \`escenas[]\` (detalle, vida, realismo, claridad; 1–5, con que_falta) y escribe las faltas (3C2, 3C5, 3C9–3C11) con su arreglo. Escribe ${trabajo}/critica.json.`,
+      `NOTAS DEL USUARIO que el retoque debía cumplir: «${notas}». Puntúa cada mundo de cerca en \`escenas[]\` (detalle, vida, realismo, claridad; 1–5, con que_falta) y escribe las faltas (3C2, 3C5, 3C9–3C11) con su arreglo y, en cada una, \`mundo\` (el id del mundo de esa escena). ` +
+      (ALCANCE.length ? `${ALCANCE_TXT}Mira y puntúa esos mundos; si ves algo en otro, anótalo con su \`mundo\` y gravedad mejora: no se va a corregir en este retoque. ` : '') +
+      `Escribe ${trabajo}/critica.json.`,
     { agentType: 'video-critico', schema: S.critica, phase: 'Crítica', label: 'critica-retoque' })
-  const flojasR = (CR.escenas || []).filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+  const flojasR = (CR.escenas || []).filter((e) => dentro(e.mundo) && PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
+  const faltasIn = CR.faltas.filter((x) => dentro(x.mundo)), fueraR = CR.faltas.filter((x) => !dentro(x.mundo))
+  if (fueraR.length) avisar(`Retoque: ${fueraR.length} falta(s) del crítico en mundos fuera del alcance (${[...new Set(fueraR.map((x) => x.mundo))].join(', ')}): no se aplican (m544).`)
   // Lo que el crítico vio se corrige aquí mismo, en UNA pasada del director y sin otra crítica (antes las mejoras volvían
   // en el reporte y la sesión las aplicaba a mano). args.correcciones: lo que la sesión o el usuario vieron en las hojas.
   const correcciones = String(A.correcciones || '').trim()
   let aplicadasR = [], sinAplicarR = []
-  if (CR.faltas.length || flojasR.length || correcciones) {
+  if (faltasIn.length || flojasR.length || correcciones) {
     const antes = GR
     GR = await conReparacion('Correcciones del retoque', (fallos) => agentRol(DIRECTOR +
       `MODO CORRECCIÓN DE UN RETOQUE VISUAL. LA VOZ YA ESTÁ GRABADA: no cambies ningún texto, ni n, tipo, acto, secuencia, el gancho ni el final. ` +
       `Aplica las faltas del crítico: las que traen probado true, TAL CUAL; las demás, resuélvelas tú con el catálogo (cámara, parámetros de una pieza, un actor, un evento, la hora) y pruébalas con el gate. ` +
-      `Si una rompe un gate, déjala fuera y dilo en fallas[] con el prefijo «SIN APLICAR:»; si una pide algo que el catálogo no tiene, pídelo en briefs[] (≤ ${BRIEFS_CORRECCION}, ESCENARIOS completos, con su mundo); si pide cambiar CÓMO SE VE una pieza que ya existe (su módulo, no sus parámetros: un techo, un material, una pose, un lugar que publica), también va en briefs[] con tipo_sugerido = ese tipo y modificar: true (m499). Aplica todo lo demás. FALTAS: ${JSON.stringify(CR.faltas)}. ` +
+      `Si una rompe un gate, déjala fuera y dilo en fallas[] con el prefijo «SIN APLICAR:»; si una pide algo que el catálogo no tiene, pídelo en briefs[] (≤ ${BRIEFS_CORRECCION}, ESCENARIOS completos, con su mundo); si pide cambiar CÓMO SE VE una pieza que ya existe (su módulo, no sus parámetros: un techo, un material, una pose, un lugar que publica), también va en briefs[] con tipo_sugerido = ese tipo y modificar: true (m499). Aplica todo lo demás. ${ALCANCE_TXT}FALTAS: ${JSON.stringify(faltasIn)}. ` +
       (flojasR.length ? `MUNDOS CON UN PUNTAJE BAJO (sube lo que les falta): ${JSON.stringify(flojasR)}. ` : '') +
       (correcciones ? `ADEMÁS, lo que se vio en las hojas: «${correcciones}». ` : '') +
       `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0, ${TIEMPOS_R}, y python3 scripts/video3d.py storyboard ${trabajo} (rehace también las hojas de escenas); mira la hoja de cada mundo que cambiaste y corrige lo que siga mal. ` +
@@ -381,7 +391,7 @@ if (A.desde === 'retoque_visual') {
   }
   // SEGUNDA LECTURA (corta): si la corrección cambió algo, el crítico vuelve a mirar SOLO los mundos que cambiaron o que
   // estaban flojos; sus puntajes y sus faltas reemplazan a los de antes (el retorno ya no trae la nota de lo ya corregido).
-  let escenasR = CR.escenas || [], faltasR = CR.faltas, segunda = false
+  let escenasR = CR.escenas || [], faltasR = faltasIn, segunda = false
   if (aplicadasR.length) {
     const CR2 = await agentRol(
       `MODO 3D (${guia('video-critico', '3d')}), SEGUNDA LECTURA CORTA de un retoque visual ya corregido: TRABAJO = ${trabajo}. La voz y el texto no se juzgan. ` +
@@ -394,14 +404,14 @@ if (A.desde === 'retoque_visual') {
     if (CR2) {
       const vistos = new Set((CR2.escenas || []).map((e) => e.mundo))
       escenasR = [...escenasR.filter((e) => !vistos.has(e.mundo)), ...(CR2.escenas || [])]
-      faltasR = CR2.faltas || []
+      faltasR = (CR2.faltas || []).filter((x) => dentro(x.mundo))
       segunda = true
     }
   }
   const flojasFin = escenasR.filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
   return { trabajo, tema, veredicto: flojasFin.length || faltasR.some((x) => x.gravedad === 'bloquea') ? 'corregir' : 'retoque_listo', etapa: 'retoque_visual',
     escenas: escenasR, segunda_lectura: segunda, faltas_pendientes: faltasR.filter((x) => x.gravedad === 'bloquea'), mejoras: faltasR.filter((x) => x.gravedad === 'mejora'),
-    corregidas: aplicadasR, sin_aplicar: sinAplicarR,
+    corregidas: aplicadasR, sin_aplicar: sinAplicarR, fuera_de_alcance: fueraR,
     storyboard: GR.storyboard, tipos_usados: GR.tipos_usados, avisos: AVISOS_WF }
 }
 
@@ -543,7 +553,7 @@ const directivaGuion = (extra) => DIRECTOR +
   `MODO GUION: el gancho es «${gancho}» (python3 scripts/video3d.py ganchos ${trabajo} --usar ${gancho} --por ${elegidoPor}); estilo «${estilo}». ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `Escribe PRIMERO la narración de corrido (guion.narracion), actualiza direccion.json → frases con ella y DESPUÉS repártela sin cambiar una palabra en las escenas que necesite (≥ ${ESCENAS_MIN}; ≈ una cada 7 s) con camara, eventos, marcas y cifras con anclas dice, el cierre y el caption. Cada mundo de cerca con su ficha \`escena\` (C3D14–C3D18) y su hora (C3D19). ` +
   (REFERENCIA_TXT ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar): ${REFERENCIA_TXT} ` : '') +
-  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D19, M3D1–M3D19: cada escena de cerca llena, variada y viva), luego python3 scripts/video3d.py storyboard ${trabajo}, python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas, y mira la hoja del storyboard y UNA hoja por mundo. ` +
+  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D19, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego python3 scripts/video3d.py storyboard ${trabajo}, python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas, y mira la hoja del storyboard y UNA hoja por mundo. ` +
   (construidos.length ? `Tipos del constructor: ${resumenConstruidos(construidos) || 'ninguno usable'}. ` : '') +
   `Si aparece algo que el catálogo no tiene, cuéntalo con lo que hay y devuélvelo en briefs (≤ ${BRIEFS_POR_MUNDO} por mundo, con su \`mundo\`). ` +
   'Si guion --check falla SOLO porque a un número de la voz o de la pantalla (V2, C3D5; también un año) le falta su cifra en base/datos.json, no lo esquives ni reescribas: tú no escribes en base/. Devuelve gate falla, `faltan_datos` (cada número con su escena: «1541 · escena 2») y, si preparaste un archivo {cifras: […]} con su url y cita literal para que la sesión lo sume, `archivo_datos`. ' + (extra || '') +

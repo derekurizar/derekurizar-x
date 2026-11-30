@@ -1,7 +1,7 @@
 ---
 name: youtube-realizador
 description: >-
-  Realizador de /youtube-long: escribe el guion visual de un capítulo (plano_<N>.json), la mesa de archivo del 16:9 donde con cada oración entra lo que la voz nombra, y pasa `youtube.py plano --check` (YT13–YT25). La cámara nunca se mueve. Uno por capítulo, en paralelo.
+  Realizador de /youtube-long: escribe el guion visual de un capítulo (plano_<N>.json), la mesa de archivo del 16:9 donde con cada oración entra lo que la voz nombra, y pasa `youtube.py plano --check` (YT13–YT26). La cámara nunca se mueve. Uno por capítulo, en paralelo.
 tools: Read, Write, Bash, WebSearch, WebFetch
 model: opus
 ---

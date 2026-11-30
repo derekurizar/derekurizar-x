@@ -30,11 +30,19 @@ const V = (() => {
   const VACIAS = new Set(['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'es', 'la', 'las', 'lo', 'los', 'o', 'para', 'por', 'que', 'se', 'su', 'sus', 'u', 'un', 'una', 'y']);
   // subtítulos en trozos de ≤ 26 caracteres (caben en la columna segura); corta también tras puntuación fuerte, y si el
   // corte por largo deja al final una palabra vacía («el», «de», «y»), esa pasa al trozo siguiente
+  // m470: un nombre propio de varias palabras no se parte («…la San | Carlos.» dejaba «Carlos.» solo y hubo que cambiar la
+  // voz): si el corte cae entre dos palabras con mayúscula y la primera no cierra una oración, la racha con mayúscula del
+  // final pasa entera al trozo siguiente (con la palabra vacía que la precede), salvo que no quepa en un renglón
+  const MAYUS = (w) => /^[A-ZÁÉÍÓÚÑÜ]/.test(w || '');
   const trocear = (ps) => { const out = []; let cur = [];
     for (const p of ps) { const largo = cur.map((x) => x.text).join(' ').length + p.text.length + 1;
       if (cur.length && largo > 26) {
-        const lleva = cur.length > 1 && VACIAS.has(normal(cur[cur.length - 1].text)) ? [cur.pop()] : [];
-        out.push(cur); cur = lleva; }
+        let k = cur.length;
+        if (MAYUS(p.text)) while (k > 1 && MAYUS(cur[k - 1].text) && !/[.,?!:;…]$/.test(cur[k - 1].text)) k--;
+        if (cur.slice(k).map((x) => x.text).join(' ').length + p.text.length + 1 > 26) k = cur.length;   // el nombre no cabe en un renglón: se corta como antes
+        if (k > 1 && VACIAS.has(normal(cur[k - 1].text))) k--;
+        if (cur.slice(0, k).every((x) => VACIAS.has(normal(x.text)))) k = cur.length;   // no deja atrás un trozo de solo «de», «la»
+        const lleva = cur.splice(k); out.push(cur); cur = lleva; }
       cur.push(p); if (/[.?:;…]$/.test(p.text)) { out.push(cur); cur = []; } }
     if (cur.length) out.push(cur); return out; };
 

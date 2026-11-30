@@ -39,6 +39,8 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
   aplicar TRABAJO --elemento caption --set tiktok="…"              el texto de publicación, sin tocar los tiempos (m467)
   aplicar TRABAJO --voz N --cambia "frase" --por-texto "frase"     cambia una frase de la voz y sus anclas; luego se regraba (m531)
   aplicar TRABAJO --sugerir bucle    el cierre termina en el encuadre del gancho, si pasa los gates (C3D10, m460)
+  aplicar TRABAJO --elemento mundos.<mundo>.<pieza> --set claves:2.t=31.5      una pieza de mundo (m542); sus claves pueden
+                                     llevar `dice` (una frase de la voz): `tiempos` las ancla a la voz real
   aplicar TRABAJO --elemento portada_t --set valor=S|evento [--quitar valor]   la portada (cuadro 0) con rastro (m415)
   storyboard TRABAJO                 un cuadro por clave de cámara y por evento → storyboard/hoja.jpg (antes de la voz)
   voz | voz-falsa | descargar | partir | escuchar TRABAJO […]    → scripts/video.py (los mismos comandos de /video;
@@ -56,6 +58,7 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
 Exit: 0 ok · 1 gate o paso fallido · 2 uso incorrecto.
 """
 import argparse
+import copy
 import datetime
 import json
 import os
@@ -1163,6 +1166,15 @@ def revisar_guion(g, st, trabajo):
                           "`python3 scripts/video3d.py aplicar %s --sugerir bucle` (pone ese encuadre en la última clave del cierre y lo deja "
                           "solo si pasa los gates; m460)" % (m0, mf, rel(trabajo)))
 
+    # m542 · C3D2: el `dice` de una clave de pieza de mundo es una frase que dice una escena de ese mundo (o la que declara)
+    voz_de = {x["n"]: estimadas(x["voz"]) for x in loc}
+    for mid_k, pz_k, nombre_k, i_k, k in claves_con_dice(g):
+        if not any(buscar(voz_de.get(e.get("n")) or [], k["dice"], k.get("vez", 1)) for e in escenas_para_clave(g, mid_k, k)):
+            fallas.append("C3D2 mundo «%s», pieza «%s», %s[%d]: `dice` «%s» no lo dice %s" % (
+                mid_k, pz_k.get("id"), nombre_k, i_k, k["dice"], "la escena %s" % k["escena"] if k.get("escena") is not None else "ninguna escena de ese mundo"))
+        if not isinstance(k.get("t"), (int, float)) or isinstance(k.get("t"), bool):
+            fallas.append("C3D2 mundo «%s», pieza «%s», %s[%d]: además de `dice` lleva su `t` estimado (segundos del video): `tiempos` lo corrige con la voz real"
+                          % (mid_k, pz_k.get("id"), nombre_k, i_k))
     # m248: `hechos_voz` (opcional) = los ids verificados de lo que la voz afirma sin número; entregar los lleva a fuentes.md
     hv = g.get("hechos_voz")
     if hv is not None:
@@ -1306,11 +1318,61 @@ def en_tramos(maqueta, g, segmentos, total, de_escena):
     return out
 
 
+def claves_con_dice(g):
+    """m542: las entradas {t, …, dice} de las listas de una pieza de mundo (las `claves` de un ciclón, de un actor) →
+    [(id del mundo, pieza, nombre de la lista, índice, la entrada)]."""
+    out = []
+    for mid, mu in mundos_de(g).items():
+        for pz in (mu or {}).get("piezas") or []:
+            for nombre, v in pz.items():
+                if isinstance(v, list):
+                    out += [(mid, pz, nombre, i, k) for i, k in enumerate(v) if isinstance(k, dict) and isinstance(k.get("dice"), str) and k["dice"].strip()]
+    return out
+
+
+def escenas_para_clave(g, mid, k):
+    """Las escenas en cuya voz se busca el `dice` de una clave de pieza: la que declara (`escena: N`) o, en orden, las que
+    pasan en ese mundo (o cambian a él); si no hay ninguna, todas."""
+    esc = escenas_de(g)
+    if k.get("escena") is not None:
+        return [e for e in esc if e.get("n") == k["escena"]]
+    del_mundo = [e for e in esc if mundo_de_escena(g, e) == mid or any(cb.get("mundo") == mid for cb in e.get("cambios") or [])]
+    return del_mundo or esc
+
+
+def anclar_piezas(g, por_n):
+    """m542: una clave de una pieza de mundo puede llevar `dice` (una frase de la voz, como las de cámara; con `escena`,
+    `vez` y `al: "fin"` opcionales) además de su `t` estimado: aquí su `t` pasa a ser el segundo en que la voz lo dice, con
+    los tiempos estimados o con los reales. El ciclón de Mitch tocaba tierra 3 s antes que la voz porque sus `t` eran los
+    del video estimado. → una copia del guion con sus mundos anclados (el guion.json no se toca)."""
+    if not claves_con_dice(g):
+        return g
+    g = dict(g)
+    for campo in ("mundo", "mundos"):
+        if g.get(campo) is not None:
+            g[campo] = copy.deepcopy(g[campo])
+    for mid, pz, nombre, i, k in claves_con_dice(g):
+        t = None
+        for e in escenas_para_clave(g, mid, k):
+            x = por_n.get(e.get("n"))
+            pos = buscar(x["habladas"], k["dice"], k.get("vez", 1)) if x else None
+            if pos:
+                t = x["off"] + (x["habladas"][pos[1]]["end"] if k.get("al") == "fin" else x["habladas"][pos[0]]["start"])
+                break
+        if t is None:
+            raise ValueError("mundo «%s», pieza «%s», %s[%d]: la voz no dice «%s»" % (mid, pz.get("id"), nombre, i, k["dice"]))
+        k["t"] = cuadro(t)
+        for sobra in ("dice", "escena", "vez", "al"):
+            k.pop(sobra, None)
+    return g
+
+
 def construir(trabajo, g, loc, real, solo_escenas=None):
     """maqueta.json (referencias/diseno/maqueta3d.md) desde el guion y la línea de tiempo."""
     st = estado(trabajo)
     tl, total, avisos = linea_de_tiempo(trabajo, loc, real)
     por_n = {x["n"]: x for x in tl}
+    g = anclar_piezas(g, por_n)   # m542: las claves de pieza con `dice`, al segundo en que la voz lo dice
     escenas = [e for e in escenas_de(g) if not solo_escenas or e["n"] in solo_escenas]
 
     def momento(x, o, clave="dice", al=None):
@@ -2401,6 +2463,76 @@ def aplicar_bucle(a, trabajo, ruta, original, g):
     return 0
 
 
+def aplicar_pieza(a, trabajo, ruta, original, g):
+    """m542: `aplicar` no tocaba las piezas de un mundo (correr una clave del ciclón pidió un retoque del Workflow: 28 min y
+    6 agentes). --elemento mundos.<mundo>.<pieza> (o mundo.<pieza> con un solo mundo) --set RUTA=VALOR, donde RUTA es un
+    parámetro de la pieza o un camino dentro de él: `claves:2.t=31.5`, `claves:0.dice="tocó tierra"`, `tamano=1.2`.
+    --quitar RUTA lo quita. Mismo rastro en guion.ajustes y mismo deshacer si los gates fallan."""
+    partes = a.elemento.split(".")
+    mundos = mundos_de(g)
+    if partes[0] == "mundos" and len(partes) == 3:
+        mid, pid = partes[1], partes[2]
+    elif partes[0] == "mundo" and len(partes) == 2:
+        mid, pid = ("principal" if "principal" in mundos else next(iter(mundos))), partes[1]
+    else:
+        return falla("--elemento de una pieza de mundo va mundos.<mundo>.<pieza> (o mundo.<pieza> con un solo mundo)")
+    pz = next((p for p in (mundos.get(mid) or {}).get("piezas") or [] if p.get("id") == pid), None)
+    if pz is None:
+        return falla("el mundo «%s» no tiene la pieza «%s» (hay: %s)" % (mid, pid, ", ".join(p.get("id", "?") for p in (mundos.get(mid) or {}).get("piezas") or []) or "ninguna"))
+
+    def llegar(camino):
+        """«claves:2.t» → (el contenedor, la última clave)."""
+        pasos = []
+        for trozo in camino.split("."):
+            nombre, dos, idx = trozo.partition(":")
+            pasos.append(nombre)
+            if dos:
+                pasos.append(int(idx))
+        o = pz
+        for paso_ in pasos[:-1]:
+            o = o[paso_]
+        return o, pasos[-1]
+    antes, cambios, quita = {}, {}, []
+    try:
+        for par in a.set or []:
+            camino, igual, val = par.partition("=")
+            if not igual or not camino.strip():
+                return falla("--set va RUTA=VALOR («%s»)" % par)
+            o, ult = llegar(camino.strip())
+            antes[camino.strip()] = o[ult] if (isinstance(o, dict) and ult in o) or (isinstance(o, list) and isinstance(ult, int) and ult < len(o)) else None
+            o[ult] = valor_de(val)
+            cambios[camino.strip()] = o[ult]
+        for camino in a.quitar or []:
+            o, ult = llegar(camino.strip())
+            antes[camino.strip()] = o[ult] if isinstance(o, dict) and ult in o else None
+            if isinstance(o, dict):
+                o.pop(ult, None)
+            else:
+                del o[ult]
+            quita.append(camino.strip())
+    except (KeyError, IndexError, ValueError, TypeError) as ex:
+        return falla("la pieza «%s» no tiene ese camino (%s): va PARAMETRO, LISTA:I o LISTA:I.CAMPO" % (pid, ex))
+    if not cambios and not quita:
+        return falla("nada que aplicar: --set RUTA=VALOR o --quitar RUTA")
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": None, "elemento": a.elemento, "antes": antes,
+                                        "cambios": cambios, "quita": quita, "por": a.por or ""})
+    escribir(ruta, g)
+    ruta_t = os.path.join(trabajo, "tiempos.json")
+    con_voz = os.path.exists(ruta_t) and bool(leer(ruta_t).get("real"))
+    pasos = [["guion", trabajo, "--check"]] + ([["tiempos", trabajo]] if con_voz else [])
+    paso, fallas = gates_aplicar(pasos, con_voz)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        for p_ in pasos:
+            subprocess.run([sys.executable, os.path.abspath(__file__)] + p_, cwd=RAIZ, capture_output=True)
+        return falla("`%s` falla con el ajuste: deshecho (guion.json como estaba)" % paso[0])
+    print("ajuste aplicado · %s · %s%s · %s ok" % (a.elemento, json.dumps(cambios, ensure_ascii=False), " · quita %s" % ", ".join(quita) if quita else "",
+                                              " + ".join(p_[0] for p_ in pasos)))
+    return 0
+
+
 CLAVES_ANCLA = ("dice", "hasta_dice", "velo_dice", "salto_hora")
 
 
@@ -2528,6 +2660,8 @@ def cmd_aplicar(a):
         return falla("falta --elemento CLASE:I (o --agregar CLASE, --voz N, --sugerir bucle)")
     if a.elemento == "caption":
         return aplicar_caption(a, trabajo, ruta, original, g)
+    if a.elemento.split(".")[0] in ("mundo", "mundos"):
+        return aplicar_pieza(a, trabajo, ruta, original, g)
     if a.elemento == "portada_t":
         # m415: la portada (cuadro 0) es del guion, no de una escena: --set valor=S (segundos dentro del gancho) o
         # valor="evento"; --quitar valor la devuelve al cuadro 0. El rastro va en guion.ajustes como los demás

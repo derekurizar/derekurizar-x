@@ -1,7 +1,7 @@
 ---
 name: hilo-productor
 description: >-
-  Productor del flujo /hilo (@DerekUrizar). Consolida ajustes, corre scripts/ensamblar.py --check (gate G1–G8, carpeta de entrega con hilo.html, post.md, datos.json, contacto.png), aplica el gate de coherencia C1–C8 con la hoja de contacto, registra con scripts/memoria.py y cierra con make validate. Último agente del workflow.
+  Productor del flujo /hilo (@DerekUrizar). Consolida ajustes, corre scripts/ensamblar.py --check (gate G1–G10, carpeta de entrega con hilo.html, post.md, datos.json, contacto.png), aplica el gate de coherencia C1–C8 con la hoja de contacto, registra con scripts/memoria.py y cierra con make validate. Último agente del workflow.
 tools: Read, Write, Edit, Bash
 model: opus
 ---

@@ -5170,7 +5170,7 @@
       "archivo": "video/maqueta/capa.js",
       "problema": "La capa corta los subtítulos cada 26 caracteres sin respetar nombres de varias palabras: «la San Carlos» dejaba «Carlos.» solo; hubo que cambiar la voz («el mismo» → «ese»).",
       "propuesta": "No partir entre palabras de un nombre propio o sigla (lista de V16 / grafías) o aceptar un espacio duro (U+00A0) en el texto, como hace video.texto_srt con las cifras.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m471",
@@ -5951,7 +5951,7 @@
       "archivo": "scripts/maqueta3d.py",
       "problema": "El render encadenado del 9:16 se colgó en el cuadro 2239 (Runtime.callFunctionOn timed out) y el límite de 4675 s tardó ~5.7 h de reloj en cortarlo: el reloj del límite no cuenta el reposo de la Mac.",
       "propuesta": "Correr el render bajo `caffeinate -dimsu` en macOS desde maqueta3d.py, y un vigía de progreso: si `framesCompleted` no avanza en 120 s, cortar y reintentar una vez.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m542",
@@ -5962,7 +5962,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Las `claves[].t` de una pieza de mundo (ciclon) van en segundos absolutos del video estimado: con la voz real quedan corridas (el ciclón tocaba tierra 3 s antes que la voz) y una clave del cierre cayó antes de su tramo (M3D2). `aplicar` no toca piezas de mundo, así que hizo falta un retoque_visual del Workflow (28 min, 6 agentes).",
       "propuesta": "Que una clave de pieza acepte `dice` (como las de cámara) y `tiempos` la ancle a la voz real; mientras, que `aplicar` acepte `--elemento mundos.<mundo>.<pieza>`.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m543",
@@ -5984,7 +5984,7 @@
       "archivo": ".claude/workflows/video3d.js",
       "problema": "Con `mundos: [caribe, regreso]` el retoque_visual también corrigió rio-hondo (escenas 7 y 8) por la crítica.",
       "propuesta": "Limitar crítica y correcciones del retoque a los mundos de `args.mundos`; lo demás va a `mejoras` sin aplicar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m545",
@@ -6006,7 +6006,7 @@
       "archivo": "scripts/fuentes.py",
       "problema": "eird.org tuvo el informe de Mitch que sostuvo varias cifras y no está en la lista de fuentes.",
       "propuesta": "Sumar eird.org (UNDRR Américas) a desastres.",
-      "estado": "pendiente"
+      "estado": "hecha"
     }
   ]
 }

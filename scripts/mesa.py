@@ -1207,6 +1207,21 @@ def detener_render(pr):
         pr.wait()
 
 
+RE_RED_RENDER = re.compile(r"Fetched \d+ font face\(s\) for \"([^\"]+)\" from Google Fonts")
+
+
+def descargas_del_render(ruta_log):
+    """Regla 4 (cero dependencias externas en lo que se renderiza): las familias que HyperFrames bajó de Google Fonts en ese
+    render. HyperFrames sustituye las fuentes de sistema por una suya («Georgia» → EB Garamond, «Arial» → Inter…) y, si no
+    la tiene, la descarga: un `font-family` con un nombre de sistema en lo que se renderiza hace que el render toque la red
+    (19 renders de la mesa bajaron EB Garamond por un `Georgia` de respaldo; ola I, 2026-11-30)."""
+    try:
+        with open(ruta_log, encoding="utf-8", errors="ignore") as fh:
+            return sorted(set(RE_RED_RENDER.findall(fh.read())))
+    except OSError:
+        return []
+
+
 def render_hf(P, args, limite, ruta_log):
     """Un render con límite de tiempo → (código de salida, vencido). Si pasa `limite` segundos se detiene con todos sus
     procesos y devuelve (None, True); el registro queda en `ruta_log`."""
@@ -1219,6 +1234,9 @@ def render_hf(P, args, limite, ruta_log):
         finally:
             if pr.poll() is None:   # venció, o se interrumpió a mano: no queda huérfano
                 detener_render(pr)
+            for familia in descargas_del_render(ruta_log):
+                print("AVISO regla 4: el render bajó la fuente «%s» de Google Fonts (un `font-family` con un nombre de sistema en lo que se "
+                      "renderiza): las familias van solo de design/fonts/ con respaldo genérico (serif, sans-serif, monospace)" % familia)
 
 
 def hoja_de(ctx, mesas):
@@ -2656,7 +2674,7 @@ CSS_OFICIO = """.superficie{position:absolute;left:0;top:0;width:100%;height:100
 .carpeta .etq{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:$papel;padding:24px 40px 20px;text-align:center;color:$tinta}
 .carpeta .etq .mono{font-size:24px;font-weight:700}
 .carpeta .etq .cond{font-size:64px;margin-top:6px}
-.mano{font-family:'Instrument Serif',Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0}
+.mano{font-family:'Instrument Serif',serif;font-style:italic;text-transform:none;letter-spacing:0}
 .tec{opacity:0}
 .odo{display:inline-block;height:.94em;overflow:hidden;vertical-align:top}
 .odo b{display:block;font-weight:inherit}
@@ -2673,7 +2691,7 @@ CSS_OFICIO = """.superficie{position:absolute;left:0;top:0;width:100%;height:100
 .flip .dorso{position:absolute;left:0;top:0;right:0;bottom:0;transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:$papel2;padding:28px 36px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:12px solid $cafe}
 .flip .dorso .k{font-size:24px;color:$sepia;font-weight:600}
 .flip .dorso .mano{font-size:88px;line-height:.98;color:$tinta}
-.flip .dorso .mano2{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:46px;line-height:1.05;color:$sepia2}
+.flip .dorso .mano2{font-family:'Instrument Serif',serif;font-style:italic;font-size:46px;line-height:1.05;color:$sepia2}
 .cita .w.tapa{color:$tinta;background-image:linear-gradient($tinta,$tinta);background-repeat:no-repeat;background-position:100% 0;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .cita.grab{background:$mesa2;border:1px solid $filo;border-left:14px solid $acento;color:$papel}
 .cita.grab .q{color:$papel}
@@ -2728,7 +2746,7 @@ CSS_OFICIO = """.superficie{position:absolute;left:0;top:0;width:100%;height:100
 .etapas .mk{position:absolute;right:30px;background:$acento;color:$tinta;padding:8px 14px 6px;font-size:30px;box-shadow:0 10px 22px rgba(0,0,0,.5)}
 .cambio{background:$hoja;padding:26px 30px 30px;color:$tinta}
 .cambio .k{font-size:22px;color:$sepia;font-weight:700}
-.cambio .x{font-family:'Instrument Serif',Georgia,serif;font-size:44px;line-height:1.25;margin-top:14px}
+.cambio .x{font-family:'Instrument Serif',serif;font-size:44px;line-height:1.25;margin-top:14px}
 .cambio .q{position:relative;display:inline-block}
 .cambio .q i{position:absolute;left:-3px;right:-3px;top:54%;height:5px;background:$tinta;transform-origin:0 50%;transform:scaleX(0)}
 .cambio .p{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:36px;background:linear-gradient(transparent 52%,$acento 52%)}

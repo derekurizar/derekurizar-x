@@ -1,16 +1,16 @@
 export const meta = {
   name: 'plano',
   description: 'El paso «Plano» de la mesa de archivo vertical: el video-realizador escribe plano.json (qué pieza entra con cada oración) y deja `plano --check` en 0.',
-  whenToUse: 'Tras `<flujo>.py tiempos` con la voz real y antes de `grabar`, en todo video con "realizacion": "mesa". args: {trabajo, notas, sin_juez, sin_constructor, sin_pasos, permitir_fallback}. Si la falla está solo dentro de un tablero, prueba el arreglo de pasos (probar → aplicar → tiempos) y, si pasa, sigue al juez (pasos en el retorno). Devuelve plano_listo o plano_pendiente + fallas y la nota del último intento (con requiere: \"retoque_guion\" y escenas si la falla dentro del tablero sigue), y juez (lo que unos ojos frescos vieron en la hoja de golpes).',
+  whenToUse: 'Tras `<flujo>.py tiempos` con la voz real y antes de `grabar`, en todo video con "realizacion": "mesa". args: {trabajo, notas, sin_juez, sin_constructor, sin_pasos, permitir_fallback}. Si la falla está solo dentro de un tablero, prueba el arreglo de pasos (probar → aplicar → tiempos) y, si pasa, sigue al juez (pasos en el retorno). Devuelve plano_listo o plano_pendiente + fallas y la nota del último intento (con requiere: retoque_guion y escenas si la falla dentro del tablero sigue), y juez (lo que unos ojos frescos vieron en la hoja de golpes).',
   phases: [
-    { title: 'Plano', detail: 'video-realizador: plano.json desde el digesto (video.py plano --digesto): el cuadro 0 con sujeto, una pieza por oración con su `dice`, mesas con `titulo`, los tableros solos, la jerarquía de personas con sus alegatos atribuidos; baja los recursos que falten; gate video.py plano --check --hoja (MV1–MV22; el cuadro 0 a sangre con la foto del gancho, MV22) y su RETORNO; ≤ 2 reparaciones' },
+    { title: 'Plano', detail: 'video-realizador: plano.json desde el digesto (video.py plano --digesto): el cuadro 0 con sujeto, una pieza por oración con su `dice`, mesas con `titulo`, los tableros solos, la jerarquía de personas con sus alegatos atribuidos; baja los recursos que falten; gate video.py plano --check --hoja (MV1–MV26; el cuadro 0 a sangre con la foto del gancho, MV22) y su RETORNO; ≤ 2 reparaciones' },
     { title: 'Pasos', detail: 'm387: si lo único que falla está dentro de un tablero (requiere retoque_guion), el realizador propone el arreglo de pasos (orden de la voz, un paso por oración larga, sin tocar ninguna voz), lo prueba con <flujo>.py probar y, si pasa, aplicar + tiempos + plano --check en 0, y sigue al juez; si no, plano_pendiente con requiere: retoque_guion. args.sin_pasos lo salta' },
     { title: 'Constructor', detail: 'OPCIONAL y acotado: si el realizador dejó briefs (≤ 2) —la mesa necesita una pieza que su catálogo no tiene (motor «mesa»: un objeto, una animación, una cifra, una gráfica) o la maqueta 3D algo de su vocabulario—, un mesa-constructor (mesa_modulo.py check → registrar) o un maqueta-constructor (maqueta_modulo.py) lo escribe UNA vez, y el realizador lo usa (una vuelta). args.sin_constructor lo salta' },
     { title: 'Juez', detail: 'historia-oyente en modo plano (sonnet): lee SOLO plano.md, la hoja de golpes, como quien ve el video por primera vez, y anota dónde la pantalla adelanta, contradice o no acompaña a la voz; lo que bloquea vuelve al realizador UNA vez (m183). args.sin_juez lo salta' },
   ],
 }
 
-// Guías: referencias/flujo-mesa.md y referencias/roles/video-realizador.md. Los gates viven en scripts/video_hf.py (MV1–MV14,
+// Guías: referencias/flujo-mesa.md y referencias/roles/video-realizador.md. Los gates viven en scripts/video_hf.py (MV1–MV26,
 // sobre los datos: nunca sobre píxeles) y scripts/mesa.py.
 
 // ── Argumentos ───────────────────────────────────────────────────────────────

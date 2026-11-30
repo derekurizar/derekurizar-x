@@ -1,5 +1,5 @@
 ---
-description: El mapa de un dato — la saga de /video-3d en modo relieve (9:16 + 4:5, 45–60 s): los 22 departamentos (o los municipios de UNO) vistos desde arriba en un gradiente, con su nombre, y el peor que se levanta; sin pista busca, verifica y elige el tema solo (uso — /relieve [tema|pista] [sin-voz])
+description: "El mapa de un dato — la saga de /video-3d en modo relieve (9:16 + 4:5, 45–60 s): los 22 departamentos (o los municipios de UNO) vistos desde arriba en un gradiente, con su nombre, y el peor que se levanta; sin pista busca, verifica y elige el tema solo (uso — /relieve [tema|pista] [sin-voz])"
 ---
 
 # /relieve $ARGUMENTS

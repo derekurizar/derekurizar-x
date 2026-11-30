@@ -20,6 +20,7 @@ m273, m275, m277; 2026-11-16), sin render ni red (≈ 3 s):
 Exit 0 ok · 1 falla. Uso: python3 scripts/pruebas/maqueta_relieve.py"""
 import copy
 import os
+import shutil
 import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -185,6 +186,16 @@ _fin = [sys.executable, "-c", "import time; print('@hf-progress ' + '{\"code\": 
 _medio = [sys.executable, "-c", "import time; print('@hf-progress ' + '{\"code\": \"capture\", \"done\": 5, \"total\": 10}', flush=True); time.sleep(20)"]
 ok(M3.correr_vigilado(_fin, RAIZ, None, 60, 1.5)[0].returncode == 0, "m408: a un cuadro del final la captura ya terminó; el vigía no debía detenerla")
 ok(M3.correr_vigilado(_medio, RAIZ, None, 60, 1.5)[0].returncode == M3.VIGIA_RC, "m408: una captura a la mitad sin cuadros nuevos sí la detiene el vigía")
+# m541: (1) los cuadros de otra fase (extract_video: la placa) no dan la captura por terminada: una captura a la mitad tras
+# extraer 10 de 10 se detiene; (2) HyperFrames reintentando por dentro (vuelve a start_browsers y a capture sin pasar del
+# cuadro en que se quedó) no renueva el reloj; (3) en macOS el render corre bajo caffeinate
+_placa = [sys.executable, "-c", "import time\nprint('@hf-progress ' + '{\"code\": \"extract_video\", \"done\": 10, \"total\": 10}', flush=True)\n"
+          "print('@hf-progress ' + '{\"code\": \"capture\", \"done\": 4, \"total\": 10}', flush=True); time.sleep(20)"]
+_reintenta = [sys.executable, "-c", "import time\nprint('@hf-progress ' + '{\"code\": \"capture\", \"done\": 6, \"total\": 20}', flush=True)\n"
+              "for i in range(40):\n print('@hf-progress ' + '{\"code\": \"%s\", \"done\": %d, \"total\": 20}' % (('start_browsers', 0) if i % 2 else ('capture', 3)), flush=True); time.sleep(0.5)"]
+ok(M3.correr_vigilado(_placa, RAIZ, None, 60, 1.5)[0].returncode == M3.VIGIA_RC, "m541: con la placa ya extraída, una captura a la mitad sin cuadros nuevos sí la detiene el vigía")
+ok(M3.correr_vigilado(_reintenta, RAIZ, None, 60, 1.5)[0].returncode == M3.VIGIA_RC, "m541: los reintentos internos sin un cuadro nuevo no renuevan el reloj del vigía")
+ok(M3.despierto(["x"]) == (["caffeinate", "-dimsu", "x"] if sys.platform == "darwin" and shutil.which("caffeinate") else ["x"]), "m541: en macOS el render corre bajo caffeinate")
 
 for x in F:
     print("FALLA", x)

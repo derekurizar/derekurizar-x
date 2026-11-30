@@ -58,7 +58,7 @@ La guía es `referencias/flujo-sabias.md`. Nunca publiques. Nunca generes músic
      reiniciar Claude Code (los agentes se cargan al arrancar); el plano no se relanza con `permitir_fallback`: un
      realizador sin su agente triplica el contexto. El
      `video-realizador` escribe `<TRABAJO>/plano.json` (qué pieza entra con cada oración) y deja
-     `python3 scripts/sabias.py plano <TRABAJO> --check --hoja` en 0 (MV1–MV14). Con `plano_listo`, muestra
+     `python3 scripts/sabias.py plano <TRABAJO> --check --hoja` en 0 (MV1–MV26). Con `plano_listo`, muestra
      `<TRABAJO>/plano.md` y sigue; con `plano_pendiente`, muestra las `fallas` y relánzalo (conserva el plano). Lo que
      falle en pantalla se arregla en el plano, nunca en el guion ni en la voz. `grabar`, `montar` y `revisar` despachan
      solos a la mesa (render con un proceso, ≈ 1.6× la duración por formato; `revisar` deja `revision/mesa_<formato>_N.jpg`);

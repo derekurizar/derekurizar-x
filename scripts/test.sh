@@ -27,7 +27,7 @@
 #          El modo mito se retiró el 2026-11-14: W13 con la tabla MODOS rota, un TRABAJO con «modo: mito» se rechaza
 #          («modo retirado») y el modelo `producto` de la calculadora sigue.
 #        · /sabias: gate S1–S3 sobre el dato de prueba (negativos), M13 y make sabias-fixture.
-#        · /video-3d: M3D del motor, C3D1–C3D11 con sus negativos sobre la maqueta corta y make video3d-fixture.
+#        · /video-3d: M3D del motor, C3D1–C3D19 con sus negativos sobre la maqueta corta y make video3d-fixture.
 #        · la maqueta 3D en la mesa de archivo (`maqueta` a nivel de mesa en plano.json): YT20–YT24 / MV15–MV19 con sus
 #          negativos sobre un plano sintético; make video-fixture-maqueta (sin RAPIDO).
 #        · la mesa de archivo sobre un plano congelado (scripts/pruebas/mesa_congelada.py, en RAPIDO): un negativo por
@@ -2080,7 +2080,7 @@ if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   make sabias-fixture (RAPIDO=1)"; el
   paso "sabias.py entregar sin créditos de voz y sin --salida no entrega (voz falsa)" bash -c "! python3 scripts/sabias.py entregar sesiones/_fixture_sabias/trabajo >/dev/null 2>&1"
 fi
 
-# ---------- /video-3d: la maqueta que vuela (C3D1–C3D11 del guion, M3D1–M3D11 del motor, M21) ----------
+# ---------- /video-3d: la maqueta que vuela (C3D1–C3D19 del guion, M3D1–M3D21 del motor, M21) ----------
 V3T="$TMP/video3d"
 v3d_copia() { rm -rf "$V3T"; mkdir -p "$V3T/base" "$V3T/audio"; cp sesiones/_fixture_video3d/guion.json sesiones/_fixture_video3d/video3d.json "$V3T/"; cp sesiones/_fixture_video3d/datos.json "$V3T/base/datos.json"; }
 v3d_ok() { v3d_copia && python3 scripts/video3d.py guion "$V3T" --check; }
@@ -2091,7 +2091,7 @@ v3d_neg() {  # v3d_neg 'mutación python sobre g' 'texto esperado en la falla'
   grep -qF "$2" <<<"$out"
 }
 paso "maqueta3d.py check sobre la maqueta del motor (M3D, 9:16 y 4:5)" python3 scripts/maqueta3d.py check video/maqueta/fixture/maqueta.json
-paso "video3d.py guion --check sobre la maqueta de /video-3d (C3D1–C3D11 + M3D)" v3d_ok
+paso "video3d.py guion --check sobre la maqueta de /video-3d (C3D1–C3D19 + M3D)" v3d_ok
 paso "C3D2 rechaza un pin cuya frase la voz no dice" v3d_neg 'g["escenas"][1]["marcas"][0]["dice"]="Puerto Barrios"' "C3D2 escena 2"
 paso "V2 rechaza un número sin respaldo en la voz" v3d_neg 'g["escenas"][1]["texto"]="El terremoto empezó aquí, cerca de Los Amates. Fue de magnitud 8.9."; g["escenas"][1]["cifras"]=[]' "V2 escena 2"
 paso "C3D6 rechaza un gancho sin evento en el cuadro cero" v3d_neg 'g["escenas"][0]["eventos"][0]["dice"]="una falla"' "C3D6 el gancho es un evento"
@@ -2606,6 +2606,8 @@ paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del dis
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
 paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--voz/--sugerir, veto H37, caption con respaldo, disputa, m535)" python3 scripts/pruebas/olai_video3d.py
 paso "ola I · herramientas de la maqueta (lista_numeros, camara_prueba y base_prueba, _prueba y la maqueta sin el módulo, ambiente que no cabe, M3D18 por parte, M3D21, antes_m)" python3 scripts/pruebas/olai_maqueta.py
+paso "ola I · subtítulos: un nombre propio no se parte y la regla es la misma en comun.js, capa.js y video_hf.py (m470)" python3 scripts/pruebas/olai_subtitulos.py
+paso "ola I · regla 4 en lo que renderiza HyperFrames: ninguna familia tipográfica fuera de design/fonts/ (un «Georgia» de respaldo bajaba EB Garamond de Google Fonts)" python3 scripts/pruebas/olai_sin_red.py
 paso "/video-3d · serie de 2 o 3 partes (preparar --serie, S3D1–S3D5, invitación y letrero de la Parte 1) y el estilo dominante (C3D1)" python3 scripts/pruebas/video3d_serie.py
 paso "/video-3d · motor Blender: geografía del set y anotaciones sobre la placa (gates, mundo_placa) y la tinta de la capa por tramo" python3 scripts/pruebas/maqueta_blender_geografia.py
 paso "ola 1 · métricas (partes de serie y largos, 3D, duracion|promesa|plataforma, vistas por día)" python3 scripts/pruebas/ola1_metricas.py

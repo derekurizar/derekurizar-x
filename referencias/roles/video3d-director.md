@@ -144,7 +144,7 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
    cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres, sin anunciar el final, con su cámara que vuelve al gancho) y el
    `caption` (tiktok, instagram, facebook, shorts) con su `palabra_clave` (obligatoria, V19 m218: 1–3 palabras que la
    gente busca, en los primeros 100 caracteres de `caption.tiktok`).
-6. `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 fallas (C3D1–C3D19, V2–V5 y M3D1–M3D19 en 9:16 y 4:5, cada tramo con sus gates). Luego
+6. `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 fallas (C3D1–C3D19, V2–V5, H37 y M3D1–M3D21 en 9:16 y 4:5, cada tramo con sus gates). Luego
    `python3 scripts/video3d.py storyboard <TRABAJO>` y UNA lectura de `storyboard/hoja_9x16.jpg`: ¿cada cuadro muestra lo
    que su frase dice?
 7. Si al escribir aparece algo que el catálogo no tiene, devuélvelo en `briefs` (el Workflow llama al constructor UNA
@@ -190,6 +190,9 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
   horizonte; el último cuadro de cada tramo se mira en el storyboard (aviso M3D21).
 - **Quién se ve** (usuario, 2026-11-27; m491): si la voz habla de mujeres, las figuras que las representan son el
   objeto `mujer`, no `persona` (aviso 3C13).
+- **Lo que una pieza hace en el tiempo se ancla a la voz** (m542): cada entrada de sus `claves` lleva, además de su `t`
+  estimado, el `dice` de la frase en que pasa (el ciclón toca tierra cuando la voz lo dice); sin `dice`, con la voz real
+  queda corrido.
 - **Un mundo solo lleva claves del catálogo** (m535): lo que quieras anotar va en `mundos.<id>.notas` (texto libre);
   cualquier otra clave suelta falla en `guion --check`.
 - **Un esquema no se lee como lugar real**: sin nombres reales en sus lugares, con su aviso.

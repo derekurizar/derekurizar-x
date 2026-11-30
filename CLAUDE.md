@@ -144,8 +144,8 @@ El lenguaje de todos los videos menos `/video-3d` (`referencias/flujo-mesa.md`; 
   persona o institución, lugar en el mapa, fecha, cifra con su rótulo, red de personas, barra) **y se queda quieta**.
   La cámara no se mueve.
 - **Paso «Plano»**: después de la voz real (`tiempos`) y antes de `grabar`, el Workflow `plano` lanza al
-  `video-realizador`, que escribe `plano.json` y deja `<flujo>.py plano <TRABAJO> --check --hoja` en 0 (MV1–MV19; en
-  16:9, YT13–YT24). Lo que falle en pantalla se arregla en el plano, nunca en el guion ni en la voz.
+  `video-realizador`, que escribe `plano.json` y deja `<flujo>.py plano <TRABAJO> --check --hoja` en 0 (MV1–MV26; en
+  16:9, YT13–YT26). Lo que falle en pantalla se arregla en el plano, nunca en el guion ni en la voz.
 - **Lo que no tiene pieza propia va como tablero** (`cuenta`, `explica`, `tarjeta`, `ranking`, `mapa`, `escala`,
   `tiempo`, `hemiciclo`, `vias`…), grabado limpio con el motor propio (`scripts/video_grabar.js`).
 - **Repliegue por corte** cuando la pieza que entra no cabe; nunca para dar ritmo, nunca animando la escala.

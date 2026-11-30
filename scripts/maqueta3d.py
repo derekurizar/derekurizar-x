@@ -1854,6 +1854,14 @@ def captura_terminada(estado):
     return estado.get("fase") == "capture" and estado.get("total", 0) > 0 and estado.get("hecho", -1) >= estado["total"] - 1
 
 
+def despierto(cmd):
+    """m541: en macOS un render largo corre bajo `caffeinate -dimsu`: si la Mac se duerme, el render se congela y el reloj
+    del límite tampoco corre (un límite de 4,675 s tardó ≈ 5.7 h de reloj en cortar). MAQUETA_SIN_CAFFEINATE=1 lo apaga."""
+    if sys.platform == "darwin" and not os.environ.get("MAQUETA_SIN_CAFFEINATE") and shutil.which("caffeinate"):
+        return ["caffeinate", "-dimsu"] + list(cmd)
+    return list(cmd)
+
+
 def correr_vigilado(cmd, cwd, registro, limite, vigia):
     """m370: como correr() con límite, pero leyendo el progreso de HyperFrames (`@hf-progress {…}`) mientras corre: desde
     que arranca el navegador (start_browsers / capture), si en `vigia` segundos no sale un cuadro nuevo, lo da por colgado,
@@ -1861,8 +1869,8 @@ def correr_vigilado(cmd, cwd, registro, limite, vigia):
     capturar nada; al reintentar tardó 27 s."""
     import threading
     t0 = time.time()
-    pr = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
-    lineas, estado = [], {"fase": None, "hecho": -1, "total": 0, "ultimo": time.time(), "espera_desde": None, "espera": 0.0}
+    pr = subprocess.Popen(despierto(cmd), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    lineas, estado = [], {"fase": None, "hecho": -1, "total": 0, "ultimo": time.time(), "espera_desde": None, "espera": 0.0, "capturo": False, "por_fase": {}}
 
     def leer():
         for ln in pr.stdout:
@@ -1881,13 +1889,29 @@ def correr_vigilado(cmd, cwd, registro, limite, vigia):
                     d = json.loads(m.group(1))
                 except ValueError:
                     continue
-                if d.get("code") != estado["fase"] or int(d.get("done", -1)) > estado["hecho"]:
-                    estado["ultimo"] = time.time()
-                estado["fase"], estado["hecho"] = d.get("code"), max(estado["hecho"], int(d.get("done", -1)))
+                # m541: el avance se lleva POR FASE y, una vez que la captura empezó, solo un cuadro nuevo DE LA CAPTURA cuenta.
+                # Antes `hecho` era el máximo de cualquier fase: los cuadros de `extract_video` (la placa: tantos como el
+                # video) dejaban la captura «terminada» desde su primer cuadro y el vigía apagado en todo render con placa; y
+                # HyperFrames, cuando una llamada al navegador pasa su tiempo (Runtime.callFunctionOn timed out), vuelve a
+                # `start_browsers` y a `capture` sin sacar cuadros: cada cambio de fase renovaba el reloj (el 9:16 de Mitch
+                # se quedó en el cuadro 2239 hasta que lo cortó el límite, horas después)
+                code = d.get("code")
                 try:
-                    estado["total"] = int(float(d.get("total") or 0)) or estado["total"]
+                    done = int(float(d.get("done", -1)))
                 except (TypeError, ValueError):
-                    pass
+                    done = -1
+                nuevo_max = done > estado["por_fase"].get(code, -1)
+                if (code == "capture" and nuevo_max) or (code != estado["fase"] and not estado["capturo"]) or (code != "capture" and not estado["capturo"] and nuevo_max):
+                    estado["ultimo"] = time.time()
+                estado["por_fase"][code] = max(estado["por_fase"].get(code, -1), done)
+                estado["fase"] = code
+                estado["hecho"] = estado["por_fase"].get("capture", -1)
+                if code == "capture":
+                    estado["capturo"] = estado["capturo"] or done > 0
+                    try:
+                        estado["total"] = int(float(d.get("total") or 0)) or estado["total"]
+                    except (TypeError, ValueError):
+                        pass
     hilo = threading.Thread(target=leer, daemon=True)
     hilo.start()
     rc, nota = None, ""
@@ -1922,7 +1946,7 @@ def correr(cmd, cwd, registro=None, limite=None):
     if limite is None:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     else:
-        pr = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        pr = subprocess.Popen(despierto(cmd), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
         try:
             out, err = pr.communicate(timeout=limite)
             p = subprocess.CompletedProcess(cmd, pr.returncode, out, err)

@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Montaje', detail: 'youtube-editor: montaje.json desde el borrador (las marcas del formato corto ya quitadas): quitar, recortar (frases e incisos literales, en silencios ≥ 80 ms, sin partir nombres), puentes (1–2 oraciones con hechos, foto y titular, sin anunciar), promesa global, títulos de capítulo, título y descripción de YouTube; gate youtube.py montaje --check (YT1–YT8, YT11) y su RETORNO' },
     { title: 'Oyente', detail: 'historia-oyente en modo largo: el video entero de corrido (youtube.py digesto --para oyente); repeticiones, saltos y confusiones; vuelve a oír tras cada corrección' },
-    { title: 'Plano', detail: 'solo con desde: "plano" (tras youtube.py armar): un youtube-realizador por capítulo en paralelo escribe plano_<N>.json, el guion visual de la mesa de archivo del 16:9 (con cada oración entra una pieza que la voz nombra: foto, recorte, documento, persona, institución, lugar, fecha, cifra), y baja los recursos que falten (historia.py leer, foto, pagina); gate youtube.py plano --check (YT13–YT25, sobre los datos: nunca sobre píxeles ni cámara); un cierre resuelve lo que quede entre capítulos' },
+    { title: 'Plano', detail: 'solo con desde: "plano" (tras youtube.py armar): un youtube-realizador por capítulo en paralelo escribe plano_<N>.json, el guion visual de la mesa de archivo del 16:9 (con cada oración entra una pieza que la voz nombra: foto, recorte, documento, persona, institución, lugar, fecha, cifra), y baja los recursos que falten (historia.py leer, foto, pagina); gate youtube.py plano --check (YT13–YT26, sobre los datos: nunca sobre píxeles ni cámara); un cierre resuelve lo que quede entre capítulos' },
     { title: 'Constructor', detail: 'solo con desde: "plano", OPCIONAL y acotado (como el paso «Plano» del vertical): si los realizadores dejaron briefs (≤ 2 en todo el video) —la mesa necesita una pieza que su catálogo no tiene (motor «mesa»: un objeto, una animación, una cifra, una gráfica, una miniatura 3D) o la maqueta 3D algo de su vocabulario—, un mesa-constructor o un maqueta-constructor lo escribe UNA vez y el realizador de ese capítulo lo usa (una vuelta). args.sin_constructor lo salta' },
     { title: 'Crítica', detail: 'video-critico en modo largo: repeticion, continuidad, uniones, ritmo, promesa, claridad (Y-C1–Y-C6); cada confusión y salto del oyente se resuelve o se justifica; arreglos probados con youtube.py probar que el editor aplica tal cual con youtube.py aplicar; ≤ 2 vueltas (1 en retoque), desde la 2 acotadas; con «pasa», las mejoras ya probadas se aplican solas y el gate se repite' },
   ],
@@ -172,7 +172,7 @@ S.modulo = {
 const rel = (p) => String(p || '').replace(/^\.\//, '').replace(/^.*?\/(?=sesiones\/)/, '')
 const fallasDe = (r) => (r.fallas && r.fallas.length) ? r.fallas : ['el gate `youtube.py montaje --check` falló sin detalle: córrelo y copia sus líneas FALLA']
 
-// ── 0. Plano (desde: "plano"): el guion visual del 16:9. Con cada oración entra una pieza que la voz nombra (YT13–YT19) ──
+// ── 0. Plano (desde: "plano"): el guion visual del 16:9. Con cada oración entra una pieza que la voz nombra (YT13–YT26) ──
 if (PLANO) {
   phase('Plano')
   const PREFIJOS = ['yta', 'ytb', 'ytc', 'ytd', 'yte', 'ytf', 'ytg', 'yth', 'yti', 'ytj', 'ytk', 'ytl']

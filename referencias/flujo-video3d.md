@@ -140,6 +140,9 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   los objetos se construyen antes que los eventos, que reciben lo ya registrado; un brief con `modificar: true` cambia
   un módulo que ya existe. Con el estilo en duda, los cuadros de `estilos/` se rehacen con las piezas ya construidas
   antes de preguntar (m538).
+- **Retoque visual acotado** (m544): `args.solo_mundos` (ids, de cualquier escala) deja la crítica y sus correcciones en
+  esos mundos; lo que el crítico vea en otro vuelve en `fuera_de_alcance`, sin aplicar. Sin él, el retoque es del video
+  entero.
 - **Retoque visual sin voz** (m498): `desde: "retoque_visual"` corre `tiempos` solo si ya hay audio; antes de la voz
   cierra con `guion --check` y el storyboard.
 
@@ -337,6 +340,12 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
 - **`--agregar CLASE`** (`marcas`, `cifras`, `anotaciones`, `eventos`, `camara`): crea un elemento nuevo en la escena con
   sus `--set`; mismo rastro (`antes: null`) y mismo deshacer (m514).
 - **`--elemento caption --set tiktok="…"`:** corrige el texto de publicación sin tocar los tiempos (m467).
+- **`--elemento mundos.<mundo>.<pieza> --set RUTA=VALOR`** (o `mundo.<pieza>` con un solo mundo): ajusta una pieza de
+  mundo; `RUTA` es un parámetro o un camino dentro de él (`claves:2.t=31.5`, `claves:0.dice="tocó tierra"`). **Una clave
+  de pieza puede llevar `dice`** (una frase de la voz, con `escena`, `vez` y `al: "fin"` opcionales) además de su `t`
+  estimado: `guion --check` y `tiempos` ponen su `t` en el segundo en que la voz lo dice (C3D2 lo exige dicho por una
+  escena de ese mundo). Así lo que una pieza hace en el tiempo —la trayectoria de un ciclón, un actor por claves— no se
+  corre con la voz real (m542).
 - **`--voz N --cambia "frase" --por-texto "frase"`:** para una retoma que pide otra frase (V23): cambia el texto de la
   escena, la narración y toda ancla que la cite; corre `guion --check` y deja dicho qué regrabar (`voz --sueltas N`) (m531).
 
@@ -403,7 +412,7 @@ Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura,
 
 ## Crítico en «Modo 3D»
 
-El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C8: el cuadro
+El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C13: el cuadro
 cero, la concordancia, un protagonista, el estilo, lo dibujado también se afirma, el bucle, quien no sabe nada y lo que
 se lee tres veces). Prueba cada arreglo en una copia del TRABAJO antes de proponerlo.
 
@@ -467,7 +476,10 @@ de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
 - **Vigía del render (m370):** desde que arranca el navegador, si en 90 s no sale un cuadro nuevo (el progreso
   `@hf-progress` de HyperFrames), el render se da por colgado, se detiene y se reintenta UNA vez antes de fallar (el
   tramo garita-2 del trébol esperó 1261 s sin capturar nada; al reintentar, 27 s). `MAQUETA_VIGIA_S=<segundos>` lo cambia
-  (0 lo apaga). La captura que llegó a su último cuadro, o a uno del final, ya terminó: lo que sigue (codificar, encadenar
+  (0 lo apaga). El avance se lleva por fase y, con la captura ya empezada, solo cuenta un cuadro nuevo de la captura: ni
+  los cuadros de la placa que se extrae ni los reintentos internos de HyperFrames renuevan el reloj (m541: el 9:16 de
+  Mitch se quedó en el cuadro 2239 hasta que lo cortó el límite). En macOS el render corre bajo `caffeinate -dimsu`: si
+  la Mac se duerme, el render y el reloj del límite se congelan (`MAQUETA_SIN_CAFFEINATE=1` lo apaga). La captura que llegó a su último cuadro, o a uno del final, ya terminó: lo que sigue (codificar, encadenar
   la placa) no lo cuenta el vigía, solo el límite (m402, m408, m417: la placa encadenada se «colgaba» en 2633 de 2634).
 - **Un render a la vez por usuario (m340):** HyperFrames tiene un candado; si otra sesión está renderizando, el tramo
   ESPERA. En Atitlán (2026-11-17) el tramo «lago-6» (mundo pais, 7.6 s) marcó 267 s y 274 s, pero su captura fueron 13.6 s

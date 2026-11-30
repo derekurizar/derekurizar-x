@@ -52,7 +52,7 @@ el mapa, una fecha, una cifra con su rótulo. La cámara no se mueve nunca para 
 2. **Plano** (0 créditos, ≈ 15–30 min): `Workflow({name: "youtube", args: {trabajo, desde: "plano", capitulos: N}})`
    (N = capítulos de `capitulos.json`).
    - Un `youtube-realizador` por capítulo escribe `plano_<N>.json` y baja los recursos que falten; un cierre deja
-     `python3 scripts/youtube.py plano <TRABAJO> --check` en 0 fallas (YT13–YT19). Guía: `referencias/roles/youtube-realizador.md`.
+     `python3 scripts/youtube.py plano <TRABAJO> --check` en 0 fallas (YT13–YT26). Guía: `referencias/roles/youtube-realizador.md`.
    - Con `plano_pendiente`, muestra las fallas y pregunta.
 3. `python3 scripts/youtube.py plano <TRABAJO> --check --hoja` escribe `plano.md` («la voz dice | entra en pantalla»).
    Léela entera antes de renderizar: el gate cuenta piezas, no juzga si la pieza es la correcta. Busca fotos de personas
@@ -95,5 +95,5 @@ el mapa, una fecha, una cifra con su rótulo. La cámara no se mueve nunca para 
 - No se reordena una parte y no se recorta una cita.
 - El usuario aprueba el montaje y elige la miniatura antes de gastar créditos o entregar.
 - En el 16:9 no hay subtítulos quemados (van en el `.srt`) ni cámara que se mueva: el ritmo lo dan las piezas que entran
-  cuando la voz las nombra. No se entrega un largo con YT13–YT19 en falla.
+  cuando la voz las nombra. No se entrega un largo con YT13–YT26 en falla.
 - Antes de rehacer un video entero con un estilo nuevo, un piloto de 60–90 s que el usuario apruebe.

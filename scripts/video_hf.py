@@ -1497,13 +1497,31 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
 VACIAS = set("a al con de del e el en es la las lo los o para por que se su sus u un una y".split())
 
 
+RE_MAYUS = re.compile(r"^[A-ZÁÉÍÓÚÑÜ]")
+
+
 def trocear(ps):
-    """Los subtítulos en trozos de ≤ 26 caracteres (como video/comun.js): corta tras puntuación fuerte y no deja una palabra vacía al final."""
+    """Los subtítulos en trozos de ≤ 26 caracteres (como video/comun.js): corta tras puntuación fuerte y no deja una palabra
+    vacía al final. m470: un nombre propio de varias palabras no se parte («…la San | Carlos.»): si el corte cae entre dos
+    palabras con mayúscula y la primera no cierra una oración, la racha con mayúscula del final pasa entera al trozo
+    siguiente (con la palabra vacía que la precede), salvo que no quepa en un renglón. La misma regla vive en
+    video/comun.js y video/maqueta/capa.js."""
     out, cur = [], []
     for p in ps:
         largo = len(" ".join(x["text"] for x in cur)) + len(p["text"]) + 1
         if cur and largo > 26:
-            lleva = [cur.pop()] if len(cur) > 1 and VD._plano(cur[-1]["text"]) in VACIAS else []
+            k = len(cur)
+            if RE_MAYUS.match(p["text"]):
+                while k > 1 and RE_MAYUS.match(cur[k - 1]["text"]) and not re.search(r"[.,?!:;…]$", cur[k - 1]["text"]):
+                    k -= 1
+            if len(" ".join(x["text"] for x in cur[k:])) + len(p["text"]) + 1 > 26:   # el nombre no cabe en un renglón: se corta como antes
+                k = len(cur)
+            if k > 1 and VD._plano(cur[k - 1]["text"]) in VACIAS:
+                k -= 1
+            if all(VD._plano(x["text"]) in VACIAS for x in cur[:k]):   # no deja atrás un trozo de solo «de», «la»
+                k = len(cur)
+            lleva = cur[k:]
+            del cur[k:]
             out.append(cur)
             cur = lleva
         cur.append(p)
