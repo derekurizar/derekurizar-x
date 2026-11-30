@@ -3,6 +3,9 @@
 m273, m275, m277; 2026-11-16), sin render ni red (≈ 3 s):
 
   campos    perfil, plano y malla de maqueta_tipos/_relieve.py: lo que valen dentro y fuera; manda el más alto
+  hundir    fijo (resta y se pisa) y animado (hundir(c, fase): solo visual, `en` y S.suelo no lo cuentan; lleva su pieza;
+            falla el que sube, el que no es malla ni plano, el de otra escala y el quinto del mundo); el caso
+            fixture/pais_corte.json (una fosavalle con el frente hundido) mide lo mismo que con frente «ventana» (m472)
   camino    un caminomontana publica su calzada: S.suelo sube a lo largo del eje (5 m al pie, 5 + pendiente_m arriba) y
             fuera del camino sigue en 0; un actor en «<id>.carril-1» y la cámara que lo sigue van a esa altura
   cafetal   publica su ladera: 0 fuera del polígono, ≈ pendiente_m en su borde alto; la caja con que se mide la escena
@@ -51,6 +54,54 @@ try:
     ok(False, "un campo de tipo desconocido debía fallar")
 except M3.Falla:
     pass
+
+# ---------- hundir: el fijo y el corte animado (m472) ----------
+CUA = [0, 0, 10, 0, 10, 10, 0, 10]
+hf = RL.hundir(RL.plano(CUA, -3))
+ok(hf.get("hundir") is True and "fase" not in hf and RL.en([hf], 5, 5) == -3 and RL.en([pl, hf], 5, 5) == -1, "hundir fijo: resta y se suma al más alto de los demás")
+ha = RL.hundir(RL.plano(CUA, -3), fase="abrir")
+ok(ha.get("fase") == "abrir" and ha.get("hundir") is True, "hundir con fase: un corte animado")
+ok(RL.en([ha], 5, 5) == 0 and RL.en([pl, ha], 5, 5) == 2 and RL.en([hf, ha], 5, 5) == -3, "corte animado: solo visual (el relieve que se pisa no lo cuenta)")
+import types as _types  # noqa: E402
+_PAIS, _ESQ = _types.SimpleNamespace(escala="pais"), _types.SimpleNamespace(escala="esquema")
+c1 = RL.hundir(RL.malla([0, 0, 10, 10], 3, 3, lambda x, y: -x), fase="abrir")
+RL.revisar([c1], "prueba", M3.Falla, [], "fosa", _PAIS)
+ok(c1.get("pieza") == "fosa", "revisar: el corte animado lleva el id de su pieza (su fase es ctx.fase(pieza, fase))")
+RL.revisar([RL.hundir(RL.plano(CUA, -3))], "prueba", M3.Falla, [], "x", _ESQ)       # el fijo vale en cualquier escala
+
+
+def _falla_corte(campos, previos=(), S=_PAIS):
+    try:
+        RL.revisar(campos, "prueba", M3.Falla, list(previos), "x", S)
+    except M3.Falla as e:
+        return e.args[1]
+    return ""
+
+
+ok("z > 0" in _falla_corte([RL.hundir(RL.plano(CUA, 2), fase="abrir")]), "corte animado: un campo que sube (z > 0) debía fallar")
+ok("malla o plano" in _falla_corte([RL.hundir(RL.perfil([[0, 0, -1], [9, 0, -2]], 2), fase="abrir")]), "corte animado: un perfil debía fallar")
+ok("pais" in _falla_corte([RL.hundir(RL.plano(CUA, -3), fase="abrir")], S=_ESQ), "corte animado: en un esquema debía fallar (solo lo dibuja pais)")
+_cuatro = [RL.hundir(RL.plano(CUA, -1), fase="abrir") for _ in range(RL.ANIMADOS_MAX)]
+ok(not _falla_corte([RL.hundir(RL.plano(CUA, -1), fase="abrir")], _cuatro[:-1]) and "n.º 5" in _falla_corte([RL.hundir(RL.plano(CUA, -1), fase="abrir")], _cuatro),
+   "corte animado: el cuarto pasa y el quinto del mundo debía fallar")
+ok("hundir(campo, fase)" in _falla_corte([dict(RL.plano(CUA, -1), fase="abrir")]), "un campo con fase y sin hundir debía fallar")
+ok(RL.en_huella(ha, [{"id": "a", "tipo": "luces", "puntos": [[5, 5, 1.0, "x"], [50, 5, 1.0, "y"]]}, {"id": "b", "tipo": "rios", "lineas": [[2, 1, 1, 2, 2, 30, 30]]}]) == [("a", "luces", 1), ("b", "rios", 2)],
+   "en_huella: cuenta los puntos de otras piezas dentro del polígono del corte")
+# el caso de prueba: la fosavalle con el frente hundido publica UN corte animado y nada medido cambia frente a «ventana»
+CORTE = M3.cargar_json(os.path.join(M3.MOTOR, "fixture", "pais_corte.json"))
+Rh = M3.resolver(copy.deepcopy(CORTE), "9:16")
+mv = copy.deepcopy(CORTE)
+next(p for p in mv["mundo"]["piezas"] if p["tipo"] == "fosavalle")["frente"] = "ventana"
+Rv = M3.resolver(mv, "9:16")
+an = [c for c in Rh["mundo"]["alturas"] if c.get("fase")]
+ok(len(an) == 1 and an[0]["pieza"] == "fosa" and an[0]["fase"] == "abrir" and an[0]["hundir"] is True and min(an[0]["z"]) < -1 and max(an[0]["z"]) <= 0,
+   "pais_corte: la fosavalle hundida publica un corte animado (malla ≤ 0, fase «abrir», pieza «fosa»): %s" % [(c.get("fase"), c.get("pieza")) for c in Rh["mundo"]["alturas"]])
+ok(not Rv["mundo"]["alturas"], "pais_corte: con frente «ventana» la fosavalle no publica relieve")
+ok([k["alt"] for k in Rh["camara"]] == [k["alt"] for k in Rv["camara"]] and Rh["mundo"]["lugares"] == Rv["mundo"]["lugares"],
+   "pais_corte: el suelo que se mide (la altura de la cámara, los lugares) es el mismo con y sin el corte animado")
+pzh = next(p for p in Rh["piezas"] if p["tipo"] == "fosavalle")
+ok(pzh["frente"] == "hundido" and 2 < pzh["frente_km"] < 30, "pais_corte: la cuña sale de la elevación de la cámara (frente_km = %s)" % pzh.get("frente_km"))
+ok(not M3.revisar_m(copy.deepcopy(CORTE), ["9:16", "4:5"])[0], "pais_corte: el caso de prueba debía pasar sus gates")
 
 # ---------- una maqueta con camino de montaña, cafetal, un actor y un flujo ----------
 BASE = M3.cargar_json(os.path.join(M3.MOTOR, "fixture", "esquema_carretera.json"))

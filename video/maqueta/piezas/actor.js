@@ -21,9 +21,14 @@
         // un camino con altura por punto (m378: [x, y, s, salto, z]) o con relieve solo_caminos: el actor va a esa altura
         const movil = (t) => { const [s, v] = ctx.tray.suave(r, p.h, t), q = ctx.enCamino(p.camino, s), z = ctx.alturaEnCamino(p.camino, s);
           const lado = p.junto_a ? p.lado || 0 : 0;      // m482: el desfase lateral fijo de quien va junto a otro
-          return { x: q.x - q.dy * lado, y: q.y + q.dx * lado, dx: q.dx, dy: q.dy, v, vis: true, z, s }; };
+          return { x: q.x - q.dy * lado, y: q.y + q.dx * lado, dx: q.dx, dy: q.dy, v, vis: true, z, s, tipo: p.objeto }; };   // tipo (m502): el objeto que es
+        // m528: el rumbo del camino `m` metros atrás del actor (para lo articulado: est.rumbo_atras)
+        const atras = (s) => (m, m2) => { const q = ctx.enCamino(p.camino, s - ctx.metros(m)); if (!q) return null;
+          const r = m2 === undefined ? null : ctx.enCamino(p.camino, s - ctx.metros(m2));   // con m2: la cuerda entre los dos puntos
+          return r && Math.hypot(q.x - r.x, q.y - r.y) > 1e-6 ? Math.atan2(q.y - r.y, q.x - r.x) : Math.atan2(q.dy, q.dx); };
+        movil.n = 1;
         ctx.moviles[p.id] = movil;
-        return { p, r, fl, movil };
+        return { p, r, fl, movil, atras };
       });
     },
     en(t, lista, ctx) {
@@ -32,7 +37,7 @@
         const q = a.movil(t), V = (ctx.cuadro.vis || {})[a.p.id], k = V === undefined ? 1 : V;
         const v0 = ctx.tray.suave(a.r, a.p.h, t - 0.15)[1], v1 = ctx.tray.suave(a.r, a.p.h, t + 0.15)[1];
         const zp = q.z !== null ? ctx.posarEnCamino(a.p.camino, q.s, ctx.metros(2)) : null;
-        a.fl.poner(0, q.x, q.y, q.dx, q.dy, k, ctx.clamp((v0 - v1) / 0.3 / a3), Math.abs(v1 + v0) / 2 / ctx.metros(1), zp);   // vel en m/s: la pose la usa (alguien de pie no camina)
+        a.fl.poner(0, q.x, q.y, q.dx, q.dy, k, ctx.clamp((v0 - v1) / 0.3 / a3), Math.abs(v1 + v0) / 2 / ctx.metros(1), Object.assign({ atras: a.atras(q.s) }, zp));   // vel en m/s: la pose la usa (alguien de pie no camina)
         a.fl.listo();
       }
     },

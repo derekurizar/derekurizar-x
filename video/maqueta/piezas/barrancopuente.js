@@ -176,7 +176,8 @@
           return (v(ix, iy) * (1 - sx) + v(ix + 1, iy) * sx) * (1 - sy) + (v(ix, iy + 1) * (1 - sx) + v(ix + 1, iy + 1) * sx) * sy;
         };
         const mats = [];
-        const poner = (acc, op, orden) => { const mat = malla.material(op || {}); mats.push(mat); const m = malla.poner(acc, mat, orden); return { mat, m }; };
+        const MALLA_DE = new Map();                             // acumulador → su malla (m502: las casas publican sus vértices)
+        const poner = (acc, op, orden) => { const mat = malla.material(op || {}); mats.push(mat); const m = malla.poner(acc, mat, orden); MALLA_DE.set(acc, m); return { mat, m }; };
         const nueva = () => malla.nueva();
         const tierra = nueva(), suelos = nueva(), solido = nueva(), muros = nueva(), techos = nueva(), huecos = nueva(), focos = nueva(), veg = nueva(), acero = nueva(), asf = nueva(), agua = nueva(), casaP = nueva();
         const brillos = [], humos = [];
@@ -548,7 +549,10 @@
           casas.push({ k: k * 17 + 1, u, v, ang, y0: ymax, ymin, L, Wd, H1, H2, kind, pint: hz(k, 110) < 0.35 ? Math.floor(4 * hz(k, 111)) : -1,
             oxid: hz(k, 112) < 0.4, encima: hz(k, 113) < 0.32, tinaco: hz(k, 114) < 0.14, ropa: hz(k, 115) < 0.14 && !bajoPuente });
         }
-        for (const c of casas) casa(muros, techos, c, false);
+        // m502: de cada casa se anota qué vértices son suyos en cada acumulador (para publicarla: ctx.publicarCasas)
+        const ACCS = [muros, techos, solido, huecos, focos, acero];
+        for (const c of casas) { const d0 = ACCS.map((a) => a.pos.length / 3); casa(muros, techos, c, false);
+          c.rangos = ACCS.map((a, i) => [a, d0[i], a.pos.length / 3]).filter((q) => q[2] > q[1]); }
         // matas de banano y árboles chicos entre las casas (no delante de la casa bajo la viga)
         for (let k = 0; k < 46; k++) {
           const v = F0 + 10 + (F1 - F0 - 20) * hz(k, 116), s = 0.08 + 0.85 * hz(k, 117), u = G.UR(v) - FW - s * (G.UR(v) - FW - G.UW(v));
@@ -688,7 +692,13 @@
         poner(huecos, { desfase: 2 }, 3);
         const PP = poner(casaP, {}, 3), matP = PP.mat, meshP = PP.m;
         matP.uniforms.cTinte.value.copy(cAcento);
-        const matFoc = malla.material({ desfase: 3 }); malla.poner(focos, matFoc, 4); matFoc.uniforms.uBrillo.value = noche ? 1.7 : 1;
+        const matFoc = malla.material({ desfase: 3 }); MALLA_DE.set(focos, malla.poner(focos, matFoc, 4)); matFoc.uniforms.uBrillo.value = noche ? 1.7 : 1;
+        // m502: las casas del barrio, publicadas para los eventos que las tocan (una grieta que las esquiva y las vacía): su
+        // centro, su caja (la × lb a lo largo de `rumbo`), su alto sobre el suelo y sus vértices en cada malla
+        ctx.publicarCasas(p.id, casas.map((c) => { const [x, y] = W2(c.u, c.v), g = ctx.altura(x, y); let top = g;
+          for (const [a, d, h] of c.rangos) if (a === muros || a === techos) for (let q = d; q < h; q++) top = Math.max(top, a.pos[q * 3 + 1]);
+          return { x, y, la: 2 * c.L * M, lb: 2 * c.Wd * M, rumbo: Math.atan2(uy, ux) + c.ang, alto: top - g, grupo: 0,
+            partes: c.rangos.filter(([a]) => MALLA_DE.has(a)).map(([a, d, h]) => ({ malla: MALLA_DE.get(a), desde: d, hasta: h })) }; }));
 
         // ================= lo que se mueve en shaders: el río, el humo y los brillos de noche (con uT)
         const uPx = { value: 1 }, uT = { value: 0 };
@@ -753,14 +763,9 @@
           const sg = i % 2 ? -1 : 1, carril = (Math.floor(i / 2) % 2) ? 4.5 : 1.6;
           veh.push({ fl, tipo, s0: LC * ((i * 0.37 + 0.11 + 0.05 * hz(i, 190)) % 1), v: tipo === "carro" ? 13 : 9.5, sg, t: -sg * carril, pesado: PESADO[tipo] || 0 });
         }
-        // los vehículos pesados de un `flujo` que va por los caminos del tablero
-        const mios = [p.id + ".tablero-este", p.id + ".tablero-oeste"], ajenos = [];
-        for (const q of (ctx.M && ctx.M.piezas) || []) {
-          if (q.tipo !== "flujo" || !Array.isArray(q.carriles) || !q.carriles.some((c) => mios.indexOf(c) >= 0)) continue;
-          (q.vehiculos || []).forEach((vh, n) => { const tipo = (q.tipos || [])[vh[1]]; if (PESADO[tipo]) ajenos.push({ id: q.id, n, k: PESADO[tipo] }); });
-        }
+        // (m502: los vehículos pesados AJENOS que cruzan el tablero se leen en cada cuadro de ctx.moviles, por su `tipo`)
         MAQ.BARRANCO.piezas[p.id] = { G, W2, ux, uy, M, tamano: K, flotas: [flP].concat(veh.map((v) => v.fl)).filter(Boolean) };
-        return { id: p.id, M, ux, uy, W2, G, mats, matP, meshP, uPx, uT, gente, flP, veh, ajenos, LC, TIEMBLA, x: p.x, y: p.y };
+        return { id: p.id, M, ux, uy, W2, G, mats, matP, meshP, uPx, uT, gente, flP, veh, LC, TIEMBLA, x: p.x, y: p.y };
       });
     },
     en(t, lista, ctx) {
@@ -789,11 +794,14 @@
           c.fl.listo();
           if (c.pesado) A += c.pesado * Math.exp(-Math.pow((u - uh) / 12, 2)) * k;
         }
-        for (const a of s.ajenos) {
-          const f = ctx.moviles[a.id]; if (!f) continue;
-          const q = f(t, a.n); if (!q || !q.vis) continue;
-          const [u, v] = loc(q.x, q.y);
-          if (Math.abs(v) < 9) A += a.k * Math.exp(-Math.pow((u - uh) / 12, 2));
+        // los pesados ajenos (un `flujo`, un `actor`) que pasan por el tablero: los móviles dicen qué objeto son (m502: `tipo`)
+        for (const id in ctx.moviles) {
+          const f = ctx.moviles[id], nm = f.n || 1;
+          for (let n = 0; n < nm; n++) {
+            const q = f(t, n); if (!q || !q.vis || !PESADO[q.tipo] || q.z === null || q.z === undefined) continue;   // con altura propia: va por un tablero
+            const [u, v] = loc(q.x, q.y);
+            if (Math.abs(v) < 9) A += PESADO[q.tipo] * Math.exp(-Math.pow((u - uh) / 12, 2));
+          }
         }
         // la casa bajo la viga vibra (un temblor fino, puro de t)
         if (s.TIEMBLA && A > 0.02) {

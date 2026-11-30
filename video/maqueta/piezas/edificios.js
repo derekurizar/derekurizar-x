@@ -51,7 +51,9 @@
                   if (z1 > top - 0.3) break;
                   const on = noche && hash(i * 31 + f, 41 + k) > 0.45;
                   const cv = on ? cLuz.clone().multiplyScalar(0.75 + 0.25 * hash(i, 43 + f)) : cVidrio.clone().multiplyScalar(s * (0.9 + 0.15 * hash(i, 44 + f)));
+                  const v0 = acc.pos.length / 3;
                   for (let w = 0; w < np2; w++) quad(0.6 + w * pw + 0.18, 0.6 + (w + 1) * pw - 0.18, z0, z1, cv, s);
+                  if (on) malla.marcarLuz(acc, v0, 1);          // m526: la ventana encendida EMITE (la hora de la noche no la apaga)
                   // el antepecho: una franja más oscura bajo cada fila
                   quad(0.45, L - 0.45, z0 - 0.35, z0 - 0.12, muro.clone().multiplyScalar(s * 0.78), s);
                 }
@@ -75,7 +77,8 @@
           rangos.push([ini, acc.pos.length / 3 - ini]);
         });
         // de día (cfg.contraste_lejos, m265) los muros del fondo no se lavan con la bruma
-        const mat = malla.material({ lejos: ctx.CFG.contraste_lejos || 0 }), mesh = malla.poner(acc, mat, 2);
+        if (acc.luz) malla.marcarLuz(acc, acc.pos.length / 3, 0);  // (el atributo, completo hasta el último vértice)
+        const mat = malla.material({ lejos: ctx.CFG.contraste_lejos || 0, luz: !!acc.luz }), mesh = malla.poner(acc, mat, 2);
         // las aristas: con cfg.arista_px (contorno, m352) en líneas de ancho en píxeles que se leen de lejos; sin él, de 1 px
         if (aristas.length) ctx.aristas(aristas, { color: COL.linea, px: ctx.CFG.arista_px || 0, alfa: ES.modo === 4 ? 0.85 : ctx.CFG.arista_px ? 0.9 : 0.7, orden: 3 });
         const atr = mesh.geometry.attributes.color;

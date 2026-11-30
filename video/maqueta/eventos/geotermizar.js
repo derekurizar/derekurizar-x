@@ -13,7 +13,7 @@
 // tubos de luz que se llenan. Las fases ya cumplidas quedan ENCENDIDAS Y QUIETAS: solo se mueve la fase más reciente (con
 // «todo», el circuito entero); nada se mueve antes de su t. Le pasa a la pieza en qué va por ctx.fase (las seis fases
 // —«abrir» solo si este evento abre el corte—, los circuitos geo, rein, org, elec, yac: 0–1, «turbina» y «giro»: la
-// fracción de vuelta del rotor) y en ctx.cuadro.geotermia[pieza].reloj el RELOJ de cada circuito (los segundos que su
+// fracción de vuelta del rotor) y con ctx.reloj(pieza, circuito, s) el RELOJ de cada circuito (los segundos que su
 // fase lleva moviéndose; se congela al parar): con eso la pieza enciende y mueve SUS pulsos y su acople, quietos antes.
 // Ilustrativo: la rapidez de los pulsos y del giro no es un caudal ni una potencia; los pozos son los que la pieza dibuja.
 // Seek puro: todo sale de t.
@@ -350,9 +350,10 @@
       FASES.forEach((f) => { if (f !== "abrir" || it.tapa) fase(f, p[f]); });
       fase("yac", p.calentar);
       // ---- el reloj de cada circuito, para lo que la pieza mueve (m539): corre mientras su fase se mueve y se congela al parar
-      if (ctx.cuadro) {
+      {
         const rl = (f) => (it.W[f] ? reloj(f) : 0);
-        (ctx.cuadro.geotermia = ctx.cuadro.geotermia || {})[e.pieza] = { reloj: { yac: rl("calentar"), geo: rl("subir") + rl("separar"), rein: rl("reinyectar"), org: rl("binario"), elec: rl("binario") } };
+        const R = { yac: rl("calentar"), geo: rl("subir") + rl("separar"), rein: rl("reinyectar"), org: rl("binario"), elec: rl("binario") };
+        for (const q in R) ctx.reloj(e.pieza, q, R[q]);
       }
       it.gP.attributes.position.needsUpdate = true; it.gP.attributes.aA.needsUpdate = true;
       it.gP.attributes.aC.needsUpdate = true; it.gP.attributes.aS.needsUpdate = true;

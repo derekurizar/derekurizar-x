@@ -11,8 +11,11 @@
       Object.assign(ctx, { altura: () => 0, geo: null, km: null });
       return {};
     },
-    armar(ctx) {
+    armar(ctx, st) {
       const { THREE, lin, COL, scene, tonos, malla, uComun, GLSL_COMUN } = ctx;
+      // m522: los HUECOS del suelo (zonas `_recorte` con `hueco: true`): el suelo se descarta dentro (ctx.huecoSuelo; null
+      // si no hay ninguno: el shader de siempre)
+      const HC = ctx.huecoSuelo ? ctx.huecoSuelo() : null; if (st) st.HC = HC;
       const [x0, y0, x1, y1] = ctx.caja, mg = 0.12 * (x1 - x0);
       // el suelo: una placa algo mayor que la caja (su orilla se funde con el plano exterior) y los suelos de la receta encima
       const acc = malla.nueva();
@@ -29,11 +32,11 @@
         const pol = z.poligono || Array.from({ length: 48 }, (_, j) => [z.x + z.r * Math.cos(j / 48 * 2 * Math.PI), z.y + z.r * Math.sin(j / 48 * 2 * Math.PI)]).flat();
         malla.poligono(acc, pol, 0.042 + 0.002 * suelos.length, tonos.suelo);
       }
-      const mat = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cExterior: { value: lin(COL.exterior) }, uCaja: { value: new THREE.Vector4(x0, x1, -y1, -y0) }, uBorde: { value: 0.1 * (x1 - x0) }, uLiso: { value: LISO ? 1 : 0 } },
+      const mat = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cExterior: { value: lin(COL.exterior) }, uCaja: { value: new THREE.Vector4(x0, x1, -y1, -y0) }, uBorde: { value: 0.1 * (x1 - x0) }, uLiso: { value: LISO ? 1 : 0 }, ...(HC ? HC.U : {}) },
         side: THREE.DoubleSide,
         vertexShader: "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color; vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-        fragmentShader: GLSL_COMUN + `uniform vec3 cExterior; uniform vec4 uCaja; uniform float uBorde, uLiso; varying vec3 vCol, vPos;
-          void main(){ float bd = min(min(vPos.x - uCaja.x, uCaja.y - vPos.x), min(vPos.z - uCaja.z, uCaja.w - vPos.z));
+        fragmentShader: GLSL_COMUN + (HC ? HC.DECL : "") + `uniform vec3 cExterior; uniform vec4 uCaja; uniform float uBorde, uLiso; varying vec3 vCol, vPos;
+          void main(){${HC ? HC.CORTE : ""} float bd = min(min(vPos.x - uCaja.x, uCaja.y - vPos.x), min(vPos.z - uCaja.z, uCaja.w - vPos.z));
             // el suelo con textura: manchas grandes y grano fino fijos en el mundo (no es un color plano); liso: sin ella
             float tx = (1.0 - uLiso) * ((ruido2(vPos.xz * 0.045) - 0.5) * 0.16 + (ruido2(vPos.xz * 0.35 + 7.0) - 0.5) * 0.09 + (ruido(vPos.xz * 2.2) - 0.5) * 0.035);
             vec3 col = mix(cExterior, vCol * (1.0 + tx), smoothstep(-0.6 * uBorde, uBorde, bd));
@@ -77,5 +80,6 @@
         if (ach.pos.length) malla.poner(ach, malla.material(), 0);
       }
     },
+    en(t, st) { if (st && st.HC) st.HC.en(); },                    // m522: la forma de cada hueco en este cuadro
   };
 })(window.MAQ = window.MAQ || { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} });

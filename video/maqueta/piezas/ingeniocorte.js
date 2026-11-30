@@ -22,7 +22,7 @@
 // conductor · picado: las cuchillas · molinos: las masas y el agua · bagazo: su banda, el fuego y el humo de la chimenea ·
 // vapor: el acople de la turbina, los ventiladores y el vapor de la torre · clarificar: la rastra y el filtro ·
 // centrifugar: las canastas y su banda · secar: el tambor y el elevador · ensacar: el saco, su chorro y la banda de sacos) y
-// avanza con el RELOJ de ese tramo (ctx.cuadro.ingenio[id].marcha[tramo]: los segundos que lleva en marcha; quieta mientras
+// avanza con el RELOJ de ese tramo (ctx.reloj(id, tramo): los segundos que lleva en marcha; quieta mientras
 // su fase es 0, más lenta en marcha suave); el humo, el vapor, el fuego y lo que cae solo se ven con su tramo en marcha; la
 // fase «lamparas» enciende sus lámparas en el orden de la línea. El camión del patio y la gente siguen con t (son el
 // ambiente, no una máquina de la línea). Sin evento encima todo corre con t, como siempre.
@@ -786,14 +786,14 @@
         const b = ctx.cuadro.brillo[s.id], k = b ? clamp((b - 1) / 0.9, 0, 1.2) : 0;
         for (const m of s.mats) m.uniforms.uBrillo.value = 1 + 0.45 * k;
         // ---- ¿hay un procesaringenio sobre la pieza? Entonces manda él (m525): su reloj por tramo y sus fases
-        const F = ctx.cuadro.fases && ctx.cuadro.fases[s.id], ING = ctx.cuadro.ingenio && ctx.cuadro.ingenio[s.id];
-        const reloj = (tr) => (ING && tr ? ING.marcha[tr] || 0 : t);              // los segundos que lleva en marcha lo de ese tramo
+        const ING = ctx.relojEscrito(s.id);
+        const reloj = (tr) => (ING && tr ? ctx.reloj(s.id, tr) : t);              // los segundos que lleva en marcha lo de ese tramo
         const kTr = (tr) => (ING && tr ? clamp(ctx.fase(s.id, tr) || 0, 0, 1) : 1);    // su intensidad (0 quieto · 0.4 suave · 1)
         // ---- cuánto está abierto: la fase «abrir» si un evento la escribió (la fase manda: un `cerrar` la baja); si no, el
         // parámetro y la animación propia (el mayor)
         let A = s.abierto;
         if (s.abrirDesde !== null && s.abrirDesde !== undefined) A = Math.max(A, suave(s.abrirDesde, s.abrirDesde + s.abrirS, t));
-        if (F && "abrir" in F) A = F.abrir;
+        if (ctx.faseEscrita(s.id, "abrir")) A = ctx.fase(s.id, "abrir");
         A = clamp(A, 0, 1);
         const eP = suave(0.0, 0.75, A), eT = suave(0.0, 0.8, A), sc = 1 - suave(0.5, 1.0, A);
         // ¿la cámara está adentro? (de su posición en este cuadro, que el núcleo pone antes de `en`)

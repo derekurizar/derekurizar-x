@@ -52,13 +52,49 @@
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(col, 3)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
       const [x0, y0, x1, y1] = ctx.caja;
-      const mat = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cExterior: { value: lin(COL.exterior) }, uCaja: { value: new THREE.Vector4(x0, x1, -y1, -y0) }, uBorde: { value: 350 } },
+      // m522: los HUECOS del suelo (zonas `_recorte` con `hueco: true`): el suelo se descarta dentro (ctx.huecoSuelo; null
+      // si no hay ninguno: el shader de siempre)
+      const HC = ctx.huecoSuelo ? ctx.huecoSuelo() : null; st.HC = HC;
+      const mat = new THREE.ShaderMaterial({ uniforms: { ...uComun(), cExterior: { value: lin(COL.exterior) }, uCaja: { value: new THREE.Vector4(x0, x1, -y1, -y0) }, uBorde: { value: 350 }, ...(HC ? HC.U : {}) },
         vertexShader: "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color; vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-        fragmentShader: GLSL_COMUN + `uniform vec3 cExterior; uniform vec4 uCaja; uniform float uBorde; varying vec3 vCol, vPos;
-          void main(){ float bd = min(min(vPos.x - uCaja.x, uCaja.y - vPos.x), min(vPos.z - uCaja.z, uCaja.w - vPos.z));
+        fragmentShader: GLSL_COMUN + (HC ? HC.DECL : "") + `uniform vec3 cExterior; uniform vec4 uCaja; uniform float uBorde; varying vec3 vCol, vPos;
+          void main(){${HC ? HC.CORTE : ""} float bd = min(min(vPos.x - uCaja.x, uCaja.y - vPos.x), min(vPos.z - uCaja.z, uCaja.w - vPos.z));
             vec3 col = mix(cExterior, vCol, smoothstep(0.0, uBorde, bd));
             gl_FragColor = vec4(salida(niebla(col, vPos, gl_FragCoord.xy), gl_FragCoord.xy), 1.0); }` });
       const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m);
+      // m475: EL RELIEVE DE PIEZA QUE EL MUNDO DIBUJA. Un campo de `_alturas` marcado `dibujar` (RL.dibujar(campo) en el
+      // resolver de la pieza: una explanada, un terraplén) sube el suelo de la ciudad: un parche denso (paso de 1 a 6 m; la
+      // malla del mundo tiene un vértice cada ≈ 15 m y lo dejaría dentado) con el tono y la luz del suelo, que baja en talud
+      // hasta meterse bajo el suelo en la orilla del campo. Sin campos marcados no se crea nada (lo de antes no cambia): una
+      // pieza que dibuja su propio piso y su muro (como hasta hoy) no lo marca.
+      const DIB = (ctx.M.mundo.alturas || []).filter((q) => q.dibujar && !q.hundir && !q.solo_caminos);
+      if (DIB.length) {
+        const P = [], C = [], I = [];
+        for (const q of DIB) {
+          const [a0, b0, a1, b1] = q.caja, paso = Math.min(6, Math.max(1, Math.max(a1 - a0, b1 - b0) / 160));
+          const nx = Math.ceil((a1 - a0) / paso) + 5, ny = Math.ceil((b1 - b0) / paso) + 5, ox = a0 - 2 * paso, oy = b0 - 2 * paso;
+          const Z = new Float32Array(nx * ny), D = new Uint8Array(nx * ny), base = P.length / 3;
+          for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+            const x = ox + i * paso, y = oy + j * paso, z = ctx.campoEn(q, x, y);
+            D[j * nx + i] = z === null ? 0 : 1; Z[j * nx + i] = ctx.suelo(x, y) + (z === null ? -0.6 : z);
+          }
+          const zz = (i, j) => Z[clampI(j, ny) * nx + clampI(i, nx)];
+          for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+            const dx = (zz(i + 1, j) - zz(i - 1, j)) / (2 * paso), dn = (zz(i, j + 1) - zz(i, j - 1)) / (2 * paso), L = Math.hypot(dx, 1, dn);
+            c.copy(tonos.suelo).multiplyScalar(0.55 + 0.45 * sombra(-dx / L, 1 / L, dn / L) / 1.12);
+            P.push(ox + i * paso, Z[j * nx + i], -(oy + j * paso)); C.push(c.r, c.g, c.b);
+          }
+          for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+            const a = j * nx + i, b = a + 1, c2 = a + nx, d = c2 + 1;
+            if (!(D[a] || D[b] || D[c2] || D[d])) continue;
+            I.push(base + a, base + b, base + c2, base + b, base + d, base + c2);
+          }
+        }
+        const gp = new THREE.BufferGeometry();
+        gp.setAttribute("position", new THREE.BufferAttribute(new Float32Array(P), 3)); gp.setAttribute("color", new THREE.BufferAttribute(new Float32Array(C), 3)); gp.setIndex(I);
+        const mp = new THREE.Mesh(gp, mat); mp.frustumCulled = false; scene.add(mp);
+      }
     },
+    en(t, st) { if (st && st.HC) st.HC.en(); },                    // m522: la forma de cada hueco en este cuadro
   };
 })(window.MAQ = window.MAQ || { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} });

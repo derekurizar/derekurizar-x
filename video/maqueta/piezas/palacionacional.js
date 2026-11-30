@@ -21,6 +21,10 @@
   const AC = 6, CA = 10, AE = 6, PZ = 30, AR = 4, CR = 10, VX = 80;
   const UA = DU + AC, UC = UA + CA, UE = UC + AE, UP = UE + PZ;
   const suave = (x) => x * x * (3 - 2 * x);
+  // lo que publica para quien arma sobre su planta (palaciokmcero; m475): las medidas del volumen y de su entorno, en metros
+  // (DU × DV: media planta; H0: la acera; AC, CA, AE, PZ: acera, calle, acera de enfrente y franja de plaza; AR, CR, VX: atrás,
+  // calle lateral y medio frente; UA, UC, UE, UP: dónde empieza cada franja). Nadie las copia.
+  MAQ.PALACIONACIONAL = { DU, DV, H0, HT, AC, CA, AE, PZ, AR, CR, VX, UA, UC, UE, UP };
   MAQ.PIEZAS.palacionacional = {
     orden: 7,
     armar(ctx, piezas) {

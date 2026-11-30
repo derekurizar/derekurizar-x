@@ -18,8 +18,8 @@
 //   la electricidad por el cable), el fluido del yacimiento se mueve despacio hacia los productores, el acople gira; gente
 //   opcional por el camino. De noche: lámparas, la caseta encendida y charcos de luz.
 // CON UN `geotermizar` ENCIMA MANDA EL EVENTO (m539; A1/A2): cada circuito (geo, rein, org, elec, yac) queda apagado y quieto
-// mientras su fase (ctx.fase(id, <circuito>)) es 0, se enciende con ella y avanza con SU reloj (ctx.cuadro.geotermia[id]
-// .reloj[circuito]: los segundos que su fase lleva moviéndose; se congela cuando el evento pasa a la siguiente); el acople
+// mientras su fase (ctx.fase(id, <circuito>)) es 0, se enciende con ella y avanza con SU reloj (ctx.reloj(id, circuito),
+// el canal oficial: los segundos que su fase lleva moviéndose; se congela cuando el evento pasa a la siguiente); el acople
 // gira con el rotor del evento (fase «giro»: la fracción de vuelta) y la LADERA que tapa la cara del corte la dibuja la
 // pieza y se corre con la fase «abrir» (solo si el evento la escribe). Sin evento encima, todo corre con t, como siempre.
 // PUBLICA en MAQ.GEOTERMICA, además del relieve (alto, profundo, zYm, L, WV): PADS, capas, cabezales(NPR, NRE),
@@ -624,12 +624,12 @@
         const b = ctx.cuadro.brillo[s.id], kb = b ? clamp((b - 1) / 0.9, 0, 1.2) : 0;
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = 1 + 0.3 * kb;
         // ¿hay un «geotermizar» sobre la pieza? Entonces manda él (m539): la intensidad (su fase) y el reloj de cada circuito
-        const GEO = ctx.cuadro.geotermia && ctx.cuadro.geotermia[s.id], F = ctx.cuadro.fases && ctx.cuadro.fases[s.id];
+        const GEO = ctx.relojEscrito(s.id);
         const KC = {}, TC = {};
-        for (const q of TIPOS) { KC[q] = GEO ? clamp(ctx.fase(s.id, q) || 0, 0, 1) : 1; TC[q] = GEO ? (GEO.reloj && GEO.reloj[q]) || 0 : t; }
+        for (const q of TIPOS) { KC[q] = GEO ? clamp(ctx.fase(s.id, q) || 0, 0, 1) : 1; TC[q] = GEO ? ctx.reloj(s.id, q) : t; }
         // la ladera que tapa el corte: solo con la fase «abrir» escrita (la fase manda)
         if (s.lamina) {
-          const tapa = !!F && "abrir" in F, ka = tapa ? clamp(F.abrir, 0, 1) : 1;
+          const tapa = ctx.faseEscrita(s.id, "abrir"), ka = tapa ? clamp(ctx.fase(s.id, "abrir"), 0, 1) : 1;
           s.lamina.m.visible = tapa && ka < 0.999;
           s.lamina.mat.uniforms.uOff.value = 2 * L * ctx.suave(0, 1, ka);
         }

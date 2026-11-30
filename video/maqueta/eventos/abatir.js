@@ -6,13 +6,12 @@
 // - El nivel ENTERO lo dibuja la pieza: este evento le escribe su fase «bajar» (ctx.fase), invertida para que la pieza
 //   quede en el nivel del evento. El cono que se ahonda va sobre la CARA DEL FRENTE: una franja de capa ya escurrida
 //   (más clara) entre el nivel de la pieza y el del evento, y la línea del agua encima, en el nivel nuevo.
-// - La geometría es la de video/maqueta/piezas/acuiferocorte.js (MAQ.ACUIFEROCORTE y la misma cuenta de los pozos).
+// - La geometría y el nivel son los de la pieza: los lee de MAQ.ACUIFEROCORTE.piezas[id] (su estado armado: E, POZOS con
+//   su fondo, loma, piso, el cono; m472), sin copiar su cuenta.
 // Seek puro: el nivel, el cono y el tubo son funciones de t (la cadena de eventos se fija al armar). Sin colores escritos.
 (function (MAQ) {
-  const A_CONO = 22, R_CONO = 30, AX = 26, P1 = 0.45, DU = 1.5, NGOTAS = 22, TAU = 2 * Math.PI;
+  const AX = 26, P1 = 0.45, DU = 1.5, NGOTAS = 22, TAU = 2 * Math.PI;
   const liso = (a, b, x) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
-  const faseP = (s) => ((s * 0.6180339887) % 1) * TAU;
-  const sello0 = (u, ph) => -126 + 4 * Math.sin(u / 70 + ph) + 2 * Math.sin(u / 23 + 2 * ph);
 
   MAQ.EVENTOS.abatir = {
     orden: 46,
@@ -39,16 +38,9 @@
       }
       const piezas = [];
       for (const [pid, evs] of porPieza) {
-        const e0 = evs[0], K = e0.tamano || 1, M = metros(1) * K, ph = faseP(e0.semilla), CERRO = !!e0.cerro;
-        const r = e0.rumbo * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
-        const sem = e0.semilla * 7919 + (e0.np || 0) * 104729, hz = (i, k) => hash(i + sem, k);
-        const y0 = ctx.suelo(e0.x, e0.y);
-        const W2 = (u, v) => [e0.x + (u * ux - v * uy) * M, e0.y + (u * uy + v * ux) * M];
-        const E = (u, v, z) => { const [x, y] = W2(u, v); return [x, y0 + (AC.D + z) * M, -y]; };
-        const wd = (du, dv, dz) => [du * ux - dv * uy, dz, -(du * uy + dv * ux)];
-        const loma = (u) => (CERRO ? 12 * liso(60, 200, u) : 0);
-        const PZ = AC.pozosU(clamp(e0.pozos | 0, 1, 6), clamp(e0.hondos | 0, 0, 3), CERRO);
-        const POZOS = PZ.u.map((u, i) => ({ u, hondo: PZ.hondo[i], zf: PZ.hondo[i] ? -200 - 8 * hz(i, 1) : -92 - 12 * hz(i, 2) }));
+        const SP = AC.piezas && AC.piezas[pid];             // el estado de la pieza (se arma antes: su orden es menor)
+        if (!SP) continue;
+        const e0 = evs[0], { M, ux, uy, hz, E, wd, loma, piso, sello, POZOS } = SP;
         // ---- la cadena: el nivel (0–1) y lo que se ahonda el cono en cada segundo
         const segs = evs.map((e) => {
           const t0 = e.t, t1 = e.t + Math.max(0.1, e.dur || 0), tm = e.conos ? t0 + P1 * (t1 - t0) : t0;
@@ -70,7 +62,7 @@
         };
         const n0 = e0.nivel, nf = e0.nivel_final === null || e0.nivel_final === undefined ? null : e0.nivel_final;
         const aFase = (n) => (nf === null ? (n0 > 0 ? (1 - n / n0) / 0.7 : 0) : Math.abs(nf - n0) > 1e-6 ? (n - n0) / (nf - n0) : 0);
-        const zbDe = (n) => -22 - (1 - n) * 96;
+        const zbDe = SP.zbDe;
         const zb0 = zbDe(segs[0].de);
         const ia = evs.find((e) => e.alargar !== null && e.alargar !== undefined);
         const iA = ia ? clamp(ia.alargar | 0, 0, POZOS.length - 1) : -1;
@@ -145,7 +137,7 @@
           const mGot = malla.poner(gotas, malla.material({ desfase: 3 }), 6);
           tubo = { q, u, v0, VD, mDin, mMan, mGot };
         }
-        piezas.push({ pid, E, M, ph, loma, POZOS, US, NU, nivel, extra, aFase, zbDe, zb0, iA, tA, mFr, mLi, tubo, segs });
+        piezas.push({ pid, E, M, loma, piso, sello, POZOS, US, NU, nivel, extra, aFase, zbDe, zb0, iA, tA, mFr, mLi, tubo, segs });
       }
       return { piezas, OCT };
     },
@@ -160,18 +152,19 @@
     },
     en(t, st, ctx) {
       if (!st) return;
+      const { A_CONO, R_CONO } = MAQ.ACUIFEROCORTE;
       for (const P of st.piezas) {
         const n = P.nivel(t), zb = P.zbDe(n), X = P.extra(t), E = P.E;
         // el fondo del tubo que se alarga: baja tanto como bajó el nivel entero (sin cruzar la capa sellante)
         let zt = null;
-        if (P.iA >= 0) { const q = P.POZOS[P.iA]; zt = t < P.tA ? q.zf : Math.max(sello0(q.u, P.ph) + 3, q.zf - Math.max(0, P.zb0 - zb)); }
+        if (P.iA >= 0) { const q = P.POZOS[P.iA]; zt = t < P.tA ? q.zf : Math.max(P.sello(q.u) + 3, q.zf - Math.max(0, P.zb0 - zb)); }
         const kP = P.POZOS.map((q) => (q.hondo ? 0 : liso(q.zf + 2, q.zf + 10, zb + P.loma(q.u) - A_CONO)));
         const kM = P.POZOS.map((q, i) => { const zf = i === P.iA ? zt : q.zf; return q.hondo ? 0 : liso(zf + 2, zf + 10, zb + P.loma(q.u) - A_CONO); });
         const AM = P.POZOS.map((q, i) => { const zf = i === P.iA ? zt : q.zf; return Math.max(A_CONO, Math.min(A_CONO + X, zb + P.loma(q.u) - zf - 6)); });
         const pF = P.mFr.geometry.attributes.position.array, pL = P.mLi.geometry.attributes.position.array;
         const v1 = -AC_WV() - 0.85, v2 = -AC_WV() - 1.0;
         for (let j = 0; j < P.NU; j++) {
-          const u = P.US[j], base = zb + P.loma(u), piso = sello0(u, P.ph) + 1.5;
+          const u = P.US[j], base = zb + P.loma(u), piso = P.piso(u);
           let zp = base, zm = base;
           P.POZOS.forEach((q, i) => {
             const d = (u - q.u) / R_CONO, w = 1 / (1 + d * d);

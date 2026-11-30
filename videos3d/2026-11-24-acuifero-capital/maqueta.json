@@ -1767,6 +1767,7 @@
         {
           "id": "fosa",
           "tipo": "fosavalle",
+          "frente": "ventana",
           "puntos": [
             [
               -90.606,

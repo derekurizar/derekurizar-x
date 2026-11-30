@@ -771,7 +771,8 @@ def resolver(m, formato, avisos=None):
     # piezas: cada una contra su ficha (validador genérico) y las reglas de su tipo (scripts/maqueta_tipos/<tipo>.py)
     import types
     X = types.SimpleNamespace(m3=sys.modules[__name__], S=S, lugar=lugar, propios=propios, publicados=publicados, avisos=avisos, alt_km=alt_km, piezas=[], por_id={},
-                              eventos=[], moviles={}, dur=float(m.get("duracion_s", 0) or 0))
+                              eventos=[], moviles={}, dur=float(m.get("duracion_s", 0) or 0),
+                              camara=m.get("camara") or [])   # las claves de cámara tal como vienen (m472: una pieza abre su corte según la elevación)
     piezas, ids = X.piezas, set()
     # EL AMBIENTE: un esquema nace vestido (vegetación, cercas, postes, farolas: la pieza `ambiente`). Si el mundo no la
     # trae, se añade sola con el de su receta (`"ambiente": false` en el mundo la quita); va al final y esquiva las demás
@@ -815,7 +816,7 @@ def resolver(m, formato, avisos=None):
                 avisos.append("el ambiente automático del esquema no cupo (%s): este mundo va sin él; si lo quieres, declara la pieza `ambiente` con su `centro` y `radio_m`" % e_amb.args[1])
             continue
         if pz.get("_alturas"):                              # su relieve: desde aquí lo pisa todo lo demás
-            RL.revisar(pz["_alturas"], que, Falla)
+            RL.revisar(pz["_alturas"], que, Falla, S.alturas, pid, S)
             S.alturas.extend(pz["_alturas"])
             pz["relieve"] = True                            # (los gates la miden desde el suelo del mundo, no desde el suyo)
         publicar_lugares(pid, pz.get("_lugares"), que)

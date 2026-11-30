@@ -13,8 +13,17 @@ Un campo, en UNIDADES DE LA ESCENA (esquema y ciudad: metros), con su `caja` [x0
                                     una cuadrícula bilineal (cualquier otra forma: una ladera con terrazas)
 Donde varios campos cubren un punto manda el más alto; donde ninguno, el relieve es 0. Un campo con `hundir: True`
 resta (hundir(c)); uno con `solo_caminos` solo vale para lo que va por esos caminos (solo_caminos(c, nombres)). El mismo cálculo que `relieve` de
-video/maqueta/motor.js (los dos leen los mismos números, redondeados a centímetros)."""
+video/maqueta/motor.js (los dos leen los mismos números, redondeados a centímetros).
+
+EL CORTE ANIMADO (m472): hundir(c, fase="abrir") marca un campo que baja el suelo POCO A POCO, con la fase de su pieza
+(ctx.fase(pieza, fase), 0–1: la escribe un evento o la pieza misma). Es SOLO VISUAL: lo dibuja el mundo pais (una máscara
+que recorta la malla en la huella, un parche denso que baja y su falda) y NADA medido cambia: `en`, S.suelo, los caminos,
+las anclas y los gates lo saltan. Va como malla o plano (su `poligono`, o su caja, es la huella), con z ≤ 0, solo en un
+mundo pais y hasta ANIMADOS_MAX por mundo. dibujar(c) marca un campo que el mundo ciudad dibuja (m475)."""
 import math
+
+
+ANIMADOS_MAX = 4       # campos `hundir` animados por mundo (los uniformes de mundos/pais.js)
 
 
 def _caja(xs, ys, margen=0.0):
@@ -90,6 +99,8 @@ def en(campos, x, y, camino=None):
     los demás: una barranca, una fosa) y `solo_caminos: [nombres]` solo vale para lo que va por esos caminos (`camino`)."""
     h, b = None, None
     for c in campos or ():
+        if c.get("fase"):                      # un corte animado es solo visual (m472): nada medido lo cuenta
+            continue
         sc = c.get("solo_caminos")
         if sc and (camino is None or camino not in sc):
             continue
@@ -104,9 +115,20 @@ def en(campos, x, y, camino=None):
     return (h or 0.0) + (b or 0.0)
 
 
-def hundir(campo):
-    """Marca un campo como relieve NEGATIVO (sus z van ≤ 0: lo que baja el suelo)."""
-    return dict(campo, hundir=True)
+def hundir(campo, fase=None):
+    """Marca un campo como relieve NEGATIVO (sus z van ≤ 0: lo que baja el suelo). Con `fase` (el nombre de una fase de la
+    pieza: «abrir») es un CORTE ANIMADO: baja con ctx.fase(pieza, fase) y es solo visual (lo dibuja el mundo pais; `en`,
+    S.suelo y los gates no lo cuentan). Sin `fase`, el hundimiento fijo de siempre (m365), que sí se pisa."""
+    c = dict(campo, hundir=True)
+    if fase:
+        c["fase"] = str(fase)
+    return c
+
+
+def dibujar(campo):
+    """Un campo que el MUNDO dibuja (m475): el suelo de una ciudad sube con él (una explanada, un terraplén), con su talud.
+    Sin la marca, el campo solo se pisa y la pieza dibuja su propio piso (lo de siempre). Hoy lo dibuja el mundo ciudad."""
+    return dict(campo, dibujar=True)
 
 
 def solo_caminos(campo, nombres):
@@ -114,8 +136,65 @@ def solo_caminos(campo, nombres):
     return dict(campo, solo_caminos=list(nombres))
 
 
-def revisar(campos, que, Falla):
-    """Lo que publica una pieza en `_alturas` está bien formado (lo llama maqueta3d.resolver)."""
+def en_huella(campo, piezas, salvo=None):
+    """Lo de OTRAS piezas que cae dentro de la huella de un corte animado (m472): [(id, tipo, n puntos)]. El mundo baja su
+    suelo, pero las líneas y los puntos que otras piezas posaron ahí (ríos, caminos, lagos, luces) no bajan: quien publica
+    el corte lo avisa en su check. Mira lo que una pieza resuelta trae como `puntos`, `lineas`, `anillos` o `cadenas`."""
+    x0, y0, x1, y1 = campo["caja"]
+    pol = campo.get("poligono") or [x0, y0, x1, y0, x1, y1, x0, y1]
+
+    def pares(v):
+        if not isinstance(v, (list, tuple)) or not v:
+            return
+        num = lambda q: isinstance(q, (int, float)) and not isinstance(q, bool)   # noqa: E731
+        if all(num(q) for q in v):
+            w = v[1:] if len(v) % 2 else v          # una lista plana [x, y, x, y…], a veces con un dato delante
+            for i in range(0, len(w) - 1, 2):
+                yield w[i], w[i + 1]
+        elif all(isinstance(q, (list, tuple)) and 2 <= len(q) <= 5 and num(q[0]) and num(q[1]) for q in v):
+            for q in v:                              # puntos [[x, y, …otros datos], …]
+                yield q[0], q[1]
+        else:
+            for q in v:
+                for par in pares(q):
+                    yield par
+
+    out = []
+    for p in piezas:
+        if p.get("id") == salvo:
+            continue
+        n = 0
+        for k in ("puntos", "lineas", "anillos", "cadenas"):
+            for x, y in pares(p.get(k)):
+                if x0 <= x <= x1 and y0 <= y <= y1 and _dentro(pol, x, y):
+                    n += 1
+        if n:
+            out.append((p.get("id"), p.get("tipo"), n))
+    return out
+
+
+def revisar(campos, que, Falla, previos=None, pieza=None, S=None):
+    """Lo que publica una pieza en `_alturas` está bien formado (lo llama maqueta3d.resolver). Con `previos` (los campos ya
+    publicados en el mundo), `pieza` (el id de quien publica) y `S` (el mundo) revisa además los cortes animados (m472):
+    les pone su `pieza`, y falla el que no es malla o plano, el que sube (z > 0), el de un mundo que no es pais y el que
+    pasa de ANIMADOS_MAX en el mundo."""
+    n_anim = sum(1 for c in previos or () if c.get("fase"))
+    for c in campos:
+        if isinstance(c, dict) and c.get("fase"):
+            if not c.get("hundir"):
+                raise Falla("M3D2", "%s: un campo con `fase` es un corte animado: va con hundir(campo, fase) de maqueta_tipos/_relieve.py" % que)
+            if c.get("tipo") not in ("malla", "plano"):
+                raise Falla("M3D2", "%s: un corte animado (hundir con fase) va como malla o plano (su polígono es la huella que se recorta), no como %s" % (que, c.get("tipo")))
+            zs = c.get("z") if isinstance(c.get("z"), list) else [c.get("z", 0)]
+            if any(isinstance(v, (int, float)) and v > 1e-9 for v in zs):
+                raise Falla("M3D2", "%s: un corte animado solo baja: su campo trae z > 0 (hundir resta; las alturas van ≤ 0)" % que)
+            if S is not None and getattr(S, "escala", "pais") != "pais":
+                raise Falla("M3D2", "%s: el corte animado del relieve (hundir con fase) solo lo dibuja un mundo pais, no «%s»" % (que, getattr(S, "escala", "")))
+            n_anim += 1
+            if n_anim > ANIMADOS_MAX:
+                raise Falla("M3D2", "%s: es el corte animado n.º %d de este mundo y el relieve dibuja hasta %d (hundir con fase)" % (que, n_anim, ANIMADOS_MAX))
+            if pieza and not c.get("pieza"):
+                c["pieza"] = pieza
     for c in campos:
         t = c.get("tipo") if isinstance(c, dict) else None
         ok = isinstance(c, dict) and isinstance(c.get("caja"), list) and len(c["caja"]) == 4

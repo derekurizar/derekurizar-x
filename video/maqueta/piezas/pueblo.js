@@ -96,7 +96,10 @@
         // el orden fijo en que se eligen las personas (un azar fijo por persona: las marcadas quedan regadas por el pueblo)
         const perm = Array.from({ length: N }, (_, i) => i).sort((a, b) => ctx.hash(a, 3 + np) - ctx.hash(b, 3 + np));
         const L = { p, s, N, C, x0, y0, ancho, fondo, base, fl, evs, perm, montones, casas, aro };
-        MAQ.PUEBLO.piezas[p.id] = { estado: (t) => MAQ.PIEZAS.pueblo.estado(t, L, ctx).P, n: N, capacidad: C, sep: s, objeto: p.objeto };
+        // m456: adjunto(i, partes, op) cuelga partes de la casa (o la persona) i con flota.adjunto: van con ella (su lugar, su
+        // escala, su salto) y el núcleo les pone su sombra de contacto. Una por tono (la casa i vive en la flota de su tono).
+        const adjunto = (i, partes, o) => { const hs = TONOS.map((tn) => fl[tn].adjunto(i, partes, o)); return { poner: (...a) => { for (const h of hs) h.poner(...a); } }; };
+        MAQ.PUEBLO.piezas[p.id] = { estado: (t) => MAQ.PIEZAS.pueblo.estado(t, L, ctx).P, n: N, capacidad: C, sep: s, objeto: p.objeto, adjunto };
         return L;
       });
     },

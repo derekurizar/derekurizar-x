@@ -142,6 +142,11 @@ def resolver(p, X, que):
     v0 = VN if boca else VC
     c = mundo(0.0, (v0 + VB) / 2)
     r["_recorte"] = {"x": round(c[0], 2), "y": round(c[1], 2), "r": round(math.hypot(L, (VB - v0) / 2) * k, 2)}
+    if boca:
+        # m522: la boca es un HUECO real del suelo del mundo (zona `hueco`): el mundo descarta su suelo dentro y lo oscuro
+        # de adentro se ve con su profundidad. El módulo le da su silueta de cada cuadro (ctx.hueco); esta es la más ancha.
+        h = mundo(0.0, VH)
+        r["_recorte"] = [r["_recorte"], {"x": round(h[0], 2), "y": round(h[1], 2), "r": round(RB * 1.5 * k, 2), "hueco": True}]
     return r
 
 

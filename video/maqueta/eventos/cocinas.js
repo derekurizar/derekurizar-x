@@ -71,6 +71,14 @@
         return malla.geometria(acc);
       };
       const matCil = malla.material({}), matSom = malla.material({ alfa: 0.45, desfase: 2 });
+      // m456: el mismo cilindro como PARTES de objeto (metros; la luz la pone el shader de la flota), para colgarlo de su
+      // casa con flota.adjunto (MAQ.PUEBLO.piezas[id].adjunto): va con la casa y lleva la sombra de contacto del núcleo
+      const PARTES = {};
+      const partesCilindro = (tam) => PARTES[tam] || (PARTES[tam] = [[PERFIL.slice(0, 4), cPie], [PERFIL.slice(3), cMetal],
+        [[[0.0, 0.556], [0.026, 0.556], [0.026, 0.60], [0.034, 0.605], [0.034, 0.618], [0.0, 0.62]], cOscuro],
+        // el aro de agarre, con su cara de adentro (el material de la flota es de una cara)
+        [[[0.105, 0.535], [0.118, 0.545], [0.118, 0.655], [0.110, 0.662], [0.102, 0.655], [0.102, 0.548]], cMetal.clone().multiplyScalar(0.85)]]
+        .map(([pf, color]) => ({ geo: new THREE.LatheGeometry(pf.map(([r, h]) => new THREE.Vector2(r * tam, h * tam)), SEG), color })));
 
       // ---- los puntos blandos (humo, fogón): un ShaderMaterial con uT (seek puro)
       const puntos = (n, llenar, vs, fs, uni, orden, aditivo) => {
@@ -136,7 +144,16 @@
             aD.set([r(j, 70 + (i % 2)), entra(j), 0, 0], i * 4);
           }, VS_FOGON, FS_FOGON, { uM: { value: M }, uSal: { value: sal }, cA: { value: cLuz.clone() } }, 9, true);
         }
-        if (e.senal === "cilindro" && n) {
+        const PBA = st.sigue && st.sigue.PB && typeof st.sigue.PB.adjunto === "function" ? st.sigue.PB : null;
+        if (e.senal === "cilindro" && n && PBA) {
+          // m456: colgado de su casa (la instancia `idx[j]` del pueblo): mismo sitio de antes, junto al costado este
+          const tam = e.tamano || 2.2, partes = partesCilindro(tam);
+          casas.forEach((_, j) => {
+            const al_este = 3.85 + 0.3 * tam, al_sur = 1.2 + 0.8 * ctx.hash(j + 31 * ne, 5);
+            const h = PBA.adjunto(st.sigue.idx[j], partes, { radio_m: 0.19 * tam });
+            st.cil.push({ h, t0: entra(j), d: [al_sur, 0, -al_este], giro: ctx.hash(j, 6) * TAU });
+          });
+        } else if (e.senal === "cilindro" && n) {
           const tam = e.tamano || 2.2, gC = geoCilindro(tam), gS = geoSombra(tam);
           casas.forEach(([x, y], j) => {
             // junto al costado este de la casa (el muro a 3.5 m del eje, el alero a 3.8), en el pasillo entre columnas: la
@@ -191,6 +208,7 @@
         st.cil.forEach((c, j) => {
           const u = ctx.clamp((t - c.t0) / 0.5), fuera = ctx.clamp((t - st.sal) / st.salida);
           let k = u <= 0 ? 0 : rebote(u) * (1 - ctx.suave(0, 1, fuera));
+          if (c.h) { const q = P[sg.idx[j]]; if (sg.es ? !sg.es(q) : q.k < 0.5) k = 0; c.h.poner(k, c.d, c.giro); return; }   // m456: va colgado de su casa
           if (sg) {
             const q = P[sg.idx[j]], cx = q.x + c.dx, cy = q.y + c.dy, h = ctx.suelo(cx, cy);
             if (sg.es ? !sg.es(q) : q.k < 0.5) k = 0;

@@ -6,12 +6,11 @@
 //   por las cunetas hacia el frente del bloque, cae por la reja de un TRAGANTE, baja por su tubo y se va por un COLECTOR
 //   bajo la calle (en el corte) que sale por el costado del bloque. Bajo el asfalto, el corte queda seco.
 // Ilustrativo: sin medida de recarga, de caudal ni de tiempo (la cifra, si la hay, va en la capa 2D con su respaldo).
-// La geometría es la de la pieza: usa MAQ.ACUIFEROCORTE (alto, L, WV, D, UCIT, pozosU) y copia de acuiferocorte.js las
-// calles, las manzanas, los edificios (para mojar sus azoteas) y el nivel (si allá cambia, cambia aquí).
+// La geometría es la de la pieza: la lee de MAQ.ACUIFEROCORTE (sus constantes) y de MAQ.ACUIFEROCORTE.piezas[id] (su
+// estado armado: las calles, los edificios para mojar sus azoteas, techo(u, v) y el nivel del cuadro; m472), sin copiarla.
 // Seek puro: todo sale de t; el azar fijo es ctx.hash. Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin).
 (function (MAQ) {
   const TAU = 2 * Math.PI;
-  const P_MZ = 56, CALLE = 12, ZS0 = -126;               // copia de acuiferocorte.js
   const Z_COL = -5.5, R_COL = 1.25, R_BAJ = 0.55;        // el colector bajo la calle y la bajada del tragante (m de maqueta)
   const VS = 26, VT = 13;                                // rapidez del agua en la calle y en los techos (m/s de maqueta; didáctica)
   const SRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
@@ -19,8 +18,6 @@
     "float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }" +
     "float fbm(vec2 p){ return 0.5 * vn(p) + 0.25 * vn(p * 2.03 + 3.1) + 0.125 * vn(p * 4.1 + 7.7); }";
   const liso = (a, b, x) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
-  const fase = (s) => ((s * 0.6180339887) % 1) * TAU;
-  const sello0 = (u, ph) => ZS0 + 4 * Math.sin(u / 70 + ph) + 2 * Math.sin(u / 23 + 2 * ph);
   const clave = (e) => e.pieza + "|" + e.t + "|" + e.dur;
 
   // una polilínea [u, v, z] con su largo → dónde va lo andado s
@@ -43,7 +40,7 @@
       const { THREE, tonos, lin, COL, ES, hash, scene, metros, sombra, malla, clamp } = ctx;
       const A = MAQ.ACUIFEROCORTE;
       if (!A) return null;
-      const { L, WV, D, UCIT } = A;
+      const { L, WV, CALLE } = A;
       const noche = !!ES.noche, oscuro = ES.modo === 1;
       const C = (a, b) => lin(COL[a] || COL[b] || COL.secundario);
       const cLluvia = C("costa").lerp(tonos.agua, 0.35).multiplyScalar(noche ? 1.3 : 1);
@@ -72,15 +69,10 @@
       };
 
       lista.forEach((e, ie) => {
-        const K = e.tamano || 1, M = metros(1) * K, ph = fase(e.semilla || 1), CERRO = !!e.cerro, UC = CERRO ? UCIT : L;
-        const r = (e.rumbo || 0) * Math.PI / 180, ux = Math.cos(r), uy = Math.sin(r);
-        const sem = (e.semilla || 1) * 7919 + (e.np || 0) * 104729, hz = (i, k) => hash(i + sem, k);
+        const SP = A.piezas && A.piezas[e.pieza];            // el estado de la pieza (se arma antes: su orden es menor)
+        if (!SP) return;
+        const { M, CERRO, UC, E, wd, h, CU, CV, EDIF, techo } = SP;
         const ev = (i, k) => hash(i + 31 * (e.e_semilla || 1) + 977 * ie, k);
-        const y0 = ctx.suelo(e.x, e.y);
-        const W2 = (u, v) => [e.x + (u * ux - v * uy) * M, e.y + (u * uy + v * ux) * M];
-        const E = (u, v, z) => { const [x, y] = W2(u, v); return [x, y0 + (D + z) * M, -y]; };
-        const wd = (du, dv, dz) => [du * ux - dv * uy, dz, -(du * uy + dv * ux)];
-        const h = (u, v) => A.alto(u, v, ph, CERRO);
         const LL = clamp(e.lluvia == null ? 0.8 : e.lluvia, 0, 1);
         const enCerro = CERRO && (e.donde === "cerro" || e.donde === "ambos");
         const enCiudad = e.donde === "ciudad" || e.donde === "ambos";
@@ -88,40 +80,8 @@
         const t0 = e.t - (gancho ? 0.3 * dur : 0), tE = e.t + dur;
         const uPx = { value: 1 }, uT = { value: 0 }, uOn = { value: 0 };
 
-        // ---- la ciudad de la pieza (copia de acuiferocorte.js): calles, pozos y edificios con su azotea
-        const callesU = () => { const a = []; for (let u = -L + 30; u < UC - 8; u += P_MZ) a.push(u); return a; };
-        const callesV = () => { const a = []; for (let v = -WV + 34; v < WV - 8; v += P_MZ) a.push(v); return a; };
-        const CU = callesU(), CV = callesV();
-        const NP = clamp(e.pozos | 0, 1, 6), PZ = A.pozosU(NP, clamp(e.hondos | 0, 0, 3), CERRO);
-        const POZOS = PZ.u.map((u, i) => ({ u, hondo: PZ.hondo[i], edificio: !PZ.hondo[i] && i % 2 === 1 }));
-        const libre = (u, v, m) => POZOS.every((q) => Math.abs(u - q.u) > 11 + m || v > -WV + 30 + m);
-        const cortes = (ls, a, b) => { const out = [a]; for (const c of ls) out.push(c - CALLE / 2, c + CALLE / 2); out.push(b); const r_ = []; for (let i = 0; i < out.length; i += 2) if (out[i + 1] - out[i] > 6) r_.push([out[i], out[i + 1]]); return r_; };
-        const MU = cortes(CU, -L, UC - 2), MV = cortes(CV, -WV, WV), EDIF = [];
-        let kb = 0;
-        for (const [ua, ub] of MU) for (const [va, vb] of MV) {
-          const nu = (ub - ua) > 30 ? 2 : 1, nv = (vb - va) > 30 ? 2 : 1;
-          for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) {
-            const lu0 = ua + 3 + (ub - ua - 6) * a / nu, lu1 = ua + 3 + (ub - ua - 6) * (a + 1) / nu, lv0 = va + 3 + (vb - va - 6) * b / nv, lv1 = va + 3 + (vb - va - 6) * (b + 1) / nv;
-            const k = kb++;
-            if (!libre((lu0 + lu1) / 2, lv0, 6) || hz(k, 16) > 0.9) continue;
-            const m = 0.8 + 1.6 * hz(k, 17), H = 7 + 34 * Math.pow(hz(k, 18), 2) * (1 - 0.4 * liso(UC - 60, UC, lu1));
-            EDIF.push([lu0 + m, lu1 - m, lv0 + m, lv1 - m, H]);
-          }
-        }
-        POZOS.forEach((q, i) => { if (q.edificio) EDIF.push([q.u - 10, q.u + 10, -WV + 2, -WV + 22, 30 + 14 * hz(i, 30)]); });
-        const techo = (u, v) => { for (const b of EDIF) if (u > b[0] && u < b[1] && v > b[2] && v < b[3]) return b[4] + 0.3; return 0.32; };
-
-        // ---- el nivel (copia de acuiferocorte.js: de nivel a nivel_final, o la fase «bajar» de la pieza)
-        const loma = (u) => (CERRO ? 12 * liso(60, 200, u) : 0);
-        const nivelZ = (t, u) => {
-          let n = clamp(e.nivel == null ? 0.75 : e.nivel, 0, 1);
-          const fz = typeof ctx.fase === "function" ? ctx.fase(e.pieza, "bajar") : 0;
-          if (e.nivel_final != null) {
-            const k = fz > 0 ? fz : e.baja_desde != null ? liso(e.baja_desde, e.baja_desde + Math.max(0.3, e.baja_s || 6), t) : 0;
-            n = n + (e.nivel_final - n) * k;
-          } else if (fz > 0) n = n * (1 - 0.7 * fz);
-          return Math.max(-22 - (1 - n) * 96 + loma(u), sello0(u, ph) + 1.5);
-        };
+        // ---- el nivel sin los embudos: el de la pieza en este cuadro (cuenta su fase «bajar»)
+        const nivelZ = (t, u) => Math.max(SP.nivelBase(t) + SP.loma(u), SP.piso(u));
 
         // ================= la lluvia: rayas que caen sobre lo que toca (bosque del cerro, azoteas, calles) y salpican
         const zonas = [];

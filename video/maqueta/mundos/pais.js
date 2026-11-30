@@ -74,14 +74,29 @@
       // uCad y cPieza (las fallas), uRup* (las rupturas), uOnda* (las ondas) y uBrillo (resaltar): canales de la SUPERFICIE que
       // llenan los módulos (piezas/falla.js, eventos/ruptura.js, eventos/onda.js); el shader del relieve los dibuja
 
-      const FRAG_RELIEVE = GLSL_COMUN + GLSL_RUPTURA + `
+      // m472: EL CORTE ANIMADO DEL RELIEVE. Un campo `hundir` con `fase` (ctx.camposAnimados; hasta 4) baja el suelo poco a
+      // poco con la fase de su pieza. Un uniforme por vértice no sirve (la malla tiene un vértice cada ≈ 1.4 km: una rampa
+      // dentada), así que por cada campo hay: una MÁSCARA (la textura de su polígono) con la que la malla del país se
+      // descarta dentro de la huella mientras su fase > 0; un PARCHE denso (≤ 0.2 km) sobre la huella, con el mismo shader,
+      // que baja `aHund × fase` y se descarta fuera de ella; y una FALDA de tierra en la orilla, del suelo al fondo. Solo
+      // visual: nada medido cambia (ctx.altura no lo cuenta). TODO va condicionado a que haya campos animados: sin ellos
+      // (HN = 0) ninguna cadena de shader, uniforme ni atributo cambia. El estilo voxel no lo dibuja (ctx.corteRelieve()
+      // queda en falso). Lo que otras piezas posan en la huella (ríos, caminos, luces) no baja.
+      const ANIM = ES.cubos ? [] : (ctx.camposAnimados || []).slice(0, 4), HN = ANIM.length;
+      const CORTE_U = HN ? `uniform sampler2D ${ANIM.map((_, i) => "tHund" + i).join(", ")}; uniform vec4 uHundCaja[${HN}]; uniform float uHundK[${HN}]; uniform float uHundYo;\n` : "";
+      const CORTE_F = HN ? ANIM.map((_, i) => `
+          { vec2 hq = (vPos.xz - uHundCaja[${i}].xy) / (uHundCaja[${i}].zw - uHundCaja[${i}].xy);
+            float hm = texture2D(tHund${i}, clamp(hq, 0.0, 1.0)).r * step(0.0, hq.x) * step(hq.x, 1.0) * step(0.0, hq.y) * step(hq.y, 1.0);
+            if (uHundYo < -0.5) { if (uHundK[${i}] > 0.0 && hm > 0.5) discard; }
+            else if (abs(uHundYo - ${i}.0) < 0.25 && (hm <= 0.5 || uHundK[${i}] <= 0.0)) discard; }`).join("") : "";
+      const FRAG_RELIEVE = GLSL_COMUN + GLSL_RUPTURA + CORTE_U + `
         uniform sampler2D tNormal, tPais; uniform int uModo;
         uniform vec3 cMar, cMarHondo, cExterior, cBaja, cMedia, cAlta, cLuz, cAmb, cOnda, cLinea, cCosta, uLuzDir; uniform vec3 cPieza[4]; uniform float uMarRel, uMarLuz;
         uniform float uLuzK, uAmbK, uRel, uFuera, uCosta, uAltMax, uExag, uBorde, uGlow, uSigma, uCurvas, uBati, uRet;
         uniform vec4 uCaja; uniform vec4 uCad[${NC}]; uniform int uCadN; uniform float uBrillo[4];
         uniform vec4 uOnda[${NO}]; uniform float uOndaPieza[${NO}];
         varying vec2 vUv; varying vec3 vPos; varying float vAlt;
-        void main() {
+        void main() {${CORTE_F}
           vec4 tn = texture2D(tNormal, vUv);
           vec2 nh = tn.xy * 2.0 - 1.0; vec3 n0 = vec3(nh.x, sqrt(max(1.0 - dot(nh, nh), 0.0)), nh.y);   // textura: normal (x, z), fondo del mar, tierra
           float tierra = smoothstep(0.35, 0.65, tn.a);
@@ -211,6 +226,7 @@
           vertexShader: "varying vec2 vUv; varying vec3 vPos; varying float vAlt; void main(){ vUv = uv; vPos = position; vAlt = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
           fragmentShader: FRAG_RELIEVE });
         const malla = new THREE.Mesh(geo, matRelieve); malla.frustumCulled = false; scene.add(malla);
+        if (HN) armarCorte(hund);
         // «transparente»: una lámina de agua translúcida al nivel del mar sobre el fondo hundido (se ve la fosa debajo)
         if (CFG.mar === "transparente") {
           const ga = new THREE.PlaneGeometry(X1 - X0, Y1 - Y0); ga.rotateX(-Math.PI / 2); ga.translate((X0 + X1) / 2, 0, -(Y0 + Y1) / 2);
@@ -224,6 +240,75 @@
                 gl_FragColor = vec4(salida(niebla(cMar, vPos, gl_FragCoord.xy), gl_FragCoord.xy), a); }` });
           const agua = new THREE.Mesh(ga, ma); agua.frustumCulled = false; agua.renderOrder = 2; agua.userData.sinSombra = true; scene.add(agua);
         }
+      }
+
+      // m472: el corte animado (ver arriba): la máscara, el parche y la falda de cada campo
+      let corte = null;
+      function armarCorte(hund) {
+        const SV = ctx.superficieVista((x, y) => altura(x, y) + hund(x, y));   // la superficie de la malla del país
+        const cTierra = lin(COL.tierra_media).lerp(lin(COL.exterior), 0.5);
+        uRelieve.uHundCaja = { value: [] }; uRelieve.uHundK = { value: new Array(HN).fill(0) }; uRelieve.uHundYo = { value: -1 };
+        corte = ANIM.map((c, i) => {
+          const [a0, b0, a1, b1] = c.caja;
+          const pol = c.poligono && c.poligono.length >= 6 ? c.poligono : [a0, b0, a1, b0, a1, b1, a0, b1];
+          // la máscara: el polígono relleno sobre la caja del campo (fila 0 = norte)
+          const T = 1024, cv = document.createElement("canvas"); cv.width = T; cv.height = T; const g = cv.getContext("2d");
+          g.fillStyle = "black"; g.fillRect(0, 0, T, T); g.fillStyle = "white"; g.beginPath();
+          for (let k = 0; k < pol.length; k += 2) { const u = (pol[k] - a0) / ((a1 - a0) || 1e-9) * T, v = (b1 - pol[k + 1]) / ((b1 - b0) || 1e-9) * T; k ? g.lineTo(u, v) : g.moveTo(u, v); }
+          g.closePath(); g.fill();
+          const tx = new THREE.CanvasTexture(cv); tx.flipY = false; tx.colorSpace = THREE.NoColorSpace; tx.generateMipmaps = false; tx.minFilter = THREE.LinearFilter; tx.magFilter = THREE.LinearFilter;
+          uRelieve["tHund" + i] = { value: tx }; uRelieve.uHundCaja.value.push(new THREE.Vector4(a0, -b1, a1, -b0));
+          // el campo sin su polígono (el parche lo sigue hasta la orilla de la caja; la máscara lo recorta)
+          const libre = c.tipo === "plano" ? () => c.z : ((q) => (x, y) => ctx.campoEn(q, clamp(x, a0, a1), clamp(y, b0, b1)) || 0)(Object.assign({}, c, { poligono: null }));
+          // el parche: una rejilla densa sobre la caja, posada en la superficie de la malla; aHund = lo que baja a fase 1
+          const paso = Math.max(Math.min(0.2, Math.max(a1 - a0, b1 - b0) / 24), Math.max(a1 - a0, b1 - b0) / 400);
+          const nx = Math.ceil((a1 - a0) / paso) + 1, ny = Math.ceil((b1 - b0) / paso) + 1;
+          const pos = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2), ah = new Float32Array(nx * ny);
+          for (let j = 0; j < ny; j++) for (let ii = 0; ii < nx; ii++) {
+            const k = j * nx + ii, x = a0 + (a1 - a0) * ii / (nx - 1), y = b0 + (b1 - b0) * j / (ny - 1);
+            pos[3 * k] = x; pos[3 * k + 1] = SV(x, y); pos[3 * k + 2] = -y; ah[k] = Math.min(0, libre(x, y));
+            uv[2 * k] = (x - X0) / (X1 - X0); uv[2 * k + 1] = (Y1 - y) / (Y1 - Y0);
+          }
+          const idx = new Uint32Array((nx - 1) * (ny - 1) * 6); let q = 0;
+          for (let j = 0; j < ny - 1; j++) for (let ii = 0; ii < nx - 1; ii++) { const a = j * nx + ii, b = a + 1, c2 = a + nx, d = c2 + 1; idx[q++] = a; idx[q++] = b; idx[q++] = c2; idx[q++] = b; idx[q++] = d; idx[q++] = c2; }
+          const gp = new THREE.BufferGeometry();
+          gp.setAttribute("position", new THREE.BufferAttribute(pos, 3)); gp.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+          gp.setAttribute("aHund", new THREE.BufferAttribute(ah, 1)); gp.setIndex(new THREE.BufferAttribute(idx, 1));
+          const mp = new THREE.ShaderMaterial({ uniforms: { ...uRelieve, uHundYo: { value: i } },
+            vertexShader: `attribute float aHund; uniform float uHundK[${HN}]; uniform float uHundYo; varying vec2 vUv; varying vec3 vPos; varying float vAlt;
+              void main(){ vUv = uv; float k = 0.0; for (int i = 0; i < ${HN}; i++) if (abs(uHundYo - float(i)) < 0.25) k = uHundK[i];
+                vec3 p = position; p.y += aHund * k; vPos = p; vAlt = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+            fragmentShader: FRAG_RELIEVE });
+          const parche = new THREE.Mesh(gp, mp); parche.frustumCulled = false; parche.visible = false; scene.add(parche);
+          // la falda: la pared de tierra en la orilla de la huella, del suelo a lo que baja el campo ahí
+          const B = [], np = pol.length >> 1;
+          let area = 0; for (let k = 0; k < np; k++) { const j = (k + 1) % np; area += pol[2 * k] * pol[2 * j + 1] - pol[2 * j] * pol[2 * k + 1]; }
+          for (let k = 0; k < np; k++) {
+            const j = (k + 1) % np, ax = pol[2 * k], ay = pol[2 * k + 1], bx = pol[2 * j], by = pol[2 * j + 1], L = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(L / paso));
+            const s = area > 0 ? 1 : -1, nxn = -(by - ay) / (L || 1) * s, nyn = (bx - ax) / (L || 1) * s;   // la normal hacia adentro
+            for (let e = 0; e < n; e++) { const u0 = e / n, u1 = (e + 1) / n; B.push([ax + (bx - ax) * u0, ay + (by - ay) * u0, ax + (bx - ax) * u1, ay + (by - ay) * u1, nxn, nyn]); }
+          }
+          const acc = ctx.malla.nueva(), hondo = [];
+          for (const [x0, y0, x1, y1, nxn, nyn] of B) {
+            const kk = ctx.sombra(nxn, 0, -nyn) * 0.8, b = acc.pos.length / 3, t0 = SV(x0, y0), t1 = SV(x1, y1);
+            const d0 = Math.min(0, libre(x0 + nxn * 0.01, y0 + nyn * 0.01)), d1 = Math.min(0, libre(x1 + nxn * 0.01, y1 + nyn * 0.01));
+            acc.pos.push(x0, t0, -y0, x1, t1, -y1, x1, t1, -y1, x0, t0, -y0); hondo.push(0, 0, d1, d0);
+            for (let e = 0; e < 4; e++) acc.col.push(cTierra.r * kk * (e < 2 ? 1 : 0.7), cTierra.g * kk * (e < 2 ? 1 : 0.7), cTierra.b * kk * (e < 2 ? 1 : 0.7));
+            acc.idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+          }
+          const falda = ctx.malla.poner(acc, ctx.malla.material(), 1); falda.visible = false;
+          return { c, parche, falda, hondo, tope: Float32Array.from(acc.pos) };
+        });
+      }
+      function corteEn() {
+        corte.forEach((q, i) => {
+          const k = clamp(ctx.fase(q.c.pieza, q.c.fase));
+          uRelieve.uHundK.value[i] = k; q.parche.visible = k > 0; q.falda.visible = k > 0;
+          if (!(k > 0)) return;
+          const p = q.falda.geometry.attributes.position.array;
+          for (let v = 0; v < q.hondo.length; v++) p[3 * v + 1] = q.tope[3 * v + 1] + q.hondo[v] * k;
+          q.falda.geometry.attributes.position.needsUpdate = true;
+        });
       }
 
       // [estilo:voxel] el relieve en columnas: una por cada bloque de 6×6 celdas, altura en escalones, tono por altura
@@ -290,7 +375,8 @@
       await cargarRelieve();
       const geo = (lon, lat) => [(lon - P.lon0) * P.km_lon, (lat - P.lat0) * P.km_lat];
       Object.assign(ctx, { altura, geo, km: geo, NR, NC, NO, GLSL_RUPTURA, uRuptura, superficie: uRelieve });
-      return { armar: armarRelieve, en: (t) => { if (cubos) cubosEn(t, ctx.cuadro.ondas, ctx.cuadro.rupturas); } };
+      if (HN) ctx.corteRelieve = () => true;                           // m472: este mundo dibuja los cortes animados
+      return { armar: armarRelieve, en: (t) => { if (cubos) cubosEn(t, ctx.cuadro.ondas, ctx.cuadro.rupturas); if (corte) corteEn(); } };
     },
     armar(ctx, estado) { estado.armar(); },
     en(t, estado) { estado.en(t); },

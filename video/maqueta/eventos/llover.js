@@ -55,7 +55,9 @@
   }
 
   function armarUno(ctx, e) {
-    const { THREE, ES, lin, COL, tonos } = ctx, S = ctx.superficieVista(ctx.altura);
+    // m533: donde una pieza publica relieve (un cono, una ladera), el mojado se posa en la superficie REAL (ctx.relieveVisto:
+    // el suelo que se ve + el relieve exacto en el punto); sin relieve de pieza, la superficie de la malla, como siempre
+    const { THREE, ES, lin, COL, tonos } = ctx, S = ctx.rejillaRelieve && ctx.rejillaRelieve.length && ctx.relieveVisto ? ctx.relieveVisto : ctx.superficieVista(ctx.altura);
     const sem = (e.semilla || 1) * 7919 + 29, hz = (i, k) => ctx.hash(i + sem, k);
     const an = e.anillo, mx = e.anillo_max && e.anillo_max.length >= 6 ? e.anillo_max : null;
     const [x0, y0, x1, y1] = e.caja, lado = Math.max(x1 - x0, y1 - y0, 1);

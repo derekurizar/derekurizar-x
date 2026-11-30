@@ -44,7 +44,8 @@ def resolver(p, X, que):
          "plaza_ancho_m": float(p["plaza_ancho_m"]), "plaza_desvio_m": float(p["plaza_desvio_m"]), "personas": int(p["personas"]), "gente_tamano": float(p["gente_tamano"]),
          "placa_km0": bool(p["placa_km0"]), "estrella": bool(p["estrella"]), "semilla": int(p["semilla"]),
          "salidas_desde": (float(p["salidas_desde"]) if p.get("salidas_desde") is not None else None),
-         "salidas_dur": float(p["salidas_dur"]), "salidas_largo_m": float(p["salidas_largo_m"])}
+         "salidas_dur": float(p["salidas_dur"]), "salidas_largo_m": float(p["salidas_largo_m"]),
+         "podio": "terreno" if p.get("podio") == "terreno" else "muro"}
     malas = [c for c in p["salidas_clases"] if c not in CLASES]
     if malas:
         raise X.m3.Falla("M3D2", "%s: `salidas_clases` lleva %s, y van: %s" % (que, ", ".join("«%s»" % c for c in malas), ", ".join(CLASES)))
@@ -92,6 +93,10 @@ def resolver(p, X, que):
             r["cota_dif"] = round(cota - min(hs), 2)
             r["_alturas"] = [RL.malla(list(cj), nx, ny, lambda x, y: max(0.0, cota - suelo(x, y)), [c for q in hu for c in q])
                              for hu, cj, nx, ny in cajas]
+            # m475: con `podio: "terreno"` el suelo de la ciudad sube hasta la explanada (lo dibuja el mundo: RL.dibujar) y el
+            # módulo no levanta su muro de contención; por defecto («muro»), lo de siempre
+            if r["podio"] == "terreno":
+                r["_alturas"] = [RL.dibujar(c) for c in r["_alturas"]]
 
     # ---- las salidas: tramos de calle fuera de la huella, con su distancia a la placa (en metros)
     px, py = W(PLACA_U, 0.0)

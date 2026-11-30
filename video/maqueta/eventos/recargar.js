@@ -2,7 +2,9 @@
 // Sobre cada cerro nombrado se forma una nube y llueve; la tierra del cerro se moja; el agua entra al suelo y baja por
 // dentro de la roca, en curva, hasta juntarse en una lente quieta bajo el valle (`hacia`). Lo de bajo tierra se ve «a
 // través» del relieve (sin prueba de profundidad), sobre un telón translúcido de capas genéricas (`corte`) o sobre las
-// capas de una fosavalle (`pieza`, que recibe ctx.fase(pieza, «llover» | «entrar» | «recarga»)).
+// capas de una fosavalle (`pieza`, que recibe ctx.fase(pieza, «llover» | «entrar» | «recarga»)). Si esa fosavalle va con
+// el frente HUNDIDO (MAQ.FOSAVALLE.piezas[id].modo, m472), el agua se dibuja SOBRE LA CARA del corte y con profundidad
+// real: entra por arriba, del lado de su cerro, baja por el bloque y se junta en la franja saturada de la fosa.
 // Sin caudal: ni flechas, ni cifras, ni texto en el 3D. Las gotas son un dibujo, no un conteo.
 // Seek puro: todo sale de t − e.t y de ctx.hash. Al terminar la lluvia para y lo juntado queda quieto (A1).
 (function (MAQ) {
@@ -21,6 +23,8 @@
     let dMed = 0; for (const c of C) dMed += Math.hypot(c.x - hx, c.y - hy); dMed = Math.max(1, dMed / nC);
     const RL = Math.min(0.42 * dMed, 6), noche = !!ES.noche;
     const cAgua = lin(COL.costa).lerp(lin(COL.luz), 0.4), cAgua2 = lin(COL.costa).lerp(lin(COL.acento), 0.25);
+    // la cara de la fosavalle con frente hundido (m472): lo de bajo tierra va sobre ella, con prueba de profundidad
+    const FP = e.pieza && MAQ.FOSAVALLE && MAQ.FOSAVALLE.piezas ? MAQ.FOSAVALLE.piezas[e.pieza] : null, CARA = FP && FP.modo === "hundido" ? FP : null;
     // ---- lo de arriba (con prueba de profundidad): nubes (0) y lluvia (1)
     const NA = nC * (NNUB + NLLU);
     const gA = new THREE.BufferGeometry(), FA = (k) => new THREE.BufferAttribute(new Float32Array(NA * k), k);
@@ -155,6 +159,13 @@
         const ra = RL * (0.25 + 0.75 * Math.sqrt(h3)), aa = Math.atan2(dy, dx) + (h4 - 0.5) * 1.6;
         const tx = hx + ra * Math.cos(aa), ty = hy + ra * Math.sin(aa), tz = Hd + (hash(n, 45) - 0.5) * 0.16 * dep;
         const cx = x0 + (tx - x0) * 0.18, cy = y0 + (ty - y0) * 0.18, cz = Math.min(z0, tz) - 0.05 * dep;   // baja y luego corre
+        if (CARA) {   // sobre la cara: entra arriba, del lado de su cerro; baja por el bloque; llega a la franja saturada de la fosa
+          const f0 = CARA.fosa[0], f1 = CARA.fosa[1], rw = CARA.rw(), F = CARA.relleno;
+          const sA = ctx.clamp(CARA.sDe(P.x, P.y) + (h1 - 0.5) * 0.14, 0.03, 0.97), sB = f0 + (f1 - f0) * (0.12 + 0.76 * h3), rB = rw + (F - rw) * (0.15 + 0.75 * hash(n, 45));
+          const A1 = CARA.cara(sA, 0.02, 0.03), B1 = CARA.cara(sA + (sB - sA) * 0.2, rB * (0.75 + 0.2 * h4), 0.03), C1 = CARA.cara(sB, rB, 0.03);
+          G.push({ x0: A1.x, y0: A1.y, z0: A1.z, cx: B1.x, cy: B1.y, cz: B1.z, tx: C1.x, ty: C1.y, tz: C1.z,
+            ts: 0.1 + 0.5 * hash(n, 46), tv: 0.28 + 0.1 * hash(n, 47), vive: hash(n, 48) < 0.45 + 0.55 * I });
+        } else
         G.push({ x0, y0, z0, cx, cy, cz, tx, ty, tz, ts: 0.1 + 0.5 * hash(n, 46), tv: 0.28 + 0.1 * hash(n, 47), vive: hash(n, 48) < 0.45 + 0.55 * I });
         for (let q = 0; q < COLA; q++) {
           const k = n * COLA + q; B.aForma.setX(k, 0); B.aTono.setX(k, hash(n, 49)); B.aTam.setX(k, (0.2 + 0.08 * hash(n, 50)) * (1 - 0.18 * q) * Math.max(0.8, R / 2.5));
@@ -164,12 +175,15 @@
     const oL = NG * COLA;
     for (let j = 0; j < NLEN; j++) {
       const k = oL + j, a = 6.283 * hash(j, 61), r = RL * Math.sqrt(hash(j, 62));
+      if (CARA) { const f0 = CARA.fosa[0], f1 = CARA.fosa[1], rw = CARA.rw(), F = CARA.relleno;   // la lente: la franja saturada de la fosa
+        const q = CARA.cara(f0 + (f1 - f0) * (0.06 + 0.88 * hash(j, 61)), rw + (F - rw) * (0.1 + 0.85 * hash(j, 62)), 0.03); B.position.setXYZ(k, q.x, q.z, -q.y); }
+      else
       B.position.setXYZ(k, hx + r * Math.cos(a), Hd + (hash(j, 63) - 0.5) * 0.12 * dep * (1 - r / RL), -(hy + r * Math.sin(a)));
-      B.aForma.setX(k, 1); B.aTono.setX(k, hash(j, 64)); B.aTam.setX(k, RL * (0.16 + 0.12 * hash(j, 65)));
+      B.aForma.setX(k, 1); B.aTono.setX(k, hash(j, 64)); B.aTam.setX(k, CARA ? Math.max(0.12, (CARA.relleno - CARA.rw()) * CARA.H * (0.6 + 0.4 * hash(j, 65))) : RL * (0.16 + 0.12 * hash(j, 65)));
     }
     const matB = new THREE.ShaderMaterial({
       uniforms: { uPx: { value: 1 }, cG: { value: cAgua }, cL: { value: cAgua2 }, cB: { value: lin(COL.linea) }, uAd: { value: ES.aditivo ? 1 : 0 } },
-      transparent: true, depthWrite: false, depthTest: false, blending: THREE.NormalBlending,
+      transparent: true, depthWrite: false, depthTest: !!CARA, blending: THREE.NormalBlending,
       vertexShader: `attribute float aTam, aAlfa, aTono, aForma; uniform float uPx; varying float vAlfa, vTono, vForma;
         void main(){ vAlfa = aAlfa; vTono = aTono; vForma = aForma;
           vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv;

@@ -55,7 +55,8 @@ def salta(gate, fallas):
 
 
 # ---------- los casos de prueba pasan ----------
-for nombre, base in (("pais", PAIS), ("esquema", ESQUEMA), ("ciudad", CIUDAD)):
+CORTE = M3.cargar_json(os.path.join(FIX, "pais_corte.json"))        # el corte animado del relieve (m472)
+for nombre, base in (("pais", PAIS), ("esquema", ESQUEMA), ("ciudad", CIUDAD), ("pais_corte", CORTE)):
     f = fallas_de(base, formatos=("9:16", "4:5"))
     ok(not f, "caso %s: debía pasar y falla: %s" % (nombre, f[:3]))
 

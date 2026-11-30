@@ -17,8 +17,8 @@
 // - LA BOCA (`etapa` o `hasta` = "boca"; 2026-11-29): otra lectura, SIN CORTE. La calle entera (dos carriles, aceras y
 //   casas a los dos lados, espejo por la raya del centro v = VM), a ras del suelo del mundo, que sigue por todos los lados;
 //   en la calzada, una abertura irregular (su silueta sale de la semilla) con el asfalto roto en el borde, grietas y
-//   oscuridad adentro: no se ve fondo, ni escombro, ni colector, ni se mide. Un tapón de profundidad (escribe la
-//   profundidad lejana dentro de la abertura) deja ver el interior oscuro bajo el suelo del mundo. Con etapa intacta y
+//   oscuridad adentro: no se ve fondo, ni escombro, ni colector, ni se mide. La abertura es un HUECO real del suelo del
+//   mundo (m522: la zona `hueco` de su `_recorte`; ctx.hueco le da su silueta en cada cuadro). Con etapa intacta y
 //   hasta boca, la abertura se abre en `socava_s` (con polvo). Vecinos lejos del borde, carros detenidos antes.
 // Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin); sin texto ni números. La misma geometría vive en socavon.py.
 (function (MAQ) {
@@ -60,7 +60,7 @@
   // radio del hueco): perfil(f, G, caen, ph) y rad(P, s, th), y los niveles de la acera y de los lotes (S0, SL)
   Object.assign(MAQ.SOCAVON, { perfil, rad, LOBULO, S0, SL });
 
-  // ---- LA BOCA en cada cuadro (seek puro): cuánto está abierta (a), el suelo con su abertura, lo oscuro, el tapón,
+  // ---- LA BOCA en cada cuadro (seek puro): cuánto está abierta (a), el suelo con su abertura, lo oscuro, el hueco del mundo,
   // el polvo si se abre, la gente lejos del borde y los carros detenidos
   const enBoca = (t, s, ctx) => {
     const { clamp } = ctx, E = s.E, PH = s.PH;
@@ -81,15 +81,19 @@
           const base = vv < VAB ? s.cAsf : vv < VFA ? s.cAcera : s.cLote, g = (0.9 + 0.12 * s.ruido(u, v, 1.3, 31)) * l;
           col[q * 3] = base.r * g; col[q * 3 + 1] = base.g * g; col[q * 3 + 2] = base.b * g; } }
       s.vTopB.g.attributes.position.needsUpdate = true; s.vTopB.g.attributes.color.needsUpdate = true; }
-    // lo oscuro de adentro y el tapón
-    s.vBoca.m.visible = ab; s.mTapa.visible = ab;
-    if (ab) { const pos = s.vBoca.pos, NS = s.NSb, nW = (s.NTb + 1) * (NS + 1), tp = s.mTapa.geometry.attributes.position.array;
+    // lo oscuro de adentro y el hueco del suelo del mundo (m522): su silueta de hoy, un poco más ancha que el asfalto roto
+    // (lo que sobra queda bajo el suelo de la cuadra); cerrado mientras no hay abertura
+    s.vBoca.m.visible = ab;
+    if (!ab) ctx.hueco(s.id, null);
+    else { const C = E(0, VH, 0), U1 = E(1, VH, 0), esc = Math.hypot(U1[0] - C[0], U1[2] - C[2]), rot = Math.atan2(-(U1[2] - C[2]), U1[0] - C[0]), radios = [];
+      for (let k = 0; k < 48; k++) radios.push(rA(TAU * k / 48 - rot) * esc * 1.04);
+      ctx.hueco(s.id, { x: C[0], y: -C[2], radios }); }
+    if (ab) { const pos = s.vBoca.pos, NS = s.NSb, nW = (s.NTb + 1) * (NS + 1);
       for (let i = 0; i <= s.NTb; i++) { const th = TAU * i / s.NTb, c = Math.cos(th), sn = Math.sin(th), r0 = rA(th);
         for (let j = 0; j <= NS; j++) { const q = j / NS, rr = r0 * (1 + 0.3 * q), z = -HB * q * q; pos.set(E(rr * c, VH + rr * sn, z), (i * (NS + 1) + j) * 3); }
-        pos.set(E(r0 * 1.3 * c, VH + r0 * 1.3 * sn, -HB), (nW + i) * 3);
-        if (i < s.NTb + 1) tp.set(E(r0 * c, VH + r0 * sn, 0.06), i * 3); }
-      pos.set(E(0, VH, -HB), (nW + s.NTb + 1) * 3); tp.set(E(0, VH, 0.06), (s.NTb + 1) * 3);
-      s.vBoca.g.attributes.position.needsUpdate = true; s.mTapa.geometry.attributes.position.needsUpdate = true; }
+        pos.set(E(r0 * 1.3 * c, VH + r0 * 1.3 * sn, -HB), (nW + i) * 3); }
+      pos.set(E(0, VH, -HB), (nW + s.NTb + 1) * 3);
+      s.vBoca.g.attributes.position.needsUpdate = true; }
     const lleno = a > 0.9;
     for (const q of [s.rRotoB, s.rAnilloB]) if (q) q[0].visible = lleno;
     if (s.rGrietB) s.rGrietB[0].visible = a > 0.15;
@@ -569,16 +573,7 @@
               vBoca.col.set([c.r, c.g, c.b], k * 3); }
             vBoca.col.set([cOsc.r, cOsc.g, cOsc.b], (nWb + i) * 3); }
           vBoca.col.set([cOsc.r, cOsc.g, cOsc.b], (nWb + NTb + 1) * 3);
-          // el TAPÓN: dentro de la abertura escribe la profundidad más lejana (sin color), después del suelo del mundo y
-          // antes de lo oscuro de adentro: así lo de adentro se ve bajo el suelo del mundo sin abrirle un hueco (la prueba de
-          // profundidad usa la que escribe el shader: 1.0 no pasaría contra el suelo; por eso AlwaysDepth)
-          { const g = new THREE.BufferGeometry();
-            g.setAttribute("position", new THREE.BufferAttribute(new Float32Array((NTb + 2) * 3), 3));
-            const ti = []; for (let i = 0; i < NTb; i++) ti.push(NTb + 1, i, i + 1); g.setIndex(ti);
-            const mat = new THREE.ShaderMaterial({ colorWrite: false, depthWrite: true, depthTest: true, depthFunc: THREE.AlwaysDepth, side: THREE.DoubleSide,
-              vertexShader: "void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
-              fragmentShader: "void main(){ gl_FragColor = vec4(0.0); gl_FragDepth = 1.0; }" });
-            mTapa = new THREE.Mesh(g, mat); mTapa.frustumCulled = false; mTapa.renderOrder = 1; mTapa.castShadow = false; mTapa.receiveShadow = false; scene.add(mTapa); }
+          // (m522: ya no hay tapón de profundidad: el suelo del mundo se abre de verdad en la zona `hueco` de la pieza)
         }
 
         // ================= las mallas estáticas

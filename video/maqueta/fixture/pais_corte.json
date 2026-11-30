@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "_comentario": "Maqueta de prueba del corte animado del relieve (m472; 13 s inventados sobre el set real): una fosavalle con el frente hundido (el mundo pais baja en cuña el terreno de delante con su fase «abrir») y un recargar que dibuja sobre su cara. No es un video: los textos son de relleno.",
+ "estilo": "noche",
+ "paleta": "obsidiana",
+ "fps": 30,
+ "duracion_s": 13.0,
+ "protagonista": "fosa",
+ "mundo": {
+  "set": "guatemala",
+  "exageracion": 4,
+  "lugares": {},
+  "piezas": [
+   {
+    "id": "frontera",
+    "tipo": "frontera"
+   },
+   {
+    "id": "fosa",
+    "tipo": "fosavalle",
+    "puntos": [
+     [
+      -90.606,
+      14.631
+     ],
+     [
+      -90.55,
+      14.6
+     ],
+     [
+      -90.495,
+      14.569
+     ]
+    ],
+    "abre_desde": 1.0,
+    "abre_dur": 2.0,
+    "profundo_m": 500,
+    "frente": "hundido",
+    "nivel": 0.5,
+    "esquematica": true
+   }
+  ]
+ },
+ "camara": [
+  {
+   "t": 0.0,
+   "mira": [
+    -90.55,
+    14.6
+   ],
+   "dist_km": 60,
+   "azimut": -30,
+   "elevacion": 34
+  },
+  {
+   "t": 3.4,
+   "mira": [
+    -90.55,
+    14.6
+   ],
+   "dist_km": 44,
+   "azimut": -30,
+   "elevacion": 24
+  },
+  {
+   "t": 9.0,
+   "mira": [
+    -90.55,
+    14.6
+   ],
+   "dist_km": 40,
+   "azimut": -24,
+   "elevacion": 26
+  }
+ ],
+ "eventos": [
+  {
+   "t": 0.0,
+   "dur": 1.6,
+   "tipo": "resaltar",
+   "pieza": "fosa"
+  },
+  {
+   "t": 4.4,
+   "dur": 4.0,
+   "tipo": "recargar",
+   "pieza": "fosa",
+   "lugares": [
+    "mixco",
+    "santa-catarina-pinula"
+   ],
+   "hacia": "fosa.fosa",
+   "intensidad": 0.7
+  }
+ ],
+ "marcas": [],
+ "capa": {
+  "titulares": [
+   {
+    "t": 0.0,
+    "hasta": 4.2,
+    "kicker": "Maqueta de prueba",
+    "texto": "El terreno baja y deja ver el corte"
+   }
+  ],
+  "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares: © OpenStreetMap · Corte esquemático",
+  "palabras": [],
+  "progreso": {
+   "actos": [
+    0.0,
+    4.4,
+    8.4
+   ]
+  },
+  "seguir": {
+   "t": 5.0,
+   "dur": 2.0
+  },
+  "handle": "@DerekUrizar",
+  "cierre": {
+   "t": 9.7,
+   "frase": "Esto es una prueba.",
+   "redes": [
+    {
+     "nombre": "TikTok",
+     "handle": "@derekurizargt"
+    },
+    {
+     "nombre": "Instagram",
+     "handle": "@derekurizargt"
+    },
+    {
+     "nombre": "X",
+     "handle": "@DerekUrizar"
+    }
+   ]
+  }
+ }
+}

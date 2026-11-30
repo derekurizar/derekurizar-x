@@ -5016,7 +5016,7 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "Una flota no puede llevar objetos pegados a una instancia de otra pieza: el cilindro de gas junto a cada casa es una malla propia por casa, sin sombra de contacto del núcleo.",
       "propuesta": "flota.adjunto(i, partes): un evento cuelga partes de una instancia del pueblo y el núcleo pone su sombra.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m457",
@@ -5192,7 +5192,7 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "NÚCLEO (constructor): fosavalle y recargar dibujan el corte con depthTest false porque el mundo pais no tiene un campo hundir animado ni un corte de la malla; abatir e infiltrar copian la cuenta interna de acuiferocorte porque la pieza no publica su estado.",
       "propuesta": "Un uniforme de hundimiento por campo en mundos/pais.js (corte animado del relieve) y un MAQ.ACUIFEROCORTE.piezas[id] con zN(t,u,v), pozos y edificios, como MAQ.ALDEA.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m473",
@@ -5225,7 +5225,7 @@
       "archivo": "video/maqueta/piezas/edificios.js",
       "problema": "NÚCLEO (constructor): edificios.quitar no se puede usar desde una maqueta (el validador trata tipo lista como lista de textos) y el mundo ciudad no dibuja el relieve de pieza (_alturas); palaciokmcero copia constantes de palacionacional.",
       "propuesta": "Tipo lista_objetos en la ficha (o respetar ctx.recortes como calles), que ciudad.js dibuje _alturas, y que palacionacional publique sus constantes.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m476",
@@ -5522,7 +5522,7 @@
       "archivo": "video/maqueta/motor.js",
       "problema": "agrietar adivina las casas buscando vértices en celdas de 1.5 m, y la pieza lee ctx.M.piezas para saber qué vehículos pesados cruzan.",
       "propuesta": "Que cada pieza publique ctx.casas[pieza_id] = [{x, y, la, lb, rumbo, alto, grupo}] y que ctx.moviles devuelva el tipo de cada móvil.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m503",
@@ -5610,7 +5610,7 @@
       "archivo": "video/maqueta/piezas/callecorte.js · scripts/maqueta_modulo.py",
       "problema": "Avisos NÚCLEO de los constructores: callecorte no tiene fases por capa (abrircapa y fugar copian su geometría; aviso «corte cerrado» en tiempos), la ficha no puede declarar cámara de prueba, el fixture de esquema trae una autopista encima, no hay ctx.foco ni tinte por instancia en ctx.flota.",
       "propuesta": "Fases abrir_agua/abrir_colector y R_AGUA/Z_SUBE publicados en MAQ.CALLECORTE; campo camara_prueba en la ficha; fixture esquema_liso; ctx.foco(pos, dir, cono, alcance).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m511",
@@ -5742,7 +5742,7 @@
       "archivo": "video/maqueta/piezas/socavon.js",
       "problema": "Avisos NÚCLEO del retoque: la boca del socavón usa un tapón de profundidad propio porque el núcleo no recorta el suelo del mundo; contornear copia perfil y rad de socavon.js porque MAQ.SOCAVON no los publica.",
       "propuesta": "Recorte del suelo de esquema/ciudad desde el núcleo (zona hueco); exportar perfil y rad en MAQ.SOCAVON o ctx.borde(pieza, t); resaltar modo contorno.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m523",
@@ -5786,7 +5786,7 @@
       "archivo": "video/maqueta/motor.js (núcleo)",
       "problema": "Las ventanas encendidas se ven tenues de noche: no hay forma de que una parte de una malla compartida emita luz.",
       "propuesta": "Un malla.emisivo(acc) o un atributo de brillo por vértice en el núcleo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m527",
@@ -5808,7 +5808,7 @@
       "archivo": "video/maqueta/objetos/camioncana.js",
       "problema": "Los remolques van rígidos con el cabezal: un tren de 22 m no dobla en una curva.",
       "propuesta": "Que actor/flujo pasen al pose el rumbo del camino unos metros atrás (est.rumbo_atras(m)) para girar cada remolque.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m529",
@@ -5863,7 +5863,7 @@
       "archivo": "video/maqueta/eventos/llover.js",
       "problema": "`llover` no acepta el área como 'frontera' ni como lista de departamentos y no tiene control para espesar; el evento `alud` solo acepta faldavolcan",
       "propuesta": "Área por frontera/departamentos y parámetro `espesar` en llover; una interfaz común MAQ.LADERAS para que alud corra sobre cualquier ladera; publicar ctx.rejillaRelieve en el núcleo",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m534",

@@ -10,7 +10,7 @@
 // llena los dibuja la pieza. Un anillo en el acento marca la estación activa (`resalta`).
 // A la pieza le dice en qué fase va por el canal oficial (m412): ctx.fase(pieza, "abrir", 0–1) — la carcasa —,
 // ctx.fase(pieza, "lamparas", 0–1) y ctx.fase(pieza, <tramo>, intensidad) (1 activa, 0.4 en marcha suave con `previas`).
-// Y le publica en ctx.cuadro.ingenio[pieza] = {marcha: {tramo: s}} el RELOJ de cada tramo (m525): los segundos que lleva en
+// Y le publica en ctx.reloj(pieza, tramo, s) el RELOJ de cada tramo (m525): los segundos que lleva en
 // marcha (la integral de su intensidad desde 0, sobre una rejilla fija: pura de t), para que la pieza mueva con él lo suyo
 // (masas, cuchillas, canastas, bandas, humo, camión) sin saltos y lo deje quieto mientras el tramo está en 0.
 // Esquema: nada mide (ni número de molinos, ni temperaturas, ni velocidades). Seek puro: cada partícula es la m-ésima que
@@ -229,8 +229,7 @@
       const lamp = T.vapor >= 0 ? liso((T.vapor - 0.6) / 1.2) : 0;
       if (fase && lamp > 0) fase(Q.pid, "lamparas", lamp);
       // ---- el reloj de cada tramo, para lo que la pieza mueve (m525)
-      if (ctx.cuadro) { const marcha = {}; for (const s of TRAMOS) marcha[s] = reloj(Q, s, t);
-        (ctx.cuadro.ingenio = ctx.cuadro.ingenio || {})[Q.pid] = { marcha }; }
+      for (const s of TRAMOS) ctx.reloj(Q.pid, s, reloj(Q, s, t));
       // ---- lo que corre entre estaciones
       for (const Lq of Q.lineas) {
         const [s, , , cn, clase, , tam, paso] = Lq.L;

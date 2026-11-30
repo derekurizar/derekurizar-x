@@ -399,6 +399,21 @@ cámara la línea se apaga. Un estilo sin `cfg.tinta` no cambia. `contorno` no t
   `nivel` de OSM (m375); set `norte` (Guatemala + México + el sur de EE. UU., ≈ 2.2 km por celda: relieve, fallas, frontera y
   lugares; m406).
 
+**Lo que el núcleo suma (2026-11-30; todo opcional: una maqueta que no lo usa da el mismo cuadro).**
+- `ctx.faseEscrita(pieza, nombre)` → ¿alguien escribió esa fase en este cuadro? (sin `nombre`: alguna). Para «la fase manda»: una fase escrita en 0 no es una que nadie escribió. Nadie lee `ctx.cuadro.fases[id]` con `in`.
+- `ctx.reloj(pieza, nombre, s)` / `ctx.reloj(pieza, nombre)` y `ctx.relojEscrito(pieza, nombre)` (m525/m539): el canal oficial para los SEGUNDOS que un evento le da a su pieza (un tramo o un circuito en marcha; guarda el mayor del cuadro; leerlo da 0 si nadie escribió). Lo usan `procesaringenio` → `ingeniocorte` y `geotermizar` → `geotermica`.
+- `ctx.publicarCasas(id, [{x, y, la, lb, rumbo, alto, grupo, …}])` → `ctx.casas[id]` (m502): las casas que una pieza publica (unidades de la escena; `rumbo` en radianes; lo demás pasa tal cual, p. ej. `partes: [{malla, desde, hasta}]`, sus vértices). Un evento las lee en vez de adivinarlas.
+- `tipo` en lo que devuelve `ctx.moviles[id](t, n)` (m502): el objeto que es ese móvil; lo pone quien lo registra (`actor`, `flujo`).
+- `ctx.campoEn(campo, x, y)`: la altura de UN campo de `MAQUETA.mundo.alturas` (null si no lo cubre).
+- `flota.adjunto(i, partes, {desfase, giro, radio_m, sombra})` → `{mesh, poner(k, desfase, giro)}` (m456): partes de objeto (metros, ejes del objeto) colgadas de UNA instancia de una flota: van con ella (lugar, giro, escala, altura) y el núcleo les pone la sombra de contacto del estilo. `pueblo` lo publica como `MAQ.PUEBLO.piezas[id].adjunto(i, partes, op)` y `cocinas` cuelga así el cilindro de gas de su casa.
+- `flota.tinte(i, color, k)` (m510): lleva el color de la instancia `i` (sus partes con `tinte`) hacia `color`; no acumula (se llama en cada cuadro).
+- `est.rumbo_atras(m)` / `est.rumbo_atras(m, m2)` en `pose(t, i, ctx, est)` (m528): cuánto gira el camino `m` metros atrás del objeto (o la cuerda entre dos puntos), respecto de su rumbo; lo dan `actor` y `flujo` (`flota.poner(…, {atras})`); 0 si quien lo lleva no lo dice. `camioncana` dobla con él su segundo remolque cuando la pose lo pide (`pose_param: {dobla: 1}` en el actor; por defecto va rígido). `ctx.moviles[id].n`: cuántos móviles lleva esa pieza.
+- `malla.marcarLuz(acc, desde, v)`, `malla.material({luz: true})` y `malla.encender(mat, k)` (m526): una parte de una malla compartida EMITE luz (la hora de la noche no la tiñe; el resplandor la toma). Sin `luz`, el shader y los atributos de siempre. `edificios` enciende así sus ventanas de noche.
+- `ctx.relieveVisto(x, y)` y `ctx.rejillaRelieve` (m533): el suelo del mundo que se ve + el relieve de pieza EXACTO en el punto, y dónde hay relieve (`[{caja, nx, ny, hundir}]`; vacía = sin él). `llover` posa ahí su mojado cuando una pieza publica relieve.
+- `ctx.hueco(pieza, {x, y, r} | {x, y, radios} | null)` y la zona `hueco: true` de `_recorte` (m522): el recorte REAL del suelo de un esquema o una ciudad (el mundo lo descarta dentro: `ctx.huecoSuelo()`); la pieza da su silueta de cada cuadro (48 radios desde el este hacia el norte; null = cerrado). Hasta 4 por mundo. Lo usa la boca de `socavon` (ya sin tapón de profundidad).
+- `ctx.camposAnimados`, `ctx.hundidoEn(x, y)` y `ctx.corteRelieve()` (m472): los cortes animados del relieve (§ «El relieve de pieza»).
+- `MAQ.ACUIFEROCORTE.piezas[id]` (el estado de una `acuiferocorte`: `E`, `POZOS`, `EDIF`, `techo(u, v)`, `nivelBase(t)`, `kP(t)`, `zN(t, u, v)`…; lo leen `abatir` e `infiltrar`), `MAQ.PALACIONACIONAL` (las medidas del palacio; las lee `palaciokmcero`) y `MAQ.FOSAVALLE.piezas[id]` (`modo`, `cara(s, r, lev)`, `rw()`; lo lee `recargar`).
+
 **Uniformes reservados.** `uComun()` trae `cFondo`, `cFondo2`, `uRes`, `uGrano`, `uNiebla`, `uHora`, `uT` (el segundo
 del cuadro: no hace falta uno propio) y los de la sombra (`tSombra`, `uSombraM`, `uSombraK`, `uLuzW`, `uSombraTx`,
 `uSombraTxW`, `uVolumen`), y `GLSL_COMUN` ya los declara. Un material que esparce `...ctx.uComun()` y declara uno de esos
@@ -670,6 +685,20 @@ estilo que declare `horas` en `design/sets3d/estilos.json` (hoy, `dia`). Sin `ho
   `caminomontana` (su calzada: un `actor` o un `flujo` en «<id>.carril-1» / «<id>.carril-2»; `vehiculos: 0` y
   `camion: false` quitan los suyos) y `cafetal` (su ladera: ya no hace falta `lev_m` para pararse entre las hileras).
   **`mira_lev_m` se mide desde ese suelo** (en una maqueta anterior al relieve había que restarle la altura de la pieza).
+- **El corte animado del relieve** (m472; solo mundo `pais`, hasta 4 por mundo): `RL.hundir(campo, fase="abrir")` marca un
+  campo (malla o plano, z ≤ 0) que baja el suelo poco a poco con `ctx.fase(pieza, fase)` (la escribe un evento, o la pieza
+  en su `inicio`). Es **solo visual**: `S.suelo`, `ctx.altura`, los caminos, las anclas y los gates no lo cuentan (nada medido
+  cambia). Lo dibuja `mundos/pais.js`, y solo si hay campos animados (sin ellos no cambia ningún shader): una máscara por
+  campo (la textura de su polígono) descarta la malla del país dentro de la huella mientras su fase > 0; un parche denso
+  (≤ 0.2 km) baja `aHund × fase`; y una falda de tierra cierra la orilla. `ctx.corteRelieve()` dice si el mundo los dibuja
+  (falso en `voxel` y fuera de pais: la pieza conserva su dibujo de antes) y `ctx.hundidoEn(x, y)` lo que bajan en el
+  cuadro. Lo que otras piezas posan en la huella (ríos, lagos, caminos, luces) **no baja**: `RL.en_huella` lo cuenta y la
+  pieza lo avisa en el check. Lo usa `fosavalle` (`frente: "hundido"`, por defecto: una cuña delante de la cara, de
+  `frente_km` o de hondo / tan(elevación mínima de la cámara); `"ventana"` = el dibujo de antes), y `recargar` con `pieza`
+  dibuja sobre esa cara con profundidad real. Caso de prueba: `video/maqueta/fixture/pais_corte.json`.
+- **El relieve que el mundo dibuja** (m475): `RL.dibujar(campo)` marca un campo que el mundo `ciudad` dibuja (su suelo sube
+  con él en un parche denso con talud). Sin la marca el campo solo se pisa y la pieza dibuja su propio piso (lo de siempre).
+  Lo usa `palaciokmcero` con `podio: "terreno"` (por defecto `"muro"`).
 - **El mapa también:** piezas `rios`, `lagos` y `carreteras` (escala `pais`, set `guatemala`; OpenStreetMap, ODbL: el pie
   dice «OpenStreetMap», M3D7). `nombres` elige cuáles; una segunda pieza con un solo nombre se puede `resaltar`.
 

@@ -10,9 +10,16 @@
 //     las fracturas y late despacio); el corrimiento de las capas en cada falla.
 // Encima, de noche, las luces de una ciudad genérica sobre la fosa (puntos con su titileo). `resaltar` con `elemento`
 // aviva una capa (superior, inferior, ceniza, horst-oeste, horst-este, nivel, fosa) y atenúa lo demás.
+// EL FRENTE (m472; `frente`): «hundido» (por defecto, donde el mundo dibuja cortes animados: ctx.corteRelieve()) → la
+// cara es OPACA y con profundidad, y el terreno de delante BAJA en cuña con la fase «abrir» de la pieza (que ella misma
+// escribe en su `inicio`; el campo lo publica fosavalle.py y lo dibuja mundos/pais.js); con la fase «recarga» (la escribe
+// `recargar`) el nivel del agua sube. «ventana» (o un mundo que no dibuja el corte: voxel): el dibujo de antes, sin
+// prueba de profundidad. La pieza publica MAQ.FOSAVALLE.piezas[id] = {modo, L, H, fosa, relleno, rw(), sDe(x, y),
+// cara(s, r, lev)} para quien dibuja SOBRE la cara (s: 0–1 a lo largo; r: fracción del hondo hacia abajo; lev: km delante).
 // Seek puro: la apertura, el nivel, las gotas y el titileo salen de t y de los parámetros; el azar fijo es ctx.hash.
 (function (MAQ) {
-  const ELEMENTOS = 7;
+  MAQ.FOSAVALLE = { piezas: {} };
+  const ELEMENTOS = 7, DELANTE = 0.02;                     // km: la cara va un poco delante de la orilla del corte (su falda no la tapa)
   const CUB = 0.05;                                        // cubierta de relleno sobre un horst (la misma de fosavalle.py)
   const VERT = `attribute float aS, aZs, aZb; varying float vS, vZs, vZb; varying vec3 vPos;
     void main(){ vS = aS; vZs = aZs; vZb = aZb; vPos = (modelMatrix * vec4(position, 1.0)).xyz;
@@ -105,6 +112,7 @@
     orden: 9,
     armar(ctx, piezas) {
       const { THREE, COL, ES, lin, clamp, scene } = ctx;
+      MAQ.FOSAVALLE.piezas = {};
       const S = ctx.superficieVista(ctx.altura);
       const noche = ES.noche ? 1 : 0;
       const cRelleno = lin(COL.costa).lerp(lin(COL.luz), 0.15);
@@ -116,9 +124,15 @@
         const D = densa(p.cadena, clamp(L / 260, 0.02, 0.2)), n = D.length;
         const tops = D.map((q) => S(q[0], q[1]) + 0.01);
         const zb = Math.min(...tops) - H;
+        // el frente hundido: la cara va DELANTE (hacia quien mira: el sur de la línea) de la orilla del corte
+        const hund = p.frente === "hundido" && typeof ctx.corteRelieve === "function" && ctx.corteRelieve();
+        const e0 = D[0], e1 = D[n - 1], el = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]) || 1;
+        let fx = (e1[1] - e0[1]) / el, fy = -(e1[0] - e0[0]) / el;
+        if (fy > 0) { fx = -fx; fy = -fy; }
+        const ox = hund ? fx * DELANTE : 0, oy = hund ? fy * DELANTE : 0;
         const pos = [], aS = [], aZs = [], aZb = [], idx = [];
         for (let k = 0; k < n; k++) {
-          const [x, y, s] = D[k];
+          const [x0, y0, s] = D[k], x = x0 + ox, y = y0 + oy;
           pos.push(x, tops[k], -y, x, zb, -y);
           aS.push(s / L, s / L); aZs.push(tops[k], tops[k]); aZb.push(zb, zb);
           if (k) { const a = 2 * (k - 1), b = 2 * k; idx.push(a, a + 1, b, a + 1, b + 1, b); }
@@ -135,7 +149,7 @@
             uEl: { value: new Array(ELEMENTOS).fill(0) },
             cRelleno: { value: cRelleno }, cCeniza: { value: cCeniza }, cRoca: { value: cRoca }, cAgua: { value: lin(COL.acento) },
             cLinea: { value: lin(COL.linea) }, cLuz: { value: lin(COL.luz) }, cSuelo: { value: cSuelo } },
-          vertexShader: VERT, fragmentShader: ctx.GLSL_COMUN + FRAG, transparent: true, depthTest: false, depthWrite: false,
+          vertexShader: VERT, fragmentShader: ctx.GLSL_COMUN + FRAG, transparent: !hund, depthTest: hund, depthWrite: hund,
           side: THREE.DoubleSide });
         const malla = new THREE.Mesh(geo, mat); malla.frustumCulled = false; malla.renderOrder = 9; scene.add(malla);
         // las luces de la ciudad sobre la fosa (genéricas): de noche
@@ -160,8 +174,21 @@
             blending: ES.aditivo ? THREE.AdditiveBlending : THREE.NormalBlending });
           luz = new THREE.Points(gl, ml); luz.frustumCulled = false; luz.renderOrder = 8; scene.add(luz);
         }
-        return { p, mat, luz };
+        // lo que la pieza publica para quien dibuja sobre su cara (m472)
+        const enS = (u) => { const s = clamp(u, 0, 1) * L; let k = 0; while (k < n - 2 && D[k + 1][2] < s) k++;
+          const a = D[k], b = D[k + 1], w = clamp((s - a[2]) / ((b[2] - a[2]) || 1e-9)); return [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, tops[k] + (tops[k + 1] - tops[k]) * w]; };
+        const st = { p, mat, luz, hund };
+        MAQ.FOSAVALLE.piezas[p.id] = { id: p.id, modo: hund ? "hundido" : "ventana", L, H, fosa: p.fosa, relleno: p.relleno, ceniza: p.ceniza,
+          rw: () => p.relleno * (1 - 0.8 * mat.uniforms.uNivel.value),            // la profundidad (fracción del hondo) del nivel del agua, hoy
+          sDe: (x, y) => { let m = Infinity, sm = 0; for (const q of D) { const d = Math.hypot(q[0] - x, q[1] - y); if (d < m) { m = d; sm = q[2]; } } return sm / L; },
+          cara: (u, r, lev = 0) => { const q = enS(u); return { x: q[0] + ox + fx * lev, y: q[1] + oy + fy * lev, z: Math.max(zb, q[2] - r * H) }; } };
+        return st;
       });
+    },
+    // el frente hundido: la pieza escribe su fase «abrir» (el mundo baja la cuña con ella) antes que los eventos
+    inicio(t, lista, ctx) {
+      for (const o of lista) if (o.hund) { const p = o.p;
+        ctx.fase(p.id, "abrir", p.abre_desde === null || p.abre_desde === undefined ? 1 : ctx.suave(p.abre_desde, p.abre_desde + p.abre_dur, t)); }
     },
     en(t, lista, ctx) {
       const { suave } = ctx;
@@ -170,6 +197,7 @@
         U.uOpen.value = p.abre_desde === null || p.abre_desde === undefined ? 1 : suave(p.abre_desde, p.abre_desde + p.abre_dur, t);
         U.uNivel.value = p.baja_desde === null || p.baja_desde === undefined ? p.nivel
           : p.nivel + (p.nivel_final - p.nivel) * suave(p.baja_desde, p.baja_desde + p.baja_dur, t);
+        if (o.hund) U.uNivel.value += (1 - U.uNivel.value) * 0.3 * ctx.fase(p.id, "recarga");   // la recarga sube el nivel (solo en el frente hundido)
         const b = ctx.cuadro.brillo[p.id] || 1;
         U.uBrillo.value = b > 1 ? 1 + 0.18 * (b - 1) : 1;
         const el = U.uEl.value; el.fill(0);

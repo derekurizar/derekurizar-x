@@ -45,11 +45,16 @@
     const L = Math.max(4 * M, e.largo), O = [e.fx, e.fy];
     const marcar = (o) => { o.userData.agrietar = true; return o; };
 
-    // ================= 1. lo que está en pie cerca del trazo (celdas de CEL m)
+    // ================= 1. lo que está en pie cerca del trazo
+    // m502: si la pieza PUBLICA sus casas (ctx.casas[pieza]: centro, caja, rumbo, alto y sus vértices), se usan esas y nadie
+    // adivina nada. Si no (una pieza que aún no las publica), lo de antes: celdas de CEL m con lo que dibujó en pie.
     const cx0 = O[0] + ux * L / 2, cy0 = O[1] + uy * L / 2, R = L / 2 + 30 * M, CL = CEL * M;
+    const PUB = ((ctx.casas && ctx.casas[e.pieza]) || []).filter((c) => Math.abs(c.x - cx0) <= R && Math.abs(c.y - cy0) <= R), hayPub = PUB.length > 0;
+    const enCasa = (c, x, y, mg) => { const dx = x - c.x, dy = y - c.y, ca = Math.cos(c.rumbo), sa = Math.sin(c.rumbo);
+      return Math.abs(dx * ca + dy * sa) <= c.la / 2 + mg && Math.abs(-dx * sa + dy * ca) <= c.lb / 2 + mg; };
     const kc = (i, j) => i * 100003 + j;
     const celdas = new Map();
-    const mallas = candidatas(ctx);
+    const mallas = hayPub ? [] : candidatas(ctx);
     mallas.forEach((o, mi) => {
       const p = o.geometry.attributes.position.array;
       for (let q = 0; q < p.length / 3; q++) {
@@ -63,7 +68,7 @@
       }
     });
     for (const [k, c] of celdas) if (c.hmin > 1.6) celdas.delete(k);                 // lo que no baja al suelo: cables, aleros sueltos
-    const ocupa = (x, y) => celdas.has(kc(Math.floor(x / CL), Math.floor(y / CL)));
+    const ocupa = hayPub ? (x, y) => PUB.some((c) => enCasa(c, x, y, 0.5 * CL)) : (x, y) => celdas.has(kc(Math.floor(x / CL), Math.floor(y / CL)));
 
     // ================= 2. el trazo: pasos de 1 m desde la fuga, esquivando lo que está en pie, sin alejarse del eje
     const ruido1 = (s, k) => { const f = Math.floor(s), t = s - f, a = hm(f, k), b = hm(f + 1, k); return a + (b - a) * t * t * (3 - 2 * t); };
@@ -135,6 +140,11 @@
         casas.push({ cx, cy, a: best.a, la: la * M, lb: lb * M, hmax, pts, dist: dm, km, s: P[km][2] });
       }
     }
+    if (hayPub) for (const c of PUB) {             // las casas publicadas: tal cual, con su distancia al trazo
+      let dm = Infinity, km = 0;
+      for (let k = 0; k < N; k++) { const d = Math.hypot(P[k][0] - c.x, P[k][1] - c.y); if (d < dm) { dm = d; km = k; } }
+      casas.push({ cx: c.x, cy: c.y, a: c.rumbo, la: c.la, lb: c.lb, hmax: c.alto / M, partes: c.partes || [], dist: dm, km, s: P[km][2] });
+    }
     casas.sort((p, q) => p.dist - q.dist);
     const marc = casas.filter((c) => c.dist < 22 * M).slice(0, Math.max(0, e.marcadas | 0));
     const orden = marc.map((c, i) => [hm(i, 30), i]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
@@ -166,7 +176,18 @@
     // lo que se apaga de cada casa vacía: sus vértices (los altos y, de los bajos, los que están bajo un vértice alto: la
     // base de sus paredes), con su color original
     const apaga = [];
-    for (const c of marc) if (c.vacia) {
+    for (const c of marc) if (c.vacia && c.partes) {      // m502: sus vértices los dice la pieza ({malla, desde, hasta})
+      const lista = [];
+      for (const pt of c.partes) {
+        const col = pt.malla && pt.malla.geometry.attributes.color; if (!col || col.isInterleavedBufferAttribute || !(pt.hasta > pt.desde)) continue;
+        const idx = []; for (let q = pt.desde; q < pt.hasta; q++) idx.push(q);
+        const orig = new Float32Array(idx.length * 3);
+        idx.forEach((q, n) => { orig[n * 3] = col.array[q * 3]; orig[n * 3 + 1] = col.array[q * 3 + 1]; orig[n * 3 + 2] = col.array[q * 3 + 2]; });
+        lista.push({ col, idx, orig, aditivo: !!(pt.malla.material && pt.malla.material.blending === THREE.AdditiveBlending) });
+      }
+      apaga.push({ c, lista });
+    }
+    for (const c of marc) if (c.vacia && !c.partes) {
       const porMalla = new Map();
       for (let q = 0; q < c.pts.length; q += 2) (porMalla.get(c.pts[q]) || porMalla.set(c.pts[q], new Set()).get(c.pts[q])).add(c.pts[q + 1]);
       const lista = [];

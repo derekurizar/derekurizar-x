@@ -156,9 +156,10 @@
     "pila",
     "tazax",
     "sobre",
-    "quieto"
+    "quieto",
+    "dobla"
    ],
-   "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas)"
+   "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas); m528: `dobla: 1` (un `camioncana` dobla su segundo remolque con las curvas del camino; sin él va rígido)"
   }
  },
  "escalas": [

@@ -180,9 +180,10 @@
       "pila",
       "tazax",
       "sobre",
-      "quieto"
+      "quieto",
+      "dobla"
      ],
-     "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas)"
+     "descripcion": "los parámetros de la pose, números {nombre: valor} (m404): periodo y fase del ciclo (s y 0–1), mochila: 1 (la lleva en cualquier pose), mesa/alto/alcance/trecho (m), y 0 apaga un accesorio que dibuja otra pieza (banco: 0, papel: 0, tronco: 0, taza: 0, saco: 0); van con o sin `pose`; m481: `sobre` (m: la altura de lo que sostiene a quien está acostado) y `quieto: 1` (en cuclillas, las manos en las rodillas); m528: `dobla: 1` (un `camioncana` dobla su segundo remolque con las curvas del camino; sin él va rígido)"
     }
    },
    "escalas": [
@@ -7901,6 +7902,25 @@
      "defecto": 500,
      "descripcion": "cuánto baja la cara bajo el suelo (exagerada como el relieve, ×2 si es esquemática). Ilustrativo: ni espesores ni profundidades son cifras; un número va en la capa 2D con su respaldo"
     },
+    "frente": {
+     "tipo": "texto",
+     "requerido": false,
+     "valores": [
+      "hundido",
+      "ventana"
+     ],
+     "defecto": "hundido",
+     "descripcion": "cómo se ve la cara: «hundido» baja de verdad el terreno de delante en cuña (el corte tiene su profundidad real y nada lo atraviesa; solo visual: nada medido cambia; los ríos, caminos y luces de otras piezas que caigan en la cuña no bajan) o «ventana» (el dibujo de antes: la cara se ve a través del terreno, sin tocarlo; es también lo que queda en el estilo voxel)"
+    },
+    "frente_km": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.5,
+      60
+     ],
+     "descripcion": "con frente «hundido», hasta dónde llega la cuña delante de la cara (km). Sin él sale de la elevación más baja de la cámara mientras el corte está abierto (hondo / tan(elevación)): con la cámara a 18–25° queda en una a dos veces lo que baja la cara"
+    },
     "fosa_desde": {
      "tipo": "numero",
      "requerido": false,
@@ -10660,6 +10680,16 @@
      ],
      "defecto": 0,
      "descripcion": "cuánto se corre la explanada a lo largo de la fachada (positivo: hacia la izquierda de quien sale por la entrada), para que caiga en su manzana del plano"
+    },
+    "podio": {
+     "tipo": "texto",
+     "requerido": false,
+     "valores": [
+      "muro",
+      "terreno"
+     ],
+     "defecto": "muro",
+     "descripcion": "cómo se salva la pendiente bajo la explanada: «muro» (un muro de contención de piedra en sus bordes, lo de siempre) o «terreno» (el suelo de la ciudad sube en talud hasta la explanada; solo en un mundo ciudad)"
     },
     "personas": {
      "tipo": "entero",

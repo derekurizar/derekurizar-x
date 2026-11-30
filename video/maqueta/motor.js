@@ -319,7 +319,7 @@ function superficieVista(base) {
     return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
   };
 }
-let SUELO_VISTO = null;
+let SUELO_VISTO = null, SUELO_MUNDO = null;
 
 // ---------- superficies de mundo (las usan los mundos ciudad y esquema y sus piezas: calles, edificios, agua, zona,
 // carretera): geometría en unidades de la escena posada sobre el suelo, con color por vértice. Nada de esto se crea en
@@ -464,11 +464,21 @@ const malla = {
     while (acc.grp.length < desde) acc.grp.push(0);
     while (acc.grp.length < n) acc.grp.push(g);
   },
+  // m526: LO QUE EMITE LUZ en una malla compartida (ventanas encendidas, un rótulo, una lámpara): lo que se añade al
+  // acumulador desde `desde` emite `v` (0–1). Un material con `luz: true` no lo tiñe con la hora ni lo deja en la sombra de la
+  // noche (como las partes `luz` de un objeto): brilla; `malla.encender(mat, k)` lo gradúa (1 = encendido, 0 = apagado).
+  marcarLuz(acc, desde, v = 1) {
+    acc.luz = acc.luz || [];
+    const n = acc.pos.length / 3;
+    while (acc.luz.length < desde) acc.luz.push(0);
+    while (acc.luz.length < n) acc.luz.push(v);
+  },
   geometria(acc) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(acc.pos), 3));
     g.setAttribute("color", new THREE.BufferAttribute(new Float32Array(acc.col), 3));
     if (acc.grp) { const n = acc.pos.length / 3, a = new Float32Array(n); a.set(acc.grp.slice(0, n)); g.setAttribute("aGrupo", new THREE.BufferAttribute(a, 1)); }
+    if (acc.luz) { const n = acc.pos.length / 3, a = new Float32Array(n); a.set(acc.luz.slice(0, n)); g.setAttribute("aLuz", new THREE.BufferAttribute(a, 1)); }
     g.setIndex(acc.pos.length / 3 > 65535 ? new THREE.BufferAttribute(new Uint32Array(acc.idx), 1) : new THREE.BufferAttribute(new Uint16Array(acc.idx), 1));
     return g;
   },
@@ -480,26 +490,31 @@ const malla = {
   //   juntas:  cada cuántas unidades una junta (losas de acera, plazas); 0 = sin juntas
   //   lejos:   más contraste a lo lejos (0–1; m265: los muros del fondo no se lavan con la bruma)
   //   grupos:  N grupos por vértice (malla.marcarGrupo): hundir / apagar por grupo
-  material({ alfa = 1, orden = 0, desfase = 0, aditivo = false, sombra: kSombra, textura = 0, juntas = 0, lejos = 0, grupos = 0 } = {}) {
+  //   luz:     true = sus vértices con `aLuz` (malla.marcarLuz) emiten luz (m526); sin ella, el shader y los atributos de siempre
+  material({ alfa = 1, orden = 0, desfase = 0, aditivo = false, sombra: kSombra, textura = 0, juntas = 0, lejos = 0, grupos = 0, luz = false } = {}) {
     const U = { ...uComun(), uBrillo: { value: 1 }, uAlfa: { value: alfa }, cTinte: { value: new THREE.Color(0, 0, 0) }, uTinte: { value: 0 },
       uTex: { value: textura }, uJuntas: { value: juntas }, uLejos: { value: lejos } };
     if (kSombra !== undefined && kSombra !== null && U_SOMBRA.uSombraK.value > 0) U.uSombraK = { value: clamp(kSombra) };
     const NG = Math.max(0, Math.min(128, grupos | 0));
     if (NG) { U.uHund = { value: new Array(NG + 1).fill(0) }; U.uApaga = { value: new Array(NG + 1).fill(0) }; }
+    if (luz) U.uLuz = { value: 1 };
+    // m526: con `luz`, el vértice pasa su aLuz (apagado con su grupo, si lo tiene) y el fragmento no tiñe con la hora lo que emite
+    const LV = luz ? "attribute float aLuz; varying float vLuz; " : "", LF = luz ? "uniform float uLuz; varying float vLuz; " : "";
+    const LC = luz ? " c *= mix(vec3(1.0), vec3(1.0) / max(uHora, vec3(0.05)), clamp(vLuz * uLuz, 0.0, 1.0));" : "";
     const vs = NG
-      ? `attribute vec3 color; attribute float aGrupo; uniform float uHund[${NG + 1}]; uniform float uApaga[${NG + 1}]; varying vec3 vCol, vPos;
+      ? `${LV}attribute vec3 color; attribute float aGrupo; uniform float uHund[${NG + 1}]; uniform float uApaga[${NG + 1}]; varying vec3 vCol, vPos;
          void main(){ int g = int(aGrupo + 0.5); float h = 0.0, ap = 0.0;
            for (int i = 1; i <= ${NG}; i++) if (i == g) { h = uHund[i]; ap = uApaga[i]; }
            vec3 p = position - vec3(0.0, h, 0.0);
-           float lum = max(color.r, max(color.g, color.b)); vCol = color * mix(1.0, 0.35, ap * smoothstep(0.55, 0.9, lum));
+           float lum = max(color.r, max(color.g, color.b)); vCol = color * mix(1.0, 0.35, ap * smoothstep(0.55, 0.9, lum));${luz ? " vLuz = aLuz * (1.0 - ap);" : ""}
            vPos = (modelMatrix * vec4(p, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`
-      : "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color; vPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
+      : LV + "attribute vec3 color; varying vec3 vCol, vPos; void main(){ vCol = color;" + (luz ? " vLuz = aLuz;" : "") + " vPos = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
     return new THREE.ShaderMaterial({ uniforms: U,
       transparent: alfa < 1 || aditivo, depthWrite: alfa >= 1 && !aditivo, side: THREE.DoubleSide, blending: aditivo ? THREE.AdditiveBlending : THREE.NormalBlending,
       polygonOffset: desfase !== 0, polygonOffsetFactor: -desfase, polygonOffsetUnits: -desfase * 2,
       vertexShader: vs,
-      fragmentShader: GLSL_COMUN + "uniform float uBrillo, uAlfa, uTinte, uTex, uJuntas, uLejos; uniform vec3 cTinte; varying vec3 vCol, vPos;" +
-        "void main(){ vec3 c = mix(vCol, cTinte, uTinte) * uBrillo;" +
+      fragmentShader: GLSL_COMUN + LF + "uniform float uBrillo, uAlfa, uTinte, uTex, uJuntas, uLejos; uniform vec3 cTinte; varying vec3 vCol, vPos;" +
+        "void main(){ vec3 c = mix(vCol, cTinte, uTinte) * uBrillo;" + LC +
         // la textura: manchas grandes, manchas chicas y grano fino, fijos en el mundo (un metro de la escena = 1 unidad en ciudad y esquema)
         " if (uTex > 0.0) { vec2 q = vPos.xz; float tx = (ruido2(q * 0.06) - 0.5) * 0.22 + (ruido2(q * 0.45 + 7.0) - 0.5) * 0.12 + (ruido(q * 3.0) - 0.5) * 0.07; c *= 1.0 + tx * uTex; }" +
         " if (uJuntas > 0.0) { vec2 g = vPos.xz / uJuntas; vec2 f = abs(fract(g - 0.5) - 0.5) / max(fwidth(g), vec2(1e-5)); c *= 1.0 - 0.22 * (1.0 - smoothstep(0.4, 1.4, min(f.x, f.y))); }" +
@@ -511,6 +526,8 @@ const malla = {
   // un grupo de un material con `grupos`: hundirlo (unidades de la escena) o apagar lo que emite (0–1)
   hundir(mat, g, v) { if (mat.uniforms.uHund && g > 0 && g < mat.uniforms.uHund.value.length) mat.uniforms.uHund.value[g] = v; },
   apagar(mat, g, v) { if (mat.uniforms.uApaga && g > 0 && g < mat.uniforms.uApaga.value.length) mat.uniforms.uApaga.value[g] = v; },
+  // m526: cuánto emite lo marcado con malla.marcarLuz en un material con `luz` (1 = encendido · 0 = como si no emitiera)
+  encender(mat, k) { if (mat.uniforms.uLuz) mat.uniforms.uLuz.value = k; },
   // una malla lista en la escena
   poner(acc, mat, orden = 0) { const m = new THREE.Mesh(malla.geometria(acc), mat); m.frustumCulled = false; m.renderOrder = orden; scene.add(m); return m; },
 };
@@ -519,7 +536,9 @@ const malla = {
 // Lo que una pieza le suma al suelo del mundo (un camino que sube, una ladera sembrada, una plataforma): desde que el mundo
 // carga, ctx.altura = el suelo del mundo (ctx.suelo) + el campo más alto que cubre el punto. Lo pisan la flota (que además
 // inclina con la pendiente los objetos que `cabecea`n: los vehículos), la cámara que mira o sigue, las marcas y las anotaciones.
-const CAMPOS = MU.alturas || [];
+// m472: un campo `hundir` con `fase` es un CORTE ANIMADO: solo visual (lo dibuja el mundo pais, que lo baja con la fase de
+// su pieza); no se pisa: ni relieve(), ni hundido(), ni ctx.altura, ni los caminos lo cuentan. Va aparte (CAMPOS_ANIM).
+const CAMPOS = (MU.alturas || []).filter((c) => !c.fase), CAMPOS_ANIM = (MU.alturas || []).filter((c) => c.fase && c.hundir);
 const dentroPol = (pol, x, y) => { let c = false; const n = pol.length >> 1;
   for (let i = 0; i < n; i++) { const j = (i + 1) % n, ax = pol[2 * i], ay = pol[2 * i + 1], bx = pol[2 * j], by = pol[2 * j + 1];
     if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / ((by - ay) || 1e-9) + ax) c = !c; }
@@ -558,6 +577,15 @@ function hundido(x, y) {   // solo lo que restan los campos `hundir` (sin solo_c
   let b = 0; for (const c of CAMPOS) if (c.hundir && !c.solo_caminos) { const v = campoEn(c, x, y); if (v !== null && v < b) b = v; }
   return b;
 }
+// m472: lo que los cortes animados bajan en (x, y) EN ESTE CUADRO (≤ 0; 0 si el mundo no los dibuja: ctx.corteRelieve()):
+// el campo × la fase de su pieza. Para la pieza que quiere posar algo en el fondo del corte; nada del núcleo lo usa.
+function hundidoEn(x, y) {
+  if (!CAMPOS_ANIM.length || !ctx.cuadro || !ctx.corteRelieve()) return 0;
+  let b = 0;
+  for (const c of CAMPOS_ANIM) { const k = ctx.fase(c.pieza, c.fase); if (k <= 0) continue;
+    const v = campoEn(c, x, y); if (v !== null && v * k < b) b = v * k; }
+  return b;
+}
 // la altura de lo que va por un camino en s: su z propia (sobre el suelo del mundo) o, con campos solo_caminos, el suelo
 // más el relieve que vale para ese camino; null = la altura del suelo de siempre (ctx.altura)
 function alturaEnCamino(nombre, s) {
@@ -594,8 +622,8 @@ const tray = {
   suave(r, h, t) { if (h <= 0) { const n = r.T.length, k = n > 1 ? Math.max(0, Math.min(n - 2, tray._k(r.T, t))) : 0; return [tray.pos(r, t), n > 1 ? tray._v(r, k) : 0]; }
     return [(tray._F(r, t + h) - tray._F(r, t - h)) / (2 * h), (tray.pos(r, t + h) - tray.pos(r, t - h)) / (2 * h)]; },
 };
-// los móviles: id de pieza → (t, n) → {x, y, dx, dy, v, vis} (los registran actor y flujo en su armar; los leen la cámara que
-// sigue y las anotaciones). Un ancla resuelta es {x, y} (fija) o {movil, n, desfase: [adelante, izquierda], lev}
+// los móviles: id de pieza → (t, n) → {x, y, dx, dy, v, vis, tipo} (los registran actor y flujo en su armar; los leen la cámara
+// que sigue y las anotaciones; `tipo`, m502: el objeto que es —lo pone quien registra el móvil—, para quien pregunta qué cruza). Un ancla resuelta es {x, y} (fija) o {movil, n, desfase: [adelante, izquierda], lev}
 const MOVILES = {};
 function anclaEn(A, t) {
   if (A.movil === undefined) return { x: A.x, y: A.y, dx: 1, dy: 0, v: 0, vis: true, lev: A.lev || 0 };   // lev: un lugar publicado a una altura (m298)
@@ -626,6 +654,60 @@ function ocultoEn(pieza, x, y) {
 // dentro. Se juntan de todas las piezas al cargar (el orden de armado no importa).
 const RECORTES = [];
 for (const p of M.piezas) if (p._recorte) for (const z of [].concat(p._recorte)) RECORTES.push(Object.assign({ pieza: p.id }, z));
+
+// LOS HUECOS (m522): el recorte REAL del suelo del mundo. Una zona de `_recorte` con `hueco: true` (círculo o polígono) abre
+// el suelo de un esquema o de una ciudad: su shader descarta lo que cae dentro, y lo que la pieza dibuja debajo (una boca,
+// un pozo) se ve con su profundidad de verdad, sin tapones de profundidad propios. La forma es un perfil radial de NHR radios
+// alrededor de su centro (un hueco «estrellado»: de un círculo, su radio; de un polígono, el rayo desde su centroide), así
+// que puede cambiar en cada cuadro: ctx.hueco(pieza, {x, y, r} | {x, y, radios: [NHR, desde el este, hacia el norte]} |
+// null) en un `aplicar` o un `en` (null = cerrado; sin llamarlo, la zona declarada, abierta). Hasta NH por mundo. El mundo
+// pide ctx.huecoSuelo() → null (sin zonas `hueco`: ningún shader cambia) o {U, DECL, CORTE, en()} y lo suma a su material.
+const NH = 4, NHR = 48;
+const HUECOS = RECORTES.filter((z) => z.hueco).slice(0, NH);
+function radiosDe(z) {                 // el perfil radial de una zona: {x, y, radios}
+  if (z.radios) return { x: z.x, y: z.y, radios: z.radios };
+  if (!z.poligono) return { x: z.x, y: z.y, radios: new Array(NHR).fill(z.r || 0) };
+  const P = z.poligono, n = P.length >> 1; let cx = 0, cy = 0;
+  for (let i = 0; i < n; i++) { cx += P[2 * i] / n; cy += P[2 * i + 1] / n; }
+  const radios = [];
+  for (let k = 0; k < NHR; k++) { const a = 2 * Math.PI * k / NHR, dx = Math.cos(a), dy = Math.sin(a); let r = 0;
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, ax = P[2 * i] - cx, ay = P[2 * i + 1] - cy, ex = P[2 * j] - P[2 * i], ey = P[2 * j + 1] - P[2 * i + 1];
+      const den = dx * ey - dy * ex; if (Math.abs(den) < 1e-12) continue;
+      const tr = (ax * ey - ay * ex) / den, te = (ax * dy - ay * dx) / den; if (tr > 0 && te >= 0 && te <= 1) r = Math.max(r, tr); }
+    radios.push(r); }
+  return { x: cx, y: cy, radios };
+}
+function huecoSuelo() {
+  if (!HUECOS.length) return null;
+  const n = HUECOS.length, fijos = HUECOS.map(radiosDe);
+  const U = { uHueco: { value: fijos.map(() => new THREE.Vector3()) }, uHuecoR: { value: new Array(n * NHR).fill(0) } };
+  const DECL = `uniform vec3 uHueco[${n}]; uniform float uHuecoR[${n * NHR}];\n`;
+  const CORTE = ` for (int hi = 0; hi < ${n}; hi++) { if (uHueco[hi].z < 0.5) continue; vec2 hd = vPos.xz - uHueco[hi].xy;
+      float hf = fract(atan(-hd.y, hd.x) / 6.28318530718) * ${NHR}.0; int hk = int(floor(hf)); int hk2 = hk + 1 >= ${NHR} ? 0 : hk + 1;
+      if (length(hd) < mix(uHuecoR[hi * ${NHR} + hk], uHuecoR[hi * ${NHR} + hk2], hf - float(hk))) discard; }\n`;
+  const en = () => {
+    const D = (ctx.cuadro && ctx.cuadro.huecos) || {};
+    HUECOS.forEach((z, i) => {
+      const q = z.pieza in D ? (D[z.pieza] ? radiosDe(D[z.pieza]) : null) : fijos[i];
+      U.uHueco.value[i].set(q ? q.x : 0, q ? -q.y : 0, q ? 1 : 0);
+      for (let k = 0; k < NHR; k++) U.uHuecoR.value[i * NHR + k] = q ? +q.radios[k % q.radios.length] || 0 : 0;
+    });
+  };
+  en();
+  return { U, DECL, CORTE, en };
+}
+
+// LAS CASAS (m502): lo que una pieza con casas PUBLICA para los eventos que las tocan (una grieta que las esquiva, una
+// crecida que las moja): ctx.publicarCasas(id, [{x, y, la, lb, rumbo, alto, grupo, …}]) en su armar → ctx.casas[id]. En
+// unidades de la escena: (x, y) el centro de la huella, `la` × `lb` su caja (largo a lo largo de `rumbo`, en radianes, 0 =
+// este), `alto` sobre su suelo y `grupo` el de sus vértices (malla.marcarGrupo; 0 = sin grupo). Lo demás que la pieza
+// ponga pasa tal cual (p. ej. `partes: [{malla, desde, hasta}]`: sus vértices en cada malla, para quien las repinta).
+// Nadie adivina casas buscando vértices: el evento lee esta lista (vacía si la pieza no publica).
+const CASAS = {};
+function publicarCasas(id, lista) {
+  CASAS[id] = (lista || []).map((c) => Object.assign({ la: 0, lb: 0, rumbo: 0, alto: 0, grupo: 0 }, c));
+  return CASAS[id];
+}
 
 // la FLOTA: n objetos de un tipo (video/maqueta/objetos/<tipo>.js) en una InstancedMesh (una malla para todos), con la luz
 // del estilo calculada en el shader (el objeto gira), su color por instancia (las partes con `tinte`) y, de noche, sus luces:
@@ -694,12 +776,14 @@ function flota(tipo, n, op = {}) {
   }
   const mG = new THREE.Matrix4(), mP = new THREE.Matrix4(), mR = new THREE.Matrix4(), mS = new THREE.Matrix4(), eu = new THREE.Euler(), qS = new THREE.Quaternion();
   // la sombra de contacto (estilos con `sombra_contacto`): un disco suave bajo cada objeto, que lo asienta en el suelo
-  let sombra = null;
+  let sombra = null, matSombra = null;
+  const ADJ = [];                                                 // m456: los adjuntos de UNA instancia (flota.adjunto)
   if ((CFG.sombra_contacto || 0) > 0) {
     const md = O.medidas || { largo_m: 2, ancho_m: 2 }, gs = new THREE.PlaneGeometry(1, 1); gs.rotateX(-Math.PI / 2);
     const sm = new THREE.ShaderMaterial({ uniforms: { uK: { value: CFG.sombra_contacto } }, transparent: true, depthWrite: false,
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; mat4 im = mat4(1.0);\n#ifdef USE_INSTANCING\n im = instanceMatrix;\n#endif\n gl_Position = projectionMatrix * viewMatrix * modelMatrix * im * vec4(position, 1.0); }",
       fragmentShader: "uniform float uK; varying vec2 vUv; void main(){ float r = length((vUv - 0.5) * 2.0); float a = uK * (1.0 - smoothstep(0.35, 1.0, r)); gl_FragColor = vec4(0.0, 0.0, 0.0, a); }" });
+    matSombra = sm;
     const sh = new THREE.InstancedMesh(gs, sm, N1); sh.frustumCulled = false; sh.renderOrder = 2;
     for (let i = 0; i < N1; i++) sh.setMatrixAt(i, cero);
     scene.add(sh);
@@ -739,7 +823,8 @@ function flota(tipo, n, op = {}) {
     n: N1, mesh: im,
     // el objeto i en (x, y) mirando hacia (dx, dy), con escala k (0 = no se ve) y freno 0–1 (aviva los pilotos)
     // o (opcional, m372): {z: la altura (unidades de la escena) donde va en vez de la del suelo, sub: su pendiente (lo que
-    // sube por unidad hacia adelante), lev: metros de más para ESTE objeto}. Lo usan flujo y actor sobre un camino con z.
+    // sube por unidad hacia adelante), lev: metros de más para ESTE objeto, atras: (m) → el rumbo (radianes) del camino m
+    // metros atrás, m528}. Lo usan flujo y actor sobre un camino con z.
     poner(i, x, y, dx, dy, k = 1, freno = 0, vel = null, o = null) {   // vel: m/s de quien la lleva (la pose de un objeto articulado la puede usar)
       const lev = ((op.lev || 0) + ((o && o.lev) || 0)) * um;
       if (op.pieza !== undefined && k > 0) k *= 1 - ocultoEn(op.pieza, x, y);   // m365: lo que un evento retira (ctx.ocultar)
@@ -755,8 +840,13 @@ function flota(tipo, n, op = {}) {
       // `op.semilla` (el actor la pasa desde su id): cada instancia de cada pieza con su propio desfase en la pose
       // `op.pose_desde` (m331): la pose pedida empieza en ese segundo (su reloj corre desde ahí); antes, la pose de reposo
       const tc = (ctx.cuadro || {}).t || 0, pd = op.pose_desde, antes = pd !== undefined && pd !== null && tc < pd;
+      // m528: est.rumbo_atras(m) → cuánto gira el camino `m` metros ATRÁS de donde va el objeto (radianes, respecto de su
+      // rumbo de hoy; 0 si quien lo lleva no lo dice: `o.atras(m)` → el rumbo del camino ahí): un remolque dobla con él.
+      // Con dos distancias, rumbo_atras(m, m2): el de la CUERDA entre esos dos puntos del camino (del enganche al eje)
       const pose = mallas.length > 1 && O.pose ? (O.pose(antes || pd === undefined || pd === null ? tc : tc - pd, i + (op.semilla || 0), ctx,
-        { vel, pose: antes ? null : typeof op.pose === "function" ? op.pose(i, tc) : op.pose || null }) || {}) : {};
+        { vel, pose: antes ? null : typeof op.pose === "function" ? op.pose(i, tc) : op.pose || null,
+          rumbo_atras: (m, m2) => { const a = o && o.atras ? o.atras(m, m2) : null; if (a === null || a === undefined) return 0;
+            let d = a - Math.atan2(dy, dx); while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; } }) || {}) : {};
       // cada grupo gira en su pivote; con `padre`, encima del giro de su padre (el brazo sigue al torso, el codo al brazo)
       const loc = {};
       const local = (g) => {
@@ -776,6 +866,7 @@ function flota(tipo, n, op = {}) {
         if (!g || (!pose[g] && !GR[g].padre)) { m.setMatrixAt(i, m4); continue; }
         m.setMatrixAt(i, mG.copy(m4).multiply(local(g)));
       }
+      if (ADJ.length) for (const A of ADJ) if (A.i === i) { A.host.copy(m4); A.hk = k; ponerAdjunto(A); }   // m456: lo que cuelga de esta instancia la sigue
       if (sombra) { const L = sombra.largo * k0 * k;   // el disco, corrido medio largo hacia la sombra y estirado en esa dirección
         k2.set(x + sombra.dx * L * 0.5, z + 0.04 * um, -y + sombra.dz * L * 0.5);
         const base = Math.max(sombra.l, sombra.w) * k0 * k; sc.set(base + L, 1, base * 0.9);
@@ -798,8 +889,43 @@ function flota(tipo, n, op = {}) {
         luces.pts.material.uniforms.uPx.value = ctx.cuadro ? ctx.cuadro.pxKm : 1; luces.cono.instanceMatrix.needsUpdate = true; }
     },
     brillo(b) { mat.uniforms.uBrillo.value = b; },
+    // m510: EL TINTE DE UNA INSTANCIA. tinte(i, color, k) lleva el color de la instancia i (el de sus partes con `tinte`)
+    // hacia `color` (THREE.Color) en k (0–1; 0 = su color de siempre). No acumula: quien lo usa lo llama en cada cuadro.
+    tinte(i, color, k = 1) {
+      const base = op.color ? op.color(i, variantes) : variantes[0], c = TINTE_TMP.copy(base).lerp(color, clamp(k));
+      for (const [, m] of mallas) { m.setColorAt(i, c); m.instanceColor.needsUpdate = true; }
+    },
+    // m456: PARTES COLGADAS DE UNA INSTANCIA. adjunto(i, partes, {desfase, giro, radio_m, sombra}) → {mesh, poner(k, desfase,
+    // giro)}: `partes` como las de un objeto ([{geo, color, luz?}], en METROS, ejes del objeto: x adelante, y arriba, z a su
+    // derecha) van pegadas a la instancia i (su lugar, su giro, su escala y su altura en cada cuadro; si ella no se ve, tampoco),
+    // corridas `desfase` [adelante, arriba, derecha] metros, giradas `giro` y a escala k (0 = no se ve; lo que un evento anima).
+    // El núcleo les pone la sombra de contacto del estilo (`radio_m`: el de su huella; `sombra: false` la quita). Vale llamar
+    // poner() antes o después de que la pieza ponga la instancia: en el cuadro queda lo último de las dos. Un mismo arreglo
+    // `partes` comparte geometría entre adjuntos.
+    adjunto(i, partes, o = {}) {
+      let geo = GEO_ADJ.get(partes);
+      if (!geo) { geo = geoObjeto(partes); geo.setAttribute("aBr", new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count).fill(1), 1)); GEO_ADJ.set(partes, geo); }
+      const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = op.orden || 3; m.matrixAutoUpdate = false; m.visible = false; scene.add(m);
+      let sh = null;
+      if (matSombra && o.sombra !== false) { sh = new THREE.Mesh(GEO_SOMBRA_ADJ, matSombra); sh.frustumCulled = false; sh.renderOrder = 2; sh.matrixAutoUpdate = false; sh.visible = false; scene.add(sh); }
+      const A = { i, m, sh, k: 0, d: o.desfase || [0, 0, 0], giro: o.giro || 0, r: o.radio_m || 0.5, host: new THREE.Matrix4().makeScale(0, 0, 0), hk: 0 };
+      ADJ.push(A);
+      return { mesh: m, poner(k = 1, desfase, giro) { A.k = k; if (desfase) A.d = desfase; if (giro !== undefined) A.giro = giro; ponerAdjunto(A); } };
+    },
   };
+  function ponerAdjunto(A) {
+    const ve = A.hk > 0 && A.k > 0.01;
+    A.m.visible = ve; if (A.sh) A.sh.visible = ve;
+    if (!ve) return;
+    mG.copy(A.host).multiply(mP.makeTranslation(A.d[0], A.d[1], A.d[2])).multiply(mR.makeRotationY(A.giro)).multiply(mS.makeScale(A.k, A.k, A.k));
+    A.m.matrix.copy(mG); A.m.matrixWorldNeedsUpdate = true;
+    if (A.sh) { const e2 = mG.elements, d = 2.7 * A.r * k0 * A.hk * Math.min(1, A.k);
+      A.sh.matrix.makeScale(d, 1, d).setPosition(e2[12], e2[13] - A.d[1] * k0 * A.hk + 0.04 * um, e2[14]); A.sh.matrixWorldNeedsUpdate = true; }
+  }
 }
+const TINTE_TMP = new THREE.Color();
+const GEO_ADJ = new Map();                                        // partes → geometría (los adjuntos de un mismo arreglo la comparten)
+const GEO_SOMBRA_ADJ = (() => { const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); return g; })();
 
 // ---------- cámara: la función del contrato (cada parámetro con e = −(cos(πu) − 1)/2 entre claves) ----------
 // `dist` en unidades de la escena (pais: dist_km; ciudad y esquema: dist_m); cerca, lejos y niebla, por mundo (MU.camara)
@@ -860,6 +986,7 @@ const ctx = {
   // unidad), caja [x0, y0, x1, y1], caminos {nombre: [[x, y, s, 0], …]} y lugares {id: {x, y, nombre}}
   altura: null, geo: null, km: null, V3,                         // V3(x, y, lev) → Vector3 sobre el suelo
   suelo: null, relieve,                                          // suelo(x, y): el del mundo SIN el relieve de pieza (altura = suelo + relieve)
+  campoEn,                                                       // campoEn(campo, x, y): la altura de UN campo de MAQUETA.mundo.alturas (null si no lo cubre; m475)
   escala: MU.escala, unidad_m: MU.unidad_m, metros: (v) => v / MU.unidad_m,   // metros reales → unidades de la escena
   caja: MU.caja, caminos: MU.caminos || {}, lugares: MU.lugares || {},
   camino: (nombre) => (MU.caminos || {})[nombre] || null,
@@ -872,21 +999,35 @@ const ctx = {
   sombraK: (mat, k) => { if (U_SOMBRA.uSombraK.value > 0 && mat.uniforms) mat.uniforms.uSombraK = { value: clamp(k) }; return mat; },   // m379: cuánto oscurece la sombra real sobre ese material
   aristas,                                                       // aristas(pos, {color, px, alfa, orden}): segmentos con ancho en px (m352)
   hundido,                                                       // hundido(x, y): lo que restan los campos `hundir` (m365; la malla pais lo dibuja)
+  // m472: los cortes animados (hundir con fase): camposAnimados (los de MAQUETA.mundo.alturas), hundidoEn(x, y) (lo que bajan
+  // en este cuadro) y corteRelieve() → ¿este mundo los dibuja? (falso por defecto: lo pone en verdadero el mundo pais; con
+  // falso, la pieza conserva su dibujo de antes)
+  camposAnimados: CAMPOS_ANIM, hundidoEn, corteRelieve: () => false,
   GLSL_COMUN, VERT_CINTA, uComun,                                // (el mundo pais añade NR, NC, NO, GLSL_RUPTURA, uRuptura, superficie)
   geoCinta, pegar, cinta: cintaSimple, registrarCinta,           // registrarCinta(mat, base): una cinta con shader propio que el núcleo ensancha con la distancia
   superficieVista,                                               // superficieVista(base) → (x, y): la superficie de la malla sobre `base` (pais)
   // el suelo que se ve, sin relieve de pieza (con lo que hunden los campos `hundir`: la malla pais lo dibuja)
   sueloVisto: (x, y) => (SUELO_VISTO || (SUELO_VISTO = superficieVista(HAY_HUNDIR && MU.escala === "pais" ? (a, b) => (ctx.suelo || ctx.altura)(a, b) + hundido(a, b) : ctx.suelo || ctx.altura)))(x, y),
+  // m533: LA SUPERFICIE REAL con el relieve de pieza. superficieVista(ctx.altura) muestrea el relieve de una pieza donde la
+  // malla del mundo tiene vértices (en pais, uno cada ≈ 1.4 km: un cono queda achatado). relieveVisto(x, y) = el suelo del
+  // mundo que se ve + el relieve de pieza EXACTO en el punto (donde la pieza dibuja su ladera), y rejillaRelieve dice dónde
+  // lo hay ([{caja, nx, ny, hundir}] por campo; vacía = sin relieve: lo de siempre). Para lo que se posa sobre lo que se ve.
+  rejillaRelieve: CAMPOS.filter((c) => !c.solo_caminos).map((c) => ({ caja: c.caja, nx: c.nx || 0, ny: c.ny || 0, hundir: !!c.hundir })),
+  relieveVisto: (x, y) => (SUELO_MUNDO || (SUELO_MUNDO = superficieVista(ctx.suelo || ctx.altura)))(x, y) + relieve(x, y),
   tonos: TONOS, sombra, malla,                                   // superficies de mundo (ciudad, esquema): colores, luz y geometría
   // lo que se mueve: tray (evaluar una trayectoria T/S suavizada), moviles (id → (t, n) → {x, y, dx, dy, v, vis}: lo registran
   // actor y flujo; lo siguen la cámara y las anotaciones), ancla(A, t) y flota(tipo, n, {tamano, lev, luces, color, orden, cabeceo})
   tray, moviles: MOVILES, ancla: (A, t) => anclaEn(A, t), flota,
+  // m522: los huecos del suelo (zonas `_recorte` con `hueco: true`): hueco(pieza, forma) lo escribe la pieza en cada cuadro
+  // (su forma de hoy; null = cerrado) y huecoSuelo() lo pide el mundo para su material (null si no hay ninguno)
+  huecos: HUECOS, huecoSuelo, hueco: (pieza, forma) => { (ctx.cuadro.huecos || (ctx.cuadro.huecos = {}))[pieza] = forma || null; },
+  casas: CASAS, publicarCasas,                                   // m502: las casas que publican las piezas (id → [{x, y, la, lb, rumbo, alto, grupo}])
   voxelLado, VOXEL_B,                                           // [estilo:voxel] el lado del bloque (bi, bj) según la cámara (m390)
   linea: (id, cn) => { LINEAS[id] = cn; },                       // una cinta que «resaltar» sube por el id de su pieza
   fallas: [], idxFalla: () => -1,                                // los pone piezas/falla.js (la superficie y voxel los leen)
   luces: [],                                                     // los pone piezas/luces.js: [{x, y, peso, id, pieza (índice), pieza_id, on, ac, v}]
   proyectar: null,                                               // (x, y, z) → [px, py] | null (la misma que recibe la capa 2D)
-  // {t, k, pxKm, dist, dist_km, brillo, elementos, ondas, rupturas, ocultos, fases}: se rehace en cada cuadro. pxKm = píxeles
+  // {t, k, pxKm, dist, dist_km, brillo, elementos, ondas, rupturas, ocultos, fases, relojes}: se rehace en cada cuadro. pxKm = píxeles
   // que mide UNA unidad de la escena vista a UNA unidad de distancia (H / (2·tan(fov/2))): algo de tamaño s a distancia d
   // mide s·pxKm/d px (en un mundo pais la unidad es el km; en ciudad y esquema, el metro). fases: ctx.fase (m412)
   cuadro: null,
@@ -894,6 +1035,16 @@ const ctx = {
   // la pieza (0 si nadie la escribió). Todo en ctx.cuadro.fases[pieza][nombre] (0–1)
   fase: (pieza, nombre, v) => { const F = ctx.cuadro.fases, f = F[pieza] || (F[pieza] = {});
     if (v === undefined) return f[nombre] || 0; f[nombre] = Math.max(f[nombre] || 0, clamp(v)); return f[nombre]; },
+  // faseEscrita(pieza, nombre) → ¿alguien escribió esa fase en este cuadro? (sin `nombre`: alguna). Para «la fase manda»: una
+  // fase escrita en 0 no es lo mismo que una que nadie escribió (la pieza sigue con su animación propia)
+  faseEscrita: (pieza, nombre) => { const f = ctx.cuadro.fases[pieza]; return !!f && (nombre === undefined ? Object.keys(f).length > 0 : nombre in f); },
+  // EL RELOJ de una pieza (m525/m539): reloj(pieza, nombre, s) lo escribe un evento (SEGUNDOS que lleva en marcha algo de
+  // SU pieza: un tramo, un circuito; guarda el mayor del cuadro) y reloj(pieza, nombre) lo lee la pieza (0 si nadie lo
+  // escribió); relojEscrito(pieza, nombre) → ¿lo escribió alguien? (sin `nombre`: alguno: «manda el evento»). Todo en
+  // ctx.cuadro.relojes[pieza][nombre]: se rehace en cada cuadro, como las fases
+  reloj: (pieza, nombre, s) => { const R = ctx.cuadro.relojes, r = R[pieza] || (R[pieza] = {});
+    if (s === undefined) return r[nombre] || 0; r[nombre] = nombre in r ? Math.max(r[nombre], +s || 0) : +s || 0; return r[nombre]; },
+  relojEscrito: (pieza, nombre) => { const r = ctx.cuadro.relojes[pieza]; return !!r && (nombre === undefined ? Object.keys(r).length > 0 : nombre in r); },
 };
 let MUNDO_EST = null;
 function armarVocabulario() {
@@ -912,7 +1063,7 @@ function mundoEn(t) {
   // una calle) · ondas: [{x, y, pieza, r, k}] · rupturas: las que ya empezaron (voxel)
   // fases (m412): pieza → {fase: avance 0–1}; el canal oficial por el que un evento le dice a SU pieza en qué fase va (lo
   // escribe el evento en `aplicar` o en su `en`; la pieza lo lee en su `en`, que corre después si su `orden` es mayor)
-  ctx.cuadro = { t, k, pxKm, dist: c.dist, dist_km: dk, brillo: {}, elementos: {}, ondas: [], rupturas: [], ocultos: {}, fases: {} };
+  ctx.cuadro = { t, k, pxKm, dist: c.dist, dist_km: dk, brillo: {}, elementos: {}, ondas: [], rupturas: [], ocultos: {}, fases: {}, relojes: {} };
   for (const m of MODS) if (m.def.inicio) m.def.inicio(t, m.estado, ctx);
   for (const e of EV) MAQ.EVENTOS[e.tipo].aplicar(t, e, ctx, ESTADO_EV[e.tipo]);
   for (const m of MODS) if (m.def.en) m.def.en(t, m.estado, ctx);

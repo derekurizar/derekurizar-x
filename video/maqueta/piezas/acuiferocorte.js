@@ -45,13 +45,19 @@
     for (let k = 0; k < Math.min(hondos, n); k++) hondo[Math.min(n - 1, Math.round((k + 0.5) * n / Math.min(hondos, n) - 0.5))] = true;
     return { u: out, hondo };
   };
-  MAQ.ACUIFEROCORTE = { alto, L, WV, D, UCIT, pozosU };
+  // Lo que la pieza PUBLICA para sus eventos (abatir, infiltrar; m472): sus constantes y, por id, su ESTADO armado
+  // (MAQ.ACUIFEROCORTE.piezas[id], como MAQ.ALDEA): la geometría (M, E, W2, wd, h, hz, POZOS con su fondo `zf`, EDIF
+  // [[u0, u1, v0, v1, H]], CU y CV: las calles), techo(u, v) (la azotea o el asfalto), loma(u), sello(u) y piso(u) (el techo de la capa
+  // sellante y hasta dónde baja el nivel), y el NIVEL del cuadro: nivelBase(t) (la z del nivel sin conos; cuenta la fase «bajar»), kP(t) (por pozo:
+  // cuánto le llega el agua) y zN(t, u, v) (la z del nivel con los embudos). Nadie copia esta cuenta.
+  MAQ.ACUIFEROCORTE = { alto, L, WV, D, UCIT, pozosU, A_CONO, R_CONO, P_MZ, CALLE, ZS0, ZS1, piezas: {} };
   const sRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
 
   MAQ.PIEZAS.acuiferocorte = {
     orden: 7,
     armar(ctx, piezas) {
       const { THREE, malla, tonos, sombra, hash, ES, scene, lin, COL, metros, clamp } = ctx;
+      MAQ.ACUIFEROCORTE.piezas = {};
       const noche = !!ES.noche, oscuro = ES.modo === 1;
       const C = (a, b) => lin(COL[a] || COL[b] || COL.secundario);
       const ico = new THREE.IcosahedronGeometry(1, 0).toNonIndexed().attributes.position.array;
@@ -194,7 +200,9 @@
             if (cara_ === 3) cara(acc, [E(u1 + e, v0 + 1, z0), E(u1 + e, v1 - 1, z0), E(u1 + e, v1 - 1, z1), E(u1 + e, v0 + 1, z1)], col, wd(1, 0, 0));
           }
         };
+        const EDIF = [];                                   // [[u0, u1, v0, v1, H]]: lo publica la pieza (la lluvia moja sus azoteas)
         const edificio = (u0, u1, v0, v1, H, k) => {
+          EDIF.push([u0, u1, v0, v1, H]);
           const col = cMuros[Math.floor(hz(k, 11) * cMuros.length) % cMuros.length].clone().multiplyScalar(0.9 + 0.16 * hz(k, 12));
           caja(solido, u0, u1, v0, v1, 0.25, 1.4, cZocalo, {});
           caja(solido, u0 + 0.1, u1 - 0.1, v0 + 0.1, v1 - 0.1, 1.4, H, col, { tope: cAzotea });
@@ -391,9 +399,39 @@
         const CAR = [];
         for (let i = 0; i < NC; i++) { const s = hz(i, 70) < 0.5 ? 1 : -1; CAR.push({ v: CV[i % CV.length] + s * 3, s, f0: hz(i, 71), vel: 8 + 5 * hz(i, 72) }); }
 
-        return { id: p.id, M, E, h, W2, mats, matFoc, uPx, uT, CARAS, POZOS, gAg, PUL, INF, RUN, flC, CAR, ux, uy, UC,
-          nivel: clamp(p.nivel, 0, 1), nivelF: p.nivel_final === null || p.nivel_final === undefined ? null : clamp(p.nivel_final, 0, 1),
-          desde: p.baja_desde === null || p.baja_desde === undefined ? null : p.baja_desde, bs: Math.max(0.3, p.baja_s || 6), ph, CERRO };
+        // ---- el estado que la pieza publica (m472): el nivel del cuadro, una sola cuenta para ella y para sus eventos
+        const nivel0 = clamp(p.nivel, 0, 1), nivelF = p.nivel_final === null || p.nivel_final === undefined ? null : clamp(p.nivel_final, 0, 1);
+        const desde = p.baja_desde === null || p.baja_desde === undefined ? null : p.baja_desde, bs = Math.max(0.3, p.baja_s || 6);
+        const loma = (u) => (CERRO ? 12 * liso(60, 200, u) : 0);
+        const piso = (u) => sello0(u, ph) + 1.5;
+        const zbDe = (n) => -22 - (1 - n) * 96;
+        let memo = { t: NaN, fz: NaN };
+        // de `nivel` a `nivel_final` (o por la fase «bajar» que escriba un evento); cada pozo: ¿le llega el agua? (con bomba
+        // abre su embudo; sin agua, se seca). Se guarda por (t, fase): la fase es del cuadro
+        const estado = (t) => {
+          const fz = ctx.cuadro ? ctx.fase(p.id, "bajar") : 0;
+          if (memo.t === t && memo.fz === fz) return memo;
+          let n = nivel0;
+          if (nivelF !== null) {
+            const k = fz > 0 ? fz : desde !== null ? liso(desde, desde + bs, t) : 0;
+            n = nivel0 + (nivelF - nivel0) * k;
+          } else if (fz > 0) n = nivel0 * (1 - 0.7 * fz);
+          const zb = zbDe(n);
+          memo = { t, fz, n, zb, kP: POZOS.map((q) => q.hondo ? 1 : liso(q.zf + 2, q.zf + 10, zb + loma(q.u) - A_CONO)) };
+          return memo;
+        };
+        const zN = (t, u, v) => {
+          const S = estado(t), kP = S.kP;
+          let z = S.zb + loma(u);
+          POZOS.forEach((q, i) => { if (q.hondo || kP[i] <= 0) return; const d = Math.hypot(u - q.u, v - q.v) / R_CONO; z -= A_CONO * kP[i] / (1 + d * d); });
+          return Math.max(z, piso(u));
+        };
+        const techo = (u, v) => { for (const b of EDIF) if (u > b[0] && u < b[1] && v > b[2] && v < b[3]) return b[4] + 0.3; return 0.32; };
+        const st = { id: p.id, K, M, E, h, W2, wd, hz, y0, mats, matFoc, uPx, uT, CARAS, POZOS, EDIF, CU, CV, gAg, PUL, INF, RUN, flC, CAR, ux, uy, UC,
+          nivel: nivel0, nivelF, desde, bs, ph, CERRO, np,
+          loma, piso, sello: (u) => sello0(u, ph), zbDe, techo, nivelBase: (t) => estado(t).zb, nivelN: (t) => estado(t).n, kP: (t) => estado(t).kP, zN };
+        MAQ.ACUIFEROCORTE.piezas[p.id] = st;
+        return st;
       });
     },
     en(t, lista, ctx) {
@@ -403,22 +441,8 @@
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo && m !== s.matFoc) m.uniforms.uBrillo.value = 1 + 0.3 * kb;
         s.uPx.value = ctx.H / (2 * Math.tan(ctx.camera.fov * Math.PI / 360));
         s.uT.value = t;
-        // ---- el nivel base: de `nivel` a `nivel_final` (o por la fase «bajar» que escriba un evento)
-        let n = s.nivel;
-        const fz = typeof ctx.fase === "function" ? ctx.fase(s.id, "bajar") : 0;
-        if (s.nivelF !== null) {
-          const k = fz > 0 ? fz : s.desde !== null ? liso(s.desde, s.desde + s.bs, t) : 0;
-          n = s.nivel + (s.nivelF - s.nivel) * k;
-        } else if (fz > 0) n = s.nivel * (1 - 0.7 * fz);
-        const zb = -22 - (1 - n) * 96;
-        const loma = (u) => (s.CERRO ? 12 * liso(60, 200, u) : 0);
-        // ---- cada pozo: ¿le llega el agua? (con bomba abre su embudo; sin agua, se seca)
-        const kP = s.POZOS.map((q) => q.hondo ? 1 : liso(q.zf + 2, q.zf + 10, zb + loma(q.u) - A_CONO));
-        const zN = (u, v) => {
-          let z = zb + loma(u);
-          s.POZOS.forEach((q, i) => { if (q.hondo || kP[i] <= 0) return; const d = Math.hypot(u - q.u, v - q.v) / R_CONO; z -= A_CONO * kP[i] / (1 + d * d); });
-          return Math.max(z, sello0(u, s.ph) + 1.5);
-        };
+        // ---- el nivel del cuadro (el estado que la pieza publica: MAQ.ACUIFEROCORTE.piezas[id]): la base, cada pozo y los embudos
+        const kP = s.kP(t), zN = (u, v) => s.zN(t, u, v);
         for (const F of s.CARAS) {
           const { pts, Cn, zs, por, dry, wet, col, lp, out } = F;
           for (let j = 0; j < Cn; j++) {

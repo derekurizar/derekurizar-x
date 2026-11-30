@@ -10,7 +10,8 @@
 // llantas, rines y tuercas: giran con lo recorrido) · `rem2` (el segundo remolque con su lanza y sus luces) · `carga1`,
 // `carga2` (la caña de cada jaula) · `resto1`, `resto2` (los tallos sueltos en el piso de la jaula vacía) · `humo0`…`humo4`.
 // POSES: `rodar` (por defecto: dos remolques cargados), `uno` (un remolque cargado), `vacio` (dos jaulas vacías, el regreso
-// al campo), `uno_vacio`. Lo recorrido: `est.dist` (m) si quien lo lleva lo da; si no, vel × t. Todo es función pura de t.
+// al campo), `uno_vacio`. Con `dobla` en la pose (pose_param {dobla: 1}) el segundo remolque dobla en las curvas del
+// camino (est.rumbo_atras, m528); por defecto va rígido. Lo recorrido: `est.dist` (m) si quien lo lleva lo da; si no, vel × t. Todo es función pura de t.
 // Sin colores escritos: todo de ctx.tonos / ctx.COL.
 (function (MAQ) {
   const B = (T, l, h, w, x, y, z) => new T.BoxGeometry(l, h, w).translate(x, y + h / 2, z);   // caja con la base en y
@@ -32,11 +33,12 @@
     cabina: { pivote: [8.4, 1.1, 0] },
     rem2: { pivote: [-3.0, 1.0, 0] },
     carga1: { pivote: [(R1[0] + R1[1]) / 2, PISO, 0] },
-    carga2: { pivote: [(R2[0] + R2[1]) / 2, PISO, 0] },
+    carga2: { pivote: [(R2[0] + R2[1]) / 2, PISO, 0], padre: "rem2" },
     resto1: { pivote: [(R1[0] + R1[1]) / 2, PISO, 0] },
-    resto2: { pivote: [(R2[0] + R2[1]) / 2, PISO, 0] },
+    resto2: { pivote: [(R2[0] + R2[1]) / 2, PISO, 0], padre: "rem2" },
   };
-  EJES.forEach(([x], k) => { grupos["e" + k] = { pivote: [x, RR, 0] }; });
+  // m528: lo del segundo remolque (su carga y sus ejes 5–7) cuelga de `rem2`: dobla con él en su enganche
+  EJES.forEach(([x], k) => { grupos["e" + k] = k >= 5 ? { pivote: [x, RR, 0], padre: "rem2" } : { pivote: [x, RR, 0] }; });
   for (let k = 0; k < NH; k++) grupos["humo" + k] = { pivote: [XE, YE, ZE[k % 2]] };
 
   // una jaula (piso, largueros, postes, travesaños, cabecera de malla y zócalo) entre x0 y x1, en el grupo g
@@ -224,13 +226,16 @@
       const a = -d / RR + TAU * h(i, 73);
       const R = {
         cabina: [0.006 * Math.sin(w * 0.7) * kv, 0, 0.005 * Math.sin(w) * kv, 0, 0.02 * Math.sin(w * 1.3) * kv, 0],
-        rem2: [0, 0, 0, 0, 0, 0, dos ? 1 : 0],
+        // m528: con `dobla` en la pose (actor: pose_param {dobla: 1}), el segundo remolque dobla en su enganche con el camino
+        // que lleva atrás (la cuerda del enganche, a 3 m, a sus ejes de atrás, a 9.6 m); sin él va rígido, como siempre (un
+        // camino con un quiebre corto antes de una parada lo dejaría cruzado: lo decide quien arma la escena)
+        rem2: [0, E.pose && typeof E.pose === "object" && E.pose.dobla && typeof E.rumbo_atras === "function" ? E.rumbo_atras(3.0, 9.6) : 0, 0, 0, 0, 0, dos ? 1 : 0],
         carga1: [0, 0, 0, 0, 0.012 * Math.sin(w * 1.1 + 1) * kv, 0, llena ? 1 : 0],
         carga2: [0, 0, 0, 0, 0.012 * Math.sin(w * 0.9 + 2) * kv, 0, llena && dos ? 1 : 0],
         resto1: [0, 0, 0, 0, 0, 0, llena ? 0 : 1],
         resto2: [0, 0, 0, 0, 0, 0, !llena && dos ? 1 : 0],
       };
-      EJES.forEach((_, k) => { R["e" + k] = k >= 5 && !dos ? [0, 0, 0, 0, 0, 0, 0] : [0, 0, a]; });
+      EJES.forEach((_, k) => { R["e" + k] = [0, 0, a]; });        // (los ejes 5–7 van y se esconden con `rem2`, su padre)
       for (let k = 0; k < NH; k++) {
         const u = fr(t / PH + k / NH + h(i, 91));
         R["humo" + k] = [0, 0, 0, -(0.3 + 2.4 * kv) * u, (1.5 - 0.8 * kv) * u, 0.2 * Math.sin(TAU * (u + k * 0.37)), (0.5 + 1.7 * u) * (u < 0.75 ? 1 : (1 - u) / 0.25)];

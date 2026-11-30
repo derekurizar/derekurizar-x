@@ -12,8 +12,10 @@
 //   hacia fuera, en círculo: ninguna ruta, ningún lado cardinal. Después quedan quietas, encendidas.
 // De noche (ctx.ES.noche): farolas con su charco de luz y la placa con un brillo tenue. Sin colores escritos.
 (function (MAQ) {
-  const DU = 35, DV = 63.5, H0 = 0.15, AC = 6, CA = 10, AE = 6, PZ = 30, AR = 4, CR = 10, VX = 80;
-  const UA = DU + AC, UC = UA + CA, UE = UC + AE, UP = UE + PZ, PLACA_U = DU + 2.9;
+  // las medidas del palacio y de su entorno son las de `palacionacional` (MAQ.PALACIONACIONAL, m475): se toman al armar
+  // (el orden de carga de los módulos no importa)
+  let DU, DV, H0, AC, CA, AE, PZ, AR, CR, VX, UA, UC, UE, UP, PLACA_U;
+  const medidas = () => { ({ DU, DV, H0, AC, CA, AE, PZ, AR, CR, VX, UA, UC, UE, UP } = MAQ.PALACIONACIONAL); PLACA_U = DU + 2.9; };
   const suav = (x) => x * x * (3 - 2 * x);
   const FRAG_SALIDA = `uniform vec3 cColor, cCabeza; uniform float uAlfa, uFrente, uLargo, uCabeza; varying float vLado, vS;
     void main(){
@@ -33,6 +35,7 @@
       const { THREE, malla, tonos, sombra, hash, ES, scene, lin, COL, metros, clamp } = ctx;
       const noche = !!ES.noche, dia = !!ES.dia, TAU = 2 * Math.PI;
       const PAL = MAQ.PIEZAS.palacionacional;
+      medidas();
       const c = new THREE.Color();
       const cLoseta = tonos.pavimento.clone().lerp(tonos.muro, 0.35).multiplyScalar(dia ? 0.95 : 1.05);
       const cBord = tonos.pavimento.clone().lerp(lin(COL.costa), 0.3).multiplyScalar(dia ? 1.0 : 1.15);
@@ -157,7 +160,7 @@
 
         // ================= el muro de contención (m: la explanada va a nivel sobre un suelo con pendiente; el resolver
         // publica el relieve que la nivela): de ctx.suelo (el suelo que se ve) a la cota de la plaza, con su remate
-        if ((+p.cota_dif || 0) > 0.1) {
+        if ((+p.cota_dif || 0) > 0.1 && p.podio !== "terreno") {   // con podio «terreno» el suelo del mundo sube hasta la explanada (m475)
           const cMuro = cPiedra.clone().multiplyScalar(0.8), cRem = cPiedra.clone().multiplyScalar(1.05);
           const pie = (x, y) => Math.min(ctx.suelo ? ctx.suelo(x, y) : base0, ctx.sueloVisto ? ctx.sueloVisto(x, y) : base0) - 0.4;
           const rects = [[-DU - AR - CR, UP, -VX, VX], [UP, UG, VL - CR - 4, VR + CR + 4]];

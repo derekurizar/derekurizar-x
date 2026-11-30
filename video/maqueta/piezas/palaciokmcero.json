@@ -58,6 +58,16 @@
    "defecto": 0,
    "descripcion": "cuánto se corre la explanada a lo largo de la fachada (positivo: hacia la izquierda de quien sale por la entrada), para que caiga en su manzana del plano"
   },
+  "podio": {
+   "tipo": "texto",
+   "requerido": false,
+   "valores": [
+    "muro",
+    "terreno"
+   ],
+   "defecto": "muro",
+   "descripcion": "cómo se salva la pendiente bajo la explanada: «muro» (un muro de contención de piedra en sus bordes, lo de siempre) o «terreno» (el suelo de la ciudad sube en talud hasta la explanada; solo en un mundo ciudad)"
+  },
   "personas": {
    "tipo": "entero",
    "requerido": false,

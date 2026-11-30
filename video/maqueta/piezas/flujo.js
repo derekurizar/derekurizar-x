@@ -18,9 +18,14 @@
         // un carril con altura por punto (m372/m378: [x, y, s, salto, z]) o con relieve solo_caminos: el vehículo sube al
         // tablero y cabecea con la rampa; sin ella, el suelo de siempre (z: null)
         const movil = (t, n) => { const v = V[n], [s, vel] = ctx.tray.suave(v.r, p.h, t), q = ctx.enCamino(p.carriles[v.c], s), z = ctx.alturaEnCamino(p.carriles[v.c], s);
-          return { x: q.x, y: q.y, dx: q.dx, dy: q.dy, v: vel, vis: s >= -1e-6 && s <= p.largos[v.c] + 1e-6, z, s }; };
+          return { x: q.x, y: q.y, dx: q.dx, dy: q.dy, v: vel, vis: s >= -1e-6 && s <= p.largos[v.c] + 1e-6, z, s, tipo: p.tipos[v.o] }; };   // tipo (m502): el objeto que es
+        // m528: el rumbo del carril `m` metros atrás del vehículo (para lo articulado: est.rumbo_atras)
+        const atras = (n, s) => (m, m2) => { const c = p.carriles[V[n].c], q = ctx.enCamino(c, s - ctx.metros(m)); if (!q) return null;
+          const r = m2 === undefined ? null : ctx.enCamino(c, s - ctx.metros(m2));      // con m2: la cuerda entre los dos puntos
+          return r && Math.hypot(q.x - r.x, q.y - r.y) > 1e-6 ? Math.atan2(q.y - r.y, q.x - r.x) : Math.atan2(q.dy, q.dx); };
+        movil.n = V.length;                                      // cuántos móviles lleva (m502: quien los recorre no lee la pieza)
         ctx.moviles[p.id] = movil;
-        return { p, V, flotas, movil };
+        return { p, V, flotas, movil, atras };
       });
     },
     en(t, lista, ctx) {
@@ -33,7 +38,7 @@
           const v0 = ctx.tray.suave(v.r, f.p.h, t - 0.15)[1], v1 = ctx.tray.suave(v.r, f.p.h, t + 0.15)[1];
           const freno = Math.max(ctx.clamp((v0 - v1) / 0.3 / a3), q.v < lento ? 0.75 : 0);
           const zp = q.z !== null ? ctx.posarEnCamino(f.p.carriles[v.c], q.s, ctx.metros(2)) : null;
-          f.flotas[v.o].poner(v.slot, q.x, q.y, q.dx, q.dy, k, freno, Math.abs(q.v) / ctx.metros(1), zp);   // vel (m/s): la pose de lo articulado la usa
+          f.flotas[v.o].poner(v.slot, q.x, q.y, q.dx, q.dy, k, freno, Math.abs(q.v) / ctx.metros(1), Object.assign({ atras: f.atras(n, q.s) }, zp));   // vel (m/s): la pose de lo articulado la usa
         });
         for (const fl of f.flotas) fl.listo();
       }
