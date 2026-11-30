@@ -24,6 +24,8 @@
     { ax: "v", c: U1, m: MV, vanos: [[3.0, 4.0, 1.4, 2.2]] },
     { ax: "v", c: -6.5, m: MV, vanos: [[3.05, 3.95, 0.2, 2.1]] },
   ];
+  // (u, v, ancho, fondo, hacia dónde mira). Las que salen de adobe (hz(i, 61) < 0.5) se publican como «adobe-2…» en
+  // casaconfinada.py (CASAS y adobes_alrededor: la misma lista y el mismo azar; m516)
   const CASAS = [[18, 1.5, 7, 6, 1], [-21, 1, 6.5, 6, 1], [27, 0.5, 6, 5.5, 1], [-30, 0.5, 6, 5.5, 1], [0, 16, 7, 6, 1], [-14, 18, 6, 5.5, 1],
     [14, 17, 7, 6, 1], [28, -18, 6, 6, -1], [-26, -18, 6.5, 6, -1], [-27, 14, 6, 5.5, 1], [27, 14, 6, 5.5, 1], [15, -17.5, 6.5, 6, -1],
     [-12, -18, 7, 6, -1], [2, -18.5, 8, 6.5, -1], [-8, -28, 6, 5.5, -1], [8, -28.5, 6.5, 5.5, -1], [-20, -28, 6, 5, -1],
@@ -70,7 +72,7 @@
           return (q(ix, iy) * (1 - sx) + q(ix + 1, iy) * sx) * (1 - sy) + (q(ix, iy + 1) * (1 - sx) + q(ix + 1, iy + 1) * sx) * sy;
         };
         const nueva = () => malla.nueva();
-        const suelo = nueva(), block = nueva(), madera = nueva(), equipo = nueva(), adobe = nueva(), teja = nueva(), casas = nueva(), focos = nueva(), verde = nueva();
+        const suelo = nueva(), block = nueva(), madera = nueva(), equipo = nueva(), adobe = nueva(), teja = nueva(), casas = nueva(), focos = nueva(), verde = nueva(), verdeL = verde, verdeF = nueva();
         const moch = nueva(), sol = nueva(), rem = nueva();       // el refuerzo: tres mallas que «resaltar» enciende por separado
         const mats = [], lamparas = [];
         // ---- primitivas (luz horneada)
@@ -351,6 +353,7 @@
         ARBOLES.forEach(([u, v], i) => {
           if (Math.hypot(u, v) > R - 3) return;
           const h = 3.2 + 2.2 * hz(i, 71), rc = 1.6 + 1.0 * hz(i, 72);
+          const verde = Math.hypot(u + 6.5, v - 3.5) < 8 || Math.hypot(u - 6, v - 3.5) < 8 ? verdeL : verdeF;   // junto al lote o del alrededor
           cil(verde, u, v, 0, h, 0.16 + 0.06 * hz(i, 73), 12, cTronco, null, 0.11);
           for (let b = 0; b < 3; b++) { const cu = u + (hz(i * 5 + b, 74) - 0.5) * rc * 0.8, cv = v + (hz(i * 5 + b, 75) - 0.5) * rc * 0.8, cz = h + (hz(i * 5 + b, 76) - 0.3) * rc * 0.7, s = rc * (0.6 + 0.35 * hz(i * 5 + b, 77));
             const cc = tono(cCopa, i * 9 + b, 78, 0.22);
@@ -361,12 +364,16 @@
         for (let i = 0; i < 30; i++) { const a = TAU * hz(i, 81), rr = 12 + 26 * hz(i, 82), u = rr * Math.cos(a), v = rr * Math.sin(a);
           if (Math.abs(v + 7.5) < 4.5 || CASAS.slice(0, NCA).some((h) => Math.abs(u - h[0]) < h[2] / 2 + 0.8 && Math.abs(v - h[1]) < h[3] / 2 + 0.8)) continue;
           if (u > -18.5 && u < 12 && v > -4 && v < 11) continue;
-          const s = 0.35 + 0.4 * hz(i, 83); cil(verde, u, v, 0, s * 1.4, s, 10, tono(cCopa, i, 84, 0.25).multiplyScalar(1.1), tono(cCopa, i, 85, 0.2), s * 0.3); }
+          const s = 0.35 + 0.4 * hz(i, 83); cil(verdeF, u, v, 0, s * 1.4, s, 10, tono(cCopa, i, 84, 0.25).multiplyScalar(1.1), tono(cCopa, i, 85, 0.2), s * 0.3); }
 
         // ================= las mallas fijas
         const poner = (acc, op, orden) => { if (!acc.idx.length) return null; const mat = malla.material(op || {}); mats.push(mat); return { m: malla.poner(acc, mat, orden), mat }; };
         poner(suelo, { desfase: 0, textura: 0.25 }, 2);
         for (const a of [casas, verde, equipo]) poner(a, { desfase: 1 }, 3);
+        // los árboles y las matas del alrededor no son una casa (m516): con las casas de adobe vecinas publicadas («adobe-N»),
+        // un evento que rompe lo que hay junto a cada una (sacudircasas) se llevaba el árbol de al lado; firmes (ctx.firme),
+        // solo los mueve el suelo. El árbol pegado a las dos casas del lote sigue en `verde`, como siempre
+        { const q = poner(verdeF, { desfase: 1 }, 3); if (q && ctx.firme) ctx.firme(q.m); }
         const pTeja = poner(teja, { desfase: 1 }, 3);
         const pBlock = poner(block, { desfase: 1 }, 3), pAdobe = poner(adobe, { desfase: 1 }, 3), pMad = poner(madera, { desfase: 2 }, 4);
         const pMoch = poner(moch, { desfase: 2 }, 4), pSol = poner(sol, { desfase: 2 }, 4), pRem = poner(rem, { desfase: 2 }, 4);
@@ -412,7 +419,7 @@
         ].slice(0, NVE);
         const camisas = [tonos.secundario.clone(), tonos.bien.clone(), tonos.mal.clone().lerp(tonos.muro, 0.3), lin(COL.costa || COL.secundario).multiplyScalar(0.85), tonos.medio.clone().lerp(tonos.muro, 0.3), tonos.muro.clone().multiplyScalar(0.8)];
         const grupos = [{ lista: AL, tipo: "persona", alb: true }, { lista: VE.filter((o) => !o.m), tipo: "persona" }, { lista: VE.filter((o) => o.m), tipo: "mujer" }]
-          .filter((g) => g.lista.length).map((g, gi) => ({ ...g, fl: ctx.flota(g.tipo, g.lista.length, { tamano: K * 1.15, lev: 0.03 * K, orden: 6, semilla: (p.semilla + gi * 17) % 991,
+          .filter((g) => g.lista.length).map((g, gi) => ({ ...g, fl: ctx.flota(g.tipo, g.lista.length, { pieza: p.id, tamano: K * 1.15, lev: 0.03 * K, orden: 6, semilla: (p.semilla + gi * 17) % 991,
             color: (i) => camisas[(i + gi * 2) % camisas.length], pose: (i) => noche ? (g.lista[i].pose === "caminar" || g.lista[i].pose === "cargar" ? "de_pie" : g.lista[i].pose) : g.lista[i].pose }) }));
 
         const uPx = { value: 1 };

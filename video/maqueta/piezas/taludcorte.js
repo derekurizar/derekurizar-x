@@ -38,7 +38,14 @@
     return { nA, nB, uA0, uA1, uM1, uB1, UR, lanes, mm };
   };
   const fondo = (ang0, ang1, H, N) => Math.max(cresta(ang0, H, N), cresta(ang1, H, N)) + 70;
-  MAQ.TALUDCORTE = { perfil, cresta, via, fondo, D, VL, BERMA };
+  // arriba de la cresta: la meseta con su ondulación y una loma suave al fondo (H: alto · ph: fase(semilla) · UH: el fondo)
+  const meseta = (u, v, uc, H, ph, UH) => H + 1.6 * Math.sin(v / 37 + ph) * liso(uc + 2, uc + 25, u) + 0.8 * Math.sin(v / 13 + 2 * ph) * liso(uc + 4, uc + 30, u) + 7 * liso(UH - 70, UH, u);
+  // el agua subterránea (genérica) para un nivel n (0–1): nace en la cara a esa altura y sube hacia adentro
+  const zw = (n, u, H, UH) => { const zf = Math.min(1, Math.max(0, n)) * H * 0.9, zb = Math.max(zf + 4, H * 0.82); return zf + (zb - zf) * liso(-10, UH, u); };
+  // lo que la pieza publica a sus eventos (m497: `saturar` ya no copia la cuenta de la meseta ni la del agua): las funciones
+  // con sus parámetros y, por id, el estado ya armado de cada pieza (`piezas[id]` = {H, N, ph, UH, UCM, nivel, meseta(u, v,
+  // uc), zw(u)})
+  MAQ.TALUDCORTE = { perfil, cresta, via, fondo, D, VL, BERMA, fase, meseta, zw, piezas: {} };
   const sRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
 
   MAQ.PIEZAS.taludcorte = {
@@ -89,10 +96,10 @@
           return (q(ix, iy) * (1 - sx) + q(ix + 1, iy) * sx) * (1 - sy) + (q(ix, iy + 1) * (1 - sx) + q(ix + 1, iy + 1) * sx) * sy;
         };
         // arriba de la cresta: la meseta con su ondulación y una loma suave al fondo
-        const meseta = (u, v, uc) => H + 1.6 * Math.sin(v / 37 + ph) * liso(uc + 2, uc + 25, u) + 0.8 * Math.sin(v / 13 + 2 * ph) * liso(uc + 4, uc + 30, u) + 7 * liso(UH - 70, UH, u);
+        const meseta = (u, v, uc) => MAQ.TALUDCORTE.meseta(u, v, uc, H, ph, UH);
         // el agua subterránea (genérica): nace en la cara a `nivel` y sube hacia adentro
-        const zf = clamp(p.nivel, 0, 1) * H * 0.9, zb = Math.max(zf + 4, H * 0.82);
-        const zw = (u) => zf + (zb - zf) * liso(-10, UH, u);
+        const zw = (u) => MAQ.TALUDCORTE.zw(p.nivel, u, H, UH);
+        MAQ.TALUDCORTE.piezas[p.id] = { H, N, ph, UH, UCM, nivel: clamp(p.nivel, 0, 1), meseta, zw };
         const nueva = () => malla.nueva();
         const solido = nueva(), marcas = nueva(), veg = nueva(), equipo = nueva(), suelo = nueva();
         const mats = [];

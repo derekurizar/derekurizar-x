@@ -3,8 +3,9 @@ binario, reinyectar, todo). Ilustrativo: ni la rapidez de los pulsos ni la del g
 
 La geometría sale de los lugares que la pieza PUBLICA («<pieza>.plataforma», «.separador», «.intercambiadores»,
 «.turbina», «.reinyeccion», «.yacimiento») para los gates, y su MARCO (centro, rumbo, tamaño, corte, semilla, pozos) para
-que el módulo (video/maqueta/eventos/geotermizar.js) siga las mismas tuberías, pozos y capas que dibuja la pieza y le
-pase la fase por ctx.fase. Con «abrir» o «todo», el módulo tapa la cara del corte con la ladera hasta su t.
+que el módulo (video/maqueta/eventos/geotermizar.js) siga las rutas que la pieza publica (MAQ.GEOTERMICA.rutas(marco):
+sus tuberías, pozos y capas; m539) y le pase la fase por ctx.fase. Con «abrir» o «todo», la PIEZA tapa la cara del corte
+con la ladera hasta su t (lee la fase «abrir» que este evento le escribe) y enciende sus circuitos con cada fase.
 Resuelto: {pieza, fase, pozos, vel, previas, marco: {x, y, rumbo, tamano, corte, hondo, volcan, semilla, pozos_prod,
 pozos_rein}, lugares: {nombre: {x, y, lev}}}: el marco es el de la pieza, para seguir sus tuberías, pozos y capas."""
 

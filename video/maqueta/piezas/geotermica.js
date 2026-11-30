@@ -17,6 +17,13 @@
 // - CON VIDA: los dos circuitos corren en pulsos de colores distintos (geotérmico caliente, reinyección más fría, orgánico,
 //   la electricidad por el cable), el fluido del yacimiento se mueve despacio hacia los productores, el acople gira; gente
 //   opcional por el camino. De noche: lámparas, la caseta encendida y charcos de luz.
+// CON UN `geotermizar` ENCIMA MANDA EL EVENTO (m539; A1/A2): cada circuito (geo, rein, org, elec, yac) queda apagado y quieto
+// mientras su fase (ctx.fase(id, <circuito>)) es 0, se enciende con ella y avanza con SU reloj (ctx.cuadro.geotermia[id]
+// .reloj[circuito]: los segundos que su fase lleva moviéndose; se congela cuando el evento pasa a la siguiente); el acople
+// gira con el rotor del evento (fase «giro»: la fracción de vuelta) y la LADERA que tapa la cara del corte la dibuja la
+// pieza y se corre con la fase «abrir» (solo si el evento la escribe). Sin evento encima, todo corre con t, como siempre.
+// PUBLICA en MAQ.GEOTERMICA, además del relieve (alto, profundo, zYm, L, WV): PADS, capas, cabezales(NPR, NRE),
+// caminoPozo(u, ut, D, ph, VOL, v) y rutas(marco) → las rutas de pozos, tuberías y cable en (u, v, h) que recorren sus eventos.
 // Seek puro (todo de t; el azar fijo es ctx.hash). Sin colores escritos; sin texto.
 (function (MAQ) {
   const TAU = 2 * Math.PI;
@@ -50,7 +57,60 @@
     r1: D * 0.80 + 4 * Math.sin(u / 53 + 0.7 * ph),
   });
   const zYm = (u, v, D, ph) => { const c = capas(u, v, D, ph); return (c.y0 + c.y1) / 2; };
-  MAQ.GEOTERMICA = { alto, profundo, zYm, L, WV };
+  // ---- lo que comparten la pieza y sus eventos (m539): dónde van los cabezales, adónde apunta cada pozo y su camino
+  const cabezales = (NPR, NRE) => {
+    const UPR = [], URE = [];
+    for (let i = 0; i < NPR; i++) UPR.push(68 + (126 - 68) * (i + 0.5) / NPR);
+    for (let i = 0; i < NRE; i++) URE.push(-210 + (-166 + 210) * (i + 0.5) / NRE);
+    return { UPR, URE };
+  };
+  const blancoProd = (i, NPR) => 18 + (178 - 18) * (i + 0.5) / NPR, blancoRein = (i, NRE) => -248 + (-150 + 248) * (i + 0.5) / NRE;
+  // del cabezal (arriba) al blanco en el yacimiento: baja recto y luego se desvía ([u, v, h]; v = el plano donde se dibuja)
+  const caminoPozo = (u, ut, D, ph, VOL, v) => {
+    const top = D + alto(u, -WV, ph, VOL), cK = capas(u, -WV, D, ph).s1 + 12, zt = zYm(ut, -WV, D, ph), o = [[u, v, top], [u, v, cK]];
+    for (let f = 0.25; f <= 1.001; f += 0.25) { const g = f * f * (3 - 2 * f); o.push([u + (ut - u) * f, v, cK + (zt - cK) * g]); }
+    return o;
+  };
+  // LAS RUTAS que recorre un evento sobre la pieza (los tubos de luz de «geotermizar»), en su marco (u, v, h): salen del
+  // marco resuelto de la pieza ({corte, hondo, semilla, volcan, pozos_prod, pozos_rein}) y siguen las tuberías, los pozos y
+  // las capas que se dibujan abajo (si una tubería de la pieza cambia de sitio, su ruta se cambia AQUÍ, no en el evento)
+  function rutas(m) {
+    const cl = (x, a, b) => Math.min(b, Math.max(a, x));
+    const CORTE = !!m.corte, VOL = m.volcan !== false, ph = fase(m.semilla || 1), D = profundo(CORTE, m.hondo || 1);
+    const NPR = cl(m.pozos_prod | 0 || 4, 1, 8), NRE = cl(m.pozos_rein | 0 || 2, 1, 4), { UPR, URE } = cabezales(NPR, NRE);
+    const H = (u, v) => D + alto(cl(u, -L, L), cl(v, -WV, WV), ph, VOL);
+    const ZPR = D + PADS[0][4], ZPL = D + PADS[1][4], ZRE = D + PADS[2][4], ZF = ZPL + 0.25;
+    const FV = -WV - 0.9;   // delante de la cara del corte
+    const zVap = ZPR + 11.5, ZV = ZPL + 4.4, ZB = ZPL + 4.1;
+    const tubos = {
+      // el cabezal de cada lado al colector, y la corriente que entra al separador
+      "cab-a": [[Math.min(66, UPR[0] - 2), -116, ZPR + 2.5], [97, -116, ZPR + 2.5]],
+      "cab-b": [[Math.max(130, UPR[NPR - 1] + 2), -116, ZPR + 2.5], [97, -116, ZPR + 2.5]],
+      entrada: [[97, -116, ZPR + 2.5], [97, -103.2, ZPR + 2.5], [97, -100, ZPR + 4.5]],
+      // del separador salen vapor (arriba, con su lazo) y salmuera (abajo) por SUS tuberías, hasta los intercambiadores
+      vapor: [[97, -100, zVap - 0.6], [97, -100, zVap + 0.6], [97, -92, zVap + 0.6], [97, -92, ZV], [52, -92, ZV], [52, -104, ZV], [40, -104, ZV], [40, -92, ZV], [-4, -92, ZV], [-4, -92, ZPL + 6.8], [-4, -108, ZPL + 6.8], [-4, -108, ZF + 3.3]],
+      salmuera: [[97, -100, ZPR + 1.0], [101.5, -100, ZPR + 1.0], [101.5, -88, ZPR + 1.0], [101.5, -88, ZB], [-31, -88, ZB], [-31, -88, ZPL + 5.8], [-31, -108, ZPL + 5.8], [-31, -108, ZF + 2.8]],
+      // el orgánico (cerrado): líquido de la turbina al tanque, la bomba y los precalentadores; las corazas; el vapor a la turbina
+      "org-liquido": [[-61, -80, ZF + 3.0], [-66, -80, ZF + 3.0], [-66, -88, ZF + 3.0], [-66, -96, ZF + 3.0], [-72.6, -96, ZF + 1.2], [-74, -96, ZF + 1.2], [-74, -116, ZF + 1.2], [-72, -116, ZF + 1.2], [-66.5, -116, ZF + 1.2], [-41, -116, ZF + 1.2], [-41, -113.4, ZF + 2.4], [-40, -113.4, ZF + 2.8], [-22.5, -113.6, ZF + 2.8], [-13.5, -113.6, ZF + 3.3]],
+      "org-vapor": [[6.5, -113.5, ZF + 3.3], [9.5, -116, ZF + 3.3], [9.5, -116, ZF + 8.6], [9.5, -80, ZF + 8.6], [-57, -80, ZF + 8.6], [-57, -80, ZF + 5.7]],
+      // el condensado se junta con la salmuera y vuelve, ya frío, a la plataforma de reinyección
+      condensado: [[-14.8, -111.1, ZF + 1.4], [-21.2, -111.1, ZF + 1.4], [-41, -111.1, ZF + 1.4], [-41, -108, ZF + 1.2]],
+      retorno: [[-41, -108, ZF + 1.2], [-44, -108, ZF + 1.2], [-44, -108, ZF + 4.1], [-82, -108, ZRE + 4.1], [-150, -108, ZRE + 4.1], [-150, -116, ZRE + 4.1], [Math.min(-213, URE[0] - 3), -116, ZRE + 4.1]],
+    };
+    for (const vv of [-112, -104]) tubos["coraza" + vv] = [[-40, vv, ZF + 2.8], [-22, vv, ZF + 2.8], [-14, vv, ZF + 3.3], [6, vv, ZF + 3.3]];
+    // la electricidad: por el cable bajo hasta el borde del bloque
+    const cable = [[-41.5, -77.8, ZF + 6.6], [-41.5, -70, ZF + 6.0]];
+    for (let v = -44; v <= WV - 0.5; v += 16) cable.push([-41.5, Math.min(v, WV - 0.5), H(-41.5, Math.min(v, WV - 0.5)) + 5.5]);
+    cable.push([-41.5, WV + 6, H(-41.5, WV - 0.5) + 5.5]);
+    return { CORTE, VOL, D, ph, NPR, NRE, UPR, URE, H, ZPR, ZPL, ZRE, ZF, FV, tubos, cable,
+      // cada pozo productor: del yacimiento por la cara del corte a su cabezal y al colector; cada uno de reinyección, al revés
+      pozos: UPR.map((u, i) => caminoPozo(u, blancoProd(i, NPR), D, ph, VOL, FV).reverse().concat([[u, -121, ZPR + 0.8], [u, -121, ZPR + 2.5], [u, -116, ZPR + 2.5]])),
+      reinyeccion: URE.map((u, i) => [[u, -116, ZRE + 4.1], [u, -121, ZRE + 4.1], [u, -121, ZRE + 1.1]].concat(caminoPozo(u, blancoRein(i, NRE), D, ph, VOL, FV))),
+      turbina: [-57.5, -80, ZF + 3.6], separador: [97, -100, ZPR + 6], intercambiador: [-4, -108, ZF + 3.3], precalentador: [-31, -108, ZF + 2.8],
+      yacimiento: (u) => { const c = capas(u, -WV, D, ph); return [c.y0, c.y1]; } };   // el piso y el techo del yacimiento en la cara del corte
+  }
+  MAQ.GEOTERMICA = { alto, profundo, zYm, L, WV, PADS, capas, cabezales, caminoPozo, rutas };
+  const SRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
 
   MAQ.PIEZAS.geotermica = {
     orden: 7,
@@ -274,7 +334,7 @@
         const lampara = (u, v, z0, h) => { twu(equipo, u, v, z0, u, v, z0 + h, 0.12, 6, cMetalO, null); caja(equipo, u - 0.5, u + 0.5, v - 0.25, v + 0.25, z0 + h - 0.3, z0 + h, cMetal); luces.push([u, v, z0 + h - 0.4, 0.75]); };
 
         // ================= la plataforma de pozos productores, el colector y el separador
-        const UPR = []; for (let i = 0; i < NPR; i++) UPR.push(68 + (126 - 68) * (i + 0.5) / NPR);
+        const { UPR, URE } = cabezales(NPR, NRE);
         caja(solido, 60, 134, -127, -82, ZPR - 0.4, ZPR + 0.15, cGrava, cGrava.clone().multiplyScalar(1.04));
         for (const u of UPR) {
           caja(solido, u - 1.9, u + 1.9, -122.9, -119.1, ZPR, ZPR + 0.45, cConcreto);
@@ -390,7 +450,6 @@
         lampara(-80, -122, ZF, 8); lampara(10, -122, ZF, 8); lampara(10, -44, ZF, 8); lampara(-80, -44, ZF, 8);
 
         // ================= la plataforma de reinyección
-        const URE = []; for (let i = 0; i < NRE; i++) URE.push(-210 + (-166 + 210) * (i + 0.5) / NRE);
         caja(solido, -218, -158, -127, -90, ZRE - 0.4, ZRE + 0.15, cGrava, cGrava.clone().multiplyScalar(1.04));
         for (const u of URE) {
           caja(solido, u - 1.9, u + 1.9, -122.9, -119.1, ZRE, ZRE + 0.45, cConcreto);
@@ -455,12 +514,7 @@
 
         // ================= el corte: los pozos y el yacimiento que se mueve
         if (CORTE) {
-          const camino = (u, ut, inv) => {          // del cabezal (arriba) al blanco en el yacimiento: baja recto y luego se desvía
-            const top = H(u, -WV), cK = capas(u, -WV, D, ph).s1 + 12, zt = zYm(ut, -WV, D, ph), o = [];
-            o.push([u, -WV, top]); o.push([u, -WV, cK]);
-            for (let f = 0.25; f <= 1.001; f += 0.25) { const g = f * f * (3 - 2 * f); o.push([u + (ut - u) * f, -WV, cK + (zt - cK) * g]); }
-            return inv ? o.reverse() : o;
-          };
+          const camino = (u, ut, inv) => { const o = caminoPozo(u, ut, D, ph, VOL, -WV); return inv ? o.reverse() : o; };   // el mismo que publica
           const pozo = (pts, tipo) => {
             for (let k = 0; k + 1 < pts.length; k++) {
               const [ua, , za] = pts[k], [ub, , zb] = pts[k + 1], l = Math.hypot(ub - ua, zb - za) || 1, nu = -(zb - za) / l, nz = (ub - ua) / l;
@@ -469,8 +523,8 @@
             }
             pulsos(pts, 0.45, 0, tipo, tipo === "geo" ? 9 : 7, true);
           };
-          UPR.forEach((u, i) => pozo(camino(u, 18 + (178 - 18) * (i + 0.5) / NPR, true), "geo"));
-          URE.forEach((u, i) => pozo(camino(u, -248 + (-150 + 248) * (i + 0.5) / NRE, false), "rein"));
+          UPR.forEach((u, i) => pozo(camino(u, blancoProd(i, NPR), true), "geo"));
+          URE.forEach((u, i) => pozo(camino(u, blancoRein(i, NRE), false), "rein"));
           // grietas en el yacimiento (el fluido en la roca fracturada) y el movimiento lento hacia los productores
           for (let g = 0; g < 26; g++) {
             const u0 = -L + 8 + (2 * L - 16) * hz(g, 80), c = capas(u0, -WV, D, ph), z0 = c.y0 + 4 + (c.y1 - c.y0 - 8) * hz(g, 81);
@@ -487,6 +541,37 @@
             for (let u = -246; u <= 176; u += 12) { const c = capas(u, -WV, D, ph), f = 0.25 + 0.25 * j; pts.push([u, -WV, c.y0 + (c.y1 - c.y0) * f + 2.5 * Math.sin(u / 19 + j * 2 + ph)]); }
             pulsos(pts, 0.6, 0, "yac", 2.2 + 0.4 * j, true);
           }
+        }
+
+        // ================= la LADERA que tapa la cara del corte (m539): solo se ve si un evento escribe la fase «abrir»
+        // (0 = tapada · 1 = descubierta); se corre a lo largo del bloque como una lámina, con su canto encendido
+        let lamina = null;
+        if (CORTE) {
+          const pos = [], aU = [], aZ = [], idx = [], n = Math.round(2 * L / 4);
+          for (let j = 0; j <= n; j++) {
+            const u = -L + 2 * L * j / n, top = H(u, -WV) + 0.15;
+            for (const f of [0, 1]) { const q = E(u, -WV - 1.2, f ? top : -0.2); pos.push(q[0], q[1], q[2]); aU.push(u); aZ.push(f ? 1 : 0); }
+            if (j) { const b = (j - 1) * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+          }
+          const g = new THREE.BufferGeometry();
+          g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+          g.setAttribute("aU", new THREE.Float32BufferAttribute(aU, 1));
+          g.setAttribute("aZ", new THREE.Float32BufferAttribute(aZ, 1));
+          g.setIndex(idx);
+          const CA = (a, b) => lin(COL[a] || COL[b] || COL.acento);
+          const cT = tonos.suelo.clone().lerp(CA("tierra_media"), 0.3).multiplyScalar(noche ? 0.8 : 0.82);
+          const cT2 = cT.clone().lerp(tonos.verde || cT, 0.5).multiplyScalar(1.08);
+          const cCanto = CA("mal").lerp(tonos.acento, 0.2).multiplyScalar(1.1 * (noche ? 1.3 : 1.0)).lerp(CA("costa"), 0.45).multiplyScalar(1.1);
+          const mat = new THREE.ShaderMaterial({
+            uniforms: { cA: { value: cT }, cB: { value: cT2 }, cE: { value: cCanto }, uOff: { value: 0 }, uL: { value: L }, uDir: { value: new THREE.Vector3(ux * M, 0, -uy * M) } },
+            side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16,   // tapa también los pulsos de la cara (desfase 5), que desde arriba se le adelantaban
+            vertexShader: "uniform float uOff; uniform vec3 uDir; attribute float aU, aZ; varying float vU, vZ; void main(){ vU = aU + uOff; vZ = aZ; gl_Position = projectionMatrix * modelViewMatrix * vec4(position + uDir * uOff, 1.0); }",
+            fragmentShader: SRGB + "uniform vec3 cA, cB, cE; uniform float uOff, uL; varying float vU, vZ; void main(){ if (vU > uL + 0.5) discard;" +
+              " float veta = 0.5 + 0.5 * sin(vZ * 38.0 + sin(vU * 0.07) * 2.0); vec3 c = mix(cA, cB, smoothstep(0.85, 1.0, vZ)) * (0.9 + 0.1 * veta);" +
+              " float e = (1.0 - smoothstep(0.0, 2.2, vU - uOff + uL)) * step(0.001, uOff); c = mix(c, cE, 0.85 * e);" +
+              " gl_FragColor = vec4(srgb(c), 1.0); }" });
+          const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 6; m.visible = false; scene.add(m);
+          lamina = { m, mat };
         }
 
         poner(suelo, { desfase: 2 }, 2);
@@ -530,21 +615,33 @@
           const mCh = new THREE.Mesh(malla.geometria(ch), malla.material({ aditivo: true, desfase: 5 })); mCh.frustumCulled = false; mCh.renderOrder = 5; scene.add(mCh); }
 
         return { id: p.id, K, M, ux, uy, W, mats, mYac, vidrio: mVid ? mVid.material : null, BV: noche ? 1.7 : 1.0,
-          DASH, colDash, gDash, FLUJO, FONDO, mAcople, ejeAcople, flP, GENTE, matP };
+          DASH, colDash, gDash, FLUJO, FONDO, mAcople, ejeAcople, flP, GENTE, matP, lamina };
       });
     },
     en(t, lista, ctx) {
-      const { clamp } = ctx;
+      const { clamp } = ctx, TIPOS = ["geo", "rein", "org", "elec", "yac"];
       for (const s of lista) {
         const b = ctx.cuadro.brillo[s.id], kb = b ? clamp((b - 1) / 0.9, 0, 1.2) : 0;
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = 1 + 0.3 * kb;
-        const respira = 1.06 + 0.06 * Math.sin(t * 1.3) + 0.03 * Math.sin(t * 3.1 + 1);
+        // ¿hay un «geotermizar» sobre la pieza? Entonces manda él (m539): la intensidad (su fase) y el reloj de cada circuito
+        const GEO = ctx.cuadro.geotermia && ctx.cuadro.geotermia[s.id], F = ctx.cuadro.fases && ctx.cuadro.fases[s.id];
+        const KC = {}, TC = {};
+        for (const q of TIPOS) { KC[q] = GEO ? clamp(ctx.fase(s.id, q) || 0, 0, 1) : 1; TC[q] = GEO ? (GEO.reloj && GEO.reloj[q]) || 0 : t; }
+        // la ladera que tapa el corte: solo con la fase «abrir» escrita (la fase manda)
+        if (s.lamina) {
+          const tapa = !!F && "abrir" in F, ka = tapa ? clamp(F.abrir, 0, 1) : 1;
+          s.lamina.m.visible = tapa && ka < 0.999;
+          s.lamina.mat.uniforms.uOff.value = 2 * L * ctx.suave(0, 1, ka);
+        }
+        const respira = GEO ? 1.06 + KC.yac * (0.06 * Math.sin(TC.yac * 1.3) + 0.03 * Math.sin(TC.yac * 3.1 + 1))
+          : 1.06 + 0.06 * Math.sin(t * 1.3) + 0.03 * Math.sin(t * 3.1 + 1);
         for (const m of s.mYac) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = respira * (1 + 0.6 * kb);
         if (s.vidrio && s.vidrio.uniforms && s.vidrio.uniforms.uBrillo) s.vidrio.uniforms.uBrillo.value = s.BV * (1 + 0.2 * kb);
-        s.mAcople.quaternion.setFromAxisAngle(s.ejeAcople, (t * 4.2) % (2 * Math.PI));
+        // el acople: solo, gira con t; con el evento, solidario con su rotor (la fase «giro»: la fracción de vuelta, quieto en 0)
+        s.mAcople.quaternion.setFromAxisAngle(s.ejeAcople, GEO ? -2 * Math.PI * (ctx.fase(s.id, "giro") || 0) : (t * 4.2) % (2 * Math.PI));
         for (const D of s.DASH) {
-          const lam = D.tipo === "yac" ? 16 : D.tipo === "elec" ? 10 : 9;
-          const f = (((D.s / lam - t * D.vel / lam) % 1) + 1) % 1, a = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * f), 3);
+          const lam = D.tipo === "yac" ? 16 : D.tipo === "elec" ? 10 : 9, tt = TC[D.tipo], kk = KC[D.tipo];
+          const f = (((D.s / lam - tt * D.vel / lam) % 1) + 1) % 1, a = 0.2 + 0.8 * Math.pow(0.5 + 0.5 * Math.cos(2 * Math.PI * f), 3) * kk;
           const c0 = s.FONDO[D.tipo], c1 = s.FLUJO[D.tipo], rr = c0.r + (c1.r - c0.r) * a, gg = c0.g + (c1.g - c0.g) * a, bb = c0.b + (c1.b - c0.b) * a;
           for (let j = 0; j < 4; j++) { const o = (D.i0 + j) * 3; s.colDash[o] = rr; s.colDash[o + 1] = gg; s.colDash[o + 2] = bb; }
         }

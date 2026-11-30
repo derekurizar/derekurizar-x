@@ -56,6 +56,9 @@
     const sn = Math.sin(th), lob = 1 + LOBULO * Math.pow(Math.max(0, sn), 16) * P.kl * (0.35 + 0.65 * s);
     return (dome * (1 - P.g) + crat * P.g) * irr * lob;
   };
+  // lo que la pieza publica a sus eventos, además de `geo` y sus constantes (m522: `contornear` ya no copia el perfil ni el
+  // radio del hueco): perfil(f, G, caen, ph) y rad(P, s, th), y los niveles de la acera y de los lotes (S0, SL)
+  Object.assign(MAQ.SOCAVON, { perfil, rad, LOBULO, S0, SL });
 
   // ---- LA BOCA en cada cuadro (seek puro): cuánto está abierta (a), el suelo con su abertura, lo oscuro, el tapón,
   // el polvo si se abre, la gente lejos del borde y los carros detenidos

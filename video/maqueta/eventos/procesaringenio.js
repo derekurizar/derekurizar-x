@@ -10,6 +10,9 @@
 // llena los dibuja la pieza. Un anillo en el acento marca la estación activa (`resalta`).
 // A la pieza le dice en qué fase va por el canal oficial (m412): ctx.fase(pieza, "abrir", 0–1) — la carcasa —,
 // ctx.fase(pieza, "lamparas", 0–1) y ctx.fase(pieza, <tramo>, intensidad) (1 activa, 0.4 en marcha suave con `previas`).
+// Y le publica en ctx.cuadro.ingenio[pieza] = {marcha: {tramo: s}} el RELOJ de cada tramo (m525): los segundos que lleva en
+// marcha (la integral de su intensidad desde 0, sobre una rejilla fija: pura de t), para que la pieza mueva con él lo suyo
+// (masas, cuchillas, canastas, bandas, humo, camión) sin saltos y lo deje quieto mientras el tramo está en 0.
 // Esquema: nada mide (ni número de molinos, ni temperaturas, ni velocidades). Seek puro: cada partícula es la m-ésima que
 // salió de su emisor, y dónde va sale de t; el azar fijo es ctx.hash. Sin colores escritos (ctx.tonos, ctx.COL). Sin texto.
 (function (MAQ) {
@@ -120,7 +123,7 @@
         m.renderOrder = 5; m.frustumCulled = false; m.visible = false; scene.add(m);
         anillos[s] = { m, mat };
       }
-      G.push({ pid: k, evs, M, ux, uy, r, est, P, iv, ivR, tS, tapa, abierto0: e0.abierto0 || 0, lineas, sacos, anillos, sem: (e0.semilla || 1) * 131 });
+      G.push({ pid: k, evs, M, ux, uy, r, est, P, iv, ivR, tS, tapa, abierto0: e0.abierto0 || 0, lineas, sacos, anillos, rl: {}, sem: (e0.semilla || 1) * 131 });
     }
     // ---- las partículas: una nube normal (granos, líquido, vapor, humo) y una aditiva (fuego, lámparas, brillo)
     const nube = (N, aditivo) => {
@@ -161,6 +164,15 @@
       else { const fin = q.prev ? SUAVE : 0; k = Math.max(k, fin + (1 - fin) * (1 - liso((t - q.t1) / BAJA))); }
     }
     return k;
+  }
+  // el reloj de un tramo: ∫ intensidad de 0 a t, por pasos de 1/30 s (una tabla que se alarga: la misma para cualquier orden
+  // de cuadros, así que es pura de t)
+  const HR = 1 / 30;
+  function reloj(Q, s, t) {
+    if (!(t > 0)) return 0;
+    const T = Q.rl[s] || (Q.rl[s] = [0]), n = Math.floor(t / HR);
+    while (T.length <= n) { const k = T.length; T.push(T[k - 1] + HR * intensidad(Q, s, (k - 0.5) * HR)); }
+    return T[n] + (t - n * HR) * intensidad(Q, s, t);
   }
   function resalte(Q, s, t) {
     let a = 0;
@@ -216,6 +228,9 @@
       }
       const lamp = T.vapor >= 0 ? liso((T.vapor - 0.6) / 1.2) : 0;
       if (fase && lamp > 0) fase(Q.pid, "lamparas", lamp);
+      // ---- el reloj de cada tramo, para lo que la pieza mueve (m525)
+      if (ctx.cuadro) { const marcha = {}; for (const s of TRAMOS) marcha[s] = reloj(Q, s, t);
+        (ctx.cuadro.ingenio = ctx.cuadro.ingenio || {})[Q.pid] = { marcha }; }
       // ---- lo que corre entre estaciones
       for (const Lq of Q.lineas) {
         const [s, , , cn, clase, , tam, paso] = Lq.L;

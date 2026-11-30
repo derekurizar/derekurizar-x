@@ -6,8 +6,10 @@
 // tierra encima: se abren solo en el acento. `todo` abre las dos láminas, una tras otra, y aviva las tres capas. Con modo
 // cerrar la lámina vuelve a su sitio y se asienta contra la cara.
 // - La pieza tiene su propia tapa (`abierto` y la fase «abrir»): desde que una callecorte lleva un abrircapa, este evento
-//   le escribe la fase «abrir» = 1 (su tapa se va) y las láminas toman su lugar: la que un abrircapa abre empieza
-//   cerrada, la que solo se cierra empieza abierta y la que nadie toca queda cerrada (solo se ve la capa pedida).
+//   le escribe las fases POR CAPA «abrir_agua» y «abrir_colector» (m510: la fracción del corte que cada lámina lleva
+//   destapada desde −L, 0–1, como «abrir»): la pieza quita su tapa y las láminas toman su lugar; la que un abrircapa abre
+//   empieza cerrada, la que solo se cierra empieza abierta y la que nadie toca queda cerrada (solo se ve la capa pedida).
+//   Quien dibuja sobre una capa (`fugar`, la fuga de la pieza) lee esa fase para no pintar bajo una lámina cerrada.
 // - Esquema: el orden de las capas y su hondura son convención del dibujo de la pieza, no dato; sin texto ni números.
 // La geometría es la de video/maqueta/piezas/callecorte.js (MAQ.CALLECORTE: VC, D y geo). Seek puro: la cadena de
 // aperturas de cada pieza se fija al armar y lo que se ve sale de t. Sin colores escritos (ctx.tonos, ctx.COL).
@@ -138,7 +140,10 @@
           const mFilo = malla.poner(filo, matF, 6);
           return { zt, zb, ZS, NZ, VD, m: malha, VF, mFilo };
         });
-        piezas.push({ pid, E, L, VC, uA0, abierta, acentos, lams, hz });
+        // hasta dónde va el borde que encabeza una lámina (0 cerrada · 1 fuera) y la fracción del corte que deja destapada
+        const uLeadDe = (o) => uA0 + (L - uA0 + 0.5) * liso(0.2, 1, o);
+        const destapado = (b, t) => Math.min(1, Math.max(0, (uLeadDe(abierta(b, t)) + L) / (2 * L)));
+        piezas.push({ pid, E, L, VC, uA0, abierta, uLeadDe, destapado, acentos, lams, hz });
         np++;
       }
       return { piezas };
@@ -147,8 +152,8 @@
       if (!st) return;
       for (const P of st.piezas) {
         if (P.pid !== e.pieza) continue;
-        // la tapa propia de la pieza se va: las láminas toman su lugar
-        if (typeof ctx.fase === "function") ctx.fase(P.pid, "abrir", 1);
+        // la tapa propia de la pieza se va y las láminas toman su lugar: a la pieza, cuánto destapa cada una (fases por capa)
+        if (typeof ctx.fase === "function") { ctx.fase(P.pid, "abrir_agua", P.destapado(0, t)); ctx.fase(P.pid, "abrir_colector", P.destapado(1, t)); }
         // la capa abierta en el acento un momento (el `elemento` de la pieza)
         for (const a of P.acentos) {
           if (t < a.t0 || t > a.t1 + 0.8) continue;
@@ -165,7 +170,7 @@
         P.lams.forEach((lm, b) => {
           const o = P.abierta(b, t);
           // dos fases: se despega (0–0.25) y se corre a lo largo de la calle hasta salir (0.25–1)
-          const det = liso(0, 0.25, o), sl = liso(0.2, 1, o), uLead = P.uA0 + (L - P.uA0 + 0.5) * sl;
+          const det = liso(0, 0.25, o), sl = liso(0.2, 1, o), uLead = P.uLeadDe(o);
           const vis = uLead < L - 0.05;
           lm.m.visible = vis; lm.mFilo.visible = vis && o > 0.002 && o < 0.998;
           if (!vis) return;

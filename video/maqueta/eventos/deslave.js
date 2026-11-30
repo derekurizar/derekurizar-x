@@ -20,13 +20,13 @@
     const u = Math.min(1, (x - XR) / (XF - XR)); return sp + (sf - sp) * (1 - sq(1 - u));
   };
 
-  // los tonos de tierra del estilo; si el estilo no los trae (plano: tierra_* = fondo, sin color), una tierra ocre mezclada
-  // de sus variables (medio + mal, apagada hacia el fondo) que se separa de la cara azul y del asfalto oscuro
+  // los tonos de tierra del estilo; un estilo técnico cuyas tierra_* son el fondo (plano) declara su tierra en la variable
+  // `tierra` de estilos.json (m497: un ocre que se separa de la cara azul y del asfalto oscuro; ya no se mezcla aquí)
   function tierras(ctx) {
     const { lin, COL } = ctx, f = lin(COL.fondo), m = lin(COL.tierra_media || COL.fondo);
     const sin = ctx.ES.modo === 4 || Math.abs(m.r - f.r) + Math.abs(m.g - f.g) + Math.abs(m.b - f.b) < 0.02;
     if (!sin) return { sin, media: lin(COL.tierra_media), alta: lin(COL.tierra_alta) };
-    const ocre = lin(COL.medio || COL.luces).lerp(lin(COL.mal || COL.acento), 0.22).lerp(f, 0.58);
+    const ocre = lin(COL.tierra || COL.medio || COL.luces);
     return { sin, media: ocre.clone().multiplyScalar(0.82), alta: ocre.clone().lerp(lin(COL.medio || COL.luces), 0.15) };
   }
 

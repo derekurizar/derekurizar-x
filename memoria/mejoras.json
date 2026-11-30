@@ -5379,7 +5379,7 @@
       "archivo": "video/maqueta/piezas/hidroelectrica.js",
       "problema": "`turbinar` avisa que la pieza hidroelectrica no publica `subestacion` ni `salida-linea` (el camino del agua los salta) y la pieza no lee ctx.fase: sus rodetes quedan quietos y solo giran los aros que dibuja el evento.",
       "propuesta": "Publicar `subestacion` y `salida-linea` cuando `subestacion: true` y leer ctx.fase(id, 'unidad-N') para girar los rodetes propios (aviso NÚCLEO del constructor).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m490",
@@ -5467,7 +5467,7 @@
       "archivo": "design/sets3d/estilos.json",
       "problema": "El estilo plano no trae ningún tono de tierra (todos los tierra_* son el fondo): el constructor tuvo que mezclar un ocre en deslave.js; además taludcorte no publica su estado (meseta, zw) y saturar duplica esa cuenta.",
       "propuesta": "Variable `tierra` en plano; MAQ.TALUDCORTE expone meseta y zw (o ctx.estadoPieza(id)).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m498",
@@ -5665,7 +5665,7 @@
       "archivo": "video/maqueta/piezas/edificiosperiodo.js",
       "problema": "La fase vaiven mueve los tres edificios a la vez y el ritmo no lo puede cambiar un evento; oscilar copió constantes (TS, HZ, A) de la pieza.",
       "propuesta": "Fases por edificio (vaiven-bajo/medio/alto, resuena-<edificio>) y publicar MAQ.EDIFICIOSPERIODO con sus constantes.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m516",
@@ -5676,7 +5676,7 @@
       "archivo": "video/maqueta/piezas/casaconfinada.js",
       "problema": "Crea su flota sin {pieza: id} (ctx.ocultar no retira a los albañiles mientras tiembla) y publica un solo lugar 'adobe', así que las casas de adobe vecinas no se pueden agrietar.",
       "propuesta": "Pasar {pieza: p.id} a ctx.flota y publicar adobe-N por casa.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m517",
@@ -5775,7 +5775,7 @@
       "archivo": "video/maqueta/piezas/ingeniocorte.js",
       "problema": "La pieza no lee las fases por tramo ni «lamparas» que le manda el evento procesaringenio: rodillos, cuchillas, canastas y humo se mueven siempre (contra A1, quieta entre pasos), y un `cerrar` no baja la carcasa si la pieza se abrió por parámetro.",
       "propuesta": "Que ingeniocorte lea ctx.fase(id, <tramo>) y ctx.fase(id, 'lamparas') y tome la fase «abrir» del evento cuando exista.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m526",
@@ -5929,7 +5929,7 @@
       "archivo": "video/maqueta/piezas/geotermica.js",
       "problema": "Los pulsos (geo, rein, org, elec, yac) y el giro de la turbina corren desde t=0 sin leer ctx.fase (A2); el corte es fijo y el evento tapa la cara con una lámina propia; la pieza no exporta las rutas de pozos y tuberías y geotermizar.js las copia.",
       "propuesta": "Que la pieza congele cada circuito mientras ctx.fase(id, tipo)=0 con un geotermizar encima, lea ctx.fase(id,'abrir') para descubrir el corte y exporte sus rutas en MAQ.GEOTERMICA.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m540",

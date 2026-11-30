@@ -6,7 +6,10 @@
 // Es una capa en «rayos X» sobre la pieza (se ve aunque el túnel vaya por dentro de la montaña) que usa SOLO los lugares que
 // la pieza publica («<pieza>.bocatoma», «.tunel», «.chimenea», «.tuberia», «.casa-maquinas», «.unidad-N», «.descarga»,
 // «.rio», «.subestacion», «.salida-linea»), y le dice a la pieza en qué fase va por el canal oficial ctx.fase(pieza, …)
-// (las cinco fases y «unidad-N»: 0–1), para que gire sus propios rodetes si sabe. Las fases ya cumplidas se quedan.
+// (las cinco fases, «unidad-N»: 0–1 el régimen de cada unidad, y «giro-N»: la fracción de vuelta que lleva su eje), y la
+// pieza gira con eso SUS excitatrices, quietas hasta su turno (m489). El aro con álabes que dibuja este evento se queda: es la
+// lectura en acento del rodete (la excitatriz mide 2 m y no se lee a la distancia de la escena) y va solidario con ella.
+// Las fases ya cumplidas se quedan.
 // Ilustrativo: ni la rapidez de los pulsos ni la del giro son un caudal ni una potencia. Seek puro: todo sale de t.
 (function (MAQ) {
   const FASES = ["entrar", "equilibrio", "caer", "girar", "generar"];
@@ -268,6 +271,7 @@
         r.gr.visible = empezo("girar") || empezo("generar");
         algun = Math.max(algun, k);
         fase("unidad-" + r.u, k);
+        fase("giro-" + r.u, (ang / (2 * Math.PI)) % 1);   // la fracción de vuelta del eje: la pieza gira su excitatriz con ella (m489)
         // generar: el halo del generador late encima del rodete
         if (empezo("generar") && k > 0) {
           const g = suave(0, 1, p.generar) * k;

@@ -13,13 +13,15 @@
 //   canal que corre al RÍO. Sin `corte`, cerrada (ventanales y techo).
 // - LA SUBESTACIÓN (opcional): patio de grava cercado, transformadores, pórticos, barras e interruptores, y la SALIDA DE
 //   LÍNEA en torres de celosía.
-// - CON VIDA: el agua corre (túnel, tubería, ramales, descarga, río, aguas abajo de la presa), las excitatrices giran, el
+// - CON VIDA: el agua corre (túnel, tubería, ramales, descarga, río, aguas abajo de la presa), las excitatrices giran (con
+//   un «turbinar» encima, cada una espera a su fase «unidad-N» y gira con el ángulo «giro-N» del evento: m489), el
 //   nivel de la chimenea sube y baja un poco, vehículos por los caminos y gente que pasa por el del valle (sin rol). De
 //   noche: ventanales, lámparas de la casa, la subestación, la bocatoma y el portal, faros.
 // Seek puro (todo de t; el azar fijo es ctx.hash). Sin colores escritos; sin texto. La misma cuenta del relieve vive en
 // hidroelectrica.py (`alto`, `u_acceso`, `portal`).
 (function (MAQ) {
   const TAU = 2 * Math.PI;
+  const RE_FASE = /^(unidad-\d+|giro-\d+|entrar|equilibrio|caer|girar|generar)$/;   // lo que escribe «turbinar» (ctx.fase)
   const U0 = -220, U1 = 240, V0 = -80, V1 = 110, UC = 10, VC = 15;
   const ZW = 66, ZV = 10, ZB = 34, PEAK = 140, ZD = 71;
   const DAM_U0 = -182, DAM_U1 = -108, DAM_V = 52, DAM_CW = 4, DAM_S = 0.9;
@@ -625,8 +627,17 @@
         for (const m of s.mats) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = 1 + 0.3 * kb;
         for (const m of s.mAgua) if (m.uniforms && m.uniforms.uBrillo) m.uniforms.uBrillo.value = 1 + 0.6 * kb;
         if (s.vidrio) s.vidrio.uniforms.uBrillo.value = s.BV * (1 + 0.2 * kb);
-        // las excitatrices giran
-        for (const e of s.EXC) if (e.m) e.m.rotation.set(0, e.f + e.w * t, 0);
+        // las excitatrices: sin un evento encima giran solas (como siempre). Con un «turbinar» sobre la pieza MANDA el evento
+        // (m489; A1/A2): quieta mientras su «unidad-N» es 0 y solidaria con su rodete («giro-N» = la fracción de vuelta, 0–1,
+        // que lleva el eje: el mismo ángulo que el aro del evento). Lo que el evento escribió está en ctx.cuadro.fases[id]
+        const F = ctx.cuadro.fases && ctx.cuadro.fases[s.id], manda = !!F && Object.keys(F).some((n) => RE_FASE.test(n));
+        s.EXC.forEach((e, k) => {
+          if (!e.m) return;
+          let a = e.f + e.w * t;
+          if (manda) { const g = "giro-" + (k + 1);
+            a = g in F ? e.f - TAU * ctx.fase(s.id, g) : e.f + (ctx.fase(s.id, "unidad-" + (k + 1)) > 0 ? e.w * t : 0); }
+          e.m.rotation.set(0, a, 0);
+        });
         // el nivel de la chimenea sube y baja un poco (ilustrativo)
         if (s.mNivel) { const f = 1 + 0.06 * Math.sin(t * 0.9) + 0.02 * Math.sin(t * 2.3 + 1); s.mNivel.scale.set(1, Math.max(1e-3, f), 1); }
         // el agua que corre: pulsos

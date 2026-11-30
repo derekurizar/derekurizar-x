@@ -7,14 +7,17 @@
 //   con la `amplitud`); en cada azotea una marca destella en cada extremo: el bajo rápido, el alto lento.
 // - «resonancia»: bandas a trazos en la cara del corte y en la plaza vibran al ritmo de UN edificio (adelantadas un cuarto
 //   de vuelta, como en la resonancia) y ese edificio crece hasta su vaivén máximo con el canto de sus losas en acento.
-// Lo que el evento agrega repite el desplazamiento de la pieza (mismas constantes: MAQ.EDIFICIOSPERIODO, TS, HZ) para ir
-// pegado a sus pisos. Seek puro: todo sale de t. Sin colores escritos; sin texto ni números: ilustrativo.
+// Las fases que le escribe a la pieza (ctx.fase; m515): «periodo» sin `edificio` → «vaiven» (los tres); con `edificio` →
+// «vaiven-<edificio>» (solo ese se mece); «resonancia» → «vaiven» (el suelo mueve a los tres) y «resuena-<edificio>» (ese
+// crece y se tiñe aunque la pieza no lo traiga en `resuena`).
+// Lo que el evento agrega va pegado a los pisos de la pieza SIN copiar su cuenta (m515): las constantes (TS, HZ, LU, CB…)
+// y el corrimiento de cada piso en t los lee de MAQ.EDIFICIOSPERIODO (`piezas[id].desp` y `.vaiven`).
+// Seek puro: todo sale de t. Sin colores escritos; sin texto ni números: ilustrativo.
 (function (MAQ) {
   const TAU = 2 * Math.PI;
-  const TS = 0.5, HZ = 0.35, LU = 0.9, PRE = 1.2;       // los de edificiosperiodo.js (losa, zócalo, m de flecha por piso)
+  const PRE = 1.2;
   const s3 = (x) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
-  const G = () => MAQ.EDIFICIOSPERIODO || { U1: 9, D: 9, BU0: -15, BU1: -1, WV: 16, CB: [-36, 0, 36],
-    periodo: (H) => 0.049 * Math.pow(H, 0.75) * 4 };
+  const G = () => MAQ.EDIFICIOSPERIODO;                 // lo que publica piezas/edificiosperiodo.js (el evento la `usa`)
   const clave = (e) => [e.pieza, e.t, e.accion, e.edificio].join("|");
 
   MAQ.EVENTOS.oscilar = {
@@ -23,6 +26,8 @@
       const { THREE, malla, tonos, sombra, ES, lin, COL, metros, scene } = ctx;
       const oscuro = ES.modo === 1, noche = !!ES.noche;
       const P0 = G();
+      if (!P0) return [];
+      const { TS, HZ, LU } = P0;                         // losa, zócalo y m de flecha por piso: los de la pieza
       const cAc = lin(COL.acento).multiplyScalar(oscuro ? 1 : 0.95);
       const cAcL = cAc.clone().lerp(tonos.muro, 0.25);
       const cConc = tonos.muro.clone().lerp(tonos.pavimento, 0.5).multiplyScalar(oscuro ? 1.1 : 0.98);
@@ -64,7 +69,7 @@
         S.env = (t) => s3((t - t0) / 1.0) * (e.queda ? 1 : 1 - s3((t - S.t1) / 1.5));
         for (let b = 0; b < 3; b++) {
           const H = e.alturas[b], n = e.pisos[b], fh = H / n, cb = P0.CB[b];
-          const B = { b, H, n, fh, cb, T: P0.periodo(H), A: 0.02 * H * (e.resuena === b ? 2.2 : 1), activo: todos.includes(b) };
+          const B = { b, H, n, fh, cb, activo: todos.includes(b) };
           S.edif.push(B);
           if (!B.activo) continue;
           const k = todos.indexOf(b), nb = todos.length;
@@ -158,24 +163,24 @@
       const c = clave(e);
       for (const S of est) {
         if (S.clave !== c) continue;
-        if (S.accion === "periodo") { const k = S.e.amplitud * S.env(t); if (k > 1e-4) ctx.fase(S.pid, "vaiven", k); }
-        if (S.accion === "resonancia") { const k = S.envR(t); if (k > 1e-4) ctx.fase(S.pid, "vaiven", k); }
+        const nb = S.e.edificio >= 0 ? G().NOMBRES[S.e.edificio] : null;
+        if (S.accion === "periodo") { const k = S.e.amplitud * S.env(t); if (k > 1e-4) ctx.fase(S.pid, nb ? "vaiven-" + nb : "vaiven", k); }
+        if (S.accion === "resonancia") { const k = S.envR(t); if (k > 1e-4) { ctx.fase(S.pid, "vaiven", k); if (nb) ctx.fase(S.pid, "resuena-" + nb, k); } }
       }
     },
     en(t, est, ctx) {
       if (!est) return;
       for (const S of est) {
         const e = S.e, M = S.M, E = S.E, VD = S.VD, vivo = t >= S.t0;
-        // el vaivén de la pieza en este cuadro (su envolvente propia o la fase que escribió cualquier evento)
-        let env = 0;
-        if (e.vd !== null && e.vd !== undefined) env = s3((t - e.vd) / 1.2) * (e.vdur > 0 ? 1 - s3((t - e.vd - e.vdur) / 1.5) : 1);
-        if (typeof ctx.fase === "function") env = Math.max(env, ctx.fase(S.pid, "vaiven") || 0);
-        const tp = e.vd !== null && e.vd !== undefined ? e.vd : 0;
+        // el vaivén de la pieza en este cuadro: se lo pide a ella (su envolvente propia o las fases de cualquier evento)
+        const PZ = G().piezas[S.pid];
+        if (!PZ) continue;
+        const LU = G().LU;
         const at = (m, P, d, dz) => { m.position.set(P[0] + VD[0] * d, P[1] + (dz || 0) * M, P[2] + VD[2] * d); };
         for (const B of S.edif) {
           if (!B.activo) continue;
-          const ph = Math.sin(TAU * (t - tp) / B.T);
-          const dEn = (fr) => B.A * env * Math.sin(Math.PI / 2 * fr) * ph * M;
+          const w = PZ.vaiven(t, ctx, B.b), env = w.env, ph = w.ph, T = PZ.edif[B.b].T;
+          const dEn = (fr) => PZ.desp(t, ctx, B.b, fr);
           const BU0 = G().BU0, BU1 = G().BU1, uc = (BU0 + BU1) / 2;
           if (B.flecha) {
             const L = (vivo ? B.Lf(t) : 0) * M, F = B.flecha, hl = Math.min(F.LP, L), sh = Math.max(1e-4, L - hl);
@@ -208,7 +213,7 @@
             B.mC.uniforms.uAlfa.value = Math.min(0.95, 1.1 * k);
             for (const c of B.cantos) { c.m.visible = k > 0.03; if (c.m.visible) at(c.m, E(uc, B.cb, c.z), dEn(c.fr)); }
             // el suelo: adelantado un cuarto de vuelta, más fuerte al centro, con el mismo ritmo del edificio
-            const Tz = B.trazos, g = 0.9 * k * Math.cos(TAU * (t - tp) / B.T), Pa = Tz.m.geometry.attributes.position.array;
+            const Tz = B.trazos, g = 0.9 * k * Math.cos(TAU * (t - (e.vd !== null && e.vd !== undefined ? e.vd : 0)) / T), Pa = Tz.m.geometry.attributes.position.array;
             Tz.m.visible = k > 0.03; Tz.mat.uniforms.uAlfa.value = Math.min(0.92, 1.2 * k);
             if (Tz.m.visible) {
               const U1 = G().U1 + 0.06;

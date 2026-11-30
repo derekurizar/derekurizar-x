@@ -34,7 +34,9 @@ def resolver(e, X, que):
         return [round(pz["x"] + (u * ux - v * uy) * k, 2), round(pz["y"] + (u * uy + v * ux) * k, 2)]
 
     abierto = float(pz.get("abierto", 1) if pz.get("abierto") is not None else 1)
-    if abierto < 0.05:
+    # con un abrircapa sobre la pieza el corte lo abren sus láminas (fases por capa, m510): ya no es un corte cerrado
+    con_capas = any(q.get("tipo") == "abrircapa" and q.get("pieza") == pid for q in (getattr(X, "eventos", None) or []))
+    if abierto < 0.05 and not con_capas:
         X.avisos.append("%s: la callecorte «%s» tiene el corte cerrado (abierto ≈ 0): el agua no se ve hasta que una "
                         "fase «abrir» lo abra" % (que, pid))
     ancla = G["ut"] if donde != "fuga" else G["uf"]

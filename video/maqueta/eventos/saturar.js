@@ -9,8 +9,8 @@
 // - Con `queda`, todo se queda al escampar; si no, vuelve al estado de la pieza en ≈ 2 s.
 // Ilustrativo: un solo material arenoso (el de la pieza), sin estratos, sin drenes ni nada bajo la carpeta; sin medida de
 // lluvia ni de tiempo (la cifra, si la hay, va en la capa 2D con su respaldo).
-// La geometría es la de la pieza: MAQ.TALUDCORTE (perfil, via, fondo) con sus mismos parámetros (los copia el resolver);
-// la meseta y el agua subterránea copian la cuenta de taludcorte.js (si allá cambia, cambia aquí).
+// La geometría es la de la pieza: MAQ.TALUDCORTE (perfil, via, fondo, y desde m497 también `meseta` y `zw`, la meseta y
+// el agua subterránea: ya no se copian aquí) con sus mismos parámetros (los copia el resolver).
 // Seek puro: todo sale de t; el azar fijo es ctx.hash. Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin).
 (function (MAQ) {
   const TAU = 2 * Math.PI, D = 12;
@@ -77,9 +77,9 @@
         const y0 = ctx.suelo(e.x, e.y);
         const W2 = (u, v) => [e.x + (-u * fx - v * fy) * M, e.y + (-u * fy + v * fx) * M];
         const E = (u, v, z) => { const [x, y] = W2(u, v); return [x, y0 + (D + z) * M, -y]; };
-        const meseta = (u, v, uc) => H + 1.6 * Math.sin(v / 37 + ph) * liso(uc + 2, uc + 25, u) + 0.8 * Math.sin(v / 13 + 2 * ph) * liso(uc + 4, uc + 30, u) + 7 * liso(UH - 70, UH, u);
+        const meseta = (u, v, uc) => T.meseta(u, v, uc, H, ph, UH);          // la de la pieza (MAQ.TALUDCORTE)
         // el agua subterránea de la pieza para un nivel n (0–1): nace en la cara y sube hacia adentro
-        const zwN = (n, u) => { const zf = clamp(n, 0, 1) * H * 0.9, zb = Math.max(zf + 4, H * 0.82); return zf + (zb - zf) * liso(-10, UH, u); };
+        const zwN = (n, u) => T.zw(n, u, H, UH);
         const n0 = clamp(e.nivel == null ? 0.4 : e.nivel, 0, 1), nf = clamp(e.nivel_final == null ? 0.85 : e.nivel_final, 0, 1);
         const LL = clamp(e.lluvia == null ? 0.8 : e.lluvia, 0, 1), LAT = e.corte_lateral !== false, CONC = e.concreto !== false;
         const gancho = e.t <= 0.1, dur = Math.max(0.5, e.dur || 6);

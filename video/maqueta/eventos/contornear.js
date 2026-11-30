@@ -4,35 +4,16 @@
 // no se tiñe: queda oscuro, como lo dibuja la pieza; así el hueco no se lee como agua o algo que lo llena (el `elemento`
 // hueco de resaltar sí lo tiñe).
 // La forma del borde es la de la pieza en ese cuadro: su perfil (avance de `etapa` → `hasta` con socava_desde, o la fase
-// «socavar» que le escriba un evento socavar), con la misma geometría que piezas/socavon.js (constantes y perfil copiados:
-// MAQ.SOCAVON publica `geo` y las constantes; el perfil se repite aquí sin tocar la pieza).
+// «socavar» que le escriba un evento socavar), con la geometría de piezas/socavon.js leída de MAQ.SOCAVON (`geo`, las
+// constantes, `perfil` y `rad`: m522; nada se copia aquí).
 // Dos cintas por borde: el trazo en el acento (≈ 6–9 px) y un halo suave más ancho que late con él; el ancho va en píxeles
 // (se recalcula de la distancia de la cámara en cada cuadro). Seek puro: todo sale de t; sin colores escritos.
 (function (MAQ) {
   const PI = Math.PI;
-  const VC = 0, VAB = 7.5, VFA = 10, R = 6.5, RO = 1.7, LOBULO = 1.6, S0 = 0.18, SL = 0.22;
-  const ETAPAS = { intacta: 0, caverna: 0.95, crater: 2 };
+  // la geometría del hueco es la de la pieza (m522): su `geo`, sus constantes, el perfil del hueco en el avance f y su radio
+  // en planta a la altura relativa s y el ángulo th salen de MAQ.SOCAVON (piezas/socavon.js), sin copiarse aquí
+  const SO = () => MAQ.SOCAVON;
   const NQ = 40, NRIM = 72, NSEG = 2 * NQ + 2 + NRIM;
-  const liso = (a, b, x) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
-  const geoLocal = (casas, prop) => {
-    const n = Math.max(4, Math.min(14, casas | 0)), iC = Math.floor(n / 2);
-    const H = Math.max(0.5, Math.min(3, prop)) * 2 * R, D = H + 5, zc = -(H - RO);
-    return { n, iC, H, D, zc };
-  };
-  // = piezas/socavon.js: el perfil del hueco en el avance f y su radio en planta a la altura relativa s y el ángulo th
-  const perfil = (f, G, caen, ph) => {
-    const zb = G.zc + RO * 0.55, a = Math.min(1, Math.max(0, (f - 0.03) / 0.92));
-    const Rc = 1.0 + a * (0.85 * R - 1.0), ztD = zb + 0.6 + a * (-2.2 - zb - 0.6);
-    const ab = liso(1.0, 1.05, f), zt = ztD + (0 - ztD) * ab;
-    return { on: f > 0.03, abierto: f >= 1.0, zb, zt, Rc, g: liso(1.0, 1.22, f), Rw: R * (0.85 + 0.15 * liso(1.2, 1.8, f)),
-      kl: caen ? liso(1.5, 1.85, f) : 0, ph };
-  };
-  const rad = (P, s, th) => {
-    const dome = P.Rc * Math.sqrt(Math.max(0, 1 - s * s)), crat = P.Rw * (0.9 + 0.1 * s);
-    const irr = 1 + 0.06 * Math.sin(3 * th + 5 * s + P.ph) + 0.04 * Math.sin(8 * th - 9 * s + 2 * P.ph) + 0.03 * Math.sin(17 * s + 3 * P.ph);
-    const sn = Math.sin(th), lob = 1 + LOBULO * Math.pow(Math.max(0, sn), 16) * P.kl * (0.35 + 0.65 * s);
-    return (dome * (1 - P.g) + crat * P.g) * irr * lob;
-  };
 
   function cinta(ctx, orden) {
     const { THREE, lin, COL, ES, scene } = ctx;
@@ -57,6 +38,8 @@
     orden: 47,
     armar(ctx, lista) {
       const { metros, hash } = ctx;
+      if (!SO() || !SO().perfil) return null;        // sin la pieza (el evento la `usa`) no hay borde que seguir
+      const geoLocal = SO().geo;
       const soc = (ctx.M.piezas || []).filter((p) => p.tipo === "socavon");
       const grupos = new Map();
       for (const e of lista) {
@@ -78,6 +61,7 @@
     en(t, st, ctx) {
       if (!st) return;
       const { clamp, suave, camera, H } = ctx;
+      const { perfil, rad, ETAPAS, VC, VAB, VFA, S0, SL } = SO();
       const uPx = H / (2 * Math.tan(camera.fov * PI / 360));
       for (const s of st.G) {
         // el sobre: el mayor de los contornear de esta pieza activos en t

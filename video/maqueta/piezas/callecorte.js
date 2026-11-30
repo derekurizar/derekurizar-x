@@ -30,7 +30,14 @@
     const jA = Math.floor((P - 1) / 2), jB = Math.min(P - 1, jA + 1), iT = Math.max(0, Math.floor(n / 4) - 1), ut = cu[iT] + 1.5;
     return { L, pu, cu, w, tu, jA, jB, uc: (pu[jA] + pu[jB]) / 2, iT, ut, uf: ut + 3, iS: Math.max(0, n - 2) };
   };
-  MAQ.CALLECORTE = { geo, VC, VAF, VAB, VFA, VB, D, V_POSTE, VCAR, Z_AGUA, Z_COL };
+  const Z_SUBE = -0.75;        // hasta dónde sube una acometida antes de entrar a la tierra, hacia su casa
+  // la manguera de la toma clandestina (u = dónde muerde el tubo): sube de la abrazadera y se mete en la tierra
+  const manguera = (u) => [[u, VC - 0.2, Z_AGUA + 0.45], [u - 0.25, VC - 0.28, Z_AGUA + 0.85], [u - 0.8, VC - 0.24, -0.95], [u - 1.4, VC - 0.12, -0.7], [u - 1.7, VC + 0.4, -0.6]];
+  // lo que la pieza publica a sus eventos (m510: `fugar` y `abrircapa` ya no copian el radio del tubo, la subida de la
+  // acometida ni la manguera). FASES que lee (ctx.fase): «abrir» (su tapa: la fracción del corte destapada desde −L) y, por
+  // capa, «abrir_agua» y «abrir_colector» (las escribe `abrircapa`, cuyas láminas toman entonces el lugar de la tapa: la
+  // pieza la quita y lo suyo de cada capa —la fuga que gotea— se ve solo en lo que esa capa lleva destapado)
+  MAQ.CALLECORTE = { geo, VC, VAF, VAB, VFA, VB, D, V_POSTE, VCAR, Z_AGUA, Z_COL, R_AGUA, Z_SUBE, RI, RO, manguera };
   const sRGB = "vec3 srgb(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c)); }";
 
   MAQ.PIEZAS.callecorte = {
@@ -268,8 +275,8 @@
         CU.forEach((u, i) => {
           const uu = u - 0.8, top = Z_AGUA + R_AGUA;
           tuboU(EL[1], uu - 0.16, uu + 0.16, VC, Z_AGUA, R_AGUA + 0.08, 14, cMetal, null);                 // la abrazadera de la acometida
-          barra(EL[1], [uu, VC - 0.12, top], [uu, VC - 0.12, -0.75], 0.09, cPVC, 10);
-          barra(EL[1], [uu, VC - 0.12, -0.75], [uu, VC + 0.5, -0.75], 0.09, cPVC, 10);
+          barra(EL[1], [uu, VC - 0.12, top], [uu, VC - 0.12, Z_SUBE], 0.09, cPVC, 10);
+          barra(EL[1], [uu, VC - 0.12, Z_SUBE], [uu, VC + 0.5, Z_SUBE], 0.09, cPVC, 10);
           cilZ(EL[1], uu, VC - 0.12, -0.84, -0.66, 0.13, 10, cMetal, cMetal);
           // el contador frente a la casa (acera del fondo)
           caja(EL[1], u - 0.9, u - 0.4, VFA - 0.55, VFA - 0.1, S0, S0 + 0.12, cConcreto, { tope: cMetal.clone().multiplyScalar(0.7) });
@@ -277,7 +284,7 @@
         // la toma clandestina: abrazadera improvisada y una manguera que sube y se mete en la tierra
         { const u = G.ut;
           tuboU(EL[1], u - 0.22, u + 0.22, VC, Z_AGUA, R_AGUA + 0.1, 14, cAbraz, cAbraz);
-          poli(EL[1], [[u, VC - 0.2, Z_AGUA + 0.45], [u - 0.25, VC - 0.28, Z_AGUA + 0.85], [u - 0.8, VC - 0.24, -0.95], [u - 1.4, VC - 0.12, -0.7], [u - 1.7, VC + 0.4, -0.6]], 0.07, cManguera, 8); }
+          poli(EL[1], manguera(u), 0.07, cManguera, 8); }
         // la fuga: el tubo roto (grieta) y su mancha húmeda (horneada en la cara)
         { const u = G.uf;
           cara(EL[1], [E(u - 0.35, VC - R_AGUA - 0.01, Z_AGUA - 0.05), E(u + 0.3, VC - R_AGUA - 0.01, Z_AGUA + 0.02), E(u + 0.3, VC - R_AGUA - 0.01, Z_AGUA + 0.08), E(u - 0.35, VC - R_AGUA - 0.01, Z_AGUA + 0.03)], cHueco, wd(0, -1, 0)); }
@@ -543,7 +550,11 @@
         s.uT.value = t;
         const E = s.E, L = s.L;
         // ---- la tapa del corte
-        const fA = typeof ctx.fase === "function" ? ctx.fase(s.id, "abrir") : 0, kA = fA > 0 ? fA : s.abierto, uA = -L + 2 * L * kA;
+        // (la fase manda: «abrir» del evento; con fases POR CAPA —abrir_agua, abrir_colector— la tapa se va y cada capa se
+        // ve en lo que su lámina lleva destapado: m510)
+        const F = ctx.cuadro.fases && ctx.cuadro.fases[s.id], porCapa = !!F && ("abrir_agua" in F || "abrir_colector" in F);
+        const fA = typeof ctx.fase === "function" ? ctx.fase(s.id, "abrir") : 0, kA = porCapa ? 1 : fA > 0 ? fA : s.abierto, uA = -L + 2 * L * kA;
+        const uAgua = porCapa ? -L + 2 * L * (F.abrir_agua || 0) : uA;        // hasta dónde se ve la capa del agua
         s.mTapa.visible = kA < 0.999;
         if (s.mTapa.visible) {
           const P = s.tapPos, NZ = s.NZ, v0 = VC - s.TC;
@@ -553,7 +564,7 @@
           const o2 = (NZ + 1) * 4; P.set(E(uA, v0, -0.25), o2 * 3); P.set(E(L, v0, -0.25), (o2 + 1) * 3); P.set(E(uA, VC + 0.02, -0.25), (o2 + 2) * 3); P.set(E(L, VC + 0.02, -0.25), (o2 + 3) * 3);
           s.tapaG.attributes.position.needsUpdate = true;
         }
-        const visto = (u) => (u < uA ? 1 : 0);
+        const visto = (u) => (u < uAgua ? 1 : 0);
         // ---- el cable medio caído y su retiro (seek puro: todo de t)
         const ua = s.PU[s.G.jA], ub = s.PU[s.G.jB], A0 = [ua, V_POSTE + 0.05, 5.7], B0 = [ub, V_POSTE + 0.05, 5.7];
         const f = s.CU4 && s.retiro !== null ? liso(s.retiro, s.retiro + 8, t) : 0;

@@ -6200,7 +6200,7 @@
     "árboles, postes de luz y bancas en la acera; gente chica que camina y platica",
     "flechas de la fuerza en el acento: una en la base de cada edificio y una por losa"
    ],
-   "animado": "la gente camina por la acera y dos platican; las copas se mecen; con fuerza_desde las losas se avivan como pesos y crecen las flechas; con vaiven_desde (o la fase «vaiven») cada edificio oscila a su ritmo, el bajo rápido y el alto lento, piso por piso; el que resuena se agranda y se tiñe del acento; de noche ventanas encendidas al azar, vestíbulos y postes",
+   "animado": "la gente camina por la acera y dos platican; las copas se mecen; con fuerza_desde las losas se avivan como pesos y crecen las flechas; con vaiven_desde (o las fases «vaiven», «vaiven-bajo|medio|alto» y «resuena-bajo|medio|alto» que escribe un evento) cada edificio oscila a su ritmo, el bajo rápido y el alto lento, piso por piso; el que resuena se agranda y se tiñe del acento; de noche ventanas encendidas al azar, vestíbulos y postes",
    "gente": true,
    "distancia_m": [
     40,
@@ -8418,7 +8418,7 @@
     "caminos: uno asfaltado con raya y postes de luz en el valle, otro de tierra por la falda hasta la bocatoma",
     "árboles genéricos (monte en la sierra), gente que pasa y vehículos"
    ],
-   "animado": "el agua corre en pulsos por el túnel del corte, la tubería, los ramales, las bocas de descarga, el canal, el río y aguas abajo de la presa; las excitatrices de las unidades giran; el agua de la chimenea sube y baja un poco (ilustrativo); gente que camina por el camino del valle y vehículos que van y vuelven; de noche, los ventanales y los tableros encendidos, las lámparas de la sala, del portón, de la bocatoma, del puente, del portal, de la chimenea, de la presa, del camino y de la subestación, con sus charcos de luz, y los faros",
+   "animado": "el agua corre en pulsos por el túnel del corte, la tubería, los ramales, las bocas de descarga, el canal, el río y aguas abajo de la presa; las excitatrices de las unidades giran (con un `turbinar` sobre la pieza, cada una queda quieta hasta su fase `unidad-N` y gira con su rodete); el agua de la chimenea sube y baja un poco (ilustrativo); gente que camina por el camino del valle y vehículos que van y vuelven; de noche, los ventanales y los tableros encendidos, las lámparas de la sala, del portón, de la bocatoma, del puente, del portal, de la chimenea, de la presa, del camino y de la subestación, con sus charcos de luz, y los faros",
    "gente": true,
    "poses": [
     "caminar"
@@ -16659,7 +16659,7 @@
     "tipo": "deslave",
     "pieza": "talud",
     "desde": "berma-2",
-    "cubre_carriles": 3,
+    "cubre_carriles": 2,
     "ancho_m": 40,
     "flujo": "trafico",
     "semilla": 1

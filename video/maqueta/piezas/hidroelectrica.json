@@ -123,7 +123,7 @@
   "caminos: uno asfaltado con raya y postes de luz en el valle, otro de tierra por la falda hasta la bocatoma",
   "árboles genéricos (monte en la sierra), gente que pasa y vehículos"
  ],
- "animado": "el agua corre en pulsos por el túnel del corte, la tubería, los ramales, las bocas de descarga, el canal, el río y aguas abajo de la presa; las excitatrices de las unidades giran; el agua de la chimenea sube y baja un poco (ilustrativo); gente que camina por el camino del valle y vehículos que van y vuelven; de noche, los ventanales y los tableros encendidos, las lámparas de la sala, del portón, de la bocatoma, del puente, del portal, de la chimenea, de la presa, del camino y de la subestación, con sus charcos de luz, y los faros",
+ "animado": "el agua corre en pulsos por el túnel del corte, la tubería, los ramales, las bocas de descarga, el canal, el río y aguas abajo de la presa; las excitatrices de las unidades giran (con un `turbinar` sobre la pieza, cada una queda quieta hasta su fase `unidad-N` y gira con su rodete); el agua de la chimenea sube y baja un poco (ilustrativo); gente que camina por el camino del valle y vehículos que van y vuelven; de noche, los ventanales y los tableros encendidos, las lámparas de la sala, del portón, de la bocatoma, del puente, del portal, de la chimenea, de la presa, del camino y de la subestación, con sus charcos de luz, y los faros",
  "gente": true,
  "poses": [
   "caminar"

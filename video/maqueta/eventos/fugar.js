@@ -4,13 +4,14 @@
 // se va por la manguera, y por la FUGA el agua salpica, gotea por la cara del corte y MOJA la tierra (una mancha que crece
 // hacia abajo y, con `queda`, se queda). Después de la toma y de la fuga los pulsos del tubo siguen más chicos: no toda llega.
 // Ilustrativo: ni el tamaño de los pulsos ni la mancha miden nada (la cifra va en la capa 2D con su respaldo).
-// La geometría es la de la pieza (MAQ.CALLECORTE, que publica piezas/callecorte.js: geo, VC, D, Z_AGUA); el radio del tubo,
-// la subida de la acometida y la manguera de la toma son copia de callecorte.js (si allá cambian, cambian aquí).
+// La geometría es la de la pieza (MAQ.CALLECORTE, que publica piezas/callecorte.js: geo, VC, D, Z_AGUA y, desde m510, el
+// radio del tubo R_AGUA, la subida de la acometida Z_SUBE y la manguera de la toma: ya no se copian aquí). Lo que se ve del
+// agua sigue a la capa: con un `abrircapa` sobre la pieza, la fase «abrir_agua» (lo que su lámina lleva destapado); sin él,
+// la fase «abrir» o el `abierto` de la pieza.
 // Solo se ve donde el corte está abierto (`abierto` de la pieza o su fase «abrir»). Seek puro: todo sale de t; el azar fijo
 // es ctx.hash. Sin colores escritos.
 (function (MAQ) {
-  const R_AGUA = 0.42;                    // radio del tubo de agua potable (callecorte.js)
-  const Z_SUBE = -0.75;                   // hasta dónde sube la acometida antes de entrar a la tierra (callecorte.js)
+  let R_AGUA, Z_SUBE;                     // el radio del tubo y la subida de la acometida: los de la pieza (MAQ.CALLECORTE, al armar; m510)
   const VEL = 12;                         // m/s del pulso en el tubo con vel = 1 (didáctico: no es la velocidad del agua)
   const SP = 5.5;                         // separación entre pulsos del tubo (m)
   const LS = 2.6;                         // largo de un pulso (m)
@@ -45,6 +46,7 @@
       const { THREE, tonos, lin, COL, ES, hash, scene, metros } = ctx;
       const CC = MAQ.CALLECORTE;
       if (!CC) return null;
+      R_AGUA = CC.R_AGUA; Z_SUBE = CC.Z_SUBE;
       const noche = !!ES.noche, oscuro = ES.modo === 1;
       const cPulso = tonos.agua.clone().lerp(lin(COL.costa), 0.35).multiplyScalar(oscuro ? 1.7 : 1.15);
       const cPerd = cPulso.clone().lerp(tonos.acento, 0.6).multiplyScalar(oscuro ? 1.1 : 1.05);
@@ -69,9 +71,8 @@
         // lo que pierde el pulso al pasar la toma y la fuga (ilustrativo)
         const kToma = conToma ? 0.32 * (0.4 + 0.6 * I) : 0, kFuga = conFuga ? 0.2 * (0.4 + 0.6 * I) : 0;
         const escala = (u) => 1 - kToma * liso(G.ut - 0.5, G.ut + 1.5, u) - kFuga * liso(G.uf - 0.5, G.uf + 1.5, u);
-        // la manguera de la toma (copia de callecorte.js), por delante de su tubo
-        const mang = cadenaDe([[G.ut, VC - 0.2, ZA + 0.2], [G.ut, VC - 0.2, ZA + 0.45], [G.ut - 0.25, VC - 0.28, ZA + 0.85],
-          [G.ut - 0.8, VC - 0.24, -0.95], [G.ut - 1.4, VC - 0.12, -0.7], [G.ut - 1.7, VC + 0.4, -0.6]]);
+        // la manguera de la toma (la de la pieza: CC.manguera), desde un poco más abajo, por delante de su tubo
+        const mang = cadenaDe([[G.ut, VC - 0.2, ZA + 0.2]].concat(CC.manguera(G.ut)));
         // ---- los puntos: tubo, acometidas, contadores, manguera, salpicadura y gotas
         const KT = Math.ceil((2 * L + LS) / SP) + 2;
         const n = G.cu.length, KA = 3;
@@ -143,8 +144,9 @@
       for (const it of st.items) {
         const { e, G, L, VC, ZA, E, M, V, P, t0, tE, queda, I } = it;
         if (t < e.t && e.t > 0.1) continue;                 // nada antes de la voz
-        const fA = typeof ctx.fase === "function" ? ctx.fase(e.pieza, "abrir") : 0;
-        const kA = fA > 0 ? fA : it.abierto, uA = -L + 2 * L * kA;
+        const fA = typeof ctx.fase === "function" ? ctx.fase(e.pieza, "abrir") : 0, F = ctx.cuadro.fases && ctx.cuadro.fases[e.pieza];
+        // la capa del agua: por su fase propia si un abrircapa la escribe (m510); si no, la tapa de la pieza
+        const kA = F && "abrir_agua" in F ? F.abrir_agua : fA > 0 ? fA : it.abierto, uA = -L + 2 * L * kA;
         const visto = (u) => (u < uA ? 1 : 0);
         const tEmit = queda ? Infinity : tE;                 // sin `queda`, el agua deja de salir al terminar
         const { pos, aS, aA, aK } = it;

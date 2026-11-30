@@ -17,6 +17,15 @@
 // canastas, secadora, acople de la turbina y ventiladores; el agua sobre los molinos; el humo; el saco que se llena y los
 // sacos por la banda; la gente con su pose. De noche (ctx.ES.noche) o con `lamparas`, las lámparas de cada estación se
 // encienden en el orden de la línea desde `lamparas_desde`; de noche, además, las ventanas y los reflectores del patio.
+// CON UN `procesaringenio` ENCIMA MANDA EL EVENTO (m525; A1: quieta entre pasos): la fase «abrir» que él escribe es la
+// carcasa (un `cerrar` la baja aunque la pieza traiga `abierto`); cada máquina es de un TRAMO (descarga: la caña del
+// conductor · picado: las cuchillas · molinos: las masas y el agua · bagazo: su banda, el fuego y el humo de la chimenea ·
+// vapor: el acople de la turbina, los ventiladores y el vapor de la torre · clarificar: la rastra y el filtro ·
+// centrifugar: las canastas y su banda · secar: el tambor y el elevador · ensacar: el saco, su chorro y la banda de sacos) y
+// avanza con el RELOJ de ese tramo (ctx.cuadro.ingenio[id].marcha[tramo]: los segundos que lleva en marcha; quieta mientras
+// su fase es 0, más lenta en marcha suave); el humo, el vapor, el fuego y lo que cae solo se ven con su tramo en marcha; la
+// fase «lamparas» enciende sus lámparas en el orden de la línea. El camión del patio y la gente siguen con t (son el
+// ambiente, no una máquina de la línea). Sin evento encima todo corre con t, como siempre.
 // Sin colores escritos (ctx.tonos, ctx.COL, ctx.lin); sin texto. «resaltar» la pieza aviva máquinas, tubos y caña.
 (function (MAQ) {
   MAQ.PIEZAS.ingeniocorte = {
@@ -204,7 +213,8 @@
         const geoLocal = (acc, P) => { const g = malla.geometria(acc); g.translate(-P[0], -P[1], -P[2]); return g; };
         const enEscena = (geo, mat, orden) => { const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; m.renderOrder = orden; scene.add(m); return m; };
         const matGiro = malla.material(), GIROS = [];
-        const giro = (P, eje, w, armarlo) => { const acc = malla.nueva(); armarlo(acc); const m = enEscena(geoLocal(acc, P), matGiro, 5); GIROS.push({ m, P, eje, w }); return m; };
+        let TR = null;          // el tramo del proceso al que pertenece lo que gira (m525): lo fija cada estación antes de armarlo
+        const giro = (P, eje, w, armarlo) => { const acc = malla.nueva(); armarlo(acc); const m = enEscena(geoLocal(acc, P), matGiro, 5); GIROS.push({ m, P, eje, w, tr: TR }); return m; };
 
         const H0 = 0.12, EP = 0.2, HZ = 1.0;
         const piso = malla.nueva(), juntas = malla.nueva(), solido = malla.nueva(), maq = malla.nueva(), tubos = malla.nueva();
@@ -302,6 +312,7 @@
         cj(maq, TEU - 3, TEU + 3, TEV - 1.6, TEV + 1.6, 0.5, 4.6, cTanque, { tope: cTanque.clone().multiplyScalar(0.8) });
         for (let s = -2.6; s <= 2.61; s += 0.4) cj(maq, TEU + s - 0.04, TEU + s + 0.04, TEV - 1.66, TEV - 1.6, 0.8, 3.8, cTanque.clone().multiplyScalar(0.8));   // las persianas
         for (const s of [-1.5, 1.5]) cil(maq, TEU + s, TEV, 4.6, 5.6, 1.15, 20, cTanque.clone().multiplyScalar(0.95), null, 1.25);
+        TR = "vapor";
         const ventil = [-1.5, 1.5].map((s) => giro(E(TEU + s, TEV, 5.3), vUP, 2.2, (acc) => {
           for (let k = 0; k < 4; k++) { const a = TAU * k / 4; cara(acc, [E(TEU + s, TEV, 5.3), E(TEU + s + 1.05 * Math.cos(a - 0.18), TEV + 1.05 * Math.sin(a - 0.18), 5.3), E(TEU + s + 1.05 * Math.cos(a + 0.18), TEV + 1.05 * Math.sin(a + 0.18), 5.32), E(TEU + s, TEV, 5.32)], cOscuro, [0, 1, 0]); }
         }));
@@ -445,6 +456,7 @@
         banda(maq, [MU, -18.4, 2.0], [MU, -13.2, 3.4], 2.1, cMaqA);
         banda(maq, [MU, -10.8, 3.5], [MU, -7.4, 3.5], 2.1, cMaqA);
 
+        TR = "picado";
         // ================= PICADO: la campana de las cuchillas sobre el conductor (abierta al frente) y su rotor que gira
         const PU = MU, PV = -12, PH = 4.0;
         cj(maq, PU - 1.6, PU + 1.2, PV - 1.3, PV + 1.3, 5.0, 5.3, cMaqB, { tope: cMaqB.clone().multiplyScalar(1.1) });
@@ -462,6 +474,7 @@
           }
         });
 
+        TR = "molinos";
         // ================= MOLINOS: tándem de bastidores con tres masas que giran, la bandeja de jugo, el agua y el mando
         const MOL = [-6.0, -3.5, -1.0], MR = 0.45, MLU = 1.45;
         cj(maq, MU - 1.5, MU + 1.5, -7.2, 0.2, H0, 0.55, cMaqA.clone().multiplyScalar(0.8), { tope: cTurbio });
@@ -519,6 +532,7 @@
         linea(tubos, [[CU - 2.0, CV, 7.6], [4.2, 12.6, 7.6], [4.2, 14.8, 7.6], [4.2, 14.8, 2.6]], 0.2, cTubo);
         linea(tubos, [[3.6, 15.8, 1.8], [2.6, 16.6, 1.8], [2.6, 16.6, 7.8], [-4.2, 16.6, 7.8], [-4.2, 7.4, 7.8], [-5.6, 7.4, 7.8], [-5.6, 7.4, 6.2]], 0.26, cTubo, true);
 
+        TR = "vapor";
         // ================= TURBINA: pedestal, carcasa cónica, acople que gira y el generador
         const TU = 6, TV = 14.8;
         cj(maq, 3.2, 9.2, TV - 1.2, TV + 1.2, H0, 1.2, cCorte, { tope: cCorte.clone().multiplyScalar(1.08) });
@@ -534,6 +548,7 @@
         });
         cj(maq, 8.6, 9.6, TV + 1.5, TV + 2.6, H0, 2.0, cMaqA, { tope: cMaqA.clone().multiplyScalar(1.1) });   // el tablero
 
+        TR = "clarificar";
         // ================= CLARIFICADOR: el tanque redondo, su puente y la rastra que gira; el FILTRO de tambor con cachaza
         const KU = -6, KV = 14;
         cil(maq, KU, KV, H0, 4.0, 2.6, 28, (i) => cTanque.clone().multiplyScalar(0.9 + 0.12 * Math.cos(TAU * i / 28 - r)), null);
@@ -593,6 +608,7 @@
         barra(maq, E(-4.2, -4.8, 3.9), E(-4.2, 0.9, 3.9), 0.035, cAcero);
         linea(tubos, [[-6, -3.3, 1.3], [-6, -5.0, 1.3], [-7.6, -5.0, 2.6]], 0.2, cMasa);
 
+        TR = "centrifugar";
         // ================= CENTRÍFUGAS: la plataforma, el malaxador detrás, las carcasas con su canasta perforada que gira
         cj(maq, -8.4, -4.4, -10.1, -5.4, 1.75, 1.9, cAcero, { tope: cMetal.clone().multiplyScalar(1.1) });
         for (const [u, v] of [[-8.3, -10], [-4.5, -10], [-8.3, -5.5], [-4.5, -5.5]]) barra(maq, E(u, v, H0), E(u, v, 1.75), 0.08, cOscuro);
@@ -615,6 +631,7 @@
         banda(maq, [-6, -5.6, 1.0], [-6, -10.4, 1.0], 0.8, cMetal);
         lecho(maq, [-6, -5.7, 1.0], [-6, -10.3, 1.0], 0.55, cCristal);
 
+        TR = "secar";
         // ================= ELEVADOR y SECADORA: el elevador de cangilones, el tambor que gira sobre sus rodillos, el aire
         cj(maq, -6.4, -5.6, -11.1, -10.5, H0, 4.6, cMaqB, { tope: cMaqB.clone().multiplyScalar(1.1) });
         cj(maq, -6.5, -5.5, -11.2, -10.4, 4.6, 5.1, cMaqB.clone().multiplyScalar(0.9));
@@ -676,22 +693,22 @@
           for (let i = 1; i < W3.length; i++) Ls.push(Ls[i - 1] + Math.hypot(W3[i][0] - W3[i - 1][0], W3[i][1] - W3[i - 1][1], W3[i][2] - W3[i - 1][2]));
           const g = [];
           for (let j = 0; j < n; j++) g.push({ m: enEscena(geo, matMov, 6), f0: j / n + 0.4 * hz(j + CORRE.length * 31, 61) / n, du: (hz(j, 62 + CORRE.length) - 0.5) * (op.ancho || 0.3), rot: hz(j, 64 + CORRE.length) * TAU });
-          CORRE.push({ W3, Ls, per, g, cae: !!op.cae, gira: op.gira || 0 });
+          CORRE.push({ W3, Ls, per, g, cae: !!op.cae, gira: op.gira || 0, tr: op.tr || null });
         };
-        corre([[MU, -23.6, 1.15], [MU, -20.2, 1.7], [MU, -18.4, 2.1], [MU, -13.2, 3.5], [MU, -10.8, 3.6], [MU, -7.0, 3.6], [MU, -6.4, 2.9]], 22, 9, gCana, { ancho: 1.2 });
-        corre([[MU, 0.2, 1.75], [MU, 6.0, 7.15], [MU, 6.6, 6.7]], 14, 5, gBag, { ancho: 0.6, gira: 3 });
-        corre([[-6, -5.7, 1.12], [-6, -10.3, 1.12]], 10, 4.5, gAz, { ancho: 0.3 });
-        corre([[-6, -14.8, 1.0], [-6.3, -16.0, 3.5]], 8, 3.5, gAz, { ancho: 0.2 });
-        for (const mv of [MOL[1], MOL[2]]) for (const du of [-0.8, 0, 0.8]) corre([[MU + du, mv, 4.2], [MU + du, mv, 2.95]], 3, 0.7, gAgua, { ancho: 0.15, cae: true });
-        corre([[EU, EV, 1.55], [EU, EV, 0.9]], 6, 0.5, gAz, { ancho: 0.06, cae: true });
+        corre([[MU, -23.6, 1.15], [MU, -20.2, 1.7], [MU, -18.4, 2.1], [MU, -13.2, 3.5], [MU, -10.8, 3.6], [MU, -7.0, 3.6], [MU, -6.4, 2.9]], 22, 9, gCana, { ancho: 1.2, tr: "descarga" });
+        corre([[MU, 0.2, 1.75], [MU, 6.0, 7.15], [MU, 6.6, 6.7]], 14, 5, gBag, { ancho: 0.6, gira: 3, tr: "bagazo" });
+        corre([[-6, -5.7, 1.12], [-6, -10.3, 1.12]], 10, 4.5, gAz, { ancho: 0.3, tr: "centrifugar" });
+        corre([[-6, -14.8, 1.0], [-6.3, -16.0, 3.5]], 8, 3.5, gAz, { ancho: 0.2, tr: "secar" });
+        for (const mv of [MOL[1], MOL[2]]) for (const du of [-0.8, 0, 0.8]) corre([[MU + du, mv, 4.2], [MU + du, mv, 2.95]], 3, 0.7, gAgua, { ancho: 0.15, cae: true, tr: "molinos" });
+        corre([[EU, EV, 1.55], [EU, EV, 0.9]], 6, 0.5, gAz, { ancho: 0.06, cae: true, tr: "ensacar" });
 
         // ================= el humo de la chimenea y el vapor de la torre (bocanadas: suben, crecen y se apagan)
         const gHumo = mkGota(ico, 1, 1, 1, cHumo), gVap = mkGota(ico, 1, 1, 1, cVapor);
         const HUMO = clamp(p.humo, 0, 1), matHumo = malla.material();
         const viento = hz(1, 70) * 0.8 - 0.4;
         const humos = [];
-        for (let i = 0; i < 12; i++) humos.push({ m: enEscena(gHumo, matHumo, 7), f: i / 12 + 0.3 * hz(i, 71) / 12, P: E(CHU, CHV, CHH + 0.5), sube: 11, crece: 3.6, r0: 0.9, per: 6.5, dz: hz(i, 72) - 0.5 });
-        for (const s of [-1.5, 1.5]) for (let i = 0; i < 5; i++) humos.push({ m: enEscena(gVap, matHumo, 7), f: i / 5 + 0.3 * hz(i + 20, 71) / 5, P: E(TEU + s, TEV, 5.7), sube: 4.5, crece: 1.6, r0: 0.6, per: 4.0, dz: hz(i + 20, 72) - 0.5 });
+        for (let i = 0; i < 12; i++) humos.push({ m: enEscena(gHumo, matHumo, 7), f: i / 12 + 0.3 * hz(i, 71) / 12, P: E(CHU, CHV, CHH + 0.5), sube: 11, crece: 3.6, r0: 0.9, per: 6.5, dz: hz(i, 72) - 0.5, tr: "bagazo" });
+        for (const s of [-1.5, 1.5]) for (let i = 0; i < 5; i++) humos.push({ m: enEscena(gVap, matHumo, 7), f: i / 5 + 0.3 * hz(i + 20, 71) / 5, P: E(TEU + s, TEV, 5.7), sube: 4.5, crece: 1.6, r0: 0.6, per: 4.0, dz: hz(i + 20, 72) - 0.5, tr: "vapor" });
 
         // ================= la sombra de contacto (rectángulos suaves bajo lo que se asienta)
         const KS = ctx.CFG.sombra_contacto || (dia ? 0.4 : 0.22);
@@ -768,10 +785,15 @@
       for (const s of lista) {
         const b = ctx.cuadro.brillo[s.id], k = b ? clamp((b - 1) / 0.9, 0, 1.2) : 0;
         for (const m of s.mats) m.uniforms.uBrillo.value = 1 + 0.45 * k;
-        // ---- cuánto está abierto: el parámetro, la animación propia y la fase «abrir» de un evento (el mayor)
+        // ---- ¿hay un procesaringenio sobre la pieza? Entonces manda él (m525): su reloj por tramo y sus fases
+        const F = ctx.cuadro.fases && ctx.cuadro.fases[s.id], ING = ctx.cuadro.ingenio && ctx.cuadro.ingenio[s.id];
+        const reloj = (tr) => (ING && tr ? ING.marcha[tr] || 0 : t);              // los segundos que lleva en marcha lo de ese tramo
+        const kTr = (tr) => (ING && tr ? clamp(ctx.fase(s.id, tr) || 0, 0, 1) : 1);    // su intensidad (0 quieto · 0.4 suave · 1)
+        // ---- cuánto está abierto: la fase «abrir» si un evento la escribió (la fase manda: un `cerrar` la baja); si no, el
+        // parámetro y la animación propia (el mayor)
         let A = s.abierto;
         if (s.abrirDesde !== null && s.abrirDesde !== undefined) A = Math.max(A, suave(s.abrirDesde, s.abrirDesde + s.abrirS, t));
-        if (typeof ctx.fase === "function") A = Math.max(A, ctx.fase(s.id, "abrir") || 0);
+        if (F && "abrir" in F) A = F.abrir;
         A = clamp(A, 0, 1);
         const eP = suave(0.0, 0.75, A), eT = suave(0.0, 0.8, A), sc = 1 - suave(0.5, 1.0, A);
         // ¿la cámara está adentro? (de su posición en este cuadro, que el núcleo pone antes de `en`)
@@ -787,40 +809,43 @@
           n.mT.rotation.set(0, 0, 0); n.mT.scale.setScalar(Math.max(0.01, sc));
         }
         // ---- lo que gira
-        for (const g of s.GIROS) { g.m.position.set(g.P[0], g.P[1], g.P[2]); g.m.quaternion.setFromAxisAngle(g.eje, g.w * t); }
+        for (const g of s.GIROS) { g.m.position.set(g.P[0], g.P[1], g.P[2]); g.m.quaternion.setFromAxisAngle(g.eje, g.w * reloj(g.tr)); }
         // ---- lo que corre por bandas y tubos
         s.CORRE.forEach((c, ic) => {
-          const L = c.Ls[c.Ls.length - 1] || 1;
+          const L = c.Ls[c.Ls.length - 1] || 1, tc = reloj(c.tr), kc = c.cae ? suave(0, 0.3, kTr(c.tr)) : 1;   // lo que cae no queda colgado
           c.g.forEach((g) => {
-            const q = fr(t / c.per + g.f0), d = (c.cae ? q * q : q) * L;
+            const q = fr(tc / c.per + g.f0), d = (c.cae ? q * q : q) * L;
             let i = 1; while (i < c.Ls.length - 1 && c.Ls[i] < d) i++;
             const a = c.W3[i - 1], bb = c.W3[i], f = clamp((d - c.Ls[i - 1]) / ((c.Ls[i] - c.Ls[i - 1]) || 1), 0, 1);
             const P = s.E(a[0] + (bb[0] - a[0]) * f + g.du, a[1] + (bb[1] - a[1]) * f, a[2] + (bb[2] - a[2]) * f + 0.08);
-            g.m.position.set(P[0], P[1], P[2]); g.m.rotation.set(0, g.rot + (c.gira ? t * c.gira : 0), 0);
-            const vis = c.cae ? 1 : suave(0, 0.05, q) * (1 - suave(0.95, 1, q));
+            g.m.position.set(P[0], P[1], P[2]); g.m.rotation.set(0, g.rot + (c.gira ? tc * c.gira : 0), 0);
+            const vis = c.cae ? kc : suave(0, 0.05, q) * (1 - suave(0.95, 1, q));
             g.m.scale.setScalar(Math.max(0.001, vis));
           });
         });
         // ---- el humo y el vapor
         for (const h of s.humos) {
-          const q = fr(t / h.per + h.f), vive = Math.pow(Math.sin(Math.PI * q), 0.7) * s.HUMO;
+          const q = fr(t / h.per + h.f), vive = Math.pow(Math.sin(Math.PI * q), 0.7) * s.HUMO * suave(0, 0.3, kTr(h.tr));   // sin su tramo, no hay humo
           h.m.visible = vive > 0.01;
           h.m.position.set(h.P[0] + (s.viento * 4 + h.dz) * q * s.M * 1.5, h.P[1] + h.sube * q * s.M, h.P[2] - (2.5 + h.dz) * q * s.M);
           h.m.scale.setScalar(Math.max(0.01, (h.r0 + h.crece * q) * vive * s.M));
         }
         // ---- las lámparas: se encienden por estación en el orden de la línea
+        const lamp = ING ? ctx.fase(s.id, "lamparas") || 0 : 0;      // la fase «lamparas» del evento: en el orden de la línea
         for (const f of s.FOCOS) {
-          const on = s.lucesOn ? suave(s.LD + 0.35 * f.ord, s.LD + 0.35 * f.ord + 0.3, t) : 0;
+          const on = Math.max(s.lucesOn ? suave(s.LD + 0.35 * f.ord, s.LD + 0.35 * f.ord + 0.3, t) : 0, lamp > 0 ? suave(0, 1, lamp * (s.FOCOS.length + 1) - 0.9 * f.ord) : 0);
           f.mf.material.uniforms.uBrillo.value = 0.35 + (s.noche ? 1.6 : 1.1) * on;
           if (f.mm) f.mm.visible = on > 0.5;
         }
         for (const m of s.REFL) m.material.uniforms.uBrillo.value = s.noche ? 1.8 : 0.4;
-        s.mFuego.material.uniforms.uBrillo.value = 1.2 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 13.1 + 1);
+        { const kf = suave(0, 0.3, kTr("bagazo"));        // el hogar: brasa quieta sin bagazo, fuego que late con él
+          s.mFuego.material.uniforms.uBrillo.value = ING ? 0.55 + kf * (0.65 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 13.1 + 1))
+            : 1.2 + 0.25 * Math.sin(t * 7.3) + 0.15 * Math.sin(t * 13.1 + 1); }
         // ---- el saco que se llena (9 s) y los sacos por la banda
-        const fl = fr(t / 9), Pn = s.E(s.EU, s.EV, 0.3 + 0.6 * fl);
+        const te = reloj("ensacar"), fl = fr(te / 9), Pn = s.E(s.EU, s.EV, 0.3 + 0.6 * fl);
         s.mNivel.position.set(Pn[0], Pn[1], Pn[2]);
         s.sacosBanda.forEach((m, i) => {
-          const q = fr(t / 9 + i / 3), P = s.E(-5.4 + 3.0 * q, -17.4, 0.72);
+          const q = fr(te / 9 + i / 3), P = s.E(-5.4 + 3.0 * q, -17.4, 0.72);
           m.position.set(P[0], P[1], P[2]); m.rotation.set(0, Math.atan2(s.uy, s.ux), 0);
           m.scale.setScalar(Math.max(0.001, suave(0, 0.06, q) * (1 - suave(0.94, 1, q))));
         });

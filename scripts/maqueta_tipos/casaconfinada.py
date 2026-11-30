@@ -8,12 +8,15 @@ orientada por `rumbo` (u: de la confinada a la de adobe; v: a su izquierda, haci
 
 - Su RELIEVE (`_alturas`): el piso del lote, un plano a BASE en un círculo de R; `_recorte` con `suelo: true`.
 - Sus LUGARES (`_lugares`, con `lev`): confinada, adobe, mochetas (la esquina del frente), soleras (la intermedia del
-  frente), solera-remate (sobre la ventana del frente) y calle.
+  frente), solera-remate (sobre la ventana del frente) y calle; y un «adobe-N» por casa de adobe (m516): «adobe-1» es la
+  del lote (la misma de «adobe») y «adobe-2…» las casas del alrededor que la semilla hizo de adobe, en el orden en que
+  la pieza las pone (un evento como `sacudircasas` las agrieta por ese lugar).
 - Elementos para «resaltar» con `elemento` (el lugar exacto): 1 confinada (la casa entera, el refuerzo más), 2 mochetas,
   3 soleras (al pie, intermedia y dinteles), 4 solera-remate, 5 adobe; otro lugar o la pieza sola: 0, todo el refuerzo.
 La misma traza vive en video/maqueta/piezas/casaconfinada.js (constantes y LUGARES)."""
 import math
 
+from maqueta_tipos import _movimiento as MV
 from maqueta_tipos import _relieve as RL
 
 BASE, R = 0.1, 42.0
@@ -27,6 +30,18 @@ LUGARES = {
     "solera-remate": (-7.6, 0.0, 2.6, 0.5, "Solera de remate", 4),
     "calle": (0.0, -7.5, 0.2, 0.4, "Calle", 0),
 }
+
+
+# las casas del alrededor: (u, v) de cada una, la misma lista y el mismo orden que CASAS en casaconfinada.js
+CASAS = [(18, 1.5), (-21, 1), (27, 0.5), (-30, 0.5), (0, 16), (-14, 18), (14, 17), (28, -18), (-26, -18), (-27, 14),
+         (27, 14), (15, -17.5), (-12, -18), (2, -18.5), (-8, -28), (8, -28.5), (-20, -28), (21, -28), (0, 27), (-16, 28)]
+
+
+def adobes_alrededor(semilla, np_, n):
+    """Los índices de las casas del alrededor que la pieza dibuja de adobe: el mismo azar que casaconfinada.js
+    (`hz(i, 61) < 0.5`, con hz(i, k) = ctx.hash(i + semilla·7919 + np·104729, k); np = cuántas casaconfinada van antes)."""
+    sem = int(semilla) * 7919 + int(np_) * 104729
+    return [i for i in range(max(0, min(len(CASAS), int(n)))) if MV.hash_(i + sem, 61) < 0.5]
 
 
 def resolver(p, X, que):
@@ -63,6 +78,13 @@ def resolver(p, X, que):
                             "lev": round((BASE + lev) * k, 2)}
         el.append([round(x, 2), round(y, 2), idx])
     r["elementos"] = el
+    # un lugar por casa de adobe (m516): la del lote y las del alrededor que salieron de adobe
+    r["_lugares"]["adobe-1"] = dict(r["_lugares"]["adobe"], peso=0.3)
+    np_ = sum(1 for q in (getattr(X, "piezas", None) or []) if q.get("tipo") == "casaconfinada")
+    for n, i in enumerate(adobes_alrededor(r["semilla"], np_, r["casas_alrededor"])):
+        x, y = mundo(*CASAS[i])
+        r["_lugares"]["adobe-%d" % (n + 2)] = {"nombre": "Casa de adobe", "x": round(x, 2), "y": round(y, 2), "peso": 0.3,
+                                               "lev": round((BASE + 3.4) * k, 2)}
     return r
 
 
