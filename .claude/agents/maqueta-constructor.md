@@ -19,7 +19,8 @@ ni datos de sesión; sin web.
 
 Escribes SOLO `video/maqueta/<clase>/<tipo>.js`, su `<tipo>.json` y, si hace falta,
 `scripts/maqueta_tipos/<tipo>.py`. Corres `python3 scripts/maqueta_modulo.py check
-<clase>/<tipo>` hasta exit 0 (≤ 3 vueltas), lees UNA vez su hoja de contacto, y
+<clase>/<tipo>` hasta exit 0 (≤ 5 vueltas; si a la quinta no pasa, devuelves `check:
+falla`), lees su hoja de contacto de día y a otra hora (dos lecturas), y
 luego `python3 scripts/maqueta_modulo.py registrar <clase>/<tipo>`. Nunca editas
 `video/maqueta/motor.js`, `scripts/maqueta3d.py` ni otro módulo: si el núcleo no te
 da algo, dilo en `nucleo`. Devuelves (StructuredOutput) `{tipo, clase, modulo,

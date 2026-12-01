@@ -5,7 +5,7 @@ Antes cada comando tecleaba 6–9 pasos por pieza (y /youtube-long, 9); `produci
 uno para todos: cada script lo reenvía aquí (`<flujo>.py producir <TRABAJO>`).
 
   python3 scripts/<flujo>.py producir <TRABAJO> [--desde PASO] [--hasta PASO] [--todo] [--sin-escucha]
-                                                [--borrador] [--solo N] [--render] [--pasos]
+                                                [--borrador] [--solo N] [--render] [--pasos] [--entregar]
 
 Cadenas (según el TRABAJO: `video.json → tipo` y `realizacion`, o `youtube.json`):
   mesa      tiempos → escuchar → plano → grabar → montar → revisar → grabar-4x5 → montar-4x5 → revisar-4x5
@@ -23,6 +23,15 @@ Reanudación: `<TRABAJO>/producir.json` guarda por paso si terminó bien y la hu
 Al repetir, se salta lo que ya está hecho y sigue igual; si cambió la voz, el guion o el plano, rehace desde el primer
 paso que dependía de eso. `--todo` rehace todo; `--desde` y `--hasta` acotan; `--pasos` solo lista la cadena.
 
+`--entregar` (m592; solo /video-3d): con la cadena completa sigue con lo que antes eran cuatro comandos a mano:
+`video3d.py entregar` → `memoria.py --video3d <entrega>` → `costo.py --registrar --pieza video3d-<slug> --flujo video3d
+--trabajo <TRABAJO> --entrega <entrega>` → `validate.py`. Se detiene en el primero que falle; repetirlo vuelve a correr
+los cuatro (cada uno reemplaza lo suyo). Nunca en una maqueta, en smoke ni con voz falsa (regla de oro 7): ahí no
+entrega ni registra nada y sale 1.
+
+`<TRABAJO>/producir.log` (m590): una línea JSON por paso corrido de verdad ({paso, inicio, fin, segundos, codigo}), sin
+borrar las de corridas anteriores; `costo.py --registrar` las suma a los minutos activos de la pieza.
+
 Códigos: 0 hecho · 1 un paso falló (dice cuál) · 2 uso incorrecto · 3 pausa: falta el plano.
 """
 import argparse
@@ -32,12 +41,14 @@ import json
 import os
 import subprocess
 import sys
+import time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(RAIZ, "scripts")
 PAUSA = 3
 SCRIPT_DE = {"historia": "historia.py", "explica": "explica.py", "sabias": "sabias.py", "congreso": "congreso.py", "video3d": "video3d.py"}
 ESTADO = "producir.json"
+BITACORA = "producir.log"   # m590: una línea JSON por paso corrido (lo lee scripts/costo.py: los minutos activos de la pieza)
 
 
 def leer(p):
@@ -172,6 +183,66 @@ def guardar(trabajo, estado):
         json.dump(estado, f, ensure_ascii=False, indent=1)
 
 
+def cronometrar(trabajo, pid, cmd, ejecutar):
+    """Corre un paso y deja su línea en <TRABAJO>/producir.log (m590): cuánto tardó de verdad, aunque después se rehaga.
+    → código de salida."""
+    inicio, t0 = datetime.datetime.now().astimezone(), time.time()
+    rc = ejecutar(cmd)
+    fin = datetime.datetime.now().astimezone()
+    try:
+        with open(os.path.join(trabajo, BITACORA), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"paso": pid, "inicio": inicio.isoformat(timespec="seconds"), "fin": fin.isoformat(timespec="seconds"),
+                                "segundos": round(time.time() - t0, 1), "codigo": rc}, ensure_ascii=False) + "\n")
+    except OSError:
+        pass   # la bitácora es una medida: que no se pueda escribir no detiene la producción
+    return rc
+
+
+def voz_real(trabajo):
+    """¿La voz del TRABAJO es la de ElevenLabs? (audio/creditos.json con un total > 0; la voz falsa no lo deja)."""
+    cred = os.path.join(trabajo, "audio", "creditos.json")
+    try:
+        return bool(os.path.exists(cred) and (leer(cred).get("total") or 0) > 0)
+    except (ValueError, OSError):
+        return False
+
+
+def no_se_entrega(clase, st, trabajo):
+    """m592 · por qué `--entregar` no puede correr en este TRABAJO (None si puede). Regla de oro 7: una maqueta, una
+    corrida smoke o un video con voz falsa no se entregan ni se registran en memoria/."""
+    if clase != "3d":
+        return "--entregar es de /video-3d (video3d.json); los demás flujos entregan con el paso de su comando"
+    partes = os.path.abspath(trabajo).split(os.sep)
+    if st.get("fixture") or st.get("smoke") or any(x.startswith("_fixture") for x in partes):
+        return "este TRABAJO es una maqueta de prueba (fixture o smoke): no se entrega ni se registra en memoria/ (regla de oro 7)"
+    if not voz_real(trabajo):
+        return "este TRABAJO lleva voz falsa (sin audio/creditos.json): no se entrega ni se registra en memoria/ (regla de oro 7)"
+    return None
+
+
+def entregar_3d(trabajo, ejecutar, decir):
+    """m592 · la entrega de /video-3d encadenada: entregar → memoria → costo → validate. → código de salida."""
+    T = rel(trabajo)
+    pasos = [("entregar", lambda st: ["video3d.py", "entregar", T]),
+             ("memoria", lambda st: ["memoria.py", "--video3d", st["ruta"]]),
+             ("costo", lambda st: ["costo.py", "--registrar", "--pieza", "video3d-" + st["slug"], "--flujo", "video3d", "--trabajo", T, "--entrega", st["ruta"]]),
+             ("validate", lambda st: ["validate.py"])]
+    for k, (pid, armar) in enumerate(pasos):
+        st = leer(os.path.join(trabajo, "video3d.json"))
+        if pid != "entregar" and not st.get("ruta"):
+            decir("FALLA  producir --entregar: `entregar` no dejó la carpeta de entrega en video3d.json → ruta")
+            return 1
+        cmd = armar(st)
+        decir("── entrega %d/%d · %s" % (k + 1, len(pasos), " ".join([cmd[0]] + cmd[1:])))
+        rc = cronometrar(trabajo, "entrega-" + pid, cmd, ejecutar)
+        if rc:
+            decir("FALLA  producir --entregar se detuvo en «%s» (exit %d): corrige y repite `producir --entregar` (vuelve a correr "
+                  "la entrega; cada paso reemplaza lo suyo)" % (pid, rc))
+            return 1
+    decir("entregado y registrado: %s · falta el reporte (y publicar, que es del usuario)" % leer(os.path.join(trabajo, "video3d.json")).get("ruta"))
+    return 0
+
+
 def _decir(m):
     print(m, flush=True)   # en orden con la salida de cada paso, también redirigido
 
@@ -189,8 +260,16 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
             decir("ERROR: %s %s no es un paso de esta cadena (%s)" % (bandera, valor, " → ".join(ids)))
             return 2
     if a.pasos:
-        decir("%s · %s: %s" % (rel(trabajo), clase, " → ".join(ids)))
+        decir("%s · %s: %s%s" % (rel(trabajo), clase, " → ".join(ids), " → entregar → memoria → costo → validate" if getattr(a, "entregar", False) and clase == "3d" else ""))
         return 0
+    if getattr(a, "entregar", False):
+        if a.hasta:
+            decir("ERROR: --entregar no va con --hasta: la entrega necesita la cadena completa")
+            return 2
+        motivo = no_se_entrega(clase, st, trabajo)
+        if motivo:   # antes de correr nada: una maqueta se produce sin --entregar
+            decir("%s --entregar: %s" % ("ERROR:" if clase != "3d" else "FALLA ", motivo))
+            return 2 if clase != "3d" else 1
     ep = os.path.join(trabajo, ESTADO)
     estado = leer(ep) if os.path.exists(ep) else {}
     if estado.get("clase") != clase or estado.get("render") != bool(a.render):
@@ -200,7 +279,7 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
     if k0 > fin:
         decir("producir: nada que hacer en %s (%s ya está hecho con esta voz, este guion y este plano; --todo lo rehace)"
               % (rel(trabajo), " → ".join(ids[:fin + 1])))
-        return 0
+        return entregar_3d(trabajo, ejecutar, decir) if getattr(a, "entregar", False) else 0
     if k0:
         decir("producir: ya hecho %s · reanuda en «%s»" % (" → ".join(ids[:k0]), ids[k0]))
     for k in range(k0, fin + 1):
@@ -213,7 +292,7 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
                   "(En una maqueta o con sin-voz: --borrador.)" % wf)
             return PAUSA
         decir("── %d/%d · %s" % (k + 1, len(pasos), " ".join(p["cmd"][1:2] + p["cmd"][3:])))
-        rc = ejecutar(p["cmd"])
+        rc = cronometrar(trabajo, p["id"], p["cmd"], ejecutar)
         if rc == 0 and p["id"] == "tiempos":
             rc = reponer_anuncio(trabajo, decir)
         H = huellas(clase, trabajo)   # después de correr: `tiempos` y `armar` no cambian la voz ni el guion, pero el plano puede nacer en su paso
@@ -229,8 +308,11 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
         decir("producir: hecho hasta «%s»; falta %s" % (ids[fin], " → ".join(ids[fin + 1:])))
     elif clase == "largo" and not a.render:
         decir("producir: armado y revisado; mira las hojas y sigue con `producir --render` (audio → render → montar)")
+    elif getattr(a, "entregar", False):
+        decir("producido: %s/salida · sigue la entrega" % rel(trabajo))
+        return entregar_3d(trabajo, ejecutar, decir)
     else:
-        decir("producido: %s/salida · falta entregar" % rel(trabajo))
+        decir("producido: %s/salida · falta entregar%s" % (rel(trabajo), " (`producir --entregar` encadena entregar, memoria, costo y validate)" if clase == "3d" else ""))
     return 0
 
 
@@ -245,6 +327,8 @@ def argumentos(argv=None):
     ap.add_argument("--solo", help="pasa --solo N a `grabar`")
     ap.add_argument("--render", action="store_true", help="/youtube-long: la segunda mitad (audio → render → montar)")
     ap.add_argument("--pasos", action="store_true", help="lista la cadena de este TRABAJO y sale")
+    ap.add_argument("--entregar", action="store_true", help="/video-3d: con la cadena completa, entregar → memoria.py --video3d → costo.py --registrar → "
+                    "validate.py (m592); nunca en una maqueta, en smoke ni con voz falsa")
     return ap.parse_args(argv)
 
 

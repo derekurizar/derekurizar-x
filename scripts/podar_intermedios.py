@@ -23,6 +23,9 @@ Qué borra (solo lo que `grabar`, `montar` y `revisar` vuelven a generar):
   hf/<proyecto>/render/         el render de HyperFrames, su caché (.hyperframes/) y, en un proyecto generado por
                                 `proyecto` (con mesas.json), sus assets copiados
   revision/c_*.png              los cuadros sueltos de la revisión (las hojas de contacto y los .json se quedan)
+  render3d/<formato>/proyecto/  /video-3d (m579): los tramos, la placa encadenada y el proyecto de la capa de un render
+                                TERMINADO (con su video.mp4 al lado, que se queda con render.log y efectos.json);
+                                `video3d.py entregar` ya lo borra en el trabajo que entrega
   lo mismo dentro de tablero/ y variante_b/
 
 Qué conserva SIEMPRE: audio/ (la voz grabada cuesta créditos), los guiones, plano*.json, escenas.json, locucion.json,
@@ -68,16 +71,22 @@ def lista_de(d):
 
 
 def tamano(ruta):
-    """Bytes de un archivo o de una carpeta entera, sin seguir enlaces simbólicos."""
+    """Bytes de un archivo o de una carpeta entera, sin seguir enlaces simbólicos. Un archivo con varios nombres dentro de
+    la carpeta (un enlace duro: la placa de /video-3d y su copia en capa/assets, m579) cuenta una sola vez."""
     if os.path.islink(ruta) or os.path.isfile(ruta):
         return os.lstat(ruta).st_size
-    total = 0
+    total, vistos = 0, set()
     for base, dirs, archivos in os.walk(ruta, followlinks=False):
         for n in archivos + [d for d in dirs if os.path.islink(os.path.join(base, d))]:
             try:
-                total += os.lstat(os.path.join(base, n)).st_size
+                st = os.lstat(os.path.join(base, n))
             except OSError:
-                pass
+                continue
+            if st.st_nlink > 1:
+                if (st.st_dev, st.st_ino) in vistos:
+                    continue
+                vistos.add((st.st_dev, st.st_ino))
+            total += st.st_size
     return total
 
 
@@ -177,6 +186,21 @@ def entrega_de(trabajo, raiz):
     return ruta, origen
 
 
+def intermedios_3d(trabajo):
+    """m579 · /video-3d: los `render3d/<formato>/proyecto/` de un render TERMINADO (su video.mp4 está al lado): los tramos
+    grabados, la placa encadenada y el proyecto de la capa (0.1–2.7 GB por video). `render` los rehace enteros cada vez: no
+    guardan nada que se reutilice. Se quedan video.mp4 (lo usan `montar` y /inyectar-anuncio), render.log y efectos.json."""
+    base = os.path.join(trabajo, "render3d")
+    if not os.path.isdir(base) or os.path.islink(base):
+        return []
+    out = []
+    for f in sorted(os.listdir(base)):
+        d, p = os.path.join(base, f), os.path.join(base, f, "proyecto")
+        if os.path.isdir(d) and not os.path.islink(d) and os.path.isdir(p) and not os.path.islink(p) and os.path.isfile(os.path.join(d, "video.mp4")):
+            out.append(p)
+    return out
+
+
 def intermedios(trabajo, anidado=True):
     """Las rutas que se pueden borrar de un TRABAJO entregado (carpetas y archivos, sin enlaces simbólicos seguidos)."""
     out = []
@@ -184,7 +208,9 @@ def intermedios(trabajo, anidado=True):
         p = os.path.join(trabajo, n)
         if not os.path.isdir(p):
             continue
-        if n == "segs" or n.startswith("segs_") or n == "clips" or (n.startswith("clips_") and not n.startswith("clips_maqueta")):
+        if n == "render3d" and anidado:
+            out += intermedios_3d(trabajo)
+        elif n == "segs" or n.startswith("segs_") or n == "clips" or (n.startswith("clips_") and not n.startswith("clips_maqueta")):
             out.append(p)
         elif n == "hf" and not os.path.islink(p):
             for proy in sorted(os.listdir(p)):

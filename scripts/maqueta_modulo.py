@@ -18,6 +18,9 @@ falta); contrato en referencias/diseno/maqueta3d.md («Añadir vocabulario»). A
          cuadros, o que usa azar, falla aquí.
        · tiempo por cuadro (aviso por encima de 3 s);
        · hoja de contacto 9:16 y 4:5 (para mirarla UNA vez).
+     Las hojas se dibujan en dos tandas, a la vez (m582: un proceso por hoja; ≈ 12 s en vez de ≈ 23): primero el seek
+     directo y el recorrido; luego la hoja sin el módulo, el 4:5, la otra hora y el estilo claro. El resultado y los
+     mensajes son los de siempre; MAQUETA_MODULO_EN_FILA=1 las dibuja de una en una.
      Un `objeto` se prueba con la primera pieza del catálogo que lo `usa` (si la pieza lleva `objeto`, dibujando ESE
      objeto); una `anotacion`, con su ejemplo en `anotaciones` (de t = 0.6 a t + lo que dure su ejemplo); un `mundo` se prueba con --maqueta (una
      maqueta que lo use); sin ella, solo lint y ficha (aviso).
@@ -592,7 +595,8 @@ def sin_cosas(R, tipo):
 
 
 # ---------- m299 / m374 · la carpeta del check: solo se borra lo que escribe el check ----------
-ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "maqueta.json", "maqueta_check.json", "maqueta_otra_hora.json", "check.json", "sin", "maqueta_sin.json")
+ESCRIBE = ("directo", "9x16", "4x5", "otra_hora", "claro", "sin", "maqueta.json", "maqueta_check.json", "maqueta_directo.json", "maqueta_otra_hora.json",
+           "maqueta_claro.json", "maqueta_sin.json", "check.json")
 
 
 def limpiar(dest, conservar=None):
@@ -634,6 +638,47 @@ def cuadros(ruta, tiempos, salida, formato, hoja):
     pref = M3.carpeta_de(formato)
     pngs = {round(float(t), 3): os.path.join(salida, "%s_t%07.3f.png" % (pref, round(float(t), 3))) for t in tiempos}
     return rc, seg, pngs, buf.getvalue()
+
+
+MARCA_HIJO = "@@cuadros "   # m582: la línea con que el proceso de una hoja devuelve su resultado
+
+
+def cuadros_aparte(ruta, tiempos, salida, formato, hoja):
+    """m582 · lo mismo que `cuadros`, en OTRO proceso de Python: recibe el catálogo en memoria de este (con el módulo ya
+    inyectado) y el motor (--motor), dibuja y devuelve lo mismo. Así varias hojas del check se dibujan a la vez sin
+    compartir nada (ni el catálogo ni la salida capturada). → (rc, segundos, {t: png}, salida de texto)."""
+    pedido = {"vocab": M3.vocabulario(), "motor": M3.MOTOR, "ruta": ruta, "tiempos": list(tiempos), "salida": salida, "formato": formato, "hoja": hoja}
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "_cuadros"], input=json.dumps(pedido), capture_output=True, text=True)
+    linea = next((l for l in reversed((p.stdout or "").splitlines()) if l.startswith(MARCA_HIJO)), None)
+    try:
+        r = json.loads(linea[len(MARCA_HIJO):])
+    except (TypeError, ValueError):
+        r = {"rc": 1, "seg": 0.0, "out": "FALLA el proceso de la hoja no devolvió su resultado (código %d): %s" % (p.returncode, ((p.stderr or "") + (p.stdout or "")).strip()[-300:])}
+    pref = M3.carpeta_de(formato)
+    pngs = {round(float(t), 3): os.path.join(salida, "%s_t%07.3f.png" % (pref, round(float(t), 3))) for t in tiempos}
+    return r["rc"], r["seg"], pngs, r["out"]
+
+
+def _hijo():
+    """El otro lado de `cuadros_aparte` (`maqueta_modulo.py _cuadros`, con el pedido en JSON por la entrada)."""
+    d = json.load(sys.stdin)
+    M3.MOTOR = d["motor"]
+    M3._VOCAB["v"] = d["vocab"]
+    rc, seg, _, out = cuadros(d["ruta"], d["tiempos"], d["salida"], d["formato"], d["hoja"])
+    sys.stdout.write("\n" + MARCA_HIJO + json.dumps({"rc": rc, "seg": seg, "out": out}) + "\n")
+    return 0
+
+
+def tanda(pedidos):
+    """m582 · varias hojas A LA VEZ: pedidos = {nombre: (ruta, tiempos, salida, formato, hoja)} → {nombre: (rc, segundos,
+    {t: png}, salida)}. Un hilo y un proceso por hoja (cada una en su carpeta). MAQUETA_MODULO_EN_FILA=1: de una en una y
+    en este proceso, como antes de m582 (para comparar, o en una máquina que no aguanta varios navegadores)."""
+    if os.environ.get("MAQUETA_MODULO_EN_FILA") or len(pedidos) < 2:
+        return {k: cuadros(*v) for k, v in pedidos.items()}
+    import concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(pedidos)) as pool:
+        futuros = {k: pool.submit(cuadros_aparte, *v) for k, v in pedidos.items()}
+        return {k: f.result() for k, f in futuros.items()}
 
 
 PSNR_APENAS = 48.0   # m453: con y sin el módulo, por encima de esto la diferencia es de unos pocos píxeles
@@ -758,10 +803,13 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
         ruta_d = os.path.join(dest, "maqueta_directo.json")
         with open(ruta_d, "w", encoding="utf-8") as fh:
             json.dump(dict(m, _prueba={"tiempos": []}), fh, ensure_ascii=False, indent=1)
-    rc1, s1, png1, out1 = cuadros(ruta_d, [foco], os.path.join(dest, "directo"), "9:16", False)
     # 2) recorrido: la misma página dibuja antes, foco y después (más los de la hoja): foco llega tras otro seek
+    # m582: las dos a la vez (cada una en su proceso y su carpeta); antes iban en fila
     ts2 = sorted(set(hoja) | {antes, foco, despues})
-    rc2, s2, png2, out2 = cuadros(ruta, ts2, os.path.join(dest, "9x16"), "9:16", True)
+    A = tanda({"directo": (ruta_d, [foco], os.path.join(dest, "directo"), "9:16", False),
+               "recorrido": (ruta, ts2, os.path.join(dest, "9x16"), "9:16", True)})
+    rc1, s1, png1, out1 = A["directo"]
+    rc2, s2, png2, out2 = A["recorrido"]
     for rc, out, que in ((rc1, out1, "seek directo"), (rc2, out2, "recorrido 9:16")):
         if rc:
             R["fallas"].append("%s: maqueta3d.py cuadro falló: %s" % (que, " | ".join(x for x in out.splitlines() if "FALLA" in x or "fuera" in x) or out.strip()[-300:]))
@@ -775,19 +823,47 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
         R["fallas"].append("pureza: el segundo %.2f dibujado directo y tras recorrer %.2f no es el mismo cuadro (PSNR %.1f dB < %.0f): "
                            "el módulo acumula estado entre cuadros o usa azar; lo que se ve en t se calcula de t (ctx.hash para el azar)"
                            % (foco, antes, db, PSNR_MIN))
-    # m453: ¿el módulo DIBUJA algo? El cuadro `foco` de la misma maqueta sin él: si sale idéntico, la hoja está vacía (una
-    # pieza fuera de cuadro, un evento que no hace nada en su ejemplo) aunque todo lo demás pase. Solo en la maqueta mínima
+    # m582 · LA SEGUNDA TANDA: las hojas que quedan (sin el módulo, 4:5, la otra hora, el estilo claro) no dependen una de
+    # otra y se dibujan a la vez; abajo se LEEN en el orden de siempre, con los mismos mensajes. La otra hora y el estilo
+    # claro solo se dibujaban si nada había fallado: se lanzan si hasta aquí no hay fallas y, si la hoja sin el módulo o
+    # el 4:5 fallan después, se descartan (su carpeta se borra) como si no se hubieran dibujado.
+    B, vacia, t_v, otra, nombre_h, ruta_c = {}, None, [], None, None, None
+    escala = (m.get("mundo") or {}).get("escala") or "pais"
+    con_horas = bool((M3.catalogo_estilos().get(m.get("estilo")) or {}).get("horas"))
+    quiere_otra = (escala in ("esquema", "ciudad") or con_horas) and not m.get("tramos")
+    quiere_claro = escala == "pais" and not con_horas and not m.get("tramos") and estilo_oscuro(m.get("estilo")) and ESTILO_CLARO in M3.catalogo_estilos()
     if not maqueta:
         vacia = sin_modulo(m, clase, tipo)
         if vacia is not None:
             ruta_v = os.path.join(dest, "maqueta_sin.json")
             with open(ruta_v, "w", encoding="utf-8") as fh:
                 json.dump(vacia, fh, ensure_ascii=False, indent=1)
+            t_v = [foco] + ([t_ for t_ in (hoja[1], hoja[-1]) if t_ != foco and t_ in png2] if clase != "pieza" and len(hoja) > 1 else [])
+            B["sin"] = (ruta_v, t_v, os.path.join(dest, "sin"), "9:16", False)
+    B["4x5"] = (ruta, hoja, os.path.join(dest, "4x5"), "4:5", True)
+    if not R["fallas"] and quiere_otra:
+        otra, nombre_h = otra_hora(m)
+        if otra is not None:
+            ruta_o = os.path.join(dest, "maqueta_otra_hora.json")
+            with open(ruta_o, "w", encoding="utf-8") as fh:
+                json.dump(otra, fh, ensure_ascii=False, indent=1)
+            B["otra_hora"] = (ruta_o, hoja, os.path.join(dest, "otra_hora"), "9:16", True)
+    if not R["fallas"] and quiere_claro:
+        clara = json.loads(json.dumps(m))
+        clara["estilo"] = ESTILO_CLARO
+        ruta_c = os.path.join(dest, "maqueta_claro.json")
+        with open(ruta_c, "w", encoding="utf-8") as fh:
+            json.dump(clara, fh, ensure_ascii=False, indent=1)
+        B["claro"] = (ruta_c, hoja, os.path.join(dest, "claro"), "9:16", True)
+    B = tanda(B)
+    # m453: ¿el módulo DIBUJA algo? El cuadro `foco` de la misma maqueta sin él: si sale idéntico, la hoja está vacía (una
+    # pieza fuera de cuadro, un evento que no hace nada en su ejemplo) aunque todo lo demás pase. Solo en la maqueta mínima
+    if not maqueta:
+        if vacia is not None:
             # un evento puede no verse justo en `foco`: `acelerar` se nota en dónde queda el carro después, y `trazar` ya
             # terminó de pintar lo que cabe en cuadro (sin el evento el trazo sale entero): se mira también al 25 % y al final,
             # y cuenta el momento que MÁS difiere
-            t_v = [foco] + ([t_ for t_ in (hoja[1], hoja[-1]) if t_ != foco and t_ in png2] if clase != "pieza" and len(hoja) > 1 else [])
-            rcv, _, pngv, outv = cuadros(ruta_v, t_v, os.path.join(dest, "sin"), "9:16", False)
+            rcv, _, pngv, outv = B["sin"]
             dvs = [] if rcv else [psnr(png2[t_], pngv[t_]) for t_ in t_v]
             dv = None if (rcv or any(x is None for x in dvs)) else min(dvs)
             if rcv or dv is None:
@@ -803,7 +879,7 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
     R["s_por_cuadro"] = round(max(por, 0.0), 2)
     if por > S_POR_CUADRO_AVISO:
         R["avisos"].append("lento: ≈ %.1f s por cuadro (aviso desde %.0f s): un video de 45 s son 1,350 cuadros" % (por, S_POR_CUADRO_AVISO))
-    rc3, s3, _, out3 = cuadros(ruta, hoja, os.path.join(dest, "4x5"), "4:5", True)
+    rc3, s3, _, out3 = B["4x5"]
     if rc3:
         R["fallas"].append("4:5: maqueta3d.py cuadro falló: %s" % (" | ".join(x for x in out3.splitlines() if "FALLA" in x) or out3.strip()[-300:]))
     for sub, fmt in (("9x16", "9x16"), ("4x5", "4x5")):
@@ -814,17 +890,17 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
     # a la otra hora DE VERDAD (m279: de día ↔ de noche en el estilo con horas; antes salía «dia · dia»). Corre en los
     # mundos de cerca y siempre que el estilo declare `horas` (m299). Un aviso si no resuelve; la hoja, en hojas[]
     # (`…/otra_hora/hoja_9x16.jpg`): se mira junto con la primera.
-    escala = (m.get("mundo") or {}).get("escala") or "pais"
-    con_horas = bool((M3.catalogo_estilos().get(m.get("estilo")) or {}).get("horas"))
-    if not R["fallas"] and (escala in ("esquema", "ciudad") or con_horas) and not m.get("tramos"):
-        otra, nombre_h = otra_hora(m)
+    if R["fallas"]:   # m582: lo que se dibujó por adelantado y ya no toca (la hoja sin el módulo o el 4:5 fallaron)
+        for nombre, json_ in (("otra_hora", "maqueta_otra_hora.json"), ("claro", "maqueta_claro.json")):
+            if nombre in B:
+                shutil.rmtree(os.path.join(dest, nombre), ignore_errors=True)
+                if os.path.isfile(os.path.join(dest, json_)):
+                    os.remove(os.path.join(dest, json_))
+    if not R["fallas"] and quiere_otra:
         if otra is None:
             R["avisos"].append("sin la otra hora: %s" % nombre_h)
         else:
-            ruta_o = os.path.join(dest, "maqueta_otra_hora.json")
-            with open(ruta_o, "w", encoding="utf-8") as fh:
-                json.dump(otra, fh, ensure_ascii=False, indent=1)
-            rc4, s4, _, out4 = cuadros(ruta_o, hoja, os.path.join(dest, "otra_hora"), "9:16", True)
+            rc4, s4, _, out4 = B["otra_hora"]
             h = os.path.join(dest, "otra_hora", "hoja_9x16.jpg")
             if rc4 or not os.path.isfile(h):
                 R["avisos"].append("la otra hora (%s) no se pudo dibujar: %s" % (nombre_h, (" | ".join(x for x in out4.splitlines() if "FALLA" in x) or out4.strip()[-200:])))
@@ -833,13 +909,8 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
                 R["avisos"].append("otra hora dibujada (%s; la primera: %s): mira las dos hojas" % (nombre_h, poner_hora(json.loads(json.dumps(m)))))
     # m411: a escala pais la hoja sale en el estilo de la maqueta (de ordinario noche); una pieza para un estilo claro no se
     # podía revisar de día. Si el fondo del estilo es oscuro, la misma maqueta también en ESTILO_CLARO (`…/claro/hoja_9x16.jpg`)
-    if not R["fallas"] and escala == "pais" and not con_horas and not m.get("tramos") and estilo_oscuro(m.get("estilo")) and ESTILO_CLARO in M3.catalogo_estilos():
-        clara = json.loads(json.dumps(m))
-        clara["estilo"] = ESTILO_CLARO
-        ruta_c = os.path.join(dest, "maqueta_claro.json")
-        with open(ruta_c, "w", encoding="utf-8") as fh:
-            json.dump(clara, fh, ensure_ascii=False, indent=1)
-        rc5, _, _, out5 = cuadros(ruta_c, hoja, os.path.join(dest, "claro"), "9:16", True)
+    if not R["fallas"] and quiere_claro:
+        rc5, _, _, out5 = B["claro"]
         h = os.path.join(dest, "claro", "hoja_9x16.jpg")
         if rc5 or not os.path.isfile(h):
             R["avisos"].append("la hoja en estilo %s no se pudo dibujar: %s" % (ESTILO_CLARO, (" | ".join(x for x in out5.splitlines() if "FALLA" in x) or out5.strip()[-200:])))
@@ -894,6 +965,8 @@ def parse_mira(txt):
 
 
 def main():
+    if sys.argv[1:2] == ["_cuadros"]:   # m582: el proceso de una hoja (lo lanza `cuadros_aparte`)
+        return _hijo()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd")
     for nombre in ("check", "registrar"):

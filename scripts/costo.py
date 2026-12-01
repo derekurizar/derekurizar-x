@@ -39,15 +39,28 @@ escribe en memoria/). Va al cerrar cada pieza, después de registrarla con memor
   --trabajo  la carpeta de sesión de la pieza (sesiones/<…>) cuando el slug no basta para hallarla
   --reasignar  deja que una corrida ya registrada con OTRA pieza pase a esta (sin él, memoria.py se niega: m362)
   --entrega  la carpeta entregada: con su guion.json mide `minutos_pieza`, el reloj desde que arrancó la primera
-             corrida hasta la entrega (incluye voz, render y esperas; se omite si no cae entre 0 y 24 h). Pásala
-             siempre: sin ella la agenda solo sabe cuánto tardaron los agentes («solo agentes» en sus órdenes)
+             corrida hasta la entrega SIN los huecos de más de 30 min en los que no trabajó nadie (m590: una noche de
+             espera no es reloj de la pieza; se omite si la entrega es anterior a la corrida o cae más de 7 días
+             después). Pásala siempre: sin ella no hay reloj de la pieza
+
+Lo que se trabajó de verdad (m590). Además del reloj de cada corrida (`minutos`: del primer al último mensaje de sus
+agentes, con las esperas dentro), cada entrada guarda `minutos_activos`: los minutos en que al menos un agente de esa
+corrida estaba trabajando (agentes en paralelo no cuentan doble; un hueco de más de 30 min dentro de un agente es
+espera y no cuenta). Con el TRABAJO de la pieza (--trabajo, o el de sus corridas) se suman dos cosas más:
+  · los agentes que la SESIÓN lanzó sueltos para esa pieza (la investigación: historia-investigador, historia-verificador…;
+    <sesión>/subagents/agent-*.jsonl cuyo trabajo más nombrado es el de la pieza) van como una entrada propia, con
+    run «sesion-<sesión>-<pieza>» y workflow «sesion»;
+  · los pasos de <TRABAJO>/producir.log (tiempos, escuchar, render, montar, la entrega; lo escribe scripts/producir.py)
+    van en `minutos_producir`, igual en todas las entradas de la pieza.
+`scripts/agenda.py` planifica con esos minutos activos (corridas + sesión + producir) cuando todas las entradas de una
+pieza los traen; si no, con lo de antes (`minutos_pieza` o la suma de `minutos`).
   --dry-run  imprime lo que guardaría y no escribe nada
 
 Cada corrida es una entrada de memoria/costos.json → costos[] (registrar la misma corrida reemplaza):
   {pieza, flujo, run, workflow, fecha, inicio, fin, minutos (reloj de la corrida), agentes, completados, fallbacks,
    tokens {input, output, cache_read, cache_create, total}, herramientas, pico_alto,
    por_rol {<rol>: {agentes, tokens, salida, minutos}}, por_modelo {<modelo>: {agentes, tokens, salida}},
-   entrega?, minutos_pieza?, registrado}
+   minutos_activos, minutos_producir?, entrega?, minutos_pieza?, registrado}
 (rol = el tipo de agente; en un agente genérico, su etiqueta sin el número: plano-3 → plano). Los créditos de voz NO
 van aquí: ya están en el registro de cada pieza como `creditos_voz`. `scripts/agenda.py` lee las dos cosas para que
 cada orden de producción lleve la mediana medida de su flujo (con ≥ 3 mediciones) y no el estimado fijo.
@@ -72,6 +85,9 @@ import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PICO_AVISO = 150_000
+HUECO_MAX_S = 30 * 60      # m590: más de 30 min sin que nadie trabaje es espera (el usuario, la noche), no reloj de la pieza
+RELOJ_MAX_DIAS = 7         # una entrega más de 7 días después de la primera corrida no mide nada (una copia del repositorio)
+AGENTES_AJENOS = ("Explore", "Plan", "claude-code-guide", "statusline-setup")   # agentes de la sesión que no son de ninguna pieza
 ABREV = {"Bash": "bash", "Read": "read", "Write": "write", "Edit": "edit", "WebSearch": "search", "WebFetch": "fetch",
          "ToolSearch": "tsearch", "StructuredOutput": "out", "Agent": "agent", "Glob": "glob", "Grep": "grep"}
 
@@ -147,17 +163,23 @@ def trabajo_de_run(run_dir):
     journal = os.path.join(run_dir, "journal.jsonl")
     if not os.path.exists(journal):
         return None
-    cuenta = {}
     with open(journal, encoding="utf-8", errors="replace") as fh:
-        for ruta in re.findall(r"sesiones/[A-Za-z0-9_.\-/]+", fh.read()):
-            partes = ruta.rstrip("/.").split("/")
-            if "." in partes[-1]:
-                partes = partes[:-1]
-            # sesiones/<trabajo> o sesiones/serie-x/parte-N (la parte de una serie es su propio trabajo)
-            n = 3 if len(partes) >= 3 and re.match(r"^parte-\d+$", partes[2]) else 2
-            if len(partes) >= 2 and not partes[1].startswith("_"):
-                t = "/".join(partes[:n])
-                cuenta[t] = cuenta.get(t, 0) + 1
+        return trabajo_mas_nombrado(fh.read())
+
+
+def trabajo_mas_nombrado(texto):
+    """La carpeta sesiones/<trabajo> (o sesiones/serie-x/parte-N) que más nombra un texto: el journal de una corrida o el
+    transcript de un agente. None si no nombra ninguna."""
+    cuenta = {}
+    for ruta in re.findall(r"sesiones/[A-Za-z0-9_.\-/]+", texto):
+        partes = ruta.rstrip("/.").split("/")
+        if "." in partes[-1]:
+            partes = partes[:-1]
+        # sesiones/<trabajo> o sesiones/serie-x/parte-N (la parte de una serie es su propio trabajo)
+        n = 3 if len(partes) >= 3 and re.match(r"^parte-\d+$", partes[2]) else 2
+        if len(partes) >= 2 and not partes[1].startswith("_"):
+            t = "/".join(partes[:n])
+            cuenta[t] = cuenta.get(t, 0) + 1
     return max(sorted(cuenta), key=cuenta.get) if cuenta else None
 
 
@@ -208,17 +230,62 @@ def leer_jsonl(ruta):
                 continue
 
 
+# ---------- lo que se trabajó de verdad (m590) ----------
+def tramos_activos(marcas, hueco=HUECO_MAX_S):
+    """Las marcas de tiempo de alguien que trabaja → [(inicio, fin)…]: se parte donde pasan más de `hueco` segundos sin
+    ninguna marca (esa espera no es trabajo). Una marca sola es un tramo de 0 s."""
+    out = []
+    for m in sorted(x for x in marcas if x):
+        if out and (m - out[-1][1]).total_seconds() <= hueco:
+            out[-1][1] = m
+        else:
+            out.append([m, m])
+    return [(a, b) for a, b in out]
+
+
+def unir_tramos(tramos):
+    """La unión de varios tramos [(inicio, fin)…]: dos que se pisan (agentes en paralelo) cuentan una vez."""
+    out = []
+    for a, b in sorted(tramos):
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return [(a, b) for a, b in out]
+
+
+def minutos_de(tramos):
+    return round(sum((b - a).total_seconds() for a, b in unir_tramos(tramos)) / 60, 1)
+
+
+def reloj_sin_huecos(tramos, fin, hueco=HUECO_MAX_S):
+    """El reloj de una pieza: del primer tramo de trabajo a `fin` (la entrega), contando el trabajo y las pausas de hasta
+    `hueco` segundos entre un tramo y el siguiente (o la entrega); una pausa más larga no cuenta. → minutos, o None si
+    `fin` es anterior al primer tramo."""
+    T = [(a, min(b, fin)) for a, b in unir_tramos(tramos) if a <= fin]
+    if not T:
+        return None
+    total = sum((b - a).total_seconds() for a, b in T)
+    for (_, b), sig in zip(T, [a for a, _ in T[1:]] + [fin]):
+        pausa = (sig - b).total_seconds()
+        if 0 < pausa <= hueco:
+            total += pausa
+    return round(total / 60, 1)
+
+
 def analizar_agente(ruta):
     por_msg = {}  # message.id -> usage máximo por campo
     tools = {}
     modelos = {}  # message.model -> mensajes
     primero = ultimo = None
     pico = 0
+    marcas = []
     for d in leer_jsonl(ruta):
         t = ts(d.get("timestamp"))
         if t:
             primero = primero or t
             ultimo = t
+            marcas.append(t)
         if d.get("type") != "assistant":
             continue
         m = d.get("message") or {}
@@ -243,7 +310,8 @@ def analizar_agente(ruta):
     return {"turnos": len(por_msg), "tools": tools, "tokens": tot, "pico": pico,
             "modelo": max(modelos, key=modelos.get) if modelos else None,
             "inicio": primero.isoformat() if primero else None, "fin": ultimo.isoformat() if ultimo else None,
-            "segundos": (ultimo - primero).total_seconds() if primero and ultimo else 0}
+            "segundos": (ultimo - primero).total_seconds() if primero and ultimo else 0,
+            "tramos": tramos_activos(marcas)}   # m590: cuándo trabajó de verdad (sin sus esperas de más de 30 min)
 
 
 def analizar_run(run_dir):
@@ -288,9 +356,15 @@ def analizar_run(run_dir):
         except json.JSONDecodeError:
             pass
     lista = [dict(id=aid, **agentes[aid]) for aid in orden if "tokens" in agentes[aid]]
+    return dict({"run": run_id, "ruta": run_dir, "runner": runner, "fallbacks": fallidos}, **sumar_agentes(lista))
+
+
+def sumar_agentes(lista):
+    """Los totales de una lista de agentes analizados (los de una corrida, o los que la sesión lanzó sueltos)."""
     tot = {"input": 0, "output": 0, "cache_read": 0, "cache_create": 0}
     tools_tot = {}
     inicio = fin = None
+    tramos = []
     for a in lista:
         for k in tot:
             tot[k] += a["tokens"][k]
@@ -301,15 +375,81 @@ def analizar_run(run_dir):
             inicio = ti
         if tf and (fin is None or tf > fin):
             fin = tf
+        tramos += a.get("tramos") or []
     return {
-        "run": run_id, "ruta": run_dir, "runner": runner,
         "agentes": lista, "n_agentes": len(lista),
         "n_completados": sum(1 for a in lista if a.get("estado") == "completado"),
-        "fallbacks": fallidos, "tokens": tot, "tools": tools_tot,
+        "tokens": tot, "tools": tools_tot,
         "inicio": inicio.isoformat() if inicio else None, "fin": fin.isoformat() if fin else None,
         "minutos": round((fin - inicio).total_seconds() / 60, 1) if inicio and fin else 0,
+        "tramos": unir_tramos(tramos), "minutos_activos": minutos_de(tramos),
         "pico_alto": [a["label"] or a["id"] for a in lista if a["pico"] > PICO_AVISO],
     }
+
+
+def sesion_de_run(run_dir):
+    """La carpeta de la sesión de una corrida: <proyecto>/<sesión> (la corrida vive en <sesión>/subagents/workflows/<run>)."""
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(run_dir))))
+
+
+def agentes_de_sesion(sesion_dir, pieza, trabajo=None):
+    """m590 · los agentes que la SESIÓN lanzó sueltos (con Agent, fuera de un Workflow) para esa pieza: la investigación
+    y la verificación de /video-3d, un constructor a mano… Son <sesión>/subagents/agent-*.jsonl cuyo trabajo más nombrado
+    es el de la pieza. → la misma forma que analizar_run (sin agentes: None)."""
+    meta_pieza = norma_pieza(trabajo or pieza)
+    lista = []
+    for ruta in sorted(glob.glob(os.path.join(sesion_dir, "subagents", "agent-*.jsonl"))):
+        info = {"label": None, "phase": None, "estado": "completado"}
+        mj = {}
+        if os.path.exists(ruta[:-6] + ".meta.json"):
+            try:
+                mj = json.load(open(ruta[:-6] + ".meta.json", encoding="utf-8"))
+            except json.JSONDecodeError:
+                mj = {}
+        if mj.get("agentType") in AGENTES_AJENOS:
+            continue
+        with open(ruta, encoding="utf-8", errors="replace") as fh:
+            t = trabajo_mas_nombrado(fh.read())
+        if not t or not (t.rstrip("/") == trabajo.rstrip("/") if trabajo else es_de_pieza(t, meta_pieza)):
+            continue
+        info.update(label=mj.get("description"), agentType=mj.get("agentType"), estado="completado" if mj.get("finished", True) else "iniciado")
+        info.update(analizar_agente(ruta))
+        lista.append(dict(id=re.sub(r"^agent-|\.jsonl$", "", os.path.basename(ruta)), **info))
+    if not lista:
+        return None
+    sid = os.path.basename(sesion_dir.rstrip("/"))
+    return dict({"run": "sesion-%s-%s" % (sid[:8], meta_pieza), "ruta": sesion_dir, "runner": {"workflowName": "sesion"}, "fallbacks": 0},
+                **sumar_agentes(lista))
+
+
+def marcas_de_sesion(sesion_dir, desde, hasta):
+    """Las marcas de tiempo del transcript principal de la sesión (<proyecto>/<sesión>.jsonl) entre `desde` y `hasta`: lo
+    que la sesión hizo por su cuenta (la voz, las descargas, las preguntas al usuario). Sin transcript: []."""
+    ruta = sesion_dir.rstrip("/") + ".jsonl"
+    if not os.path.exists(ruta):
+        return []
+    out, patron = [], re.compile(r'"timestamp"\s*:\s*"([^"]+)"')
+    with open(ruta, encoding="utf-8", errors="replace") as fh:
+        for linea in fh:
+            m = patron.search(linea)
+            t = ts(m.group(1)) if m else None
+            if t and desde <= t <= hasta:
+                out.append(t)
+    return out
+
+
+def pasos_producir(trabajo):
+    """Los pasos de <TRABAJO>/producir.log (una línea JSON por paso corrido: scripts/producir.py) → [(inicio, fin, segundos)]."""
+    ruta = os.path.join(trabajo, "producir.log") if trabajo else None
+    if not ruta or not os.path.exists(ruta):
+        return []
+    out = []
+    for d in leer_jsonl(ruta):
+        a, b = ts(d.get("inicio")), ts(d.get("fin"))
+        if isinstance(d, dict) and a and b and b >= a:
+            seg = d.get("segundos")
+            out.append((a, b, float(seg) if isinstance(seg, (int, float)) and not isinstance(seg, bool) and seg >= 0 else (b - a).total_seconds()))
+    return out
 
 
 def rol_de(a):
@@ -339,35 +479,78 @@ def resumen_costo(r, pieza, flujo):
     ini = ts(r["inicio"])
     return {"pieza": pieza, "flujo": flujo, "run": r["run"], "workflow": (r.get("runner") or {}).get("workflowName"),
             "fecha": ini.astimezone().date().isoformat() if ini else None, "inicio": r["inicio"], "fin": r["fin"],
-            "minutos": r["minutos"], "agentes": r["n_agentes"], "completados": r["n_completados"], "fallbacks": r["fallbacks"],
+            "minutos": r["minutos"], "minutos_activos": r.get("minutos_activos", 0), "agentes": r["n_agentes"], "completados": r["n_completados"], "fallbacks": r["fallbacks"],
             "tokens": t, "herramientas": sum(r["tools"].values()), "pico_alto": len(r["pico_alto"]),
             "por_rol": por_rol, "por_modelo": por_modelo}
 
 
-def minutos_hasta_entrega(regs, entrega):
-    """El reloj de la pieza: de la primera corrida al guion.json (o carrusel.json) de la entrega. None si no se puede
-    medir o no cae entre 0 y 24 h (una entrega vieja o una copia del repositorio no miden nada)."""
+def minutos_hasta_entrega(regs, entrega, tramos=None):
+    """El reloj de la pieza: de la primera corrida al guion.json (o carrusel.json) de la entrega, SIN los huecos de más de
+    30 min en los que no trabajó nadie (m590: antes una noche de espera contaba; 11 de 27 piezas pasaban de 500 min).
+    `tramos` = cuándo se trabajó ([(inicio, fin)]: agentes, sesión, pasos de producir); sin ellos, el reloj de cada
+    corrida (de su `inicio` a su `fin`). None si no se puede medir: sin guion.json, una entrega anterior a la corrida o
+    más de RELOJ_MAX_DIAS después (una copia del repositorio no mide nada)."""
     marca = next((os.path.join(entrega, f) for f in ("guion.json", "carrusel.json") if os.path.isfile(os.path.join(entrega, f))), None)
-    inicios = [ts(x["inicio"]) for x in regs if ts(x.get("inicio"))]
-    if not marca or not inicios:
+    if tramos is None:
+        tramos = [(ts(x["inicio"]), ts(x.get("fin")) or ts(x["inicio"])) for x in regs if ts(x.get("inicio"))]
+    if not marca or not tramos:
         return None
     fin = _dt.datetime.fromtimestamp(os.path.getmtime(marca), _dt.timezone.utc)
-    m = (fin - min(inicios)).total_seconds() / 60
-    return round(m, 1) if 0 < m <= 24 * 60 else None
+    primero = min(a for a, _ in tramos)
+    if not 0 < (fin - primero).total_seconds() <= RELOJ_MAX_DIAS * 86400:
+        return None
+    m = reloj_sin_huecos(tramos, fin)
+    return m if m and m > 0 else None
 
 
-def registrar(runs_dir, pieza, flujo, entrega=None, dry_run=False, memoria_py=None, reasignar=False):
-    """--registrar: el resumen de cada corrida → un JSON temporal → memoria.py --costo (que escribe memoria/costos.json)."""
-    regs = []
+def registrar(runs_dir, pieza, flujo, entrega=None, dry_run=False, memoria_py=None, reasignar=False, trabajo=None):
+    """--registrar: el resumen de cada corrida → un JSON temporal → memoria.py --costo (que escribe memoria/costos.json).
+    Con el TRABAJO de la pieza (`trabajo`, o el único de sus corridas) suma los agentes sueltos de la sesión y los pasos
+    de producir.log (m590)."""
+    regs, tramos = [], []
     for run_dir in runs_dir:
         r = analizar_run(run_dir)
         if not r["agentes"]:
             print("ERROR: %s no tiene agent-*.jsonl" % run_dir, file=sys.stderr)
             return 1
         regs.append(resumen_costo(r, pieza, flujo))
+        tramos += r["tramos"]
+    activos_corridas = round(sum(x["minutos_activos"] for x in regs), 1)
+    # el TRABAJO de la pieza: el que se pasó o el único que nombran sus corridas (con dos distintos no se adivina)
+    if not trabajo:
+        nombrados = sorted({t for t in (trabajo_de_run(d) for d in runs_dir) if t})
+        trabajo = nombrados[0] if len(nombrados) == 1 else None
+    elif os.path.isabs(trabajo):
+        trabajo = os.path.relpath(trabajo, RAIZ)   # los transcripts nombran el trabajo relativo a la raíz (sesiones/…)
+    trabajo = trabajo.rstrip("/") if trabajo else None
+    sesiones = list(dict.fromkeys(sesion_de_run(d) for d in runs_dir))
+    activos_sesion = n_sesion = 0
+    if trabajo:
+        for sd in sesiones:   # la investigación y lo demás que la sesión lanzó suelto para esta pieza
+            rs = agentes_de_sesion(sd, pieza, trabajo)
+            if rs:
+                x = resumen_costo(rs, pieza, flujo)
+                x["minutos"] = x["minutos_activos"]   # entre un agente suelto y otro pasan horas: su reloj es lo que trabajaron
+                regs.append(x)
+                tramos += rs["tramos"]
+                activos_sesion, n_sesion = round(activos_sesion + x["minutos_activos"], 1), n_sesion + rs["n_agentes"]
+    pasos = pasos_producir(os.path.join(RAIZ, trabajo) if trabajo else None)
+    producir = round(sum(s for _, _, s in pasos) / 60, 1)
+    tramos += [(a, b) for a, b, _ in pasos]
+    if producir > 0:
+        for x in regs:
+            x["minutos_producir"] = producir
+    print("activos: corridas %s min%s%s = %s min" % (activos_corridas, " + sesión %s min (%d agente(s) sueltos)" % (activos_sesion, n_sesion) if n_sesion else "",
+                                                " + producir %s min (%d paso(s))" % (producir, len(pasos)) if pasos else "",
+                                                round(activos_corridas + activos_sesion + producir, 1)))
     if entrega:
         ent = os.path.abspath(entrega)
-        m = minutos_hasta_entrega(regs, ent)
+        marca = next((os.path.join(ent, f) for f in ("guion.json", "carrusel.json") if os.path.isfile(os.path.join(ent, f))), None)
+        if marca and tramos:   # lo que la sesión hizo por su cuenta entre la primera corrida y la entrega también es trabajo
+            fin_ent = _dt.datetime.fromtimestamp(os.path.getmtime(marca), _dt.timezone.utc)
+            for sd in sesiones:
+                tramos += tramos_activos(marcas_de_sesion(sd, min(a for a, _ in tramos), fin_ent))
+        m = minutos_hasta_entrega(regs, ent, tramos)
         rel_ent = os.path.relpath(ent, RAIZ)
         for x in regs:
             if not rel_ent.startswith(".."):
@@ -375,7 +558,7 @@ def registrar(runs_dir, pieza, flujo, entrega=None, dry_run=False, memoria_py=No
             if m is not None:
                 x["minutos_pieza"] = m
         if m is None:
-            print("AVISO: no mido el reloj hasta la entrega (%s sin guion.json, o la entrega no cae en las 24 h siguientes a la corrida)" % entrega)
+            print("AVISO: no mido el reloj hasta la entrega (%s sin guion.json, o la entrega es anterior a la corrida o cae más de %d días después)" % (entrega, RELOJ_MAX_DIAS))
     sys.stdout.flush()   # lo que sigue lo imprime memoria.py: que los avisos de aquí salgan antes
     fd, tmp = tempfile.mkstemp(prefix="costo_", suffix=".json")
     try:
@@ -403,8 +586,8 @@ def dur(seg):
 
 
 def imprimir(r):
-    print("run %s · %d agentes (%d completados) · %d fallback(s) · %s min · %s → %s" % (
-        r["run"], r["n_agentes"], r["n_completados"], r["fallbacks"], r["minutos"], (r["inicio"] or "")[11:19], (r["fin"] or "")[11:19]))
+    print("run %s · %d agentes (%d completados) · %d fallback(s) · %s min · activos %s min · %s → %s" % (
+        r["run"], r["n_agentes"], r["n_completados"], r["fallbacks"], r["minutos"], r.get("minutos_activos", r["minutos"]), (r["inicio"] or "")[11:19], (r["fin"] or "")[11:19]))
     if r["runner"]:
         rn = r["runner"]
         print("runner: status=%s · %s · %s tokens · %s tool calls · %s" % (
@@ -503,7 +686,7 @@ def main():
             print("ERROR: %s es de otro trabajo, no de la pieza %s; revisa --run (o usa --forzar si de verdad es suya)"
                   % ("; ".join("%s → %s" % x for x in ajenas), a.pieza), file=sys.stderr)
             return 1
-        return registrar(dirs, a.pieza, a.flujo, a.entrega, a.dry_run, reasignar=a.reasignar)
+        return registrar(dirs, a.pieza, a.flujo, a.entrega, a.dry_run, reasignar=a.reasignar, trabajo=a.trabajo)
     rs = []
     for run_dir in dirs:
         r = analizar_run(run_dir)
@@ -512,7 +695,8 @@ def main():
             return 1
         rs.append(r)
     if a.json:
-        json.dump(rs[0] if len(rs) == 1 else rs, sys.stdout, ensure_ascii=False, indent=1)
+        json.dump(rs[0] if len(rs) == 1 else rs, sys.stdout, ensure_ascii=False, indent=1,
+                  default=lambda o: o.isoformat() if hasattr(o, "isoformat") else str(o))   # los `tramos` son fechas
         print()
     else:
         for i, r in enumerate(rs):

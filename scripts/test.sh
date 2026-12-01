@@ -56,14 +56,31 @@ TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 N=0; FALLOS=0
 FIX=sesiones/_fixture   # fixture que copian los negativos (se cambia a _fixture_dato más abajo)
 
+# m582: cada paso() se cronometra (inicio, fin y nombre en $TIEMPOS) y al final salen los 15 más lentos, para saber en qué
+# se va la batería. Con bash >= 5 el reloj es EPOCHREALTIME (microsegundos); con el bash 3.2 de macOS, SECONDS (segundos).
+TIEMPOS="$TMP/tiempos.tsv"; : >"$TIEMPOS"
+
 paso() {  # paso "nombre" comando...
   N=$((N+1)); local nombre="$1"; shift
-  if "$@" >"$TMP/salida.log" 2>&1; then
+  local t0="${EPOCHREALTIME:-$SECONDS}" rc=0
+  "$@" >"$TMP/salida.log" 2>&1 || rc=$?   # el código se guarda aquí: tras `FALLOS=…`, `$?` ya valía 0 y el FALLO decía siempre «(exit 0)»
+  if [[ $rc -eq 0 ]]; then
     printf 'OK     %s\n' "$nombre"
   else
-    FALLOS=$((FALLOS+1)); printf 'FALLO  %s (exit %s)\n' "$nombre" "$?"
+    FALLOS=$((FALLOS+1)); printf 'FALLO  %s (exit %s)\n' "$nombre" "$rc"
     sed 's/^/       /' "$TMP/salida.log" | tail -15
   fi
+  printf '%s\t%s\t%s\n' "$t0" "${EPOCHREALTIME:-$SECONDS}" "$nombre" >>"$TIEMPOS"
+}
+
+# Los 15 pasos más lentos y cuánto suman los de 3D (los que llevan «3D», «maqueta» o «express» en el nombre)
+tiempos_resumen() {
+  [[ -s "$TIEMPOS" ]] || return 0
+  echo
+  awk -F'\t' '{ gsub(",", ".", $1); gsub(",", ".", $2); d = $2 - $1; tot += d; if ($3 ~ /3[Dd]|maqueta|express/) { t3 += d; n3++ } }
+    END { printf "[tiempos] %d pasos cronometrados · %.0f s en total · 3D (maqueta, /video-3d, express): %.0f s en %d pasos · los 15 más lentos:\n", NR, tot, t3, n3 }' "$TIEMPOS"
+  awk -F'\t' '{ gsub(",", ".", $1); gsub(",", ".", $2); printf "%.1f\t%s\n", $2 - $1, $3 }' "$TIEMPOS" | sort -t"$(printf '\t')" -k1,1 -rn | head -15 |
+    awk -F'\t' '{ printf "  %7.1f s  %s\n", $1, substr($2, 1, 150) }'
 }
 
 # negativo "nombre" "GATE" "código python que muta guion.json (argv[1])" ["comando shell extra con $S"]
@@ -2640,6 +2657,14 @@ if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py pureza con render
 fi
 paso "maqueta 3D: mundos pais, ciudad y esquema (escalas, recetas deterministas, M3D12, cámara por escala, sets de ciudad, el tablero de un puente m503 y los niveles del trébol m454)" python3 scripts/pruebas/maqueta_mundos.py
 paso "maqueta 3D: varios mundos por video en tramos (M3D13, partir, capa global, aviso por ventana, C3D12 y construir en video3d.py)" python3 scripts/pruebas/maqueta_tramos.py
+paso "maqueta 3D: lo que vive durante un fundido (m613, dentro de M3D13: marca, anotacion o cifra viva en el cruce falla con oficio 2 y avisa en lo anterior; la gemela en los dos tramos pasa; oscuro antes del segundo 8 avisa; el aplicar listo y el sismo entregado sigue pasando)" python3 scripts/pruebas/maqueta_cruces.py
+paso "maqueta 3D: el render sin tiempo ni disco de mas (m577 cuadros por paquetes, m579 union ultrafast, placa enlazada y proyecto/ borrado al entregar, m582 binario de HyperFrames resuelto una vez y paso() cronometrado)" python3 scripts/pruebas/maqueta_render_rapido.py
+paso "video 3D: el 4:5 se mira igual que el 9:16 (m614: storyboard y hojas de escena en los dos formatos a la vez, portada_4x5.png, entregar fechado; m582: las hojas del check de un modulo en tandas)" python3 scripts/pruebas/video3d_formatos.py
+if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py check en paralelo frente a uno en uno (RAPIDO=1)"; else
+  paso "maqueta_modulo.py check: las hojas en paralelo dan lo mismo que de una en una (m582, render)" python3 scripts/pruebas/video3d_formatos.py --render
+fi
+paso "maqueta 3D: el oficio visual (maqueta.oficio: por defecto 1, gate M3D1, viaja a tramos, capa y navegador; construir solo en TRABAJOS nuevos; ningun entregado lo lleva)" python3 scripts/pruebas/oficio.py
+paso "maqueta 3D: la capa de texto con oficio 2 (m604-m607: sub_no y respaldo de la cifra en estilos claros, la cifra oculta en los tramos, M3D5 sin tolerancia mientras la cifra entra, capa.js recoloca antes de apagar, continuo y seek puro; con oficio 1 todo igual)" python3 scripts/pruebas/maqueta_capa_oficio.py
 paso "maqueta 3D: la escena viva (fichas con nivel/contiene/animado/gente, M3D15–M3D19 con negativos, C3D14–C3D18 en video3d.py)" python3 scripts/pruebas/maqueta_escena.py
 paso "maqueta 3D: el relieve de pieza (perfil, plano, malla), los lugares que publica una pieza, el flujo que se ve, el aviso M3D20 y la maqueta mínima del banco" python3 scripts/pruebas/maqueta_relieve.py
 paso "maqueta 3D: sintaxis del motor y de sus módulos (node --check sobre motor.js, capa.js y cada <clase>/<tipo>.js)" bash -c 'd=$(mktemp -d); rc=0; for f in video/maqueta/motor.js video/maqueta/capa.js video/maqueta/placa.js video/maqueta/*/*.js; do case "$f" in */three/*) continue;; esac; cp "$f" "$d/x.mjs"; node --check "$d/x.mjs" >/dev/null 2>"$d/err" || { echo "FALLA sintaxis: $f"; head -4 "$d/err"; rc=1; }; done; exit $rc'
@@ -2653,6 +2678,12 @@ if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py flujo con render 
   paso "maqueta 3D: módulo flujo (lint, ficha, pureza) sobre el caso tráfico" python3 scripts/maqueta_modulo.py check piezas/flujo --maqueta video/maqueta/fixture/trafico.json
 fi
 paso "producir: la cadena común (mesa, propio, 3D, largo), la pausa por el plano y la reanudación" python3 scripts/pruebas/producir.py
+paso "producir --entregar (m592): entregar, memoria, costo y validate en orden, se detiene en el que falle, nunca en una maqueta, en smoke ni con voz falsa; la bitácora producir.log (m590)" python3 scripts/pruebas/producir_entregar.py
+paso "minutos activos (m590): tramos sin huecos de más de 30 min, agentes en paralelo una vez, la investigación suelta de la sesión, producir.log, el reloj de la pieza sin la noche, la agenda con los activos y M22" python3 scripts/pruebas/costos_activos.py
+paso "voz (m595): voz --plan lote por lote con cada lote descargado, voz --pendientes --plan, y voz-falsa que no pisa una voz real (--previa y --restaurar)" python3 scripts/pruebas/voz_plan.py
+paso "workflows de /video-3d con agentes simulados (m589, m594, m615): reanudar listo para copiar, reintento que fuerza solo una fase, Antes de la voz, 3C14 en el esquema, capas del estilo plano y el bloque común de solo núcleo" python3 scripts/pruebas/video3d_workflow.py
+paso "documentos de /video-3d que no se contradicen (m594): el último gate C3D y M3D sale del código, W15 muerde un rango viejo, las reglas 3C del esquema son las de la guía, un solo tope del constructor y una sola instrucción del digesto" python3 scripts/pruebas/rangos_gates.py
+paso "crítico 3D · regla 3C14 oficio (m615): video3d.py efectos con cada efecto y su segundo, los eventos sin sonido y el gancho mudo; la hoja 4:5 no borra las 9:16; la guía con sus seis preguntas" python3 scripts/pruebas/video3d_oficio.py
 paso "node --check hilo.js (envuelto en async function)" check_js hilo.js
 paso "node --check ideas.js (envuelto en async function)" check_js ideas.js
 paso "node --check dato.js (envuelto en async function)" check_js dato.js
@@ -2666,6 +2697,7 @@ paso "node --check video3d.js (envuelto en async function)" check_js video3d.js
 paso "node --check express.js (envuelto en async function)" check_js express.js
 paso "check_workflows.py (PALETAS, PLANTILLAS, HOOKS, BEATS, REQ, pesoX, MODOS, gráficos del informe W7–W8, bloque común W9, espejos de video.js W10, de historia.js W12 y de explica.js con su tabla MODOS W13)" python3 scripts/check_workflows.py
 
+tiempos_resumen
 echo
 echo "[test] $N pruebas · $FALLOS fallos"
 [[ $FALLOS -eq 0 ]] || exit 1

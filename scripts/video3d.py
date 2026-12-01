@@ -44,18 +44,26 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
   aplicar TRABAJO --elemento mundos.<mundo>.<pieza> --set claves:2.t=31.5      una pieza de mundo (m542); sus claves pueden
                                      llevar `dice` (una frase de la voz): `tiempos` las ancla a la voz real
   aplicar TRABAJO --elemento portada_t --set valor=S|evento [--quitar valor]   la portada (cuadro 0) con rastro (m415)
-  storyboard TRABAJO                 un cuadro por clave de cámara y por evento → storyboard/hoja.jpg (antes de la voz)
+  storyboard TRABAJO [--formato 9:16|4:5|ambos] [--sin-escenas]
+                                     un cuadro por clave de cámara y por evento, antes de la voz, en los DOS formatos a la
+                                     vez (m614): storyboard/hoja_9x16.jpg y storyboard_4x5/hoja_4x5.jpg; y una hoja
+                                     por mundo con su medida en escenas/<tramo>/ y escenas_4x5/<tramo>/ (lo mismo que
+                                     `maqueta3d.py escena --hoja`: no hace falta correrlo aparte)
+  efectos TRABAJO                    lo que suena y cuándo: cada efecto con su segundo y qué lo dispara, los eventos sin
+                                     sonido y el silencio más largo (la lista de la regla 3C14 del crítico; m615)
   voz | voz-falsa | descargar | partir | escuchar TRABAJO […]    → scripts/video.py (los mismos comandos de /video;
                                      escuchar = V11, la escucha independiente con whisper)
   tiempos TRABAJO                    la voz real → maqueta.json con los segundos reales (V6) + gates M3D
   render TRABAJO [--formato 9:16|4:5|ambos]           → render3d/<formato>/video.mp4 (scripts/maqueta3d.py)
   montar TRABAJO [--formato 9:16|4:5|ambos] [--sin-portada]   voz + música con ducking + efectos, −14 LUFS → salida/ (la mezcla
                                      de youtube.pista_final y el .srt de video.texto_srt: los de los demás flujos); con
-                                     el 9:16, la portada (salida/portada.png)
-  portada TRABAJO                    el cuadro cero en 9:16, sin subtítulos → salida/portada.png (lo llama montar)
-  entregar TRABAJO [--salida DIR] [--sin-4x5]
-        → videos3d/<fecha>-<slug>/ (video, 4:5, portada, guion, tiempos.json, fuentes.md, caption.md); sin el 4:5 falla,
-        salvo con --sin-4x5
+                                     cada formato, su portada (salida/portada.png, salida/portada_4x5.png)
+  portada TRABAJO [--formato 9:16|4:5|ambos]   el cuadro cero sin subtítulos, en 9:16 y en 4:5 → salida/portada.png y
+                                     salida/portada_4x5.png (lo llama montar)
+  entregar TRABAJO [--salida DIR] [--sin-4x5] [--conservar-intermedios]
+        → videos3d/<fecha>-<slug>/ (video, 4:5, las dos portadas, guion, tiempos.json, fuentes.md, caption.md); sin el
+        4:5 falla, salvo con --sin-4x5; al entregar borra render3d/<formato>/proyecto/ (los tramos, la placa y la capa:
+        m579), salvo con --conservar-intermedios o --salida
 
 Exit: 0 ok · 1 gate o paso fallido · 2 uso incorrecto.
 """
@@ -80,7 +88,8 @@ import maqueta3d as M3  # noqa: E402  (el catálogo del vocabulario: maqueta3d.p
 FPS = 30
 OBJETIVO_S, TOL = 45, 0.2            # duración por defecto y tolerancia de C3D9
 DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los demás videos (el tope de Shorts; usuario, 2026-11-15)
-ESCENAS = (4, 9)                     # contando el gancho y el cierre; el tope crece con la duración (SEG_POR_ESCENA)
+C3D_ULTIMO = 20                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
+ESCENAS = (4, 9)                     # contando el gancho y el cierre. El 9 NO es el tope del video: es el PISO del tope (C3D1: tope = max(9, duración objetivo // SEG_POR_ESCENA) → 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s)
 SEG_POR_ESCENA = 7                   # un video largo lleva las escenas que necesite: ≈ una cada 7 s del objetivo
 GANCHO_VOZ_S = 6.0                   # la voz del gancho (medido con /analyze-improve: ≤ 6 s)
 SFX_AVISO_S = 60.0                   # m403, m413: un video 3D más largo que esto sin ningún `sfx` sale mudo de efectos (C3D9 aviso)
@@ -110,6 +119,11 @@ RE_ATRIBUCION = re.compile(r"\b(?:seg[uú]n|de acuerdo con)\s+(?:(?:el|la|los|la
 # sueltas en un mundo, cifra en disputa sin atribuir) son FALLA en los TRABAJOS preparados desde ese día y AVISO en los
 # anteriores (un video ya entregado se puede retocar sin rehacer su guion), como V19 (m218).
 OLA_I_DESDE = "2026-11-30"
+# El OFICIO de la maqueta (auditoría 2026-12-01, m596–m609): lo que cambia CÓMO SE VE un video (cámara continua, sombras en
+# más estilos, objetos, grano, contraste de la capa…) solo entra en los TRABAJOS preparados desde ese día, porque
+# `construir` les pone `maqueta.oficio` (maqueta3d.OFICIO_MAX). Un video anterior no lo lleva: si se vuelve a renderizar,
+# sale igual que cuando se entregó (usuario, 2026-12-01: «no hay que cambiar ningún video existente»).
+OFICIO_DESDE = "2026-12-02"
 # C3D20 · el mapa es un momento (usuario, 2026-11-30, sobre «Chixoy hasta tu casa»: 62 de 101 s iban sobre el mapa del
 # país con líneas; «primero puede ver algo en 3D mostrando cómo es en realidad y quizá solo un momento el mapa con las
 # líneas para entenderlo»). Un mundo de escala `pais` es el MAPA: sirve para decir DÓNDE, un momento, después de haber
@@ -1609,10 +1623,17 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
     maqueta = {"version": 1, "video": True, "estilo": (g.get("estilo") or {}).get("id"), "paleta": st.get("paleta"), "fps": FPS,
                "duracion_s": total, "protagonista": g.get("protagonista"), "mundo": mundo, "camara": camara,
                "eventos": sorted(eventos, key=lambda v: v["t"]), "marcas": marcas, "capa": capa}
+    if str(st.get("fecha") or "") >= OFICIO_DESDE:
+        maqueta["oficio"] = M3.OFICIO_MAX   # el oficio vigente; ausente = 1 (como se veía hasta el 2026-12-01)
     if anotaciones:
         maqueta["anotaciones"] = anotaciones
     if isinstance(g.get("mundos"), dict):   # varios mundos: las escenas seguidas del mismo mundo forman un TRAMO
         maqueta = en_tramos(maqueta, g, segmentos, total, de_escena)
+        if M3.oficio(maqueta) >= 2:
+            # m613: con el oficio 2, una marca, una anotación o una cifra que por defecto vive hasta el final de su escena
+            # (= el límite de su tramo) termina medio fundido antes (y la que entra en el límite, medio fundido después),
+            # si le queda su tiempo de lectura; lo que no cabe lo dice M3D13. Sin `oficio`, la maqueta sale como siempre
+            M3.TR.recortar_cruces(maqueta, M3)
     tiempos = {"real": real, "total_s": total,
                "escenas": [{"n": x["n"], "off": x["off"], "dur": x["dur"], "fin_voz": round(x["fin_voz"], 3)} for x in tl]}
     return maqueta, tiempos, avisos
@@ -2026,7 +2047,7 @@ def cmd_guion(a):
     ruta = os.path.join(trabajo, "maqueta.json")
     escribir(ruta, maqueta)
     escribir(ruta_t, tiempos)
-    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real):
+    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real) + pistas_fundido(trabajo, g, maqueta):
         print("AVISO", x)
     f_mapa, av_mapa, l_mapa = revisar_mapa(st, maqueta, tiempos["total_s"], real=real)   # C3D20: con los segundos de la maqueta
     if l_mapa:
@@ -2035,8 +2056,8 @@ def cmd_guion(a):
         print("AVISO", x)
     for x in f_mapa:
         print("FALLA", x)
-    print("→ %s y %s (tiempos %s) · C3D1–C3D%s, V2–V5 ok" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
-                                                           "19; C3D20 falla" if f_mapa else "20"))
+    print("→ %s y %s (tiempos %s) · C3D1–C3D%d, V2–V5 ok%s" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
+                                                             C3D_ULTIMO, " salvo C3D20 (el mapa), que falla" if f_mapa else ""))
     rc = revisar_maqueta(ruta)
     return 1 if f_mapa or rc else 0
 
@@ -2079,6 +2100,41 @@ def pistas_lectura(trabajo, g, maqueta, estimado):
     return out
 
 
+def pistas_fundido(trabajo, g, maqueta):
+    """m613: lo que M3D13 encuentra vivo durante un fundido (maqueta_tramos.cruces: una marca, una anotación o una cifra
+    que sigue en pantalla mientras se cruzan dos mundos), con el `aplicar` listo: la `dura` que la hace terminar medio
+    fundido antes del límite, si le alcanza para leerse. Lo que ENTRA a medias no tiene arreglo de una clave (se ancla a
+    una frase posterior). → textos de aviso (la falla o el aviso lo da `maqueta3d.py check`)."""
+    import maqueta_tramos as TR
+    if not maqueta.get("tramos"):
+        return []
+    lista_de = {"marca": "marcas", "anotacion": "anotaciones", "cifra": "cifras"}
+    # lo que `construir` quita del elemento del guion (sus anclas) y lo que le pone (sus segundos): lo demás viaja igual
+    limpio = lambda o: {k: v for k, v in o.items() if k not in ("dice", "vez", "al", "hasta_dice", "hasta", "dura", "cifra", "t")}   # noqa: E731
+    out = []
+    for h in TR.cruces(maqueta)[0]:
+        if h["lado"] != "sale":
+            continue
+        clase = lista_de[h["clase"]]
+        obj = (maqueta["capa"].get("cifras") or [])[h["indice"]] if h["tramo"] is None else maqueta["tramos"][h["tramo"]][clase][h["indice"]]
+        donde = [(e["n"], i, o) for e in escenas_de(g) for i, o in enumerate(e.get(clase) or []) if isinstance(o, dict) and limpio(o) == limpio(obj)]
+        if len(donde) != 1:
+            continue   # no está en el guion tal cual (o está dos veces): se arregla a mano, con el mensaje del gate
+        n, i, o = donde[0]
+        dura = int(round((h["desde"] - h["t"]) * 1000) // 100) / 10.0   # hacia abajo, a décimas
+        nec = M3.lectura_s(o.get("valor"), o.get("rotulo")) if h["clase"] == "cifra" else M3.lectura_s(o.get("texto"), o.get("sub"))
+        que = "%s «%s» (escena %d)" % ({"marca": "marca", "anotacion": "anotación", "cifra": "cifra"}[h["clase"]], h["texto"], n)
+        if dura >= max(nec, 0.5):
+            out.append("%s: sigue en pantalla durante el fundido de los %.2f s (M3D13): termina medio fundido antes con dura=%.1f → "
+                       "python3 scripts/video3d.py aplicar %s --escena %d --elemento %s:%d --set dura=%.1f%s --por \"M3D13 viva durante el fundido\""
+                       % (que, h["limite"], dura, rel(trabajo), n, clase, i, dura, " --quitar hasta_dice" if o.get("hasta_dice") else ""))
+        else:
+            out.append("%s: sigue en pantalla durante el fundido de los %.2f s (M3D13) y no cabe acortarla (%.1f s antes del fundido para %.1f s "
+                       "de lectura): ánclala a una frase anterior (`dice`), pásala a la escena anterior o entra al mundo siguiente por `corte`"
+                       % (que, h["limite"], max(0.0, h["desde"] - h["t"]), nec))
+    return out
+
+
 def tiempos_clave(maqueta):
     """Los segundos que vale la pena mirar: cada clave de cámara, la mitad de cada evento y el cierre."""
     T = maqueta.get("tramos") or [maqueta]   # con varios mundos, lo de cada tramo (y el inicio de cada uno)
@@ -2096,26 +2152,69 @@ def tiempos_clave(maqueta):
     return sorted(set(out + cruces))
 
 
-def cuadros(ruta_maqueta, tiempos, salida, formato="9:16", hoja=True):
+def orden_cuadros(ruta_maqueta, tiempos, salida, formato="9:16", hoja=True):
     cmd = [sys.executable, MAQUETA3D, "cuadro", ruta_maqueta, "--salida", salida, "--formato", formato] + (["--hoja"] if hoja else [])
     for t in tiempos:
         cmd += ["--t", "%.2f" % t]
-    return subprocess.call(cmd)
+    return cmd
+
+
+def cuadros(ruta_maqueta, tiempos, salida, formato="9:16", hoja=True):
+    return subprocess.call(orden_cuadros(ruta_maqueta, tiempos, salida, formato, hoja))
+
+
+# m614 · el 4:5 se mira igual que el 9:16: la hoja del storyboard, la de cada mundo y la portada salen en los dos formatos.
+# Cada formato va en SU carpeta (la del 4:5 lleva este sufijo: storyboard_4x5/, escenas_4x5/, portada_4x5/): así los dos se
+# dibujan A LA VEZ sin pisarse los proyectos temporales, y el segundo formato casi no suma tiempo de reloj.
+SUFIJO_FORMATO = {"9:16": "", "4:5": "_4x5"}
+
+
+def en_paralelo(ordenes, rotulos=None):
+    """Varias órdenes de maqueta3d.py a la vez (una por formato, cada una con su carpeta de salida). Lo que imprime cada
+    una sale entero y en su orden cuando todas terminan (las líneas no se mezclan), con su `rotulo` delante si hay más de
+    una. → el peor código de salida."""
+    import concurrent.futures
+    if len(ordenes) == 1:
+        return subprocess.call(ordenes[0])
+    sys.stdout.flush()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(ordenes)) as pool:
+        hechos = list(pool.map(lambda c: subprocess.run(c, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True), ordenes))
+    for i, r in enumerate(hechos):
+        if rotulos:
+            print(rotulos[i])
+        sys.stdout.write(r.stdout or "")
+    sys.stdout.flush()
+    return max(abs(r.returncode) for r in hechos)
 
 
 def cmd_storyboard(a):
+    """La hoja del storyboard y una hoja por mundo con su medida (lo que dibuja `maqueta3d.py escena --hoja`); en 9:16
+    (storyboard/, escenas/) y en 4:5 (storyboard_4x5/, escenas_4x5/; m614, m615), los dos formatos a la vez.
+    `--formato 9:16|4:5` rehace solo ese; `--sin-escenas`, solo la hoja del storyboard."""
     trabajo = os.path.abspath(a.trabajo)
     ruta = os.path.join(trabajo, "maqueta.json")
     if not os.path.exists(ruta):
         return falla("falta maqueta.json: corre guion --check primero")
     maqueta = leer(ruta)
-    # se limpia antes de escribir: los cuadros de una versión anterior del guion no se mezclan con los de esta
-    for nombre in ("storyboard", "escenas"):
-        shutil.rmtree(os.path.join(trabajo, nombre), ignore_errors=True)
-    rc = cuadros(ruta, tiempos_clave(maqueta), os.path.join(trabajo, "storyboard"), a.formato)
-    if rc == 0 and maqueta.get("tramos") and not getattr(a, "sin_escenas", False):
+    fmts = formatos(a)
+    # las hojas de escena salen SIEMPRE (también con un solo mundo: escenas/único/): así nadie corre aparte
+    # `maqueta3d.py escena --hoja` después del storyboard (los workflows lo mandaban y se dibujaban dos veces)
+    con_escenas = not getattr(a, "sin_escenas", False)
+    # se limpia antes de escribir: los cuadros de una versión anterior del guion no se mezclan con los de esta. Solo las
+    # carpetas de los formatos que se rehacen (m615: rehacer el 4:5 no borra las hojas 9:16, ni al revés)
+    for f in fmts:
+        for nombre in ("storyboard", "escenas"):
+            shutil.rmtree(os.path.join(trabajo, nombre + SUFIJO_FORMATO[f]), ignore_errors=True)
+    rotulos = ["── %s%s ──" % (f, " (el feed: se revisa igual que el 9:16)" if f == "4:5" else "") for f in fmts] if len(fmts) > 1 else None
+    ts = tiempos_clave(maqueta)
+    if len(fmts) == 1:
+        rc = cuadros(ruta, ts, os.path.join(trabajo, "storyboard" + SUFIJO_FORMATO[fmts[0]]), fmts[0])
+    else:
+        rc = en_paralelo([orden_cuadros(ruta, ts, os.path.join(trabajo, "storyboard" + SUFIJO_FORMATO[f]), f) for f in fmts], rotulos)
+    if rc == 0 and con_escenas:
         # una hoja por mundo (6 cuadros de cada tramo) y su medida: lo que miran el director, el crítico y el usuario
-        subprocess.call([sys.executable, MAQUETA3D, "escena", ruta, "--formato", a.formato, "--hoja", "--salida", os.path.join(trabajo, "escenas")])
+        en_paralelo([[sys.executable, MAQUETA3D, "escena", ruta, "--formato", f, "--hoja", "--salida", os.path.join(trabajo, "escenas" + SUFIJO_FORMATO[f])]
+                     for f in fmts], rotulos)
     return rc
 
 
@@ -2223,7 +2322,7 @@ def cmd_tiempos(a):
     ruta = os.path.join(trabajo, "maqueta.json")
     escribir(ruta, maqueta)
     escribir(os.path.join(trabajo, "tiempos.json"), tiempos)
-    for x in avisos + pistas_lectura(trabajo, g, maqueta, estimado=False):
+    for x in avisos + pistas_lectura(trabajo, g, maqueta, estimado=False) + pistas_fundido(trabajo, g, maqueta):
         print("AVISO", x)
     for x in VD.V20_FALLAS:
         print("FALLA", x)
@@ -2294,6 +2393,71 @@ def efectos_de(trabajo, maqueta):
     return [(t, i) for t, i in (leer(fe) if os.path.exists(fe) else M3.efectos_de(maqueta))]
 
 
+def sonido_de(maqueta):
+    """m615: lo que suena y lo que no, con su segundo y qué lo dispara → [{t, sfx (o None), clase, que, tramo}] en orden.
+    Recorre lo mismo que M3.efectos_de (eventos, marcas y anotaciones de cada tramo; titulares, cifras, «Sígueme» y el
+    cierre de la capa): los que traen `sfx` son, uno por uno, su lista (lo coteja scripts/pruebas/video3d_oficio.py)."""
+    C = maqueta.get("capa") or {}
+    out = []
+
+    def sumar(o, clase, que, tramo=None):
+        if isinstance(o, dict) and o.get("t") is not None:
+            out.append({"t": round(float(o["t"]), 3), "sfx": o.get("sfx") or None, "clase": clase, "que": str(que or "").strip(), "tramo": tramo})
+
+    for tr in (maqueta.get("tramos") or [maqueta]):
+        tid = tr.get("id") if maqueta.get("tramos") else None
+        for e in tr.get("eventos") or []:
+            sumar(e, "evento", " · ".join(str(x) for x in (e.get("tipo"), e.get("pieza")) if x), tid)
+        for o in tr.get("marcas") or []:
+            sumar(o, "marca", o.get("texto"), tid)
+        for o in tr.get("anotaciones") or []:
+            sumar(o, "anotacion", " · ".join(str(x) for x in (o.get("tipo"), o.get("texto")) if x), tid)
+    for o in C.get("titulares") or []:
+        sumar(o, "titular", o.get("texto"))
+    for o in C.get("cifras") or []:
+        sumar(o, "cifra", " ".join(str(x) for x in (o.get("valor"), o.get("rotulo")) if x))
+    sumar(C.get("seguir"), "seguir", "«Sígueme» a mitad del video")
+    sumar(C.get("cierre"), "cierre", "la frase final")
+    return sorted(out, key=lambda x: (x["t"], x["clase"]))
+
+
+def cmd_efectos(a):
+    """m615 · `efectos TRABAJO`: la lista que el crítico coteja en su regla 3C14 («oficio»): cada efecto con su segundo y
+    qué lo dispara, los eventos que NO suenan, si suena el evento del cuadro cero y el silencio de efectos más largo.
+    Lee maqueta.json (la de `guion --check`, o la de `tiempos` con la voz real): no dibuja ni mezcla nada."""
+    trabajo = os.path.abspath(a.trabajo)
+    ruta = os.path.join(trabajo, "maqueta.json")
+    if not os.path.exists(ruta):
+        return falla("falta maqueta.json: corre guion --check primero")
+    maqueta = leer(ruta)
+    total = float(maqueta.get("duracion_s") or 0)
+    todo = sonido_de(maqueta)
+    suenan = [x for x in todo if x["sfx"]]
+    mudos = [x for x in todo if x["clase"] == "evento" and not x["sfx"]]
+    donde = lambda x: " [%s]" % x["tramo"] if x.get("tramo") else ""   # noqa: E731
+    print("sonido · %s · %.1f s · %d efecto(s) (los que `montar` mezcla; ids de design/sfx/catalogo.json)" % (rel(trabajo), total, len(suenan)))
+    for x in suenan:
+        print("  %6.2f s  %-10s %s %s%s" % (x["t"], x["sfx"], x["clase"], x["que"], donde(x)))
+    if mudos:
+        print("eventos SIN sonido (3C14: ¿alguno debería sonar?): %d" % len(mudos))
+        for x in mudos:
+            print("  %6.2f s  %-10s evento %s%s" % (x["t"], "—", x["que"], donde(x)))
+    else:
+        print("eventos sin sonido: ninguno")
+    cero = [x for x in todo if x["clase"] == "evento" and x["t"] <= EVENTO_GANCHO_S]
+    if not cero:
+        print("AVISO  el gancho no tiene un evento antes del segundo %g" % EVENTO_GANCHO_S)
+    elif any(x["sfx"] for x in cero):
+        print("gancho: el evento del cuadro cero suena (%s)" % ", ".join(x["sfx"] for x in cero if x["sfx"]))
+    else:
+        print("AVISO  el evento del cuadro cero NO suena (%s): el gancho entra mudo de efectos" % ", ".join(x["que"] for x in cero))
+    if total > 0:
+        marcas = [0.0] + [x["t"] for x in suenan] + [total]
+        hueco, desde = max((b - a_, a_) for a_, b in zip(marcas, marcas[1:]))
+        print("silencio de efectos más largo: %.1f s (del segundo %.1f al %.1f)" % (hueco, desde, desde + hueco))
+    return 0
+
+
 def portada_t(trabajo, maqueta):
     """m336: el segundo de la portada. Por contrato es el cuadro cero; `guion.portada_t` la mueve (segundos) o, con
     "evento", la pone al terminar el primer evento del gancho (el lago ya verde bajo «Atitlán se puso verde")."""
@@ -2307,30 +2471,35 @@ def portada_t(trabajo, maqueta):
     return round(min(max(0.0, float(pt)), float(maqueta.get("duracion_s") or 0) - 0.05), 2)
 
 
-def portada(trabajo):
-    """salida/portada.png: el cuadro cero del video en 9:16 (por contrato ya trae el titular y el evento del gancho,
-    M3D9), sin subtítulos, dibujado por el motor (`maqueta3d.py cuadro`): el mismo archivo que entregan los demás flujos
-    y el que caption.md pide como miniatura. → 0 ok."""
-    carpeta = os.path.join(trabajo, "portada")
+PORTADAS = {"9:16": "portada.png", "4:5": "portada_4x5.png"}   # m614: la del 4:5 es la miniatura del feed (Instagram, Facebook)
+
+
+def portada(trabajo, fmts=("9:16", "4:5")):
+    """salida/portada.png (9:16) y salida/portada_4x5.png (4:5, m614): el cuadro cero del video (por contrato ya trae el
+    titular y el evento del gancho, M3D9), sin subtítulos, dibujado por el motor (`maqueta3d.py cuadro`). La 9:16 es el
+    mismo archivo que entregan los demás flujos y el que caption.md pide como miniatura. Los dos formatos se dibujan a la
+    vez, cada uno en su carpeta (portada/, portada_4x5/). → 0 ok."""
     maqueta = leer(os.path.join(trabajo, "maqueta.json"))
     maqueta["capa"] = dict(maqueta["capa"], palabras=[])   # la portada va limpia: sin el subtítulo de la primera palabra
-    rm = os.path.join(carpeta, "maqueta.json")
-    escribir(rm, maqueta)
     t = portada_t(trabajo, maqueta)
-    if cuadros(rm, [t], carpeta, "9:16", hoja=False):
+    carpetas = {f: os.path.join(trabajo, "portada" + SUFIJO_FORMATO[f]) for f in fmts}
+    for f in fmts:
+        escribir(os.path.join(carpetas[f], "maqueta.json"), maqueta)
+    if en_paralelo([orden_cuadros(os.path.join(carpetas[f], "maqueta.json"), [t], carpetas[f], f, hoja=False) for f in fmts]):
         return falla("la portada no se dibujó (maqueta3d.py cuadro --t %.2f)" % t)
-    png = os.path.join(carpeta, "%s_t%07.3f.png" % (FORMATOS["9:16"][0], t))
-    if not os.path.exists(png):
-        return falla("la portada no se dibujó: falta %s" % rel(png))
-    dst = os.path.join(trabajo, "salida", "portada.png")
-    os.makedirs(os.path.dirname(dst), exist_ok=True)
-    shutil.copyfile(png, dst)
-    print("portada: el cuadro cero en 9:16, sin subtítulos → %s" % rel(dst))
+    for f in fmts:
+        png = os.path.join(carpetas[f], "%s_t%07.3f.png" % (FORMATOS[f][0], t))
+        if not os.path.exists(png):
+            return falla("la portada no se dibujó: falta %s" % rel(png))
+        dst = os.path.join(trabajo, "salida", PORTADAS[f])
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(png, dst)
+        print("portada: el cuadro cero en %s, sin subtítulos → %s" % (f, rel(dst)))
     return 0
 
 
 def cmd_portada(a):
-    return portada(os.path.abspath(a.trabajo))
+    return portada(os.path.abspath(a.trabajo), formatos(a) if getattr(a, "formato", None) else ("9:16", "4:5"))
 
 
 def cmd_montar(a):
@@ -2401,8 +2570,8 @@ def cmd_montar(a):
         print("video %s %.1f s · %.1f LUFS · %.1f dBTP → %s" % (f, VD.ffprobe_dur(video), mf["input_i"], mf["input_tp"], rel(video)))
     with open(os.path.join(sal, "subtitulos.srt"), "w", encoding="utf-8") as fh:
         fh.write(VD.texto_srt(*escenas_srt(maqueta, T)))
-    if "9:16" in formatos(a) and not a.sin_portada and portada(trabajo):
-        fallas.append("la portada (salida/portada.png) no se dibujó: video3d.py portada %s" % rel(trabajo))
+    if not a.sin_portada and portada(trabajo, formatos(a)):   # m614: la portada de cada formato que se monta
+        fallas.append("la portada (%s) no se dibujó: video3d.py portada %s" % (", ".join("salida/" + PORTADAS[f] for f in formatos(a)), rel(trabajo)))
     for x in fallas:
         print("FALLA", x)
     return 1 if fallas else 0
@@ -2428,6 +2597,14 @@ def cmd_entregar(a):
         faltan.append("falta salida/portada.png: corre montar (o video3d.py portada %s)" % rel(trabajo))
     if not os.path.exists(os.path.join(sal, "subtitulos.srt")):
         faltan.append("falta salida/subtitulos.srt: corre montar")
+    # m614: el 4:5 lleva su portada (la miniatura del feed). Gate fechado: FALLA en los TRABAJOS preparados desde
+    # OFICIO_DESDE; en los anteriores (su `montar` solo dibujaba la 9:16) es un AVISO y se entrega igual
+    if os.path.exists(os.path.join(sal, "video_4x5.mp4")) and not os.path.exists(os.path.join(sal, PORTADAS["4:5"])):
+        msg = "falta salida/%s (la portada del 4:5): python3 scripts/video3d.py portada %s --formato 4:5" % (PORTADAS["4:5"], rel(trabajo))
+        if str(st.get("fecha") or "") >= OFICIO_DESDE:
+            faltan.append(msg)
+        else:
+            print("AVISO", msg)
     if faltan:
         for x in faltan:
             print("FALLA", x)
@@ -2438,7 +2615,7 @@ def cmd_entregar(a):
     fecha_entrega = previas[-1][:10] if previas else datetime.date.today().isoformat()
     destino = os.path.abspath(a.salida or os.path.join(base3d, "%s-%s" % (fecha_entrega, st["slug"])))
     os.makedirs(destino, exist_ok=True)
-    for f in ("video.mp4", "video_4x5.mp4", "subtitulos.srt", "portada.png"):
+    for f in ("video.mp4", "video_4x5.mp4", "subtitulos.srt", "portada.png", PORTADAS["4:5"]):
         if os.path.exists(os.path.join(sal, f)):
             shutil.copyfile(os.path.join(sal, f), os.path.join(destino, f))
     shutil.copyfile(os.path.join(trabajo, "maqueta.json"), os.path.join(destino, "maqueta.json"))
@@ -2497,8 +2674,33 @@ def cmd_entregar(a):
     st["estado"], st["ruta"] = "listo", rel(destino)
     escribir(os.path.join(trabajo, "video3d.json"), st)
     print("→ %s" % rel(destino))
+    if not a.salida and not getattr(a, "conservar_intermedios", False):
+        podar_render(trabajo)
     print("registra: python3 scripts/memoria.py --video3d %s" % rel(destino))
     return 0
+
+
+def podar_render(trabajo):
+    """m579 · al ENTREGAR, los `render3d/<formato>/proyecto/` de ESTE trabajo se borran: los tramos grabados, la placa
+    encadenada y el proyecto de la capa (0.1–2.7 GB por video; `render` los rehace enteros cada vez, no guardan nada que se
+    reutilice). Se quedan render3d/<formato>/video.mp4 (lo usan `montar` y /inyectar-anuncio), render.log y efectos.json.
+    Qué es un intermedio lo dice podar_intermedios.intermedios_3d (el mismo criterio de `make podar-intermedios`, que es el
+    que limpia los trabajos entregados ANTES de esta regla, cuando el usuario lo decide). → bytes liberados."""
+    import podar_intermedios as PI
+    libres, hechos = 0, []
+    for p in PI.intermedios_3d(trabajo):
+        b = PI.tamano(p)
+        try:
+            shutil.rmtree(p)
+        except OSError as ex:
+            print("AVISO no se pudo borrar %s: %s" % (rel(p), ex))
+            continue
+        libres += b
+        hechos.append(os.path.relpath(p, trabajo))
+    if hechos:
+        print("intermedios del render borrados (%s): %s · quedan render3d/<formato>/video.mp4 y render.log (`entregar --conservar-intermedios` no los borra)"
+              % (PI.legible(libres), ", ".join(hechos)))
+    return libres
 
 
 CLASES_APLICAR = ("camara", "eventos", "marcas", "cifras", "anotaciones", "titular")
@@ -3049,10 +3251,14 @@ def main():
     s.add_argument("trabajo")
     s.add_argument("--sumar", required=True)
     s.add_argument("--refrescar", action="store_true", help="vuelve a tomar las cifras de ese archivo que ya estaban (cambió su corte, su unidad o su fuente)")
-    for nombre in ("digesto", "tiempos", "entregar", "portada"):
-        s = sub.add_parser(nombre)
+    for nombre in ("digesto", "tiempos", "entregar", "portada", "efectos"):
+        s = sub.add_parser(nombre, help="m615: lo que suena y cuándo (la lista de la regla 3C14 del crítico); lee maqueta.json" if nombre == "efectos" else None)
         s.add_argument("trabajo")
+        if nombre == "portada":
+            s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"), help="por defecto las dos: salida/portada.png y salida/portada_4x5.png (m614)")
         if nombre == "entregar":
+            s.add_argument("--conservar-intermedios", dest="conservar_intermedios", action="store_true",
+                           help="no borra render3d/<formato>/proyecto/ (tramos, placa y capa: m579); sin esto se borran al entregar")
             s.add_argument("--salida")
             s.add_argument("--sin-4x5", dest="sin_4x5", action="store_true",
                            help="entrega solo el 9:16 (sin esta bandera, que falte video_4x5.mp4 es una falla)")
@@ -3085,7 +3291,8 @@ def main():
     s = sub.add_parser("storyboard")
     s.add_argument("--sin-escenas", action="store_true", help="solo la hoja del storyboard, sin la hoja ni la medida de cada mundo")
     s.add_argument("trabajo")
-    s.add_argument("--formato", default="9:16", choices=("9:16", "4:5"))
+    s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"),
+                   help="por defecto los dos, a la vez: storyboard/ y escenas/ (9:16), storyboard_4x5/ y escenas_4x5/ (4:5; m614)")
     for nombre in ("render", "montar"):
         s = sub.add_parser(nombre)
         s.add_argument("trabajo")
@@ -3093,14 +3300,14 @@ def main():
         if nombre == "render":
             s.add_argument("--estimado", action="store_true")
         else:
-            s.add_argument("--sin-portada", dest="sin_portada", action="store_true", help="no vuelve a dibujar salida/portada.png")
+            s.add_argument("--sin-portada", dest="sin_portada", action="store_true", help="no vuelve a dibujar salida/portada.png ni salida/portada_4x5.png")
     a = p.parse_args()
     if not a.cmd:
         p.print_help()
         return 2
     return {"preparar": cmd_preparar, "datos": cmd_datos, "digesto": cmd_digesto, "guion": cmd_guion, "ganchos": cmd_ganchos,
             "storyboard": cmd_storyboard, "tiempos": cmd_tiempos, "render": cmd_render, "montar": cmd_montar,
-            "portada": cmd_portada, "entregar": cmd_entregar, "aplicar": cmd_aplicar,
+            "portada": cmd_portada, "entregar": cmd_entregar, "aplicar": cmd_aplicar, "efectos": cmd_efectos,
             "estilo": cmd_estilo, "serie": cmd_serie,
             "forma": lambda a: MODOS_3D.cmd_forma(argparse.Namespace(trabajo=a.trabajo, modo=None))}[a.cmd](a)
 

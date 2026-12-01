@@ -206,14 +206,14 @@ el motor y la proyección de los gates.
 | M3D3 | Cámara: claves crecientes desde `t = 0`, la distancia en la unidad de la escala (`dist_km` en pais, `dist_m` en ciudad y esquema) y en su rango, parámetros en rango, velocidad tope por tramo (paneo ≤ 0.85 de la distancia por segundo, giro ≤ 45°/s, cabeceo ≤ 30°/s, zoom ≤ ×3 por segundo; el pico de la curva es π/2 veces la media) y el ojo siempre por encima del suelo (más el despeje de su escala: 1.5 km, 6 m, 4 m) |
 | M3D4 (anotaciones) | Cada anotación cabe en el video, lo que dice se alcanza a leer (sus reglas → `textos`) y, si está atada al 3D (reglas → `anclas`), al menos la mitad de sus anclas está en cuadro ≥ 80 % de su ventana; ninguna sigue en pantalla cuando entra el cierre (M3D5) |
 | M3D4 | Cada marca cae dentro del cuadro, con su tarjeta bajo el titular vivo y su ancla sobre la banda de abajo, ≥ 80 % de su ventana, y dura lo que se tarda en leer (0.5 s + 0.3 s por palabra, mínimo 1.2 s); ≤ 3 marcas a la vez; dos tarjetas no se pisan |
-| M3D5 | Titulares y cifras: tiempo de lectura; dos titulares no se pisan; una cifra a la vez; la cifra no tapa una marca viva; nada sigue en pantalla cuando entra el cierre; `seguir` no cae sobre un titular |
+| M3D5 | Titulares y cifras: tiempo de lectura; dos titulares no se pisan; una cifra a la vez; la cifra no tapa una marca viva (≤ 20 % del tiempo que comparten y, con `oficio` ≥ 2, **nada** en los 0.5 s en que la cifra entra: m606); nada sigue en pantalla cuando entra el cierre; `seguir` no cae sobre un titular |
 | M3D6 | Cada evento cabe en la duración y su centro se ve en cámara ≥ 60 % de lo que dura (en una ruptura, sus frentes) |
 | M3D7 | `pie`, `handle`, `seguir` y `cierre` presentes (`aviso` es opcional); el pie nombra las fuentes de las capas del set que se usan (`fuente.json → pie_claves`): las del mundo (`capas` de su ficha: el relieve), las de las piezas (`capas` de su ficha o un parámetro con `capa`) y los lugares si hay marcas. Un set de ciudad pide «Mapzen» y «OpenStreetMap» |
 | M3D8 | Un estilo por mundo (ningún `estilo` por toma, pieza o evento; con tramos, `mundos.<id>.estilo`) |
 | M3D9 | El gancho es un evento que se VE en el cuadro 0: hay un evento visible en la portada (los que traen `adelanto` en su ficha: hoy `ruptura`, `onda`, `deslizar`, `resaltar`) con `t ≤ 0.1` y su origen cae dentro del cuadro en `t = 0` (aviso si ningún titular empieza en `t ≤ 0.1`: la portada saldría sin titular) |
 | M3D10 | Todo lo anterior se cumple en los dos formatos (9:16 y 4:5 encuadran distinto) |
 | M3D12 | Un `esquema` no se lee como un lugar real: lleva `capa.aviso` con «Esquema» (en modo pieza sin capa lo pone la mesa que lo aloja: aviso), y ni sus lugares (id y nombre, los de la receta y los de `mundo.lugares`) ni el texto de sus marcas llevan el nombre de un lugar real de `design/sets3d/guatemala/lugares.json` |
-| M3D13 | Tramos (un video con varios mundos, «Varios mundos: tramos»): `mundos` es {id: mundo} y no hay `mundo`; los tramos van seguidos de 0 a `duracion_s`, sin hueco ni encime, cada uno ≥ 2.5 s, en un mundo que existe; `transicion` es `corte`, `fundido` u `oscuro` (`fundido_s` 0.3–0.8, ≤ la mitad de cada tramo vecino); cámara, eventos, marcas y anotaciones viven dentro de su tramo; todo mundo se usa |
+| M3D13 | Tramos (un video con varios mundos, «Varios mundos: tramos»): `mundos` es {id: mundo} y no hay `mundo`; los tramos van seguidos de 0 a `duracion_s`, sin hueco ni encime, cada uno ≥ 2.5 s, en un mundo que existe; `transicion` es `corte`, `fundido` u `oscuro` (`fundido_s` 0.3–0.8, ≤ la mitad de cada tramo vecino); cámara, eventos, marcas y anotaciones viven dentro de su tramo; todo mundo se usa. **Los cruces (m613):** ninguna marca ni anotación sigue viva (ni entra) durante un `fundido` (medio `fundido_s` a cada lado del límite, donde se ven los dos mundos a la vez), salvo que la misma esté en los dos tramos; ninguna cifra entra o sale dentro del fundido (sí puede cruzarlo entera): FALLA con `oficio` ≥ 2, AVISO en las maquetas anteriores; con `oficio` ≥ 2 `video3d.construir` ya las aparta solo medio fundido del límite (`maqueta_tramos.recortar_cruces`) si les queda su tiempo de lectura, así que el gate solo falla por lo que no cabe o por una maqueta escrita a mano; el arreglo es acortar su `hasta` (`video3d.py guion --check` y `tiempos` imprimen el `aplicar … --set dura=X` listo) o anclarla antes. Un `oscuro` antes del segundo 8 solo avisa |
 | M3D20 (aviso) | El rótulo no tapa lo que señala: la tarjeta de una marca no cubre más de la mitad del tiempo que comparten en pantalla al actor que la cámara sigue, al protagonista ni a un actor que está junto a su ancla. No falla: propone subir `alto` o anclarla a un lado |
 | M3D11 | Separación: una marca con `separada_de` guarda ≥ 60 px en pantalla entre su ancla y el punto más cercano de esa pieza en ≥ 80 % de su ventana (en 9:16 y 4:5, o en el lienzo de la pieza). La falla dice cuántos px hubo y propone una cámara más cenital o más cercana |
 
@@ -279,6 +279,54 @@ Los geodatos: `python3 scripts/build_set3d.py guatemala [--check] [--capa reliev
   cuadro sale byte a byte igual en dos cargas distintas.
 - Ningún color escrito en el motor ni en la capa: salen de `design/sets3d/estilos.json` (con `@acento`, `@texto`,
   `@fondo3`… de la paleta) y entran como uniformes y variables CSS.
+
+### La capa de texto con oficio 2 (m604–m607, 2026-12-01)
+
+Todo lo de este apartado cambia cómo se ve un video, así que rige **solo si `maqueta.oficio` ≥ 2** (los TRABAJOS preparados
+desde el 2026-12-02; una maqueta sin la clave se dibuja como siempre y los fixtures no cambian ni un píxel). El interruptor
+vive en tres sitios y cualquier cambio futuro de la capa usa el mismo: en `capa.js`, `OF2` (de `MAQUETA.oficio`), que
+además pone la clase **`oficio-2` en `<html>`**; en `capa.css`, reglas que empiezan por `.oficio-2`; y en
+`estilos.json`, el bloque **`capa.oficio`** = `{"2": {clave: valor}}`, que pisa esas claves de la capa del estilo solo desde
+ese oficio (`maqueta3d.capa_de(estilo, oficio)`; nunca se cambia la clave suelta: la leen los videos entregados).
+
+- **Contraste en mundos claros (m604).** Los estilos de mundo claro con tinta crema (`dia`, `color`, `contorno`, `voxel`)
+  llevan `capa.oficio.2 = {sub_no: 0.58, cifra_respaldo: 0.45}` y `plano` (que también dibuja grises medios) solo
+  `sub_no: 0.55`. `sub_no` sube las palabras aún no dichas del subtítulo (`--subs-no`; antes .38: «en la ciudad.» casi
+  no se leía sobre el pasto o el pavimento). `cifra_respaldo` (`--cifra-respaldo`) pone detrás de la cifra una placa del
+  color de `--sombra` con esa opacidad, ceñida a su texto (`.oficio-2 .cifra::before`, con el `radio` del estilo): un
+  «66» crema sobre pavimento beige no se leía. Para que la placa (y la zona ocupada de m606) no salga más ancha que lo
+  que se lee, `capa.js` **ciñe la caja de la cifra a su texto** al medir (un bloque cuyo rótulo dobla renglón ocupa todo
+  su ancho máximo aunque sus renglones sean más cortos). `noche` y los tres de Blender (tinta oscura, `sub_no` .66 de siempre) no
+  llevan placa. Las dos variables viajan en `:root` y en cada ventana de `tinta_ventanas` (un video con tramos de
+  estilos distintos: la placa aparece sobre el mundo de día y se quita sobre el de noche).
+- **Un rótulo se recoloca antes de apagarse (m605).** Antes, la tarjeta de una marca que rozaba el titular bajaba de
+  opacidad en una rampa de 40 px (y el ancla que caía en la banda de abajo, en 60 px): con la cámara quieta quedaba a
+  medio alfa, ilegible. Con oficio 2: **el tallo se acorta** (hasta 18 px, o el suyo si era menor) para que la tarjeta
+  quede bajo el titular; solo si ni así cabe se apaga, **del todo**, en 6 px de avance (dentro del margen de 14 px que el
+  titular ya guardaba), y lo mismo el ancla que entra en la banda de abajo. La zona del titular **se anticipa**: pesa de 0 a 1 en
+  los 0.2 s anteriores a que el titular entre y se suelta en los 0.2 s siguientes a su salida, así que la tarjeta ya
+  se apartó (o se apagó, en 0.2 s) cuando el texto llega.
+- **La cifra viva es zona ocupada (m606).** La caja de la cifra (medida en el navegador), con 28 px de aire, cuenta como
+  el titular: la tarjeta de una marca —y la píldora de una `etiqueta`, vía `A.esquivar`, que `capa.js` solo expone con
+  oficio 2— **se corre a su derecha** sin soltar el tallo (el ancla queda a ≥ 18 px de su borde) ni salirse del margen
+  (junto a la columna de iconos del 9:16 casi nunca hay sitio); lo que así no libra **sube**: queda encima de la cifra,
+  con el tallo más largo a su lado. Se apaga, antes de tocarla, solo lo que ni así cabe: el rótulo cuyo tallo cruzaría
+  la caja (el ancla no está a su derecha) y el que tiene el punto debajo de la cifra (6 px dentro de su caja). El margen
+  derecho de las tarjetas junto a los iconos se angosta de a poco (40 px), no de golpe. También se anticipa
+  0.2 s. En un video con tramos las marcas viven en el tramo y la cifra en la capa global: con oficio 2 el tramo lleva
+  sus cifras **solo para medirlas** y `capa.js` deja ahí titulares y cifras en opacidad 0 (`MAQUETA.solo_mundo`; el
+  `visibility: hidden` del clip no basta, HyperFrames lo reescribe: en los videos con oficio 1 el titular de un tramo se
+  dibuja dos veces, en el tramo y en la capa, uno sobre otro; con oficio 2, una). El gate **M3D5** se endurece a la par
+  (arriba).
+- **Sin viudas en el rótulo de la cifra (m607):** `text-wrap: balance`, como el titular.
+- **Seek puro y sin saltos.** Nada se acumula entre cuadros: la posición en `t` sale de `t` (las ventanas de titulares y
+  cifras se conocen de antemano) y de la proyección de ese cuadro. Frente al tiempo, todo cambia en rampas de 0.2 s;
+  frente a la geometría (la cámara acerca el ancla a una zona), píxel a píxel. El límite que queda: lo que se apaga
+  porque la CÁMARA lo lleva a donde no cabe lo hace en 6 px de avance, no en un tiempo fijo (con la cámara quieta
+  justo en esa franja se vería a medias; la franja era de 40–60 px). Sin estado no hay otra: el motor solo proyecta el
+  cuadro que se pide.
+- Pruebas: `scripts/pruebas/maqueta_capa_oficio.py` (corre `capa.js` con node y un DOM de mentira: oficio 1 = la cuenta
+  de siempre; oficio 2 = recolocar, apagar, anticipar, continuidad y seek puro).
 
 ## Añadir vocabulario
 

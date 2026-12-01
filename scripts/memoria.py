@@ -98,7 +98,9 @@
   Lo que midió scripts/costo.py de una corrida de Workflow (m214; lo llama `costo.py --registrar`, no se escribe a mano) →
   memoria/costos.json → costos[] {pieza, flujo, run, workflow, fecha, inicio, fin, minutos, agentes, completados, fallbacks,
   tokens {input, output, cache_read, cache_create, total}, herramientas, pico_alto, por_rol {rol: {agentes, tokens, salida,
-  minutos}}, por_modelo {modelo: {agentes, tokens, salida}}, entrega?, minutos_pieza?, registrado}. ARCHIVO: una entrada o
+  minutos}}, por_modelo {modelo: {agentes, tokens, salida}}, minutos_activos?, minutos_producir?, entrega?, minutos_pieza?,
+  registrado} (m590: activos = lo que trabajaron los agentes sin esperas; los agentes sueltos de la sesión son una entrada
+  con run «sesion-…» y workflow «sesion»; minutos_pieza ya no cuenta los huecos de más de 30 min). ARCHIVO: una entrada o
   {"costos": [entradas]}. `pieza` (id o slug) se resuelve contra el registro de su flujo (la parte de una serie:
   <serie>-parte-N) y queda con su id; si no está registrada, se guarda como llegó, con aviso. Registrar la misma corrida
   (run) reemplaza. Los créditos de voz no van aquí: son el `creditos_voz` de cada registro. scripts/agenda.py lee los dos

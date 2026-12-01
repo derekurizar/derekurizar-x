@@ -7,7 +7,7 @@ comprueba que memoria/costos.json quedó como estaba).
 
   costo-resumen     costo.py: una corrida fabricada → la entrada de costos.json (tokens, por rol, por modelo, minutos)
   costo-slug        costo.py: la carpeta de un worktree (.claude/worktrees/x) se encuentra
-  costo-entrega     costo.py: el reloj hasta la entrega (y una entrega vieja no mide nada)
+  costo-entrega     costo.py: el reloj hasta la entrega sin los huecos de más de 30 min (m590; una entrega vieja no mide nada)
   costo-cli         costo.py --registrar --dry-run por la línea de comandos: no escribe; sin --pieza o con otro flujo, exit 2
   memoria-costo     memoria.py --costo: resuelve la pieza por slug, la misma corrida reemplaza, --dry-run no escribe
   costo-pieza       costo.py (m338/m351/m359/m362): la corrida de una pieza por su args.trabajo, nunca la última ajena;
@@ -154,10 +154,15 @@ def t_costo_entrega():
     ent = os.path.join(TMP, "entrega-a")
     g = poner(ent, "guion.json", {})
     t0 = datetime.datetime(2026, 11, 10, 15, 0, tzinfo=datetime.timezone.utc).timestamp()
+    # m590: el reloj ya no cuenta los huecos de más de 30 min en los que no trabajó nadie (la corrida va del minuto 0 al 30)
+    os.utime(g, (t0 + 50 * 60, t0 + 50 * 60))
+    ok(CO.minutos_hasta_entrega([c], ent) == 50.0, "reloj hasta la entrega con una pausa de 20 min: %s (va 50.0)" % CO.minutos_hasta_entrega([c], ent))
     os.utime(g, (t0 + 74 * 60, t0 + 74 * 60))
-    ok(CO.minutos_hasta_entrega([c], ent) == 74.0, "reloj hasta la entrega: %s (va 74.0)" % CO.minutos_hasta_entrega([c], ent))
+    ok(CO.minutos_hasta_entrega([c], ent) == 30.0, "una pausa de 44 min sin nadie trabajando no es reloj: %s (va 30.0)" % CO.minutos_hasta_entrega([c], ent))
     os.utime(g, (t0 + 3 * 86400, t0 + 3 * 86400))
-    ok(CO.minutos_hasta_entrega([c], ent) is None, "una entrega de tres días después no mide el reloj de la pieza")
+    ok(CO.minutos_hasta_entrega([c], ent) == 30.0, "una entrega de tres días después cuenta lo trabajado, no las noches: %s" % CO.minutos_hasta_entrega([c], ent))
+    os.utime(g, (t0 + 10 * 86400, t0 + 10 * 86400))
+    ok(CO.minutos_hasta_entrega([c], ent) is None, "una entrega de diez días después no mide el reloj de la pieza (una copia del repositorio)")
     os.utime(g, (t0 - 600, t0 - 600))
     ok(CO.minutos_hasta_entrega([c], ent) is None, "una entrega anterior a la corrida no mide nada")
     ok(CO.minutos_hasta_entrega([c], os.path.join(TMP, "no-existe")) is None, "sin guion.json no hay reloj")

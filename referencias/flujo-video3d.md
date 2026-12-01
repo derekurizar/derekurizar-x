@@ -41,28 +41,36 @@ entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
 | # | Paso | Comando |
 |---|---|---|
 | 1 | Preparar (con `--desde` reutiliza las cifras verificadas de una pieza ya investigada); la paleta (`--paleta`, por el tinte del tema, H8p) o `--musica-tema` (que trae la suya) es obligatoria y se valida antes de crear nada | `video3d.py preparar <slug> --tema "…" --musica-tema <tema>` |
-| 2 | Investigar y verificar lo que falte, incluidos los geodatos (qué se dibuja y de dónde sale); `historia.py digesto` y `hechos --check` sirven en un TRABAJO 3D (sin fotos). Brief: «El brief de la investigación», abajo | agentes de /historia; `video3d.py datos --sumar` (también los años de las fechas: `anio-AAAA`) |
+| 2 | Investigar y verificar lo que falte, incluidos los geodatos (qué se dibuja y de dónde sale); `historia.py digesto --para investigador\|verificador --eje <eje>` y `hechos --check` sirven en un TRABAJO 3D (sin fotos) y los agentes los corren. Brief: «El brief de la investigación», abajo | agentes de /historia; `video3d.py datos --sumar` (también los años de las fechas: `anio-AAAA`) |
 | 3 | Dirección visual por frase (idea visual, criterio, escala, estilo, mundo, el verbo del catálogo por oración); lo que falta, al constructor | Workflow `video3d`: `video3d-director` → `maqueta-constructor` |
 | 3b | **Referencia visual:** un verificador por mundo de cerca (cómo se ve el lugar, qué pasa ahí, con qué; lo que no se puede afirmar) → `verificacion_visual_<mundo>.json` | Workflow `video3d`: `historia-verificador` (≤ 3 a la vez) |
 | 4 | Ganchos: 5 candidatos con su cuadro renderizado; el crítico recomienda y **el usuario elige** (y el estilo, si la confianza es baja) | Workflow: `ganchos --check --cuadros` → para con `elegir_gancho` |
-| 5 | Guion: la narración de corrido primero; luego las escenas y el `caption` por plataforma | Workflow: el director, `guion --check` (C3D1–C3D20, V2–V5, M3D1–M3D19) |
+| 5 | Guion: la narración de corrido primero; luego las escenas y el `caption` por plataforma | Workflow: el director, `guion --check` (C3D1–C3D20, V2–V5, H37, M3D1–M3D21; los dos rangos salen de `video3d.C3D_ULTIMO` y `maqueta3d.M3D_ULTIMO`, y W15 de `check_workflows.py` falla si una guía o un workflow escribe otro) |
 | 6 | Storyboard: un cuadro por clave de cámara y evento (y uno en el cruce de cada fundido), más **una hoja y la medida de cada mundo** en `escenas/`; limpia sus carpetas antes de escribir | Workflow: `storyboard` (`--sin-escenas` deja solo la hoja) |
-| 7 | Crítico (retención y concordancia) y cierre: **el usuario elige el cierre** | Workflow: `video-critico` en «Modo 3D» → 5 cierres (`elegir_cierre`) |
-| 7b | **Revisión de escenas:** una hoja por mundo y su medida; el crítico puntúa detalle, vida, realismo y claridad; ≤ 2 vuelve al director o al constructor. Las mejoras probadas se aplican solas | `maqueta3d.py escena --hoja` · Workflow |
+| 7 | Crítico (retención, concordancia y oficio: 3C14 con `video3d.py efectos` y la hoja 4:5) y cierre: **el usuario elige el cierre** | Workflow: `video-critico` en «Modo 3D» → 5 cierres (`elegir_cierre`) |
+| 7b | **Revisión de escenas:** una hoja por mundo y su medida; el crítico puntúa detalle, vida, realismo y claridad; ≤ 2 vuelve al director o al constructor. Las mejoras probadas se aplican solas | `video3d.py storyboard` (deja también las hojas de escena, 9:16 y 4:5) · Workflow |
 | — | **Retoque visual** (la voz ya existe): cambia solo lo que se ve; lo que el crítico ve se corrige en la misma corrida (una pasada del director; `correcciones` suma lo que se vio en las hojas) y, si algo cambió, el crítico vuelve a mirar solo esos mundos (`segunda_lectura`: los puntajes del retorno son los de después de corregir). Con 5 o más mundos de cerca en `mundos`, el director trabaja de 3 en 3 | Workflow con `desde: "retoque_visual"` + `notas` [+ `mundos`, `correcciones`] |
-| 8 | Voz (ElevenLabs, El Faraon 4) y escucha independiente (V11) | `voz` → MCP → `descargar --estado` (o `--nodos` si el estado llegó en el chat) → `escuchar` |
+| 8 | Voz (ElevenLabs, El Faraon 4), lote por lote. La escucha independiente (V11) ya no es un paso suelto: la corre `producir` | `voz --plan` → MCP → `descargar --estado` por lote (o `--nodos` si el estado llegó en el chat); si el MCP se cae: `voz-mcp.md` § «Si el MCP se cae a mitad» |
 | 9 | Tiempos reales (si un gate M3D falla, se ajusta lo que se ve con `aplicar`, nunca a mano; ver «`aplicar`», abajo) | `tiempos` · `aplicar` |
 | 10 | Render en 9:16 y 4:5 | `render` |
 | 11 | Montaje: voz, música del tema con ducking, efectos, −14 LUFS; `.srt` y portada | `montar` |
-| 12 | Entrega en `videos3d/<fecha>-<slug>/` y registro (M21) | `entregar` → `memoria.py --video3d <entrega>` |
+| 9–12 | **En un comando** (m592): la cadena de producción y, al terminar, la entrega, el registro, el costo y `validate` | `producir <TRABAJO> --entregar` (`tiempos` → `escuchar` → `render` → `montar` → `entregar` → `memoria.py --video3d` → `costo.py --registrar` → `validate.py`; nunca en una maqueta ni con voz falsa) |
+| 12 | Entrega en `videos3d/<fecha>-<slug>/` y registro (M21), paso a paso | `entregar` → `memoria.py --video3d <entrega>` → `costo.py --registrar` → `make validate` |
 
 ### El brief de la investigación (paso 2)
 
 Los agentes de /historia esperan un `encuadre.json`; en /video-3d no lo hay, así que su directiva lo dice todo (m249):
 
 - **Investigador** (`historia-investigador`, uno por eje): «TRABAJO = sesiones/video3d-<slug>, eje `<eje>`. No hay
-  encuadre.json: no corras historia.py digesto. Sin fotos. Escribe `hallazgos_<eje>.json` con ids `<eje>-hNN` (hechos) y
-  `<eje>-cNN` (cifras), cita literal guardada con `historia.py leer`.»
+  encuadre.json: lo que hay que buscar es este brief. Corre `historia.py digesto <TRABAJO> --para investigador --eje
+  <eje>` (en un TRABAJO 3D imprime los ids libres del eje, los dominios propios y las reglas sin fotos). Escribe
+  `hallazgos_<eje>.json` con ids `<eje>-hNN` (hechos) y `<eje>-cNN` (cifras), cita literal guardada con `historia.py
+  leer`.»
+- **`historia.py digesto`: úsalo en la investigación, no en la referencia visual** (m594: una guía decía «úsalo» y otra
+  «no lo corras»). En el paso 2 sirve a los dos agentes (`--para investigador` y, ya con `hallazgos_<eje>.json`, `--para
+  verificador`). El verificador de la **referencia visual** (paso 3b) trabaja solo, sin `hallazgos_visual-<mundo>.json`:
+  ahí el digesto falla, y por eso su directiva dice que no lo corra. En `/noticia-express` el digesto es el de
+  `express.py`.
 - **Verificador** (`historia-verificador`): «… escribe `verificacion_<eje>.json` con los MISMOS ids `<eje>-hNN` y
   `<eje>-cNN` (no inventes otros: H1 falla), cada uno con `estado` (confirmado, una_fuente, en_disputa, no_confirmado),
   `fuentes[{url, medio, archivo, cita, fecha}]`, `valor` y `unidad` en las cifras. **Cada número que la voz pueda decir
@@ -126,9 +134,27 @@ Desde el 2026-11-15 la dirección, los ganchos, el guion y el `maqueta.json` no 
 | Guion | el director | narración, `direccion.json` final, `guion.json`, `guion --check` en 0, `storyboard`; un brief nuevo va al constructor UNA vez |
 | Crítica | `video-critico` en «Modo 3D» (≤ 2 pasadas; el director corrige) | `critica.json` |
 | Cierres | el director | `cierres.json` (5, cada uno probado en una copia con `guion --check`); **el usuario elige** (`elegir_cierre`) |
-| Antes de la voz | el director (y el constructor, una vez, si una mejora pide una pieza) | solo al reanudar con `args.cierre`, `args.mejoras_aprobadas` o `args.correcciones_texto`: el cierre elegido en el guion, las mejoras aprobadas, el caption rehecho desde ese cierre, `guion --check` y `storyboard` → `listo_para_voz` |
+| Antes de la voz | el director (y el constructor, una vez, si una mejora pide una pieza) | solo al reanudar con `args.cierre`, `args.mejoras_aprobadas` o `args.correcciones_texto`: el cierre elegido en el guion, las mejoras aprobadas, el caption rehecho desde ese cierre, `guion --check` y `storyboard` → `listo_para_voz`. **Al 2026-12-01 esta fase tiene 0 corridas reales** (auditoría de /video-3d, m594): es el camino, pero su primera corrida real es un piloto y hay que mirar su retorno con cuidado; su recorrido (paradas, `reanudar`, qué directivas cambian) se prueba con agentes simulados en `scripts/pruebas/video3d_workflow.py` |
 
 Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
+
+- **`reanudar`, listo para copiar** (m589). Cada parada devuelve `reanudar`: los args de esa corrida **tal cual** más
+  lo que la parada pide, con un marcador `<…>` donde decide el usuario (`{"trabajo": …, "tema": …, "gancho":
+  "<el id del gancho que elija el usuario>"}`). La sesión lo copia entero, llena los marcadores y relanza; un marcador
+  sin llenar detiene el Workflow con un error. Ya no se repiten los args a mano: la caché de un Workflow es posicional
+  por (directiva, opciones), y si al reanudar falta un arg que entra en una directiva (`datos`, `pistas`, `estilo`),
+  esa llamada y todo lo que sigue se rehacen (el guion: 7.6 M de tokens de mediana). `elegir_cierre` trae además
+  `reanudar_opcional` (`mejoras_aprobadas`, `correcciones_texto`): se suman solo si el usuario los pidió.
+- **`reintento`: forzar solo la fase que falló** (m589). Una fase que agota sus reparaciones repite su rechazo desde la
+  caché aunque la causa ya esté arreglada fuera (un gate, un script, un dato): relanzar con los mismos args no sirve y
+  una corrida nueva lo rehace todo (sismo-tiquisate: 9.4 M perdidos). El error de la fase termina con «REANUDAR» y los
+  args ya armados: `reintento: {"<etiqueta>": N}` (la etiqueta del agente que falló: `guion`, `critica-1`,
+  `antes-de-la-voz`…; también vale `reintento: N` con `reintento_en: "<etiqueta>"`). El Workflow suma «REINTENTO N» a
+  la directiva de **esa** llamada: lo anterior sale de la caché y ella corre de nuevo. Los reintentos viajan en
+  `reanudar`: no se quitan en las reanudaciones siguientes (quitarlos cambia otra vez esa directiva). Un reintento que
+  no toca ninguna llamada sale en `avisos`. `faltan_datos` fuera del primer guion (con lo construido, en las
+  correcciones aprobadas o antes de la voz) se reanuda así, con el reintento de esa fase ya puesto, y **no** con otro
+  `args.datos` (que rehacía el guion).
 
 - `elegir_estilo`: `args.estilo` = el id elegido, o `{mundo: estilo}` cuando va uno por mundo (la `propuesta_por_mundo`
   que devuelve la parada, tal cual); el director lo copia a `mundos.<id>.estilo` (m349).
@@ -141,8 +167,14 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   probadas y a los 5 cierres, sin otra crítica.
 - `elegir_cierre` (ola I: m469, m477, m496, m498, m505): `args.cierre` = el id (`c1`…`c5`) o el texto que dicte el
   usuario; `args.mejoras_aprobadas` = `true` o los números de las `mejoras` sin probar que aprobó; `args.correcciones_texto`
-  = lo que quiera cambiar del texto. Con los demás args repetidos tal cual, todo lo anterior sale de la caché y corre
-  solo la fase «Antes de la voz», que devuelve `listo_para_voz` con `corregidas[]` y `sin_aplicar[]`.
+  = lo que quiera cambiar del texto. Con los demás args tal cual (los de `reanudar`), todo lo anterior sale de la caché
+  y corre solo la fase «Antes de la voz», que devuelve `listo_para_voz` con `corregidas[]` y `sin_aplicar[]`.
+- **Las capas de `plano` no son una parada propia** (m594): la pregunta («todas las capas o la versión limpia», abajo)
+  la hace la **sesión** dentro de una parada que ya existe. Si `plano` es candidato en `elegir_estilo`, ahí, junto con
+  el estilo; si el Workflow no paró por el estilo (confianza alta) y algún mundo va en `plano`, en `elegir_gancho`, que
+  entonces trae `capas_plano` y un marcador en `reanudar.pistas`: la respuesta («capas de plano: limpio, sin curvas ni
+  batimetría») viaja en `args.pistas` y el director la pone en `mundo.capas` al escribir el guion. Con `args.auto` no
+  hay parada: decide el director.
 - **Briefs** (m478, m532, m499): los que piden el mismo objeto (`tipo_sugerido`) van a un solo constructor; las piezas y
   los objetos se construyen antes que los eventos, que reciben lo ya registrado; un brief con `modificar: true` cambia
   un módulo que ya existe. Con el estilo en duda, los cuadros de `estilos/` se rehacen con las piezas ya construidas
@@ -166,9 +198,16 @@ El vocabulario (qué se puede dibujar) **no se lista en ningún workflow ni guí
 - **Palabra clave obligatoria (V19, m218, desde el 2026-11-18).** `guion.palabra_clave` (1–3 palabras que la gente
   busca) y `caption.tiktok` la trae en sus primeros 100 caracteres (`video.revisar_clave_obligatoria`); un TRABAJO
   anterior solo avisa.
-- **Portada.** `montar` (con el 9:16) deja `salida/portada.png`: el cuadro cero del video sin subtítulos, dibujado por
-  `maqueta3d.py cuadro` (`video3d.py portada <TRABAJO>` la rehace sola). Es el archivo que `caption.md` pide como
-  miniatura; `entregar` falla si falta.
+- **Portada.** `montar` deja la portada de cada formato que monta: `salida/portada.png` (9:16) y
+  `salida/portada_4x5.png` (4:5, la miniatura del feed; m614): el cuadro cero del video sin subtítulos, dibujado por
+  `maqueta3d.py cuadro` (`video3d.py portada <TRABAJO> [--formato 9:16|4:5]` las rehace solas, las dos a la vez). La
+  9:16 es el archivo que `caption.md` pide como miniatura; `entregar` falla si falta. Sin la 4:5, `entregar` falla en
+  los TRABAJOS preparados desde el 2026-12-02 (`OFICIO_DESDE`) y solo avisa en los anteriores.
+- **Intermedios del render (m579).** La placa encadenada de un video con varios mundos se une con el preset `ultrafast`
+  (un intermedio a crf 8) y entra al proyecto de la capa como enlace duro, sin copiarse. `entregar` borra
+  `render3d/<formato>/proyecto/` (los tramos, la placa y la capa: 0.1–2.7 GB por video) y deja `video.mp4`, `render.log`
+  y `efectos.json`; `--conservar-intermedios` (o `--salida`, una prueba) no borra nada. Los de los trabajos entregados
+  antes los lista `make podar-intermedios` (solo borra con `CONFIRMAR=1`, y eso lo decide el usuario).
 - **Escucha (V11).** `video3d.py escuchar <TRABAJO>` reenvía a `video.py escuchar` (whisper.cpp local: transcribe cada
   voz sin el guion y coteja las cifras). Con voz falsa no se corre.
 - **9:16 y 4:5.** `entregar` falla si falta `salida/video_4x5.mp4`; `--sin-4x5` entrega solo el 9:16 a propósito.
@@ -362,7 +401,7 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
 
 | Gate | Qué revisa |
 |---|---|
-| C3D1 | Un estilo con su razón (y nadie más declara estilo), la idea visual, el protagonista, 4 escenas o más (tope: ≈ una cada 7 s del objetivo, y nunca menos de 9), gancho primero y cierre al final |
+| C3D1 | Un estilo con su razón (y nadie más declara estilo), la idea visual, el protagonista, 4 escenas o más (tope: ≈ una cada 7 s del objetivo, y nunca menos de 9: 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s; el `9` de `ESCENAS` y de `ESCENAS_MAX` en `video3d.js` es ese piso, no el tope: los 32 trabajos de `sesiones/video3d-*` al 2026-12-01 llevan una mediana de 10 escenas, 22 pasan de 9 y ninguno pasa de su tope), gancho primero y cierre al final |
 | C3D2 | Cada `dice` y `hasta_dice` es una frase que la voz de esa escena dice |
 | C3D3 | Cada lugar que la voz nombra tiene su marca (en esa escena o viva de antes) o es adonde mira la cámara; las marcas y la cámara usan lugares que existen (del set, de la receta, de `mundo.lugares` o publicados por una pieza: `<pieza>.<lugar>`) |
 | C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente; aviso si la voz la atribuye o repite una fórmula de atribución. Una cifra **en disputa** (dos fuentes que no coinciden; `datos --sumar` la trae marcada) solo sale con `disputa: true`, su `fuente` en pantalla y atribuida en la voz (m524) |
@@ -422,9 +461,27 @@ Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura,
 
 ## Crítico en «Modo 3D»
 
-El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C13: el cuadro
-cero, la concordancia, un protagonista, el estilo, lo dibujado también se afirma, el bucle, quien no sabe nada y lo que
-se lee tres veces). Prueba cada arreglo en una copia del TRABAJO antes de proponerlo.
+El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C14: el cuadro
+cero, la concordancia, un protagonista, el estilo, lo dibujado también se afirma, el bucle, quien no sabe nada, lo que
+se lee tres veces y, desde el 2026-12-01, **el oficio**). Prueba cada arreglo en una copia del TRABAJO antes de proponerlo.
+
+**3C14 «oficio»** (m615): las trece reglas anteriores no preguntaban por el acabado. El crítico contesta seis preguntas
+con su evidencia: ¿el evento suena?, ¿se lee cada texto sobre su fondo?, ¿algún rótulo queda a medio apagar?, ¿la
+cámara fluye o frena a mitad de un movimiento?, ¿hay media pantalla vacía?, ¿el 4:5 se ve bien? Dos insumos nuevos:
+
+- `python3 scripts/video3d.py efectos <TRABAJO>`: cada efecto con su segundo y qué lo dispara (los mismos que `montar`
+  mezcla: `maqueta3d.efectos_de`), los eventos **sin** sonido, si suena el del cuadro cero y el silencio de efectos más
+  largo. Lee `maqueta.json`; no dibuja nada.
+- La hoja 4:5 del storyboard, `storyboard_4x5/hoja_4x5.jpg`: `storyboard` la deja junto a la 9:16 (m614: los dos
+  formatos a la vez); `python3 scripts/video3d.py storyboard <TRABAJO> --formato 4:5 --sin-escenas` rehace solo esa y ya
+  no borra las hojas 9:16 ni las de cada mundo (antes `--formato 4:5` las reemplazaba). `storyboard` deja también la
+  hoja de cada mundo con su medida, en 9:16 (`escenas/<tramo>/hoja_9x16.jpg`) y en 4:5
+  (`escenas_4x5/<tramo>/hoja_4x5.jpg`; con un solo mundo, `<tramo>` es `único`): el segundo formato se dibuja a la vez
+  que el primero y casi no suma tiempo (86 s solo en 9:16 → 91 s con los dos, medido en el sismo). Por eso nadie corre
+  aparte `maqueta3d.py escena --hoja` después del storyboard (las directivas lo mandaban y las hojas se dibujaban dos
+  veces); sin `--hoja`, ese comando solo imprime la medida.
+
+El esquema de la crítica de `video3d.js` admite `3C1`–`3C14` y `C1`–`C12`; W15 lo coteja con las viñetas de la guía.
 
 ## Lo aprendido en el piloto (terremoto de 1976, 2026-11-14)
 

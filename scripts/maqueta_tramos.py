@@ -22,11 +22,15 @@ sola, continua, encima de todo: se graba en MODO PLACA sobre los tramos ya encad
   del estilo del primer tramo) y su tinta sigue al estilo del mundo que se ve (`capa.tinta_ventanas`, lo pone capa_global).
 - Los gates: M3D13 (la forma de los tramos) aquí; los M3D de siempre en cada sub-maqueta (M3D9, el gancho en el cuadro 0,
   solo en el primer tramo); M3D5 y M3D7 de la capa, una vez, sobre la capa global.
+- M3D13 también mira los CRUCES (m613, `cruces`): ninguna marca, anotación ni cifra viva a medias durante un `fundido`
+  (FALLA con `oficio` ≥ 2, AVISO en las maquetas anteriores) y aviso por un `oscuro` en los primeros 8 s. Con
+  `oficio` ≥ 2, video3d.construir ya las aparta solo (`recortar_cruces`) si les queda su tiempo de lectura.
 
 Lo usa scripts/maqueta3d.py (revisar_m, renderizar, cuadro, efectos_de) cuando el maqueta.json trae `tramos`.
 """
 import copy
 import json
+import math
 import os
 import re
 import shutil
@@ -35,6 +39,8 @@ import subprocess
 TRANSICIONES = {"corte": None, "fundido": "fade", "oscuro": "fadeblack"}   # → la transición de xfade de ffmpeg
 FUNDIDO_DEF, FUNDIDO_MIN, FUNDIDO_MAX = 0.5, 0.3, 0.8
 TRAMO_MIN = 2.5        # s: un tramo más corto no deja ver su mundo
+PRESET_UNION = "ultrafast"   # m579: el preset de x264 al unir los tramos en la placa (un intermedio a crf 8)
+OSCURO_PRONTO_S = 8.0  # m613: un paso por negro antes de este segundo parece el final del video (aviso)
 CAMPOS_TRAMO = ("id", "mundo", "desde", "hasta", "transicion", "fundido_s", "camara", "eventos", "marcas", "anotaciones")
 
 
@@ -121,6 +127,107 @@ def forma(m):
     return out
 
 
+def _gemela(o, lista):
+    """m613: ¿la misma marca o anotación (mismo texto, tipo y ancla) está en `lista`? → ella o None."""
+    quien = lambda x: tuple(json.dumps(x.get(k), ensure_ascii=False, sort_keys=True) for k in ("tipo", "texto", "lugar", "pieza", "en"))   # noqa: E731
+    return next((x for x in lista or [] if isinstance(x, dict) and quien(x) == quien(o)), None)
+
+
+def cruces(m):
+    """m613 · lo que vive DURANTE un fundido. Mientras dos tramos se cruzan (`fundido`: medio fundido a cada lado del
+    límite) se ven los dos mundos a la vez: una marca o una anotación viva en ese rato queda a medio apagar sobre el otro
+    mundo, y una cifra que entra o sale justo ahí parpadea con el cruce. Pasa salvo que la misma marca esté en los DOS
+    tramos (termina en el límite en uno y empieza ahí en el otro: no se apaga) o que la cifra cruce el fundido entera.
+    Y un `oscuro` (paso por negro) en los primeros OSCURO_PRONTO_S segundos parece el final del video.
+    → (hallazgos, avisos): hallazgos = [{clase: marca|anotacion|cifra, lado: sale|entra, tramo (n desde 0 del que la
+    lleva; None en una cifra), indice (en su lista), texto, t, hasta, limite, desde, fin (la ventana del cruce), msg}]:
+    FALLA con `oficio` ≥ 2 y AVISO en las maquetas anteriores (revisar_m); avisos = los del `oscuro`, siempre aviso."""
+    T = m.get("tramos") or []
+    hall, avisos = [], []
+    nombre = lambda n: "tramo %d «%s»" % (n + 1, T[n].get("id") or T[n].get("mundo"))   # noqa: E731
+    for n in range(1, len(T)):
+        tr, ant = T[n], T[n - 1]
+        L, tt = float(tr["desde"]), tr.get("transicion", "fundido")
+        if tt == "oscuro" and L < OSCURO_PRONTO_S:
+            avisos.append("M3D13 %s: entra por `oscuro` a los %.1f s: un paso por negro en los primeros %g s parece el final del video y "
+                          "corta el gancho; entra por `fundido` o por `corte`" % (nombre(n), L, OSCURO_PRONTO_S))
+        if tt != "fundido":
+            continue
+        d = fundido(tr)
+        a, b = L - d / 2, L + d / 2
+        cruce = "fundido de %.2f a %.2f s (%s → %s)" % (a, b, nombre(n - 1), nombre(n))
+        for lado, n_t, otro in (("sale", n - 1, tr), ("entra", n, ant)):
+            for k, clase in (("marcas", "marca"), ("anotaciones", "anotacion")):
+                for i, o in enumerate(T[n_t].get(k) or []):
+                    t0, t1 = float(o.get("t", 0)), float(o.get("hasta", o.get("t", 0)))
+                    if not (t1 > a + 1e-6 and t0 < b - 1e-6):
+                        continue
+                    g = _gemela(o, otro.get(k))
+                    if g is not None and (float(g.get("t", 0)) <= L + 1e-3 if lado == "sale" else float(g.get("hasta", 0)) >= L - 1e-3) \
+                            and (t1 >= L - 1e-3 if lado == "sale" else t0 <= L + 1e-3):
+                        continue   # la misma en los dos tramos, sin hueco en el límite: no se apaga durante el cruce
+                    que = "la %s «%s»" % ("marca" if clase == "marca" else "anotación", o.get("texto") or o.get("tipo") or "")
+                    if lado == "sale":
+                        msg = ("%s: %s sigue viva hasta %.2f s y el %s empieza antes: se ve a medio apagar sobre el otro mundo. Que termine en "
+                               "%.2f s o antes (acorta su `hasta`: en el guion, `dura` o `hasta_dice`) o muévela a una frase anterior"
+                               % (nombre(n_t), que, t1, cruce, a))
+                    else:
+                        msg = ("%s: %s entra a los %.2f s y el %s termina después: aparece a medias, con su mundo aún cruzándose. Que entre en "
+                               "%.2f s o después (ánclala a una frase posterior: `dice`)" % (nombre(n_t), que, t0, cruce, b))
+                    hall.append({"clase": clase, "lado": lado, "tramo": n_t, "indice": i, "texto": o.get("texto") or o.get("tipo") or "", "t": t0,
+                                 "hasta": t1, "limite": L, "desde": a, "fin": b, "msg": "M3D13 " + msg})
+        for i, o in enumerate((m.get("capa") or {}).get("cifras") or []):
+            t0, t1 = float(o.get("t", 0)), float(o.get("hasta", o.get("t", 0)))
+            sale, entra = a + 1e-6 < t1 < b - 1e-6, a + 1e-6 < t0 < b - 1e-6
+            if not (sale or entra):
+                continue
+            que = "la cifra «%s»" % (o.get("valor") or "")
+            if sale:
+                msg = ("%s sale a los %.2f s, dentro del %s: se apaga a la vez que se cruzan los dos mundos. Que termine en %.2f s o antes "
+                       "(acorta su `hasta`: en el guion, `dura`) o que cruce el fundido entera (hasta ≥ %.2f s)" % (que, t1, cruce, a, b))
+            else:
+                msg = ("%s entra a los %.2f s, dentro del %s: aparece a la vez que se cruzan los dos mundos. Que entre en %.2f s o después "
+                       "(ánclala a una frase posterior: `dice`) o antes de %.2f s" % (que, t0, cruce, b, a))
+            hall.append({"clase": "cifra", "lado": "sale" if sale else "entra", "tramo": None, "indice": i, "texto": str(o.get("valor") or ""), "t": t0,
+                         "hasta": t1, "limite": L, "desde": a, "fin": b, "msg": "M3D13 " + msg})
+    return hall, avisos
+
+
+def recortar_cruces(m, M3):
+    """m613 · el recorte automático (lo llama video3d.construir SOLO con `oficio` ≥ 2: una maqueta anterior se construye
+    como siempre). Lo que `cruces` encuentra vivo durante un fundido se aparta medio fundido del límite: lo que SALE
+    termina donde el fundido empieza y lo que ENTRA empieza donde termina (al cuadro: hacia fuera del cruce). Solo si
+    le queda su tiempo de lectura (M3D4 y M3D5: maqueta3d.lectura_s); si no, se deja como está y M3D13 lo dice con su
+    arreglo (video3d.pistas_fundido). Lo que está en los dos tramos no sale en `cruces` y no se toca.
+    → [(clase, texto, lado, antes, ahora)] de lo recortado."""
+    fps = int(m.get("fps", 30))
+    hechos = []
+    for h in cruces(m)[0]:
+        if h["clase"] == "cifra":
+            o = m["capa"]["cifras"][h["indice"]]
+            nec = M3.lectura_s(o.get("valor"), o.get("rotulo"))
+        else:
+            tr = m["tramos"][h["tramo"]]
+            o = tr["marcas" if h["clase"] == "marca" else "anotaciones"][h["indice"]]
+            if h["clase"] == "marca":
+                nec = M3.lectura_s(o.get("texto"), o.get("sub"))
+            else:
+                txt = M3.textos_anotacion(o, ((m.get("mundos") or {}).get(tr.get("mundo")) or {}).get("escala"))
+                nec = M3.lectura_s(*txt) if txt else 0.0
+        t0, t1 = float(o["t"]), float(o["hasta"])
+        if h["lado"] == "sale":
+            fin = round(math.floor(h["desde"] * fps + 1e-6) / fps, 4)
+            if fin - t0 >= max(nec, 1.0 / fps) - 1e-6:
+                o["hasta"] = fin
+                hechos.append((h["clase"], h["texto"], "sale", t1, fin))
+        else:
+            ini = round(math.ceil(h["fin"] * fps - 1e-6) / fps, 4)
+            if t1 - ini >= max(nec, 1.0 / fps) - 1e-6:
+                o["t"] = ini
+                hechos.append((h["clase"], h["texto"], "entra", t0, ini))
+    return hechos
+
+
 def _corre(lista, off, campos=("t", "hasta")):
     out = []
     for o in lista or []:
@@ -179,6 +286,8 @@ def partir(m):
                "duracion_s": round(dur, 4), "mundo": mundo, "camara": camara, "eventos": _corre(tr.get("eventos"), off, ("t",)),
                "marcas": _corre(tr.get("marcas"), off), "anotaciones": _corre(tr.get("anotaciones"), off), "capa": capa,
                "_tramo": {"n": n, "de": len(T), "id": tr.get("id") or tr["mundo"], "off": round(off, 4)}}
+        if "oficio" in m:
+            sub["oficio"] = m["oficio"]   # el oficio visual es del video entero
         if m.get("video"):
             sub["video"] = True   # un video de /video-3d: sus tramos de cerca pasan los gates de la escena viva (M3D15–M3D19)
         if prota:
@@ -197,6 +306,8 @@ def capa_global(m):
     g = {"version": m.get("version", 1), "estilo": sub["estilo"], "paleta": m.get("paleta"), "fps": m.get("fps", 30),
          "duracion_s": m.get("duracion_s"), "mundo": sub["mundo"], "camara": cam, "eventos": [], "marcas": [], "anotaciones": [],
          "capa": copy.deepcopy(m.get("capa") or {}), "_capa_global": True}
+    if "oficio" in m:
+        g["oficio"] = m["oficio"]
     # el aviso «Esquema · no es un lugar real» solo mientras se ve un mundo esquema (no sobre el mapa real)
     g["capa"]["aviso_ventanas"] = [[tr["desde"], tr["hasta"]] for tr in m["tramos"] if (m["mundos"][tr["mundo"]] or {}).get("escala") == "esquema"]
     # y el pie (las fuentes de los geodatos) solo mientras se ve un mapa: un esquema no usa ninguno
@@ -216,6 +327,11 @@ def revisar_m(m, formatos, M3):
     if fallas:
         return fallas, []
     avisos = []
+    # m613: lo que vive durante un fundido. Gate nuevo y fechado: FALLA con el oficio 2 (los TRABAJOS preparados desde
+    # video3d.OFICIO_DESDE); en una maqueta anterior, AVISO (un video ya entregado sigue pasando como pasaba)
+    hall, av_oscuro = cruces(m)
+    (fallas if M3.oficio(m) >= 2 else avisos).extend(h["msg"] for h in hall)
+    avisos += av_oscuro
     for info, sub in partir(m):
         f, a = M3.revisar_m(sub, formatos)
         pre = "[tramo %d «%s», %.1f–%.1f s del video; tiempos del tramo +%.2f] " % (info["n"] + 1, info["id"], info["desde"], info["hasta"], info["off"])
@@ -240,7 +356,9 @@ def efectos(m):
 
 
 def _cuadros(ruta):
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", ruta],
+    """Los cuadros de un mp4, contados por paquetes (m577: `-count_frames` decodificaba la placa entera, ≈ 30 s; un paquete
+    de video es un cuadro en lo que escribe x264). → -1 si no se pudo leer."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", ruta],
                        capture_output=True, text=True)
     try:
         return int(r.stdout.strip().split(",")[0])
@@ -274,7 +392,11 @@ def encadenar(partes, fps, destino):
         cmd += ["-filter_complex", ";".join(fc) + ";%sfps=%s,format=yuv420p[out]" % (cur, fps), "-map", "[out]"]
     else:
         cmd += ["-vf", "fps=%s,format=yuv420p" % fps]
-    cmd += ["-an", "-c:v", "libx264", "-preset", "medium", "-crf", "8", "-g", "10", "-colorspace", "bt709", "-color_primaries", "bt709",
+    # m579: la placa es un INTERMEDIO casi sin pérdida (crf 8) que HyperFrames vuelve a leer cuadro a cuadro: con el preset
+    # `ultrafast` la unión tarda 3.5 s en vez de 15.3 (1,936 cuadros 1080×1920) y queda igual de fiel al original (PSNR
+    # 57.0 dB frente a 55.4 con `medium`); pesa más (423 MB frente a 229), pero ya no se copia (maqueta3d.enlazar) y se
+    # borra al entregar (video3d.py entregar)
+    cmd += ["-an", "-c:v", "libx264", "-preset", PRESET_UNION, "-crf", "8", "-g", "10", "-colorspace", "bt709", "-color_primaries", "bt709",
             "-color_trc", "bt709", "-color_range", "tv", "-movflags", "+faststart", destino]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode, " ".join(r.stderr.split())[-300:]

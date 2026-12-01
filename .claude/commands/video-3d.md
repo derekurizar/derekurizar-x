@@ -23,9 +23,10 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
 3. **Investigación.** Lo que falte se investiga y verifica con los agentes de /historia (`historia-investigador` ⇢
    `historia-verificador`, cita literal guardada con `historia.py leer`). **Los geodatos también se verifican**: qué
-   tramo, de dónde a dónde, hacia dónde. Los agentes usan `historia.py digesto <TRABAJO> --para investigador|verificador
-   --eje <eje>` y `hechos --check` también en un TRABAJO 3D (sin fotos: H7 y H12 no aplican; el brief del eje va en el
-   prompt). Suma lo verificado con `video3d.py datos <TRABAJO> --sumar <archivo>` (suma también el año de cada hecho
+   tramo, de dónde a dónde, hacia dónde. Los agentes **sí corren** `historia.py digesto <TRABAJO> --para
+   investigador|verificador --eje <eje>` y `hechos --check` en un TRABAJO 3D (sin fotos: H7 y H12 no aplican; el brief
+   del eje va en el prompt: «El brief de la investigación» en la guía). Solo el verificador de la referencia visual,
+   dentro del Workflow, no lo corre. Suma lo verificado con `video3d.py datos <TRABAJO> --sumar <archivo>` (suma también el año de cada hecho
    fechado como cifra `anio-AAAA`: lo que la voz dirá) y anota en el guion lo que NO se puede dibujar (`no_afirmar`).
    **Si el tema es hipotético** («¿Qué pasaría si…?», formato 5 de `ideas/video-3d.md`), la investigación es de los
    agentes `hipotesis-investigador` ⇢ `hipotesis-verificador` (lo calculado, las dependencias, el precedente, los casos de
@@ -41,49 +42,68 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    (`guion --check`, `storyboard`), el crítico en «Modo 3D» lo revisa (≤ 2 pasadas) y el director propone 5 cierres.
    Además: un verificador por mundo de cerca busca la **referencia visual** (cómo es ese lugar en la realidad) antes de
    construir; el constructor recibe ≤ 3 encargos por mundo; y el crítico revisa **cada escena** (detalle, vida, realismo,
-   claridad) con su hoja. `python3 scripts/maqueta3d.py escena <TRABAJO>/maqueta.json --hoja` la mide y la dibuja.
+   claridad) con su hoja: `video3d.py storyboard <TRABAJO>` deja una por mundo con su medida, en 9:16
+   (`escenas/<tramo>/hoja_9x16.jpg`) y en 4:5 (`escenas_4x5/<tramo>/hoja_4x5.jpg`), junto a las del storyboard
+   (`storyboard/`, `storyboard_4x5/`); `python3 scripts/maqueta3d.py escena <TRABAJO>/maqueta.json` solo la mide.
    **Retoque visual** (el video ya tiene voz y el usuario quiere cambiar lo que se ve): `{trabajo, tema, desde:
    "retoque_visual", notas: "<lo que pidió>"}` → `retoque_listo`; luego `video3d.py producir <TRABAJO> --desde render`.
 5. **El estilo, si hay duda o si se repite el dominante** (`veredicto: "elegir_estilo"`; C3D1: un estilo global que va
    en ≥ 3 de los últimos 6 videos no se repite sin enseñarle al usuario otro candidato): muestra al usuario los cuadros de `<TRABAJO>/estilos/<id>/`
-   de cada candidato con la `razon`; reanuda con `resumeFromRunId` y `args.estilo` (un id, o `{mundo: estilo}` tal cual `propuesta_por_mundo`, m349). Un estilo por mundo (con varios mundos, cada uno el suyo si hace sentido). Con `plano`, **pregunta siempre** si
+   de cada candidato con la `razon`; reanuda con `resumeFromRunId` y los args de `reanudar`, con `estilo` (un id, o `{mundo: estilo}` tal cual `propuesta_por_mundo`, m349). Un estilo por mundo (con varios mundos, cada uno el suyo si hace sentido). Con `plano`, **pregunta siempre** si
    quiere todas las capas o una versión limpia (`mundo.capas`: `curvas`, `batimetria`, `reticula`), con el mismo cuadro
-   en las dos. Si el video habla de una frontera o sale del país, la pieza `frontera` lleva `vecinos: true`.
+   en las dos. **Esa pregunta no es una parada propia del Workflow** (m594): hazla aquí si `plano` es candidato, o en la
+   parada del gancho si el Workflow no paró por el estilo (ahí el retorno trae `capas_plano`); la respuesta va en
+   `args.pistas` («capas de plano: limpio, sin curvas ni batimetria»). Si el video habla de una frontera o sale del país, la pieza `frontera` lleva `vecinos: true`.
+   **Reanudar, siempre igual** (m589): cada parada trae `reanudar`, los args de esa corrida tal cual con un marcador
+   `<…>` donde decide el usuario. Cópialo entero, llena los marcadores y relanza con `resumeFromRunId`; no repitas los
+   args a mano (si falta `datos` o `pistas`, el guion se rehace). Si una fase falla tras sus reparaciones y arreglas la
+   causa fuera (un gate, un dato), **no lances una corrida nueva**: el error termina con «REANUDAR» y los args con su
+   `reintento`, que fuerza solo esa fase.
 6. **El gancho** (`veredicto: "elegir_gancho"`): muéstrale las hojas de `<TRABAJO>/ganchos/<id>/` y la voz de cada uno
-   (y la recomendación del crítico); reanuda con `args.gancho`. Si elige una familia marcada «NO REPETIR» (G3D2), díselo.
+   (y la recomendación del crítico); reanuda con `reanudar` y su `gancho`. Si elige una familia marcada «NO REPETIR» (G3D2), díselo.
    `args.auto` deja la recomendación del crítico (solo si el usuario lo pide).
 7. **El cierre** (`veredicto: "elegir_cierre"`, `cierres`, `mejoras`): el usuario elige uno de los 5 o dicta el suyo, y
    dice cuáles de las `mejoras` sin probar del crítico quiere y qué cambiaría del texto. Reanuda con `resumeFromRunId`
-   y `args.cierre` (el id `c1`…`c5` o el texto dictado), `args.mejoras_aprobadas` (`true` o sus números: 1 = la
-   primera) y `args.correcciones_texto`, **repitiendo los demás args tal cual** (lo anterior sale de la caché): el
-   director pone el cierre, aplica las mejoras, rehace el caption desde el cierre elegido y deja `guion --check` y el
-   storyboard → `listo_para_voz` (con `sin_aplicar[]` para el reporte). Nada de eso se hace ya a mano ni con agentes
+   y los args de `reanudar`, con `cierre` (el id `c1`…`c5` o el texto dictado) y, si los pidió, los de
+   `reanudar_opcional`: `mejoras_aprobadas` (`true` o sus números: 1 = la primera) y `correcciones_texto` (lo anterior
+   sale de la caché): el director pone el cierre, aplica las mejoras, rehace el caption desde el cierre elegido y deja
+   `guion --check` y el storyboard → `listo_para_voz` (con `sin_aplicar[]` para el reporte). Esta fase («Antes de la
+   voz») no tiene todavía una corrida real: en la primera, mira su retorno con cuidado y anota lo que falle. Nada de eso se hace ya a mano ni con agentes
    sueltos; un ajuste suelto posterior va con `video3d.py aplicar` (también `--elemento caption`, `--agregar`, `--voz`). Con
    `veredicto: "corregir"`, decide con el usuario las `faltas_pendientes` (si las aprueba, reanuda con
    `args.correcciones_aprobadas` y el Workflow sigue a los cierres, m363); con `"construir"` (el guion solo falla por M3D que
    arregla una pieza), lanza al constructor con los `briefs` y reanuda con `args.pistas` (m369); con `"no_es_3d"`, propón el flujo de la `nota`;
    con `"faltan_datos"` (al guion le falta una cifra en `base/datos.json`, que el director no escribe), revisa las de
-   `faltan` (y su `archivo_datos`, si lo trae), súmalas con `datos --sumar` y reanuda con `resumeFromRunId` y
-   `args.datos` = lo que sumaste.
+   `faltan` (y su `archivo_datos`, si lo trae), súmalas con `datos --sumar` y reanuda con `resumeFromRunId` y los args
+   de `reanudar` (en el primer guion, con `datos` = lo que sumaste; en una fase posterior ya traen el `reintento` de esa
+   fase: no cambies `datos`, que rehace el guion).
    Los avisos `NÚCLEO` del Workflow son cambios que el constructor no pudo hacer en `motor.js`: anótalos en «Mejoras al
    framework».
 8. **Voz.** **Antes de gastar créditos, el mapa** (C3D20; usuario, 2026-11-30: el mapa del país es un momento, primero
    se ve la cosa en 3D como es): lee la línea «mapa del país: X s (Y %)» de `video3d.py guion <TRABAJO> --check`. Si
    trae `AVISO C3D20` (un mapa con `mapa_razon` que pasa de 30 % del video), enséñale al usuario el storyboard, los
    segundos y la razón, y espera su sí; si no lo convence, vuelve al Workflow con esas notas.
-   Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Video 3D · <slug>».
-   Luego `python3 scripts/video3d.py escuchar <TRABAJO>` (V11: whisper transcribe la voz sin el guion; una falta se
-   arregla con una retoma de esa escena). Con `sin-voz`: `video3d.py voz-falsa <TRABAJO>` (sin escucha).
+   Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Video 3D · <slug>»: `video3d.py
+   voz <TRABAJO> --plan` imprime las llamadas lote por lote, cada lote descargado antes del siguiente. Si el MCP se cae
+   a mitad, no relances nada: «Si el MCP se cae a mitad» en ese fragmento (`voz --pendientes --plan`, y una previa con
+   `voz-falsa --previa` si tarda). La escucha (V11: whisper transcribe la voz sin el guion; una falta se arregla con
+   una retoma de esa escena) ya no se corre aquí: es el segundo paso de `producir`. Con `sin-voz`: `video3d.py voz-falsa
+   <TRABAJO>` y `producir --sin-escucha` (sin entrega).
 9. **Tiempos, render y montaje.** En un comando: `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` →
-   `render` → `montar`, reanudable; `referencias/fragmentos/producir.md`). Paso a paso: `video3d.py tiempos` → `render` → `montar` (9:16 y 4:5). `montar` deja también
-   `salida/subtitulos.srt` y `salida/portada.png` (el cuadro cero sin subtítulos). Mira el resultado (una hoja de
-   cuadros del mp4) y la portada antes de entregar. Si un gate M3D falla con la voz real (una marca que pisa el titular,
+   `render` → `montar`, reanudable; `referencias/fragmentos/producir.md`). Con `--entregar` sigue solo con el paso 10
+   cuando la cadena termina bien (úsalo cuando ya viste una previa o el video no necesita otra mirada; si no, mira
+   primero el resultado y entrega después con `producir <TRABAJO> --entregar`, que no rehace lo hecho). Paso a paso: `video3d.py tiempos` → `render` → `montar` (9:16 y 4:5). `montar` deja también
+   `salida/subtitulos.srt` y `salida/portada.png` (el cuadro cero sin subtítulos; la del 4:5, `salida/portada_4x5.png`). Mira el resultado (una hoja de
+   cuadros del mp4) y las dos portadas antes de entregar. Si un gate M3D falla con la voz real (una marca que pisa el titular,
    una clave de cámara), se ajusta lo que se VE con `video3d.py aplicar <TRABAJO> --escena N --elemento marcas:0 --set
    dura=2.0 --por "<la falla>"` (rastro en `guion.ajustes`; corre `guion --check` y `tiempos` y deshace si fallan), nunca
    editando `guion.json` a mano; luego `producir` reanuda.
-10. **Entrega.** `video3d.py entregar <TRABAJO>` → `videos3d/<fecha>-<slug>/` (video, 4:5, portada, `caption.md`,
-    `.srt`, `tiempos.json`, fuentes) y `python3 scripts/memoria.py --video3d <entrega>`; `make validate` sale 0; costo medido: `python3 scripts/costo.py
-    --registrar --pieza <id> --flujo video3d --entrega <entrega>`. Sin
+10. **Entrega.** En un comando (m592): `python3 scripts/video3d.py producir <TRABAJO> --entregar` encadena `video3d.py
+    entregar <TRABAJO>` → `videos3d/<fecha>-<slug>/` (video, 4:5, portada, `caption.md`, `.srt`, `tiempos.json`,
+    fuentes) → `python3 scripts/memoria.py --video3d <entrega>` → costo medido: `python3 scripts/costo.py --registrar
+    --pieza video3d-<slug> --flujo video3d --trabajo <TRABAJO> --entrega <entrega>` (corridas, agentes sueltos de la
+    sesión y pasos de `producir.log`) → `validate.py` en 0; se detiene en el primero que falle y dice cuál. Los cuatro
+    siguen existiendo sueltos. En una maqueta, en smoke o con voz falsa `--entregar` no corre nada (regla 7). Sin
     el 4:5, sin portada o sin caption no entrega (`--sin-4x5` solo si el usuario pide entregar el 9:16 solo). Nunca
     con voz falsa.
 11. **Reporte.** Qué se entregó y dónde, tiempos y créditos, y «Mejoras al framework» (o «ninguna»), registradas con

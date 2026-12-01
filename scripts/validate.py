@@ -65,7 +65,8 @@ Comprueba:
      estado pendiente|hecha|descartada, archivo relativo a la raíz
   M22 memoria/costos.json (si existe; lo medido por costo.py --registrar, vía memoria.py --costo): campos de cada corrida
      (pieza, flujo, run, fecha, minutos, agentes, tokens.total), run único, flujo de memoria.FLUJOS_COSTO, fecha
-     AAAA-MM-DD, números válidos, entrega relativa a la raíz; aviso si la pieza no está en el registro de su flujo
+     AAAA-MM-DD, números válidos (también `minutos_activos` ≥ 0 y `minutos_producir` > 0 si vienen, m590), entrega relativa
+     a la raíz; aviso si la pieza no está en el registro de su flujo
   K1 design/musica/catalogo.json: cada pista existe, ids únicos, paleta conocida (o null: solo por tema), temas de video.MUSICA_TEMAS y ≥ 2 pistas por paleta
   N1 cada investigacion/<YYYY-MM-DD>-*/ (entregable de /investigacion) tiene informe.json,
      salida/informe.pdf y salida/informe.html; aviso si no está en memoria/informes.json (corrida
@@ -1007,6 +1008,10 @@ def validar_costos():
             err("M22 costos[%d] minutos (≥ 0), agentes (≥ 1) y tokens.total (≥ 0) deben ser números" % i)
         if "minutos_pieza" in c and (not num(c["minutos_pieza"]) or c["minutos_pieza"] <= 0):
             err("M22 costos[%d] minutos_pieza %r (el reloj hasta la entrega va > 0)" % (i, c["minutos_pieza"]))
+        if "minutos_activos" in c and (not num(c["minutos_activos"]) or c["minutos_activos"] < 0):   # m590
+            err("M22 costos[%d] minutos_activos %r (lo que trabajaron los agentes va ≥ 0)" % (i, c["minutos_activos"]))
+        if "minutos_producir" in c and (not num(c["minutos_producir"]) or c["minutos_producir"] <= 0):
+            err("M22 costos[%d] minutos_producir %r (los pasos de producir.log van > 0)" % (i, c["minutos_producir"]))
         if os.path.isabs(str(c.get("entrega", ""))):
             err("M22 costos[%d] la entrega debe ser relativa a la raíz" % i)
         if c.get("flujo") in _mem.FLUJOS_COSTO and c.get("pieza") and not _mem.resolver_pieza(c["flujo"], c["pieza"])[1]:

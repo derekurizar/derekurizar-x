@@ -34,7 +34,10 @@ El sandbox del Workflow no importa módulos, así que hilo.js, dato.js e ideas.j
       DURACION_MIN/MAX) son espejos literales de scripts/youtube.py
   W15 video3d.js: ESCENAS_MIN/MAX, GANCHO_VOZ_S y DURACION_MIN_S/MAX_S son espejos de scripts/video3d.py; y ni video3d.js ni
       plano.js listan a mano tipos del vocabulario de la maqueta (design/sets3d/vocabulario.json): los agentes leen
-      `maqueta3d.py catalogo` y el gate valida
+      `maqueta3d.py catalogo` y el gate valida. Los rangos completos de gates que nombran los workflows, los comandos y las
+      guías de /video-3d (C3D1–C3D<N>, M3D1–M3D<N>) son los del código (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO), y las
+      reglas del crítico 3D (3C1–3C<N>) son las de referencias/roles/video-critico/3d.md: el esquema de la crítica de
+      video3d.js admite exactamente esas (m594, m615)
   W16 express.js (/noticia-express): DURACION_MIN_S/MAX_S y TECHO_REAL_S son espejos de scripts/express.py, y tampoco lista a
       mano tipos del vocabulario de la maqueta (el director rellena la plantilla)
 
@@ -307,6 +310,64 @@ def video3d_workflow():
             a_mano = sorted(set(re.findall(r"'([a-z_]+)'", m.group(1))) & tipos)
             if len(a_mano) >= 2:
                 err("W15 %s lista tipos del vocabulario a mano (%s): que los agentes lean `maqueta3d.py catalogo`" % (nombre, ", ".join(a_mano)))
+    rangos_video3d(V3, M3, src)
+
+
+# W15 (m594, m615) · dónde se escriben los rangos completos de gates de /video-3d: workflows, comandos y guías
+RANGOS_3D = (".claude/workflows/video3d.js", ".claude/workflows/express.js", ".claude/commands/video-3d.md",
+             ".claude/commands/noticia-express.md", "referencias/flujo-video3d.md", "referencias/flujo-express.md",
+             "referencias/roles/video3d-director.md", "referencias/roles/video3d-director/*.md", "referencias/roles/video-critico/3d.md",
+             "referencias/roles/maqueta-constructor.md", ".claude/agents/video3d-director.md", ".claude/agents/maqueta-constructor.md")
+GUIA_CRITICO_3D = "referencias/roles/video-critico/3d.md"
+
+
+def rangos_mal(texto, ultimos):
+    """Los rangos completos «X1–X<n>» de `texto` (también con comilla invertida: `3C1`–`3C13`) cuyo <n> no es el de
+    `ultimos` {familia: último}. → [(familia, n escrito, n real)]. Un rango parcial (M3D15–M3D19) no empieza en 1: no cuenta."""
+    mal = []
+    for fam, real in ultimos.items():
+        for m in re.finditer(r"(?<![A-Za-z0-9])`?%s1`?\s*[–-]\s*`?%s(\d+)`?" % (re.escape(fam), re.escape(fam)), texto):
+            if int(m.group(1)) != int(real):
+                mal.append((fam, int(m.group(1)), int(real)))
+    return mal
+
+
+def reglas_critico_3d(guia):
+    """El número de la última regla 3C que define la guía del crítico 3D (sus viñetas «- **3C<n> …»). 0 si no hay."""
+    return max([int(n) for n in re.findall(r"^- \*\*3C(\d+)\b", guia, re.M)] or [0])
+
+
+def patron_regla(src):
+    """La expresión regular con que el esquema de la crítica de video3d.js valida `regla` (None si no está)."""
+    m = re.search(r"regla: \{ type: 'string', pattern: '([^']+)' \}", src)
+    return m.group(1) if m else None
+
+
+def rangos_video3d(V3, M3, src):
+    ruta_guia = os.path.join(RAIZ, GUIA_CRITICO_3D)
+    guia = open(ruta_guia, encoding="utf-8").read() if os.path.exists(ruta_guia) else ""
+    n3c = reglas_critico_3d(guia)
+    if not n3c:
+        err("W15 %s no define ninguna regla 3C (viñetas «- **3C<n> …»)" % GUIA_CRITICO_3D)
+    ultimos = {"C3D": V3.C3D_ULTIMO, "M3D": M3.M3D_ULTIMO}
+    if n3c:
+        ultimos["3C"] = n3c
+    rutas = []
+    for patron in RANGOS_3D:
+        rutas += sorted(glob.glob(os.path.join(RAIZ, patron)))
+    for ruta in rutas:
+        for fam, escrito, real in rangos_mal(open(ruta, encoding="utf-8").read(), ultimos):
+            err("W15 %s escribe %s1–%s%d y el último que existe es %s%d (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO o la guía del crítico 3D)"
+                % (os.path.relpath(ruta, RAIZ), fam, fam, escrito, fam, real))
+    pat = patron_regla(src)
+    if not pat:
+        err("W15 video3d.js: el esquema de la crítica no valida `regla` con un patrón")
+    elif n3c:
+        fuera = [n for n in range(1, n3c + 1) if not re.match(pat, "3C%d" % n)]
+        if fuera:
+            err("W15 video3d.js: el patrón de `regla` no admite %s (la guía del crítico 3D las define)" % ", ".join("3C%d" % n for n in fuera))
+        if re.match(pat, "3C%d" % (n3c + 1)):
+            err("W15 video3d.js: el patrón de `regla` admite 3C%d, que la guía del crítico 3D no define" % (n3c + 1))
 
 
 def express_workflow():
@@ -441,8 +502,8 @@ def graficos_informe(catalogo):
 
     # W9 el bloque común de hilo.js, dato.js e investigacion.js es copia exacta de scripts/workflow_comun.js
     import armar_workflows as AW
-    src = AW.bloque_fuente()
     for w in AW.WORKFLOWS:
+        src = AW.bloque_de(w)   # entero, o solo el núcleo en los de AW.SOLO_NUCLEO (m594)
         with open(os.path.join(RAIZ, ".claude", "workflows", w), encoding="utf-8") as fh:
             p = AW.partes(fh.read())
         if not p:

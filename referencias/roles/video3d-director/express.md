@@ -46,5 +46,7 @@ la información **validada**. Aquí la velocidad sale de **no diseñar ni constr
   el que mejor cumple R1–R15 y deja los otros cuatro probados (`ganchos --check`).
 - **Los 5 cierres** (`cierres.json`) con el guion ya en 0 fallas, cada uno probado en una copia; c1 es el del guion.
 - **Itera** con `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D),
-  luego `storyboard` y `python3 scripts/maqueta3d.py escena <TRABAJO>/maqueta.json --hoja --salida <TRABAJO>/escenas`.
+  luego `python3 scripts/video3d.py storyboard <TRABAJO>`: ese solo comando deja la hoja del storyboard y una hoja por
+  mundo con su medida, en 9:16 (`storyboard/`, `escenas/<tramo>/`) y en 4:5 (`storyboard_4x5/`, `escenas_4x5/<tramo>/`);
+  no corras aparte `maqueta3d.py escena --hoja`.
   Si un gate M3D falla por algo que no puedes mover sin salirte de la plantilla, dilo en `nota`: no pidas una pieza.

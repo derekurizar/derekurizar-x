@@ -37,9 +37,18 @@ y, al repetirlo, **reanuda ahí**: no rehace lo que ya terminó con esta voz, es
 - `--sin-escucha`: salta `escuchar` (V11).
 - `--borrador`: maquetas y `sin-voz`: usa el borrador del plano y no se detiene a esperar al realizador.
 - `--solo N`: pasa `--solo N` a `grabar` (motor propio).
+- `--entregar` (m592; **solo `/video-3d`**): con la cadena completa sigue con la entrega, que antes eran cuatro comandos
+  a mano: `video3d.py entregar` → `memoria.py --video3d <entrega>` → `costo.py --registrar --pieza video3d-<slug> --flujo
+  video3d --trabajo <TRABAJO> --entrega <entrega>` → `validate.py`. Se detiene en el primero que falle (código 1) y, al
+  repetirlo, vuelve a correr los cuatro (cada uno reemplaza lo suyo). **Nunca** en una maqueta, en smoke ni con voz
+  falsa: ahí no corre nada y sale 1 (regla de oro 7). En los demás flujos es uso incorrecto (código 2).
 
 El estado queda en `<TRABAJO>/producir.json` (por paso: si terminó bien y la huella de la voz, el guion y el plano que
 usó). Si cambia la voz o el guion, rehace desde `tiempos`; si cambia el plano, desde `plano`.
+
+`<TRABAJO>/producir.log` (m590) guarda una línea JSON por paso corrido de verdad (`paso`, `inicio`, `fin`, `segundos`,
+`codigo`), también los de la entrega y los que después se rehicieron: `costo.py --registrar` los suma a los minutos
+activos de la pieza (`minutos_producir`), que es con lo que `/agenda` planifica.
 
 Los pasos sueltos (`tiempos`, `grabar`, `montar`, `revisar`…) siguen existiendo: sirven para diagnosticar el paso que
 falló o para rehacer solo uno.

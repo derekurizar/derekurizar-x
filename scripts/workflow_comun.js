@@ -1,7 +1,9 @@
 // Código común de los workflows hilo.js, dato.js, investigacion.js y video.js (el sandbox de Workflow no importa módulos).
 // Fuente ÚNICA: este archivo. scripts/armar_workflows.py lo copia entre los marcadores de bloque común
 // de cada workflow; scripts/check_workflows.py (W9) falla si una copia difiere.
+// <verificacion> (esta línea y la sección de abajo no van en los workflows de solo núcleo: armar_workflows.SOLO_NUCLEO)
 // Requiere en el workflow, antes del bloque: `A` (args), `meta` y un esquema `S.rechequeo`.
+// </verificacion>
 const fail = (msg) => { throw new Error(msg) }
 // Los avisos del workflow viajan también en el retorno (el journal no conserva los log()).
 const AVISOS_WF = []
@@ -28,6 +30,7 @@ const agentRol = async (prompt, opts) => {
 const guia = (rol, ...modos) =>
   `lee referencias/roles/${rol}.md (el núcleo) y, de referencias/roles/${rol}/, SOLO ${modos.map((m) => m + '.md').join(' y ')}`
 
+// <verificacion>
 // Verificación mecánica (scripts/verificacion.py V-A–V-E): forma única del veredicto, cierre que el verificador
 // corre antes de devolver y una vuelta de reparación si quedan fallas; lo que siga fallando no se usa.
 const FORMA_ITEM = '{"id", "veredicto": "verificada|ajustada|no_confirmada", "valor_final", "fuente_2", "url_2", "independencia": "alta|baja", "calculo"?, "serie_final"?, "partes_final"?, "nota"}'
@@ -64,6 +67,7 @@ async function rechequear(ses, ids, extra, presupuesto) {
   return r
 }
 
+// </verificacion>
 // Bucle de reparación: valida el retorno y reinvoca con la lista de fallos.
 async function conReparacion(etiqueta, invocar, validar, max = 2) {
   let fallos = []

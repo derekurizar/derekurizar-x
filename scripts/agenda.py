@@ -31,8 +31,10 @@ mediciones (MIN_MEDICIONES), y si no del estimado fijo de FORMATOS; `origen` lo 
 «estimado») y agenda.md lo muestra. Créditos: el `creditos_voz` de los registros de ese formato (historias.json,
 explicaciones.json, sabias.json, congreso.json, videos3d.json; videos.json partido en video y departamento; las partes
 entregadas de series.json, o el guion.json de su entrega). Minutos: memoria/costos.json (lo escribe `costo.py --registrar`
-vía memoria.py): por pieza, el reloj hasta la entrega (`minutos_pieza`) si se midió y, si no, la suma de los minutos de
-sus corridas («solo agentes» en el origen: sin voz ni render). `medidas` imprime la tabla.
+vía memoria.py): por pieza, lo que se trabajó de verdad si todas sus entradas lo traen (m590: la suma de `minutos_activos`
+de sus corridas y de los agentes sueltos de la sesión más `minutos_producir`, sin esperas); en un registro de antes, el
+reloj hasta la entrega (`minutos_pieza`) si se midió y, si no, la suma de los minutos de sus corridas. «Solo agentes» en
+el origen = sin voz ni render (sin `minutos_producir` o sin reloj). `medidas` imprime la tabla.
 
 Al registrar un video, scripts/memoria.py llama a `ligar_pieza` (m063): si UN espacio sin producir de una agenda que no ha
 terminado tiene ese tema (el criterio de AG4) y es de ese formato, queda `producido` con su ruta; con varios no marca.
@@ -335,22 +337,37 @@ def creditos_medidos(memdir):
 
 
 def minutos_medidos(memdir):
-    """{formato: [(minutos, con_reloj) de cada pieza medida]} desde memoria/costos.json: por pieza, el reloj hasta la
-    entrega si se midió (`minutos_pieza`: incluye voz, render y esperas) y, si no, la suma de los minutos de sus corridas
-    (solo el tiempo de los agentes: con_reloj False). De una serie cuenta cada parte (la investigación compartida,
-    registrada con el id de la serie, no es una orden de la agenda)."""
+    """{formato: [(minutos, con_reloj) de cada pieza medida]} desde memoria/costos.json. Por pieza (m590):
+      · si TODAS sus entradas traen `minutos_activos`, lo que se trabajó de verdad: la suma de los activos de sus
+        corridas (y de los agentes sueltos de la sesión, que son una entrada más) + `minutos_producir` (los pasos de
+        producir.log: tiempos, render, montaje, entrega). Sin `minutos_producir` es solo el tiempo de los agentes
+        (con_reloj False);
+      · si alguna entrada es de antes y no los trae, lo de siempre: el reloj hasta la entrega (`minutos_pieza`) y, si
+        no se midió, la suma de los minutos de sus corridas (con_reloj False).
+    De una serie cuenta cada parte (la investigación compartida, registrada con el id de la serie, no es una orden de
+    la agenda)."""
     piezas = {}
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0   # noqa: E731
     for c in (leer(os.path.join(memdir, "costos.json"), {}) or {}).get("costos", []):
         f, pz = c.get("flujo"), c.get("pieza")
         if f not in FORMATOS or not pz or (f == "serie" and not re.search(r"-parte-\d+$", str(pz))):
             continue
-        x = piezas.setdefault((f, pz), {"suma": 0.0, "reloj": 0.0})
+        x = piezas.setdefault((f, pz), {"suma": 0.0, "reloj": 0.0, "activos": 0.0, "producir": 0.0, "todas": True})
         if _positivo(c.get("minutos")):
             x["suma"] += c["minutos"]
         if _positivo(c.get("minutos_pieza")):
             x["reloj"] = max(x["reloj"], c["minutos_pieza"])
+        if num(c.get("minutos_activos")):
+            x["activos"] += c["minutos_activos"]
+        else:
+            x["todas"] = False   # un registro de antes del 2026-12-01: esa pieza se planifica con lo de siempre
+        if _positivo(c.get("minutos_producir")):
+            x["producir"] = max(x["producir"], c["minutos_producir"])
     out = {f: [] for f in FORMATOS}
     for (f, _), x in sorted(piezas.items()):
+        if x["todas"] and x["activos"] + x["producir"] > 0:
+            out[f].append((round(x["activos"] + x["producir"], 1), x["producir"] > 0))
+            continue
         m = x["reloj"] or x["suma"]
         if m > 0:
             out[f].append((m, x["reloj"] > 0))

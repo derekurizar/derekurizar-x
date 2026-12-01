@@ -48,6 +48,15 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
   text-shadow: 0 4px 40px color-mix(in srgb, var(--sombra) 85%, transparent); }
 .cifra .rotulo { margin-top: 10px; font: 800 var(--rotulo-px)/1.05 Archivo, sans-serif; letter-spacing: -.01em; text-shadow: 0 2px 16px color-mix(in srgb, var(--sombra) 85%, transparent); }
 .cifra .fuente { margin-top: 10px; font: 600 20px/1.2 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+/* OFICIO 2 (auditoría 2026-12-01, m604 y m607). La clase `oficio-2` la pone capa.js en <html> solo si MAQUETA.oficio ≥ 2: una
+   maqueta anterior no la lleva y se ve como siempre. El rótulo de la cifra reparte sus renglones como el titular (sin
+   viudas: «apertura prevista de la Línea / 1») y, en los estilos de mundo claro que definen `--cifra-respaldo`
+   (estilos.json → capa.oficio.2.cifra_respaldo), la cifra lleva detrás una placa del color de la sombra de la capa, ceñida
+   a su texto: crema sobre pavimento beige no se leía. Sin la variable (noche, plano, los de Blender) no hay placa. */
+.oficio-2 .cifra { isolation: isolate; }
+.oficio-2 .cifra .rotulo { text-wrap: balance; }
+.oficio-2 .cifra::before { content: ''; position: absolute; z-index: -1; inset: -16px -22px -14px -22px; border-radius: var(--radio);
+  background: var(--sombra); opacity: var(--cifra-respaldo, 0); }
 /* marca: un punto en el ancla proyectada, la línea y la tarjeta */
 .pin { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: opacity; opacity: 0; }
 .pin .dot { position: absolute; left: -8px; top: -8px; width: 16px; height: 16px; border-radius: 50%; background: var(--ink);

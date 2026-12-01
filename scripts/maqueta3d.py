@@ -9,7 +9,8 @@ Este script RESUELVE el maqueta.json (lugares → km, cadenas de falla, alturas,
 motor ya masticado, de modo que la geometría vive en un solo sitio. Los gates M3D revisan los datos (reimplementan la
 cámara y la proyección): nunca miden píxeles, y valen igual para los dos motores.
 
-  maqueta3d.py check MAQUETA [--formato 9:16|4:5|ambos]          gates M3D1–M3D12
+  maqueta3d.py check MAQUETA [--formato 9:16|4:5|ambos]          gates M3D sobre los datos: los que le tocan a esa maqueta (un mundo:
+        M3D1–M3D12 y M3D14; con tramos, hasta M3D14; un video de /video-3d, todos hasta M3D_ULTIMO); el mensaje OK dice cuáles
   maqueta3d.py cuadro MAQUETA --t S [--t S …] --salida DIR [--formato F] [--hoja]   PNG de cuadros sueltos
   maqueta3d.py proyecto MAQUETA --dir DIR [--formato F]           el proyecto de HyperFrames
   maqueta3d.py render MAQUETA --dir DIR [--formato F]             DIR/<9x16|4x5>/video.mp4 + DIR/efectos.json
@@ -52,6 +53,10 @@ NC_MAX, NR_MAX, NO_MAX, FALLAS_MAX = 56, 4, 4, 4      # topes del shader (motor.
 # ya se ve en él: el motor lo dibuja como si llevara este avance (segundos) y termina cuando dice el maqueta.json.
 # Cuánto adelanta cada tipo lo dice su ficha (`adelanto`: {"s": segundos} o {"dur": fracción de la duración}).
 PORTADA_T = 0.1
+# m594 · el último gate M3D que existe (aquí, en maqueta_tramos.py y en maqueta_escena.py). Es el ÚNICO sitio que lo dice:
+# lo imprime `check`, lo lee W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y
+# scripts/pruebas/rangos_gates.py lo coteja con el código (un gate nuevo sin subir este número falla ahí).
+M3D_ULTIMO = 21
 
 # ---------- el vocabulario: piezas, eventos, objetos y mundos ----------
 # Cada entrada es un MÓDULO de motor.js (video/maqueta/<clase>/<tipo>.js) con su FICHA (<tipo>.json: parámetros, cuándo
@@ -61,6 +66,20 @@ PORTADA_T = 0.1
 VOCABULARIO = os.path.join(SETS, "vocabulario.json")
 CLASES = {"pieza": "piezas", "evento": "eventos", "objeto": "objetos", "anotacion": "anotaciones", "mundo": "mundos"}   # clase → carpeta en video/maqueta/
 ESCALAS = ("pais", "ciudad", "esquema")
+# `maqueta.oficio` (entero; ausente = 1): la versión del OFICIO VISUAL con que se dibuja. Todo cambio que altere la imagen de
+# una maqueta ya entregada (motor, capa, estilos, objetos) va detrás de `oficio >= N`: una maqueta sin la clave se ve como
+# siempre. video3d.construir la pone en los TRABAJOS nuevos (OFICIO_DESDE). 2 = auditoría 2026-12-01 (m596–m609).
+OFICIO_MAX = 2
+
+
+def oficio(m):
+    """El oficio visual de una maqueta (o de una sub-maqueta de tramo): 1 si no lo trae."""
+    try:
+        return int((m or {}).get("oficio") or 1)
+    except (TypeError, ValueError):
+        return 1
+
+
 TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos", "lista_objetos", "lista_numeros")
 COMUNES = {"pieza": ("id", "tipo"), "evento": ("tipo", "t", "dur", "sfx"), "anotacion": ("tipo", "t", "hasta", "sfx"),   # campos comunes (no van en la ficha)
            "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar", "notas")}   # escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298; notas: texto libre del director (m535)
@@ -388,6 +407,22 @@ def lectura_s(*textos):
 
 def catalogo_estilos():
     return {e["id"]: e for e in cargar_json(os.path.join(SETS, "estilos.json"))["estilos"]}
+
+
+# las claves OPCIONALES de la capa de un estilo que viajan como variable CSS (clave → (variable, valor de capa.css si falta))
+CAPA_OPCIONALES = {"sub_no": ("subs-no", 0.38), "cifra_respaldo": ("cifra-respaldo", 0)}
+
+
+def capa_de(estilo_id, of=1):
+    """La `capa` de un estilo (estilos.json) tal como rige con el oficio `of`: `capa.oficio` = {"2": {clave: valor}} pisa esas
+    claves SOLO en una maqueta con `oficio` ≥ 2 (m604: `sub_no` y `cifra_respaldo` en los estilos de mundo claro); una
+    maqueta anterior ve la capa de siempre. {} si el estilo no existe."""
+    c = dict((catalogo_estilos().get(estilo_id) or {}).get("capa") or {})
+    por = c.pop("oficio", None) or {}
+    for n in sorted(por, key=int):
+        if int(n) <= of:
+            c.update(por[n])
+    return c
 
 
 def escala_set(sid):
@@ -966,14 +1001,16 @@ def resolver(m, formato, avisos=None):
     capa["tinta_ventanas"] = []
     # `capa.sub_no` (m192: la opacidad de las palabras aún no dichas del subtítulo; sin la clave, el .38 de capa.css): la
     # variable --subs-no solo viaja si el estilo de la capa o el de alguna ventana la define; entonces va en TODAS las ventanas
-    con_sub_no = any(((catalogo_estilos().get(e2) or {}).get("capa") or {}).get("sub_no") is not None for e2 in [est["id"]] + [v[2] for v in C.get("tinta_ventanas") or []])
+    # (m604: lo mismo con `cifra_respaldo` → --cifra-respaldo; y con oficio ≥ 2 rige `capa.oficio` del estilo: capa_de)
+    of = oficio(m)
+    opcionales = [k for k in CAPA_OPCIONALES if any(capa_de(e2, of).get(k) is not None for e2 in [est["id"]] + [v[2] for v in C.get("tinta_ventanas") or []])]
     for v in C.get("tinta_ventanas") or []:
-        c2 = (catalogo_estilos().get(v[2]) or {}).get("capa")
+        c2 = capa_de(v[2], of)
         if c2:
             capa["tinta_ventanas"].append({"desde": float(v[0]), "hasta": float(v[1]), "vars": {
                 "ink": color(c2["ink"]), "tinta": color(c2["tinta"]), "sombra": color(c2["sombra"]), "tarjeta-bg": color(c2["tarjeta_bg"]),
                 "tarjeta-ink": color(c2["tarjeta_ink"]), "sombra-op": c2.get("sombra_op", 1), "vineta-op": c2.get("vineta_op", 1),
-                **({"subs-no": c2.get("sub_no", 0.38)} if con_sub_no else {})}})
+                **{CAPA_OPCIONALES[k][0]: c2.get(k, CAPA_OPCIONALES[k][1]) for k in opcionales}}})
     for o in capa["titulares"] + capa["cifras"] + ([C["seguir"]] if C.get("seguir") else []) + ([C["cierre"]] if C.get("cierre") else []):
         sfx_ok(o, "capa")
     ci = C.get("cierre")
@@ -1028,7 +1065,7 @@ def resolver(m, formato, avisos=None):
         "col": col, "estilo_cfg": cfg, "capa_col": {k: color(v) for k, v in est["capa"].items() if isinstance(v, str)}, "radio": est["capa"]["radio"],
         "capa_num": {k: est["capa"].get(k, 1) for k in ("sombra_op", "vineta_op")},
         "exageracion": exag, "zona": Z, "protagonista": prota, "pieza": bool(Z.get("pieza")), "anfitrion": pal["fondo"],
-        "solo_mundo": bool(m.get("_tramo")),
+        "solo_mundo": bool(m.get("_tramo")), "oficio": oficio(m),
         # m512: la maqueta de prueba de un módulo (maqueta_modulo.py check) lleva `_prueba: {tiempos}`: el motor ensaya esos
         # cuadros al cargar y un error del módulo deja de quedarse en la consola
         **({"_prueba": m["_prueba"]} if isinstance(m.get("_prueba"), dict) else {}),
@@ -1075,6 +1112,9 @@ def banda_titular(R, t):
             renglones = max(1, math.ceil(len(str(o.get("texto") or "")) / por_renglon))
             y = max(y, Z["tit_y"] + (40 if o.get("kicker") else 0) + renglones * Z["tit_px"] * 0.94 + 30)
     return y
+
+
+CIFRA_ENTRA_S = 0.5   # M3D5 (m606): los segundos de entrada de una cifra en los que no puede pisar una marca (oficio ≥ 2)
 
 
 def caja_cifra(R, o):
@@ -1358,14 +1398,19 @@ def gates_formato(m, R):
             t0, t1 = max(k["t"], o["t"]), min(k["hasta"], o["hasta"])
             if t1 - t0 <= 0.2:
                 continue
-            pisa = tot = 0; t = t0
+            pisa = tot = 0; t = t0; entra = None
             while t < t1:
                 tot += 1; p = proy(t)(k["x"], k["y"], k["z"])
                 if p and (se_pisan(caja, caja_tarjeta(R, k, *p)) or (caja[0] <= p[0] <= caja[2] and caja[1] <= p[1] <= caja[3])):
                     pisa += 1
+                    if entra is None and t < o["t"] + CIFRA_ENTRA_S:
+                        entra = t
                 t += 0.1
             if tot and pisa / tot > 0.2:
                 F("M3D5", "%s tapa la marca «%s» %d %% del tiempo que comparten: separa sus ventanas o cambia el encuadre" % (que, k["texto"], round(100 * pisa / tot)))
+            elif entra is not None and oficio(m) >= 2:   # m606 (2026-12-01): mientras la cifra ENTRA no pisa nada; en una maqueta anterior, como antes
+                F("M3D5", "%s tapa la marca «%s» mientras entra (t = %.2f, en sus primeros %.1f s): una cifra no entra sobre un rótulo; separa sus ventanas o cambia el encuadre"
+                  % (que, k["texto"], entra, CIFRA_ENTRA_S))
     for a in range(len(cifras)):
         for b in range(a + 1, len(cifras)):
             if min(cifras[a].get("hasta", 0), cifras[b].get("hasta", 0)) - max(cifras[a].get("t", 0), cifras[b].get("t", 0)) > 1e-6:
@@ -1461,6 +1506,8 @@ def gates_comunes(m, R, avisos):
     F = lambda g, msg: out.append((g, msg) if not (pieza and g == "M3D7") else ("", ""))
     if m.get("version") != 1:
         F("M3D1", "`version` debe ser 1")
+    if "oficio" in m and not (isinstance(m["oficio"], int) and not isinstance(m["oficio"], bool) and 1 <= m["oficio"] <= OFICIO_MAX):
+        F("M3D1", "`oficio` debe ser un entero de 1 a %d (ausente = 1: como se veía antes del 2026-12-02)" % OFICIO_MAX)
     if not (10 <= int(m.get("fps", 30)) <= 60):
         F("M3D1", "`fps` fuera de rango (10–60)")
     for k in ("mundo", "camara", "eventos") + (() if pieza else ("capa",)):
@@ -1620,7 +1667,9 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     placa = R["motor"] == "blender" or placa_externa   # placa_externa: la capa de un video con tramos (el mundo ya viene grabado)
     solo_mundo = R["solo_mundo"]                       # un tramo: el mundo, sus marcas y sus anotaciones; la capa va aparte, encima
     if solo_mundo:   # el tramo no dibuja la capa: los titulares van ocultos (capa.js los mide para que las marcas no los pisen)
-        R["capa"] = C = dict(C, cifras=[], palabras=[], progreso=None, seguir=None, cierre=None, aviso="", pie="", handle="")
+        # … y, con oficio ≥ 2 (m606), también lleva las cifras: la caja de la cifra viva es zona ocupada para marcas y etiquetas.
+        # Ahí capa.js deja titulares y cifras en opacidad 0 (MAQUETA.solo_mundo): el `visibility` del clip lo maneja HyperFrames
+        R["capa"] = C = dict(C, cifras=C["cifras"] if R["oficio"] >= 2 else [], palabras=[], progreso=None, seguir=None, cierre=None, aviso="", pie="", handle="")
     A = os.path.join(destino, "assets")
     shutil.rmtree(A, ignore_errors=True)
     for d in ("fonts",) + (("placa",) if placa else ("three", "set")):
@@ -1674,9 +1723,10 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     for k in ("barra_y", "tit_y", "tit_px", "cifra_fin", "cifra_px", "rotulo_px", "cifra_ancho", "fila_y", "subs_y", "subs_px", "pie_y", "marca_px", "seguir_y",
               "seguir_der", "cierre_y", "cierre_gap", "frase_px", "red_px", "red_txt", "red_gap", "sombra_arriba", "sombra_abajo"):
         vars_css[k.replace("_", "-")] = "%dpx" % Z[k]
-    sub_no = ((catalogo_estilos().get(R["estilo"]) or {}).get("capa") or {}).get("sub_no")
-    if sub_no is not None:   # m192: solo si el estilo la define (los de fondo claro); sin ella capa.css deja su .38
-        vars_css["subs-no"] = sub_no
+    capa_est = capa_de(R["estilo"], R["oficio"])
+    for k, (var, _) in CAPA_OPCIONALES.items():   # m192, m604: solo si el estilo la define (con oficio ≥ 2 rige su `capa.oficio`); sin ella capa.css deja su valor
+        if capa_est.get(k) is not None:
+            vars_css[var] = capa_est[k]
     raiz_css = ":root { " + " ".join("--%s: %s;" % kv for kv in vars_css.items()) + " }"
 
     def clip(i, ini, d, pista, dentro, clase="marco"):
@@ -1981,6 +2031,7 @@ def correr_vigilado(cmd, cwd, registro, limite, vigia):
     capturar nada; al reintentar tardó 27 s."""
     import threading
     t0 = time.time()
+    cmd = versiones.orden_hf(cmd)   # m582: el binario de HyperFrames ya resuelto, sin npx en cada llamada
     pr = subprocess.Popen(despierto(cmd), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
     lineas, estado = [], {"fase": None, "hecho": -1, "total": 0, "ultimo": time.time(), "espera_desde": None, "espera": 0.0, "capturo": False, "por_fase": {}}
 
@@ -2055,6 +2106,7 @@ def correr(cmd, cwd, registro=None, limite=None):
     (npx → node → Chrome → ffmpeg: si queda vivo, sostiene el candado de HyperFrames) y devuelve código 124."""
     import signal
     t0 = time.time()
+    cmd = versiones.orden_hf(cmd)   # m582: el binario de HyperFrames ya resuelto, sin npx en cada llamada
     if limite is None:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
     else:
@@ -2098,7 +2150,7 @@ def cmd_check(a):
         print("  aviso · " + x)
     for x in fallas:
         print("  FALLA " + x)
-    que = "modo pieza, lienzo %s: M3D1–M3D4, M3D6, M3D8, M3D11 y M3D12 OK" % formatos_de(a)[0] if es_pieza(formatos_de(a)[0]) else "M3D1–M3D%s OK (%s)%s" % (("19" if cargar_json(a.maqueta).get("video") else "14") if TR.es_tramos(cargar_json(a.maqueta)) else "12, M3D14", ", ".join(formatos_de(a)), " · %d tramos" % len(cargar_json(a.maqueta)["tramos"]) if TR.es_tramos(cargar_json(a.maqueta)) else "")
+    que = "modo pieza, lienzo %s: M3D1–M3D4, M3D6, M3D8, M3D11 y M3D12 OK" % formatos_de(a)[0] if es_pieza(formatos_de(a)[0]) else "M3D1–M3D%s OK (%s)%s" % ((str(M3D_ULTIMO) if cargar_json(a.maqueta).get("video") else "14") if TR.es_tramos(cargar_json(a.maqueta)) else "12, M3D14", ", ".join(formatos_de(a)), " · %d tramos" % len(cargar_json(a.maqueta)["tramos"]) if TR.es_tramos(cargar_json(a.maqueta)) else "")
     print("%s: %s" % (a.maqueta, que if not fallas else "%d falla(s)" % len(fallas)))
     return 1 if fallas else 0
 
@@ -2280,6 +2332,20 @@ def cmd_render(a):
     return 0
 
 
+def enlazar(origen, destino):
+    """m579 · `destino` como ENLACE DURO a `origen`: la placa encadenada pesa 124–607 MB y copiarla entera a capa/assets era
+    tiempo y disco por duplicado. Si el sistema de archivos no deja (otro volumen, sin enlaces duros), se copia como antes.
+    → "enlace" | "copia"."""
+    if os.path.lexists(destino):
+        os.remove(destino)
+    try:
+        os.link(origen, destino)
+        return "enlace"
+    except OSError:
+        shutil.copyfile(origen, destino)
+        return "copia"
+
+
 def renderizar(m, f, proy, final, registro, placa=None):
     """Un formato (o un lienzo de pieza) → `final` (H.264 yuv420p, sin audio, duracion_s ± 1 cuadro). → 0 ok · 1 falla.
     Con `tramos` (varios mundos) lo hace maqueta_tramos.py; `placa` = el mp4 de los tramos ya encadenados (la capa encima)."""
@@ -2294,7 +2360,7 @@ def renderizar(m, f, proy, final, registro, placa=None):
                 os.remove(x)
         seg_placa, extra = 0.0, []
         if placa:
-            shutil.copyfile(placa, os.path.join(proy, "assets", "placa.mp4"))
+            enlazar(placa, os.path.join(proy, "assets", "placa.mp4"))
             extra = ["--video-frame-format", "png"]
         elif R["motor"] == "blender":
             # la placa: Blender renderiza el mundo cuadro a cuadro → assets/placa.mp4 (casi sin pérdida); HyperFrames pone la capa 2D
@@ -2334,7 +2400,9 @@ def renderizar(m, f, proy, final, registro, placa=None):
                   "MAQUETA_PROTOCOLO_MS=<milisegundos>" % (f, protocolo_ms(R["dur"], 2) // 1000, registro)); return 1
         if p.returncode != 0 or not os.path.exists(crudo):
             print("FALLA render %s: hyperframes devolvió %d (ver %s)" % (f, p.returncode, registro)); return 1
-        info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=codec_name,pix_fmt,width,height,nb_read_frames",
+        # m577: los cuadros se cuentan por PAQUETES (un paquete de video = un cuadro en lo que escriben HyperFrames y x264):
+        # `-count_frames` decodificaba el video entero solo para contar (31 s en una placa de 475 MB; así, 0.1 s)
+        info = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=codec_name,pix_fmt,width,height,nb_read_packets",
                                "-of", "json", crudo], capture_output=True, text=True).stdout
         st = json.loads(info)["streams"][0]
         audio = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", crudo], capture_output=True, text=True).stdout.strip()
@@ -2344,7 +2412,7 @@ def renderizar(m, f, proy, final, registro, placa=None):
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", crudo, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
                             "-r", str(R["fps"]), "-movflags", "+faststart", final], check=True)
             os.remove(crudo)
-        cuadros, espera = int(st["nb_read_frames"]), round(R["dur"] * R["fps"])
+        cuadros, espera = int(st["nb_read_packets"]), round(R["dur"] * R["fps"])
         shutil.rmtree(os.path.join(proy, "renders"), ignore_errors=True)
         if abs(cuadros - espera) > 1:
             print("FALLA render %s: salieron %d cuadros y se esperaban %d (±1)" % (f, cuadros, espera)); return 1
@@ -2890,7 +2958,7 @@ def main():
     fmt = dict(choices=["9:16", "4:5", "ambos"], help="formato (por defecto: %(default)s)")
     lz = dict(metavar="ANCHOxALTO", help="lienzo del modo pieza (p. ej. 950x1040, 1120x1080, 1920x1080)")
     pz = dict(action="store_true", help="modo pieza: solo el mundo y sus pines, en el lienzo de --lienzo")
-    p = sub.add_parser("check", help="gates M3D1–M3D12 sobre los datos"); p.add_argument("maqueta"); p.add_argument("--formato", default="ambos", **fmt)
+    p = sub.add_parser("check", help="gates M3D sobre los datos (los que le tocan a esa maqueta; un video de /video-3d, hasta M3D%d)" % M3D_ULTIMO); p.add_argument("maqueta"); p.add_argument("--formato", default="ambos", **fmt)
     p.add_argument("--pieza", **pz); p.add_argument("--lienzo", **lz)
     p = sub.add_parser("cuadro", help="PNG de cuadros sueltos (y hoja de contacto)"); p.add_argument("maqueta")
     p.add_argument("--t", action="append", type=float, required=True, help="segundo del cuadro (se repite)"); p.add_argument("--salida", required=True)

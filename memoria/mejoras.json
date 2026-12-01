@@ -6347,7 +6347,7 @@
       "archivo": "scripts/maqueta3d.py:2337 · scripts/maqueta_tramos.py:243",
       "problema": "R3 · `ffprobe -count_frames` decodifica el video entero solo para contar cuadros: 31.1 s medidos sobre una placa de 475 MB; `-count_packets` da el mismo número (3096) en 0.08 s.",
       "propuesta": "Cambiar a -count_packets (nb_read_packets) en los dos sitios. ≈ 60–100 s menos por video, sin riesgo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m578",
@@ -6369,7 +6369,7 @@
       "archivo": "scripts/maqueta_tramos.py:277 · scripts/maqueta3d.py:2297 · scripts/podar_intermedios.py",
       "problema": "R5 · Intermedios: la placa (124–607 MB) se copia entera a capa/assets, la unión recodifica a crf 8 con preset medium (9–47 s por formato) y sesiones/video3d-*/render3d suma 44 GB.",
       "propuesta": "os.link en vez de copiar la placa, preset ultrafast al unir (es un intermedio casi sin pérdida) y borrar proyecto/ al entregar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m580",
@@ -6402,7 +6402,7 @@
       "archivo": "scripts/maqueta_modulo.py:761-842 · scripts/versiones.py:24 · scripts/test.sh:59-67",
       "problema": "R8 · El check de un módulo hace 4–6 snapshots en fila (≈ 17 s); `npx --yes hyperframes@…` se resuelve en cada llamada (≈ 2 s × 12–24 por video); test.sh no cronometra sus pasos, así que no se puede saber qué parte de los ≈ 54 min de la batería es de 3D.",
       "propuesta": "Snapshots del check en paralelo, resolver la ruta del binario una vez y cronometrar paso() en test.sh.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m583",
@@ -6479,7 +6479,7 @@
       "archivo": ".claude/workflows/video3d.js:116-126,550-552,737",
       "problema": "O7 · Reanudar exige repetir todos los argumentos a mano; si falta `datos` o `pistas`, el guion se rehace (7.6 M de mediana). Una corrida que falla dentro del bucle de reparación repite los mismos intentos desde la caché aunque el framework ya esté arreglado (en sismo-tiquisate se lanzó una corrida nueva: 9.4 M perdidos).",
       "propuesta": "Cada retorno trae un objeto `reanudar: {…}` listo para copiar y un `args.reintento` que fuerza solo la llamada de la fase que falló.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m590",
@@ -6490,7 +6490,7 @@
       "archivo": "scripts/costo.py:283-288,325-345 · scripts/agenda.py:339-351",
       "problema": "O8 · `minutos_pieza` incluye noches de espera (11 de 27 piezas pasan de 500 min; hasta 1,435) y /agenda planifica con ese número; `minutos` de la corrida incluye la espera del usuario; la investigación de la sesión no se mide.",
       "propuesta": "Guardar `minutos_activos` (suma de durationMs más los pasos de producir.log), quitar los huecos de más de 30 min del reloj de la pieza y registrar los agentes de la investigación.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m591",
@@ -6512,7 +6512,7 @@
       "archivo": "scripts/producir.py:92-93 · .claude/commands/video-3d.md:75,84-86",
       "problema": "O10 · Tras `producir` quedan 4 comandos a mano (entregar, memoria.py --video3d, costo.py --registrar, make validate) y `escuchar` corre dos veces (paso 8 del comando y dentro de producir).",
       "propuesta": "`producir --entregar` que encadene los cuatro, y quitar el escuchar suelto del paso 8.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m593",
@@ -6534,7 +6534,7 @@
       "archivo": ".claude/workflows/video3d.js:22,556 · referencias/flujo-video3d.md:44,48,63-64,142-145 · scripts/maqueta3d.py:12,2893 · .claude/commands/video-3d.md:26,49,55-61 · .claude/agents/maqueta-constructor.md",
       "problema": "O12 · Documentos que se contradicen: los rangos de gates difieren en tres sitios (C3D1–C3D19/20, M3D1–M3D12/19/21, y el gate imprime «M3D1–M3D19 OK» con M3D21 vivo); la fase «Antes de la voz» figura como el camino y tiene 0 corridas reales; `historia.py digesto` aparece como «úsalo» y «no lo corras»; ESCENAS_MAX = 9 con mediana real de 10–12 escenas; el constructor dice ≤ 3 vueltas y 20 de 145 usaron 4–5; la pregunta de las capas de plano no es una parada del Workflow; el bloque común copia código que video3d.js y express.js no usan.",
       "propuesta": "Alinear los rangos (un solo sitio que los imprima), probar «Antes de la voz» en una corrida sin-voz, decidir una de las dos instrucciones del digesto, y ajustar ESCENAS_MAX y el tope del constructor a lo medido.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m595",
@@ -6545,7 +6545,7 @@
       "archivo": "referencias/fragmentos/voz-mcp.md",
       "problema": "O13 · Nada dice qué hacer si el MCP de voz se cae a mitad; la clase «el estado llegó en el chat» ya se repitió 5 veces (m187, m479, m494, m529, m540).",
       "propuesta": "Documentar que el trabajo queda en listo_para_voz con previa de voz falsa, y un `voz --plan` que imprima las llamadas por lotes.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m596",
@@ -6644,7 +6644,7 @@
       "archivo": "video/maqueta/capa.css (.cifra .valor) · design/sets3d/estilos.json (capa.sub_no)",
       "problema": "T1 · En estilos claros la cifra y las palabras aún no dichas casi no se leen (cocinar-leña, cuadros 4 y 5: «66» crema sobre pavimento beige; debajo-de-la-calle: «30 metros de hondo y 20» sobre gris medio): sub_no es .38 en three y .66 solo en Blender, y el degradado inferior no llega a la altura de la cifra.",
       "propuesta": "sub_no a .55–.6 en día, color y contorno, y un respaldo detrás de la cifra en estilos claros (la tarjeta_bg de las marcas o una banda de --sombra al 45 %).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m605",
@@ -6655,7 +6655,7 @@
       "archivo": "video/maqueta/capa.js:111",
       "problema": "T2 · Un rótulo que choca con el titular o la banda inferior se desvanece a medias en vez de moverse («La orilla del río» en mitch, «Monitoreo…» en sismo): queda ilegible sobre la geometría.",
       "propuesta": "Recolocar antes que apagar (la tarjeta pasa al otro lado del punto, como ya hace dx, o acorta el tallo); desvanecer solo como último recurso y en menos de 0.25 s.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m606",
@@ -6666,7 +6666,7 @@
       "archivo": "video/maqueta/capa.js · scripts/maqueta3d.py:1366 (M3D5)",
       "problema": "T3 · Una cifra puede pisar una marca (el-trébol, cuadro 3: «2007» sobre la tarjeta «Transmetro · bus de vía exclusiva»): M3D5 tolera hasta 20 % del tiempo compartido y la capa no hace nada en esos cuadros.",
       "propuesta": "En capa.js tratar el rectángulo de la cifra viva como zona ocupada (igual que bandaTit) y en el gate tolerancia cero en los 0.5 s de entrada.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m607",
@@ -6677,7 +6677,7 @@
       "archivo": "video/maqueta/capa.css (.cifra .rotulo)",
       "problema": "T4 · Renglones viudos en los rótulos de cifra («apertura prevista de la Línea / 1» en el-trébol).",
       "propuesta": "`text-wrap: balance` en .cifra .rotulo (el titular ya lo tiene).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m608",
@@ -6743,7 +6743,7 @@
       "archivo": "scripts/maqueta_tramos.py",
       "problema": "G4 · Marcas y anotaciones vivas durante un fundido (en sismo, 3 terminan justo en el límite del tramo) y un «oscuro» en los primeros segundos (biosfera, a los 6.5 s) pasan sin aviso.",
       "propuesta": "Gate: ninguna marca, anotación ni cifra con `hasta` dentro de ±fundido_s/2 del límite salvo que exista en los dos tramos; aviso por transición «oscuro» en los primeros 8 s.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m614",
@@ -6754,7 +6754,7 @@
       "archivo": "scripts/video3d.py:55,2115 (storyboard, escenas, portada)",
       "problema": "G5 · El 4:5 no lo mira nadie: no hay un solo cuadro 4:5 guardado en ninguna de las 32 sesiones; hojas, storyboard y portada salen solo en 9:16. M3D10 corre los gates en los dos formatos, pero lo que un gate no mide nadie lo ve en 4:5 (m551 es solo Blender; esto es three, el 94 % de los videos).",
       "propuesta": "Que la hoja de escenas salga también en 4:5 (el mismo comando con --formato 4:5), que el crítico reciba las dos y una portada 4:5.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m615",
@@ -6765,7 +6765,7 @@
       "archivo": "referencias/roles/video-critico/3d.md",
       "problema": "G6 · Las reglas 3C1–3C13 son de concordancia, verdad y dinamismo: ninguna pregunta por el contraste, los rótulos a medio apagar, la cámara que frena, la mitad de cuadro vacía ni el sonido del evento, y el crítico no recibe los efectos.",
       "propuesta": "Regla 3C14 «oficio» y pasarle efectos.json con los segundos de cada efecto.",
-      "estado": "pendiente"
+      "estado": "hecha"
     }
   ]
 }

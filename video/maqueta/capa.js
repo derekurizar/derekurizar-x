@@ -11,6 +11,13 @@
   const eo = (x) => 1 - Math.pow(1 - clamp(x), 3);
   const vida = (t, a, b, ent = 0.4, sal = 0.3) => [eo((t - a) / ent), clamp((b - t) / sal)];
   window.__capaFuentes = ['900 80px Archivo', '800 60px Archivo', '700 34px Archivo', '600 22px "JetBrains Mono"'];
+  // OFICIO 2 (auditoría 2026-12-01, m604–m607): lo que cambia cómo se ve la capa solo rige si la maqueta lo declara
+  // (MAQUETA.oficio ≥ 2; una maqueta anterior no lo trae y se dibuja como siempre). La clase en <html> enciende su CSS.
+  const OF2 = (M.oficio || 1) >= 2;
+  if (OF2) document.documentElement.classList.add('oficio-2');
+  // un TRAMO (solo el mundo, sus marcas y anotaciones; la capa va aparte, encima) trae sus titulares y, con oficio 2, sus
+  // cifras SOLO para medirlos: ahí no se dibujan (el `visibility: hidden` del clip no basta: HyperFrames lo vuelve a poner)
+  const MEDIR = OF2 && !!M.solo_mundo;
 
   // subtítulos: trozos de ≤ 26 caracteres (como video/comun.js); corta tras puntuación fuerte y no deja una palabra vacía al final
   const normal = (w) => (w || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
@@ -67,7 +74,49 @@
     d(pts) { return pts ? 'M' + pts.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') : ''; },
   };
   let medidas = null;
-  const medir = () => { medidas = { tit: TIT.map((x) => x.el.offsetTop + x.el.offsetHeight), card: MAR.map((x) => [x.card.offsetWidth, x.card.offsetHeight]) }; };
+  // OFICIO 2 · la caja de la cifra se CIÑE a su texto: un bloque cuyo rótulo dobla renglón mide todo su ancho máximo aunque
+  // sus renglones sean más cortos (y la placa de respaldo y la zona ocupada saldrían más anchas de lo que se lee). Se mide
+  // una vez, con las fuentes cargadas y antes de mover nada: el borde derecho del renglón más largo, en px de la composición
+  const cenir = (el) => { if (!el.getBoundingClientRect || !document.createRange) return;
+    const r0 = el.getBoundingClientRect(), k = r0.width / el.offsetWidth || 1; let x = 0;
+    for (const h of el.children || []) { const rg = document.createRange(); rg.selectNodeContents(h);
+      for (const r of rg.getClientRects()) x = Math.max(x, (r.right - r0.left) / k); }
+    if (x > 0 && x + 2 < el.offsetWidth) el.style.width = Math.ceil(x + 2) + 'px'; };
+  const medir = () => { if (OF2) CIF.forEach((x) => cenir(x.el));
+    medidas = { tit: TIT.map((x) => x.el.offsetTop + x.el.offsetHeight), card: MAR.map((x) => [x.card.offsetWidth, x.card.offsetHeight]),
+    cif: OF2 ? CIF.map((x) => [x.el.offsetLeft, x.el.offsetTop, x.el.offsetWidth, x.el.offsetHeight]) : [] }; };
+
+  // OFICIO 2 · m605 y m606: un rótulo (marca o etiqueta) que choca con el titular o con la cifra viva se RECOLOCA y solo si
+  // no cabe se apaga, del todo. Seek puro: nada se acumula entre cuadros. Las ventanas de titulares y cifras se conocen de
+  // antemano, así que su zona pesa de 0 a 1 en los AVISO s ANTES de que entren y se suelta en los AVISO s siguientes a su
+  // salida (el rótulo ya se apartó cuando el texto llega: nunca un salto de un cuadro al otro); y frente a la geometría
+  // (la cámara acerca el ancla a la zona) todo es continuo: el tallo se acorta píxel a píxel, la tarjeta se corre lo que
+  // entra, y lo que ni así libra se apaga en RAMPA px de avance, dentro del AIRE que rodea al texto (antes de tocarlo). La
+  // rampa es angosta a propósito: con la cámara quieta, un rótulo casi nunca cae justo en esa franja (antes: 40 y 60 px).
+  const AVISO = 0.2, TALLO_MIN = 18, RAMPA = 6, AIRE = 28;
+  const peso = (t, a, b) => clamp((t - a) / AVISO + 1) * clamp((b - t) / AVISO + 1);
+  // hasta dónde baja el titular (con su margen de 14 px); sin titular, la barra de progreso
+  const techo = (t) => TIT.reduce((y, { o }, i) => Math.max(y, Z.banda_sin + peso(t, o.t, o.hasta) * (medidas.tit[i] + 14 - Z.banda_sin)), Z.banda_sin);
+  // la caja [x0, y0, w, h] de un rótulo con su ancla en (px, py) frente a la cifra viva → [dx, op, sube]. Primero se CORRE a
+  // la derecha de la cifra, sin soltar su tallo (el ancla queda a ≥ 18 px de su borde) ni pasar de `der`; lo que así no
+  // libra SUBE: el rótulo queda encima de la cifra con el tallo más largo a su lado (solo si el ancla está a la derecha
+  // de la caja: el tallo no la cruza). Se apaga lo que ni así libra y el rótulo cuyo punto queda debajo de la cifra.
+  const esquivar = (t, x0, y0, w, h, px, py, der) => { let dx = 0, sube = 0, op = 1; const G = AIRE - RAMPA;
+    CIF.forEach(({ o }, i) => { const k = peso(t, o.t, o.hasta); if (k <= 0) return;
+      const [cx, cy, cw, ch] = medidas.cif[i], x1 = cx + cw, y1 = cy + ch, X = x0 + dx, Y = y0 - sube;
+      const oy = Math.min(Y + h, y1 + AIRE) - Math.max(Y, cy - AIRE);   // cuánto entra, en vertical, en la cifra con su aire
+      let mov = 0, alza = 0, tallo = 1;
+      if (oy > 0 && X < x1 + AIRE && X + w > cx - AIRE) { const g = clamp(oy / G), nec = x1 + AIRE - X;
+        mov = Math.max(0, Math.min(nec, px - 18 - X, der - X - w)) * g;
+        const u = clamp((nec * g - mov) / G);                    // lo que falta por librar corriéndose → cuánto sube
+        alza = Math.max(0, Y + h - (cy - AIRE)) * u;
+        tallo = 1 - u * (1 - clamp((px - x1 - RAMPA) / G)); }    // … y si al subir el tallo cruzaría la caja, se apaga
+      const X2 = X + mov, Y2 = Y - alza;
+      const pen = Math.min(Math.min(X2 + w, x1 + RAMPA) - Math.max(X2, cx - RAMPA), Math.min(Y2 + h, y1 + RAMPA) - Math.max(Y2, cy - RAMPA));
+      const punto = Math.min(px - cx, x1 - px, py - cy, y1 - py);   // cuánto se mete el ancla en la caja de la cifra
+      dx += mov * k; sube += alza * k; op *= 1 - k * (1 - (1 - clamp(Math.max(pen, punto) / RAMPA)) * tallo); });
+    return [dx, op, sube]; };
+  if (OF2) A.esquivar = (t, x0, y0, w, h, px, py) => esquivar(t, x0, y0, w, h, px, py, Z.W - Z.corte);   // para las anotaciones (etiqueta)
 
   // la TINTA de la capa sigue al estilo del mundo que se ve (video con tramos de estilos distintos): en cada ventana de
   // C.tinta_ventanas las variables de color de la capa son las de ese estilo; fuera, las del estilo de la capa (:root)
@@ -97,16 +146,29 @@
     // titulares: suben 26 px y aparecen; salen desvaneciéndose
     let bandaTit = Z.banda_sin;
     TIT.forEach(({ o, el }, i) => { let [e, s] = vida(t, o.t, o.hasta); if (o.t <= 0.1) e = 1;   // el cuadro 0 es la portada: ese titular ya está completo
-      el.style.opacity = (e * s).toFixed(3); el.style.transform = 'translateY(' + ((1 - e) * 26).toFixed(2) + 'px)';
+      el.style.opacity = MEDIR ? '0' : (e * s).toFixed(3); el.style.transform = 'translateY(' + ((1 - e) * 26).toFixed(2) + 'px)';
       if (t >= o.t && t < o.hasta) bandaTit = Math.max(bandaTit, medidas.tit[i] + 14); });
     // cifras: el valor crece un poco al entrar
     CIF.forEach(({ o, el }) => { const [e, s] = vida(t, o.t, o.hasta, 0.35, 0.25);
-      el.style.opacity = (e * s).toFixed(3); el.style.transform = 'scale(' + (0.9 + 0.1 * e).toFixed(4) + ')'; });
+      el.style.opacity = MEDIR ? '0' : (e * s).toFixed(3); el.style.transform = 'scale(' + (0.9 + 0.1 * e).toFixed(4) + ')'; });
     // marcas: el punto sigue su ancla; la tarjeta no se sale de los márgenes y se desvanece antes de pisar el titular o el pie
+    const tch = OF2 ? techo(t) : 0;
     MAR.forEach(({ o, el, card }, i) => {
       const p = t >= o.t && t < o.hasta ? proyectar(o.x, o.y, o.z, i) : null;   // i: en modo placa la posición ya viene proyectada por marca y cuadro
       if (!p || p[0] < Z.corte || p[0] > Z.W - Z.corte || p[1] < 0 || p[1] > Z.H) { el.style.opacity = '0'; return; }
       const [e, s] = vida(t, o.t, o.hasta, 0.35, 0.25), [cw, ch] = medidas.card[i], alto = o.alto;
+      if (OF2) {   // m605, m606: primero el tallo se acorta (titular) y la tarjeta se corre o sube (cifra); se apaga solo lo que no cabe
+        const a0 = Math.max(Math.min(TALLO_MIN, alto), Math.min(alto, p[1] - ch - tch));   // frente al titular: ni más largo que el suyo ni más corto que TALLO_MIN (o que el suyo, si ya era menor)
+        // el margen derecho se angosta junto a la columna de iconos del 9:16: aquí de a poco (en los 40 px de arriba), no de golpe
+        const izq = Z.izq - 25, lib = Z.W - Z.corte - 3, der = lib - clamp((p[1] - a0 - Z.iconos_y) / 40 + 1) * Math.max(0, lib - (Z.iconos_x - 10));
+        let dx = 0; if (p[0] - cw / 2 < izq) dx = izq - (p[0] - cw / 2); if (p[0] + cw / 2 > der) dx = der - (p[0] + cw / 2);
+        const [mx, mop, sube] = esquivar(t, p[0] - cw / 2 + dx, p[1] - a0 - ch, cw, ch, p[0], p[1], der), a = a0 + sube;
+        el.style.opacity = (e * s * (1 - clamp((tch - (p[1] - a - ch)) / RAMPA)) * clamp((Z.fin_marcas - p[1]) / RAMPA + 1) * mop).toFixed(3);
+        el.style.transform = 'translate(' + p[0].toFixed(2) + 'px,' + p[1].toFixed(2) + 'px) scale(' + (0.6 + 0.4 * e).toFixed(4) + ')';
+        el.style.setProperty('--alto', a.toFixed(2) + 'px');
+        card.style.transform = 'translateX(calc(-50% + ' + (dx + mx).toFixed(2) + 'px))';
+        return;
+      }
       const tope = p[1] - alto - ch;
       el.style.opacity = (e * s * clamp((tope - bandaTit) / 40 + 1) * clamp((Z.fin_marcas - p[1]) / 60 + 1)).toFixed(3);
       el.style.transform = 'translate(' + p[0].toFixed(2) + 'px,' + p[1].toFixed(2) + 'px) scale(' + (0.6 + 0.4 * e).toFixed(4) + ')';

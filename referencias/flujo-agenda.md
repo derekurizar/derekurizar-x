@@ -42,8 +42,12 @@ en `scripts/agenda.py`. El espacio lo dice en `origen` y `agenda.md` lo muestra 
   `sabias.json`, `congreso.json`, `videos3d.json`; `videos.json` partido en `video` y `departamento`; las partes
   entregadas de `series.json`).
 - **Minutos**: `memoria/costos.json`, que llena `costo.py --registrar` al cerrar cada pieza (lo escribe `memoria.py
-  --costo`; M22 en `validate.py`). Por pieza cuenta el reloj hasta la entrega (`minutos_pieza`, con `--entrega`) y, si no
-  se midió, la suma de los minutos de sus corridas; en ese caso el origen añade «solo agentes» (sin voz ni render: la
+  --costo`; M22 en `validate.py`). Por pieza cuenta **lo que se trabajó de verdad** (m590, desde el 2026-12-01): la suma
+  de `minutos_activos` de sus corridas y de los agentes que la sesión lanzó sueltos (la investigación; una entrada con
+  workflow `sesion`) más `minutos_producir` (los pasos de `<TRABAJO>/producir.log`), sin las esperas del usuario ni las
+  noches. Una pieza registrada antes (alguna entrada sin `minutos_activos`) sigue como estaba: el reloj hasta la entrega
+  (`minutos_pieza`, con `--entrega`; en los registros nuevos ya no cuenta los huecos de más de 30 min) y, si no
+  se midió, la suma de los minutos de sus corridas; sin `minutos_producir` o sin reloj el origen añade «solo agentes» (sin voz ni render: la
   orden tarda algo más).
 - `python3 scripts/agenda.py medidas [--memoria DIR]` lista por formato el estimado fijo, cuántas mediciones hay y la
   mediana (solo lectura).

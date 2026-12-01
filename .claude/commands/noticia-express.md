@@ -29,12 +29,17 @@ abras caminos que la guía no pide.
      la línea «mapa del país: X s» de `guion --check` (C3D20). Pregunta las dos cosas en UNA sola vez
      (AskUserQuestion con dos preguntas; cada una admite 4 opciones: pon el recomendado y otros tres, y escribe el
      quinto dentro de la pregunta para que lo pueda dictar en «Otro»). Si elige el gancho y el cierre que el guion ya
-     trae (`gancho_del_guion`, `c1`), no hace falta reanudar: sigue a la voz. Si no, reanuda con `resumeFromRunId`,
-     `args.gancho` y `args.cierre`, repitiendo los demás args tal cual → `listo_para_voz`. Las `mejoras` del crítico
+     trae (`gancho_del_guion`, `c1`), no hace falta reanudar: sigue a la voz. Si no, reanuda con `resumeFromRunId` y
+     los args de `reanudar` (los de la corrida tal cual, con un marcador `<…>` en `gancho` y en `cierre`: llena los
+     dos) → `listo_para_voz`. Las `mejoras` del crítico
      que acepte se aplican con `video3d.py aplicar` (`--voz`, `--borrar`, `--set`), antes de la voz.
    `args.auto` salta la parada con la recomendación del crítico: **solo si el usuario lo pidió**.
-4. **Voz.** Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Express · <slug>»; luego
-   `python3 scripts/video3d.py escuchar <TRABAJO>`. Con `sin-voz`: `video3d.py voz-falsa <TRABAJO>` (sin entrega).
+   Si una fase falla tras sus reparaciones y la causa se arregla fuera (un gate, un dato), **no se lanza una corrida
+   nueva**: el error termina con «REANUDAR» y los args con su `reintento`, que fuerza solo esa fase (m589; en
+   sismo-tiquisate una corrida nueva costó 9.4 M de tokens).
+4. **Voz.** Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Express · <slug>»
+   (`video3d.py voz <TRABAJO> --plan` imprime las llamadas; si el MCP se cae, «Si el MCP se cae a mitad» en ese
+   fragmento). La escucha (V11) la corre `producir`. Con `sin-voz`: `video3d.py voz-falsa <TRABAJO>` (sin entrega).
 5. **Producir.** `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` → `render` → `montar`). Si
    `tiempos` falla con NX7 (más de 60 s con la voz real), acorta una frase con `video3d.py aplicar <TRABAJO> --voz N
    --cambia "…" --por-texto "…"` y regraba esa escena; un gate M3D se ajusta con `aplicar`, nunca a mano. Mira una hoja
@@ -42,9 +47,10 @@ abras caminos que la guía no pide.
 6. **Antes de entregar, la hora.** Si pasó más de una hora desde el último `corte`, vuelve a leer la fuente de cada
    dato preliminar (`express.py leer`): si cambió, **díselo al usuario antes de entregar** (el video dice su hora de
    corte, pero un dato ya superado se corrige o se entrega sabiendo que salió así).
-7. **Entrega.** `python3 scripts/video3d.py entregar <TRABAJO>` (lleva `evento.json` y cierra el reloj) → `python3
-   scripts/memoria.py --video3d <entrega>` → `python3 scripts/costo.py --registrar --pieza <id> --flujo video3d
-   --entrega <entrega>` → `make validate` en 0. Nunca con voz falsa. En `/agenda` entra como **extra**, fuera del tope
+7. **Entrega.** En un comando: `python3 scripts/video3d.py producir <TRABAJO> --entregar` (m592) encadena `python3
+   scripts/video3d.py entregar <TRABAJO>` (lleva `evento.json` y cierra el reloj) → `python3 scripts/memoria.py
+   --video3d <entrega>` → `python3 scripts/costo.py --registrar --pieza <id> --flujo video3d --entrega <entrega>` →
+   `make validate` en 0. Nunca con voz falsa. En `/agenda` entra como **extra**, fuera del tope
    de 2 videos al día.
 8. **Reporte.** Qué se entregó y dónde, la hora de corte de los datos, **los minutos del reloj** (`python3
    scripts/express.py reloj <TRABAJO>`; la meta es ≤ 45), los créditos y «Mejoras al framework» (o «ninguna»),

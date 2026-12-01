@@ -91,10 +91,10 @@ reportan».
 | 3 | Verificación: dos investigadores en paralelo (oficial · prensa) y un verificador; si el hecho central no alcanza, **no hay video** (`no_verificado`) | Workflow `express` |
 | 4 | Guion: el director rellena la plantilla (sin constructor), 5 ganchos sobre el mismo cuadro cero, `guion --check` en 0, storyboard y 5 cierres | Workflow `express` |
 | 5 | Crítica, una pasada; lo que bloquea vuelve al director una vez | Workflow `express` |
-| 6 | **La única parada:** el usuario elige gancho y cierre (`elegir_gancho_y_cierre`) | reanudar con `args.gancho` y `args.cierre` → `listo_para_voz` |
+| 6 | **La única parada:** el usuario elige gancho y cierre (`elegir_gancho_y_cierre`) | reanudar con los args de `reanudar` (los de la corrida, con un marcador `<…>` en `gancho` y en `cierre`: se llenan los dos) → `listo_para_voz`; una fase rechazada se fuerza con el `reintento` que trae su error, sin corrida nueva (m589: «Paradas y cómo se reanuda» en `flujo-video3d.md`) |
 | 7 | Voz (El Faraon 4, ≈ 750 créditos) y escucha | `referencias/fragmentos/voz-mcp.md` con `video3d.py` |
 | 8 | Tiempos, render 9:16 y 4:5 y montaje | `video3d.py producir <TRABAJO>` |
-| 9 | Entrega, memoria, costo y validación | `video3d.py entregar` (lleva `evento.json` y cierra el reloj) · `memoria.py --video3d` · `costo.py --registrar --flujo video3d` · `make validate` |
+| 9 | Entrega, memoria, costo y validación | en un comando: `video3d.py producir <TRABAJO> --entregar` (m592) = `video3d.py entregar` (lleva `evento.json` y cierra el reloj) · `memoria.py --video3d` · `costo.py --registrar --flujo video3d` · `make validate` |
 
 Los 5 ganchos cambian solo el texto de la escena 1 (mismo evento 3D, misma cámara): por eso elegir otro gancho en la
 parada no rehace el guion. `args.auto` deja la recomendación del crítico sin parar, **solo si el usuario lo pide**.

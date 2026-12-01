@@ -1,7 +1,7 @@
 export const meta = {
   name: 'video3d',
   description: 'Guion de /video-3d: director (dirección visual por frase con el catálogo de la maqueta) → constructor por cada brief → ganchos 3D → selección → el usuario elige → guion y storyboard → crítico en modo 3D (≤ 2 pasadas) → 5 cierres → (al reanudar con el cierre elegido) el cierre y las mejoras aprobadas, antes de la voz. 0 créditos.',
-  whenToUse: 'Tras `video3d.py preparar` (y la investigación). Se detiene con elegir_estilo (confianza baja; reanuda con args.estilo) y con elegir_gancho (reanuda con args.gancho); al final devuelve 5 cierres. args: {trabajo, tema, angulo, serie ({slug, parte, de, titulo, puente}: una parte de una serie 3D de 2 o 3 partes, solo si el usuario la pidió), estilo (id o {mundo: estilo}), gancho, datos, pistas, correcciones_aprobadas, cierre, mejoras_aprobadas, correcciones_texto, auto, fixture, sin_referencia, desde, notas, mundos, solo_mundos, correcciones, permitir_fallback}. Con faltan_datos (al guion le falta una cifra en base/datos.json): la sesión la suma y reanuda con args.datos. Con construir (el guion solo falla por M3D que arregla una pieza): construye y reanuda con args.pistas. Con corregir tras la crítica: si el usuario aprueba, reanuda con args.correcciones_aprobadas y sigue a los cierres. Con elegir_cierre: reanuda con args.cierre (el id c1…c5 o el texto que dicte el usuario) y, si las aprobó, args.mejoras_aprobadas (true o los números de `mejoras`) y args.correcciones_texto (lo que el usuario quiera cambiar del texto), repitiendo los demás args tal cual: el director pone el cierre, aplica las mejoras y rehace el caption ANTES de la voz y devuelve listo_para_voz. desde: "retoque_visual" + notas = cambia solo lo que se ve (con la voz ya grabada corre también tiempos; sin audio todavía, solo guion --check), aplica lo que el crítico vio (y args.correcciones) y devuelve retoque_listo; con args.solo_mundos (ids) la crítica y las correcciones se quedan en esos mundos y lo que se vea en otros vuelve en `fuera_de_alcance`, sin aplicar. La voz y el render los hace la sesión.',
+  whenToUse: 'Tras `video3d.py preparar` (y la investigación). Se detiene con elegir_estilo (confianza baja; reanuda con args.estilo) y con elegir_gancho (reanuda con args.gancho); al final devuelve 5 cierres. args: {trabajo, tema, angulo, serie ({slug, parte, de, titulo, puente}: una parte de una serie 3D de 2 o 3 partes, solo si el usuario la pidió), estilo (id o {mundo: estilo}), gancho, datos, pistas, correcciones_aprobadas, cierre, mejoras_aprobadas, correcciones_texto, auto, fixture, sin_referencia, desde, notas, mundos, solo_mundos, correcciones, reintento, reintento_en, permitir_fallback}. Con faltan_datos (al guion le falta una cifra en base/datos.json): la sesión la suma y reanuda con args.datos. Con construir (el guion solo falla por M3D que arregla una pieza): construye y reanuda con args.pistas. Con corregir tras la crítica: si el usuario aprueba, reanuda con args.correcciones_aprobadas y sigue a los cierres. Con elegir_cierre: reanuda con args.cierre (el id c1…c5 o el texto que dicte el usuario) y, si las aprobó, args.mejoras_aprobadas (true o los números de `mejoras`) y args.correcciones_texto (lo que el usuario quiera cambiar del texto): el director pone el cierre, aplica las mejoras y rehace el caption ANTES de la voz y devuelve listo_para_voz. CADA PARADA TRAE `reanudar`: los args de esta corrida tal cual más lo que pide, con un marcador «<…>» donde decide el usuario; cópialo entero con resumeFromRunId y llena los marcadores (si falta un arg ya dado, como datos o pistas, el guion se rehace). Si una fase se rechaza tras sus reparaciones y la causa se arregla fuera, el error trae los args con `reintento` ({etiqueta: N}; o reintento: N + reintento_en: etiqueta): fuerza SOLO esa llamada y lo anterior sale de la caché. desde: "retoque_visual" + notas = cambia solo lo que se ve (con la voz ya grabada corre también tiempos; sin audio todavía, solo guion --check), aplica lo que el crítico vio (y args.correcciones) y devuelve retoque_listo; con args.solo_mundos (ids) la crítica y las correcciones se quedan en esos mundos y lo que se vea en otros vuelve en `fuera_de_alcance`, sin aplicar. La voz y el render los hace la sesión.',
   phases: [
     { title: 'Dirección', detail: 'video3d-director: direccion.json con la idea visual, el criterio (lugar o mecanismo), los mundos que la historia necesite (cada uno con su escala: pais, ciudad o esquema; tantos como haga falta, y se puede volver a uno), el estilo con razón y confianza, el borrador de la narración y el verbo visual del catálogo por frase; lo que el catálogo no tiene va en briefs[]' },
     { title: 'Referencia visual', detail: 'un historia-verificador por mundo de cerca (≤ 3 a la vez): cómo se ve ese lugar en la realidad, qué pasa ahí, con qué, y qué no se puede afirmar → verificacion_visual_<mundo>.json (los hechos que sostienen cada escena, C3D15)' },
@@ -9,7 +9,7 @@ export const meta = {
     { title: 'Ganchos', detail: 'el director en modo ganchos: 5 candidatos de familias 3D distintas (evento en el segundo cero), video3d.py ganchos --check --cuadros' },
     { title: 'Selección', detail: 'video-critico en modo selección (gancho 3D, con las hojas de cada candidato): ganador y segundo; luego el usuario elige (elegir_gancho)' },
     { title: 'Guion', detail: 'el director: ganchos --usar, narración de corrido, dirección por frase final, escenas con camara, eventos, marcas y cifras con anclas dice, caption; video3d.py guion --check (C3D, V2–V5, M3D) y storyboard; los briefs nuevos van al constructor UNA vez' },
-    { title: 'Crítica', detail: 'video-critico en modo 3D (3C1–3C13; 3C12 coteja la nota de cada cifra: alcance, población, región; coteja también hechos y los avisos del gate): ¿cada movimiento cuenta lo que la voz dice?, ¿un esquema se lee como lugar real?, ¿lo que se mueve insinúa un dato sin verificar?; arreglos probados en una copia; ≤ 2 pasadas, el director corrige' },
+    { title: 'Crítica', detail: 'video-critico en modo 3D (3C1–3C14; 3C12 coteja la nota de cada cifra: alcance, población, región; coteja también hechos y los avisos del gate; 3C14 el oficio: lo que suena con sus segundos, cada texto sobre su fondo, la cámara, el cuadro lleno y el 4:5): ¿cada movimiento cuenta lo que la voz dice?, ¿un esquema se lee como lugar real?, ¿lo que se mueve insinúa un dato sin verificar?; arreglos probados en una copia; ≤ 2 pasadas, el director corrige' },
     { title: 'Cierres', detail: 'el director escribe 5 cierres (c1 = el del guion) probados en una copia con guion --check; el usuario elige antes de la voz' },
     { title: 'Antes de la voz', detail: 'solo al reanudar con args.cierre, args.mejoras_aprobadas o args.correcciones_texto: el director pone el cierre elegido, aplica las mejoras sin probar que el usuario aprobó y sus correcciones de texto, rehace el caption desde el cierre, guion --check y storyboard; lo que pida una pieza va al constructor una vez → listo_para_voz' },
   ],
@@ -18,7 +18,10 @@ export const meta = {
 // Guías: referencias/flujo-video3d.md, referencias/roles/video3d-director.md, referencias/roles/maqueta-constructor.md,
 // referencias/roles/video-critico/3d.md. Los gates viven en scripts/video3d.py (C3D, G3D, V2–V5) y scripts/maqueta3d.py
 // (M3D); el vocabulario de la maqueta (qué tipos existen) NO se lista aquí: lo leen los agentes con
-// `maqueta3d.py catalogo` y lo valida el gate. ESCENAS_*, GANCHO_VOZ_S y DURACION_* son espejos de scripts/video3d.py (W15).
+// `maqueta3d.py catalogo` y lo valida el gate. ESCENAS_*, GANCHO_VOZ_S y DURACION_* son espejos de scripts/video3d.py (W15),
+// igual que los rangos C3D1–C3D<N> y M3D1–M3D<N> que nombran las directivas (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO).
+// ESCENAS_MAX = 9 NO es el tope de escenas: es el PISO del tope (C3D1: max(9, duración objetivo // 7) → 10 a 75 s, 12 a
+// 90 s). Aquí el Workflow no conoce la duración del TRABAJO: admite hasta ESCENAS_TOPE y el gate decide (m594).
 const ESCENAS_MIN = 4, ESCENAS_MAX = 9
 const GANCHO_VOZ_S = 6.0
 const DURACION_MIN_S = 20, DURACION_MAX_S = 180
@@ -34,6 +37,9 @@ const PUNTAJES = ['gancho', 'claridad', 'concordancia', 'ritmo', 'promesa', 'cie
 // ── Argumentos ───────────────────────────────────────────────────────────────
 const A = typeof args === 'string' ? { trabajo: args } : (args || {})
 const trabajo = String(A.trabajo || '').replace(/\/+$/, '')
+// El storyboard y las hojas de escena salen de UN comando, en los dos formatos (antes las directivas mandaban además
+// `maqueta3d.py escena --hoja`, que volvía a dibujar las mismas hojas: ≈ 40 s repetidos por pasada)
+const STORYBOARD = `python3 scripts/video3d.py storyboard ${trabajo} (ese solo comando deja la hoja del storyboard y UNA hoja por mundo con su medida, en 9:16 y en 4:5: ${trabajo}/storyboard/hoja_9x16.jpg, ${trabajo}/storyboard_4x5/hoja_4x5.jpg, ${trabajo}/escenas/<tramo>/hoja_9x16.jpg y ${trabajo}/escenas_4x5/<tramo>/hoja_4x5.jpg; no corras aparte maqueta3d.py escena --hoja)`
 if (!/^sesiones\/(video3d-[a-z0-9-]+|_fixture_video3d\/[a-z0-9_-]+)$/.test(trabajo)) throw new Error('args.trabajo debe ser sesiones/video3d-<slug> (la última línea de `python3 scripts/video3d.py preparar`).')
 const tema = String(A.tema || '').trim()
 if (!tema) throw new Error('args.tema: el tema del video, tal como lo dio el usuario.')
@@ -49,7 +55,7 @@ const ELIGE_USUARIO = !(A.auto || !!A.fixture)   // regla de oro 11: el usuario 
 // Código común de los workflows hilo.js, dato.js, investigacion.js y video.js (el sandbox de Workflow no importa módulos).
 // Fuente ÚNICA: este archivo. scripts/armar_workflows.py lo copia entre los marcadores de bloque común
 // de cada workflow; scripts/check_workflows.py (W9) falla si una copia difiere.
-// Requiere en el workflow, antes del bloque: `A` (args), `meta` y un esquema `S.rechequeo`.
+// Solo núcleo (armar_workflows.SOLO_NUCLEO): sin la verificación mecánica ni el rechequeo. Requiere antes del bloque: `A` (args) y `meta`.
 const fail = (msg) => { throw new Error(msg) }
 // Los avisos del workflow viajan también en el retorno (el journal no conserva los log()).
 const AVISOS_WF = []
@@ -76,42 +82,6 @@ const agentRol = async (prompt, opts) => {
 const guia = (rol, ...modos) =>
   `lee referencias/roles/${rol}.md (el núcleo) y, de referencias/roles/${rol}/, SOLO ${modos.map((m) => m + '.md').join(' y ')}`
 
-// Verificación mecánica (scripts/verificacion.py V-A–V-E): forma única del veredicto, cierre que el verificador
-// corre antes de devolver y una vuelta de reparación si quedan fallas; lo que siga fallando no se usa.
-const FORMA_ITEM = '{"id", "veredicto": "verificada|ajustada|no_confirmada", "valor_final", "fuente_2", "url_2", "independencia": "alta|baja", "calculo"?, "serie_final"?, "partes_final"?, "nota"}'
-const cierreVer = (ses, eje) =>
-  `ANTES DE DEVOLVER corre python3 scripts/verificacion.py ${ses} --eje ${eje} y corrige cada FALLA: V-A, que la cita contenga el número o, si es derivado, «calculo» con la operación (p. ej. "(188442390/226077000-1)*100"); V-B, serie_final/partes_final con los puntos corregidos de una ajustada; V-C, independencia alta|baja (alta nunca con url_2 del mismo dominio que la primaria). Si no puedes, marca la cifra no_confirmada. Devuelve fallas_mecanicas[] con los ids que sigan fallando (vacío si 0). `
-async function conMecanico(v, prompt, opts, ses, eje) {
-  if (!v || !(v.fallas_mecanicas || []).length) return v
-  avisar(`${eje}: verificacion.py deja ${v.fallas_mecanicas.length} falla(s) (${v.fallas_mecanicas.join(', ')}) → una vuelta de reparación.`)
-  const r = await agentRol(`${prompt} REPARACIÓN: verificacion_${eje}.json ya existe; no repitas la verificación. Corre python3 scripts/verificacion.py ${ses} --eje ${eje} y corrige solo ${v.fallas_mecanicas.join(', ')} (o márcalas no_confirmada); devuelve el retorno completo del eje.`, { ...opts, label: `${opts.label}-mecanico` })
-  const w = r || v
-  const quedan = new Set(w.fallas_mecanicas || [])
-  if (quedan.size) {
-    avisar(`AVISO: ${eje}: ${[...quedan].join(', ')} siguen sin pasar verificacion.py; no se usan.`)
-    w.ok = w.ok.filter((it) => !quedan.has(it.id))
-    w.no_confirmadas = [...new Set([...(w.no_confirmadas || []), ...quedan])]
-  }
-  return w
-}
-
-// Rechequeo adversarial (referencias/roles/verificador.md «Rechequeo»): una invocación tras el guion sobre las
-// pocas cifras que sostienen la conclusión; las que «caen» vuelven al guionista para quitarlas.
-async function rechequear(ses, ids, extra, presupuesto) {
-  if (!ids.length) return { items: [] }
-  const r = await agentRol(
-    `Eres el verificador en MODO RECHEQUEO (lee referencias/roles/verificador.md, sección «Rechequeo»). Sesión: ${ses}. ` +
-      `Cifras que sostienen la conclusión: ${ids.join(', ')} (python3 scripts/digesto.py ${ses} --para verificador y --serie <id>; python3 scripts/verificacion.py ${ses} para sus avisos; no leas los JSON enteros). ${extra || ''}` +
-      'Para cada una, ¿por qué podría estar mal? (definición o categoría distinta entre la base y el dato actual, periodo o universo mezclado, cifra preliminar revisada, segunda fuente que copia la primera). Busca una fuente de independencia alta si no la hay. ' +
-      `Presupuesto: ${presupuesto}. No reescribas verificacion_*.json. Escribe ${ses}/rechequeo.json {"items": [{"id", "veredicto": "sostiene|matizar|caer", "motivo", "fuente"?, "url"?}]} y devuelve el mismo contenido.`,
-    { agentType: 'hilo-verificador', schema: S.rechequeo, phase: 'Rechequeo', label: 'rechequeo' }
-  )
-  if (!r) { avisar('AVISO: el rechequeo no terminó; sigue la verificación de la primera pasada.'); return { items: [] } }
-  const caen = r.items.filter((x) => x.veredicto === 'caer').map((x) => x.id)
-  avisar(`Rechequeo: ${r.items.length} cifra(s) · ${caen.length} caen${caen.length ? ' (' + caen.join(', ') + ')' : ''} · ${r.items.filter((x) => x.veredicto === 'matizar').length} a matizar`)
-  return r
-}
-
 // Bucle de reparación: valida el retorno y reinvoca con la lista de fallos.
 async function conReparacion(etiqueta, invocar, validar, max = 2) {
   let fallos = []
@@ -126,8 +96,65 @@ async function conReparacion(etiqueta, invocar, validar, max = 2) {
 }
 // </comun>
 
+// <reanudar> m589 · este bloque es idéntico en video3d.js y express.js (lo coteja scripts/pruebas/video3d_workflow.py)
+// `reanudar`: cada parada devuelve los args de ESTA corrida tal cual más lo que la parada pide, con un marcador «<…>»
+// donde decide el usuario: la sesión lo copia entero con resumeFromRunId y solo llena los marcadores. La caché de un
+// Workflow es posicional por (prompt, opts): si al reanudar falta un arg que entra en una directiva (`datos`, `pistas`),
+// esa llamada y todo lo que sigue se rehacen.
+// `reintento`: una fase que agotó sus reparaciones repite su rechazo desde la caché aunque la causa ya esté arreglada
+// fuera del Workflow (un gate, un script, un dato). `args.reintento: N` con `args.reintento_en: "<etiqueta>"` (la del
+// agente que falló, tal como la da el error; o `args.reintento: {"<etiqueta>": N}`) suma «REINTENTO N» a la directiva de
+// ESA llamada: lo anterior sale de la caché y ella corre de nuevo. Los reintentos viajan en `reanudar`: si se quitan en
+// una reanudación posterior, esa directiva vuelve a cambiar y la fase se rehace.
+const MARCADOR = /^<[^<>]*>$/
+const pedir = (que) => `<${que}>`
+const SIN_LLENAR = Object.keys(A).filter((k) => typeof A[k] === 'string' && MARCADOR.test(A[k].trim()))
+if (SIN_LLENAR.length) fail(`args.${SIN_LLENAR.join(', args.')}: trae el marcador «<…>» de \`reanudar\` sin llenar; pon ahí lo que decidió el usuario (o quita la clave si es opcional).`)
+const llano = (s) => String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
+const REINTENTOS = {}
+if (A.reintento && typeof A.reintento === 'object' && !Array.isArray(A.reintento)) {
+  for (const [k, v] of Object.entries(A.reintento)) {
+    if (!llano(k) || !(Number(v) >= 1)) fail(`args.reintento: {etiqueta: número ≥ 1}; «${k}: ${v}» no vale.`)
+    REINTENTOS[llano(k)] = Math.floor(Number(v))
+  }
+} else if (A.reintento != null && A.reintento !== false) {
+  if (!(Number(A.reintento) >= 1) || !llano(A.reintento_en)) fail('args.reintento: un número ≥ 1 junto con args.reintento_en = la etiqueta del agente que falló (la que da el error: «guion», «critica-1», «antes-de-la-voz»…), o {etiqueta: número}.')
+  REINTENTOS[llano(A.reintento_en)] = Math.floor(Number(A.reintento))
+}
+const ARGS = (() => { const { reintento, reintento_en, ...resto } = A; return Object.keys(REINTENTOS).length ? { ...resto, reintento: { ...REINTENTOS } } : resto })()
+const reanudar = (pide) => ({ ...ARGS, ...(pide || {}) })
+const conReintento = (etiqueta) => ({ ...ARGS, reintento: { ...REINTENTOS, [llano(etiqueta)]: (REINTENTOS[llano(etiqueta)] || 0) + 1 } })
+// rol() = agentRol() + el reintento de su etiqueta (o de la fase de conRep que la está invocando). FASE_VIVA y
+// ETIQUETA_VIVA se leen en el mismo tick en que conRep llama a `invocar`, que llama a rol() sin esperar nada antes.
+let FASE_VIVA = '', ETIQUETA_VIVA = ''
+const REINTENTOS_USADOS = new Set()
+const rol = (prompt, opts) => {
+  ETIQUETA_VIVA = (opts && opts.label) || ''
+  const clave = [llano(ETIQUETA_VIVA), llano(FASE_VIVA)].find((k) => k && REINTENTOS[k])
+  if (!clave) return agentRol(prompt, opts)
+  REINTENTOS_USADOS.add(clave)
+  return agentRol(`${prompt} REINTENTO ${REINTENTOS[clave]}: una corrida anterior de esta fase falló y su causa ya se arregló fuera del Workflow; trabaja como la primera vez y vuelve a correr tus gates antes de devolver.`, opts)
+}
+// conRep() = conReparacion() que, si la fase se rechaza, dice en el error cómo forzar SOLO esa fase al reanudar.
+const conRep = (etiqueta, invocar, validar, max) => {
+  let ultima = ''
+  return conReparacion(etiqueta, (fallos, intento) => {
+    FASE_VIVA = etiqueta; ETIQUETA_VIVA = ''
+    try { return invocar(fallos, intento) } finally { ultima = ETIQUETA_VIVA || ultima; FASE_VIVA = '' }
+  }, validar, max).catch((e) => {
+    const clave = ultima || etiqueta
+    throw new Error(`${e.message}\nREANUDAR (m589): si la causa ya se arregló fuera del Workflow, no lances una corrida nueva: reanuda con resumeFromRunId y args = ${JSON.stringify(conReintento(clave))} (lo anterior sale de la caché; «${clave}» y lo que sigue corren de nuevo).`)
+  })
+}
+// cerrar() = todo retorno pasa por aquí: avisa si un reintento pedido no tocó ninguna llamada de esta corrida.
+const cerrar = (r) => {
+  const sinUso = Object.keys(REINTENTOS).filter((k) => !REINTENTOS_USADOS.has(k))
+  if (sinUso.length) avisar(`AVISO: args.reintento «${sinUso.join('», «')}» no tocó ninguna llamada de esta corrida (¿es la etiqueta que dio el error?, ¿la corrida paró antes de esa fase?).`)
+  return r
+}
+// </reanudar>
+
 const S = {
-  rechequeo: { type: 'object', properties: { items: { type: 'array' } } },   // lo pide el bloque común; aquí no se usa
   direccion: {
     type: 'object', required: ['archivo', 'idea_visual', 'criterio', 'mundos', 'estilo', 'protagonista', 'frases', 'briefs'],
     properties: {
@@ -194,7 +221,7 @@ const S = {
       escenas: { type: 'array', items: { type: 'object', required: ['mundo', ...PUNTAJES_ESCENA],
         properties: { mundo: { type: 'string' }, ...Object.fromEntries(PUNTAJES_ESCENA.map((k) => [k, { type: 'integer', minimum: 1, maximum: 5 }])), que_falta: { type: 'string' } } } },
       faltas: { type: 'array', items: { type: 'object', required: ['regla', 'gravedad', 'que', 'arreglo'],
-        properties: { escena: { type: ['integer', 'null'] }, mundo: { type: 'string' }, regla: { type: 'string', pattern: '^(3C1[0-3]|3C[1-9]|C1[0-2]|C[1-9])$' }, gravedad: { type: 'string', enum: ['bloquea', 'mejora'] },
+        properties: { escena: { type: ['integer', 'null'] }, mundo: { type: 'string' }, regla: { type: 'string', pattern: '^(3C1[0-4]|3C[1-9]|C1[0-2]|C[1-9])$' }, gravedad: { type: 'string', enum: ['bloquea', 'mejora'] },
           que: { type: 'string' }, arreglo: { type: 'string' }, probado: { type: 'boolean' } } } } },
   },
   cierres: {
@@ -236,7 +263,7 @@ async function construir(briefs, etapa, referencia) {
   if (fundidos.length) avisar(`Constructor: ${fundidos.map((g) => g.briefs.map((b) => b.id).join(' + ')).join('; ')} piden el mismo objeto: un solo constructor por grupo.`)
   const etapas = [grupos.filter((g) => g.clase !== 'evento'), grupos.filter((g) => g.clase === 'evento')].filter((e) => e.length)
   const hechos = []
-  const encargo = (g, yaHechos) => agentRol(
+  const encargo = (g, yaHechos) => rol(
     `Eres el CONSTRUCTOR de la maqueta 3D (lee referencias/roles/maqueta-constructor.md, con su VARA DE CALIDAD: un lugar completo antes que un objeto suelto, con vida, de día y de noche). ` +
       (g.briefs.length > 1 ? `BRIEFS (${etapa}, para ${trabajo}) QUE PIDEN EL MISMO OBJETO: UN solo módulo que sirva a todos sus usos (parámetros para lo que cambie de uno a otro): ${JSON.stringify(g.briefs)}. ` : `BRIEF (${etapa}, para ${trabajo}): ${JSON.stringify(g.briefs[0])}. `) +
       (referencia ? `Lo que la referencia visual verificó de ese lugar (dibuja solo eso; lo demás es genérico): ${referencia} ` : '') +
@@ -267,7 +294,7 @@ async function construir(briefs, etapa, referencia) {
 const referenciar = async (cerca, deDonde) => {
   const refs = []
   for (let i = 0; i < cerca.length; i += VERIFICADORES_MAX) {
-    const tanda = await Promise.all(cerca.slice(i, i + VERIFICADORES_MAX).map((m) => agentRol(
+    const tanda = await Promise.all(cerca.slice(i, i + VERIFICADORES_MAX).map((m) => rol(
       `Eres el verificador de la REFERENCIA VISUAL de un mundo de /video-3d (lee referencias/roles/historia-verificador.md para el método: cita literal guardada con python3 scripts/historia.py leer <url>, cuatro veredictos; sin fotos). TRABAJO = ${trabajo} · tema: «${tema}» · mundo «${m.id}» (${m.escala}): ${m.para || ''}. ` +
         `No hay encuadre.json: no corras historia.py digesto. ${deDonde} y los verificacion_*.json que ya existan (no repitas lo verificado). ` +
         'En un video 3D lo que se dibuja también se afirma. Verifica, con fuente primaria u oficial antes que prensa (≤ 8 búsquedas, ≤ 10 lecturas): 1) CÓMO SE VE ese lugar en la realidad (el entorno, las construcciones, los materiales); 2) QUÉ PASA ahí y en qué orden (el proceso); 3) QUIÉN lo hace y CON QUÉ (herramientas, máquinas, vehículos); 4) A QUÉ HORA o en qué época pasa, si importa; 5) lo que NO se puede afirmar (lo que ninguna fuente sostiene: va a no_afirmar y se dibuja genérico o no se dibuja). ' +
@@ -313,7 +340,7 @@ if (A.desde === 'retoque_visual') {
   const referenciaDe = (tanda) => tanda ? tanda.map((m) => REFERENCIA_POR[m.id]).filter(Boolean).join(' ‖ ') : REFERENCIA_TXT
   const directivaRetoque = (extra, tanda, n) => DIRECTOR +
     `MODO RETOQUE VISUAL. LA VOZ NO SE TOCA (si ya está grabada, no se regraba): no cambies ni una palabra de ningún \`texto\`, ni el número de escenas, ni n, tipo, acto, secuencia, el titular y la voz del gancho ni el \`final\` del cierre. Cambia SOLO lo visual (mundos con su ficha \`escena\`, su hora y su estilo; el mundo de cada escena y sus \`cambios\`; cámaras, eventos, marcas, anotaciones). ${ALCANCE_TXT}NOTAS DEL USUARIO: «${notas}». ` +
-    `Itera con python3 scripts/video3d.py guion ${trabajo} --check hasta 0, ${TIEMPOS_R}; después python3 scripts/video3d.py storyboard ${trabajo} y python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas; mira la hoja de cada mundo. ` +
+    `Itera con python3 scripts/video3d.py guion ${trabajo} --check hasta 0, ${TIEMPOS_R}; después ${STORYBOARD}; mira la hoja de cada mundo. ` +
     (tanda ? `EN ESTA PASADA (${n + 1} de ${tandasR.length}) trabaja SOLO estos mundos y las escenas que pasan en ellos: ${tanda.map((m) => m.id).join(', ')}. Los demás mundos y sus escenas NO se tocan (los hace otra pasada); las hojas, solo las de tus mundos. ` : '') +
     (referenciaDe(tanda) ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar; suma sus verificacion_visual_<mundo>.json con video3d.py datos si traen cifras): ${referenciaDe(tanda)} ` : '') +
     `Lo que el catálogo no tenga, en briefs (≤ ${BRIEFS_POR_MUNDO} por mundo, con su \`mundo\`; ESCENARIOS completos antes que objetos sueltos). ` + (extra || '') +
@@ -321,7 +348,7 @@ if (A.desde === 'retoque_visual') {
   let GR = null
   const briefsT = [], aplicadasT = []
   for (const [n, tanda] of tandasR.entries()) {
-    GR = await conReparacion(tanda ? `Retoque visual (${tanda.map((m) => m.id).join(', ')})` : 'Retoque visual', (fallos) => agentRol(directivaRetoque(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : '', tanda, n),
+    GR = await conRep(tanda ? `Retoque visual (${tanda.map((m) => m.id).join(', ')})` : 'Retoque visual', (fallos) => rol(directivaRetoque(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : '', tanda, n),
       { agentType: 'video3d-director', schema: S.guion, phase: 'Guion', label: tanda ? `retoque-visual-${n + 1}` : 'retoque-visual' }),
       (r) => r.gate !== 'ok' ? fallasDe(r, 'video3d.py guion --check y tiempos') : [...archivoEs(r, 'guion.json'), ...(!r.storyboard ? ['devuelve la ruta de la hoja del storyboard'] : [])], 2)
     briefsT.push(...(GR.briefs || [])); aplicadasT.push(...(GR.aplicadas || []))
@@ -331,14 +358,14 @@ if (A.desde === 'retoque_visual') {
   if (GR.briefs.length) {
     const hechosR = await construir(GR.briefs, 'retoque visual', REFERENCIA_TXT)
     const usables = resumenConstruidos(hechosR)
-    if (usables) GR = await conReparacion('Retoque visual (con lo construido)', (fallos) => agentRol(directivaRetoque(`El constructor registró: ${usables}: úsalo. ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
+    if (usables) GR = await conRep('Retoque visual (con lo construido)', (fallos) => rol(directivaRetoque(`El constructor registró: ${usables}: úsalo. ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
       { agentType: 'video3d-director', schema: S.guion, phase: 'Guion', label: 'retoque-construido' }),
       (r) => r.gate !== 'ok' ? fallasDe(r, 'video3d.py guion --check y tiempos') : archivoEs(r, 'guion.json'), 1)
   }
   phase('Crítica')
-  const CR = await agentRol(
+  const CR = await rol(
     `MODO 3D (${guia('video-critico', '3d')}), ACOTADO A LO VISUAL de un retoque: TRABAJO = ${trabajo}. La voz y el texto no se juzgan. Lee ${trabajo}/guion.json, ${trabajo}/direccion.json y UNA hoja por mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg (python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json imprime la medida de cada tramo). ` +
-      `NOTAS DEL USUARIO que el retoque debía cumplir: «${notas}». Puntúa cada mundo de cerca en \`escenas[]\` (detalle, vida, realismo, claridad; 1–5, con que_falta) y escribe las faltas (3C2, 3C5, 3C9–3C11) con su arreglo y, en cada una, \`mundo\` (el id del mundo de esa escena). ` +
+      `NOTAS DEL USUARIO que el retoque debía cumplir: «${notas}». Puntúa cada mundo de cerca en \`escenas[]\` (detalle, vida, realismo, claridad; 1–5, con que_falta) y escribe las faltas (3C2, 3C5, 3C9–3C11 y 3C14 en lo que se ve) con su arreglo y, en cada una, \`mundo\` (el id del mundo de esa escena). ` +
       (ALCANCE.length ? `${ALCANCE_TXT}Mira y puntúa esos mundos; si ves algo en otro, anótalo con su \`mundo\` y gravedad mejora: no se va a corregir en este retoque. ` : '') +
       `Escribe ${trabajo}/critica.json.`,
     { agentType: 'video-critico', schema: S.critica, phase: 'Crítica', label: 'critica-retoque' })
@@ -351,7 +378,7 @@ if (A.desde === 'retoque_visual') {
   let aplicadasR = [], sinAplicarR = []
   if (faltasIn.length || flojasR.length || correcciones) {
     const antes = GR
-    GR = await conReparacion('Correcciones del retoque', (fallos) => agentRol(DIRECTOR +
+    GR = await conRep('Correcciones del retoque', (fallos) => rol(DIRECTOR +
       `MODO CORRECCIÓN DE UN RETOQUE VISUAL. LA VOZ YA ESTÁ GRABADA: no cambies ningún texto, ni n, tipo, acto, secuencia, el gancho ni el final. ` +
       `Aplica las faltas del crítico: las que traen probado true, TAL CUAL; las demás, resuélvelas tú con el catálogo (cámara, parámetros de una pieza, un actor, un evento, la hora) y pruébalas con el gate. ` +
       `Si una rompe un gate, déjala fuera y dilo en fallas[] con el prefijo «SIN APLICAR:»; si una pide algo que el catálogo no tiene, pídelo en briefs[] (≤ ${BRIEFS_CORRECCION}, ESCENARIOS completos, con su mundo); si pide cambiar CÓMO SE VE una pieza que ya existe (su módulo, no sus parámetros: un techo, un material, una pose, un lugar que publica), también va en briefs[] con tipo_sugerido = ese tipo y modificar: true (m499). Aplica todo lo demás. ${ALCANCE_TXT}FALTAS: ${JSON.stringify(faltasIn)}. ` +
@@ -374,7 +401,7 @@ if (A.desde === 'retoque_visual') {
       if (usablesC) {
         phase('Crítica')
         const previo = GR
-        GR = await conReparacion('Correcciones del retoque (con lo construido)', (fallos) => agentRol(DIRECTOR +
+        GR = await conRep('Correcciones del retoque (con lo construido)', (fallos) => rol(DIRECTOR +
           `MODO CORRECCIÓN DE UN RETOQUE VISUAL. LA VOZ YA ESTÁ GRABADA: no cambies ningún texto, ni n, tipo, acto, secuencia, el gancho ni el final. ` +
           `El constructor registró lo que pediste: ${usablesC}. Ponlo donde lo pediste (briefs: ${JSON.stringify(briefsC)}) y no toques nada más. ` +
           `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0, ${TIEMPOS_R}, y python3 scripts/video3d.py storyboard ${trabajo}; mira la hoja de ese mundo y corrige lo que siga mal. ` +
@@ -393,7 +420,7 @@ if (A.desde === 'retoque_visual') {
   // estaban flojos; sus puntajes y sus faltas reemplazan a los de antes (el retorno ya no trae la nota de lo ya corregido).
   let escenasR = CR.escenas || [], faltasR = faltasIn, segunda = false
   if (aplicadasR.length) {
-    const CR2 = await agentRol(
+    const CR2 = await rol(
       `MODO 3D (${guia('video-critico', '3d')}), SEGUNDA LECTURA CORTA de un retoque visual ya corregido: TRABAJO = ${trabajo}. La voz y el texto no se juzgan. ` +
         `Tu primera lectura está en ${trabajo}/critica.json (no la reescribas). El director corrigió estas escenas: ${JSON.stringify(aplicadasR)}${flojasR.length ? `; los mundos con un puntaje bajo eran: ${flojasR.map((e) => e.mundo).join(', ')}` : ''}. ` +
         `Mira SOLO la hoja de los mundos de esas escenas y de esos mundos flojos (${trabajo}/escenas/<tramo>/hoja_9x16.jpg; python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json imprime la medida de cada tramo). ` +
@@ -409,10 +436,12 @@ if (A.desde === 'retoque_visual') {
     }
   }
   const flojasFin = escenasR.filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
-  return { trabajo, tema, veredicto: flojasFin.length || faltasR.some((x) => x.gravedad === 'bloquea') ? 'corregir' : 'retoque_listo', etapa: 'retoque_visual',
+  const quedaR = flojasFin.length > 0 || faltasR.some((x) => x.gravedad === 'bloquea')
+  return cerrar({ trabajo, tema, veredicto: quedaR ? 'corregir' : 'retoque_listo', etapa: 'retoque_visual',
     escenas: escenasR, segunda_lectura: segunda, faltas_pendientes: faltasR.filter((x) => x.gravedad === 'bloquea'), mejoras: faltasR.filter((x) => x.gravedad === 'mejora'),
     corregidas: aplicadasR, sin_aplicar: sinAplicarR, fuera_de_alcance: fueraR,
-    storyboard: GR.storyboard, tipos_usados: GR.tipos_usados, avisos: AVISOS_WF }
+    ...(quedaR ? { reanudar: reanudar({ correcciones: pedir('lo que el usuario aprobó corregir de faltas_pendientes, o lo que vio en las hojas') }) } : {}),
+    storyboard: GR.storyboard, tipos_usados: GR.tipos_usados, avisos: AVISOS_WF })
 }
 
 // ── 1. Dirección ─────────────────────────────────────────────────────────────
@@ -425,7 +454,7 @@ const validarDireccion = (r) => [
   ...(r.criterio !== 'ninguno' && !(r.mundos || []).length ? ['mundos: al menos uno, cada uno con su id y su escala'] : []),
   ...(r.estilo.confianza === 'baja' && (r.estilo.candidatos || []).length < 2 ? ['estilo con confianza baja: candidatos (2–3) y el mismo cuadro en cada uno (estilos/<id>/)'] : []),
 ]
-const DIR = await conReparacion('Dirección', (fallos) => agentRol(DIRECTOR +
+const DIR = await conRep('Dirección', (fallos) => rol(DIRECTOR +
   `MODO DIRECCIÓN: escribe ${trabajo}/direccion.json (idea_visual, criterio lugar|mecanismo, mundos {id: mundo} — TANTOS COMO LA HISTORIA NECESITE, cada uno con su escala (el lugar en pais o ciudad; la escena humana o el mecanismo en esquema), y se puede volver a uno —, con su FICHA DE ESCENA («escena»: que_pasa, quien, con_que, se_mueve, sostiene[]; C3D14), su «hora» con «hora_razon» si no es de día (C3D19) y su «estilo» si no es el global —, estilo {id, razon, confianza, candidatos} (el global; cada mundo puede llevar el suyo), protagonista, borrador de la narración, frases[] con el mundo y el verbo visual del catálogo por oración, dudas_visuales por mundo (lo que quieres dibujar y hay que verificar: cómo se ve, qué pasa, con qué), briefs[] (≤ ${BRIEFS_POR_MUNDO} por mundo, ≤ ${BRIEFS_MAX}; cada uno con su «mundo»; ESCENARIOS completos antes que objetos sueltos), no_afirmar). ` +
     `EL ESTILO SE DECIDE POR MUNDO con lo que cada estilo dibuja (digesto: «Estilos» y «Qué estilo puede ir en cada mundo»): para cada mundo, el estilo que mejor cuenta SU idea, y en estilo.razon por qué no el segundo mejor; \`dia\` no es obligatorio en las escenas de cerca y un mundo \`pais\` puede ir en un estilo de Blender si solo usa lo que Blender dibuja. Al terminar corre python3 scripts/video3d.py estilo ${trabajo} --check: si falla (el estilo global domina los últimos videos), pon confianza "baja", candidatos y el mismo cuadro en cada uno. ` +
     'Si ni el lugar ni el mecanismo se entienden mejor viéndolos moverse, criterio "ninguno" y en nota el flujo que le toca. ' +
@@ -434,7 +463,7 @@ const DIR = await conReparacion('Dirección', (fallos) => agentRol(DIRECTOR +
   { agentType: 'video3d-director', schema: S.direccion, phase: 'Dirección', label: 'direccion' }), validarDireccion, 2)
 log(`Dirección: «${DIR.idea_visual}» · ${DIR.criterio} · mundos ${DIR.mundos.map((m) => `${m.id} (${m.escala})`).join(' → ')} · estilo ${DIR.estilo.id} (${DIR.estilo.confianza}) · ${DIR.frases.length} frases · ${DIR.briefs.length} brief(s)`)
 if (DIR.criterio === 'ninguno') {
-  return { trabajo, tema, veredicto: 'no_es_3d', etapa: 'direccion', nota: DIR.nota || '', avisos: AVISOS_WF }
+  return cerrar({ trabajo, tema, veredicto: 'no_es_3d', etapa: 'direccion', nota: DIR.nota || '', avisos: AVISOS_WF })
 }
 
 // ── 1b. Referencia visual: cómo es cada lugar de cerca en la realidad (lo que se dibuja también se afirma) ───────────
@@ -463,13 +492,18 @@ if (ESTILO_POR_MUNDO) {
 }
 const estilo = ESTILO_POR_MUNDO ? (ESTILO_POR_MUNDO[(DIR.mundos[0] || {}).id] || Object.values(ESTILO_POR_MUNDO)[0]) : (A.estilo || DIR.estilo.id)
 const ESTILO_QUIEN = A.estilo ? 'El estilo lo ELIGIÓ EL USUARIO: anota estilo.elegido_por_usuario: true (y confianza "alta"). ' : (!ELIGE_USUARIO ? 'Corrida automática: si el estilo tenía confianza baja o domina los últimos videos, anota estilo.comparado_auto: true. ' : '')
+// m594: la pregunta de las capas de `plano` («todas o la versión limpia»; usuario, 2026-11-15) no es una parada propia: la
+// sesión la hace en elegir_estilo si plano es candidato o, si el Workflow no paró por el estilo, en elegir_gancho; la
+// respuesta viaja en args.pistas (llega al MODO GUION, que escribe mundo.capas).
+const CAPAS_PLANO = 'Algún mundo va (o puede ir) en el estilo plano: enséñale al usuario el mismo cuadro con todas las capas y en versión limpia (mundo.capas: curvas, batimetria, reticula), y pon su respuesta en args.pistas al reanudar.'
+const PREGUNTA_CAPAS = !A.pistas && [estilo, ...Object.values(ESTILO_POR_MUNDO || DIR.estilo.propuesta_por_mundo || {})].includes('plano')
 const ESTILO_MUNDOS = ESTILO_POR_MUNDO ? `ESTILO POR MUNDO (lo eligió el usuario: cópialo TAL CUAL a mundos.<id>.estilo; no lo unifiques): ${JSON.stringify(ESTILO_POR_MUNDO)}. ` : ''
 if (ELIGE_USUARIO && !A.estilo && DIR.estilo.confianza === 'baja') {
   // m538: los cuadros de estilos/ se dibujaron en Dirección, antes de que el constructor hiciera las piezas del brief (el
   // sustituto salió como una ciudad de edificios y no servía para comparar): con lo ya construido, se rehacen
   let cuadrosEstilo = DIR.estilo.cuadros || []
   if (resumenConstruidos(H1)) {
-    const CE = await agentRol(DIRECTOR +
+    const CE = await rol(DIRECTOR +
       `PRUEBAS DE ESTILO (no cambies direccion.json salvo estilo.cuadros): el constructor ya registró lo que pediste: ${resumenConstruidos(H1)}. Rehaz ${trabajo}/estilos/<id>/maqueta.json de CADA candidato (${(DIR.estilo.candidatos || []).join(', ')}) con esas piezas en vez del sustituto que usaste (el mismo mundo y la misma cámara en todos; solo cambia el estilo) y dibuja su cuadro: python3 scripts/maqueta3d.py cuadro <ruta> --t 0.5 --salida ${trabajo}/estilos/<id>. Mira los cuadros UNA vez: tienen que servir para comparar. ` +
       'Retorno: {cuadros[] (la ruta del cuadro de cada candidato), nota}.',
       { agentType: 'video3d-director', schema: S.cuadros, phase: 'Dirección', label: 'estilos-con-piezas' })
@@ -477,15 +511,18 @@ if (ELIGE_USUARIO && !A.estilo && DIR.estilo.confianza === 'baja') {
     if (CE && CE.cuadros.length) cuadrosEstilo = CE.cuadros
   }
   avisar(`Estilo: confianza baja entre ${(DIR.estilo.candidatos || []).join(', ')} → el usuario elige (cuadros en ${trabajo}/estilos/)`)
-  return { trabajo, veredicto: 'elegir_estilo', etapa: 'estilo', candidatos: DIR.estilo.candidatos, recomendado: DIR.estilo.id, razon: DIR.estilo.razon,
+  return cerrar({ trabajo, veredicto: 'elegir_estilo', etapa: 'estilo', candidatos: DIR.estilo.candidatos, recomendado: DIR.estilo.id, razon: DIR.estilo.razon,
     propuesta_por_mundo: DIR.estilo.propuesta_por_mundo || null,
-    nota: 'Reanuda con resumeFromRunId y args.estilo = el id elegido, o {mundo: estilo} (p. ej. propuesta_por_mundo tal cual) si va uno por mundo.',
-    cuadros: cuadrosEstilo, construidos, avisos: AVISOS_WF }
+    reanudar: reanudar({ estilo: pedir('el id del estilo que elija el usuario, o el objeto {mundo: estilo}') }),
+    // m594: las capas del estilo plano no son una parada propia; la sesión las pregunta aquí, junto con el estilo
+    ...((DIR.estilo.candidatos || []).includes('plano') ? { capas_plano: CAPAS_PLANO, reanudar_opcional: { pistas: 'si elige plano: las capas que quiere («capas de plano: todas», o «limpio, sin curvas ni batimetria»)' } } : {}),
+    nota: 'Reanuda con resumeFromRunId y los args de `reanudar`, con estilo = el id elegido, o {mundo: estilo} (p. ej. propuesta_por_mundo tal cual) si va uno por mundo.',
+    cuadros: cuadrosEstilo, construidos, avisos: AVISOS_WF })
 }
 
 // ── 3. Ganchos (los escribe el director: ganchos.json necesita su estilo, su mundo y eventos del catálogo) ──────
 phase('Ganchos')
-const invocarGanchos = (fallos, faltasSel) => agentRol(DIRECTOR +
+const invocarGanchos = (fallos, faltasSel) => rol(DIRECTOR +
   `MODO GANCHOS: escribe ${trabajo}/ganchos.json con el estilo «${estilo}» y lo de direccion.json. ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `${CANDIDATOS} candidatos de familias 3D distintas (evento en el segundo cero, voz ≤ ${GANCHO_VOZ_S} s con verbo, titular que se entiende sin sonido). ` +
     (H1.length ? `Tipos nuevos o confirmados por el constructor: ${resumenConstruidos(H1) || 'ninguno usable'}. ` : '') +
@@ -499,12 +536,12 @@ const validarGanchos = (r) => r.gate !== 'ok' ? fallasDe(r, 'video3d.py ganchos 
   ...(r.candidatos.length !== CANDIDATOS ? [`${r.candidatos.length} candidatos; van ${CANDIDATOS} (el usuario elige)`] : []),
   ...(new Set(r.candidatos.map((c) => c.familia)).size < r.candidatos.length - 1 ? ['los candidatos son de familias distintas'] : []),
 ]
-let K = await conReparacion('Ganchos', (f) => invocarGanchos(f, null), validarGanchos, 2)
+let K = await conRep('Ganchos', (f) => invocarGanchos(f, null), validarGanchos, 2)
 log(`Ganchos: ${K.candidatos.map((c) => `${c.id} ${c.familia} «${c.titular}»`).join(' · ')}`)
 
 // ── 4. Selección ─────────────────────────────────────────────────────────────
 phase('Selección')
-const seleccionar = (vuelta) => conReparacion('Selección', (fallos) => agentRol(
+const seleccionar = (vuelta) => conRep('Selección', (fallos) => rol(
   `MODO SELECCIÓN DE UN GANCHO 3D (${guia('video-critico', 'seleccion', '3d')}: de 3d.md, «Selección del gancho 3D»). TRABAJO = ${trabajo} · vuelta ${vuelta}.${ANGULO} ` +
     `Lee ${trabajo}/ganchos.json (la escena 1 de cada candidato), mira UNA vez la hoja de cada uno en ${trabajo}/ganchos/<id>/ y el digesto (python3 scripts/video3d.py digesto ${trabajo}: rotación y rendimiento real). ` +
     `Primero en silencio (el cuadro cero y el titular), luego con la voz; puntúa silencio, tension, alineacion, honestidad y novedad; ganador (ninguno ≤ 2) y segundo de otra familia, o ganador null con faltas. Escribe ${trabajo}/seleccion.json.` +
@@ -518,13 +555,16 @@ const seleccionar = (vuelta) => conReparacion('Selección', (fallos) => agentRol
 }, 1)
 let SEL = await seleccionar(1)
 if (SEL.ganador === null) {
-  K = await conReparacion('Ganchos (rehacer)', (f, i) => invocarGanchos(f, i === 0 ? SEL.faltas : null), validarGanchos, 1)
+  K = await conRep('Ganchos (rehacer)', (f, i) => invocarGanchos(f, i === 0 ? SEL.faltas : null), validarGanchos, 1)
   SEL = await seleccionar(2)
 }
-if (SEL.ganador === null) return { trabajo, tema, veredicto: 'corregir', etapa: 'seleccion', faltas_pendientes: SEL.faltas, ganchos: K.candidatos, avisos: AVISOS_WF }
+if (SEL.ganador === null) return cerrar({ trabajo, tema, veredicto: 'corregir', etapa: 'seleccion', faltas_pendientes: SEL.faltas, ganchos: K.candidatos, avisos: AVISOS_WF })
 if (ELIGE_USUARIO && !A.gancho) {
   avisar(`Ganchos: el usuario elige entre ${K.candidatos.length} (recomendado ${SEL.ganador}, segundo ${SEL.segundo || '—'}); hojas en ${trabajo}/ganchos/<id>/`)
-  return { trabajo, veredicto: 'elegir_gancho', etapa: 'gancho', estilo, candidatos: K.candidatos, recomendado: SEL.ganador, segundo: SEL.segundo, por_que: SEL.por_que, construidos, avisos: AVISOS_WF }
+  return cerrar({ trabajo, veredicto: 'elegir_gancho', etapa: 'gancho', estilo, candidatos: K.candidatos, recomendado: SEL.ganador, segundo: SEL.segundo, por_que: SEL.por_que,
+    ...(PREGUNTA_CAPAS ? { capas_plano: CAPAS_PLANO } : {}),
+    reanudar: reanudar({ gancho: pedir('el id del gancho que elija el usuario'), ...(PREGUNTA_CAPAS ? { pistas: pedir('las capas del estilo plano que eligió el usuario: «capas de plano: todas», o «limpio, sin curvas ni batimetria»') } : {}) }),
+    construidos, avisos: AVISOS_WF })
 }
 const gancho = A.gancho || SEL.ganador
 if (!K.candidatos.some((c) => c.id === gancho)) fail(`args.gancho «${gancho}» no es un candidato de ganchos.json (${K.candidatos.map((c) => c.id).join(', ')}).`)
@@ -553,32 +593,37 @@ const directivaGuion = (extra) => DIRECTOR +
   `MODO GUION: el gancho es «${gancho}» (python3 scripts/video3d.py ganchos ${trabajo} --usar ${gancho} --por ${elegidoPor}); estilo «${estilo}». ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `Escribe PRIMERO la narración de corrido (guion.narracion), actualiza direccion.json → frases con ella y DESPUÉS repártela sin cambiar una palabra en las escenas que necesite (≥ ${ESCENAS_MIN}; ≈ una cada 7 s) con camara, eventos, marcas y cifras con anclas dice, el cierre y el caption. Cada mundo de cerca con su ficha \`escena\` (C3D14–C3D18) y su hora (C3D19). ` +
   (REFERENCIA_TXT ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar): ${REFERENCIA_TXT} ` : '') +
-  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D19, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego python3 scripts/video3d.py storyboard ${trabajo}, python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas, y mira la hoja del storyboard y UNA hoja por mundo. ` +
+  `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D20, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego ${STORYBOARD}, y mira la hoja del storyboard y UNA hoja por mundo. ` +
   (construidos.length ? `Tipos del constructor: ${resumenConstruidos(construidos) || 'ninguno usable'}. ` : '') +
   `Si aparece algo que el catálogo no tiene, cuéntalo con lo que hay y devuélvelo en briefs (≤ ${BRIEFS_POR_MUNDO} por mundo, con su \`mundo\`). ` +
   'Si guion --check falla SOLO porque a un número de la voz o de la pantalla (V2, C3D5; también un año) le falta su cifra en base/datos.json, no lo esquives ni reescribas: tú no escribes en base/. Devuelve gate falla, `faltan_datos` (cada número con su escena: «1541 · escena 2») y, si preparaste un archivo {cifras: […]} con su url y cita literal para que la sesión lo sume, `archivo_datos`. ' + (extra || '') +
   'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[] (los tipos del catálogo que usa), storyboard (ruta de la hoja), briefs[], aplicadas[], faltan_datos?[], archivo_datos?}.'
-const faltanDatos = (r) => ({ trabajo, tema, veredicto: 'faltan_datos', etapa: 'guion', gancho, estilo, faltan: r.faltan_datos, archivo_datos: r.archivo_datos || null,
-  nota: `Revisa y suma lo verificado: python3 scripts/video3d.py datos ${trabajo} --sumar <verificacion_*.json${r.archivo_datos ? ' o ' + r.archivo_datos : ''}> (suma también el año de cada hecho fechado); luego reanuda con resumeFromRunId y args.datos = lo que sumaste.`,
+// m589: `etiqueta` = el agente que se quedó sin el dato cuando NO es el primer guion. Ahí cambiar args.datos rehacía el
+// guion entero (args.datos entra en la directiva del guion, que va antes en la caché): se reanuda con un reintento de esa
+// llamada y los demás args tal cual.
+const faltanDatos = (r, etiqueta) => cerrar({ trabajo, tema, veredicto: 'faltan_datos', etapa: etiqueta || 'guion', gancho, estilo, faltan: r.faltan_datos, archivo_datos: r.archivo_datos || null,
+  reanudar: etiqueta ? conReintento(etiqueta) : reanudar({ datos: pedir('lo que sumaste con datos --sumar (un texto distinto al de una reanudación anterior)') }),
+  nota: `Revisa y suma lo verificado: python3 scripts/video3d.py datos ${trabajo} --sumar <verificacion_*.json${r.archivo_datos ? ' o ' + r.archivo_datos : ''}> (suma también el año de cada hecho fechado); luego reanuda con resumeFromRunId y los args de \`reanudar\`${etiqueta ? ` tal cual (traen el reintento de «${etiqueta}»; no cambies args.datos: rehace el guion)` : ', con datos = lo que sumaste'}.`,
   avisos: AVISOS_WF })
 ACEPTA_M3D = true
-let G = await conReparacion('Guion', (fallos) => agentRol(directivaGuion(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
+let G = await conRep('Guion', (fallos) => rol(directivaGuion(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
   { agentType: 'video3d-director', schema: S.guion, phase: 'Guion', label: 'guion' }), validarGuion, 2)
 if (FALTAN) return faltanDatos(FALTAN)
 if (G.briefs.length) {
   const H2 = await construir(G.briefs, 'guion', REFERENCIA_TXT)
   if (resumenConstruidos(H2)) {
     M3D_PIEZAS = null
-    G = await conReparacion('Guion (con lo construido)', (fallos) => agentRol(directivaGuion(`El constructor registró lo que pediste: usa esos tipos en las frases de sus briefs (no pidas más). ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
+    G = await conRep('Guion (con lo construido)', (fallos) => rol(directivaGuion(`El constructor registró lo que pediste: usa esos tipos en las frases de sus briefs (no pidas más). ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
       { agentType: 'video3d-director', schema: S.guion, phase: 'Guion', label: 'guion-construido' }), validarGuion, 1)
-    if (FALTAN) return faltanDatos(FALTAN)
+    if (FALTAN) return faltanDatos(FALTAN, 'guion-construido')
   }
 }
 ACEPTA_M3D = false
 if (M3D_PIEZAS) {
-  return { trabajo, tema, veredicto: 'construir', etapa: 'guion', gancho, estilo, fallas: M3D_PIEZAS.fallas, briefs: M3D_PIEZAS.briefs, construidos,
-    nota: 'El guion solo falla por gates M3D que arregla una pieza: lanza al maqueta-constructor con estos briefs (o ajusta la pieza) y reanuda con resumeFromRunId y args.pistas = lo que se construyó o se midió.',
-    avisos: AVISOS_WF }
+  return cerrar({ trabajo, tema, veredicto: 'construir', etapa: 'guion', gancho, estilo, fallas: M3D_PIEZAS.fallas, briefs: M3D_PIEZAS.briefs, construidos,
+    reanudar: reanudar({ pistas: pedir('lo que se construyó o se midió') }),
+    nota: 'El guion solo falla por gates M3D que arregla una pieza: lanza al maqueta-constructor con estos briefs (o ajusta la pieza) y reanuda con resumeFromRunId y los args de `reanudar`, con pistas = lo que se construyó o se midió.',
+    avisos: AVISOS_WF })
 }
 log(`Guion: ${G.escenas} escenas · ≈ ${G.estimado_s} s · tipos ${G.tipos_usados.join(', ')}`)
 
@@ -586,11 +631,12 @@ log(`Guion: ${G.escenas} escenas · ≈ ${G.estimado_s} s · tipos ${G.tipos_usa
 phase('Crítica')
 let critica = null
 for (let vuelta = 1; vuelta <= VUELTAS_CRITICA; vuelta++) {
-  critica = await conReparacion('Crítica', (fallos) => agentRol(
+  critica = await conRep('Crítica', (fallos) => rol(
     `MODO 3D (${guia('video-critico', '3d')}). TRABAJO = ${trabajo} · vuelta ${vuelta}${vuelta > 1 ? ' (ACOTADA: solo bloquea lo que cambió o lo que la vuelta anterior dejó pendiente)' : ''}. ` +
-      `Insumos: ${trabajo}/guion.json, ${trabajo}/locucion.json, ${trabajo}/direccion.json (frases: el verbo visual de cada oración), UNA lectura de ${G.storyboard} y UNA de la hoja de cada mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg (si faltan: python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas; ese comando también imprime la medida de cada tramo). No critiques lo que eligió el usuario (gancho, estilo, duración). ${SE ? `ES LA PARTE ${SE.parte} DE ${SE.de} DE UNA SERIE 3D: además revisa que se entienda sin haber visto otra parte, que traiga lo nuevo (≤ 2 hechos ya contados; el digesto dice qué contaron las otras)${SE.parte < SE.de ? ' y que la `invitacion` del cierre abra una pregunta de la parte siguiente sin adelantar su respuesta ni una cifra' : ' y que pague lo que las partes anteriores dejaron abierto'}; el kicker «Parte N de M», la invitación y el letrero de la Parte 1 son de la serie: no los cuentes como faltas. ` : ''}` +
+      `Insumos: ${trabajo}/guion.json, ${trabajo}/locucion.json, ${trabajo}/direccion.json (frases: el verbo visual de cada oración), UNA lectura de ${G.storyboard} y UNA de la hoja de cada mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg (las deja el paso storyboard, con su 4:5 en ${trabajo}/escenas_4x5/; si faltan: python3 scripts/video3d.py storyboard ${trabajo}. La medida de cada tramo, sin dibujar nada: python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json). No critiques lo que eligió el usuario (gancho, estilo, duración). ${SE ? `ES LA PARTE ${SE.parte} DE ${SE.de} DE UNA SERIE 3D: además revisa que se entienda sin haber visto otra parte, que traiga lo nuevo (≤ 2 hechos ya contados; el digesto dice qué contaron las otras)${SE.parte < SE.de ? ' y que la `invitacion` del cierre abra una pregunta de la parte siguiente sin adelantar su respuesta ni una cifra' : ' y que pague lo que las partes anteriores dejaron abierto'}; el kicker «Parte N de M», la invitación y el letrero de la Parte 1 son de la serie: no los cuentes como faltas. ` : ''}` +
       `LO QUE LA CIFRA CUBRE (3C12, m407): de cada cifra que el guion usa lee en ${trabajo}/base/datos.json (con python, solo esos ids) concepto, periodo, nota y la cita de evidencia, y coteja su alcance (población, región, periodo) con la frase que la dice y con lo dibujado: una frase que dice más que su fuente es una falta que bloquea. ` +
       `LOS AVISOS DEL GATE SON FALTAS TUYAS (m536): corre python3 scripts/video3d.py guion ${trabajo} --check y lleva a faltas[] cada AVISO C3D10 (el bucle: regla 3C6; pruébalo en tu copia con «video3d.py aplicar <copia> --sugerir bucle»), M3D18 y M3D21 (distancia de lectura, borde del mundo: 3C11), H37 y V2 (lo no verificado y un número sin respaldo: 3C5, bloquean), V5 del caption (3C12) y 3C13 (quién se ve), con su arreglo probado. ` +
+      `OFICIO (3C14, m615): corre python3 scripts/video3d.py efectos ${trabajo} (cada efecto con su segundo y qué lo dispara, los eventos SIN sonido y el silencio más largo) y mira UNA vez la hoja 4:5 del storyboard, ${trabajo}/storyboard_4x5/hoja_4x5.jpg (la deja el paso storyboard junto a la 9:16; si falta: python3 scripts/video3d.py storyboard ${trabajo} --formato 4:5 --sin-escenas, que no toca las hojas 9:16); se revisa igual que la 9:16 y, si en ella un mundo sale cortado o vacío, su hoja 4:5 está en ${trabajo}/escenas_4x5/<tramo>/hoja_4x5.jpg. Con eso y las hojas: ¿suena el evento del cuadro cero y cada golpe que la voz nombra?, ¿se lee cada texto sobre su fondo?, ¿algún rótulo queda a medio apagar?, ¿la cámara fluye o frena a mitad de un movimiento?, ¿hay media pantalla vacía?, ¿el 4:5 corta o tapa algo? ` +
       `COTEJA HECHOS, NO SOLO CIFRAS (3C5, m504): cada oración que afirma algo que pasó tiene un hecho confirmado o una_fuente en ${trabajo}/verificacion_*.json (los «hechos» de su escena o «hechos_voz»); si no, bloquea, y el arreglo quita la frase o la acota. ` +
       `REVISIÓN DE ESCENAS: por cada mundo de cerca, puntúa (1–5) detalle (¿es un lugar completo o cosas sueltas?), vida (¿se mueve gente y máquinas?), realismo (¿se parece a lo que pasa ahí? coteja con verificacion_visual_<mundo>.json) y claridad (¿se entiende qué es cada cosa a tamaño de teléfono?) en \`escenas[]\` con \`que_falta\`; un puntaje ≤ 2 es una falta que bloquea (regla 3C11) con arreglo «brief al constructor: …» o el cambio de cámara o de piezas. ` +
       `Cada arreglo, probado en una copia del TRABAJO con python3 scripts/video3d.py guion <copia> --check (probado: true/false). Escribe ${trabajo}/critica.json.` +
@@ -608,17 +654,17 @@ for (let vuelta = 1; vuelta <= VUELTAS_CRITICA; vuelta++) {
   log(`Crítica ${vuelta}: ${critica.veredicto} · ${PUNTAJES.map((k) => `${k} ${critica.puntajes[k]}`).join(' · ')}`)
   if (critica.veredicto === 'pasa' || vuelta === VUELTAS_CRITICA) break
   const bloquean = critica.faltas.filter((x) => x.gravedad === 'bloquea')
-  G = await conReparacion('Corrección', (fallos) => agentRol(DIRECTOR +
+  G = await conRep('Corrección', (fallos) => rol(DIRECTOR +
     `MODO CORRECCIÓN: aplica SOLO estas faltas del crítico (los arreglos probados, tal cual), sin tocar el gancho: ${JSON.stringify(bloquean)}. ` +
     `Escenas flojas (puntaje < ${PUNTAJE_ESCENA_MIN}): ${JSON.stringify((critica.escenas || []).filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN)))}: llénalas con lo que el catálogo tiene (escenarios, gente con su pose, ambiente, cámara más cerca) y, si falta un tipo, devuélvelo en briefs con su \`mundo\`. ` +
-    `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz python3 scripts/video3d.py storyboard ${trabajo} y python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas. ` +
+    `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz ${STORYBOARD}. ` +
     'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[], storyboard, briefs[], aplicadas[] (escenas cambiadas)}.' +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
   { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: `correccion-${vuelta}` }), validarGuion, 1)
   if (G.briefs.length) {   // lo que el crítico pidió y el catálogo no tiene: el constructor lo hace y el director lo usa
     const H3 = await construir(G.briefs, `crítica ${vuelta}`, REFERENCIA_TXT)
     if (resumenConstruidos(H3)) {
-      G = await conReparacion('Corrección (con lo construido)', (fallos) => agentRol(directivaGuion(`MODO CORRECCIÓN: el constructor registró lo que pediste (${resumenConstruidos(H3)}): úsalo en sus mundos, sin tocar el texto ni el gancho. ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
+      G = await conRep('Corrección (con lo construido)', (fallos) => rol(directivaGuion(`MODO CORRECCIÓN: el constructor registró lo que pediste (${resumenConstruidos(H3)}): úsalo en sus mundos, sin tocar el texto ni el gancho. ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
         { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: `correccion-construido-${vuelta}` }), validarGuion, 1)
     }
   }
@@ -629,20 +675,21 @@ if (critica.veredicto !== 'pasa') {
   // UNA pasada y el Workflow sigue a las mejoras probadas y a los 5 cierres (sin otra crítica)
   const pendientes = critica.faltas.filter((x) => x.gravedad === 'bloquea')
   if (!A.correcciones_aprobadas) {
-    return { trabajo, tema, veredicto: 'corregir', etapa: 'critica', puntajes: critica.puntajes, faltas_pendientes: pendientes,
+    return cerrar({ trabajo, tema, veredicto: 'corregir', etapa: 'critica', puntajes: critica.puntajes, faltas_pendientes: pendientes,
       gancho, estilo, construidos,
-      nota: 'Si el usuario aprueba las faltas, reanuda con resumeFromRunId y args.correcciones_aprobadas: true (o el texto de lo que aprobó): el director las aplica y el Workflow sigue a los cierres.',
-      avisos: AVISOS_WF }
+      reanudar: reanudar({ correcciones_aprobadas: pedir('true (sin comillas), o el texto de lo que aprobó el usuario') }),
+      nota: 'Si el usuario aprueba las faltas, reanuda con resumeFromRunId y los args de `reanudar`, con correcciones_aprobadas: true (o el texto de lo que aprobó): el director las aplica y el Workflow sigue a los cierres.',
+      avisos: AVISOS_WF })
   }
   const aprobadas = typeof A.correcciones_aprobadas === 'string' ? A.correcciones_aprobadas.trim() : ''
-  G = await conReparacion('Correcciones aprobadas', (fallos) => agentRol(DIRECTOR +
+  G = await conRep('Correcciones aprobadas', (fallos) => rol(DIRECTOR +
     `MODO CORRECCIÓN: el usuario aprobó las faltas que el crítico dejó pendientes; aplícalas sin tocar el gancho: las que traen probado true, TAL CUAL; las demás, resuélvelas con el catálogo y pruébalas con el gate. FALTAS: ${JSON.stringify(pendientes)}. ` +
     (aprobadas ? `LO QUE DIJO EL USUARIO (manda sobre las faltas): «${aprobadas}». ` : '') +
-    `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz python3 scripts/video3d.py storyboard ${trabajo} y python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas. ` +
+    `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz ${STORYBOARD}. ` +
     'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[], storyboard, briefs[] (vacío), aplicadas[] (escenas cambiadas)}.' +
     (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
   { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: 'correcciones-aprobadas' }), validarGuion, 1)
-  if (FALTAN) return faltanDatos(FALTAN)
+  if (FALTAN) return faltanDatos(FALTAN, 'correcciones-aprobadas')
   avisar(`Correcciones aprobadas por el usuario: ${pendientes.length} falta(s) aplicada(s) (escenas ${(G.aplicadas || []).join(', ') || '—'}); sin otra crítica.`)
 }
 
@@ -650,7 +697,7 @@ if (critica.veredicto !== 'pasa') {
 const probadas = critica.faltas.filter((x) => x.gravedad === 'mejora' && x.probado === true)
 if (probadas.length) {
   const antes = G
-  G = await conReparacion('Mejoras probadas', (fallos) => agentRol(DIRECTOR +
+  G = await conRep('Mejoras probadas', (fallos) => rol(DIRECTOR +
     `MODO CORRECCIÓN: el guion ya está aprobado; aplica TAL CUAL estas mejoras que el crítico probó (si una rompe un gate, déjala fuera y dilo): ${JSON.stringify(probadas)}. ` +
     `Sin tocar el gancho. Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y rehaz el storyboard y las hojas de escenas. ` +
     'Retorno: {archivo, gate, fallas[], escenas, estimado_s, tipos_usados[], storyboard, briefs[] (vacío), aplicadas[] (escenas cambiadas)}.' +
@@ -663,7 +710,7 @@ if (probadas.length) {
 phase('Cierres')
 let CIERRES = null
 if (ELIGE_USUARIO) {
-  CIERRES = await conReparacion('Cierres', (fallos) => agentRol(DIRECTOR +
+  CIERRES = await conRep('Cierres', (fallos) => rol(DIRECTOR +
     `MODO CIERRES: el guion está aprobado; NO cambies guion.json. Escribe ${trabajo}/cierres.json con ${CIERRES_N} cierres (c1 = el del guion tal cual; formas distintas de referencias/cierres.md) y prueba cada uno puesto en una copia con video3d.py guion --check (como dice tu guía); reescribe los que fallen. ` +
       'Retorno: {archivo, candidatos[]{id, forma, final}, elegibles[] (los que pasan), rechazadas[]{id, falla}}.' +
       (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
@@ -695,12 +742,12 @@ if (CIERRE_ARG || mejorasOk.length || TEXTO_ARG) {
     (TEXTO_ARG ? `CORRECCIONES DE TEXTO DEL USUARIO (mandan sobre lo demás): «${TEXTO_ARG}». Si cambian la narración, cámbiala en guion.narracion y en la escena, con sus anclas. ` : '') +
     'EL CAPTION SALE DEL GUION FINAL (m495): si cambió el cierre, una cifra o una frase, rehaz los cuatro captions: terminan con el cierre elegido (nunca con otro candidato), cada número con su cifra verificada y su alcance, y una cifra de otro año con su año o en pasado. ' +
     'Si una mejora pide cambiar CÓMO SE VE una pieza que ya existe (su módulo, no sus parámetros) o algo que el catálogo no tiene, devuélvela en briefs[] (con su mundo; `modificar: true` si es cambiar un módulo) y aplica todo lo demás. ' +
-    `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 (C3D, V2–V5, H37, M3D) y rehaz python3 scripts/video3d.py storyboard ${trabajo} y python3 scripts/maqueta3d.py escena ${trabajo}/maqueta.json --hoja --salida ${trabajo}/escenas; mira la hoja de lo que cambiaste. ` + (extra || '') +
+    `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 (C3D, V2–V5, H37, M3D) y rehaz ${STORYBOARD}; mira la hoja de lo que cambiaste. ` + (extra || '') +
     'Retorno: {archivo, gate, fallas[] (solo las «SIN APLICAR: …» si el gate quedó en 0), escenas, estimado_s, tipos_usados[], storyboard, briefs[], aplicadas[] (escenas cambiadas), faltan_datos?[], archivo_datos?}.'
   FALTAN = null
-  G = await conReparacion('Antes de la voz', (fallos) => agentRol(directivaVoz(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
+  G = await conRep('Antes de la voz', (fallos) => rol(directivaVoz(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
     { agentType: 'video3d-director', schema: S.guion, phase: 'Antes de la voz', label: 'antes-de-la-voz' }), validarGuion, 2)
-  if (FALTAN) return faltanDatos(FALTAN)
+  if (FALTAN) return faltanDatos(FALTAN, 'antes-de-la-voz')
   let sinAplicar = (G.fallas || []).filter((x) => /^SIN APLICAR/i.test(x))
   const aplicadasV = [...(G.aplicadas || [])]
   if ((G.briefs || []).length) {   // una mejora que pide una pieza: el constructor la hace UNA vez y el director la pone (m496, m499)
@@ -709,24 +756,24 @@ if (CIERRE_ARG || mejorasOk.length || TEXTO_ARG) {
     if (resumenConstruidos(HV)) {
       phase('Antes de la voz')
       const previo = G
-      G = await conReparacion('Antes de la voz (con lo construido)', (fallos) => agentRol(directivaVoz(`El constructor registró lo que pediste: ${resumenConstruidos(HV)}. Ponlo donde lo pediste y no pidas más (briefs vacío). ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
+      G = await conRep('Antes de la voz (con lo construido)', (fallos) => rol(directivaVoz(`El constructor registró lo que pediste: ${resumenConstruidos(HV)}. Ponlo donde lo pediste y no pidas más (briefs vacío). ${fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''}`),
         { agentType: 'video3d-director', schema: S.guion, phase: 'Antes de la voz', label: 'antes-de-la-voz-construido' }), validarGuion, 1)
         .catch((e) => { avisar(`AVISO: lo construido antes de la voz no se pudo poner (${String(e.message).split('\n')[0]}): queda en el catálogo.`); return previo })
-      if (FALTAN) return faltanDatos(FALTAN)
+      if (FALTAN) return faltanDatos(FALTAN, 'antes-de-la-voz-construido')
       if (G !== previo) { aplicadasV.push(...(G.aplicadas || [])); sinAplicar = [...(G.fallas || []).filter((x) => /^SIN APLICAR/i.test(x)), ...sinAplicar.filter((x) => /el constructor no entregó/.test(x))] }
     }
   }
   log(`Antes de la voz: cierre ${cand ? cand.id : CIERRE_ARG ? 'dictado' : 'sin cambio'} · ${mejorasOk.length} mejora(s) · escenas ${[...new Set(aplicadasV)].join(', ') || '—'} · sin aplicar ${sinAplicar.length}`)
-  return {
+  return cerrar({
     trabajo, tema, veredicto: 'listo_para_voz', etapa: 'antes_de_la_voz', gancho, gancho_elegido_por: elegidoPor, estilo,
     cierre: cand ? cand.id : CIERRE_ARG ? 'propio' : null, mejoras_aplicadas: mejorasOk.length, corregidas: [...new Set(aplicadasV)], sin_aplicar: sinAplicar,
     mejoras_pendientes: sinProbar.filter((x) => !mejorasOk.includes(x)),
     puntajes: critica.puntajes, storyboard: G.storyboard, tipos_usados: G.tipos_usados, construidos, avisos: AVISOS_WF,
     nota: 'El guion quedó con el cierre y las mejoras, sin voz todavía: sigue con la voz (referencias/fragmentos/voz-mcp.md). Lo «sin aplicar» va al reporte.',
-  }
+  })
 }
 
-return {
+return cerrar({
   trabajo, tema, veredicto: CIERRES ? 'elegir_cierre' : 'aprobado', etapa: 'cierres', gancho, gancho_elegido_por: elegidoPor, estilo,
   correcciones_aprobadas: critica.veredicto !== 'pasa',
   idea_visual: DIR.idea_visual, mundos: DIR.mundos, puntajes: critica.puntajes, escenas: critica.escenas || [],
@@ -734,6 +781,8 @@ return {
   mejoras: sinProbar,
   storyboard: G.storyboard, tipos_usados: G.tipos_usados,
   cierres: CIERRES ? CIERRES.candidatos.filter((c) => CIERRES.elegibles.includes(c.id)) : null,
-  nota: 'Con el cierre elegido, reanuda con resumeFromRunId y args.cierre (el id c1…c5, o el texto que dicte el usuario), args.mejoras_aprobadas (true, o los números de `mejoras` que aprobó: 1 = la primera) y args.correcciones_texto (lo que quiera cambiar del texto), repitiendo los demás args tal cual (estilo, gancho, datos, pistas, correcciones_aprobadas): el director pone el cierre, aplica las mejoras y rehace el caption antes de la voz → listo_para_voz.',
+  ...(CIERRES ? { reanudar: reanudar({ cierre: pedir('c1…c5, o el texto del cierre que dicte el usuario') }),
+    reanudar_opcional: { mejoras_aprobadas: 'true, o la lista de los números de `mejoras` que aprobó el usuario (1 = la primera)', correcciones_texto: 'lo que el usuario quiera cambiar del texto' } } : {}),
+  nota: 'Con el cierre elegido, reanuda con resumeFromRunId y los args de `reanudar` (los de esta corrida tal cual: estilo, gancho, datos, pistas, correcciones_aprobadas…), con cierre = el id c1…c5 o el texto que dicte el usuario y, si los pidió, las claves de `reanudar_opcional` (mejoras_aprobadas, correcciones_texto): el director pone el cierre, aplica las mejoras y rehace el caption antes de la voz → listo_para_voz.',
   construidos, avisos: AVISOS_WF,
-}
+})

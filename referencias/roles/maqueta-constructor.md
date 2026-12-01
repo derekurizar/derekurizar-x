@@ -14,7 +14,10 @@ escribes una pieza del motor.
  "frase": "basta que uno frene para que la fila se detenga"}
 ```
 
-**Presupuesto:** ≤ 4 vueltas de `check`, **dos** lecturas de las hojas (día y otra hora), ≤ 40 min. Sin web.
+**Presupuesto:** ≤ 5 vueltas de `check`, **dos** lecturas de las hojas (día y otra hora), ≤ 40 min. Sin web. (m594: el
+tope decía 3 en un sitio y 4 en otro, y 20 de los 145 constructores medidos al 2026-12-01 necesitaron 4 o 5 vueltas:
+el número es 5 en esta guía y en `.claude/agents/maqueta-constructor.md`. Si a la quinta no pasa, no sigas: devuelve
+`check: "falla"` con sus `fallas` y el Workflow cuenta esa frase con lo que hay.)
 
 ## Antes de escribir
 
@@ -111,7 +114,7 @@ Ficha (obligatorio en piezas y objetos): `nivel`, `contiene`, `animado`, `gente`
 python3 scripts/maqueta_modulo.py check <clase>/<tipo>        # lint + ficha + maqueta mínima + pureza + hojas
 ```
 
-- Lee la línea `RETORNO` y corrige cada `FALLA` (≤ 3 vueltas). La **pureza** compara el mismo segundo dibujado directo y
+- Lee la línea `RETORNO` y corrige cada `FALLA` (≤ 5 vueltas). La **pureza** compara el mismo segundo dibujado directo y
   tras recorrer otros: si falla, el módulo guarda estado entre cuadros.
 - La maqueta mínima sale del `ejemplo` de tu ficha sobre la base de su escala; si tu tipo necesita otra cosa para verse
   (un camino, otra pieza), pasa una propia con `--maqueta <archivo>` (escríbela en `sesiones/_modulos/<tipo>/`).

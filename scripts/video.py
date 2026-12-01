@@ -23,6 +23,8 @@ Subcomandos (TRABAJO = sesiones/<slug>/video):
         (guion.previo.json de respaldo); después, guion --check
   guion TRABAJO --check        gate V1–V5 + V9 (estructura de retención, gancho R2–R10) sobre guion.json v2 → locucion.json
   voz TRABAJO [--pendientes | --solo N,N]   imprime JSON con la voz y el texto de cada nodo TTS (--pendientes: solo los que faltan o cambiaron)
+  voz TRABAJO [--pendientes] --plan   las llamadas al MCP de voz lote por lote, cada lote descargado antes del siguiente
+        (m595: si el MCP se cae a mitad, lo ya descargado queda a salvo y `voz --pendientes --plan` da lo que falta)
   variante TRABAJO [--cerrar]  versión B con el segundo gancho: variante_b/ con la voz y los clips de las demás escenas;
         imprime solo el nodo de voz de la escena 1; --cerrar copia su video a salida/video_b.mp4
   descargar TRABAJO --estado ESTADO.json [...] | --estado CARPETA/ | --estado -   el estado de creative_get_flow_run_status (voz y Scribe; si el
@@ -30,7 +32,9 @@ Subcomandos (TRABAJO = sesiones/<slug>/video):
         archivo o por stdin; valen las `words` en línea; lo mínimo: generations, media y transcripts) →
         audio/voz_N.mp3 (por el prompt), palabras_N.json (por el id de generación) y creditos.json (créditos cobrados)
   descargar TRABAJO --voz URLS.json | --palabras URLS.json   respaldo: {"<n>": "<url>"} → voz_N.mp3 | palabras_N.json
-  voz-falsa TRABAJO            tono por palabra + tiempos sintéticos (fixture, 0 créditos)
+  voz-falsa TRABAJO [--previa | --restaurar]   tono por palabra + tiempos sintéticos (fixture, 0 créditos). Nunca pisa una
+        voz real ya pagada (m595): con audio/creditos.json falla; --previa la aparta en audio.real/ y graba la falsa para ver
+        el video mientras vuelve el MCP; --restaurar deja la falsa en audio.falsa/ y devuelve la real a audio/
   tiempos TRABAJO              atempo 1.1 (salvo los tramos de audio/archivo_N.json, m427), alineación por palabra (V6), eventos y efectos por escena, V10 → escenas.json;
         con la voz REAL repite V9 (el gancho: aviso de 6.0 a 6.5 s, falla por encima) y P5 (la escena 2: aviso de 12 a 13 s)
   grabar TRABAJO [--fps 30] [--solo 1,3] [--formato 4:5]   clips por escena (Playwright) + V7 + V13 (zona segura); 4:5 = 1080×1350 para el feed en clips_4x5/
@@ -4331,11 +4335,57 @@ def cmd_voz(a):
         print("%d escena(s) sin cambio; %d por generar en %d nodo(s) (≈ %d créditos)" % (len(loc["escenas"]) - len(pend), len(escenas),
               len(nodos), creditos), file=sys.stderr)   # a stderr: el JSON de stdout sigue limpio
     lotes = [[x["n"] for x in nodos[i:i + LOTE_VOZ]] for i in range(0, len(nodos), LOTE_VOZ)]
+    if getattr(a, "plan", False):
+        return plan_voz(trabajo, loc, nodos, lotes, creditos, "".join(" --" + k if v is True else " --%s %s" % (k, v) for k, v in (
+            ("pendientes", bool(getattr(a, "pendientes", False))), ("sueltas", bool(getattr(a, "sueltas", False))), ("solo", getattr(a, "solo", None))) if v))
     if len(lotes) > 1:   # m112: ElevenLabs corre pocas generaciones a la vez; el resto queda pendiente
         print("corre los nodos en %d lotes de ≤ %d (%s): un lote, sondea hasta all_completed y sigue"
               % (len(lotes), LOTE_VOZ, " · ".join(",".join(map(str, l)) for l in lotes)), file=sys.stderr)
     print(json.dumps({"voz": loc["voz"], "model_parameters": {"language_code": loc["voz"]["idioma"]},
                       "caracteres": creditos, "nodos": nodos, "lotes": lotes}, ensure_ascii=False, indent=1))
+    return 0
+
+
+def script_de_trabajo(trabajo):
+    """El script del flujo de ese TRABAJO (todos reenvían `voz`, `descargar` y `voz-falsa` aquí), para escribir comandos."""
+    if os.path.exists(os.path.join(trabajo, "video3d.json")):
+        return "video3d.py"
+    try:
+        tipo = leer(os.path.join(trabajo, "video.json")).get("tipo")
+    except (OSError, ValueError):
+        tipo = None
+    return {"historia": "historia.py", "explica": "explica.py", "sabias": "sabias.py", "congreso": "congreso.py"}.get(tipo, "video.py")
+
+
+def plan_voz(trabajo, loc, nodos, lotes, creditos, banderas=""):
+    """m595 · `voz --plan`: las llamadas al MCP de ElevenLabs, lote por lote, con cada lote DESCARGADO antes de empezar el
+    siguiente. Si el MCP se cae a mitad, lo descargado ya está en audio/ y `voz --pendientes --plan` imprime lo que falta
+    (nada se relanza: un nodo relanzado cobra otra generación). El protocolo: referencias/fragmentos/voz-mcp.md."""
+    T, s, v = rel(trabajo), script_de_trabajo(trabajo), loc["voz"]
+    por_n = {x["n"]: x for x in nodos}
+    if not nodos:
+        print("plan de voz · %s: nada por generar (la voz está completa con este guion)" % T)
+        return 0
+    print("plan de voz · %s · %d nodo(s) en %d lote(s) de ≤ %d · ≈ %d créditos · voz %s (%s) · %s"
+          % (T, len(nodos), len(lotes), LOTE_VOZ, creditos, v.get("nombre", "?"), v["voice_id"], v["modelo"]))
+    print("  los prompts exactos: python3 scripts/%s voz %s%s   (el JSON; `nodos[].prompt`)" % (s, T, banderas))
+    print("  0. creative_create_flow (el nombre que dice el comando) · UNA vez; si el flow ya existe, usa su flow_id")
+    for k, lote in enumerate(lotes, 1):
+        car = sum(por_n[n].get("caracteres") or len(por_n[n]["prompt"]) for n in lote)
+        ids = ", ".join(str(n) for n in lote)
+        est = "%s/audio/estado/lote_%d.json" % (T, k)
+        print("lote %d de %d · nodos %s · ≈ %d créditos" % (k, len(lotes), ids, car))
+        print("  1. creative_add_flow_node × %d (uno por nodo: node_type \"tts\", model_id \"%s\", voice_id \"%s\", model_parameters {\"language_code\": \"%s\"}, prompt EXACTO)"
+              % (len(lote), v["modelo"], v["voice_id"], v["idioma"]))
+        print("  2. creative_run_flow_nodes con esos %d nodo(s) y generations_count: 1 → anota sus session_ids (nunca se relanza un nodo: cobra otra vez)" % len(lote))
+        print("  3. creative_get_flow_run_status SOLO con esos session_ids, hasta all_completed (para esperar, un sleep en segundo plano)")
+        print("  4. creative_transcribe_audio × %d (eleven_scribe_v1, connect_from: [nodo]; 0 créditos), uno tras otro" % len(lote))
+        print("  5. UNA creative_get_flow_run_status con las sesiones de voz y de Scribe del lote → guarda la respuesta tal cual en %s" % est)
+        print("  6. python3 scripts/%s descargar %s --estado %s   ← el lote queda a salvo antes de empezar el siguiente" % (s, T, est))
+    print("al final: python3 scripts/%s voz %s --pendientes --plan   (tiene que decir «nada por generar»)" % (s, T))
+    print("si el MCP se cae: no relances nada; el guion sigue aprobado y lo descargado está en %s/audio. Cuando vuelva, pide el estado con los "
+          "session_ids anotados (paso 5) o repite `voz --pendientes --plan`. Para ver el video mientras tanto: python3 scripts/%s voz-falsa %s --previa"
+          % (T, s, T))
     return 0
 
 
@@ -4622,12 +4672,48 @@ def tono_falso(textos, salida_mp3, salida_json, pausa=0.0):
     escribir(salida_json, ws)
 
 
+def creditos_de(trabajo, carpeta="audio"):
+    """Los créditos de voz ya cobrados que guarda <TRABAJO>/<carpeta>/creditos.json (0 si no hay o la voz es falsa)."""
+    try:
+        total = leer(os.path.join(trabajo, carpeta, "creditos.json")).get("total") or 0
+    except (OSError, ValueError):
+        return 0
+    return int(total) if isinstance(total, (int, float)) and not isinstance(total, bool) and total > 0 else 0
+
+
 def cmd_voz_falsa(a):
     """Fixture: voz falsa por escena; con voz de corrido (locucion.voz_continua), por secuencia y luego `partir` la corta
     en sus escenas: la maqueta ejercita el corte sin créditos."""
     trabajo = os.path.abspath(a.trabajo)
     loc = leer(os.path.join(trabajo, "locucion.json"))
     audio = os.path.join(trabajo, "audio")
+    # m595: la voz falsa nunca pisa una voz real ya pagada. --previa la aparta en audio.real/ (para ver el video mientras
+    # vuelve el MCP de voz) y --restaurar la devuelve, dejando la falsa en audio.falsa/
+    real, falsa = os.path.join(trabajo, "audio.real"), os.path.join(trabajo, "audio.falsa")
+    if getattr(a, "restaurar", False):
+        if os.path.isdir(audio) and creditos_de(trabajo):
+            return falla("audio/ ya es la voz real (%d créditos): no hay nada que restaurar" % creditos_de(trabajo))
+        if os.path.isdir(audio):
+            shutil.rmtree(falsa, ignore_errors=True)
+            os.rename(audio, falsa)
+        if os.path.isdir(real):
+            os.rename(real, audio)
+            print("voz real de vuelta en audio/ (%d créditos); la falsa quedó en %s. Sigue con `voz --pendientes --plan`" % (creditos_de(trabajo), rel(falsa)))
+        else:
+            os.makedirs(audio, exist_ok=True)
+            print("la voz falsa quedó en %s y audio/ está vacía: sigue con `voz --plan` (la voz real)" % rel(falsa))
+        return 0
+    if creditos_de(trabajo):
+        if not getattr(a, "previa", False):
+            return falla("audio/ trae voz real ya pagada (%d créditos): voz-falsa la pisaría. Para una previa mientras vuelve el MCP de voz: "
+                         "voz-falsa %s --previa (la aparta en audio.real/); luego voz-falsa %s --restaurar" % (creditos_de(trabajo), rel(trabajo), rel(trabajo)))
+        if os.path.exists(real):
+            return falla("ya hay una voz real apartada en %s: corre voz-falsa %s --restaurar antes de otra previa" % (rel(real), rel(trabajo)))
+        os.rename(audio, real)
+        os.makedirs(audio)
+        print("voz real apartada en %s (%d créditos, intacta); esta voz es FALSA: solo para ver el video. Cuando vuelva el MCP: voz-falsa %s --restaurar"
+              % (rel(real), creditos_de(os.path.join(trabajo), "audio.real"), rel(trabajo)))
+    os.makedirs(audio, exist_ok=True)
     en_sec = {n for s in (loc.get("secuencias") or []) if loc.get("voz_continua") for n in s["escenas"]}
     for e in loc["escenas"]:
         if e["n"] in en_sec:
@@ -7087,8 +7173,13 @@ def main():
     p.add_argument("--pendientes", action="store_true", help="solo las escenas sin audio o cuya voz cambió desde la última descarga (retomas)")
     p.add_argument("--sueltas", action="store_true", help="con voz de corrido: las escenas pendientes como nodos propios (sin regrabar la secuencia)")
     p.add_argument("--solo", help="escenas, p. ej. 2,5")
-    for nombre in ("voz-falsa", "tiempos"):
-        sub.add_parser(nombre).add_argument("trabajo")
+    p.add_argument("--plan", action="store_true", help="m595: en vez del JSON, las llamadas al MCP lote por lote, con cada lote descargado antes del siguiente")
+    p = sub.add_parser("voz-falsa", help="voz de prueba (0 créditos); nunca pisa una voz real ya pagada")
+    p.add_argument("trabajo")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--previa", action="store_true", help="m595: aparta la voz real en audio.real/ y graba la falsa, para ver el video mientras vuelve el MCP de voz")
+    g.add_argument("--restaurar", action="store_true", help="m595: deja la voz falsa en audio.falsa/ y devuelve la real a audio/")
+    sub.add_parser("tiempos").add_argument("trabajo")
     p = sub.add_parser("partir", help="corta la voz de una secuencia (audio/voz_sec_K.mp3 + Scribe) en sus escenas")
     p.add_argument("trabajo")
     p.add_argument("--secuencia", type=int, help="solo esa (por defecto todas)")

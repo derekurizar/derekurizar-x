@@ -314,7 +314,7 @@ def prueba_version():
     ok(MS.HF_VERSION is versiones.HF_VERSION and VH.HF_VERSION == v and YH.HF_VERSION == v and MS.HF == versiones.HF, "version: mesa, video_hf o youtube_hf no usan la de versiones.py")
     import maqueta3d
     ok(maqueta3d.HF == versiones.HF and maqueta3d.HF[-1] == "hyperframes@" + v, "version: maqueta3d.HF no sale de versiones.py: %s" % maqueta3d.HF)
-    ok(not re.search(r"^\s*(import|from)\s+(?!os\b|sys\b|argparse\b)", fuente("versiones.py").split('"""')[2], re.M),
+    ok(not re.search(r"^\s*(import|from)\s+(?!os\b|sys\b|argparse\b|hashlib\b)", fuente("versiones.py").split('"""')[2], re.M),
        "version: versiones.py importa algo del proyecto (maqueta3d cargaría de más, o se cierra un ciclo)")
     r = subprocess.run([sys.executable, "-c", "import sys; sys.path.insert(0, %r); import maqueta3d; print(int('mesa' in sys.modules or 'video' in sys.modules))"
                         % os.path.join(RAIZ, "scripts")], capture_output=True, text=True)
