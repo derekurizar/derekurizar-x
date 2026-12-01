@@ -6205,6 +6205,116 @@
       "problema": "El mundo del embalse quedó en 3 de 5 en detalle, vida y realismo: laderas pálidas, poca vegetación y nadie en cuadro.",
       "propuesta": "Más vegetación de ladera seca y matorral, textura de roca en el cañón y vida mínima (una lancha, el camino de acceso) con referencia visual.",
       "estado": "pendiente"
+    },
+    {
+      "id": "m565",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "La primera corrida real de /noticia-express se cayó por dos gates del framework: V2 contaba la hora «12:18» del caption (NX9) como un número sin respaldo, y `ganchos --check` medía cada candidato con la duración (NX7), el corte (NX3) y la plantilla (NX8) del guion entero.",
+      "propuesta": "Hecho en la misma sesión: el caption no cuenta una hora de reloj como cifra y los candidatos a gancho no pasan por NX3, NX7, NX8 ni NX9.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m566",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "datos",
+      "archivo": "scripts/video3d.py",
+      "problema": "`datos --sumar` salta los ids que ya están: al AMPLIAR una verificación (otro corte, otra unidad) base/datos.json se quedaba con la versión vieja.",
+      "propuesta": "Hecho: `datos --sumar ARCHIVO --refrescar` vuelve a tomar las cifras de ese archivo.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m567",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "gates",
+      "archivo": "scripts/video3d.py",
+      "problema": "En modo express el aviso C3D4 (m339) pedía NO atribuir en la voz una cifra de una sola fuente, lo contrario de NX4 y NX5.",
+      "propuesta": "Hecho: en modo express ese aviso y el de fórmula repetida no salen.",
+      "estado": "hecha"
+    },
+    {
+      "id": "m568",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "aplicar",
+      "archivo": "scripts/video3d.py",
+      "problema": "Con la voz real una escena quedó en 6.2 s y dos fallas dependían una de otra (M3D13 de un evento y M3D4 de una marca): cada ajuste suelto fallaba por la otra y se deshacía, y `--borrar` no se puede combinar con `--set`.",
+      "propuesta": "Que `aplicar` acepte varias operaciones en un solo ajuste (`--borrar` de un elemento junto con `--set ELEMENTO@…`), o que solo deshaga cuando aparece una falla NUEVA.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m569",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "workflow",
+      "archivo": ".claude/workflows/express.js",
+      "problema": "Tras la parada no hay camino para aplicar las `mejoras` del crítico ni para volver a puntuar las escenas: se hizo a mano con `aplicar` y una segunda lectura del crítico lanzada aparte.",
+      "propuesta": "Al reanudar, `args.mejoras_aprobadas` (como en video3d.js): el director aplica las probadas y el crítico vuelve a puntuar solo los mundos tocados.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m570",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "director",
+      "archivo": "referencias/roles/video3d-director/express.md",
+      "problema": "Una escena corta (estimada ≈ 6 s) con titular y tres marcas pasó el gate con tiempos estimados y falló con la voz real (M3D4, M3D13): hubo que acortar el titular y quitar una marca después de grabar.",
+      "propuesta": "Regla del modo express: en una escena de menos de 8 s estimados, a lo más un titular y dos marcas, y ningún evento con `dur` mayor que el 70 % de la escena.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m571",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "fuentes",
+      "archivo": "scripts/express.py",
+      "problema": "El sitio de INSIVUMEH no publica el boletín del sismo a tiempo (su mapa es JavaScript) y conred.gob.gt responde 403: sus datos llegaron por AGN, el boletín de la CONRED en otro dominio y la prensa. La captura de cuentas oficiales con Chrome está descrita pero no tiene comando.",
+      "propuesta": "`express.py captura <TRABAJO> --url … --texto … --hora …` contra una lista cerrada de cuentas oficiales, que guarde la copia fechada y la deje citable.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m572",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "evento",
+      "archivo": "scripts/express.py",
+      "problema": "Al ampliar el hecho de un sismo a dos, `evento.cuando` seguía en el segundo y un dato del primero no podía llevar `corte` (NX3 lo veía anterior al hecho); se corrigió a mano.",
+      "propuesta": "`express.py evento <TRABAJO> --cuando …` que actualice solo ese campo sin pedir los demás, y decir en la guía que `cuando` es la hora del primer hecho.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m573",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "vocabulario",
+      "archivo": "video/maqueta/piezas/subduccion.js",
+      "problema": "El mínimo de `conos` es 3 y su conducto rosado se dibuja aunque `magma` sea false: en un video de sismos se lee como lava. La plantilla «sismo» lo esconde con la cámara.",
+      "propuesta": "Permitir `conos: 0` (o que el conducto no se dibuje con `magma: false`).",
+      "estado": "pendiente"
+    },
+    {
+      "id": "m574",
+      "fecha": "2026-11-30",
+      "flujo": "video3d",
+      "pieza": "videos3d/2026-11-30-sismo-tiquisate",
+      "area": "reloj",
+      "archivo": "referencias/flujo-express.md",
+      "problema": "El piloto tardó 171 min del comando a la entrega (meta ≤ 45): incluye hacer la plantilla, dos versiones del video, los arreglos del framework y las esperas. En limpio se midieron: verificación 2–5 min, guion y crítica 17–20 min, voz ≈ 3 min, render y montaje ≈ 6 min.",
+      "propuesta": "Medir la meta en la próxima noticia con la plantilla ya admitida y ajustar la cifra de la guía con ese dato.",
+      "estado": "pendiente"
     }
   ]
 }

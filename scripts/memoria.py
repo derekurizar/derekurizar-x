@@ -858,6 +858,8 @@ def registrar_video3d(d, estado, dry_run=False):
            "duracion_s": g["duracion_s"], "creditos_voz": g.get("creditos_voz"), "desde": g.get("desde"), "estado": estado}
     if g.get("modo"):   # una saga de /video-3d (pueblo, relieve): /agenda y el digesto cuentan sus episodios
         reg["modo"] = g["modo"]
+    if g.get("modo") == "express" and isinstance(g.get("evento"), dict):   # /noticia-express: qué pasó, cuándo y hasta qué hora valen los datos
+        reg["evento"] = {k: g["evento"].get(k) for k in ("tipo", "que", "cuando", "donde", "corte", "minutos")}
     if isinstance(g.get("serie"), dict):   # una parte de una serie 3D (2 o 3 partes): {slug, parte, de, titulo}
         reg["serie"] = {k: g["serie"].get(k) for k in ("slug", "parte", "de", "titulo")}
     ms = leer(VIDEOS3D, obligatorio=False) or json.loads(json.dumps(VACIO_VIDEOS3D))

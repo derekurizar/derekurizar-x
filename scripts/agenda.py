@@ -98,6 +98,9 @@ ROTACION_CORTAS = ("sabias",)                                      # lo que llen
 # flujos retirados cuyo registro sigue en el inventario (sus publicaciones están medidas en memoria/metricas.json) pero
 # que nunca se programan: /noticias se retiró el 2026-11-14
 RETIRADOS = ("noticias",)
+# piezas que no ocupan espacio ni cuentan para AG1 (≤ 2 videos al día): el modo `express` de /video-3d, una noticia de
+# última hora que se publica en cuanto está lista (usuario, 2026-11-30; referencias/flujo-express.md)
+EXTRAS = ("express",)
 # estilos de la descripción de Facebook (rotan; /analyze-improve compara cuál funciona). Ninguno pide comentar, compartir ni
 # etiquetar (F4: Meta lo penaliza)
 ESTILOS_FB = {"pregunta": "Abre con la pregunta que el video responde (una sola, concreta, sin cebo) y una línea de contexto.",
@@ -195,7 +198,7 @@ def inventario(memdir):
         for v in (leer(os.path.join(memdir, archivo), {}) or {}).get(clave, []):
             k = (flujo, v.get("id"))
             out.append({"flujo": flujo, "id": v.get("id"), "slug": v.get("slug") or v.get("id"), "tema": v.get("tema") or "",
-                        "fecha": v.get("fecha"), "ruta": v.get(campo), "estado": v.get("estado"),
+                        "fecha": v.get("fecha"), "ruta": v.get(campo), "estado": v.get("estado"), "modo": v.get("modo"), "evento": v.get("evento"),
                         "publicadas": sorted(plats.get(k, [])), "fecha_pub": fechas_pub.get(k) or (v.get("fecha") if v.get("estado") == "publicado" else None),
                         "claves": sorted(claves(v.get("tema"), v.get("slug") or v.get("id")))})
     return out
@@ -210,7 +213,7 @@ def listas(inv):
     publicadas = [x for x in inv if x["publicadas"]]
     out = []
     for x in inv:
-        if x["publicadas"] or x.get("estado") not in ("listo", "publicado") or x["flujo"] in RETIRADOS:
+        if x["publicadas"] or x.get("estado") not in ("listo", "publicado") or x["flujo"] in RETIRADOS or x.get("modo") in EXTRAS:
             continue
         aviso = None
         for y in publicadas:
@@ -221,6 +224,12 @@ def listas(inv):
                 break
         out.append(dict(x, aviso=aviso))
     return out
+
+
+def extras(inv):
+    """Las noticias express (/noticia-express) listas y sin publicar: van FUERA de los espacios y del tope de 2 videos al día
+    (usuario, 2026-11-30); se publican en cuanto están, con su hora de corte."""
+    return [x for x in inv if x.get("modo") in EXTRAS and not x["publicadas"] and x.get("estado") == "listo"]
 
 
 def incompletas(inv):
@@ -310,7 +319,7 @@ def creditos_medidos(memdir):
     out = {f: [] for f in FORMATOS}
     for archivo, clave, formato in REGISTROS_CREDITOS:
         for v in (leer(os.path.join(memdir, archivo), {}) or {}).get(clave, []):
-            if _positivo(v.get("creditos_voz")):
+            if _positivo(v.get("creditos_voz")) and v.get("modo") not in EXTRAS:   # una noticia express (≤ 60 s) no mide lo que cuesta un /video-3d
                 out[formato].append(v["creditos_voz"])
     for v in (leer(os.path.join(memdir, "videos.json"), {}) or {}).get("videos", []):
         if _positivo(v.get("creditos_voz")) and not v.get("variante"):   # el corte A/B reutiliza la voz del video
@@ -1157,6 +1166,16 @@ def cmd_hoy(a):
                 print("    Facebook · estilo «%s»%s: %s" % (fb["estilo"], "" if fb.get("texto") else " (sin escribir: agenda.py facebook %s --texto …)" % s["id"],
                                                          ESTILOS_FB[fb["estilo"]]))
             print("    después: python3 scripts/agenda.py publicado %s" % s["id"])
+    ex = extras(inventario(os.path.abspath(getattr(a, "memoria", None) or os.path.join(RAIZ, "memoria"))))
+    if ex:
+        print("\n## Extra · noticia express (fuera del tope de %d videos; se publica en cuanto está)" % VIDEOS_POR_DIA)
+        for x in ex:
+            ev = x.get("evento") or {}
+            print("- %s · %s%s" % (x["ruta"] or x["id"], ev.get("que") or x["tema"],
+                                   " · datos a las %s" % str(ev["corte"]).replace("T", " ") if ev.get("corte") else ""))
+            if x["ruta"]:
+                print("    9:16 → TikTok, Instagram Reels, Facebook Reels, YouTube Shorts: %s/video.mp4 · 4:5 → feed: %s/video_4x5.mp4" % (x["ruta"], x["ruta"]))
+                print("    si pasaron horas desde el corte, revisa antes si el dato cambió (caption.md dice la hora)")
     return 0
 
 

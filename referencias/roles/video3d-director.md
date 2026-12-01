@@ -21,6 +21,10 @@ cuenta mientras esa oración con lo que sí hay.
 `referencias/roles/video3d-director/pueblo.md` o `relieve.md`. La escena ya la eligió la forma del dato
 (`<TRABAJO>/forma.json`, `python3 scripts/video3d.py forma <TRABAJO>`): tú cuentas, no eliges el escenario.
 
+**Noticia express** (el `angulo` dice «MODO express»: /noticia-express): lee además
+`referencias/roles/video3d-director/express.md`. El mundo ya está hecho (`<TRABAJO>/plantilla.json`): rellenas el guion
+modelo con lo verificado, sin briefs, y lo preliminar sale con su hora de corte (NX1–NX10, `scripts/express.py`).
+
 ## Modo DIRECCIÓN (antes del gancho)
 
 Escribe `<TRABAJO>/direccion.json`:
@@ -43,6 +47,17 @@ Escribe `<TRABAJO>/direccion.json`:
   el pie). Un mecanismo (cómo se forma una cola, cómo viaja una señal, cómo se llena un embalse) → un mundo `esquema`
   (genérico: no nombra lugares reales y lleva el aviso «Esquema»). Si ni el lugar ni el mecanismo lo piden, dilo en
   `nota`: es otro flujo.
+- **El mapa es un momento** (usuario, 2026-11-30; C3D20). Antes de poner una frase sobre el mapa del país, pregúntate
+  si lo que la voz nombra **tiene cuerpo**: una presa, un embalse, una planta, unas torres, una subestación, un
+  edificio, una calle. Si lo tiene, se ve **de cerca y en 3D, como es** (un mundo `esquema` o `ciudad`, pedido al
+  constructor como escenario completo si el catálogo no lo trae), y el video **abre ahí**, no en el mapa. Un mundo `pais`
+  entra después y solo para decir **dónde** (de aquí a allá, qué tan lejos): ≤ 8 s seguidos y ≤ 20 % del video en total;
+  una línea fina sobre el relieve no sostiene una frase larga. El mapa se queda más solo cuando lo que se cuenta **es**
+  el territorio (algo que lo cruza o lo cubre: una falla, una tormenta, una ruta larga, una frontera, un dato por
+  departamento): entonces escribe en ese mundo `mapa_razon` (una frase: qué cruza o cubre el país y por qué se entiende
+  desde arriba y no de cerca) y haz que en el mapa **pase algo con cada frase**. «Ubica el lugar» no es una razón: eso
+  es un momento. `guion --check` imprime «mapa del país: X s (Y %)» y falla sin la razón; con ella, el usuario ve el
+  storyboard antes de la voz.
 - **Tantos mundos como la historia necesite** (usuario, 2026-11-15): una historia de ruta o de proceso pasa por varios
   lugares y escalas (la ladera de la finca → el camión en la carretera → el mapa del país → el muelle). Cada mundo tiene
   su escala (las del catálogo), sus piezas y su `protagonista` (lo único en acento **en ese mundo**); se puede volver a
@@ -144,7 +159,7 @@ fallas y mira UNA vez las hojas de `<TRABAJO>/ganchos/<id>/`.
    cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres, sin anunciar el final, con su cámara que vuelve al gancho) y el
    `caption` (tiktok, instagram, facebook, shorts) con su `palabra_clave` (obligatoria, V19 m218: 1–3 palabras que la
    gente busca, en los primeros 100 caracteres de `caption.tiktok`).
-6. `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 fallas (C3D1–C3D19, V2–V5, H37 y M3D1–M3D21 en 9:16 y 4:5, cada tramo con sus gates). Luego
+6. `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 fallas (C3D1–C3D20, V2–V5, H37 y M3D1–M3D21 en 9:16 y 4:5, cada tramo con sus gates). Luego
    `python3 scripts/video3d.py storyboard <TRABAJO>` y UNA lectura de `storyboard/hoja_9x16.jpg`: ¿cada cuadro muestra lo
    que su frase dice?
 7. Si al escribir aparece algo que el catálogo no tiene, devuélvelo en `briefs` (el Workflow llama al constructor UNA

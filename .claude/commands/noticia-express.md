@@ -1,0 +1,51 @@
+---
+description: Un hecho que acaba de pasar (un temblor, una ley recién aprobada, un crimen, un desastre) en un video vertical 100 % en 3D de ≤ 60 s (9:16 + 4:5), con la información validada y lo preliminar marcado con su hora de corte; sale de una plantilla de escenario ya aprobada, con una sola parada para elegir gancho y cierre (uso — /noticia-express &lt;qué pasó&gt; [sin-voz])
+---
+
+# /noticia-express $ARGUMENTS
+
+Guía completa: `referencias/flujo-express.md` (léela antes de empezar). Es el modo `express` de `/video-3d`
+(`referencias/flujo-video3d.md`); lo propio vive en `scripts/express.py` (gates NX1–NX10). **Cada minuto cuenta**: no
+abras caminos que la guía no pide.
+
+1. **Preflight.** `make doctor`. Decide el **tipo** del hecho (`sismo`, `ley`, `crimen`, `desastre`) y mira si hay
+   plantilla admitida: `python3 scripts/express.py plantillas <tipo>`. Si no la hay, o el hecho no es de ninguno de esos
+   tipos, **dilo y para**: ofrece `/video-3d` (lento) o construir la plantilla aparte; en express no se improvisa el
+   mundo. Para un sismo: `python3 scripts/express.py sismo` (hora, epicentro y magnitud del USGS, como apoyo).
+2. **Preparar** (arranca el reloj). `python3 scripts/video3d.py preparar <slug> --tema "<qué pasó>" --modo express
+   --musica-tema <tema de MUSICA_TEMAS> --duracion 50`; luego `python3 scripts/express.py evento <TRABAJO> --tipo <tipo>
+   --que "<una frase>" --cuando AAAA-MM-DDTHH:MM --donde "<lugar>" [--depto … --lon … --lat …]` y `python3
+   scripts/express.py plantilla <TRABAJO> <nombre>`.
+3. **Workflow `express`** (0 créditos; `.claude/workflows/express.js`): `{trabajo: <TRABAJO>, tema: "<qué pasó>",
+   plantilla: "<nombre>"}`. Verifica (dos investigadores en paralelo y un verificador), el director rellena la
+   plantilla y el crítico revisa una vez. Con `veredicto`:
+   - `no_verificado`: el hecho central no tiene 1 fuente oficial ni 2 medios de grupos distintos. **No hay video.** Dile
+     al usuario qué falta (las `fallas`) y cuándo valdría la pena volver a intentar.
+   - `sin_plantilla`: el hecho no cabe en la plantilla (la `nota` dice por qué). Para y ofrece las salidas del paso 1.
+   - `elegir_gancho_y_cierre`: **la única parada**. Enséñale al usuario los 5 `ganchos` (titular y voz; el
+     `recomendado` del crítico primero), los 5 `cierres`, la hoja del `storyboard`, las `faltas_pendientes` si quedan y
+     la línea «mapa del país: X s» de `guion --check` (C3D20). Pregunta las dos cosas en UNA sola vez
+     (AskUserQuestion con dos preguntas; cada una admite 4 opciones: pon el recomendado y otros tres, y escribe el
+     quinto dentro de la pregunta para que lo pueda dictar en «Otro»). Si elige el gancho y el cierre que el guion ya
+     trae (`gancho_del_guion`, `c1`), no hace falta reanudar: sigue a la voz. Si no, reanuda con `resumeFromRunId`,
+     `args.gancho` y `args.cierre`, repitiendo los demás args tal cual → `listo_para_voz`. Las `mejoras` del crítico
+     que acepte se aplican con `video3d.py aplicar` (`--voz`, `--borrar`, `--set`), antes de la voz.
+   `args.auto` salta la parada con la recomendación del crítico: **solo si el usuario lo pidió**.
+4. **Voz.** Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Express · <slug>»; luego
+   `python3 scripts/video3d.py escuchar <TRABAJO>`. Con `sin-voz`: `video3d.py voz-falsa <TRABAJO>` (sin entrega).
+5. **Producir.** `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` → `render` → `montar`). Si
+   `tiempos` falla con NX7 (más de 60 s con la voz real), acorta una frase con `video3d.py aplicar <TRABAJO> --voz N
+   --cambia "…" --por-texto "…"` y regraba esa escena; un gate M3D se ajusta con `aplicar`, nunca a mano. Mira una hoja
+   de cuadros del mp4 y la portada antes de entregar.
+6. **Antes de entregar, la hora.** Si pasó más de una hora desde el último `corte`, vuelve a leer la fuente de cada
+   dato preliminar (`express.py leer`): si cambió, **díselo al usuario antes de entregar** (el video dice su hora de
+   corte, pero un dato ya superado se corrige o se entrega sabiendo que salió así).
+7. **Entrega.** `python3 scripts/video3d.py entregar <TRABAJO>` (lleva `evento.json` y cierra el reloj) → `python3
+   scripts/memoria.py --video3d <entrega>` → `python3 scripts/costo.py --registrar --pieza <id> --flujo video3d
+   --entrega <entrega>` → `make validate` en 0. Nunca con voz falsa. En `/agenda` entra como **extra**, fuera del tope
+   de 2 videos al día.
+8. **Reporte.** Qué se entregó y dónde, la hora de corte de los datos, **los minutos del reloj** (`python3
+   scripts/express.py reloj <TRABAJO>`; la meta es ≤ 45), los créditos y «Mejoras al framework» (o «ninguna»),
+   registradas con `memoria.py --mejoras` (flujo `video3d`). El agente nunca publica.
+
+`make express-fixture` corre la maqueta de prueba sin red ni créditos.

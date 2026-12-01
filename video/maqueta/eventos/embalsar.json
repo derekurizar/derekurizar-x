@@ -1,0 +1,65 @@
+{
+ "tipo": "embalsar",
+ "clase": "evento",
+ "cuando": "un embalse por fases: el agua corre a la bocatoma, se aclara y deja ver el valle viejo, brilla o desfoga al río",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "embalsecanon",
+    "hidroelectrica"
+   ],
+   "requerido": true,
+   "descripcion": "el embalse (una embalsecanon; o una hidroelectrica, su embalse y su presa). Usa los lugares que publica: agua (con `lev`: el nivel), cortina, compuertas, bocatoma, valle, brazo-a|b|c, rio-abajo. Cámara: mira = «<pieza>.bocatoma» (dist_m 150–300) para captar; «<pieza>.agua» o «<pieza>.valle», elevación 35–60°, para valle y brillo; «<pieza>.compuertas» para desfogar"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "captar",
+    "valle",
+    "brillo",
+    "desfogar"
+   ],
+   "descripcion": "qué se ve en `dur`: captar (vetas claras corren por la superficie hacia la bocatoma y se hunden en un remolino; se queda), valle (el agua se aclara y deja ver el fondo: el relieve, el río viejo con sus meandros, sus orillas y terrazas; al final de `dur` se vuelve a cerrar; sobrio, sin casas, personas ni fuego), brillo (la superficie se enciende en el acento y deja un rescoldo) o desfogar (las compuertas sueltan un chorro genérico en arco que cae al río de abajo con espuma; solo con el embalse lleno y nunca como lo que mueve la planta). Varios eventos de la misma pieza se suman"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de las vetas, del remolino y del chorro (didáctica: no es un caudal)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "hidroelectrica"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "vetas que corren por el agua hacia la bocatoma y un remolino de gotas que se hunde; el agua que se aclara y deja ver el valle viejo con el río que corre, y se vuelve a cerrar; un rielar en el acento que recorre la superficie; un chorro en arco con bandas que bajan, gotas y espuma que sigue río abajo; lo cumplido sigue en movimiento",
+ "contiene": [
+  "una lámina sobre el agua del embalse, recortada por el relieve que sobresale y por la cortina",
+  "vetas radiales que corren hacia la bocatoma y el remolino donde se hunden",
+  "el fondo del valle viejo con su luz, el río con meandros, sus orillas y dos terrazas",
+  "el brillo en el acento con su rielar",
+  "el chorro del desfogue en arco, sus gotas y la espuma del río de abajo"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 8.0,
+  "tipo": "embalsar",
+  "pieza": "embalse",
+  "fase": "valle",
+  "vel": 1
+ }
+}

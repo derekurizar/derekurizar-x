@@ -729,8 +729,8 @@ def validar_video3d(paletas):
             err("M21 videos3d[%d] estado %r" % (i, v.get("estado")))
         if paletas and v.get("paleta") not in paletas:
             err("M21 videos3d[%d] paleta %r desconocida" % (i, v.get("paleta")))
-        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve"):
-            err("M21 videos3d[%d] modo %r (pueblo o relieve: las sagas de /video-3d)" % (i, v.get("modo")))
+        if v.get("modo") is not None and v.get("modo") not in ("pueblo", "relieve", "express"):
+            err("M21 videos3d[%d] modo %r (pueblo o relieve: las sagas de /video-3d; express: /noticia-express)" % (i, v.get("modo")))
         if v.get("musica") not in musica:
             err("M21 videos3d[%d] música %r no está en el catálogo" % (i, v.get("musica")))
         if estilos and v.get("estilo") not in estilos:

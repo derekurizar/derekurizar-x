@@ -1,0 +1,855 @@
+{
+ "nombre": "sismo",
+ "tipos": [
+  "sismo"
+ ],
+ "para": "uno o dos sismos que se sintieron en Guatemala: qué pasó y dónde, lo que midieron las instituciones con su hora de corte, por qué tiembla frente a la costa y qué pide la CONRED",
+ "admitida": true,
+ "admision": {
+  "fecha": "2026-11-30",
+  "desde": "sesiones/video3d-sismo-tiquisate",
+  "puntajes": {
+   "casas": {
+    "detalle": 4,
+    "vida": 4,
+    "realismo": 4,
+    "claridad": 4
+   },
+   "corte": {
+    "detalle": 4,
+    "vida": 4,
+    "realismo": 4,
+    "claridad": 4
+   }
+  },
+  "aprobada_por": "usuario"
+ },
+ "vocabulario": [
+  "actor",
+  "ambiente",
+  "casaconfinada",
+  "fosa",
+  "frontera",
+  "hundir",
+  "lagos",
+  "luces",
+  "onda",
+  "resaltar",
+  "sacudircasas",
+  "subduccion"
+ ],
+ "referencia": {},
+ "no_afirmar": [
+  "Daños, heridos o víctimas que ninguna fuente reportó: la sacudida va con `danos: 0` (las casas se mecen y quedan en pie) salvo que la escena ancle el hecho del daño (NX10).",
+  "Hasta dónde se sintió: el `radio_km` de la onda no pasa del lugar más lejano donde una fuente dice que se sintió; sin ese dato, la onda es corta (≤ 60 km) y no se rotula.",
+  "Que las casas del mundo de cerca son las del lugar del sismo: es un esquema (aviso «Esquema»), sin nombres reales.",
+  "La falla o la causa exacta de ESTE sismo si ninguna institución la dijo: el corte de la corteza explica por qué tiembla en esa zona, en general.",
+  "Una magnitud promediada o redondeada: la de INSIVUMEH es la oficial; otra va atribuida (NX5).",
+  "Que no hubo daños: lo verificado es que las autoridades monitoreaban para descartarlos (nx-h04, 14:13).",
+  "Que seguirá temblando o que habrá réplicas: nadie lo dijo; las recomendaciones van en condicional.",
+  "Que los dos sismos están relacionados o que el de las 09:50 es réplica del de Chiapas (descartados).",
+  "Que la subducción causó estos sismos: el corte explica por qué tiembla frente a esa costa en general; sin punto de ruptura.",
+  "Un promedio de magnitudes o una magnitud sin dueño: INSIVUMEH es la oficial; la del USGS solo en pantalla, atribuida.",
+  "Hasta dónde se sintió el de las 09:50: su onda es corta (50 km) y no se rotula; la del primero no pasa de los departamentos donde la CONRED lo dio sensible.",
+  "El epicentro del primero «en Ocós» o «en Guatemala» (descartados): va en Chiapas, con el punto del USGS.",
+  "Las evacuaciones preventivas en la capital (no entran en este guion)."
+ ],
+ "rellenar": [
+  "la voz de cada escena y sus `dice`",
+  "titular, marcas y cifras (magnitud, profundidad, hora) con su `cifra` verificada y su `fuente`",
+  "el epicentro real (lon, lat) como lugar del mundo `pais` y el `radio_km` de la onda",
+  "`danos` de la sacudida (0 sin daños reportados)",
+  "`aviso` («Esquema · datos preliminares HH:MM»), `corte_dice` y los captions con la hora de corte"
+ ],
+ "guion": {
+  "mundos": {
+   "casas": {
+    "escala": "esquema",
+    "receta": "campo",
+    "tamano_m": 300,
+    "horizonte": "colinas",
+    "semilla": 7,
+    "estilo": "dia",
+    "hora": "dia",
+    "lugares": {},
+    "piezas": [
+     {
+      "id": "casas",
+      "tipo": "casaconfinada",
+      "lugar": [
+       0,
+       0
+      ],
+      "rumbo": 0,
+      "tamano": 1,
+      "obra": "terminada",
+      "refuerzo_visible": false,
+      "casas_alrededor": 8,
+      "albaniles": 0,
+      "vecinos": 10,
+      "semilla": 3
+     },
+     {
+      "id": "ambiente",
+      "tipo": "ambiente",
+      "ambiente": "campo",
+      "densidad": 0.7,
+      "radio_m": 260,
+      "semilla": 7
+     },
+     {
+      "id": "vecina-1",
+      "tipo": "actor",
+      "objeto": "mujer",
+      "lugar": [
+       -6,
+       -13
+      ],
+      "rumbo": 20,
+      "pose": "hablar"
+     },
+     {
+      "id": "vecino-1",
+      "tipo": "actor",
+      "objeto": "persona",
+      "lugar": [
+       -3.5,
+       -12.2
+      ],
+      "rumbo": 200,
+      "pose": "gesticular"
+     },
+     {
+      "id": "vecina-2",
+      "tipo": "actor",
+      "objeto": "mujer",
+      "lugar": [
+       8,
+       -12
+      ],
+      "rumbo": 160,
+      "pose": "cargar"
+     },
+     {
+      "id": "mochila",
+      "tipo": "actor",
+      "objeto": "mujer",
+      "lugar": [
+       3,
+       -15
+      ],
+      "rumbo": 180,
+      "pose": "caminar",
+      "pose_param": {
+       "mochila": 1
+      }
+     },
+     {
+      "id": "resguardo",
+      "tipo": "actor",
+      "objeto": "persona",
+      "lugar": [
+       -1,
+       -15.5
+      ],
+      "rumbo": 180,
+      "pose": "cuclillas",
+      "pose_param": {
+       "quieto": 1
+      }
+     }
+    ],
+    "protagonista": "casas",
+    "escena": {
+     "que_pasa": "Una mañana cualquiera en un pueblo: llega la sacudida, las casas se mecen y quedan en pie; los vecinos salen con calma, una vecina con su mochila y otro agachado, cubriéndose.",
+     "quien": "vecinos (hombres y mujeres) que caminan, conversan y salen de sus casas a la calle",
+     "con_que": "casas de block confinado con techo de lámina y casas de adobe con techo de teja, la calle de tierra, árboles, cercas y postes de luz",
+     "se_mueve": "la gente que camina y conversa; el suelo que tiembla y las casas que se mecen sin caer; los vecinos que salen a la calle",
+     "sostiene": [
+      {
+       "que": "dos sismos sensibles en Guatemala esa mañana",
+       "hecho": "nx-h10"
+      },
+      {
+       "que": "ningún daño dibujado (danos 0): las autoridades monitoreaban para descartarlo",
+       "hecho": "nx-h04"
+      },
+      {
+       "que": "la vecina con la mochila de las setenta y dos horas",
+       "hecho": "nx-h18"
+      },
+      {
+       "que": "el vecino que se agacha y se cubre en vez de correr",
+       "hecho": "nx-h16"
+      },
+      {
+       "que": "las casas, sus materiales, la calle y los vecinos",
+       "generico": true
+      }
+     ],
+     "ilustrativa": "Esquema genérico de un pueblo: no es ningún lugar real; la sacudida va sin daños porque ninguna fuente los reportó, y la gente hace lo que la CONRED recomienda."
+    },
+    "notas": "esquema de cerca, de día: un lote con casas (pieza `casaconfinada`, obra terminada) y sus vecinos; el evento del CUADRO CERO es `sacudircasas` con `danos: 0`: las casas se mecen y la gente sale. El cierre vuelve aquí (C3D10)."
+   },
+   "pais": {
+    "escala": "pais",
+    "set": "guatemala",
+    "exageracion": 5,
+    "estilo": "color",
+    "lugares": {
+     "epicentro": {
+      "lon": -91.78,
+      "lat": 14.11,
+      "nombre": "Epicentro de las 09:50 según INSIVUMEH"
+     },
+     "chiapas": {
+      "lon": -93.598,
+      "lat": 16.475,
+      "nombre": "Epicentro de las 07:36 según el USGS"
+     }
+    },
+    "piezas": [
+     {
+      "id": "frontera",
+      "tipo": "frontera",
+      "vecinos": true
+     },
+     {
+      "id": "pueblos",
+      "tipo": "luces",
+      "lugares": "todos"
+     },
+     {
+      "id": "lagos",
+      "tipo": "lagos"
+     },
+     {
+      "id": "fosa",
+      "tipo": "fosa",
+      "por": [
+       -90.9448,
+       12.671
+      ],
+      "paralela_a": [
+       "retalhuleu",
+       "mazatenango",
+       "escuintla"
+      ],
+      "largo_km": 600,
+      "flechas": false,
+      "esquematica": true
+     }
+    ],
+    "protagonista": "fosa",
+    "mapa_razon": "Los dos sismos llegan de fuera del país, uno desde Chiapas y otro desde el mar: solo desde arriba se ve de dónde salió cada onda y hasta qué departamentos llegó la primera.",
+    "notas": "el mapa del país solo para decir DÓNDE: los dos epicentros (Chiapas con las coordenadas del USGS, nx-c13; el del mar con el punto de INSIVUMEH vía La Hora), cada uno con su marca y su onda cuando la voz lo nombra, y los cinco departamentos donde la CONRED dio sensible el primero."
+   },
+   "corte": {
+    "escala": "esquema",
+    "receta": "campo",
+    "horizonte": "llano",
+    "tamano_m": 3200,
+    "semilla": 5,
+    "estilo": "plano",
+    "lugares": {},
+    "piezas": [
+     {
+      "id": "corte",
+      "tipo": "subduccion",
+      "lugar": [
+       0,
+       0
+      ],
+      "rumbo": 0,
+      "tamano": 1,
+      "conos": 3,
+      "angulo_grados": 30,
+      "flechas": true,
+      "magma": false,
+      "fondo": "liso",
+      "manto_brillo": 0,
+      "semilla": 2
+     }
+    ],
+    "protagonista": "corte",
+    "escena": {
+     "que_pasa": "Frente a la costa del Pacífico, la placa de Cocos entra por la fosa y se hunde bajo Centroamérica, donde converge con la placa del Caribe.",
+     "quien": "nadie",
+     "con_que": "un bloque-diagrama: el mar, la fosa, la placa oceánica que baja, la placa continental y el manto",
+     "se_mueve": "la placa oceánica que avanza y baja (chevrones), las flechas sobre el mar hacia la tierra y un pulso sobre la placa",
+     "sostiene": [
+      {
+       "que": "la placa de Cocos que se hunde bajo Centroamérica en la Fosa Mesoamericana",
+       "hecho": "nx-h07"
+      },
+      {
+       "que": "el ángulo de la placa, los conos del fondo y el tamaño del bloque",
+       "generico": true
+      }
+     ],
+     "ilustrativa": "Es un mecanismo, no un lugar: explica por qué tiembla frente a esa costa en general, no la falla de este sismo."
+    },
+    "notas": "esquema: la Tierra cortada (`subduccion` o `cortecorteza`) para decir POR QUÉ tiembla ahí: la placa que baja (`hundir`) y dónde, a qué profundidad, se rompió (una anotación `pulso` en la placa; `focos` solo si hay un número verificado de sismos)."
+   }
+  },
+  "escenas": [
+   {
+    "n": 1,
+    "tipo": "gancho",
+    "acto": 1,
+    "secuencia": 1,
+    "mundo": "casas",
+    "camara": [
+     {
+      "mira": [
+       0,
+       0
+      ],
+      "azimut": 8,
+      "elevacion": 16,
+      "dist_m": 34,
+      "mira_lev_m": 2
+     },
+     {
+      "al": "fin",
+      "mira": "casas.confinada",
+      "azimut": -4,
+      "elevacion": 14,
+      "dist_m": 30,
+      "mira_lev_m": 2
+     }
+    ],
+    "eventos": [
+     {
+      "t": 0,
+      "dur": 4.6,
+      "tipo": "sacudircasas",
+      "pieza": "casas",
+      "intensidad": 0.6,
+      "danos": 0,
+      "polvo": false,
+      "personas": 8,
+      "acento": false,
+      "semilla": 3,
+      "sfx": "grave"
+     }
+    ],
+    "hechos": [
+     "nx-h10"
+    ],
+    "texto": "Esta mañana, Guatemala sintió dos sismos: uno vino de México y el otro, del mar.",
+    "titular": {
+     "kicker": "LUNES 30 DE NOVIEMBRE",
+     "texto": "Dos sismos en una mañana"
+    }
+   },
+   {
+    "n": 2,
+    "tipo": "toma",
+    "acto": 1,
+    "secuencia": 1,
+    "mundo": "casas",
+    "texto": "Hasta las dos y trece, las autoridades vigilaban el país para descartar daños.",
+    "hechos": [
+     "nx-h04"
+    ],
+    "camara": [
+     {
+      "dice": "las autoridades",
+      "mira": [
+       0,
+       0
+      ],
+      "azimut": 14,
+      "elevacion": 38,
+      "dist_m": 60,
+      "mira_lev_m": 2
+     },
+     {
+      "al": "fin",
+      "mira": [
+       0,
+       0
+      ],
+      "azimut": 16,
+      "elevacion": 40,
+      "dist_m": 64,
+      "mira_lev_m": 2
+     }
+    ],
+    "eventos": [
+     {
+      "dice": "vigilaban el país",
+      "tipo": "resaltar",
+      "pieza": "casas",
+      "dur": 2.0,
+      "sfx": "foco"
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "las autoridades",
+      "lugar": [
+       0,
+       -8
+      ],
+      "texto": "Monitoreo en todo el país",
+      "sub": "CONRED e INSIVUMEH",
+      "alto": 140
+     }
+    ]
+   },
+   {
+    "n": 3,
+    "tipo": "toma",
+    "acto": 1,
+    "secuencia": 1,
+    "mundo": "pais",
+    "transicion": "fundido",
+    "fundido_s": 0.6,
+    "texto": "El primero, a las siete y treinta y seis, nació en Chiapas: 7.1 preliminar para el INSIVUMEH. La CONRED lo dio sensible en Alta Verapaz, El Progreso, Escuintla, Guatemala y Huehuetenango.",
+    "hechos": [
+     "nx-h08",
+     "nx-h10",
+     "nx-h11"
+    ],
+    "titular": {
+     "kicker": "EL PRIMERO",
+     "texto": "Desde Chiapas, México",
+     "dura": 3.0
+    },
+    "camara": [
+     {
+      "mira": [
+       -92.2,
+       15.6
+      ],
+      "dist_km": 620,
+      "azimut": 0,
+      "elevacion": 58
+     },
+     {
+      "dice": "nació en Chiapas",
+      "mira": [
+       -92.6,
+       15.7
+      ],
+      "dist_km": 640,
+      "azimut": 0,
+      "elevacion": 58
+     },
+     {
+      "dice": "preliminar",
+      "mira": [
+       -92.6,
+       15.7
+      ],
+      "dist_km": 640,
+      "azimut": 0,
+      "elevacion": 58
+     },
+     {
+      "dice": "La CONRED lo dio sensible",
+      "mira": [
+       -90.77,
+       14.75
+      ],
+      "dist_km": 560,
+      "azimut": -2,
+      "elevacion": 58
+     },
+     {
+      "dice": "Huehuetenango",
+      "mira": [
+       -90.8,
+       14.75
+      ],
+      "dist_km": 555,
+      "azimut": -2,
+      "elevacion": 58
+     }
+    ],
+    "eventos": [
+     {
+      "dice": "nació en Chiapas",
+      "tipo": "onda",
+      "centro": "chiapas",
+      "radio_km": 380,
+      "dur": 3.0,
+      "sfx": "pulso"
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "nació en Chiapas",
+      "lugar": "chiapas",
+      "texto": "Chiapas, México",
+      "sub": "Epicentro · USGS",
+      "alto": 110,
+      "hasta_dice": "preliminar"
+     },
+     {
+      "dice": "Alta Verapaz",
+      "lugar": "coban",
+      "texto": "Alta Verapaz",
+      "alto": 60,
+      "dura": 1.3
+     },
+     {
+      "dice": "El Progreso",
+      "lugar": "guastatoya",
+      "texto": "El Progreso",
+      "alto": 60,
+      "dura": 1.3
+     },
+     {
+      "dice": "Escuintla",
+      "lugar": "escuintla",
+      "texto": "Escuintla",
+      "alto": 60,
+      "dura": 1.3
+     },
+     {
+      "dice": "Guatemala y",
+      "lugar": "guatemala",
+      "texto": "Guatemala",
+      "alto": 60,
+      "dura": 1.3
+     },
+     {
+      "dice": "Huehuetenango",
+      "lugar": "huehuetenango",
+      "texto": "Huehuetenango",
+      "alto": 30,
+      "dura": 1.3
+     }
+    ],
+    "cifras": [
+     {
+      "dice": "7.1",
+      "valor": "7.1",
+      "rotulo": "de magnitud · la oficial",
+      "cifra": "nx-c09",
+      "fuente": "INSIVUMEH vía CONRED · preliminar 14:14",
+      "hasta_dice": "La CONRED lo dio sensible"
+     }
+    ]
+   },
+   {
+    "n": 4,
+    "tipo": "toma",
+    "acto": 1,
+    "secuencia": 1,
+    "mundo": "pais",
+    "texto": "El segundo, a las nueve y cincuenta, nació en el mar frente a Suchitepéquez: 5.1 preliminar, según el INSIVUMEH.",
+    "hechos": [
+     "nx-h01",
+     "nx-h03",
+     "nx-h10"
+    ],
+    "titular": {
+     "kicker": "EL SEGUNDO",
+     "texto": "Desde el Pacífico",
+     "dura": 3.0
+    },
+    "camara": [
+     {
+      "dice": "nació en el mar",
+      "mira": [
+       -91.68,
+       14.22
+      ],
+      "dist_km": 170,
+      "azimut": -6,
+      "elevacion": 52
+     },
+     {
+      "al": "fin",
+      "mira": [
+       -91.68,
+       14.22
+      ],
+      "dist_km": 160,
+      "azimut": -6,
+      "elevacion": 52
+     }
+    ],
+    "eventos": [
+     {
+      "dice": "nació en el mar",
+      "tipo": "onda",
+      "centro": "epicentro",
+      "radio_km": 50,
+      "dur": 2.4,
+      "sfx": "pulso"
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "nació en el mar",
+      "lugar": "epicentro",
+      "texto": "Epicentro",
+      "sub": "INSIVUMEH vía La Hora",
+      "alto": 110
+     },
+     {
+      "dice": "frente a Suchitepéquez",
+      "lugar": "mazatenango",
+      "texto": "Suchitepéquez",
+      "alto": 80
+     }
+    ],
+    "cifras": [
+     {
+      "dice": "5.1",
+      "valor": "5.1",
+      "rotulo": "de magnitud · la oficial",
+      "cifra": "nx-c01",
+      "fuente": "INSIVUMEH vía AGN · preliminar 14:13"
+     }
+    ]
+   },
+   {
+    "n": 5,
+    "tipo": "toma",
+    "acto": 2,
+    "secuencia": 2,
+    "mundo": "corte",
+    "transicion": "fundido",
+    "fundido_s": 0.6,
+    "texto": "Frente a esa costa, la placa de Cocos se hunde bajo Centroamérica, en la Fosa Mesoamericana.",
+    "titular": {
+     "kicker": "ESQUEMA",
+     "texto": "La Tierra en corte",
+     "dura": 2.2
+    },
+    "hechos": [
+     "nx-h07"
+    ],
+    "camara": [
+     {
+      "mira": [
+       -400,
+       -420
+      ],
+      "mira_lev_m": 150,
+      "dist_m": 1850,
+      "azimut": 10,
+      "elevacion": 18
+     },
+     {
+      "dice": "la placa de Cocos",
+      "mira": [
+       -400,
+       -454
+      ],
+      "mira_lev_m": 200,
+      "dist_m": 2000,
+      "azimut": 4,
+      "elevacion": 13
+     },
+     {
+      "dice": "en la Fosa Mesoamericana",
+      "mira": [
+       -450,
+       -454
+      ],
+      "mira_lev_m": 240,
+      "dist_m": 2000,
+      "azimut": 5,
+      "elevacion": 11
+     },
+     {
+      "al": "fin",
+      "mira": [
+       -450,
+       -454
+      ],
+      "mira_lev_m": 240,
+      "dist_m": 1950,
+      "azimut": 6,
+      "elevacion": 11
+     }
+    ],
+    "eventos": [
+     {
+      "dice": "la placa de Cocos",
+      "tipo": "hundir",
+      "pieza": "corte",
+      "agua": false,
+      "vel": 1,
+      "dur": 4.6,
+      "sfx": "whoosh"
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "la placa de Cocos",
+      "lugar": "corte.placa",
+      "texto": "Placa de Cocos",
+      "sub": "Se hunde bajo Centroamérica",
+      "alto": 70,
+      "hasta_dice": "en la Fosa Mesoamericana"
+     },
+     {
+      "dice": "en la Fosa Mesoamericana",
+      "lugar": "corte.fosa",
+      "texto": "Fosa Mesoamericana",
+      "alto": 70
+     }
+    ]
+   },
+   {
+    "n": 6,
+    "tipo": "cierre",
+    "acto": 3,
+    "secuencia": 3,
+    "mundo": "casas",
+    "transicion": "fundido",
+    "fundido_s": 0.6,
+    "texto": "Si vuelve a temblar, la CONRED pide no correr, protegerse bajo una mesa y tener lista la mochila. Después del temblor, cada familia sale con lo que dejó listo.",
+    "final": "Después del temblor, cada familia sale con lo que dejó listo.",
+    "velo_dice": "Después del temblor",
+    "hechos": [
+     "nx-h16",
+     "nx-h18"
+    ],
+    "consecuencia": {
+     "mecanismo": "quien",
+     "quien": "familia",
+     "verbo": "sale"
+    },
+    "camara": [
+     {
+      "mira": [
+       0,
+       -8
+      ],
+      "azimut": 8,
+      "elevacion": 20,
+      "dist_m": 34,
+      "mira_lev_m": 2
+     },
+     {
+      "dice": "no correr",
+      "mira": [
+       -0.5,
+       -17
+      ],
+      "azimut": 4,
+      "elevacion": 18,
+      "dist_m": 22,
+      "mira_lev_m": 1.4
+     },
+     {
+      "dice": "tener lista",
+      "mira": [
+       3,
+       -18.5
+      ],
+      "azimut": 10,
+      "elevacion": 18,
+      "dist_m": 22,
+      "mira_lev_m": 1.4
+     },
+     {
+      "dice": "lo que dejó listo",
+      "mira": [
+       0,
+       -4
+      ],
+      "azimut": 8,
+      "elevacion": 16,
+      "dist_m": 30,
+      "mira_lev_m": 2
+     },
+     {
+      "al": "fin",
+      "mira": [
+       0,
+       0
+      ],
+      "azimut": 8,
+      "elevacion": 16,
+      "dist_m": 34,
+      "mira_lev_m": 2
+     }
+    ],
+    "eventos": [
+     {
+      "dice": "Si vuelve a temblar",
+      "tipo": "sacudircasas",
+      "pieza": "casas",
+      "intensidad": 0.25,
+      "danos": 0,
+      "polvo": false,
+      "personas": 4,
+      "acento": false,
+      "semilla": 9,
+      "dur": 2.0
+     }
+    ],
+    "marcas": [
+     {
+      "dice": "no correr",
+      "lugar": [
+       -1,
+       -15.5
+      ],
+      "texto": "No correr: protegerse",
+      "sub": "CONRED",
+      "alto": 70,
+      "dura": 1.8
+     },
+     {
+      "dice": "la mochila",
+      "lugar": [
+       3,
+       -15
+      ],
+      "texto": "La mochila lista",
+      "sub": "CONRED",
+      "alto": 90,
+      "dura": 2.0
+     }
+    ]
+   }
+  ],
+  "tipo": "video3d",
+  "version": 2,
+  "plantilla": "sismo",
+  "idea_visual": "Un pueblo cualquiera se mece una mañana de día y queda en pie; la cámara sube al mapa, donde salen dos ondas, una desde Chiapas y otra desde el mar frente a Suchitepéquez; baja a la Tierra cortada, donde la placa de Cocos se hunde bajo la costa, y vuelve al pueblo, donde los vecinos hacen lo que pide la CONRED.",
+  "estilo": {
+   "id": "dia",
+   "confianza": "alta",
+   "candidatos": [
+    "dia",
+    "plano"
+   ],
+   "razon": "La idea visual es la sacudida en un pueblo a media mañana (09:50): `dia` da sol, sombra y casas asentadas que se mecen, y el cierre vuelve ahí. No `contorno`: marca un tiempo que ya no existe y esto pasó hoy; no `noche`: el sismo fue de día. Por mundo: `pais` en `color` (el mapa de día, dónde queda cada cosa: la costa sur, el mar y el epicentro; no `noche`, que contradiría la hora, ni un estilo de Blender, que no dibuja la onda desde un lugar con la rapidez de un express); `corte` en `plano` (el corte de un mecanismo, por dentro: la placa que baja se lee como lámina; no `dia`, que dibuja superficies y no la placa bajo el mar)."
+  },
+  "protagonista": "casas",
+  "aviso": "Esquema · datos preliminares 14:14",
+  "portada_t": 1.6,
+  "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+  "no_afirmar": [
+   "Daños, heridos o víctimas que ninguna fuente reportó: la sacudida va con `danos: 0` (las casas se mecen y quedan en pie) salvo que la escena ancle el hecho del daño (NX10).",
+   "Hasta dónde se sintió: el `radio_km` de la onda no pasa del lugar más lejano donde una fuente dice que se sintió; sin ese dato, la onda es corta (≤ 60 km) y no se rotula.",
+   "Que las casas del mundo de cerca son las del lugar del sismo: es un esquema (aviso «Esquema»), sin nombres reales.",
+   "La falla o la causa exacta de ESTE sismo si ninguna institución la dijo: el corte de la corteza explica por qué tiembla en esa zona, en general.",
+   "Una magnitud promediada o redondeada: la de INSIVUMEH es la oficial; otra va atribuida (NX5).",
+   "Que no hubo daños: lo verificado es que las autoridades monitoreaban para descartarlos (nx-h04, 14:13).",
+   "Que seguirá temblando o que habrá réplicas: nadie lo dijo; las recomendaciones van en condicional.",
+   "Que los dos sismos están relacionados o que el de las 09:50 es réplica del de Chiapas (descartados).",
+   "Que la subducción causó estos sismos: el corte explica por qué tiembla frente a esa costa en general; sin punto de ruptura.",
+   "Un promedio de magnitudes o una magnitud sin dueño: INSIVUMEH es la oficial; la del USGS solo en pantalla, atribuida.",
+   "Hasta dónde se sintió el de las 09:50: su onda es corta (50 km) y no se rotula; la del primero no pasa de los departamentos donde la CONRED lo dio sensible.",
+   "El epicentro del primero «en Ocós» o «en Guatemala» (descartados): va en Chiapas, con el punto del USGS.",
+   "Las evacuaciones preventivas en la capital (no entran en este guion)."
+  ],
+  "cierre_elegido": {
+   "id": "c2",
+   "por": "usuario"
+  }
+ }
+}

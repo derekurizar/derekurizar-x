@@ -1,0 +1,157 @@
+{
+ "tipo": "lineatransmision",
+ "clase": "pieza",
+ "cuando": "línea de alta tensión genérica entre cerros con bosque: subestación, torres de celosía hasta el horizonte y un nodo donde llegan otras plantas",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "dónde está la subestación de salida (un lugar del mundo o [x, y] en metros en un esquema). El escenario va de 320 m detrás de ella a 1820 m delante (× tamano) y 560 m a cada lado: va mejor en un esquema liso sin otras piezas alrededor. Publica salida, torre-1…N, nodo, barras, llegada-a…d, central-a…d y cerro"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde va la línea (grados; 0 = este, 90 = norte). Para mirarla irse al horizonte desde detrás de la subestación: azimut = rumbo − 90 (con rumbo 0, azimut 270), elevación 10–25°; de costado: azimut = rumbo",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de todo (1 = torres de ≈ 34 m y patio de 100 × 80 m; los vanos y los cerros se comprimen: una maqueta, no a escala ni el trazo real)",
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1
+  },
+  "torres": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "cuántas torres con nombre (torre-1…N) entre la salida y el último cerro, el nodo en medio; ilustrativo: no es el número real de torres ni de vanos",
+   "rango": [
+    4,
+    14
+   ],
+   "defecto": 8
+  },
+  "llegadas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "cuántas plantas genéricas, sin nombre ni potencia, mandan su línea al nodo (central-a…d con su llegada-a…d); 0 = el nodo solo con la línea que pasa",
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3
+  },
+  "plantas": {
+   "tipo": "lista",
+   "requerido": false,
+   "descripcion": "qué es cada central, en orden (hidro: casa de máquinas, tubería y su desfogue; termica: nave con chimeneas y humo; solar: hileras de paneles). Genéricas, sin marca ni rótulo",
+   "valores": [
+    "hidro",
+    "termica",
+    "solar"
+   ],
+   "defecto": [
+    "hidro",
+    "termica",
+    "solar",
+    "hidro"
+   ]
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto bosque cubre los cerros (0 = laderas peladas con monte suelto; 1 = bosque cerrado); el corredor bajo la línea siempre va despejado",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.7
+  },
+  "pulsos": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "pulsos de luz que corren por los conductores desde cada planta al nodo y de la salida al horizonte (licencia gráfica: la energía que viaja, no un flujo medido); 0 = sin pulsos. Un evento lo sube con ctx.fase(<id>, \"pulsos\", 0–1)",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0
+  },
+  "patio": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "cuánto equipo lleva el patio de la subestación de salida (0 = una bahía de línea y una de transformador con bases vacías; 1 = lleno: pararrayos, transformadores de corriente y de potencial, tres transformadores, pórticos de celosía con hilos de guarda, gabinetes y caseta de control). Genérico: no afirma el equipo real de ninguna subestación",
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 1
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: la altura de cada cerro, los valles, los árboles y el humo",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "ejemplo": {
+  "id": "red",
+  "tipo": "lineatransmision",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "torres": 8,
+  "llegadas": 3,
+  "bosque": 0.7,
+  "pulsos": 0,
+  "semilla": 1,
+  "patio": 1
+ },
+ "camara_prueba": {
+  "azimut": 262,
+  "elevacion": 13,
+  "dist": 900
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "cerros con pendiente que suben y bajan, con bosque de pinos y latifoliadas y un corredor despejado bajo cada línea",
+  "subestación de salida genérica en su terraza (con `patio` = 1, llena): grava, cerca con portón, pórtico de línea, barras tubulares con transformadores de potencial, pararrayos, seccionadores, transformadores de corriente e interruptores en fila, tres transformadores con radiadores y bujes, pórticos de celosía con hilos de guarda, gabinetes, canaletas, caseta de control con ventanas que se encienden de noche y lámparas",
+  "una línea de un solo circuito en torres de celosía grises: patas que se alargan con la pendiente, ventana, cruceta, tres cadenas de aisladores, tres fases con su flecha y un cable de guarda",
+  "un nodo genérico con barras a media distancia, con un pórtico por cada línea que entra o sale",
+  "las líneas de llegada de 0–4 plantas genéricas en sus propias torres",
+  "centrales genéricas sin nombre: hidro (casa de máquinas, tubería por la ladera y desfogue), térmica (nave, chimeneas, tanques) y solar (hileras de paneles)",
+  "una torre más detrás del último cerro: la línea sigue hacia el horizonte"
+ ],
+ "animado": "el humo de la térmica sube y se deshace con el viento; el agua del desfogue corre; con `pulsos`, la luz corre por los conductores hacia el nodo y hacia el horizonte (todo función de t); al atardecer y de noche se encienden las lámparas de los patios",
+ "gente": false,
+ "distancia_m": [
+  60,
+  900
+ ],
+ "caja_m": [
+  2140,
+  1120,
+  160
+ ],
+ "base_prueba": "esquema_liso"
+}

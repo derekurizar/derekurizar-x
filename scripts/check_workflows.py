@@ -35,6 +35,8 @@ El sandbox del Workflow no importa módulos, así que hilo.js, dato.js e ideas.j
   W15 video3d.js: ESCENAS_MIN/MAX, GANCHO_VOZ_S y DURACION_MIN_S/MAX_S son espejos de scripts/video3d.py; y ni video3d.js ni
       plano.js listan a mano tipos del vocabulario de la maqueta (design/sets3d/vocabulario.json): los agentes leen
       `maqueta3d.py catalogo` y el gate valida
+  W16 express.js (/noticia-express): DURACION_MIN_S/MAX_S y TECHO_REAL_S son espejos de scripts/express.py, y tampoco lista a
+      mano tipos del vocabulario de la maqueta (el director rellena la plantilla)
 
 Uso: python3 scripts/check_workflows.py [--quiet]   · salida 0 ok · 1 diferencias
 """
@@ -211,6 +213,7 @@ def main():
     explica_workflow()
     youtube_workflow()
     video3d_workflow()
+    express_workflow()
     return fin(quiet)
 
 
@@ -304,6 +307,30 @@ def video3d_workflow():
             a_mano = sorted(set(re.findall(r"'([a-z_]+)'", m.group(1))) & tipos)
             if len(a_mano) >= 2:
                 err("W15 %s lista tipos del vocabulario a mano (%s): que los agentes lean `maqueta3d.py catalogo`" % (nombre, ", ".join(a_mano)))
+
+
+def express_workflow():
+    """W16: express.js frente a scripts/express.py, sin tipos del catálogo escritos a mano."""
+    src = fuente("express.js", opcional=True)
+    if not src:
+        return
+    try:
+        import express as NX
+        import maqueta3d as M3
+    except Exception as ex:  # noqa: BLE001
+        err("W16 no se pudo importar scripts/express.py: %s" % ex)
+        return
+    for nombre, py in {"DURACION_MIN_S": NX.DURACION_S[0], "DURACION_MAX_S": NX.DURACION_S[1], "TECHO_REAL_S": NX.TECHO_REAL_S}.items():
+        m = re.search(r"\b%s = ([\d.]+)" % nombre, src)
+        if not m:
+            err("W16 express.js: no se encontró `%s = N`" % nombre)
+        elif float(m.group(1)) != float(py):
+            err("W16 express.js %s = %s ≠ express.py %s" % (nombre, m.group(1), py))
+    tipos = set(M3.vocabulario())
+    for m in re.finditer(r"\[([^\[\]]*)\]", src):
+        a_mano = sorted(set(re.findall(r"'([a-z_]+)'", m.group(1))) & tipos)
+        if len(a_mano) >= 2:
+            err("W16 express.js lista tipos del vocabulario a mano (%s): el director lee la plantilla y el digesto" % ", ".join(a_mano))
 
 
 def youtube_workflow():

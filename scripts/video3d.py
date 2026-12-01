@@ -12,11 +12,12 @@ escribe con cada `dice` del guion ya convertido en su segundo. La voz y Scribe s
 mismos comandos de scripts/video.py (locucion.json tiene su misma forma). Guía: referencias/flujo-video3d.md.
 
 Subcomandos (TRABAJO = sesiones/video3d-<slug>):
-  preparar SLUG --tema "…" [--desde CARPETA] [--paleta P] [--musica-tema T] [--duracion S] [--modo pueblo|relieve]
+  preparar SLUG --tema "…" [--desde CARPETA] [--paleta P] [--musica-tema T] [--duracion S] [--modo pueblo|relieve|express]
   forma TRABAJO                      modos pueblo y relieve: la forma del dato verificado elige la escena → forma.json
                                      (scripts/video3d_modos.py; los gates PB y RL entran en guion --check)
         crea TRABAJO; --desde copia las cifras verificadas (base/datos.json) de un trabajo o una entrega anterior
-  datos TRABAJO --sumar ARCHIVO      añade a base/datos.json las cifras verificadas de un verificacion_*.json y el año
+  datos TRABAJO --sumar ARCHIVO [--refrescar]   añade a base/datos.json (--refrescar: vuelve a tomar las que ya estaban)
+                                     añade a base/datos.json las cifras verificadas de un verificacion_*.json y el año
                                      de cada hecho fechado (anio-AAAA, si una cita lo trae: lo que la voz dirá); lee
                                      también el formato del historia-verificador (estado confirmado|una_fuente y fuentes[])
   estilo TRABAJO [--check]           qué dibuja cada estilo, cuánto se ha usado y cuál domina; --check: C3D1 sobre direccion.json
@@ -25,7 +26,7 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
   ganchos TRABAJO --check [--cuadros] [--clips] | --usar ID
         ganchos.json (5 candidatos a escena 1): reglas del gancho; cuadros y clip mudo de cada candidato; copia el elegido;
         avisa si la familia repite la de los últimos 2 videos 3D (rotación)
-  guion TRABAJO --check              gates C3D1–C3D19 (concordancia) + V2–V5 (un caption por plataforma, con sus números
+  guion TRABAJO --check              gates C3D1–C3D20 (concordancia) + V2–V5 (un caption por plataforma, con sus números
                                      respaldados) + H37 (lo no verificado no se dice) → locucion.json y maqueta.json
                                      (estimado; con la voz ya grabada y sin cambios en ella, conserva los tiempos reales)
   aplicar TRABAJO --escena N --elemento CLASE:I --set [ELEMENTO@]CLAVE=VALOR [--quitar CLAVE] [--por "…"] [--sugerir]
@@ -109,6 +110,16 @@ RE_ATRIBUCION = re.compile(r"\b(?:seg[uú]n|de acuerdo con)\s+(?:(?:el|la|los|la
 # sueltas en un mundo, cifra en disputa sin atribuir) son FALLA en los TRABAJOS preparados desde ese día y AVISO en los
 # anteriores (un video ya entregado se puede retocar sin rehacer su guion), como V19 (m218).
 OLA_I_DESDE = "2026-11-30"
+# C3D20 · el mapa es un momento (usuario, 2026-11-30, sobre «Chixoy hasta tu casa»: 62 de 101 s iban sobre el mapa del
+# país con líneas; «primero puede ver algo en 3D mostrando cómo es en realidad y quizá solo un momento el mapa con las
+# líneas para entenderlo»). Un mundo de escala `pais` es el MAPA: sirve para decir DÓNDE, un momento, después de haber
+# visto la cosa de cerca. Solo se queda más si lo que se cuenta ES el territorio y el mundo lo dice en `mapa_razon`.
+MAPA_DESDE = "2026-11-30"            # FALLA en los TRABAJOS preparados desde ese día; AVISO en los anteriores
+MAPA_MOMENTO_S = 8.0                 # lo que el mapa puede quedarse seguido sin `mapa_razon` (con los tiempos estimados)
+MAPA_MOMENTO_REAL_S = 10.0           # … y con la voz real (que corre distinto del estimado): entre 8 y 10 s, aviso
+MAPA_TOTAL = 0.20                    # lo que suman los momentos de mapa sin `mapa_razon` (parte del video)
+MAPA_AVISO = 0.30                    # con `mapa_razon`, desde aquí se le enseña al usuario antes de la voz
+MAPA_RAZON_MIN = 30                  # una razón es una frase, no un «sí»
 # m504, m506 (usuario, 2026-11-21: lo que no se pudo verificar no se dice): además del veto H37 de historia.py, en 3D
 # «la causa sigue en disputa», «nadie lo ha resuelto»: una disputa solo se cuenta si es un hecho verificado como tal
 # (estado en_disputa con ≥ 2 fuentes) que la escena ancla en `hechos`
@@ -119,7 +130,7 @@ RE_MUJERES = re.compile(r"\b(?:mujer(?:es)?|madres?|mam[aá]s?|comadronas?|embar
 RE_VERBO_PASADO = re.compile(r"\b(?:era|eran|fue|fueron|hab[ií]a|hab[ií]an|hubo|estaba|estaban|ten[ií]a|ten[ií]an|\w{3,}(?:aba|aban|aron|ieron|[ií]a|[ií]an|[oó]))\b", re.I)
 
 
-CLAVES_MUNDO_GUION = ("estilo", "estilo_razon", "protagonista")   # lo que un mundo del GUION lleva además de lo del catálogo (estilo por mundo y su razón, su protagonista)
+CLAVES_MUNDO_GUION = ("estilo", "estilo_razon", "protagonista", "mapa_razon")   # lo que un mundo del GUION lleva además de lo del catálogo (estilo por mundo y su razón, su protagonista; mapa_razon: C3D20)
 # en un caption «163 m» son metros (verificacion.sueltos lee «m» y «mm» como millones): la unidad abreviada se escribe entera
 RE_UNIDAD_CORTA = re.compile(r"(?<=\d)\s?(mm|cm|km|m)\b(?!\.?\s*(?:de\s+)?(?:quetzales|d[oó]lares|personas|habitantes))")
 UNIDAD_LARGA = {"mm": " milímetros", "cm": " centímetros", "km": " kilómetros", "m": " metros"}
@@ -745,6 +756,7 @@ def revisar_caption_datos(g, valores, por_id, trabajo, st):
         if not isinstance(v, str):
             continue
         cuerpo = re.sub(r"[#@][\w-]+", " ", v)   # un hashtag o un handle no es un dato
+        cuerpo = re.sub(r"\b\d{1,2}:\d{2}\b", " ", cuerpo)   # ni una hora de reloj («Datos a las 12:18», NX9): la sostiene su hecho, no una cifra
         medible = RE_UNIDAD_CORTA.sub(lambda m: UNIDAD_LARGA[m.group(1)], VD.sin_direcciones(cuerpo))
         sin = VM.sueltos(VD.exentar_de_cada(medible, valores), valores, ())
         if sin:
@@ -800,7 +812,8 @@ def tiene_sfx(x):
 
 
 def revisar_guion(g, st, trabajo):
-    """C3D1–C3D19 y V2–V4 sobre guion.json → (fallas, avisos, locución)."""
+    """C3D1–C3D19 y V2–V4 sobre guion.json → (fallas, avisos, locución). C3D20 (el mapa es un momento) se mide después,
+    sobre la maqueta construida: `revisar_mapa`."""
     fallas, avisos = [], []
     escenas = escenas_de(g)
     valores, por_id = cifras_ok(trabajo)
@@ -1075,12 +1088,14 @@ def revisar_guion(g, st, trabajo):
         unicas = [o.get("cifra") for o in e.get("cifras") or [] if (por_id.get(o.get("cifra")) or {}).get("una_fuente")]
         if any(o.get("disputa") is True for o in e.get("cifras") or []):   # m524: lo que está en disputa SÍ se atribuye en la voz
             unicas = []
+        if st.get("modo") == "express":   # una noticia de última hora SÍ atribuye en la voz lo preliminar y lo de una sola fuente (NX4, NX5)
+            unicas = []
         if dichas and unicas:
             avisos.append("C3D4 escena %s: la voz atribuye («%s») y la cifra %s es de una sola fuente: su fuente va en pantalla "
                           "(`fuente`), no en la voz; la atribución hablada es para lo que está en disputa, los alegatos y las citas"
                           % (e.get("n"), dichas[0], ", ".join(unicas)))
     for d, ns in formulas.items():
-        if len(ns) > 1:
+        if len(ns) > 1 and st.get("modo") != "express":
             avisos.append("C3D4 la voz repite «%s» en las escenas %s: una vez basta (la fuente va en pantalla)" % (d, ", ".join(map(str, ns))))
 
     # C3D6 el gancho: un evento en el segundo cero, voz corta y «Guatemala» pronto
@@ -1244,7 +1259,12 @@ def revisar_guion(g, st, trabajo):
                       "y en los cambios de mundo (m403, m413)" % estimado)
     # PB / RL (m-2026-11-20): en una saga (modo pueblo o relieve) cada número que el pueblo o el mapa muestra sale de una
     # cifra verificada, con la escena que eligió la forma del dato (scripts/video3d_modos.py)
-    if st.get("modo") in MODOS_3D.MODOS:
+    if st.get("modo") == "express":   # /noticia-express: NX1–NX9 (scripts/express.py), con todo lo que el guion dice y su duración
+        import express as NX
+        f2, a2 = NX.gates(g, trabajo, textos_guion(g), estimado)
+        fallas += f2
+        avisos += a2
+    elif st.get("modo") in MODOS_3D.MODOS:
         f2, a2 = MODOS_3D.gates(g, trabajo, st["modo"])
         fallas += f2
         avisos += a2
@@ -1254,6 +1274,84 @@ def revisar_guion(g, st, trabajo):
 
 
 # ---------- maqueta.json: cada `dice` en su segundo ----------
+def revisar_mapa(st, maqueta, total, real=False):
+    """C3D20 · el mapa es un momento (usuario, 2026-11-30) → (fallas, avisos, línea de medida).
+
+    Mide, sobre la maqueta ya construida (los segundos estimados o los de la voz real), cuánto tiempo pasa el video en
+    mundos de escala `pais` (el mapa del país con sus líneas) y en qué rachas. Sin `mapa_razon` en el mundo:
+      · ninguna racha de mapa dura más de MAPA_MOMENTO_S (MAPA_MOMENTO_REAL_S con la voz real);
+      · todas juntas no pasan de MAPA_TOTAL del video;
+      · un video que tiene mundos de cerca no ABRE en el mapa (primero se ve la cosa como es).
+    Con `mapa_razon` (≥ MAPA_RAZON_MIN caracteres: por qué eso se entiende desde arriba y no de cerca) la racha pasa, y
+    desde MAPA_AVISO del video se avisa: el storyboard y la razón se le enseñan al usuario antes de la voz. La saga
+    /relieve es un mapa por definición y no entra. En los TRABAJOS anteriores a MAPA_DESDE todo es aviso."""
+    if (st or {}).get("modo") == "relieve" or not total:
+        return [], [], None
+    mundos = maqueta.get("mundos") or {"principal": maqueta.get("mundo") or {}}
+    tramos = maqueta.get("tramos") or [{"mundo": "principal", "desde": 0.0, "hasta": total}]
+
+    def es_mapa(mid):
+        return ((mundos.get(mid) or {}).get("escala") or "pais") not in ESCALAS_CERCA
+
+    def con_razon(mid):
+        return len(((mundos.get(mid) or {}).get("mapa_razon") or "").strip()) >= MAPA_RAZON_MIN
+    rachas = []   # una por cada rato seguido en el mapa (aunque pase por dos mundos de `pais`)
+    for i, tr in enumerate(tramos):
+        if not es_mapa(tr.get("mundo")):
+            continue
+        if rachas and rachas[-1]["i"] == i - 1:
+            rachas[-1].update(i=i, hasta=tr["hasta"])
+            rachas[-1]["mundos"].append(tr["mundo"])
+        else:
+            rachas.append({"i": i, "desde": tr["desde"], "hasta": tr["hasta"], "mundos": [tr["mundo"]], "abre": i == 0})
+    if not rachas:
+        return [], [], None
+    for r in rachas:
+        r["dur"] = r["hasta"] - r["desde"]
+        r["razon"] = all(con_razon(m) for m in r["mundos"])
+        r["nombre"] = ", ".join("«%s»" % m for m in dict.fromkeys(r["mundos"]))
+    suma = sum(r["dur"] for r in rachas)
+    linea = "mapa del país: %.1f s (%d %% del video) en %d momento(s); el más largo, %.1f s%s" % (
+        suma, round(100 * suma / total), len(rachas), max(r["dur"] for r in rachas),
+        "" if all(r["razon"] for r in rachas) else " · tope sin `mapa_razon`: %.0f s seguidos y %d %% en total" % (MAPA_MOMENTO_S, round(100 * MAPA_TOTAL)))
+    COMO = ("enseña de cerca y en 3D lo que la voz nombra, como es (un mundo `esquema` o `ciudad`), y deja el mapa un momento para "
+            "decir dónde; solo si lo que se cuenta ES el territorio (algo que lo cruza o lo cubre: una falla, una tormenta, una ruta "
+            "larga, una frontera, un dato por departamento) dilo en `mundos.<id>.mapa_razon` (una frase: por qué se entiende desde "
+            "arriba y no de cerca)")
+    fallas, avisos = [], []
+    tope = MAPA_MOMENTO_REAL_S if real else MAPA_MOMENTO_S
+    sin = [r for r in rachas if not r["razon"]]
+    for r in sin:
+        if r["dur"] > tope + 1e-6:
+            fallas.append("C3D20 el mapa del país se queda %.1f s seguidos (%s, %.1f–%.1f s; un momento son ≤ %.0f s): %s"
+                          % (r["dur"], r["nombre"], r["desde"], r["hasta"], MAPA_MOMENTO_S, COMO))
+        elif r["dur"] > MAPA_MOMENTO_S + 1e-6:
+            avisos.append("C3D20 con la voz real el mapa del país se queda %.1f s seguidos (%s; un momento son ≤ %.0f s): pasa por el "
+                          "margen de la voz, pero mira si ese rato se sostiene" % (r["dur"], r["nombre"], MAPA_MOMENTO_S))
+    suma_sin = sum(r["dur"] for r in sin)
+    if len(sin) > 1 and suma_sin > max(tope, MAPA_TOTAL * total) + 1e-6:
+        fallas.append("C3D20 los momentos de mapa suman %.1f s (%d %% del video; tope %d %%): quita los que no dicen dónde o %s"
+                      % (suma_sin, round(100 * suma_sin / total), round(100 * MAPA_TOTAL), COMO))
+    hay_cerca = any(not es_mapa(tr.get("mundo")) for tr in tramos)
+    if hay_cerca and rachas[0]["abre"] and not rachas[0]["razon"]:
+        fallas.append("C3D20 el video abre en el mapa del país (%s) y tiene mundos de cerca: primero se ve la cosa en 3D, como es; "
+                      "el mapa viene después, un momento, para decir dónde (o di en `mapa_razon` por qué el gancho es el territorio)"
+                      % rachas[0]["nombre"])
+    suma_con = sum(r["dur"] for r in rachas if r["razon"])
+    if suma_con > MAPA_AVISO * total:
+        avisos.append("C3D20 el mapa del país ocupa %.1f s (%d %% del video) con `mapa_razon`: antes de grabar la voz, enséñale al "
+                      "usuario el storyboard y la razón (%s)" % (suma_con, round(100 * suma_con / total),
+                                                                 "; ".join("%s: %s" % (m, ((mundos.get(m) or {}).get("mapa_razon") or "").strip())
+                                                                           for m in dict.fromkeys(x for r in rachas if r["razon"] for x in r["mundos"]))))
+    for mid, mu in mundos.items():
+        if (mu or {}).get("mapa_razon") is not None and es_mapa(mid) and not con_razon(mid):
+            fallas.append("C3D20 el mundo «%s»: `mapa_razon` es una frase (≥ %d caracteres): qué cruza o cubre el territorio y por qué "
+                          "se entiende desde arriba" % (mid, MAPA_RAZON_MIN))
+    if str((st or {}).get("fecha") or "") < MAPA_DESDE:   # un video anterior a la regla se retoca sin rehacer su guion
+        return [], [x + " [aviso: TRABAJO anterior al %s]" % MAPA_DESDE for x in fallas] + avisos, linea
+    return fallas, avisos, linea
+
+
 def linea_de_tiempo(trabajo, loc, real):
     """Por escena: desfase global, duración, palabras habladas y fichas de pantalla (con tiempos locales)."""
     out, off, avisos = [], 0.0, []
@@ -1536,7 +1634,7 @@ def cmd_preparar(a):
             print("ERROR: una serie 3D tiene de 2 a %d partes (--de) y --parte va de 1 a --de; un tema de más partes es de /serie" % SERIE_MAX, file=sys.stderr)
             return 2
         if a.modo:
-            print("ERROR: --serie no va con --modo: las sagas (pueblo, relieve) ya son su propia serie", file=sys.stderr)
+            print("ERROR: --serie no va con --modo: las sagas (pueblo, relieve) ya son su propia serie y una noticia express es un solo video", file=sys.stderr)
             return 2
         plan = plan_serie(a.serie)
         if a.parte > 1 and not (plan and parte_serie(plan, 1)):
@@ -1779,6 +1877,9 @@ def cmd_datos(a):
     trabajo = os.path.abspath(a.trabajo)
     ruta = os.path.join(trabajo, "base", "datos.json")
     datos, nuevo = leer(ruta), leer(a.sumar)
+    if getattr(a, "refrescar", False):   # una verificación que se AMPLÍA (/noticia-express: otro corte, otra unidad): sus ids se vuelven a tomar
+        suyos = {c.get("id") for c in (nuevo.get("cifras") or [])} | {c["id"] for c in anios_de_hechos(nuevo)}
+        datos["cifras"] = [c for c in datos["cifras"] if c.get("id") not in suyos]
     ids, n = {c["id"] for c in datos["cifras"]}, 0
     anios = [c for c in anios_de_hechos(nuevo) if c["id"] not in ids]
     for c in (nuevo.get("cifras") or []) + anios:
@@ -1836,7 +1937,11 @@ def cmd_digesto(a):
         lug = lugares_del_set(s)
         print("\n## Set `%s`: %d lugares\n\n%s" % (s, len(lug), ", ".join("`%s` (%s)" % (k, v.get("nombre")) for k, v in sorted(lug.items()))))
     hechos = [v for v in hechos_3d() if v.get("slug") != st["slug"]]
-    if st.get("modo") in MODOS_3D.MODOS:   # una saga: el número de episodio (kicker) y la escena que eligió la forma del dato
+    if st.get("modo") == "express":   # /noticia-express: el hecho, lo que se puede decir y las plantillas (scripts/express.py)
+        import express as NX
+        print("\n## NOTICIA EXPRESS (guía del director: referencias/roles/video3d-director/express.md)\n")
+        NX.cmd_digesto(argparse.Namespace(trabajo=trabajo, para="director", eje=None))
+    elif st.get("modo") in MODOS_3D.MODOS:   # una saga: el número de episodio (kicker) y la escena que eligió la forma del dato
         saga = [v for v in hechos if v.get("modo") == st["modo"]]
         print("\n## Saga «%s»: este es el episodio %d\n" % ({"pueblo": "El pueblo de 100", "relieve": "El mapa de"}[st["modo"]], len(saga) + 1))
         for v in saga[-8:]:
@@ -1860,8 +1965,11 @@ def cmd_digesto(a):
     print("\n## Rendimiento real (TikTok, YouTube; /analyze-improve)\n")
     print("\n".join(VD.lineas_rendimiento_real(("familia", "visual", "cierre", "duracion"))))
     print("\n" + "\n".join(M3.lineas_catalogo("sesion")) + "\n\nContrato de la maqueta: referencias/diseno/maqueta3d.md · reglas del guion: referencias/flujo-video3d.md"
+          "\n\nEl mapa es un momento (C3D20): lo que la voz nombra y tiene cuerpo (una presa, una planta, unas torres, un edificio) se ve "
+          "de cerca y en 3D, como es. Un mundo `pais` se queda ≤ %d s seguidos y ≤ %d %% del video, y no abre un video que tiene mundos de "
+          "cerca; solo si lo que se cuenta ES el territorio, `mundos.<id>.mapa_razon` (una frase) lo deja quedarse."
           "\n\n`caption` (obligatorio, V5): tiktok, instagram, facebook y shorts (título ≤ %d caracteres en la primera línea + #Shorts); "
-          "las cifras en dígitos, sin anunciar el video." % VD.SHORTS_TITULO)
+          "las cifras en dígitos, sin anunciar el video." % (MAPA_MOMENTO_S, round(100 * MAPA_TOTAL), VD.SHORTS_TITULO))
     return 0
 
 
@@ -1911,8 +2019,17 @@ def cmd_guion(a):
     escribir(ruta_t, tiempos)
     for x in pistas_lectura(trabajo, g, maqueta, estimado=not real):
         print("AVISO", x)
-    print("→ %s y %s (tiempos %s) · C3D1–C3D19, V2–V5 ok" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados"))
-    return revisar_maqueta(ruta)
+    f_mapa, av_mapa, l_mapa = revisar_mapa(st, maqueta, tiempos["total_s"], real=real)   # C3D20: con los segundos de la maqueta
+    if l_mapa:
+        print(l_mapa)
+    for x in av_mapa:
+        print("AVISO", x)
+    for x in f_mapa:
+        print("FALLA", x)
+    print("→ %s y %s (tiempos %s) · C3D1–C3D%s, V2–V5 ok" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
+                                                           "19; C3D20 falla" if f_mapa else "20"))
+    rc = revisar_maqueta(ruta)
+    return 1 if f_mapa or rc else 0
 
 
 MARGEN_LECTURA = 1.15   # m508: con tiempos estimados, un titular a menos de 15 % de su tiempo de lectura suele fallar M3D5 con la voz real
@@ -2045,7 +2162,8 @@ def cmd_ganchos(a):
                 g["estilo"] = dict(G.get("estilo") or {}, id=G["mundos"][mid]["estilo"])
             g.pop("mundo")
         f, _, loc = revisar_guion(g, dict(st, duracion_s=0), trabajo)
-        f = [x for x in f if not x.startswith(("C3D1 %d escenas" % 2, "C3D9", "C3D7", "V5 ", "V19"))]   # el caption y la palabra clave son del guion entero
+        f = [x for x in f if not x.startswith(("C3D1 %d escenas" % 2, "C3D9", "C3D7", "V5 ", "V19",
+                                               "NX3", "NX7", "NX8", "NX9"))]   # el caption, la palabra clave, la duración, el corte y la plantilla son del guion entero
         for x in f:
             fallas.append("%s · %s" % (c["id"], x))
         if (a.cuadros or a.clips) and not f and isinstance(loc, dict):
@@ -2106,8 +2224,22 @@ def cmd_tiempos(a):
         print("FALLA C3D9 la voz real dura %.1f s: un video 3D dura a lo más %d s (3 min); acorta la narración y regraba esas escenas"
               % (tiempos["total_s"], DURACION_MAX_S))
         return 1
+    f_mapa, av_mapa, l_mapa = revisar_mapa(estado(trabajo), maqueta, tiempos["total_s"], real=True)   # C3D20, con la voz real
+    if l_mapa:
+        print(l_mapa)
+    for x in av_mapa:
+        print("AVISO", x)
+    for x in f_mapa:
+        print("FALLA", x)
+    nx_largo = False
+    if estado(trabajo).get("modo") == "express":   # NX7: una noticia express dura ≤ 60 s con la voz real
+        import express as NX
+        nx_largo = tiempos["total_s"] > NX.TECHO_REAL_S + 0.05
+        if nx_largo:
+            print("FALLA NX7 la voz real dura %.1f s: una noticia express dura a lo más %d s; acorta una frase con `aplicar --voz` y "
+                  "regraba esa escena" % (tiempos["total_s"], NX.TECHO_REAL_S))
     rc = revisar_maqueta(ruta)
-    return 1 if VD.V20_FALLAS or rc else 0
+    return 1 if VD.V20_FALLAS or f_mapa or nx_largo or rc else 0
 
 
 FORMATOS = {"9:16": ("9x16", "video.mp4", (1080, 1920)), "4:5": ("4x5", "video_4x5.mp4", (1080, 1350))}
@@ -2293,16 +2425,30 @@ def cmd_entregar(a):
     shutil.copyfile(os.path.join(trabajo, "maqueta.json"), os.path.join(destino, "maqueta.json"))
     shutil.copyfile(os.path.join(trabajo, "tiempos.json"), os.path.join(destino, "tiempos.json"))   # los cortes reales por escena (metricas.py alinear)
     estilos = {e["id"]: e for e in leer(ESTILOS)["estilos"]} if os.path.exists(ESTILOS) else {}
+    nx_extra = {}
+    if st.get("modo") == "express":   # /noticia-express: el hecho, su hora y el reloj de la corrida viajan con la entrega
+        import express as NX
+        if NX.evento(trabajo).get("en_obra") and not a.salida:
+            return falla("NX8 este TRABAJO está haciendo una plantilla (`evento.en_obra`): admítela primero (python3 scripts/express.py admitir "
+                         "<nombre> --desde %s --aprobada, cuando el usuario apruebe su hoja)" % rel(trabajo))
+        NX.cmd_reloj(argparse.Namespace(trabajo=trabajo, fin=True))
+        ev = NX.evento(trabajo)
+        escribir(os.path.join(destino, "evento.json"), ev)
+        cortes = sorted(x["corte"] for x in NX.items(trabajo).values() if x.get("preliminar") and NX.hora(x.get("corte")))
+        nx_extra = {"evento": {"tipo": ev.get("tipo"), "que": ev.get("que"), "cuando": ev.get("cuando"), "donde": (ev.get("donde") or {}).get("nombre"),
+                               "corte": cortes[-1] if cortes else None, "minutos": ev.get("minutos")}}
     escribir(os.path.join(destino, "guion.json"), dict(g, **{
         "tipo": "video3d", "id": "video3d-" + st["slug"], "slug": st["slug"], "tema": st["tema"], "fecha": fecha_entrega,
         "paleta": st["paleta"], "musica": st["musica"], "desde": st.get("desde"), "modo": st.get("modo"),
-        **({"serie": serie_de(st)} if serie_de(st) else {}),
+        **({"serie": serie_de(st)} if serie_de(st) else {}), **nx_extra,
         "motor": (estilos.get((g.get("estilo") or {}).get("id")) or {}).get("motor"),
         "duracion_s": round(leer(os.path.join(trabajo, "tiempos.json"))["total_s"], 1),
         "creditos_voz": leer(cred)["total"] if os.path.exists(cred) else None}))
     _, por_id = cifras_ok(trabajo)
     usadas = [c.get("cifra") for e in escenas_de(g) for c in e.get("cifras") or []] + list(g.get("cifras_voz") or [])
     lineas = ["# Fuentes · %s" % st["tema"], ""]
+    if (nx_extra.get("evento") or {}).get("corte"):
+        lineas += ["Datos preliminares a las %s (hora de Guatemala): pueden cambiar." % nx_extra["evento"]["corte"].replace("T", " · "), ""]
     for i in dict.fromkeys(x for x in usadas if x in por_id):
         c = por_id[i]
         lineas += ["- **%s %s** · %s · %s%s" % (c.get("valor_final", c.get("valor")), c.get("unidad", ""), c.get("concepto", ""), c.get("url", ""),
@@ -2864,7 +3010,8 @@ def main():
     s.add_argument("--musica-tema", dest="musica_tema")
     s.add_argument("--duracion", type=int, default=OBJETIVO_S)
     s.add_argument("--trabajo")
-    s.add_argument("--modo", choices=MODOS_3D.MODOS, help="una saga: pueblo (/pueblo-100) o relieve (/relieve); la escena la elige `forma`")
+    s.add_argument("--modo", choices=MODOS_3D.MODOS, help="una saga: pueblo (/pueblo-100) o relieve (/relieve); la escena la elige `forma`. "
+                   "express (/noticia-express): un hecho que acaba de pasar, ≤ 60 s, con plantilla y gates NX (scripts/express.py)")
     s.add_argument("--serie", metavar="SLUG", help="una serie 3D de 2 o 3 partes (solo si el usuario la pide): el slug de la serie; con --parte y --de")
     s.add_argument("--parte", type=int, help="qué parte es este TRABAJO (1…--de)")
     s.add_argument("--de", type=int, help="cuántas partes tiene la serie (2 o 3)")
@@ -2882,6 +3029,7 @@ def main():
     s = sub.add_parser("datos")
     s.add_argument("trabajo")
     s.add_argument("--sumar", required=True)
+    s.add_argument("--refrescar", action="store_true", help="vuelve a tomar las cifras de ese archivo que ya estaban (cambió su corte, su unidad o su fuente)")
     for nombre in ("digesto", "tiempos", "entregar", "portada"):
         s = sub.add_parser(nombre)
         s.add_argument("trabajo")

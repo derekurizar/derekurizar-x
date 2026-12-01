@@ -26,6 +26,7 @@ carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del
 | `/congreso [<iniciativa N>\|<tema>]` | Una ley del Congreso en < 1 min: qué buscaba, los votos frente al umbral, diputados de cada lado | `flujo-congreso.md` | `congreso/<fecha>-<slug>/` · `congreso.json` |
 | `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min, 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
 | `/pueblo-100 [tema]` · `/relieve [tema]` | Las sagas de `/video-3d`: «si Guatemala fuera un pueblo de 100» y el mapa de un dato (22 departamentos o los municipios de UNO); sin tema buscan, verifican y producen; la escena la elige la forma del dato | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
+| `/noticia-express <qué pasó>` | Un hecho que acaba de pasar (sismo, ley, crimen, desastre) en un video 100 % 3D de ≤ 60 s: verificado, lo preliminar con su hora de corte, sobre una plantilla ya aprobada; una sola parada (gancho y cierre) | `flujo-express.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
 | `/youtube-long <serie\|ultima>` | Una serie entregada → UN video 16:9 de 8–20 min: un montaje que reutiliza la voz grabada | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
 | `/carrusel <slug\|ultimo\|carpeta> [9:16]` | 5–10 láminas 4:5 y su 9:16 desde un hilo o un dato; sin voz, créditos ni agentes | `flujo-carrusel.md` | `<original>/carrusel/` · `carruseles.json` |
 | `/agenda [hoy\|semana\|AAAA-MM-DD] [replan]` | El content manager: qué se publica cada día, dónde, a qué hora, y qué producir | `flujo-agenda.md` | `agenda/<AAAA-Wnn>/` |
@@ -134,6 +135,14 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-11-27 · el estilo 3D se decide por mundo y nunca al azar**: el dominante de los últimos videos se compara
   ante el usuario (C3D1). **Serie 3D de 2 o 3 partes solo si el usuario la pide**, dentro de `/video-3d` (S3D1–S3D7,
   `flujo-video3d.md`).
+
+- **2026-11-30 · en /video-3d el mapa es un momento**: lo que tiene cuerpo (una presa, una planta, unas torres) se ve
+  primero de cerca y en 3D, como es; el mapa del país con sus líneas entra ≤ 8 s para decir dónde y no abre el video,
+  salvo que lo contado sea el territorio (`mapa_razon`, que el usuario ve antes de la voz; C3D20, `flujo-video3d.md`).
+
+- **2026-11-30 · /noticia-express**: un hecho, no un noticiero. Siempre 3D y bien detallado (plantillas de escenario
+  que el usuario aprueba una vez); el hecho central con 1 fuente oficial o 2 medios de grupos distintos; lo de una sola
+  fuente, atribuido y «Preliminar» con su hora de corte; gancho y cierre en una sola parada; extra en `/agenda` (NX1–NX10).
 
 ## La mesa de archivo
 

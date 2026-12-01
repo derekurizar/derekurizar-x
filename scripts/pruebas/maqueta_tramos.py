@@ -138,7 +138,8 @@ if os.path.exists(os.path.join(FIXV, "guion.json")):
                  camara=[{"mira": "centro", "dist_m": 1300, "azimut": 0, "elevacion": 60}, {"al": "fin", "mira": "centro", "dist_m": 900, "azimut": 20, "elevacion": 50}])
         f, _, loc = V3.revisar_guion(g2, st, T)
         ok(not f, "guion: dos mundos debía pasar C3D y falla: %s" % f[:3])
-        m2, _, _ = V3.construir(T, g2, loc, real=False)
+        m2, t2, _ = V3.construir(T, g2, loc, real=False)
+        m2_tr = copy.deepcopy(m2)   # para C3D20, antes de que la prueba de M3D le quite `video`
         ok([t["mundo"] for t in m2.get("tramos") or []] == ["pais", "pueblo"], "guion: construir hace un tramo por racha (%s)" % [t["mundo"] for t in m2.get("tramos") or []])
         ok(m2["capa"].get("aviso", "").startswith("Esquema"), "guion: con un esquema, el aviso «Esquema» sale solo")
         ok(m2.get("video") is True, "guion: la maqueta de un video lleva `video: true` (activa los gates de la escena viva)")
@@ -188,6 +189,32 @@ if os.path.exists(os.path.join(FIXV, "guion.json")):
         g9["escenas"][-1]["transicion"] = "fundido"
         g9["mundos"]["plaza"]["receta"] = g9["mundos"]["pueblo"]["receta"]
         ok(c3d19(g9), "C3D19 (m476): el mismo lugar a otra hora con fundido debía fallar (el fundido solo vale si cambia el lugar)")
+        # C3D20 · el mapa es un momento (usuario, 2026-11-30): sin `mapa_razon`, el mapa del país no se queda más de 8 s
+        # seguidos ni abre un video que tiene mundos de cerca; con su razón pasa y avisa; lo anterior a la regla, aviso
+        tot2 = t2["total_s"]
+        hoy = dict(st, fecha=V3.MAPA_DESDE)
+        fm, am, lm = V3.revisar_mapa(hoy, m2_tr, tot2)
+        ok(lm and lm.startswith("mapa del país:"), "C3D20: la medida del mapa sale siempre que hay mapa (%s)" % lm)
+        ok(any("seguidos" in x for x in fm) and any("abre en el mapa" in x for x in fm) and all(x.startswith("C3D20") for x in fm),
+           "C3D20: un mapa de más de 8 s que además abre el video debía fallar dos veces: %s" % [x[:60] for x in fm])
+        fa, aa, _ = V3.revisar_mapa(dict(st, fecha="2026-11-29"), m2_tr, tot2)
+        ok(not fa and len(aa) == len(fm), "C3D20: en un TRABAJO anterior a la regla es aviso, no falla (%d fallas, %d avisos)" % (len(fa), len(aa)))
+        ok(not V3.revisar_mapa(dict(hoy, modo="relieve"), m2_tr, tot2)[0], "C3D20: la saga /relieve es un mapa por definición")
+        m2r = copy.deepcopy(m2_tr)
+        m2r["mundos"]["pais"]["mapa_razon"] = "sí"
+        ok(any("es una frase" in x for x in V3.revisar_mapa(hoy, m2r, tot2)[0]), "C3D20: un `mapa_razon` de dos letras no es una razón")
+        m2r["mundos"]["pais"]["mapa_razon"] = "la falla cruza el país de lado a lado: solo desde arriba se ve entera"
+        fr, ar, _ = V3.revisar_mapa(hoy, m2r, tot2)
+        ok(not fr and any("enséñale al usuario" in x for x in ar), "C3D20: con su razón el mapa pasa y, si es > 30 %% del video, avisa: %s / %s" % (fr[:2], [x[:50] for x in ar]))
+        m2c = copy.deepcopy(m2_tr)   # el mapa como momento: 4 s en medio de dos tramos de cerca
+        m2c["tramos"] = [{"mundo": "pueblo", "desde": 0.0, "hasta": 9.0}, {"mundo": "pais", "desde": 9.0, "hasta": 13.0}, {"mundo": "pueblo", "desde": 13.0, "hasta": tot2}]
+        ok(V3.revisar_mapa(hoy, m2c, tot2)[:2] == ([], []), "C3D20: 4 s de mapa entre dos mundos de cerca es un momento: pasa sin razón")
+        m2c["tramos"][1]["hasta"], m2c["tramos"][2]["desde"] = 18.0, 18.0   # 9 s: estimado falla; con la voz real, el margen (10 s) avisa
+        ok(V3.revisar_mapa(hoy, m2c, tot2)[0] and not V3.revisar_mapa(hoy, m2c, tot2, real=True)[0] and V3.revisar_mapa(hoy, m2c, tot2, real=True)[1],
+           "C3D20: 9 s de mapa falla con tiempos estimados y solo avisa con la voz real (margen hasta 10 s)")
+        g2r = copy.deepcopy(g2)
+        g2r["mundos"]["pais"]["mapa_razon"] = "la falla cruza el país de lado a lado: solo desde arriba se ve entera"
+        ok(not [x for x in V3.revisar_guion(g2r, dict(st, fecha=V3.OLA_I_DESDE), T)[0] if "mapa_razon" in x], "C3D20: `mapa_razon` es una clave del guion (C3D12 no la rechaza)")
         g4 = copy.deepcopy(g2)
         g4["mundos"]["sobra"] = {"escala": "esquema", "receta": "plaza", "piezas": []}
         ok(any(x.startswith("C3D12") for x in V3.revisar_guion(g4, st, T)[0]), "C3D12: un mundo sin usar debía fallar")

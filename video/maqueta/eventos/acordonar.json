@@ -1,0 +1,62 @@
+{
+ "tipo": "acordonar",
+ "clase": "evento",
+ "cuando": "la escena de un hecho violento por fases: llega la patrulla, se tiende la cinta, los técnicos procesan, tránsito desvía, la ambulancia se va",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "escenaacordonada"
+   ],
+   "requerido": true,
+   "descripcion": "la escenaacordonada. Cámara: mira «<pieza>.patrulla» para llegar, «<pieza>.cinta» para acordonar, «<pieza>.tecnicos» o «<pieza>.mando» para procesar (dist_m 18–35), «<pieza>.esquina» para desviar, «<pieza>.ambulancia» para retirar. Una fase que ningún evento nombra queda cumplida desde el cuadro cero (retirar no: la ambulancia se queda)"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "llegar",
+    "acordonar",
+    "procesar",
+    "desviar",
+    "retirar"
+   ],
+   "descripcion": "qué pasa en `dur`: llegar (la patrulla y la moto entran y frenan, los agentes bajan y van a la cinta), acordonar (los parales salen, dos agentes tienden la cinta de poste a poste, los vecinos retroceden detrás), procesar (entran los técnicos, se arma la mesa, salen los marcadores uno a uno; luego fotos con destello, marcadores y anotaciones), desviar (el agente de tránsito pone los conos en la esquina y los carros doblan; pide `transito`), retirar (la ambulancia se va despacio, sin sirena dibujada; pide `ambulancia`). Lo cumplido se queda; nada aparece en el suelo del cordón salvo los marcadores"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez del avance dentro de `dur` (2 = termina a la mitad de `dur`)"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "escenaacordonada"
+ ],
+ "adelanto": {
+  "s": 0.3
+ },
+ "animado": "las patrullas llegan y frenan con la baliza encendida, los agentes bajan y caminan a la cinta; la cinta se desenrolla con el agente que la lleva y se queda aleteando; los vecinos caminan hacia atrás; los técnicos entran caminando, la mesa se arma y los marcadores brotan uno a uno; el agente de tránsito camina a la esquina, los conos salen y los carros doblan; la ambulancia arranca y se va despacio",
+ "contiene": [
+  "la fase de su escenaacordonada por el canal ctx.fase (no dibuja nada propio)",
+  "llegar · acordonar · procesar · desviar · retirar, cada una con su lugar publicado para la cámara"
+ ],
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "acordonar",
+  "pieza": "escena",
+  "fase": "acordonar",
+  "vel": 1
+ }
+}

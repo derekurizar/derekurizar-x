@@ -1,0 +1,205 @@
+{
+ "tipo": "embalsecanon",
+ "clase": "pieza",
+ "cuando": "embalse largo y sinuoso en un cañón árido: tres brazos, cortina de enrocamiento, compuertas con desfogue, bocatoma en el agua y el valle viejo bajo el agua",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "la confluencia de los brazos, en medio del lago (un lugar del mundo o [x, y] en metros en un esquema). El relieve se funde con el suelo a ~2.6 km × tamano; lo que se ve de cerca son ≈ 3 × 2 km. Publica los lugares agua, cortina, compuertas, bocatoma, brazo-a/b/c (los que haya), valle (el fondo viejo bajo el agua), garganta y rio-abajo"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde corre el agua: de los brazos a la cortina y río abajo (grados; 0 = este, 90 = norte). La cortina queda 420 m × tamano adelante del lugar. De frente a la cortina desde río abajo: mira «<id>.cortina», azimut = rumbo + 90, elevación 12–25°, dist_m 500–900; todo el lago desde arriba: mira el lugar, elevación 40–60°, dist_m 1800–2600; un brazo: mira «<id>.brazo-a», dist_m 500–900"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "escala de todo (1 = medidas de dibujo, no de ningún embalse real: cumbres de ~250 m, cresta a 128 m, lago de 40 a 115 m sobre el fondo del valle). Ninguna medida va en pantalla"
+  },
+  "nivel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.8,
+   "descripcion": "qué tan lleno está el lago (ilustrativo, sin cota): 0 = bajo, el agua solo en el fondo del valle y una franja pálida grande en las laderas; 1 = hasta el umbral más alto de las compuertas"
+  },
+  "nivel_final": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "descripcion": "si se da, el nivel va de `nivel` a este (sube en invierno, baja en verano) desde `nivel_desde` en `nivel_s` segundos"
+  },
+  "nivel_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "defecto": 0,
+   "descripcion": "segundo en que el nivel empieza a cambiar hacia `nivel_final`"
+  },
+  "nivel_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    60
+   ],
+   "defecto": 6,
+   "descripcion": "cuánto tarda el nivel en llegar a `nivel_final`"
+  },
+  "brazos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos brazos tiene el lago donde entra un río (sin rótulo): 1 = solo el largo (a), 2 = más el de la izquierda (b), 3 = más el de la derecha (c)"
+  },
+  "bosque": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0.3,
+   "descripcion": "cuánto monte verde y árboles hay en las laderas (0 = roca parda y monte seco; 1 = bastante monte). Siempre ralo: el cañón es árido"
+  },
+  "desfogue": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": false,
+   "descripcion": "las compuertas abiertas y el agua bajando por la rápida hasta reventar en espuma en el río. Genérico: no dice forma, número ni tamaño de un vertedero real. Con `desfogue_desde` se abre en ese segundo (2.5 s)"
+  },
+  "desfogue_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que se alzan las compuertas y empieza a bajar el agua (aunque `desfogue` sea false)"
+  },
+  "claro": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    1
+   ],
+   "defecto": 0,
+   "descripcion": "qué tan claro está el agua: 0 = se ve el lago; 1 = casi transparente, se ve el valle viejo con su cauce de meandros bajo el agua (sin casas ni gente)"
+  },
+  "aclara_desde": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el agua empieza a aclararse hasta 1 (en `aclara_s`)"
+  },
+  "aclara_hasta": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    600
+   ],
+   "descripcion": "segundo en que el agua vuelve a `claro` (en `aclara_s`)"
+  },
+  "aclara_s": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.5,
+    30
+   ],
+   "defecto": 3,
+   "descripcion": "cuánto tarda en aclararse o volver"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: el trazo de los brazos y de los meandros, las cumbres, el monte y las rocas"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [],
+ "base_prueba": "esquema_liso",
+ "ejemplo": {
+  "id": "embalse",
+  "tipo": "embalsecanon",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "nivel": 0.8,
+  "brazos": 3,
+  "bosque": 0.3,
+  "desfogue": false,
+  "desfogue_desde": 5.0,
+  "claro": 0,
+  "aclara_desde": 7.5,
+  "aclara_s": 2,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "el cañón completo sin bordes cortados: laderas empinadas de roca parda y monte seco, cumbres de ~250 m que se funden con el suelo lejos",
+  "el lago largo y sinuoso con hasta tres brazos; al final de cada uno, el río que entra (sin rótulo)",
+  "la franja pálida que el agua deja al bajar, con las orillas viejas marcadas",
+  "bajo el agua, el valle viejo: su fondo y su cauce de meandros (se ve al aclarar el agua; sin casas, aldeas ni personas)",
+  "la cortina de enrocamiento en la garganta, más alta que larga: talud de roca suelta con bermas, cresta con camino, pretiles y lámparas",
+  "las compuertas genéricas en el estribo: umbral, cuatro pilas con tajamar, tablero, tres hojas con malacate",
+  "la rápida de concreto excavada en la ladera, con muros y salto de esquí al pie, hasta el río",
+  "la torre de la bocatoma en el agua: rejas a varias alturas, losa, marco y malacate arriba (sin puente ni casetas)",
+  "el río que sigue aguas abajo por la garganta, con su vega",
+  "monte ralo, poco bosque (pinos y latifoliadas genéricos) y rocas en lo empinado"
+ ],
+ "animado": "el agua tiene vida (puro de t): reflejo del cielo al rasar, ondas, destellos y la corriente que va hacia la bocatoma (puntos que la siguen); los ríos corren hacia el lago y río abajo; con `nivel_final` el lago sube o baja; con `aclara_desde` se ve el valle viejo; con desfogue las hojas se alzan, el agua baja blanca por la rápida y revienta en un chorro y espuma en el río; de noche, las lámparas de la cresta, de las compuertas y de la torre con sus charcos de luz",
+ "gente": false,
+ "distancia_m": [
+  300,
+  2600
+ ],
+ "caja_m": [
+  3000,
+  2000,
+  280
+ ]
+}

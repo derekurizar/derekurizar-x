@@ -25,6 +25,13 @@ Decisiones del usuario (2026-11-14):
    Contrato: «Varios mundos: tramos» en `referencias/diseno/maqueta3d.md`.
 7. **«Maqueta · no a escala» no es obligatorio.** El aviso sale solo cuando el guion lo pide (`aviso`); el pie con las
    fuentes de los geodatos sí va siempre.
+8. **El mapa es un momento** (usuario, 2026-11-30, sobre «Chixoy hasta tu casa»: 62 de 101 s iban sobre el mapa del
+   país con líneas; «primero puede ver algo en 3D mostrando cómo es en realidad y quizá solo un momento el mapa con las
+   líneas para entenderlo»). Lo que la voz nombra y tiene cuerpo (una presa, una planta, unas torres, un edificio, una
+   calle) se ve **de cerca y en 3D, como es** (un mundo `esquema` o `ciudad`, con su referencia visual); el mapa del
+   país (un mundo `pais`) entra después, unos segundos, para decir **dónde**. Solo se queda más cuando lo que se cuenta
+   **es** el territorio: algo que lo cruza o lo cubre (una falla, una tormenta, una ruta larga, una frontera, un dato
+   por departamento). Gate C3D20, abajo; `/relieve` es un mapa por definición y no entra.
 
 Contrato del motor: `referencias/diseno/maqueta3d.md`. Scripts: `scripts/video3d.py` (guion, voz, tiempos, audio,
 entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
@@ -38,7 +45,7 @@ entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
 | 3 | Dirección visual por frase (idea visual, criterio, escala, estilo, mundo, el verbo del catálogo por oración); lo que falta, al constructor | Workflow `video3d`: `video3d-director` → `maqueta-constructor` |
 | 3b | **Referencia visual:** un verificador por mundo de cerca (cómo se ve el lugar, qué pasa ahí, con qué; lo que no se puede afirmar) → `verificacion_visual_<mundo>.json` | Workflow `video3d`: `historia-verificador` (≤ 3 a la vez) |
 | 4 | Ganchos: 5 candidatos con su cuadro renderizado; el crítico recomienda y **el usuario elige** (y el estilo, si la confianza es baja) | Workflow: `ganchos --check --cuadros` → para con `elegir_gancho` |
-| 5 | Guion: la narración de corrido primero; luego las escenas y el `caption` por plataforma | Workflow: el director, `guion --check` (C3D1–C3D19, V2–V5, M3D1–M3D19) |
+| 5 | Guion: la narración de corrido primero; luego las escenas y el `caption` por plataforma | Workflow: el director, `guion --check` (C3D1–C3D20, V2–V5, M3D1–M3D19) |
 | 6 | Storyboard: un cuadro por clave de cámara y evento (y uno en el cruce de cada fundido), más **una hoja y la medida de cada mundo** en `escenas/`; limpia sus carpetas antes de escribir | Workflow: `storyboard` (`--sin-escenas` deja solo la hoja) |
 | 7 | Crítico (retención y concordancia) y cierre: **el usuario elige el cierre** | Workflow: `video-critico` en «Modo 3D» → 5 cierres (`elegir_cierre`) |
 | 7b | **Revisión de escenas:** una hoja por mundo y su medida; el crítico puntúa detalle, vida, realismo y claridad; ≤ 2 vuelve al director o al constructor. Las mejoras probadas se aplican solas | `maqueta3d.py escena --hoja` · Workflow |
@@ -373,6 +380,7 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
 | C3D17 | **Gente:** si `escena.quien` nombra personas, en la escena hay ≥ 2 haciendo algo (objetos con `gente`, piezas con `personas`) |
 | C3D18 | **Un objeto, un papel:** el mismo objeto no se rotula como dos cosas distintas (la casa no es beneficio, bodega y tostador) |
 | C3D19 | **La hora:** `mundos.<id>.hora` (`amanecer`, `dia`, `atardecer`, `noche`) distinta del día lleva `hora_razon`; un salto de hora entre escenas de cerca seguidas entra con `oscuro`, con `fundido` si el mundo es además otro lugar (otra escala, set o receta; m476), o lleva `salto_hora` (la frase de la voz) |
+| C3D20 | **El mapa es un momento** (usuario, 2026-11-30): sin `mundos.<id>.mapa_razon`, un rato seguido en mundos `pais` dura ≤ 8 s (con la voz real falla desde 10 s y avisa entre 8 y 10), todos juntos suman ≤ 20 % del video y un video con mundos de cerca no **abre** en el mapa. Con `mapa_razon` (una frase de ≥ 30 caracteres: qué cruza o cubre el territorio y por qué se entiende desde arriba) el mapa se queda; si pasa de 30 % del video, `guion --check` avisa y **la sesión le enseña al usuario el storyboard y la razón antes de la voz**. El crítico juzga la razón (3C10). Se mide sobre la maqueta construida (`revisar_mapa`: `guion --check` con los segundos estimados, `tiempos` con los reales) e imprime siempre «mapa del país: X s (Y %)…». FALLA en los TRABAJOS preparados desde el 2026-11-30; aviso en los anteriores; `/relieve` no entra |
 | C3D11 | Un pin cuyo texto dice una distancia («A 25 km») declara `separada_de` con la pieza de la que está a esa distancia: M3D11 mide que en pantalla no queden pegados |
 
 Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura, separación, en 9:16 y 4:5) los corre

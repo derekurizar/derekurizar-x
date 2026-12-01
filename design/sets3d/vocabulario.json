@@ -4821,6 +4821,158 @@
    "reglas": "scripts/maqueta_tipos/colectortunel.py"
   },
   {
+   "tipo": "congresopleno",
+   "clase": "pieza",
+   "cuando": "congreso genérico (esquema) por fuera y por dentro: palacio sobre su avenida y hemiciclo abierto con curules, Junta, pantalla y palco: una ley que se vota",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "el centro de la sala del pleno (un lugar del mundo, o [x, y] en metros en un esquema). La huella va de 12 m detrás de la sala a 46.5 m hacia la avenida (u) y ±27 m a los lados (v), por `tamano`"
+    },
+    "rumbo": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      360
+     ],
+     "defecto": 0,
+     "descripcion": "hacia dónde queda la avenida desde la sala (grados; 0 = este, 90 = norte): la fachada, la pantalla y la Junta miran hacia allá. La fachada de frente desde la calle: mira «<id>.fachada», azimut ≈ rumbo + 90, elevación 8–20°, dist_m 45–80; sobre la terraza hacia el hemiciclo (todo de un vistazo): mira «<id>.hemiciclo», azimut ≈ rumbo + 90, elevación 40–60°, dist_m 45–70; por el muro abierto (de lado): azimut ≈ rumbo, elevación 25–40°, dist_m 35–55; la pantalla: mira «<id>.pantalla», azimut ≈ rumbo + 90, elevación 15–30°, dist_m 14–24"
+    },
+    "tamano": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.6,
+      2
+     ],
+     "defecto": 1,
+     "descripcion": "escala del palacio, sus muebles y su gente (1 = medidas de un edificio real de este tipo; la gente va ×1.12 para leerse)"
+    },
+    "curules": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      60,
+      200
+     ],
+     "defecto": 160,
+     "descripcion": "cuántas curules (cada una con su diputado sentado) en gradas en semicírculo; las filas salen solas (3–8, unas 24 curules por fila en promedio) y se reparten en cuatro sectores entre tres pasillos. El número de filas y de curules por fila es un esquema: no es el del hemiciclo real"
+    },
+    "abierto": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "sin el techo de la sala (maqueta de juguete: se ve el hemiciclo desde arriba). El muro lateral −v va siempre en corte, bajo; false pone una losa con linternilla"
+    },
+    "publico": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      20
+     ],
+     "defecto": 8,
+     "descripcion": "cuántas personas en el palco superior (sentadas en dos bancas, una de pie en el barandal) y, con 4 o más, unas pocas en el palco lateral chico"
+    },
+    "ujieres": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      6
+     ],
+     "defecto": 3,
+     "descripcion": "ujieres de pie junto a las puertas (la de arriba, las laterales, a los lados de la Junta); con 3 o más, uno camina de la puerta lateral a la Junta y vuelve, y se detiene mientras se vota (nadie entra ni sale). Ropa genérica: no afirma su vestimenta"
+    },
+    "transeuntes": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      12
+     ],
+     "defecto": 6,
+     "descripcion": "gente que pasa por las dos banquetas de la avenida (la del palacio y la de enfrente)"
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1,
+     "descripcion": "el azar fijo: quién es hombre o mujer en cada curul, su ropa, quién escribe, gira o se pone de pie, qué ventanas se encienden de noche y quién del público se sienta dónde"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [
+    "persona",
+    "mujer",
+    "carro",
+    "bus"
+   ],
+   "ejemplo": {
+    "id": "congreso",
+    "tipo": "congresopleno",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 0,
+    "tamano": 1,
+    "curules": 160,
+    "abierto": true,
+    "publico": 8,
+    "ujieres": 3,
+    "transeuntes": 6,
+    "semilla": 1
+   },
+   "nivel": "escenario",
+   "contiene": [
+    "palacio legislativo genérico sobre una avenida del centro: bloque con alas de dos niveles de ventanas con marco, alféizar y cornisa, zócalo e imposta",
+    "frontispicio saliente con tres vanos altos entre machones, puertas al fondo, entablamento, cornisa y frontón liso (sin escudo ni texto) con su acrótera",
+    "terraza arriba con balaustrada (balaustres y pasamanos) y macetones",
+    "gradas de entrada con muretes, plaza con arriates y bancas, banqueta con juntas y bordillo, farolas, una bandera genérica en su asta",
+    "avenida de cuatro carriles con rayas, doble línea central y paso de cebra; carros y un bus que pasan; banqueta de enfrente con árboles",
+    "sala del pleno abierta (sin techo) con un muro lateral en corte: muro del fondo con pilastras, muro lateral con ventanales altos, puertas laterales y la puerta alta",
+    "hemiciclo de curules en gradas en semicírculo con la primera fila baja, tres pasillos con escalones y baranda en el pasillo alto",
+    "cada curul: escritorio con tapa y frente (que el evento enciende), consola de votación, micrófono, papeles y silla; su diputado sentado (hombres y mujeres genéricos, instanciados)",
+    "estrado de la Junta Directiva con mesa corrida de 9 puestos (el del centro más alto), sillas de respaldo alto, micrófonos, lámparas, papeles, el mazo y el cartapacio",
+    "tribuna en el pozo y dos mesas de taquígrafas",
+    "pantalla grande en el muro del fondo con tres pistas y su seña de color (a favor, en contra, ausentes) donde el evento hace crecer tres barras; sin texto",
+    "palco superior en voladizo con barandal, ménsulas y dos bancas de público; palco lateral chico",
+    "ujieres de pie junto a las puertas"
+   ],
+   "animado": "los diputados giran la cabeza, escriben y alguno se pone de pie a hablar (más con la fase «sesionar»; todos sentados mientras se vota); la Junta gira apenas; un ujier camina de la puerta lateral a la Junta y vuelve (se detiene durante la votación); el público del palco mira y gira; gente que pasa por las banquetas; carros y un bus por la avenida; la bandera ondea y los árboles se mecen; de noche ventanas, vestíbulo, apliques, lámparas de la Junta, luces del palco y farolas encendidas",
+   "gente": true,
+   "distancia_m": [
+    10,
+    130
+   ],
+   "caja_m": [
+    58.5,
+    54,
+    17.5
+   ],
+   "poses": [
+    "sentado",
+    "sentado_escribir",
+    "de_pie",
+    "hablar",
+    "caminar"
+   ],
+   "modulo": "piezas/congresopleno.js",
+   "reglas": "scripts/maqueta_tipos/congresopleno.py"
+  },
+  {
    "tipo": "cortecorteza",
    "clase": "pieza",
    "cuando": "la Tierra cortada de la costa tierra adentro: placa que baja, corteza con fallas cortas sobre el manto y un pueblo en un valle hundido entre dos fallas",
@@ -6351,6 +6503,401 @@
    ],
    "modulo": "piezas/edificiosperiodo.js",
    "reglas": "scripts/maqueta_tipos/edificiosperiodo.py"
+  },
+  {
+   "tipo": "embalsecanon",
+   "clase": "pieza",
+   "cuando": "embalse largo y sinuoso en un cañón árido: tres brazos, cortina de enrocamiento, compuertas con desfogue, bocatoma en el agua y el valle viejo bajo el agua",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "la confluencia de los brazos, en medio del lago (un lugar del mundo o [x, y] en metros en un esquema). El relieve se funde con el suelo a ~2.6 km × tamano; lo que se ve de cerca son ≈ 3 × 2 km. Publica los lugares agua, cortina, compuertas, bocatoma, brazo-a/b/c (los que haya), valle (el fondo viejo bajo el agua), garganta y rio-abajo"
+    },
+    "rumbo": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      360
+     ],
+     "defecto": 0,
+     "descripcion": "hacia dónde corre el agua: de los brazos a la cortina y río abajo (grados; 0 = este, 90 = norte). La cortina queda 420 m × tamano adelante del lugar. De frente a la cortina desde río abajo: mira «<id>.cortina», azimut = rumbo + 90, elevación 12–25°, dist_m 500–900; todo el lago desde arriba: mira el lugar, elevación 40–60°, dist_m 1800–2600; un brazo: mira «<id>.brazo-a», dist_m 500–900"
+    },
+    "tamano": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.6,
+      3
+     ],
+     "defecto": 1,
+     "descripcion": "escala de todo (1 = medidas de dibujo, no de ningún embalse real: cumbres de ~250 m, cresta a 128 m, lago de 40 a 115 m sobre el fondo del valle). Ninguna medida va en pantalla"
+    },
+    "nivel": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0.8,
+     "descripcion": "qué tan lleno está el lago (ilustrativo, sin cota): 0 = bajo, el agua solo en el fondo del valle y una franja pálida grande en las laderas; 1 = hasta el umbral más alto de las compuertas"
+    },
+    "nivel_final": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "descripcion": "si se da, el nivel va de `nivel` a este (sube en invierno, baja en verano) desde `nivel_desde` en `nivel_s` segundos"
+    },
+    "nivel_desde": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      600
+     ],
+     "defecto": 0,
+     "descripcion": "segundo en que el nivel empieza a cambiar hacia `nivel_final`"
+    },
+    "nivel_s": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.5,
+      60
+     ],
+     "defecto": 6,
+     "descripcion": "cuánto tarda el nivel en llegar a `nivel_final`"
+    },
+    "brazos": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      1,
+      3
+     ],
+     "defecto": 3,
+     "descripcion": "cuántos brazos tiene el lago donde entra un río (sin rótulo): 1 = solo el largo (a), 2 = más el de la izquierda (b), 3 = más el de la derecha (c)"
+    },
+    "bosque": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0.3,
+     "descripcion": "cuánto monte verde y árboles hay en las laderas (0 = roca parda y monte seco; 1 = bastante monte). Siempre ralo: el cañón es árido"
+    },
+    "desfogue": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": false,
+     "descripcion": "las compuertas abiertas y el agua bajando por la rápida hasta reventar en espuma en el río. Genérico: no dice forma, número ni tamaño de un vertedero real. Con `desfogue_desde` se abre en ese segundo (2.5 s)"
+    },
+    "desfogue_desde": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      600
+     ],
+     "descripcion": "segundo en que se alzan las compuertas y empieza a bajar el agua (aunque `desfogue` sea false)"
+    },
+    "claro": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0,
+     "descripcion": "qué tan claro está el agua: 0 = se ve el lago; 1 = casi transparente, se ve el valle viejo con su cauce de meandros bajo el agua (sin casas ni gente)"
+    },
+    "aclara_desde": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      600
+     ],
+     "descripcion": "segundo en que el agua empieza a aclararse hasta 1 (en `aclara_s`)"
+    },
+    "aclara_hasta": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0,
+      600
+     ],
+     "descripcion": "segundo en que el agua vuelve a `claro` (en `aclara_s`)"
+    },
+    "aclara_s": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.5,
+      30
+     ],
+     "defecto": 3,
+     "descripcion": "cuánto tarda en aclararse o volver"
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1,
+     "descripcion": "el azar fijo: el trazo de los brazos y de los meandros, las cumbres, el monte y las rocas"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [],
+   "base_prueba": "esquema_liso",
+   "ejemplo": {
+    "id": "embalse",
+    "tipo": "embalsecanon",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 0,
+    "tamano": 1,
+    "nivel": 0.8,
+    "brazos": 3,
+    "bosque": 0.3,
+    "desfogue": false,
+    "desfogue_desde": 5.0,
+    "claro": 0,
+    "aclara_desde": 7.5,
+    "aclara_s": 2,
+    "semilla": 1
+   },
+   "nivel": "escenario",
+   "contiene": [
+    "el cañón completo sin bordes cortados: laderas empinadas de roca parda y monte seco, cumbres de ~250 m que se funden con el suelo lejos",
+    "el lago largo y sinuoso con hasta tres brazos; al final de cada uno, el río que entra (sin rótulo)",
+    "la franja pálida que el agua deja al bajar, con las orillas viejas marcadas",
+    "bajo el agua, el valle viejo: su fondo y su cauce de meandros (se ve al aclarar el agua; sin casas, aldeas ni personas)",
+    "la cortina de enrocamiento en la garganta, más alta que larga: talud de roca suelta con bermas, cresta con camino, pretiles y lámparas",
+    "las compuertas genéricas en el estribo: umbral, cuatro pilas con tajamar, tablero, tres hojas con malacate",
+    "la rápida de concreto excavada en la ladera, con muros y salto de esquí al pie, hasta el río",
+    "la torre de la bocatoma en el agua: rejas a varias alturas, losa, marco y malacate arriba (sin puente ni casetas)",
+    "el río que sigue aguas abajo por la garganta, con su vega",
+    "monte ralo, poco bosque (pinos y latifoliadas genéricos) y rocas en lo empinado"
+   ],
+   "animado": "el agua tiene vida (puro de t): reflejo del cielo al rasar, ondas, destellos y la corriente que va hacia la bocatoma (puntos que la siguen); los ríos corren hacia el lago y río abajo; con `nivel_final` el lago sube o baja; con `aclara_desde` se ve el valle viejo; con desfogue las hojas se alzan, el agua baja blanca por la rápida y revienta en un chorro y espuma en el río; de noche, las lámparas de la cresta, de las compuertas y de la torre con sus charcos de luz",
+   "gente": false,
+   "distancia_m": [
+    300,
+    2600
+   ],
+   "caja_m": [
+    3000,
+    2000,
+    280
+   ],
+   "modulo": "piezas/embalsecanon.js",
+   "reglas": "scripts/maqueta_tipos/embalsecanon.py"
+  },
+  {
+   "tipo": "escenaacordonada",
+   "clase": "pieza",
+   "cuando": "cuadra de colonia ya acordonada tras un hecho violento: cinta amarilla, patrullas, agentes, técnicos, vecinos y prensa; nunca el hecho ni el cuerpo",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "el centro del tramo acordonado (un lugar del mundo, o [x, y] en metros en un esquema): la cuadra mide ≈ 108 × 34 m por `tamano` (de u = −46 a +62 a lo largo de la calle; la esquina con su calle que cruza en u ≈ +45)"
+    },
+    "rumbo": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "hacia dónde corre la calle (grados, 0 = este, 90 = norte). Para ver la cinta de costado y el cordón entero: azimut ≈ rumbo + 60…80 o rumbo + 110…120, elevación 14–25°, dist_m 30–45, mira en «<id>.centro»; para la cuadra entera: elevación 30–45°, dist_m 60–80",
+     "rango": [
+      0,
+      360
+     ],
+     "defecto": 0
+    },
+    "tamano": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "escala de la cuadra, sus casas, vehículos y gente (1 = medidas reales; la gente va ×1.1 para leerse)",
+     "rango": [
+      0.6,
+      2
+     ],
+     "defecto": 1
+    },
+    "agentes": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "agentes de pie cuidando la cinta (gorra y ropa oscura genérica, sin siglas); los dos primeros tienden la cinta en la fase acordonar",
+     "rango": [
+      2,
+      8
+     ],
+     "defecto": 4
+    },
+    "tecnicos": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "técnicos dentro del cordón con ropa de campo genérica (sin chaleco, traje blanco ni siglas): 1.º fotografía con destello, 2.º se agacha a poner marcadores, 3.º anota en una tabla, 4.º trabaja en la mesa; 0 = el cordón sin técnicos",
+     "rango": [
+      0,
+      4
+     ],
+     "defecto": 3
+    },
+    "vecinos": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "vecinos detrás de la cinta en grupos pequeños sobre las banquetas (alguno niño), y hasta dos en la puerta de su casa. Ilustrativo: no cuenta a nadie",
+     "rango": [
+      0,
+      16
+     ],
+     "defecto": 8
+    },
+    "prensa": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "periodistas detrás del cordón con cámara al hombro",
+     "rango": [
+      0,
+      4
+     ],
+     "defecto": 2
+    },
+    "patrullas": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "pick-ups policiales genéricas (sin colores, pintura ni rótulos), con baliza que destella y de noche tiñe la calle",
+     "rango": [
+      1,
+      3
+     ],
+     "defecto": 1
+    },
+    "moto": {
+     "tipo": "bool",
+     "requerido": false,
+     "descripcion": "una moto genérica junto al cordón con su luz que destella",
+     "defecto": true
+    },
+    "ambulancia": {
+     "tipo": "bool",
+     "requerido": false,
+     "descripcion": "una ambulancia genérica (sin letras ni cruz) estacionada afuera del cordón; con la fase retirar se va despacio por la calle, sin sirena dibujada",
+     "defecto": false
+    },
+    "transito": {
+     "tipo": "bool",
+     "requerido": false,
+     "descripcion": "un agente de tránsito en la esquina con cinco conos que cierran la entrada y desvía los carros que doblan (todo esto en la fase desviar)",
+     "defecto": true
+    },
+    "marcadores": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "marcadores en la calle dentro del cordón: tiendas en A y banderitas, sin números ni letras. Es lo ÚNICO que hay en el suelo del cordón",
+     "rango": [
+      0,
+      8
+     ],
+     "defecto": 4
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "el azar fijo: ancho, alto, color y techo de cada casa, qué ventanas se encienden, dónde caen los marcadores y quién está dónde",
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [
+    "persona",
+    "carro",
+    "moto"
+   ],
+   "base_prueba": "esquema_liso",
+   "ejemplo": {
+    "id": "escena",
+    "tipo": "escenaacordonada",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 90,
+    "tamano": 1,
+    "agentes": 4,
+    "tecnicos": 3,
+    "vecinos": 8,
+    "prensa": 2,
+    "patrullas": 2,
+    "moto": true,
+    "ambulancia": true,
+    "transito": true,
+    "marcadores": 4,
+    "semilla": 1
+   },
+   "nivel": "escenario",
+   "contiene": [
+    "calle de asfalto con parches, tragantes y un túmulo con franjas; la calle que cruza en la esquina; banquetas con bordillo y juntas",
+    "casas de block de uno y dos niveles a los dos lados (lámina con piedras encima o terraza con pretil, tinaco y varillas; puertas de metal, ventanas con balcón de hierro, portones, un balcón volado, una casa en obra), sin rótulos ni números",
+    "una tienda de barrio con la persiana a medio subir, estanterías con cajas sin marca, mostrador con vitrina y una franja pintada sin letras",
+    "postes de concreto con cruceta y aisladores, cables con comba, acometidas a las casas, un transformador y lámparas de brazo",
+    "dos árboles en la banqueta y carros estacionados",
+    "el cordón: cinta amarilla lisa tendida de un poste a conos con su paral, de banqueta a banqueta, en los dos extremos del tramo",
+    "dentro del cordón, la calle vacía salvo los marcadores (tiendas en A y banderitas sin números) y una mesa plegable de puesto de mando con un maletín, sobres y una caja",
+    "pick-ups policiales genéricas con defensa de tubo y barra de luces que destella, y una moto; una ambulancia genérica opcional",
+    "agentes con gorra cuidando la cinta; técnicos que fotografían (destello), se agachan a marcar, anotan en una tabla y trabajan en la mesa",
+    "vecinos detrás de la cinta en las banquetas y en sus puertas; periodistas con cámara al hombro",
+    "un agente de tránsito con cinco conos en la esquina y los carros que doblan"
+   ],
+   "animado": "las balizas de las patrullas, la moto y la ambulancia destellan (de noche tiñen la calle de rojo y claro); la cinta se comba y aletea con el viento; el fotógrafo camina de punto en punto y dispara con destello; un técnico se agacha junto a cada marcador; otro camina y anota; los vecinos miran, hablan y cambian de peso; los agentes miran hacia afuera; las copas se mecen; un carro pasa por la calle de la esquina y, con desviar, los que llegan doblan ante los conos; con las fases (evento acordonar), las patrullas llegan y frenan, los agentes bajan, la cinta se tiende de poste a poste y los vecinos retroceden, los técnicos entran y salen los marcadores, la ambulancia se va; de noche ventanas, la tienda, las lámparas con su charco de luz y los faros",
+   "gente": true,
+   "distancia_m": [
+    15,
+    80
+   ],
+   "caja_m": [
+    108,
+    34,
+    10
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "hablar",
+    "gesticular",
+    "cuclillas",
+    "empujar",
+    "clasificar"
+   ],
+   "modulo": "piezas/escenaacordonada.js",
+   "reglas": "scripts/maqueta_tipos/escenaacordonada.py"
   },
   {
    "tipo": "estacioncable",
@@ -9607,6 +10154,165 @@
    "gente": false,
    "modulo": "piezas/linea.js",
    "reglas": "scripts/maqueta_tipos/linea.py"
+  },
+  {
+   "tipo": "lineatransmision",
+   "clase": "pieza",
+   "cuando": "línea de alta tensión genérica entre cerros con bosque: subestación, torres de celosía hasta el horizonte y un nodo donde llegan otras plantas",
+   "parametros": {
+    "lugar": {
+     "tipo": "lugar",
+     "requerido": true,
+     "descripcion": "dónde está la subestación de salida (un lugar del mundo o [x, y] en metros en un esquema). El escenario va de 320 m detrás de ella a 1820 m delante (× tamano) y 560 m a cada lado: va mejor en un esquema liso sin otras piezas alrededor. Publica salida, torre-1…N, nodo, barras, llegada-a…d, central-a…d y cerro"
+    },
+    "rumbo": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "hacia dónde va la línea (grados; 0 = este, 90 = norte). Para mirarla irse al horizonte desde detrás de la subestación: azimut = rumbo − 90 (con rumbo 0, azimut 270), elevación 10–25°; de costado: azimut = rumbo",
+     "rango": [
+      0,
+      360
+     ],
+     "defecto": 0
+    },
+    "tamano": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "escala de todo (1 = torres de ≈ 34 m y patio de 100 × 80 m; los vanos y los cerros se comprimen: una maqueta, no a escala ni el trazo real)",
+     "rango": [
+      0.6,
+      2
+     ],
+     "defecto": 1
+    },
+    "torres": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "cuántas torres con nombre (torre-1…N) entre la salida y el último cerro, el nodo en medio; ilustrativo: no es el número real de torres ni de vanos",
+     "rango": [
+      4,
+      14
+     ],
+     "defecto": 8
+    },
+    "llegadas": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "cuántas plantas genéricas, sin nombre ni potencia, mandan su línea al nodo (central-a…d con su llegada-a…d); 0 = el nodo solo con la línea que pasa",
+     "rango": [
+      0,
+      4
+     ],
+     "defecto": 3
+    },
+    "plantas": {
+     "tipo": "lista",
+     "requerido": false,
+     "descripcion": "qué es cada central, en orden (hidro: casa de máquinas, tubería y su desfogue; termica: nave con chimeneas y humo; solar: hileras de paneles). Genéricas, sin marca ni rótulo",
+     "valores": [
+      "hidro",
+      "termica",
+      "solar"
+     ],
+     "defecto": [
+      "hidro",
+      "termica",
+      "solar",
+      "hidro"
+     ]
+    },
+    "bosque": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto bosque cubre los cerros (0 = laderas peladas con monte suelto; 1 = bosque cerrado); el corredor bajo la línea siempre va despejado",
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0.7
+    },
+    "pulsos": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "pulsos de luz que corren por los conductores desde cada planta al nodo y de la salida al horizonte (licencia gráfica: la energía que viaja, no un flujo medido); 0 = sin pulsos. Un evento lo sube con ctx.fase(<id>, \"pulsos\", 0–1)",
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 0
+    },
+    "patio": {
+     "tipo": "numero",
+     "requerido": false,
+     "descripcion": "cuánto equipo lleva el patio de la subestación de salida (0 = una bahía de línea y una de transformador con bases vacías; 1 = lleno: pararrayos, transformadores de corriente y de potencial, tres transformadores, pórticos de celosía con hilos de guarda, gabinetes y caseta de control). Genérico: no afirma el equipo real de ninguna subestación",
+     "rango": [
+      0,
+      1
+     ],
+     "defecto": 1
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "descripcion": "el azar fijo: la altura de cada cerro, los valles, los árboles y el humo",
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "ejemplo": {
+    "id": "red",
+    "tipo": "lineatransmision",
+    "lugar": [
+     0,
+     0
+    ],
+    "rumbo": 0,
+    "tamano": 1,
+    "torres": 8,
+    "llegadas": 3,
+    "bosque": 0.7,
+    "pulsos": 0,
+    "semilla": 1,
+    "patio": 1
+   },
+   "camara_prueba": {
+    "azimut": 262,
+    "elevacion": 13,
+    "dist": 900
+   },
+   "nivel": "escenario",
+   "contiene": [
+    "cerros con pendiente que suben y bajan, con bosque de pinos y latifoliadas y un corredor despejado bajo cada línea",
+    "subestación de salida genérica en su terraza (con `patio` = 1, llena): grava, cerca con portón, pórtico de línea, barras tubulares con transformadores de potencial, pararrayos, seccionadores, transformadores de corriente e interruptores en fila, tres transformadores con radiadores y bujes, pórticos de celosía con hilos de guarda, gabinetes, canaletas, caseta de control con ventanas que se encienden de noche y lámparas",
+    "una línea de un solo circuito en torres de celosía grises: patas que se alargan con la pendiente, ventana, cruceta, tres cadenas de aisladores, tres fases con su flecha y un cable de guarda",
+    "un nodo genérico con barras a media distancia, con un pórtico por cada línea que entra o sale",
+    "las líneas de llegada de 0–4 plantas genéricas en sus propias torres",
+    "centrales genéricas sin nombre: hidro (casa de máquinas, tubería por la ladera y desfogue), térmica (nave, chimeneas, tanques) y solar (hileras de paneles)",
+    "una torre más detrás del último cerro: la línea sigue hacia el horizonte"
+   ],
+   "animado": "el humo de la térmica sube y se deshace con el viento; el agua del desfogue corre; con `pulsos`, la luz corre por los conductores hacia el nodo y hacia el horizonte (todo función de t); al atardecer y de noche se encienden las lámparas de los patios",
+   "gente": false,
+   "distancia_m": [
+    60,
+    900
+   ],
+   "caja_m": [
+    2140,
+    1120,
+    160
+   ],
+   "base_prueba": "esquema_liso",
+   "modulo": "piezas/lineatransmision.js",
+   "reglas": "scripts/maqueta_tipos/lineatransmision.py"
   },
   {
    "tipo": "luces",
@@ -14574,6 +15280,70 @@
    "reglas": "scripts/maqueta_tipos/acelerar.py"
   },
   {
+   "tipo": "acordonar",
+   "clase": "evento",
+   "cuando": "la escena de un hecho violento por fases: llega la patrulla, se tiende la cinta, los técnicos procesan, tránsito desvía, la ambulancia se va",
+   "parametros": {
+    "pieza": {
+     "tipo": "pieza",
+     "piezas": [
+      "escenaacordonada"
+     ],
+     "requerido": true,
+     "descripcion": "la escenaacordonada. Cámara: mira «<pieza>.patrulla» para llegar, «<pieza>.cinta» para acordonar, «<pieza>.tecnicos» o «<pieza>.mando» para procesar (dist_m 18–35), «<pieza>.esquina» para desviar, «<pieza>.ambulancia» para retirar. Una fase que ningún evento nombra queda cumplida desde el cuadro cero (retirar no: la ambulancia se queda)"
+    },
+    "fase": {
+     "tipo": "texto",
+     "requerido": true,
+     "valores": [
+      "llegar",
+      "acordonar",
+      "procesar",
+      "desviar",
+      "retirar"
+     ],
+     "descripcion": "qué pasa en `dur`: llegar (la patrulla y la moto entran y frenan, los agentes bajan y van a la cinta), acordonar (los parales salen, dos agentes tienden la cinta de poste a poste, los vecinos retroceden detrás), procesar (entran los técnicos, se arma la mesa, salen los marcadores uno a uno; luego fotos con destello, marcadores y anotaciones), desviar (el agente de tránsito pone los conos en la esquina y los carros doblan; pide `transito`), retirar (la ambulancia se va despacio, sin sirena dibujada; pide `ambulancia`). Lo cumplido se queda; nada aparece en el suelo del cordón salvo los marcadores"
+    },
+    "vel": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.2,
+      3
+     ],
+     "defecto": 1,
+     "descripcion": "rapidez del avance dentro de `dur` (2 = termina a la mitad de `dur`)"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [
+    "escenaacordonada"
+   ],
+   "adelanto": {
+    "s": 0.3
+   },
+   "animado": "las patrullas llegan y frenan con la baliza encendida, los agentes bajan y caminan a la cinta; la cinta se desenrolla con el agente que la lleva y se queda aleteando; los vecinos caminan hacia atrás; los técnicos entran caminando, la mesa se arma y los marcadores brotan uno a uno; el agente de tránsito camina a la esquina, los conos salen y los carros doblan; la ambulancia arranca y se va despacio",
+   "contiene": [
+    "la fase de su escenaacordonada por el canal ctx.fase (no dibuja nada propio)",
+    "llegar · acordonar · procesar · desviar · retirar, cada una con su lugar publicado para la cámara"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "dur": 5.0,
+    "tipo": "acordonar",
+    "pieza": "escena",
+    "fase": "acordonar",
+    "vel": 1
+   },
+   "modulo": "eventos/acordonar.js",
+   "reglas": "scripts/maqueta_tipos/acordonar.py"
+  },
+  {
    "tipo": "agrietar",
    "clase": "evento",
    "cuando": "una fuga de tubería abre una grieta entre las casas de un barrio y parte un muro: casas marcadas en el acento, algunas vacías, pocos salen con bultos",
@@ -17123,6 +17893,73 @@
    },
    "modulo": "eventos/deslizar.js",
    "reglas": "scripts/maqueta_tipos/deslizar.py"
+  },
+  {
+   "tipo": "embalsar",
+   "clase": "evento",
+   "cuando": "un embalse por fases: el agua corre a la bocatoma, se aclara y deja ver el valle viejo, brilla o desfoga al río",
+   "parametros": {
+    "pieza": {
+     "tipo": "pieza",
+     "piezas": [
+      "embalsecanon",
+      "hidroelectrica"
+     ],
+     "requerido": true,
+     "descripcion": "el embalse (una embalsecanon; o una hidroelectrica, su embalse y su presa). Usa los lugares que publica: agua (con `lev`: el nivel), cortina, compuertas, bocatoma, valle, brazo-a|b|c, rio-abajo. Cámara: mira = «<pieza>.bocatoma» (dist_m 150–300) para captar; «<pieza>.agua» o «<pieza>.valle», elevación 35–60°, para valle y brillo; «<pieza>.compuertas» para desfogar"
+    },
+    "fase": {
+     "tipo": "texto",
+     "requerido": true,
+     "valores": [
+      "captar",
+      "valle",
+      "brillo",
+      "desfogar"
+     ],
+     "descripcion": "qué se ve en `dur`: captar (vetas claras corren por la superficie hacia la bocatoma y se hunden en un remolino; se queda), valle (el agua se aclara y deja ver el fondo: el relieve, el río viejo con sus meandros, sus orillas y terrazas; al final de `dur` se vuelve a cerrar; sobrio, sin casas, personas ni fuego), brillo (la superficie se enciende en el acento y deja un rescoldo) o desfogar (las compuertas sueltan un chorro genérico en arco que cae al río de abajo con espuma; solo con el embalse lleno y nunca como lo que mueve la planta). Varios eventos de la misma pieza se suman"
+    },
+    "vel": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.2,
+      3
+     ],
+     "defecto": 1,
+     "descripcion": "rapidez de las vetas, del remolino y del chorro (didáctica: no es un caudal)"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [
+    "hidroelectrica"
+   ],
+   "adelanto": {
+    "s": 0.3
+   },
+   "animado": "vetas que corren por el agua hacia la bocatoma y un remolino de gotas que se hunde; el agua que se aclara y deja ver el valle viejo con el río que corre, y se vuelve a cerrar; un rielar en el acento que recorre la superficie; un chorro en arco con bandas que bajan, gotas y espuma que sigue río abajo; lo cumplido sigue en movimiento",
+   "contiene": [
+    "una lámina sobre el agua del embalse, recortada por el relieve que sobresale y por la cortina",
+    "vetas radiales que corren hacia la bocatoma y el remolino donde se hunden",
+    "el fondo del valle viejo con su luz, el río con meandros, sus orillas y dos terrazas",
+    "el brillo en el acento con su rielar",
+    "el chorro del desfogue en arco, sus gotas y la espuma del río de abajo"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "dur": 8.0,
+    "tipo": "embalsar",
+    "pieza": "embalse",
+    "fase": "valle",
+    "vel": 1
+   },
+   "modulo": "eventos/embalsar.js",
+   "reglas": "scripts/maqueta_tipos/embalsar.py"
   },
   {
    "tipo": "encender",
@@ -21026,6 +21863,100 @@
    "reglas": "scripts/maqueta_tipos/transformar.py"
   },
   {
+   "tipo": "transmitir",
+   "clase": "evento",
+   "cuando": "la energía en una línea de alta tensión: sale de torre en torre, se junta con la de otras plantas en el nodo o las plantas se despachan",
+   "parametros": {
+    "pieza": {
+     "tipo": "pieza",
+     "piezas": [
+      "lineatransmision"
+     ],
+     "requerido": true,
+     "descripcion": "la lineatransmision por cuyos conductores corre la luz (sus mismas torres, flechas y pórticos). Cámara: salir, de costado o desde detrás de la salida (azimut = rumbo − 90, elevación 12–25°, dist_m 700–1000); juntar y despachar, mira = «<pieza>.nodo», elevación 25–40°, dist_m 800–1200"
+    },
+    "fase": {
+     "tipo": "texto",
+     "requerido": true,
+     "valores": [
+      "salir",
+      "juntar",
+      "despachar"
+     ],
+     "descripcion": "qué se ve en `dur`: salir (pulsos de luz salen de las barras de la subestación y corren por los tres conductores de torre en torre; cada torre destella al pasar y la línea queda encendida), juntar (por las llegadas corren pulsos desde las otras centrales y se juntan en las barras del nodo, que se encienden con un anillo de acento) o despachar (las otras centrales se encienden una tras otra en un orden fijo por la semilla de la pieza, ilustrativo, y su línea se enciende hasta el nodo). Lo encendido queda encendido; varias fases de la misma pieza se suman"
+    },
+    "desde": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "salir: de dónde salen (un lugar de la pieza: salida, torre-N, cerro, nodo, barras; con o sin «<pieza>.»; por defecto salida). juntar y despachar: qué central (central-a…d) o una lista; por defecto todas"
+    },
+    "hasta": {
+     "tipo": "texto",
+     "requerido": false,
+     "descripcion": "salir: hasta dónde llegan (torre-N, cerro, nodo, barras u horizonte, por defecto horizonte: la torre de detrás del último cerro). No aplica en juntar ni despachar"
+    },
+    "pulsos": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      1,
+      8
+     ],
+     "defecto": 3,
+     "descripcion": "cuántos pulsos corren uno tras otro por cada conductor (el primero enciende la línea a su paso); es dibujo, no un dato: no se rotula"
+    },
+    "vel": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.2,
+      3
+     ],
+     "defecto": 1,
+     "descripcion": "rapidez de los pulsos (didáctica: no es un flujo medido); 1 = la cabeza tarda ≈ 60 % de `dur` en salir o en juntarse"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [
+    "lineatransmision"
+   ],
+   "animado": "salir: una cabeza de luz con sus pulsos corre por los tres conductores desde las barras de la salida, enciende la línea detrás de ella y cada torre destella al pasar y queda como brasa; juntar: desde cada central corren pulsos por su llegada, las torres de la llegada destellan y, cuando llega la última cabeza, las barras del nodo se encienden y abren un anillo de acento; despachar: cada central destella con su anillo, una tras otra, y su línea se enciende hasta el nodo; lo encendido respira apenas y se queda",
+   "contiene": [
+    "los tres conductores de la línea principal encendidos detrás de la cabeza, con la flecha de cada vano",
+    "las cabezas y los pulsos que corren por los conductores",
+    "el destello y la brasa de cada torre al pasar la cabeza",
+    "las llegadas de las otras centrales encendidas hasta el nodo",
+    "las barras del nodo encendidas con su anillo de acento",
+    "el destello con anillo de cada central despachada, en orden fijo"
+   ],
+   "distancia_m": [
+    500,
+    1300
+   ],
+   "camara_prueba": {
+    "azimut": 235,
+    "elevacion": 30,
+    "dist": 1150
+   },
+   "base_prueba": "esquema_liso",
+   "ejemplo": {
+    "t": 0.6,
+    "dur": 5.0,
+    "tipo": "transmitir",
+    "pieza": "red",
+    "fase": "juntar",
+    "pulsos": 3,
+    "vel": 1
+   },
+   "modulo": "eventos/transmitir.js",
+   "reglas": "scripts/maqueta_tipos/transmitir.py"
+  },
+  {
    "tipo": "trazar",
    "clase": "evento",
    "cuando": "la línea de un trazo o de una `linea` se dibuja mientras la voz la recorre (la ruta que aparece, el camino que se marca, el tramo de frontera)",
@@ -21339,6 +22270,139 @@
    },
    "modulo": "eventos/verter.js",
    "reglas": "scripts/maqueta_tipos/verter.py"
+  },
+  {
+   "tipo": "votarpleno",
+   "clase": "evento",
+   "cuando": "una votación en un congresopleno por fases: sesiona, las curules se encienden y crecen tres barras, el umbral, el mazo y el decreto sale a la calle",
+   "parametros": {
+    "pieza": {
+     "tipo": "pieza",
+     "piezas": [
+      "congresopleno"
+     ],
+     "requerido": true,
+     "descripcion": "el congreso (una congresopleno). Cámara: «<pieza>.hemiciclo» (azimut ≈ rumbo + 90, elevación 40–60°, dist_m 45–70) para sesionar y votar; «<pieza>.pantalla» (dist_m 14–24) para umbral; «<pieza>.presidencia» (dist_m 8–14) para aprobar; para enviar, de «<pieza>.junta» a «<pieza>.entrada» (o un plano alto que vea la sala y la calle)"
+    },
+    "fase": {
+     "tipo": "texto",
+     "requerido": true,
+     "valores": [
+      "sesionar",
+      "votar",
+      "umbral",
+      "aprobar",
+      "enviar"
+     ],
+     "descripcion": "qué se ve en `dur`: sesionar (el hemiciclo se llena de vida y la pantalla se aviva), votar (las curules se encienden una tras otra al azar: a favor en el acento, en contra en el secundario apagado, ausentes a oscuras; las tres barras crecen a la vez), umbral (la marca de `umbral` en la barra a favor; si a_favor ≥ umbral, la barra la cruza y destella), aprobar (quien preside baja el mazo y las curules a favor laten una vez) o enviar (el cartapacio cruza el hemiciclo, sale por la puerta y llega a la banqueta: el decreto va al Ejecutivo). Lo cumplido queda; desde umbral los votos ya están encendidos"
+    },
+    "a_favor": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      200
+     ],
+     "descripcion": "curules a favor (dato crudo; requerido en votar, umbral y aprobar): se encienden exactamente esas"
+    },
+    "en_contra": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      200
+     ],
+     "defecto": 0,
+     "descripcion": "curules en contra (dato crudo)"
+    },
+    "ausentes": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      200
+     ],
+     "defecto": 0,
+     "descripcion": "curules ausentes (dato crudo): a oscuras y, con `vacias`, sin su diputado. a_favor + en_contra + ausentes ≤ curules de la pieza; las que sobran quedan neutras"
+    },
+    "umbral": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      200
+     ],
+     "defecto": 81,
+     "descripcion": "cuántos votos hacían falta (dato crudo): la marca en la barra a favor"
+    },
+    "vel": {
+     "tipo": "numero",
+     "requerido": false,
+     "rango": [
+      0.2,
+      3
+     ],
+     "defecto": 1,
+     "descripcion": "rapidez: en votar, qué parte de `dur` tarda en encenderse todo (0.85/vel); en aprobar, el golpe del mazo"
+    },
+    "semilla": {
+     "tipo": "entero",
+     "requerido": false,
+     "rango": [
+      0,
+      100000
+     ],
+     "defecto": 1,
+     "descripcion": "qué curul vota qué y en qué orden se encienden (al azar, sin bancadas): la MISMA en todas las fases de una votación"
+    },
+    "vacias": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "las curules de los ausentes, sin su diputado desde el principio del video (el estado de la sala, no una animación)"
+    },
+    "marca": {
+     "tipo": "bool",
+     "requerido": false,
+     "defecto": true,
+     "descripcion": "en aprobar y enviar, la marca del umbral sigue en la pantalla"
+    }
+   },
+   "escalas": [
+    "esquema"
+   ],
+   "motores": [
+    "three"
+   ],
+   "usa": [
+    "congresopleno"
+   ],
+   "adelanto": {
+    "s": 0.3
+   },
+   "animado": "las curules se encienden una tras otra con un resplandor; tres barras crecen en la pantalla; la marca del umbral entra y la barra destella al cruzarla; el mazo sube y golpea con un destello y las curules a favor laten; el cartapacio en el acento vuela con su estela de la mesa a la calle",
+   "contiene": [
+    "el encendido de cada curul en tres estados (a favor, en contra, ausente) con su resplandor",
+    "las tres barras de la pantalla, que crecen con lo encendido",
+    "la marca del umbral y el destello de la barra",
+    "el golpe del mazo con su destello y el latido de las curules a favor",
+    "el cartapacio con su estela, de la mesa de la Junta a la banqueta"
+   ],
+   "ejemplo": {
+    "t": 0.6,
+    "dur": 4.0,
+    "tipo": "votarpleno",
+    "pieza": "congreso",
+    "fase": "votar",
+    "a_favor": 112,
+    "en_contra": 21,
+    "ausentes": 27,
+    "umbral": 81,
+    "vel": 1,
+    "semilla": 1
+   },
+   "modulo": "eventos/votarpleno.js",
+   "reglas": "scripts/maqueta_tipos/votarpleno.py"
   },
   {
    "tipo": "arbol",

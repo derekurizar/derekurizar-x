@@ -32,7 +32,8 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import departamentos as DEP  # noqa: E402
 
-MODOS = ("pueblo", "relieve")   # las sagas: .claude/commands/pueblo-100.md y relieve.md; validate.py M21 acepta los mismos
+MODOS = ("pueblo", "relieve", "express")   # las sagas (.claude/commands/pueblo-100.md y relieve.md) y la noticia de última
+#                                            hora (/noticia-express: sus gates NX viven en scripts/express.py); validate.py M21 acepta los mismos
 DIVISIONES = os.path.join(RAIZ, "design", "sets3d", "guatemala", "divisiones.json")
 TOL_SUMA = 1.5        # partes que «suman 100»: entre 98.5 y 101.5 (redondeos de la fuente)
 TOL_VALOR = 1e-6
@@ -250,6 +251,9 @@ def forma_pueblo(trabajo):
 
 
 def forma(trabajo, modo):
+    if modo == "express":   # no hay «forma del dato»: hay un hecho y lo que se puede decir de él (scripts/express.py)
+        import express as NX
+        return NX.forma(trabajo)
     return (forma_pueblo if modo == "pueblo" else forma_relieve)(trabajo)
 
 
@@ -264,6 +268,9 @@ def _eventos(g):
 
 
 def gates(g, trabajo, modo):
+    if modo == "express":   # NX3–NX9; video3d.py los llama con los textos del guion y la duración (express.gates)
+        import express as NX
+        return NX.gates(g, trabajo)
     F, A = forma(trabajo, modo)
     fallas, avisos = [], []
     if not F:
@@ -330,6 +337,9 @@ def gates(g, trabajo, modo):
 
 
 def resumen(F):
+    if F["modo"] == "express":
+        import express as NX
+        return NX.resumen(F)
     L = []
     if F["modo"] == "relieve":
         for m in F["mapas"]:
@@ -349,7 +359,7 @@ def cmd_forma(a):
     st = leer(os.path.join(trabajo, "video3d.json"), {}) or {}
     modo = a.modo or st.get("modo")
     if modo not in MODOS:
-        print("uso: el TRABAJO no tiene modo (video3d.py preparar --modo pueblo|relieve) y no pasaste --modo")
+        print("uso: el TRABAJO no tiene modo (video3d.py preparar --modo pueblo|relieve|express) y no pasaste --modo")
         return 2
     F, A = forma(trabajo, modo)
     if not F:

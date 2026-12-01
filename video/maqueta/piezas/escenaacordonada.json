@@ -1,0 +1,186 @@
+{
+ "tipo": "escenaacordonada",
+ "clase": "pieza",
+ "cuando": "cuadra de colonia ya acordonada tras un hecho violento: cinta amarilla, patrullas, agentes, técnicos, vecinos y prensa; nunca el hecho ni el cuerpo",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro del tramo acordonado (un lugar del mundo, o [x, y] en metros en un esquema): la cuadra mide ≈ 108 × 34 m por `tamano` (de u = −46 a +62 a lo largo de la calle; la esquina con su calle que cruza en u ≈ +45)"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "hacia dónde corre la calle (grados, 0 = este, 90 = norte). Para ver la cinta de costado y el cordón entero: azimut ≈ rumbo + 60…80 o rumbo + 110…120, elevación 14–25°, dist_m 30–45, mira en «<id>.centro»; para la cuadra entera: elevación 30–45°, dist_m 60–80",
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "descripcion": "escala de la cuadra, sus casas, vehículos y gente (1 = medidas reales; la gente va ×1.1 para leerse)",
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1
+  },
+  "agentes": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "agentes de pie cuidando la cinta (gorra y ropa oscura genérica, sin siglas); los dos primeros tienden la cinta en la fase acordonar",
+   "rango": [
+    2,
+    8
+   ],
+   "defecto": 4
+  },
+  "tecnicos": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "técnicos dentro del cordón con ropa de campo genérica (sin chaleco, traje blanco ni siglas): 1.º fotografía con destello, 2.º se agacha a poner marcadores, 3.º anota en una tabla, 4.º trabaja en la mesa; 0 = el cordón sin técnicos",
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 3
+  },
+  "vecinos": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "vecinos detrás de la cinta en grupos pequeños sobre las banquetas (alguno niño), y hasta dos en la puerta de su casa. Ilustrativo: no cuenta a nadie",
+   "rango": [
+    0,
+    16
+   ],
+   "defecto": 8
+  },
+  "prensa": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "periodistas detrás del cordón con cámara al hombro",
+   "rango": [
+    0,
+    4
+   ],
+   "defecto": 2
+  },
+  "patrullas": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "pick-ups policiales genéricas (sin colores, pintura ni rótulos), con baliza que destella y de noche tiñe la calle",
+   "rango": [
+    1,
+    3
+   ],
+   "defecto": 1
+  },
+  "moto": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "una moto genérica junto al cordón con su luz que destella",
+   "defecto": true
+  },
+  "ambulancia": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "una ambulancia genérica (sin letras ni cruz) estacionada afuera del cordón; con la fase retirar se va despacio por la calle, sin sirena dibujada",
+   "defecto": false
+  },
+  "transito": {
+   "tipo": "bool",
+   "requerido": false,
+   "descripcion": "un agente de tránsito en la esquina con cinco conos que cierran la entrada y desvía los carros que doblan (todo esto en la fase desviar)",
+   "defecto": true
+  },
+  "marcadores": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "marcadores en la calle dentro del cordón: tiendas en A y banderitas, sin números ni letras. Es lo ÚNICO que hay en el suelo del cordón",
+   "rango": [
+    0,
+    8
+   ],
+   "defecto": 4
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "descripcion": "el azar fijo: ancho, alto, color y techo de cada casa, qué ventanas se encienden, dónde caen los marcadores y quién está dónde",
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "carro",
+  "moto"
+ ],
+ "base_prueba": "esquema_liso",
+ "ejemplo": {
+  "id": "escena",
+  "tipo": "escenaacordonada",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 90,
+  "tamano": 1,
+  "agentes": 4,
+  "tecnicos": 3,
+  "vecinos": 8,
+  "prensa": 2,
+  "patrullas": 2,
+  "moto": true,
+  "ambulancia": true,
+  "transito": true,
+  "marcadores": 4,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "calle de asfalto con parches, tragantes y un túmulo con franjas; la calle que cruza en la esquina; banquetas con bordillo y juntas",
+  "casas de block de uno y dos niveles a los dos lados (lámina con piedras encima o terraza con pretil, tinaco y varillas; puertas de metal, ventanas con balcón de hierro, portones, un balcón volado, una casa en obra), sin rótulos ni números",
+  "una tienda de barrio con la persiana a medio subir, estanterías con cajas sin marca, mostrador con vitrina y una franja pintada sin letras",
+  "postes de concreto con cruceta y aisladores, cables con comba, acometidas a las casas, un transformador y lámparas de brazo",
+  "dos árboles en la banqueta y carros estacionados",
+  "el cordón: cinta amarilla lisa tendida de un poste a conos con su paral, de banqueta a banqueta, en los dos extremos del tramo",
+  "dentro del cordón, la calle vacía salvo los marcadores (tiendas en A y banderitas sin números) y una mesa plegable de puesto de mando con un maletín, sobres y una caja",
+  "pick-ups policiales genéricas con defensa de tubo y barra de luces que destella, y una moto; una ambulancia genérica opcional",
+  "agentes con gorra cuidando la cinta; técnicos que fotografían (destello), se agachan a marcar, anotan en una tabla y trabajan en la mesa",
+  "vecinos detrás de la cinta en las banquetas y en sus puertas; periodistas con cámara al hombro",
+  "un agente de tránsito con cinco conos en la esquina y los carros que doblan"
+ ],
+ "animado": "las balizas de las patrullas, la moto y la ambulancia destellan (de noche tiñen la calle de rojo y claro); la cinta se comba y aletea con el viento; el fotógrafo camina de punto en punto y dispara con destello; un técnico se agacha junto a cada marcador; otro camina y anota; los vecinos miran, hablan y cambian de peso; los agentes miran hacia afuera; las copas se mecen; un carro pasa por la calle de la esquina y, con desviar, los que llegan doblan ante los conos; con las fases (evento acordonar), las patrullas llegan y frenan, los agentes bajan, la cinta se tiende de poste a poste y los vecinos retroceden, los técnicos entran y salen los marcadores, la ambulancia se va; de noche ventanas, la tienda, las lámparas con su charco de luz y los faros",
+ "gente": true,
+ "distancia_m": [
+  15,
+  80
+ ],
+ "caja_m": [
+  108,
+  34,
+  10
+ ],
+ "poses": [
+  "de_pie",
+  "caminar",
+  "hablar",
+  "gesticular",
+  "cuclillas",
+  "empujar",
+  "clasificar"
+ ]
+}

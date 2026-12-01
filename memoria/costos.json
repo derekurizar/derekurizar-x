@@ -8136,6 +8136,201 @@
       "entrega": "videos3d/2026-11-29-mitch-1998",
       "minutos_pieza": 1015.3,
       "registrado": "2026-11-29"
+    },
+    {
+      "pieza": "video3d-chixoy-hasta-tu-casa",
+      "flujo": "video3d",
+      "run": "wf_e9c4ec5f-c66",
+      "workflow": "video3d",
+      "fecha": "2026-11-30",
+      "inicio": "2026-11-30T14:34:24.117000+00:00",
+      "fin": "2026-11-30T16:00:50.929000+00:00",
+      "minutos": 86.4,
+      "agentes": 13,
+      "completados": 13,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 912,
+        "output": 428060,
+        "cache_read": 40283281,
+        "cache_create": 1565292,
+        "total": 42277545
+      },
+      "herramientas": 460,
+      "pico_alto": 6,
+      "por_rol": {
+        "historia-verificador": {
+          "agentes": 2,
+          "tokens": 2085572,
+          "salida": 26089,
+          "minutos": 4.7
+        },
+        "video3d-director": {
+          "agentes": 4,
+          "tokens": 17977472,
+          "salida": 112437,
+          "minutos": 54.9
+        },
+        "maqueta-constructor": {
+          "agentes": 5,
+          "tokens": 21171017,
+          "salida": 274645,
+          "minutos": 51.7
+        },
+        "video-critico": {
+          "agentes": 2,
+          "tokens": 1043484,
+          "salida": 14889,
+          "minutos": 2.4
+        }
+      },
+      "por_modelo": {
+        "claude-sonnet-5-5": {
+          "agentes": 2,
+          "tokens": 2085572,
+          "salida": 26089
+        },
+        "claude-opus-5-5": {
+          "agentes": 11,
+          "tokens": 40191973,
+          "salida": 401971
+        }
+      },
+      "entrega": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
+      "minutos_pieza": 159.8,
+      "registrado": "2026-11-30"
+    },
+    {
+      "pieza": "video3d-sismo-tiquisate",
+      "flujo": "video3d",
+      "run": "wf_2cd7ecf2-e6f",
+      "workflow": "express",
+      "fecha": "2026-11-30",
+      "inicio": "2026-11-30T18:23:20.865000+00:00",
+      "fin": "2026-11-30T18:43:11.835000+00:00",
+      "minutos": 19.8,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 184,
+        "output": 88311,
+        "cache_read": 9016723,
+        "cache_create": 306499,
+        "total": 9411717
+      },
+      "herramientas": 91,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 3,
+          "tokens": 9411717,
+          "salida": 88311,
+          "minutos": 19.8
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 9411717,
+          "salida": 88311
+        }
+      },
+      "entrega": "videos3d/2026-11-30-sismo-tiquisate",
+      "minutos_pieza": 165.3,
+      "registrado": "2026-11-30"
+    },
+    {
+      "pieza": "video3d-sismo-tiquisate",
+      "flujo": "video3d",
+      "run": "wf_3d3a780d-f34",
+      "workflow": "express",
+      "fecha": "2026-11-30",
+      "inicio": "2026-11-30T18:44:13.014000+00:00",
+      "fin": "2026-11-30T19:04:03.865000+00:00",
+      "minutos": 19.8,
+      "agentes": 3,
+      "completados": 3,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 128,
+        "output": 46522,
+        "cache_read": 3335827,
+        "cache_create": 250538,
+        "total": 3633015
+      },
+      "herramientas": 69,
+      "pico_alto": 0,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 2,
+          "tokens": 2583922,
+          "salida": 26896,
+          "minutos": 16.7
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 1049093,
+          "salida": 19626,
+          "minutos": 3.2
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 3,
+          "tokens": 3633015,
+          "salida": 46522
+        }
+      },
+      "entrega": "videos3d/2026-11-30-sismo-tiquisate",
+      "minutos_pieza": 165.3,
+      "registrado": "2026-11-30"
+    },
+    {
+      "pieza": "video3d-sismo-tiquisate",
+      "flujo": "video3d",
+      "run": "wf_8b6ae7cf-f1f",
+      "workflow": "express",
+      "fecha": "2026-11-30",
+      "inicio": "2026-11-30T20:18:49.395000+00:00",
+      "fin": "2026-11-30T20:36:21.108000+00:00",
+      "minutos": 17.5,
+      "agentes": 2,
+      "completados": 2,
+      "fallbacks": 0,
+      "tokens": {
+        "input": 148,
+        "output": 86718,
+        "cache_read": 7472738,
+        "cache_create": 275554,
+        "total": 7835158
+      },
+      "herramientas": 78,
+      "pico_alto": 1,
+      "por_rol": {
+        "video3d-director": {
+          "agentes": 1,
+          "tokens": 6812366,
+          "salida": 71021,
+          "minutos": 15.0
+        },
+        "video-critico": {
+          "agentes": 1,
+          "tokens": 1022792,
+          "salida": 15697,
+          "minutos": 2.5
+        }
+      },
+      "por_modelo": {
+        "claude-opus-5-5": {
+          "agentes": 2,
+          "tokens": 7835158,
+          "salida": 86718
+        }
+      },
+      "entrega": "videos3d/2026-11-30-sismo-tiquisate",
+      "minutos_pieza": 165.3,
+      "registrado": "2026-11-30"
     }
   ]
 }

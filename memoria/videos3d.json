@@ -1015,7 +1015,7 @@
       "tema": "La electricidad de Chixoy hasta tu casa",
       "fecha": "2026-11-25",
       "ruta": "videos3d/2026-11-25-chixoy-hasta-tu-casa",
-      "estilo": "noche",
+      "estilo": "dia",
       "motor": "three",
       "set": "guatemala",
       "mundos": [
@@ -1028,6 +1028,10 @@
         "noche"
       ],
       "por_mundo": {
+        "embalse": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
         "cuenca": {
           "estilo": "noche",
           "hora": "dia"
@@ -1040,12 +1044,16 @@
           "estilo": "noche",
           "hora": "dia"
         },
+        "transmision": {
+          "estilo": "dia",
+          "hora": "atardecer"
+        },
         "barrio": {
           "estilo": "noche",
           "hora": "dia"
         }
       },
-      "idea_visual": "Un hilo de luz que nace en el agua: el embalse de Chixoy se enciende en una Guatemala a oscuras, el agua corre por dentro de la montaña, hace girar cinco turbinas y sale como pulsos por las líneas hasta la ventana de una casa que se enciende.",
+      "idea_visual": "El agua de un embalse entre los cerros de Alta Verapaz se vuelve luz: entra a la montaña, hace girar cinco turbinas, corre de torre en torre por los cerros al caer la tarde y enciende un barrio de noche; el cierre vuelve al mismo lago.",
       "gancho": {
         "id": "g1",
         "familia": "revelacion",
@@ -1562,6 +1570,65 @@
       "creditos_voz": 1533,
       "desde": null,
       "estado": "listo"
+    },
+    {
+      "id": "video3d-sismo-tiquisate",
+      "slug": "sismo-tiquisate",
+      "tema": "Sismo de esta mañana frente a la costa sur de Guatemala, cerca de Tiquisate",
+      "fecha": "2026-11-30",
+      "ruta": "videos3d/2026-11-30-sismo-tiquisate",
+      "estilo": "dia",
+      "motor": "three",
+      "set": "guatemala",
+      "mundos": [
+        "esquema:campo",
+        "pais:guatemala"
+      ],
+      "estilos": [
+        "color",
+        "dia",
+        "plano"
+      ],
+      "por_mundo": {
+        "casas": {
+          "estilo": "dia",
+          "hora": "dia"
+        },
+        "pais": {
+          "estilo": "color",
+          "hora": "dia"
+        },
+        "corte": {
+          "estilo": "plano",
+          "hora": "dia"
+        }
+      },
+      "idea_visual": "Un pueblo cualquiera se mece una mañana de día y queda en pie; la cámara sube al mapa, donde salen dos ondas, una desde Chiapas y otra desde el mar frente a Suchitepéquez; baja a la Tierra cortada, donde la placa de Cocos se hunde bajo la costa, y vuelve al pueblo, donde los vecinos hacen lo que pide la CONRED.",
+      "gancho": {
+        "id": "g1",
+        "familia": "revelacion",
+        "elegido_por": "critico",
+        "texto": "Esta mañana, Guatemala sintió dos sismos: uno vino de México y el otro, del mar."
+      },
+      "cierre": {
+        "texto": "Si vuelve a temblar, la CONRED pide no correr, protegerse bajo una mesa y tener lista la mochila. Después del temblor, cada familia sale con lo que dejó listo.",
+        "final": "Después del temblor, cada familia sale con lo que dejó listo."
+      },
+      "paleta": "obsidiana",
+      "musica": "obsidiana-1",
+      "duracion_s": 52.9,
+      "creditos_voz": 734.92,
+      "desde": null,
+      "estado": "listo",
+      "modo": "express",
+      "evento": {
+        "tipo": "sismo",
+        "que": "Dos sismos se sintieron en Guatemala la mañana del lunes 30 de noviembre: uno a las 07:36 con epicentro en México y otro a las 09:50 frente a las costas de Suchitepéquez",
+        "cuando": "2026-11-30T07:36",
+        "donde": "frente a las costas de Suchitepéquez",
+        "corte": "2026-11-30T14:14",
+        "minutos": 171
+      }
     }
   ]
 }

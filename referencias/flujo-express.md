@@ -1,0 +1,114 @@
+# /noticia-express: un hecho que acaba de pasar, en 3D y en menos de un minuto
+
+Algo acaba de pasar (tembló, se aprobó una ley, hubo un crimen, se desbordó un río) y hay que aprovechar el momento: un
+video vertical **100 % en 3D** (9:16 + 4:5) de **≤ 60 s**, con la información **validada**, del comando a la entrega en
+≈ 45 min. Es el modo `express` de `/video-3d` (`referencias/flujo-video3d.md`): mismo motor, misma entrega
+(`videos3d/<fecha>-<slug>/`, `memoria/videos3d.json` con `modo: "express"`); lo propio vive en `scripts/express.py`.
+
+Decisiones del usuario (2026-11-30):
+
+1. **Siempre es 3D**, corto pero **muy bien detallado**.
+2. **Una sola parada**: el usuario elige gancho y cierre juntos, antes de la voz (regla de oro 11, en una vez).
+3. **El mínimo para publicar**: el hecho central con **1 fuente oficial o 2 medios de grupos distintos**; un detalle de
+   una sola fuente sale **atribuido** y marcado **«Preliminar»** con su hora de corte; lo que nadie sostiene no se dice.
+4. **En la agenda es un extra**, fuera del tope de 2 videos al día.
+
+No es un noticiero (`/noticias` y `/semana` siguen retirados): es **un hecho**, no el resumen del día.
+
+## Cómo sale rápido sin perder detalle: plantillas
+
+En una corrida 3D normal el director y el constructor se llevan el 89 % del tiempo (medianas de 45 y 41 min). Aquí **no
+se diseña ni se construye durante la corrida**: cada tipo de hecho tiene una **plantilla de escenario** hecha y aprobada
+por adelantado en `design/sets3d/express/<nombre>.json`:
+
+- `guion`: el guion modelo (mundos con sus piezas, su estilo y su hora; las tomas: cámara y eventos por escena);
+- `vocabulario`: las piezas y eventos que usa (NX8: el guion de la noticia no usa otros);
+- `referencia`: su referencia visual ya verificada (`design/sets3d/express/referencia/`), que `express.py plantilla` copia al TRABAJO;
+- `no_afirmar` y `rellenar`: lo que el director cambia (voz, titular, marcas, cifras, lugares reales, `aviso`, captions).
+
+**Admitir una plantilla** (`express.py admitir <nombre> --desde <TRABAJO> --tipos … [--aprobada]`): su guion pasa
+`video3d.py guion --check` en 0 (M3D15–M3D19 con la vara), el crítico le da **≥ 4** en detalle, vida, realismo y
+claridad a cada mundo de cerca (un video cualquiera pide 3) y **el usuario vio su hoja y la aprobó** (`--aprobada`).
+Sin eso NX8 no deja usarla. El detalle se garantiza ahí, no en cada video. Lo que hoy no cabe en ninguna plantilla no
+sale por express: se dice, y se ofrece `/video-3d` o construir la plantilla aparte.
+
+Todas abren de cerca y dejan el mapa del país como un momento (C3D20); solo el sismo lleva `mapa_razon` (la onda cruza
+el territorio).
+
+**Hacer una plantilla** (sin prisa, fuera de una noticia): un boceto en `design/sets3d/express/<nombre>.json` (`boceto:
+true`: tipos, vocabulario, `no_afirmar`, `rellenar` y qué mundo cuenta qué), un TRABAJO con `express.py evento …
+--en-obra` (NX8 solo avisa y `entregar` se niega) sobre un hecho real ya verificado, y el Workflow `express` con `notas`
+que digan que la plantilla se está haciendo: el director compone el guion modelo con el catálogo, el constructor (si
+hace falta un escenario) va aparte y antes, con su referencia visual. Cuando el crítico da ≥ 4 a cada mundo de cerca y
+el usuario aprueba la hoja: `express.py admitir <nombre> --desde <TRABAJO> --tipos … --aprobada`.
+
+## Verdad para información preliminar (NX)
+
+Los datos los revisa `express.py evento <TRABAJO> --check`; el guion, `video3d.py guion <TRABAJO> --check`.
+
+| Gate | Qué exige |
+|---|---|
+| NX1 | **Frescura:** `evento.json` con tipo (`sismo`, `ley`, `crimen`, `desastre`), qué, dónde y cuándo **con hora**; el hecho pasó hace ≤ 48 h y ≥ 1 fuente es del día del hecho o del anterior |
+| NX2 | **Hecho central:** `confirmado` (2 grupos) o de **una fuente oficial**; un «confirmado» con un solo grupo es `una_fuente` |
+| NX3 | **Preliminar:** lo que puede cambiar (magnitud, víctimas, daños, capturados, vigencia) lleva `preliminar: true` y `corte: "AAAA-MM-DDTHH:MM"`. En el guion: el `aviso` (el chip fijo de la pantalla) dice «Preliminar» y la hora del último corte; la `fuente` de esa cifra dice de quién es y hasta cuándo; la voz dice la hora una vez (`corte_dice`) |
+| NX4 | **Atribución:** lo de una sola fuente **no oficial** se atribuye en la voz de su escena («según…», «informó…», «reportó…») |
+| NX5 | **Magnitud** (sismo): la oficial es la de INSIVUMEH; la del USGS, u otra, va `preliminar` y atribuida; dos distintas, las dos atribuidas; nunca un promedio |
+| NX6 | **Sensibles:** nadie es culpable sin sentencia firme (ni «asesino», «sicario», «pandillero»…); una víctima se nombra solo si es adulta y su identidad la dio la autoridad o 2 medios (`evento.personas[].identidad`); nunca un menor; sin detalle morboso |
+| NX7 | **Duración:** 42–57 s estimados; ≤ 60 s con la voz real (`tiempos`) |
+| NX8 | **Plantilla:** el guion declara `plantilla`, está admitida, es del tipo del hecho y no usa piezas ni eventos fuera de su vocabulario |
+| NX9 | **Caption:** cada plataforma dice hasta cuándo valen los datos («Datos a las HH:MM») |
+| NX10 | **Lo dibujado también se afirma:** una sacudida con `danos` > 0 va en una escena que ancla el hecho o la cifra del daño; nunca el hecho violento, el cuerpo ni el arma |
+
+- **H37 sigue igual** (usuario, 2026-11-21): «aún no se sabe» no se dice. «CONRED no reporta víctimas hasta las 15:00»
+  sí: es un hecho verificado, atribuido y con su hora.
+- **Leer** siempre con `express.py leer <url> --trabajo <TRABAJO>`: baja otra vez y guarda una copia fechada en
+  `TRABAJO/fuentes/` (el `archivo` que cita cada fuente). `historia.py leer` sirve la versión guardada y, al volver a
+  bajar, pisa la anterior: no vale para una nota que cambia cada hora.
+- **Lo aprendido en el piloto** (sismo del 2026-11-30): el sitio de INSIVUMEH no publica el boletín a tiempo (su mapa
+  es JavaScript) y el de CONRED responde 403; lo que dicen llega primero por **AGN** (`agn.gt`, oficial) y por la
+  prensa que cita su informe preliminar. La magnitud de INSIVUMEH citada por otro va igual `preliminar` y atribuida
+  («INSIVUMEH lo midió en…»); el USGS da otra cifra y otro epicentro del mismo sismo: son dos mediciones, nunca un
+  promedio. `express.py sismo` mira también a los vecinos (un sismo de Chiapas o de El Salvador se siente aquí).
+- **Dónde mirar primero** (`express.py fuentes [tipo]`): sismo → INSIVUMEH, USGS (`express.py sismo`), CONRED; ley →
+  Congreso, Diario de Centro América (hasta que se publica no está vigente); crimen → PNC, MP, INACIF y ≥ 2 medios;
+  desastre → CONRED, INSIVUMEH.
+
+### Redes
+
+Lo primero suele salir en la cuenta oficial de la institución, y `leer` no lee redes. Se captura con **Claude in
+Chrome, solo lectura**: abrir la publicación, copiar su texto, su URL y su hora a un `.txt` en `TRABAJO/fuentes/` y
+citarlo como fuente con la URL de la publicación. **Solo cuenta la cuenta oficial de la institución** (la que enlaza su
+sitio `.gob.gt`); el dominio de la red no está en la lista de fuentes, así que ese dato entra como `una_fuente` y se
+confirma con el boletín o con la prensa en cuanto exista. Nunca un video viral, una foto sin autor ni «usuarios
+reportan».
+
+## La corrida
+
+| # | Paso | Comando |
+|---|---|---|
+| 1 | Preparar y anotar el hecho (arranca el reloj) | `video3d.py preparar <slug> --tema "…" --modo express --musica-tema <tema> --duracion 50` · `express.py evento <TRABAJO> --tipo … --que … --cuando … --donde …` |
+| 2 | Traer la plantilla de su tipo | `express.py plantillas <tipo>` · `express.py plantilla <TRABAJO> <nombre>` |
+| 3 | Verificación: dos investigadores en paralelo (oficial · prensa) y un verificador; si el hecho central no alcanza, **no hay video** (`no_verificado`) | Workflow `express` |
+| 4 | Guion: el director rellena la plantilla (sin constructor), 5 ganchos sobre el mismo cuadro cero, `guion --check` en 0, storyboard y 5 cierres | Workflow `express` |
+| 5 | Crítica, una pasada; lo que bloquea vuelve al director una vez | Workflow `express` |
+| 6 | **La única parada:** el usuario elige gancho y cierre (`elegir_gancho_y_cierre`) | reanudar con `args.gancho` y `args.cierre` → `listo_para_voz` |
+| 7 | Voz (El Faraon 4, ≈ 750 créditos) y escucha | `referencias/fragmentos/voz-mcp.md` con `video3d.py` |
+| 8 | Tiempos, render 9:16 y 4:5 y montaje | `video3d.py producir <TRABAJO>` |
+| 9 | Entrega, memoria, costo y validación | `video3d.py entregar` (lleva `evento.json` y cierra el reloj) · `memoria.py --video3d` · `costo.py --registrar --flujo video3d` · `make validate` |
+
+Los 5 ganchos cambian solo el texto de la escena 1 (mismo evento 3D, misma cámara): por eso elegir otro gancho en la
+parada no rehace el guion. `args.auto` deja la recomendación del crítico sin parar, **solo si el usuario lo pide**.
+`express.py reloj <TRABAJO>` dice los minutos desde el paso 1; la meta es ≤ 45.
+
+## Estructura del video
+
+4–6 escenas y el cierre, ≈ 650–780 caracteres de voz, sin promesa: (1) **gancho**: qué pasó, dónde y cuándo, sobre el
+evento 3D del cuadro cero, sin alarma; (2) **lo que se sabe**, con lo preliminar y su corte; el mapa, un momento; (3)
+**por qué pasa o qué cambia**; (4) **qué sigue o qué hacer**, según la autoridad; (5) **cierre** con la consecuencia
+para quien mira. Guía del director: `referencias/roles/video3d-director/express.md`; del crítico: «Modo express» en
+`referencias/roles/video-critico/3d.md`.
+
+## Lo que queda fuera de esta versión
+
+`actualiza:<slug>` (rehacer el video cuando cambia una cifra preliminar) y más tipos de hecho (accidente vial, apagón,
+incendio): cada uno es una plantilla nueva.

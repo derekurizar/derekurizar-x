@@ -1,7 +1,7 @@
 {
   "version": 1,
   "video": true,
-  "estilo": "noche",
+  "estilo": "dia",
   "paleta": "atitlan",
   "fps": 30,
   "duracion_s": 100.9333,
@@ -1339,6 +1339,91 @@
     }
   },
   "mundos": {
+    "embalse": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "montanas",
+      "semilla": 11,
+      "estilo": "dia",
+      "hora": "dia",
+      "piezas": [
+        {
+          "id": "embalse",
+          "tipo": "embalsecanon",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "nivel": 0.8,
+          "brazos": 3,
+          "bosque": 0.3,
+          "desfogue": false,
+          "claro": 0,
+          "aclara_desde": 13.5,
+          "aclara_hasta": 21.5,
+          "aclara_s": 2.5,
+          "semilla": 1
+        }
+      ],
+      "protagonista": "embalse",
+      "escena": {
+        "que_pasa": "El embalse de Pueblo Viejo guarda el agua entre los cerros de un cañón encajonado; la cortina de enrocamiento lo cierra en la garganta, las compuertas esperan a un lado y por la bocatoma el agua entra al túnel que la lleva a la central.",
+        "quien": "nadie",
+        "con_que": "el agua del embalse con sus brazos, la cortina de enrocamiento, las compuertas con su rápida, la torre de la bocatoma y las laderas áridas del cañón",
+        "se_mueve": "el brillo que recorre el lago en el gancho, las vetas de agua que corren a la bocatoma y se hunden, el agua que se aclara y deja ver el valle viejo y vuelve a cerrarse, los ríos que entran al lago y el de abajo de la cortina, y la cámara que recorre el embalse",
+        "sostiene": [
+          {
+            "que": "agua entre montañas donde confluyen tres ríos, sin rotular los ríos",
+            "hecho": "visual-embalse-h01"
+          },
+          {
+            "que": "cañón profundo y encajonado con cerros altos y terreno árido",
+            "hecho": "visual-embalse-h02"
+          },
+          {
+            "que": "el valle bajo el agua, con meandros encajonados; sin comunidades, casas ni personas",
+            "hecho": "visual-embalse-h03"
+          },
+          {
+            "que": "la franja pálida de la orilla: el nivel que sube y baja, sin cota",
+            "hecho": "visual-embalse-h04"
+          },
+          {
+            "que": "compuertas genéricas en el estribo, cerradas (sin desfogue)",
+            "hecho": "visual-embalse-h05"
+          },
+          {
+            "que": "la cortina de enrocamiento en la garganta, sin cifra ni material rotulados",
+            "hecho": "visual-embalse-h06"
+          },
+          {
+            "que": "la torre de la bocatoma en el agua, de forma genérica",
+            "hecho": "visual-planta-h07"
+          },
+          {
+            "que": "el pardo y el verde exacto de las laderas, la forma de las compuertas y de la rápida",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Reconstrucción genérica del lugar real: proporciones sin escala, sin construcciones, personas ni vehículos junto a la presa; el aviso dice «Esquema»."
+      },
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        },
+        "este": {
+          "x": 576.0,
+          "y": 0,
+          "nombre": "Lado oriente"
+        }
+      },
+      "tamano_m": 5600,
+      "ambiente": false
+    },
     "cuenca": {
       "escala": "pais",
       "set": "guatemala",
@@ -1373,7 +1458,7 @@
           ]
         },
         {
-          "id": "embalse",
+          "id": "lago",
           "tipo": "lagos",
           "nombres": [
             "embalse-chixoy"
@@ -1385,7 +1470,7 @@
           "lugares": "todos"
         }
       ],
-      "protagonista": "embalse"
+      "protagonista": "lago"
     },
     "planta": {
       "escala": "esquema",
@@ -1412,7 +1497,7 @@
           "tamano": 1,
           "unidades": 5,
           "corte": true,
-          "subestacion": false,
+          "subestacion": true,
           "personas": 0,
           "vehiculos": 0,
           "semilla": 1
@@ -1499,6 +1584,76 @@
         }
       ],
       "protagonista": "l230"
+    },
+    "transmision": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "colinas",
+      "semilla": 23,
+      "estilo": "dia",
+      "hora": "atardecer",
+      "hora_razon": "La energía sale de la central de día y llega al barrio de noche: la tarde que cae entre las torres cuenta ese paso y deja ver los pulsos de luz en los cables.",
+      "lugares": {
+        "centro": {
+          "x": 0,
+          "y": 0,
+          "nombre": "Centro"
+        }
+      },
+      "piezas": [
+        {
+          "id": "red230",
+          "tipo": "lineatransmision",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "torres": 8,
+          "llegadas": 3,
+          "bosque": 0.7,
+          "pulsos": 0,
+          "semilla": 4,
+          "patio": 1
+        }
+      ],
+      "protagonista": "red230",
+      "escena": {
+        "que_pasa": "Desde la subestación sale una línea de 230 kV de un circuito, de torre en torre por los cerros con bosque, hasta un nodo de la red donde llegan también las líneas de otras plantas, y sigue hacia el horizonte.",
+        "quien": "nadie",
+        "con_que": "una subestación genérica (pórticos, barras, interruptores, un transformador), torres de celosía con tres fases y cadenas de aisladores, un nodo con barras y las líneas de tres plantas genéricas sin nombre (hidro, térmica, solar)",
+        "se_mueve": "la luz que sale de la subestación y corre por los conductores de torre en torre, las torres que destellan al pasar, la luz que llega por las líneas de las otras plantas y enciende las barras del nodo, las plantas que destellan una tras otra al despacharse, el humo de la térmica y la cámara que sigue la línea",
+        "sostiene": [
+          {
+            "que": "la subestación Chixoy II como nodo de salida, genérica y sin rotular su equipo",
+            "hecho": "visual-transmision-h04"
+          },
+          {
+            "que": "una línea de 230 kV de un solo circuito, trazo esquemático, rótulos solo en los nodos",
+            "hecho": "visual-transmision-h03"
+          },
+          {
+            "que": "un nodo de 230 kV adonde llegan líneas de otras plantas sin nombre ni potencia",
+            "hecho": "visual-transmision-h07"
+          },
+          {
+            "que": "torres de celosía con tres fases y cadenas de aisladores, sin altura ni color",
+            "generico": true
+          },
+          {
+            "que": "cerros con pendiente y bosque entre las torres; no es el trazo real",
+            "generico": true
+          },
+          {
+            "que": "las tres plantas (hidro, térmica, solar), genéricas y sin nombre",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "La línea, las torres, el nodo y las otras plantas son genéricos: no es el trazo real de Chixoy II ni ninguna planta con nombre; la luz ilustra que la energía sale y se junta en la red."
+      },
+      "tamano_m": 4400,
+      "ambiente": false
     },
     "barrio": {
       "escala": "esquema",
@@ -1612,56 +1767,161 @@
   },
   "tramos": [
     {
-      "id": "cuenca-1",
-      "mundo": "cuenca",
+      "id": "embalse-1",
+      "mundo": "embalse",
       "desde": 0.0,
-      "hasta": 32.9333,
+      "hasta": 29.5333,
       "camara": [
         {
-          "mira": [
-            -90.45,
-            15.45
-          ],
-          "dist_km": 160,
-          "azimut": 0,
+          "mira": "embalse.agua",
+          "dist_m": 1500,
+          "azimut": 200,
           "elevacion": 50,
           "t": 0.0
         },
         {
-          "mira": "pueblo-viejo",
-          "dist_km": 90,
-          "azimut": -15,
+          "mira": "embalse.agua",
+          "dist_m": 1300,
+          "azimut": 215,
           "elevacion": 42,
           "t": 3.8333
         },
         {
-          "mira": "pueblo-viejo",
-          "dist_km": 70,
-          "azimut": -8,
-          "elevacion": 40,
+          "mira": "embalse.cortina",
+          "dist_m": 800,
+          "azimut": 230,
+          "elevacion": 36,
+          "t": 4.5333
+        },
+        {
+          "mira": "embalse.bocatoma",
+          "dist_m": 480,
+          "azimut": 245,
+          "elevacion": 30,
           "t": 7.7667
         },
         {
-          "mira": "pueblo-viejo",
-          "dist_km": 55,
-          "azimut": 0,
-          "elevacion": 38,
+          "mira": "embalse.agua",
+          "dist_m": 1300,
+          "azimut": 270,
+          "elevacion": 40,
           "t": 11.2
         },
         {
-          "mira": "pueblo-viejo",
-          "dist_km": 45,
-          "azimut": 20,
-          "elevacion": 30,
+          "mira": "embalse.agua",
+          "dist_m": 1300,
+          "azimut": 270,
+          "elevacion": 40,
+          "t": 11.6
+        },
+        {
+          "mira": "embalse.valle",
+          "dist_m": 1100,
+          "azimut": 290,
+          "elevacion": 60,
           "t": 13.5333
         },
         {
-          "mira": "pueblo-viejo",
-          "dist_km": 34,
-          "azimut": 45,
-          "elevacion": 24,
-          "t": 21.7667
+          "mira": "embalse.valle",
+          "dist_m": 900,
+          "azimut": 315,
+          "elevacion": 62,
+          "t": 18.0667
         },
+        {
+          "mira": "embalse.agua",
+          "dist_m": 1200,
+          "azimut": 345,
+          "elevacion": 42,
+          "t": 19.8
+        },
+        {
+          "mira": "embalse.agua",
+          "dist_m": 1400,
+          "azimut": 375,
+          "elevacion": 36,
+          "t": 24.4667
+        },
+        {
+          "mira": "embalse.bocatoma",
+          "dist_m": 750,
+          "azimut": 345,
+          "elevacion": 52,
+          "t": 25.9667
+        },
+        {
+          "mira": "embalse.bocatoma",
+          "dist_m": 520,
+          "azimut": 325,
+          "elevacion": 42,
+          "t": 27.4
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 3.6,
+          "tipo": "embalsar",
+          "pieza": "embalse",
+          "fase": "brillo",
+          "sfx": "foco"
+        },
+        {
+          "tipo": "embalsar",
+          "pieza": "embalse",
+          "fase": "captar",
+          "dur": 4.0,
+          "t": 7.7667
+        },
+        {
+          "tipo": "embalsar",
+          "pieza": "embalse",
+          "fase": "valle",
+          "dur": 8.0,
+          "t": 13.5333
+        },
+        {
+          "t": 25.9667,
+          "tipo": "embalsar",
+          "pieza": "embalse",
+          "fase": "captar",
+          "dur": 3.0,
+          "sfx": "whoosh"
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "embalse.agua",
+          "texto": "Embalse Pueblo Viejo",
+          "sub": "Alta Verapaz",
+          "alto": 60,
+          "t": 0.4,
+          "hasta": 4.0333
+        },
+        {
+          "lugar": "embalse.cortina",
+          "texto": "La presa",
+          "sub": "Pueblo Viejo",
+          "alto": 50,
+          "t": 4.2667,
+          "hasta": 9.2
+        },
+        {
+          "lugar": "embalse.bocatoma",
+          "texto": "Bocatoma",
+          "sub": "aquí entra el agua",
+          "alto": 40,
+          "t": 7.5,
+          "hasta": 11.6
+        }
+      ]
+    },
+    {
+      "id": "cuenca-2",
+      "mundo": "cuenca",
+      "desde": 29.5333,
+      "hasta": 32.9333,
+      "camara": [
         {
           "mira": [
             -90.55,
@@ -1670,7 +1930,7 @@
           "dist_km": 75,
           "azimut": 0,
           "elevacion": 52,
-          "t": 25.9667
+          "t": 29.5333
         },
         {
           "mira": [
@@ -1685,78 +1945,39 @@
       ],
       "eventos": [
         {
-          "t": 0.0,
-          "dur": 3.2,
-          "tipo": "resaltar",
-          "pieza": "embalse",
-          "sfx": "foco"
-        },
-        {
-          "tipo": "resaltar",
-          "pieza": "embalse",
-          "dur": 2.4,
-          "t": 7.7667
-        },
-        {
-          "tipo": "resaltar",
-          "pieza": "embalse",
-          "dur": 3.0,
-          "t": 18.0667
-        },
-        {
           "tipo": "tunelmapa",
           "desde": "pueblo-viejo",
           "hacia": "quixal",
           "pulso": true,
           "traza": 0.4,
           "queda": true,
-          "dur": 4.5,
-          "sfx": "whoosh",
-          "t": 27.5333
+          "dur": 2.8,
+          "t": 29.5333
         }
       ],
       "marcas": [
         {
           "lugar": "pueblo-viejo",
           "texto": "Embalse Pueblo Viejo",
-          "sub": "Chixoy · Alta Verapaz",
-          "t": 0.4,
-          "hasta": 4.0333
-        },
-        {
-          "lugar": "pueblo-viejo",
-          "texto": "Embalse Pueblo Viejo",
-          "sub": "Chixoy",
-          "t": 4.2667,
-          "hasta": 11.6
+          "sub": "Alta Verapaz",
+          "t": 29.5333,
+          "hasta": 32.9333
         },
         {
           "lugar": "quixal",
           "texto": "Quixal",
           "sub": "Casa de máquinas",
-          "t": 29.3,
+          "t": 29.5333,
           "hasta": 32.9333
         }
       ],
-      "anotaciones": [
-        {
-          "tipo": "pulso",
-          "sobre": [
-            "pueblo-viejo"
-          ],
-          "radio_m": 6000,
-          "periodo_s": 1.4,
-          "anillos": 2,
-          "t": 9.5333,
-          "hasta": 11.6
-        }
-      ]
+      "transicion": "fundido"
     },
     {
-      "id": "planta-2",
+      "id": "planta-3",
       "mundo": "planta",
       "desde": 32.9333,
-      "hasta": 49.8667,
+      "hasta": 51.1333,
       "camara": [
         {
           "mira": "central.bocatoma",
@@ -1806,6 +2027,13 @@
           "azimut": 8,
           "elevacion": 19,
           "t": 46.4333
+        },
+        {
+          "mira": "central.subestacion",
+          "dist_m": 200,
+          "azimut": 20,
+          "elevacion": 28,
+          "t": 49.8667
         }
       ],
       "eventos": [
@@ -1847,6 +2075,14 @@
           "unidades": 5,
           "dur": 3.0,
           "t": 46.4333
+        },
+        {
+          "t": 49.8667,
+          "tipo": "turbinar",
+          "pieza": "central",
+          "fase": "generar",
+          "unidades": 5,
+          "dur": 1.0
         }
       ],
       "marcas": [
@@ -1867,64 +2103,37 @@
           "lugar": "central.casa-maquinas",
           "texto": "Casa de máquinas",
           "t": 38.5667,
-          "hasta": 49.8667
+          "hasta": 43.0667
         }
       ],
       "transicion": "fundido",
       "fundido_s": 0.8
     },
     {
-      "id": "red-3",
+      "id": "red-4",
       "mundo": "red",
-      "desde": 49.8667,
-      "hasta": 67.2,
+      "desde": 51.1333,
+      "hasta": 54.6,
       "camara": [
         {
-          "mira": "san-cristobal-verapaz",
-          "dist_km": 160,
-          "azimut": 0,
-          "elevacion": 55,
-          "t": 49.8667
-        },
-        {
-          "mira": [
-            -90.2,
-            15.15
-          ],
-          "dist_km": 200,
-          "azimut": 0,
-          "elevacion": 55,
-          "t": 54.6
-        },
-        {
           "mira": [
             -90.3,
-            14.6
+            14.85
           ],
-          "dist_km": 240,
-          "azimut": 0,
-          "elevacion": 55,
-          "t": 56.9333
-        },
-        {
-          "mira": [
-            -90.3,
-            14.9
-          ],
-          "dist_km": 300,
+          "dist_km": 260,
           "azimut": 0,
           "elevacion": 58,
-          "t": 61.8
+          "t": 51.1333
         },
         {
           "mira": [
-            -90.35,
-            15.05
+            -90.3,
+            14.82
           ],
-          "dist_km": 400,
+          "dist_km": 245,
           "azimut": 0,
-          "elevacion": 62,
-          "t": 66.7333
+          "elevacion": 58,
+          "t": 52.2
         }
       ],
       "eventos": [
@@ -1933,9 +2142,9 @@
           "pieza": "l230",
           "desde": "san-cristobal-verapaz",
           "hasta": "san-agustin-acasaguastlan",
-          "pulsos": 3,
+          "pulsos": 2,
           "queda": true,
-          "dur": 3.4,
+          "dur": 1.4,
           "sfx": "foco",
           "t": 52.2
         },
@@ -1944,16 +2153,10 @@
           "pieza": "l230",
           "desde": "san-agustin-acasaguastlan",
           "hasta": "guatemala",
-          "pulsos": 3,
+          "pulsos": 2,
           "queda": true,
-          "dur": 2.8,
-          "t": 56.9333
-        },
-        {
-          "tipo": "encender",
-          "lugares": "todos",
-          "dur": 3.0,
-          "t": 60.8333
+          "dur": 1.0,
+          "t": 52.8333
         }
       ],
       "marcas": [
@@ -1962,43 +2165,124 @@
           "texto": "Subestación Chixoy II",
           "sub": "San Cristóbal Verapaz",
           "alto": 28,
-          "t": 50.8667,
-          "hasta": 59.1
+          "t": 51.1333,
+          "hasta": 54.6
         },
         {
           "lugar": "san-agustin-acasaguastlan",
           "texto": "San Agustín",
           "sub": "El Progreso",
-          "t": 54.6333,
-          "hasta": 59.1
+          "t": 51.9333,
+          "hasta": 54.6
         },
         {
           "lugar": "guatemala",
           "texto": "Guatemala Norte",
           "sub": "Subestación",
-          "t": 57.5,
-          "hasta": 59.5
+          "t": 52.5667,
+          "hasta": 54.6
         }
       ],
-      "anotaciones": [
+      "transicion": "fundido"
+    },
+    {
+      "id": "transmision-5",
+      "mundo": "transmision",
+      "desde": 54.6,
+      "hasta": 67.2,
+      "camara": [
         {
-          "tipo": "pulso",
-          "sobre": [
-            "san-agustin-acasaguastlan",
-            "guatemala"
-          ],
-          "radio_m": 9000,
-          "periodo_s": 1.2,
-          "anillos": 2,
-          "t": 62.8333,
+          "mira": "red230.salida",
+          "dist_m": 240,
+          "azimut": 290,
+          "elevacion": 42,
+          "t": 54.6
+        },
+        {
+          "mira": "red230.salida",
+          "dist_m": 300,
+          "azimut": 275,
+          "elevacion": 34,
+          "t": 55.8
+        },
+        {
+          "mira": "red230.torre-3",
+          "dist_m": 890,
+          "azimut": 265,
+          "elevacion": 18,
+          "t": 57.6333
+        },
+        {
+          "mira": "red230.nodo",
+          "dist_m": 900,
+          "azimut": 240,
+          "elevacion": 32,
+          "t": 59.1
+        },
+        {
+          "mira": "red230.nodo",
+          "dist_m": 820,
+          "azimut": 215,
+          "elevacion": 36,
+          "t": 61.8
+        },
+        {
+          "mira": "red230.nodo",
+          "dist_m": 900,
+          "azimut": 185,
+          "elevacion": 40,
+          "t": 63.6
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "transmitir",
+          "pieza": "red230",
+          "fase": "salir",
+          "desde": "salida",
+          "hasta": "horizonte",
+          "pulsos": 3,
+          "dur": 4.2,
+          "sfx": "whoosh",
+          "t": 54.6
+        },
+        {
+          "tipo": "transmitir",
+          "pieza": "red230",
+          "fase": "juntar",
+          "pulsos": 3,
+          "dur": 3.4,
+          "t": 60.8333
+        },
+        {
+          "tipo": "transmitir",
+          "pieza": "red230",
+          "fase": "despachar",
+          "dur": 3.0,
+          "t": 63.6333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "red230.salida",
+          "texto": "Subestación Chixoy II",
+          "alto": 30,
+          "t": 54.6,
+          "hasta": 56.5333
+        },
+        {
+          "lugar": "red230.nodo",
+          "texto": "La red",
+          "sub": "aquí llegan otras plantas",
+          "alto": 40,
+          "t": 59.1,
           "hasta": 67.2
         }
       ],
-      "transicion": "fundido",
-      "fundido_s": 0.8
+      "transicion": "oscuro"
     },
     {
-      "id": "barrio-4",
+      "id": "barrio-6",
       "mundo": "barrio",
       "desde": 67.2,
       "hasta": 89.2667,
@@ -2136,58 +2420,82 @@
       "fundido_s": 0.8
     },
     {
-      "id": "cuenca-5",
-      "mundo": "cuenca",
+      "id": "embalse-7",
+      "mundo": "embalse",
       "desde": 89.2667,
       "hasta": 100.9333,
       "camara": [
         {
-          "mira": "pueblo-viejo",
-          "dist_km": 60,
-          "azimut": -15,
-          "elevacion": 40,
+          "mira": "embalse.agua",
+          "dist_m": 1400,
+          "azimut": 170,
+          "elevacion": 60,
           "t": 89.2667
         },
         {
-          "mira": [
-            -90.45,
-            15.45
-          ],
-          "dist_km": 160,
-          "azimut": 0,
-          "elevacion": 50,
-          "t": 98.1333
+          "mira": "embalse.cortina",
+          "dist_m": 900,
+          "azimut": 220,
+          "elevacion": 58,
+          "t": 93.7
+        },
+        {
+          "mira": "embalse.agua",
+          "dist_m": 1500,
+          "azimut": 200,
+          "elevacion": 60,
+          "t": 95.6667
         }
       ],
       "eventos": [
         {
           "t": 89.2667,
-          "tipo": "resaltar",
+          "tipo": "embalsar",
           "pieza": "embalse",
+          "fase": "brillo",
           "dur": 3.0,
           "sfx": "grave"
         },
         {
-          "tipo": "resaltar",
+          "tipo": "embalsar",
           "pieza": "embalse",
-          "dur": 5.233,
+          "fase": "captar",
+          "dur": 3.0,
           "t": 95.7
+        },
+        {
+          "tipo": "embalsar",
+          "pieza": "embalse",
+          "fase": "brillo",
+          "dur": 2.5,
+          "t": 96.5333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "embalse.cortina",
+          "texto": "Alta Verapaz",
+          "sub": "Embalse Pueblo Viejo",
+          "alto": 160,
+          "t": 93.4333,
+          "hasta": 96.0667
         }
       ],
       "anotaciones": [
         {
           "tipo": "pulso",
           "sobre": [
-            "pueblo-viejo"
+            "embalse.bocatoma"
           ],
-          "radio_m": 8000,
+          "radio_m": 120,
           "periodo_s": 1.4,
           "anillos": 2,
           "t": 94.9667,
           "hasta": 100.9333
         }
       ],
-      "transicion": "corte"
+      "transicion": "oscuro",
+      "fundido_s": 0.8
     }
   ]
 }

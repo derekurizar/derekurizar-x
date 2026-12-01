@@ -1,0 +1,16 @@
+{
+  "tipo": "sismo",
+  "que": "Dos sismos se sintieron en Guatemala la mañana del lunes 30 de noviembre: uno a las 07:36 con epicentro en México y otro a las 09:50 frente a las costas de Suchitepéquez",
+  "cuando": "2026-11-30T07:36",
+  "donde": {
+    "nombre": "frente a las costas de Suchitepéquez",
+    "depto": "Suchitepéquez",
+    "lon": -91.78,
+    "lat": 14.11
+  },
+  "central": "nx-h10",
+  "personas": [],
+  "inicio": "2026-11-30T12:17",
+  "fin": "2026-11-30T15:08",
+  "minutos": 171
+}

@@ -1,0 +1,1369 @@
+{
+  "version": 1,
+  "video": true,
+  "estilo": "dia",
+  "paleta": "obsidiana",
+  "fps": 30,
+  "duracion_s": 52.8667,
+  "protagonista": "casas",
+  "capa": {
+    "titulares": [
+      {
+        "t": 0.0,
+        "kicker": "LUNES 30 DE NOVIEMBRE",
+        "texto": "Dos sismos en una mañana",
+        "hasta": 5.7
+      },
+      {
+        "t": 10.7,
+        "kicker": "EL PRIMERO",
+        "texto": "Desde Chiapas, México",
+        "hasta": 13.7
+      },
+      {
+        "t": 24.4333,
+        "kicker": "EL SEGUNDO",
+        "texto": "Desde el Pacífico",
+        "hasta": 27.4333
+      },
+      {
+        "t": 33.1,
+        "kicker": "ESQUEMA",
+        "texto": "La Tierra en corte",
+        "hasta": 35.3
+      }
+    ],
+    "cifras": [
+      {
+        "valor": "7.1",
+        "rotulo": "de magnitud · la oficial",
+        "fuente": "INSIVUMEH vía CONRED · preliminar 14:14",
+        "t": 14.5333,
+        "hasta": 19.6333
+      },
+      {
+        "valor": "5.1",
+        "rotulo": "de magnitud · la oficial",
+        "fuente": "INSIVUMEH vía AGN · preliminar 14:13",
+        "t": 28.8667,
+        "hasta": 33.1
+      }
+    ],
+    "palabras": [
+      {
+        "text": "Esta",
+        "start": 0.0,
+        "end": 0.222
+      },
+      {
+        "text": "mañana,",
+        "start": 0.264,
+        "end": 0.655
+      },
+      {
+        "text": "Guatemala",
+        "start": 0.686,
+        "end": 1.129
+      },
+      {
+        "text": "sintió",
+        "start": 1.172,
+        "end": 1.552
+      },
+      {
+        "text": "dos",
+        "start": 1.667,
+        "end": 1.91
+      },
+      {
+        "text": "sismos:",
+        "start": 1.963,
+        "end": 2.638
+      },
+      {
+        "text": "uno",
+        "start": 2.935,
+        "end": 3.187
+      },
+      {
+        "text": "vino",
+        "start": 3.272,
+        "end": 3.483
+      },
+      {
+        "text": "de",
+        "start": 3.525,
+        "end": 3.578
+      },
+      {
+        "text": "México",
+        "start": 3.62,
+        "end": 4.064
+      },
+      {
+        "text": "y",
+        "start": 4.285,
+        "end": 4.359
+      },
+      {
+        "text": "el",
+        "start": 4.412,
+        "end": 4.475
+      },
+      {
+        "text": "otro,",
+        "start": 4.538,
+        "end": 4.813
+      },
+      {
+        "text": "del",
+        "start": 4.855,
+        "end": 4.982
+      },
+      {
+        "text": "mar.",
+        "start": 5.035,
+        "end": 5.415
+      },
+      {
+        "text": "Hasta",
+        "start": 5.975,
+        "end": 6.238
+      },
+      {
+        "text": "las",
+        "start": 6.291,
+        "end": 6.407
+      },
+      {
+        "text": "dos",
+        "start": 6.47,
+        "end": 6.713
+      },
+      {
+        "text": "y",
+        "start": 6.818,
+        "end": 6.84
+      },
+      {
+        "text": "trece,",
+        "start": 6.925,
+        "end": 7.367
+      },
+      {
+        "text": "las",
+        "start": 7.441,
+        "end": 7.557
+      },
+      {
+        "text": "autoridades",
+        "start": 7.61,
+        "end": 8.148
+      },
+      {
+        "text": "vigilaban",
+        "start": 8.191,
+        "end": 8.655
+      },
+      {
+        "text": "el",
+        "start": 8.697,
+        "end": 8.75
+      },
+      {
+        "text": "país",
+        "start": 8.814,
+        "end": 9.162
+      },
+      {
+        "text": "para",
+        "start": 9.215,
+        "end": 9.362
+      },
+      {
+        "text": "descartar",
+        "start": 9.394,
+        "end": 9.922
+      },
+      {
+        "text": "daños.",
+        "start": 9.995,
+        "end": 10.534
+      },
+      {
+        "text": "El",
+        "start": 10.874,
+        "end": 10.99
+      },
+      {
+        "text": "primero,",
+        "start": 11.032,
+        "end": 11.455
+      },
+      {
+        "text": "a",
+        "start": 11.507,
+        "end": 11.549
+      },
+      {
+        "text": "las",
+        "start": 11.613,
+        "end": 11.75
+      },
+      {
+        "text": "siete",
+        "start": 11.782,
+        "end": 12.183
+      },
+      {
+        "text": "y",
+        "start": 12.235,
+        "end": 12.299
+      },
+      {
+        "text": "treinta",
+        "start": 12.405,
+        "end": 12.71
+      },
+      {
+        "text": "y",
+        "start": 12.753,
+        "end": 12.774
+      },
+      {
+        "text": "seis,",
+        "start": 12.847,
+        "end": 13.249
+      },
+      {
+        "text": "nació",
+        "start": 13.365,
+        "end": 13.713
+      },
+      {
+        "text": "en",
+        "start": 13.765,
+        "end": 13.818
+      },
+      {
+        "text": "Chiapas:",
+        "start": 13.893,
+        "end": 14.484
+      },
+      {
+        "text": "7.1",
+        "start": 14.779,
+        "end": 15.803
+      },
+      {
+        "text": "preliminar",
+        "start": 15.845,
+        "end": 16.331
+      },
+      {
+        "text": "para",
+        "start": 16.405,
+        "end": 16.553
+      },
+      {
+        "text": "el",
+        "start": 16.574,
+        "end": 16.658
+      },
+      {
+        "text": "INSIVUMEH.",
+        "start": 16.732,
+        "end": 17.608
+      },
+      {
+        "text": "La",
+        "start": 17.798,
+        "end": 17.904
+      },
+      {
+        "text": "CONRED",
+        "start": 17.956,
+        "end": 18.336
+      },
+      {
+        "text": "lo",
+        "start": 18.421,
+        "end": 18.526
+      },
+      {
+        "text": "dio",
+        "start": 18.568,
+        "end": 18.685
+      },
+      {
+        "text": "sensible",
+        "start": 18.737,
+        "end": 19.244
+      },
+      {
+        "text": "en",
+        "start": 19.286,
+        "end": 19.349
+      },
+      {
+        "text": "Alta",
+        "start": 19.434,
+        "end": 19.645
+      },
+      {
+        "text": "Verapaz,",
+        "start": 19.676,
+        "end": 20.31
+      },
+      {
+        "text": "El",
+        "start": 20.468,
+        "end": 20.605
+      },
+      {
+        "text": "Progreso,",
+        "start": 20.647,
+        "end": 21.323
+      },
+      {
+        "text": "Escuintla,",
+        "start": 21.439,
+        "end": 22.273
+      },
+      {
+        "text": "Guatemala",
+        "start": 22.41,
+        "end": 23.001
+      },
+      {
+        "text": "y",
+        "start": 23.223,
+        "end": 23.339
+      },
+      {
+        "text": "Huehuetenango.",
+        "start": 23.403,
+        "end": 24.289
+      },
+      {
+        "text": "El",
+        "start": 24.581,
+        "end": 24.73
+      },
+      {
+        "text": "segundo,",
+        "start": 24.782,
+        "end": 25.246
+      },
+      {
+        "text": "a",
+        "start": 25.31,
+        "end": 25.341
+      },
+      {
+        "text": "las",
+        "start": 25.394,
+        "end": 25.489
+      },
+      {
+        "text": "nueve",
+        "start": 25.531,
+        "end": 25.753
+      },
+      {
+        "text": "y",
+        "start": 25.795,
+        "end": 25.827
+      },
+      {
+        "text": "cincuenta,",
+        "start": 25.88,
+        "end": 26.544
+      },
+      {
+        "text": "nació",
+        "start": 26.651,
+        "end": 26.914
+      },
+      {
+        "text": "en",
+        "start": 26.946,
+        "end": 26.988
+      },
+      {
+        "text": "el",
+        "start": 27.041,
+        "end": 27.104
+      },
+      {
+        "text": "mar",
+        "start": 27.167,
+        "end": 27.336
+      },
+      {
+        "text": "frente",
+        "start": 27.41,
+        "end": 27.695
+      },
+      {
+        "text": "a",
+        "start": 27.748,
+        "end": 27.78
+      },
+      {
+        "text": "Suchitepéquez:",
+        "start": 27.853,
+        "end": 28.835
+      },
+      {
+        "text": "5.1",
+        "start": 29.131,
+        "end": 30.165
+      },
+      {
+        "text": "preliminar,",
+        "start": 30.207,
+        "end": 30.893
+      },
+      {
+        "text": "según",
+        "start": 30.999,
+        "end": 31.389
+      },
+      {
+        "text": "el",
+        "start": 31.441,
+        "end": 31.537
+      },
+      {
+        "text": "INSIVUMEH.",
+        "start": 31.621,
+        "end": 32.634
+      },
+      {
+        "text": "Frente",
+        "start": 33.1,
+        "end": 33.469
+      },
+      {
+        "text": "a",
+        "start": 33.522,
+        "end": 33.544
+      },
+      {
+        "text": "esa",
+        "start": 33.596,
+        "end": 33.786
+      },
+      {
+        "text": "costa,",
+        "start": 33.849,
+        "end": 34.197
+      },
+      {
+        "text": "la",
+        "start": 34.24,
+        "end": 34.314
+      },
+      {
+        "text": "placa",
+        "start": 34.356,
+        "end": 34.63
+      },
+      {
+        "text": "de",
+        "start": 34.673,
+        "end": 34.746
+      },
+      {
+        "text": "Cocos",
+        "start": 34.81,
+        "end": 35.211
+      },
+      {
+        "text": "se",
+        "start": 35.316,
+        "end": 35.454
+      },
+      {
+        "text": "hunde",
+        "start": 35.495,
+        "end": 35.76
+      },
+      {
+        "text": "bajo",
+        "start": 35.802,
+        "end": 36.013
+      },
+      {
+        "text": "Centroamérica,",
+        "start": 36.045,
+        "end": 36.878
+      },
+      {
+        "text": "en",
+        "start": 37.015,
+        "end": 37.153
+      },
+      {
+        "text": "la",
+        "start": 37.205,
+        "end": 37.28
+      },
+      {
+        "text": "Fosa",
+        "start": 37.364,
+        "end": 37.691
+      },
+      {
+        "text": "Mesoamericana.",
+        "start": 37.744,
+        "end": 38.842
+      },
+      {
+        "text": "Si",
+        "start": 39.3,
+        "end": 39.437
+      },
+      {
+        "text": "vuelve",
+        "start": 39.469,
+        "end": 39.722
+      },
+      {
+        "text": "a",
+        "start": 39.754,
+        "end": 39.775
+      },
+      {
+        "text": "temblar,",
+        "start": 39.817,
+        "end": 40.366
+      },
+      {
+        "text": "la",
+        "start": 40.472,
+        "end": 40.577
+      },
+      {
+        "text": "CONRED",
+        "start": 40.64,
+        "end": 41.063
+      },
+      {
+        "text": "pide",
+        "start": 41.147,
+        "end": 41.432
+      },
+      {
+        "text": "no",
+        "start": 41.537,
+        "end": 41.665
+      },
+      {
+        "text": "correr,",
+        "start": 41.717,
+        "end": 42.265
+      },
+      {
+        "text": "protegerse",
+        "start": 42.425,
+        "end": 43.025
+      },
+      {
+        "text": "bajo",
+        "start": 43.068,
+        "end": 43.3
+      },
+      {
+        "text": "una",
+        "start": 43.332,
+        "end": 43.458
+      },
+      {
+        "text": "mesa",
+        "start": 43.511,
+        "end": 43.849
+      },
+      {
+        "text": "y",
+        "start": 44.007,
+        "end": 44.081
+      },
+      {
+        "text": "tener",
+        "start": 44.145,
+        "end": 44.376
+      },
+      {
+        "text": "lista",
+        "start": 44.451,
+        "end": 44.778
+      },
+      {
+        "text": "la",
+        "start": 44.82,
+        "end": 44.884
+      },
+      {
+        "text": "mochila.",
+        "start": 44.925,
+        "end": 45.516
+      },
+      {
+        "text": "Después",
+        "start": 45.917,
+        "end": 46.361
+      },
+      {
+        "text": "del",
+        "start": 46.404,
+        "end": 46.509
+      },
+      {
+        "text": "temblor,",
+        "start": 46.572,
+        "end": 47.174
+      },
+      {
+        "text": "cada",
+        "start": 47.311,
+        "end": 47.585
+      },
+      {
+        "text": "familia",
+        "start": 47.659,
+        "end": 48.165
+      },
+      {
+        "text": "sale",
+        "start": 48.25,
+        "end": 48.556
+      },
+      {
+        "text": "con",
+        "start": 48.609,
+        "end": 48.725
+      },
+      {
+        "text": "lo",
+        "start": 48.778,
+        "end": 48.852
+      },
+      {
+        "text": "que",
+        "start": 48.894,
+        "end": 48.968
+      },
+      {
+        "text": "dejó",
+        "start": 49.021,
+        "end": 49.285
+      },
+      {
+        "text": "listo.",
+        "start": 49.337,
+        "end": 50.065
+      }
+    ],
+    "progreso": {
+      "actos": [
+        0.0,
+        33.1,
+        39.3
+      ]
+    },
+    "seguir": {
+      "t": 27.5,
+      "dur": 3.0
+    },
+    "pie": "Relieve: Mapzen Terrain Tiles · Frontera: Natural Earth · Lugares: © OpenStreetMap",
+    "handle": "@DerekUrizar",
+    "aviso": "Esquema · datos preliminares 14:14",
+    "cierre": {
+      "t": 45.9333,
+      "frase": "Después del temblor, cada familia sale con lo que dejó listo.",
+      "redes": [
+        {
+          "nombre": "TikTok",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Instagram",
+          "handle": "@derekurizargt"
+        },
+        {
+          "nombre": "Facebook",
+          "handle": "Derek Urizar"
+        },
+        {
+          "nombre": "YouTube",
+          "handle": "@derekurizar"
+        },
+        {
+          "nombre": "X",
+          "handle": "@DerekUrizar"
+        }
+      ]
+    }
+  },
+  "mundos": {
+    "casas": {
+      "escala": "esquema",
+      "receta": "campo",
+      "tamano_m": 300,
+      "horizonte": "colinas",
+      "semilla": 7,
+      "estilo": "dia",
+      "hora": "dia",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "casas",
+          "tipo": "casaconfinada",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "obra": "terminada",
+          "refuerzo_visible": false,
+          "casas_alrededor": 8,
+          "albaniles": 0,
+          "vecinos": 10,
+          "semilla": 3
+        },
+        {
+          "id": "ambiente",
+          "tipo": "ambiente",
+          "ambiente": "campo",
+          "densidad": 0.7,
+          "radio_m": 260,
+          "semilla": 7
+        },
+        {
+          "id": "vecina-1",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": [
+            -6,
+            -13
+          ],
+          "rumbo": 20,
+          "pose": "hablar"
+        },
+        {
+          "id": "vecino-1",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -3.5,
+            -12.2
+          ],
+          "rumbo": 200,
+          "pose": "gesticular"
+        },
+        {
+          "id": "vecina-2",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": [
+            8,
+            -12
+          ],
+          "rumbo": 160,
+          "pose": "cargar"
+        },
+        {
+          "id": "mochila",
+          "tipo": "actor",
+          "objeto": "mujer",
+          "lugar": [
+            3,
+            -15
+          ],
+          "rumbo": 180,
+          "pose": "caminar",
+          "pose_param": {
+            "mochila": 1
+          }
+        },
+        {
+          "id": "resguardo",
+          "tipo": "actor",
+          "objeto": "persona",
+          "lugar": [
+            -1,
+            -15.5
+          ],
+          "rumbo": 180,
+          "pose": "cuclillas",
+          "pose_param": {
+            "quieto": 1
+          }
+        }
+      ],
+      "protagonista": "casas",
+      "escena": {
+        "que_pasa": "Una mañana cualquiera en un pueblo: llega la sacudida, las casas se mecen y quedan en pie; los vecinos salen con calma, una vecina con su mochila y otro agachado, cubriéndose.",
+        "quien": "vecinos (hombres y mujeres) que caminan, conversan y salen de sus casas a la calle",
+        "con_que": "casas de block confinado con techo de lámina y casas de adobe con techo de teja, la calle de tierra, árboles, cercas y postes de luz",
+        "se_mueve": "la gente que camina y conversa; el suelo que tiembla y las casas que se mecen sin caer; los vecinos que salen a la calle",
+        "sostiene": [
+          {
+            "que": "dos sismos sensibles en Guatemala esa mañana",
+            "hecho": "nx-h10"
+          },
+          {
+            "que": "ningún daño dibujado (danos 0): las autoridades monitoreaban para descartarlo",
+            "hecho": "nx-h04"
+          },
+          {
+            "que": "la vecina con la mochila de las setenta y dos horas",
+            "hecho": "nx-h18"
+          },
+          {
+            "que": "el vecino que se agacha y se cubre en vez de correr",
+            "hecho": "nx-h16"
+          },
+          {
+            "que": "las casas, sus materiales, la calle y los vecinos",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Esquema genérico de un pueblo: no es ningún lugar real; la sacudida va sin daños porque ninguna fuente los reportó, y la gente hace lo que la CONRED recomienda."
+      },
+      "notas": "esquema de cerca, de día: un lote con casas (pieza `casaconfinada`, obra terminada) y sus vecinos; el evento del CUADRO CERO es `sacudircasas` con `danos: 0`: las casas se mecen y la gente sale. El cierre vuelve aquí (C3D10)."
+    },
+    "pais": {
+      "escala": "pais",
+      "set": "guatemala",
+      "exageracion": 5,
+      "estilo": "color",
+      "lugares": {
+        "epicentro": {
+          "lon": -91.78,
+          "lat": 14.11,
+          "nombre": "Epicentro de las 09:50 según INSIVUMEH"
+        },
+        "chiapas": {
+          "lon": -93.598,
+          "lat": 16.475,
+          "nombre": "Epicentro de las 07:36 según el USGS"
+        }
+      },
+      "piezas": [
+        {
+          "id": "frontera",
+          "tipo": "frontera",
+          "vecinos": true
+        },
+        {
+          "id": "pueblos",
+          "tipo": "luces",
+          "lugares": "todos"
+        },
+        {
+          "id": "lagos",
+          "tipo": "lagos"
+        },
+        {
+          "id": "fosa",
+          "tipo": "fosa",
+          "por": [
+            -90.9448,
+            12.671
+          ],
+          "paralela_a": [
+            "retalhuleu",
+            "mazatenango",
+            "escuintla"
+          ],
+          "largo_km": 600,
+          "flechas": false,
+          "esquematica": true
+        }
+      ],
+      "protagonista": "fosa",
+      "mapa_razon": "Los dos sismos llegan de fuera del país, uno desde Chiapas y otro desde el mar: solo desde arriba se ve de dónde salió cada onda y hasta qué departamentos llegó la primera.",
+      "notas": "el mapa del país solo para decir DÓNDE: los dos epicentros (Chiapas con las coordenadas del USGS, nx-c13; el del mar con el punto de INSIVUMEH vía La Hora), cada uno con su marca y su onda cuando la voz lo nombra, y los cinco departamentos donde la CONRED dio sensible el primero."
+    },
+    "corte": {
+      "escala": "esquema",
+      "receta": "campo",
+      "horizonte": "llano",
+      "tamano_m": 3200,
+      "semilla": 5,
+      "estilo": "plano",
+      "lugares": {},
+      "piezas": [
+        {
+          "id": "corte",
+          "tipo": "subduccion",
+          "lugar": [
+            0,
+            0
+          ],
+          "rumbo": 0,
+          "tamano": 1,
+          "conos": 3,
+          "angulo_grados": 30,
+          "flechas": true,
+          "magma": false,
+          "fondo": "liso",
+          "manto_brillo": 0,
+          "semilla": 2
+        }
+      ],
+      "protagonista": "corte",
+      "escena": {
+        "que_pasa": "Frente a la costa del Pacífico, la placa de Cocos entra por la fosa y se hunde bajo Centroamérica, donde converge con la placa del Caribe.",
+        "quien": "nadie",
+        "con_que": "un bloque-diagrama: el mar, la fosa, la placa oceánica que baja, la placa continental y el manto",
+        "se_mueve": "la placa oceánica que avanza y baja (chevrones), las flechas sobre el mar hacia la tierra y un pulso sobre la placa",
+        "sostiene": [
+          {
+            "que": "la placa de Cocos que se hunde bajo Centroamérica en la Fosa Mesoamericana",
+            "hecho": "nx-h07"
+          },
+          {
+            "que": "el ángulo de la placa, los conos del fondo y el tamaño del bloque",
+            "generico": true
+          }
+        ],
+        "ilustrativa": "Es un mecanismo, no un lugar: explica por qué tiembla frente a esa costa en general, no la falla de este sismo."
+      },
+      "notas": "esquema: la Tierra cortada (`subduccion` o `cortecorteza`) para decir POR QUÉ tiembla ahí: la placa que baja (`hundir`) y dónde, a qué profundidad, se rompió (una anotación `pulso` en la placa; `focos` solo si hay un número verificado de sismos)."
+    }
+  },
+  "tramos": [
+    {
+      "id": "casas-1",
+      "mundo": "casas",
+      "desde": 0.0,
+      "hasta": 10.7,
+      "camara": [
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 8,
+          "elevacion": 16,
+          "dist_m": 34,
+          "mira_lev_m": 2,
+          "t": 0.0
+        },
+        {
+          "mira": "casas.confinada",
+          "azimut": -4,
+          "elevacion": 14,
+          "dist_m": 30,
+          "mira_lev_m": 2,
+          "t": 5.4
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 14,
+          "elevacion": 38,
+          "dist_m": 60,
+          "mira_lev_m": 2,
+          "t": 7.4333
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 16,
+          "elevacion": 40,
+          "dist_m": 64,
+          "mira_lev_m": 2,
+          "t": 10.5333
+        }
+      ],
+      "eventos": [
+        {
+          "t": 0.0,
+          "dur": 4.6,
+          "tipo": "sacudircasas",
+          "pieza": "casas",
+          "intensidad": 0.6,
+          "danos": 0,
+          "polvo": false,
+          "personas": 8,
+          "acento": false,
+          "semilla": 3,
+          "sfx": "grave"
+        },
+        {
+          "tipo": "resaltar",
+          "pieza": "casas",
+          "dur": 2.0,
+          "sfx": "foco",
+          "t": 8.2
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": [
+            0,
+            -8
+          ],
+          "texto": "Monitoreo en todo el país",
+          "sub": "CONRED e INSIVUMEH",
+          "alto": 140,
+          "t": 7.2,
+          "hasta": 10.7
+        }
+      ]
+    },
+    {
+      "id": "pais-2",
+      "mundo": "pais",
+      "desde": 10.7,
+      "hasta": 33.1,
+      "camara": [
+        {
+          "mira": [
+            -92.2,
+            15.6
+          ],
+          "dist_km": 620,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 10.7
+        },
+        {
+          "mira": [
+            -92.6,
+            15.7
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 13.3667
+        },
+        {
+          "mira": [
+            -92.6,
+            15.7
+          ],
+          "dist_km": 640,
+          "azimut": 0,
+          "elevacion": 58,
+          "t": 15.8333
+        },
+        {
+          "mira": [
+            -90.77,
+            14.75
+          ],
+          "dist_km": 560,
+          "azimut": -2,
+          "elevacion": 58,
+          "t": 17.8
+        },
+        {
+          "mira": [
+            -90.8,
+            14.75
+          ],
+          "dist_km": 555,
+          "azimut": -2,
+          "elevacion": 58,
+          "t": 23.4
+        },
+        {
+          "mira": [
+            -91.68,
+            14.22
+          ],
+          "dist_km": 170,
+          "azimut": -6,
+          "elevacion": 52,
+          "t": 26.6667
+        },
+        {
+          "mira": [
+            -91.68,
+            14.22
+          ],
+          "dist_km": 160,
+          "azimut": -6,
+          "elevacion": 52,
+          "t": 32.6333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "onda",
+          "centro": "chiapas",
+          "radio_km": 380,
+          "dur": 3.0,
+          "sfx": "pulso",
+          "t": 13.3667
+        },
+        {
+          "tipo": "onda",
+          "centro": "epicentro",
+          "radio_km": 50,
+          "dur": 2.4,
+          "sfx": "pulso",
+          "t": 26.6667
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "chiapas",
+          "texto": "Chiapas, México",
+          "sub": "Epicentro · USGS",
+          "alto": 110,
+          "t": 13.1,
+          "hasta": 16.7333
+        },
+        {
+          "lugar": "coban",
+          "texto": "Alta Verapaz",
+          "alto": 60,
+          "t": 19.2,
+          "hasta": 20.5
+        },
+        {
+          "lugar": "guastatoya",
+          "texto": "El Progreso",
+          "alto": 60,
+          "t": 20.2333,
+          "hasta": 21.5333
+        },
+        {
+          "lugar": "escuintla",
+          "texto": "Escuintla",
+          "alto": 60,
+          "t": 21.2,
+          "hasta": 22.5
+        },
+        {
+          "lugar": "guatemala",
+          "texto": "Guatemala",
+          "alto": 60,
+          "t": 22.1667,
+          "hasta": 23.4667
+        },
+        {
+          "lugar": "huehuetenango",
+          "texto": "Huehuetenango",
+          "alto": 30,
+          "t": 23.1667,
+          "hasta": 24.4667
+        },
+        {
+          "lugar": "epicentro",
+          "texto": "Epicentro",
+          "sub": "INSIVUMEH vía La Hora",
+          "alto": 110,
+          "t": 26.4,
+          "hasta": 33.1
+        },
+        {
+          "lugar": "mazatenango",
+          "texto": "Suchitepéquez",
+          "alto": 80,
+          "t": 27.1667,
+          "hasta": 33.1
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "corte-3",
+      "mundo": "corte",
+      "desde": 33.1,
+      "hasta": 39.3,
+      "camara": [
+        {
+          "mira": [
+            -400,
+            -420
+          ],
+          "mira_lev_m": 150,
+          "dist_m": 1850,
+          "azimut": 10,
+          "elevacion": 18,
+          "t": 33.1
+        },
+        {
+          "mira": [
+            -400,
+            -454
+          ],
+          "mira_lev_m": 200,
+          "dist_m": 2000,
+          "azimut": 4,
+          "elevacion": 13,
+          "t": 34.2333
+        },
+        {
+          "mira": [
+            -450,
+            -454
+          ],
+          "mira_lev_m": 240,
+          "dist_m": 2000,
+          "azimut": 5,
+          "elevacion": 11,
+          "t": 37.0
+        },
+        {
+          "mira": [
+            -450,
+            -454
+          ],
+          "mira_lev_m": 240,
+          "dist_m": 1950,
+          "azimut": 6,
+          "elevacion": 11,
+          "t": 38.8333
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "hundir",
+          "pieza": "corte",
+          "agua": false,
+          "vel": 1,
+          "dur": 4.6,
+          "sfx": "whoosh",
+          "t": 34.2333
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": "corte.placa",
+          "texto": "Placa de Cocos",
+          "sub": "Se hunde bajo Centroamérica",
+          "alto": 70,
+          "t": 34.0,
+          "hasta": 39.2333
+        },
+        {
+          "lugar": "corte.fosa",
+          "texto": "Fosa Mesoamericana",
+          "alto": 70,
+          "t": 36.7667,
+          "hasta": 39.3
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    },
+    {
+      "id": "casas-4",
+      "mundo": "casas",
+      "desde": 39.3,
+      "hasta": 52.8667,
+      "camara": [
+        {
+          "mira": [
+            0,
+            -8
+          ],
+          "azimut": 8,
+          "elevacion": 20,
+          "dist_m": 34,
+          "mira_lev_m": 2,
+          "t": 39.3
+        },
+        {
+          "mira": [
+            -0.5,
+            -17
+          ],
+          "azimut": 4,
+          "elevacion": 18,
+          "dist_m": 22,
+          "mira_lev_m": 1.4,
+          "t": 41.5333
+        },
+        {
+          "mira": [
+            3,
+            -18.5
+          ],
+          "azimut": 10,
+          "elevacion": 18,
+          "dist_m": 22,
+          "mira_lev_m": 1.4,
+          "t": 44.1333
+        },
+        {
+          "mira": [
+            0,
+            -4
+          ],
+          "azimut": 8,
+          "elevacion": 16,
+          "dist_m": 30,
+          "mira_lev_m": 2,
+          "t": 48.7667
+        },
+        {
+          "mira": [
+            0,
+            0
+          ],
+          "azimut": 8,
+          "elevacion": 16,
+          "dist_m": 34,
+          "mira_lev_m": 2,
+          "t": 50.0667
+        }
+      ],
+      "eventos": [
+        {
+          "tipo": "sacudircasas",
+          "pieza": "casas",
+          "intensidad": 0.25,
+          "danos": 0,
+          "polvo": false,
+          "personas": 4,
+          "acento": false,
+          "semilla": 9,
+          "dur": 2.0,
+          "t": 39.3
+        }
+      ],
+      "marcas": [
+        {
+          "lugar": [
+            -1,
+            -15.5
+          ],
+          "texto": "No correr: protegerse",
+          "sub": "CONRED",
+          "alto": 70,
+          "t": 41.3,
+          "hasta": 43.1
+        },
+        {
+          "lugar": [
+            3,
+            -15
+          ],
+          "texto": "La mochila lista",
+          "sub": "CONRED",
+          "alto": 90,
+          "t": 44.5667,
+          "hasta": 46.5667
+        }
+      ],
+      "transicion": "fundido",
+      "fundido_s": 0.6
+    }
+  ]
+}

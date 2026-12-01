@@ -1,0 +1,92 @@
+{
+ "tipo": "transmitir",
+ "clase": "evento",
+ "cuando": "la energía en una línea de alta tensión: sale de torre en torre, se junta con la de otras plantas en el nodo o las plantas se despachan",
+ "parametros": {
+  "pieza": {
+   "tipo": "pieza",
+   "piezas": [
+    "lineatransmision"
+   ],
+   "requerido": true,
+   "descripcion": "la lineatransmision por cuyos conductores corre la luz (sus mismas torres, flechas y pórticos). Cámara: salir, de costado o desde detrás de la salida (azimut = rumbo − 90, elevación 12–25°, dist_m 700–1000); juntar y despachar, mira = «<pieza>.nodo», elevación 25–40°, dist_m 800–1200"
+  },
+  "fase": {
+   "tipo": "texto",
+   "requerido": true,
+   "valores": [
+    "salir",
+    "juntar",
+    "despachar"
+   ],
+   "descripcion": "qué se ve en `dur`: salir (pulsos de luz salen de las barras de la subestación y corren por los tres conductores de torre en torre; cada torre destella al pasar y la línea queda encendida), juntar (por las llegadas corren pulsos desde las otras centrales y se juntan en las barras del nodo, que se encienden con un anillo de acento) o despachar (las otras centrales se encienden una tras otra en un orden fijo por la semilla de la pieza, ilustrativo, y su línea se enciende hasta el nodo). Lo encendido queda encendido; varias fases de la misma pieza se suman"
+  },
+  "desde": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "salir: de dónde salen (un lugar de la pieza: salida, torre-N, cerro, nodo, barras; con o sin «<pieza>.»; por defecto salida). juntar y despachar: qué central (central-a…d) o una lista; por defecto todas"
+  },
+  "hasta": {
+   "tipo": "texto",
+   "requerido": false,
+   "descripcion": "salir: hasta dónde llegan (torre-N, cerro, nodo, barras u horizonte, por defecto horizonte: la torre de detrás del último cerro). No aplica en juntar ni despachar"
+  },
+  "pulsos": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    1,
+    8
+   ],
+   "defecto": 3,
+   "descripcion": "cuántos pulsos corren uno tras otro por cada conductor (el primero enciende la línea a su paso); es dibujo, no un dato: no se rotula"
+  },
+  "vel": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.2,
+    3
+   ],
+   "defecto": 1,
+   "descripcion": "rapidez de los pulsos (didáctica: no es un flujo medido); 1 = la cabeza tarda ≈ 60 % de `dur` en salir o en juntarse"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "lineatransmision"
+ ],
+ "animado": "salir: una cabeza de luz con sus pulsos corre por los tres conductores desde las barras de la salida, enciende la línea detrás de ella y cada torre destella al pasar y queda como brasa; juntar: desde cada central corren pulsos por su llegada, las torres de la llegada destellan y, cuando llega la última cabeza, las barras del nodo se encienden y abren un anillo de acento; despachar: cada central destella con su anillo, una tras otra, y su línea se enciende hasta el nodo; lo encendido respira apenas y se queda",
+ "contiene": [
+  "los tres conductores de la línea principal encendidos detrás de la cabeza, con la flecha de cada vano",
+  "las cabezas y los pulsos que corren por los conductores",
+  "el destello y la brasa de cada torre al pasar la cabeza",
+  "las llegadas de las otras centrales encendidas hasta el nodo",
+  "las barras del nodo encendidas con su anillo de acento",
+  "el destello con anillo de cada central despachada, en orden fijo"
+ ],
+ "distancia_m": [
+  500,
+  1300
+ ],
+ "camara_prueba": {
+  "azimut": 235,
+  "elevacion": 30,
+  "dist": 1150
+ },
+ "base_prueba": "esquema_liso",
+ "ejemplo": {
+  "t": 0.6,
+  "dur": 5.0,
+  "tipo": "transmitir",
+  "pieza": "red",
+  "fase": "juntar",
+  "pulsos": 3,
+  "vel": 1
+ }
+}

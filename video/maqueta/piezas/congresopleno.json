@@ -1,0 +1,150 @@
+{
+ "tipo": "congresopleno",
+ "clase": "pieza",
+ "cuando": "congreso genérico (esquema) por fuera y por dentro: palacio sobre su avenida y hemiciclo abierto con curules, Junta, pantalla y palco: una ley que se vota",
+ "parametros": {
+  "lugar": {
+   "tipo": "lugar",
+   "requerido": true,
+   "descripcion": "el centro de la sala del pleno (un lugar del mundo, o [x, y] en metros en un esquema). La huella va de 12 m detrás de la sala a 46.5 m hacia la avenida (u) y ±27 m a los lados (v), por `tamano`"
+  },
+  "rumbo": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0,
+    360
+   ],
+   "defecto": 0,
+   "descripcion": "hacia dónde queda la avenida desde la sala (grados; 0 = este, 90 = norte): la fachada, la pantalla y la Junta miran hacia allá. La fachada de frente desde la calle: mira «<id>.fachada», azimut ≈ rumbo + 90, elevación 8–20°, dist_m 45–80; sobre la terraza hacia el hemiciclo (todo de un vistazo): mira «<id>.hemiciclo», azimut ≈ rumbo + 90, elevación 40–60°, dist_m 45–70; por el muro abierto (de lado): azimut ≈ rumbo, elevación 25–40°, dist_m 35–55; la pantalla: mira «<id>.pantalla», azimut ≈ rumbo + 90, elevación 15–30°, dist_m 14–24"
+  },
+  "tamano": {
+   "tipo": "numero",
+   "requerido": false,
+   "rango": [
+    0.6,
+    2
+   ],
+   "defecto": 1,
+   "descripcion": "escala del palacio, sus muebles y su gente (1 = medidas de un edificio real de este tipo; la gente va ×1.12 para leerse)"
+  },
+  "curules": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    60,
+    200
+   ],
+   "defecto": 160,
+   "descripcion": "cuántas curules (cada una con su diputado sentado) en gradas en semicírculo; las filas salen solas (3–8, unas 24 curules por fila en promedio) y se reparten en cuatro sectores entre tres pasillos. El número de filas y de curules por fila es un esquema: no es el del hemiciclo real"
+  },
+  "abierto": {
+   "tipo": "bool",
+   "requerido": false,
+   "defecto": true,
+   "descripcion": "sin el techo de la sala (maqueta de juguete: se ve el hemiciclo desde arriba). El muro lateral −v va siempre en corte, bajo; false pone una losa con linternilla"
+  },
+  "publico": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    20
+   ],
+   "defecto": 8,
+   "descripcion": "cuántas personas en el palco superior (sentadas en dos bancas, una de pie en el barandal) y, con 4 o más, unas pocas en el palco lateral chico"
+  },
+  "ujieres": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    6
+   ],
+   "defecto": 3,
+   "descripcion": "ujieres de pie junto a las puertas (la de arriba, las laterales, a los lados de la Junta); con 3 o más, uno camina de la puerta lateral a la Junta y vuelve, y se detiene mientras se vota (nadie entra ni sale). Ropa genérica: no afirma su vestimenta"
+  },
+  "transeuntes": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    12
+   ],
+   "defecto": 6,
+   "descripcion": "gente que pasa por las dos banquetas de la avenida (la del palacio y la de enfrente)"
+  },
+  "semilla": {
+   "tipo": "entero",
+   "requerido": false,
+   "rango": [
+    0,
+    100000
+   ],
+   "defecto": 1,
+   "descripcion": "el azar fijo: quién es hombre o mujer en cada curul, su ropa, quién escribe, gira o se pone de pie, qué ventanas se encienden de noche y quién del público se sienta dónde"
+  }
+ },
+ "escalas": [
+  "esquema"
+ ],
+ "motores": [
+  "three"
+ ],
+ "usa": [
+  "persona",
+  "mujer",
+  "carro",
+  "bus"
+ ],
+ "ejemplo": {
+  "id": "congreso",
+  "tipo": "congresopleno",
+  "lugar": [
+   0,
+   0
+  ],
+  "rumbo": 0,
+  "tamano": 1,
+  "curules": 160,
+  "abierto": true,
+  "publico": 8,
+  "ujieres": 3,
+  "transeuntes": 6,
+  "semilla": 1
+ },
+ "nivel": "escenario",
+ "contiene": [
+  "palacio legislativo genérico sobre una avenida del centro: bloque con alas de dos niveles de ventanas con marco, alféizar y cornisa, zócalo e imposta",
+  "frontispicio saliente con tres vanos altos entre machones, puertas al fondo, entablamento, cornisa y frontón liso (sin escudo ni texto) con su acrótera",
+  "terraza arriba con balaustrada (balaustres y pasamanos) y macetones",
+  "gradas de entrada con muretes, plaza con arriates y bancas, banqueta con juntas y bordillo, farolas, una bandera genérica en su asta",
+  "avenida de cuatro carriles con rayas, doble línea central y paso de cebra; carros y un bus que pasan; banqueta de enfrente con árboles",
+  "sala del pleno abierta (sin techo) con un muro lateral en corte: muro del fondo con pilastras, muro lateral con ventanales altos, puertas laterales y la puerta alta",
+  "hemiciclo de curules en gradas en semicírculo con la primera fila baja, tres pasillos con escalones y baranda en el pasillo alto",
+  "cada curul: escritorio con tapa y frente (que el evento enciende), consola de votación, micrófono, papeles y silla; su diputado sentado (hombres y mujeres genéricos, instanciados)",
+  "estrado de la Junta Directiva con mesa corrida de 9 puestos (el del centro más alto), sillas de respaldo alto, micrófonos, lámparas, papeles, el mazo y el cartapacio",
+  "tribuna en el pozo y dos mesas de taquígrafas",
+  "pantalla grande en el muro del fondo con tres pistas y su seña de color (a favor, en contra, ausentes) donde el evento hace crecer tres barras; sin texto",
+  "palco superior en voladizo con barandal, ménsulas y dos bancas de público; palco lateral chico",
+  "ujieres de pie junto a las puertas"
+ ],
+ "animado": "los diputados giran la cabeza, escriben y alguno se pone de pie a hablar (más con la fase «sesionar»; todos sentados mientras se vota); la Junta gira apenas; un ujier camina de la puerta lateral a la Junta y vuelve (se detiene durante la votación); el público del palco mira y gira; gente que pasa por las banquetas; carros y un bus por la avenida; la bandera ondea y los árboles se mecen; de noche ventanas, vestíbulo, apliques, lámparas de la Junta, luces del palco y farolas encendidas",
+ "gente": true,
+ "distancia_m": [
+  10,
+  130
+ ],
+ "caja_m": [
+  58.5,
+  54,
+  17.5
+ ],
+ "poses": [
+  "sentado",
+  "sentado_escribir",
+  "de_pie",
+  "hablar",
+  "caminar"
+ ]
+}

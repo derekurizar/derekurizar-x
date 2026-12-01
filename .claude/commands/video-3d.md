@@ -65,7 +65,11 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    `args.datos` = lo que sumaste.
    Los avisos `NÚCLEO` del Workflow son cambios que el constructor no pudo hacer en `motor.js`: anótalos en «Mejoras al
    framework».
-8. **Voz.** Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Video 3D · <slug>».
+8. **Voz.** **Antes de gastar créditos, el mapa** (C3D20; usuario, 2026-11-30: el mapa del país es un momento, primero
+   se ve la cosa en 3D como es): lee la línea «mapa del país: X s (Y %)» de `video3d.py guion <TRABAJO> --check`. Si
+   trae `AVISO C3D20` (un mapa con `mapa_razon` que pasa de 30 % del video), enséñale al usuario el storyboard, los
+   segundos y la razón, y espera su sí; si no lo convence, vuelve al Workflow con esas notas.
+   Sigue `referencias/fragmentos/voz-mcp.md` con `<script>` = `video3d.py` y el flow «Video 3D · <slug>».
    Luego `python3 scripts/video3d.py escuchar <TRABAJO>` (V11: whisper transcribe la voz sin el guion; una falta se
    arregla con una retoma de esa escena). Con `sin-voz`: `video3d.py voz-falsa <TRABAJO>` (sin escucha).
 9. **Tiempos, render y montaje.** En un comando: `python3 scripts/video3d.py producir <TRABAJO>` (`tiempos` → `escuchar` →

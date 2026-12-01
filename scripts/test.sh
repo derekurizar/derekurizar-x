@@ -2631,6 +2631,7 @@ paso "resto · costos y agenda (costo.py --registrar → memoria/costos.json, M2
 paso "maqueta3d.py catalogo --check: design/sets3d/vocabulario.json al día con las fichas" python3 scripts/maqueta3d.py catalogo --check
 paso "vocabulario de la maqueta: catálogo, fichas, validador genérico, Blender solo-three y módulos del proyecto" python3 scripts/pruebas/maqueta_registro.py
 paso "/video-3d · modos pueblo y relieve: la forma del dato elige la escena, reparto de cada 100 exacto, gates PB y RL" python3 scripts/pruebas/video3d_modos.py
+paso "/noticia-express · modo express de /video-3d: frescura, hecho central, preliminar con su corte, atribución, magnitud, sensibles, duración, plantilla, caption y lo dibujado (NX1–NX10 con sus negativos)" python3 scripts/pruebas/express.py
 paso "maqueta_orquestacion.py: el lint del constructor muerde, nadie lista tipos a mano, video3d.js y plano.js" python3 scripts/pruebas/maqueta_orquestacion.py
 paso "maqueta_modulo.py check --sin-render sobre eventos/onda y piezas/ruta" bash -c "python3 scripts/maqueta_modulo.py check eventos/onda --sin-render >/dev/null && python3 scripts/maqueta_modulo.py check piezas/ruta --sin-render >/dev/null"
 if [[ "$RAPIDO" == "1" ]]; then echo "SKIP   maqueta_modulo.py pureza con render (RAPIDO=1)"; else
@@ -2661,6 +2662,7 @@ paso "node --check explica.js (envuelto en async function)" check_js explica.js
 paso "node --check youtube.js (envuelto en async function)" check_js youtube.js
 paso "node --check plano.js (envuelto en async function)" check_js plano.js
 paso "node --check video3d.js (envuelto en async function)" check_js video3d.js
+paso "node --check express.js (envuelto en async function)" check_js express.js
 paso "check_workflows.py (PALETAS, PLANTILLAS, HOOKS, BEATS, REQ, pesoX, MODOS, gráficos del informe W7–W8, bloque común W9, espejos de video.js W10, de historia.js W12 y de explica.js con su tabla MODOS W13)" python3 scripts/check_workflows.py
 
 echo

@@ -1,0 +1,30 @@
+{
+ "tipo": "votarpleno",
+ "clase": "evento",
+ "cuando": "una votación en un congresopleno por fases: sesiona, las curules se encienden y crecen tres barras, el umbral, el mazo y el decreto sale a la calle",
+ "parametros": {
+  "pieza": {"tipo": "pieza", "piezas": ["congresopleno"], "requerido": true, "descripcion": "el congreso (una congresopleno). Cámara: «<pieza>.hemiciclo» (azimut ≈ rumbo + 90, elevación 40–60°, dist_m 45–70) para sesionar y votar; «<pieza>.pantalla» (dist_m 14–24) para umbral; «<pieza>.presidencia» (dist_m 8–14) para aprobar; para enviar, de «<pieza>.junta» a «<pieza>.entrada» (o un plano alto que vea la sala y la calle)"},
+  "fase": {"tipo": "texto", "requerido": true, "valores": ["sesionar", "votar", "umbral", "aprobar", "enviar"], "descripcion": "qué se ve en `dur`: sesionar (el hemiciclo se llena de vida y la pantalla se aviva), votar (las curules se encienden una tras otra al azar: a favor en el acento, en contra en el secundario apagado, ausentes a oscuras; las tres barras crecen a la vez), umbral (la marca de `umbral` en la barra a favor; si a_favor ≥ umbral, la barra la cruza y destella), aprobar (quien preside baja el mazo y las curules a favor laten una vez) o enviar (el cartapacio cruza el hemiciclo, sale por la puerta y llega a la banqueta: el decreto va al Ejecutivo). Lo cumplido queda; desde umbral los votos ya están encendidos"},
+  "a_favor": {"tipo": "entero", "requerido": false, "rango": [0, 200], "descripcion": "curules a favor (dato crudo; requerido en votar, umbral y aprobar): se encienden exactamente esas"},
+  "en_contra": {"tipo": "entero", "requerido": false, "rango": [0, 200], "defecto": 0, "descripcion": "curules en contra (dato crudo)"},
+  "ausentes": {"tipo": "entero", "requerido": false, "rango": [0, 200], "defecto": 0, "descripcion": "curules ausentes (dato crudo): a oscuras y, con `vacias`, sin su diputado. a_favor + en_contra + ausentes ≤ curules de la pieza; las que sobran quedan neutras"},
+  "umbral": {"tipo": "entero", "requerido": false, "rango": [0, 200], "defecto": 81, "descripcion": "cuántos votos hacían falta (dato crudo): la marca en la barra a favor"},
+  "vel": {"tipo": "numero", "requerido": false, "rango": [0.2, 3], "defecto": 1, "descripcion": "rapidez: en votar, qué parte de `dur` tarda en encenderse todo (0.85/vel); en aprobar, el golpe del mazo"},
+  "semilla": {"tipo": "entero", "requerido": false, "rango": [0, 100000], "defecto": 1, "descripcion": "qué curul vota qué y en qué orden se encienden (al azar, sin bancadas): la MISMA en todas las fases de una votación"},
+  "vacias": {"tipo": "bool", "requerido": false, "defecto": true, "descripcion": "las curules de los ausentes, sin su diputado desde el principio del video (el estado de la sala, no una animación)"},
+  "marca": {"tipo": "bool", "requerido": false, "defecto": true, "descripcion": "en aprobar y enviar, la marca del umbral sigue en la pantalla"}
+ },
+ "escalas": ["esquema"],
+ "motores": ["three"],
+ "usa": ["congresopleno"],
+ "adelanto": {"s": 0.3},
+ "animado": "las curules se encienden una tras otra con un resplandor; tres barras crecen en la pantalla; la marca del umbral entra y la barra destella al cruzarla; el mazo sube y golpea con un destello y las curules a favor laten; el cartapacio en el acento vuela con su estela de la mesa a la calle",
+ "contiene": [
+  "el encendido de cada curul en tres estados (a favor, en contra, ausente) con su resplandor",
+  "las tres barras de la pantalla, que crecen con lo encendido",
+  "la marca del umbral y el destello de la barra",
+  "el golpe del mazo con su destello y el latido de las curules a favor",
+  "el cartapacio con su estela, de la mesa de la Junta a la banqueta"
+ ],
+ "ejemplo": {"t": 0.6, "dur": 4.0, "tipo": "votarpleno", "pieza": "congreso", "fase": "votar", "a_favor": 112, "en_contra": 21, "ausentes": 27, "umbral": 81, "vel": 1, "semilla": 1}
+}
