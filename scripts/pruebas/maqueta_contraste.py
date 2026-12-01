@@ -134,7 +134,9 @@ def main():
     base, _ = M3.revisar_m(copy.deepcopy(fx), ["9:16", "4:5"])
     f2, a2 = M3.revisar_m(dict(copy.deepcopy(fx), oficio=2), ["9:16", "4:5"])
     ok(not contraste(f2), "el fixture (noche) con oficio 2 no debe fallar por contraste: %r" % contraste(f2)[:1])
-    ok(sorted(f2) == sorted(base), "el fixture con oficio 2 conserva las fallas del de oficio 1")
+    # (sin M3D4/M3D6: con oficio 2 la cámara es continua, m596, y lo que se ve a lo largo del vuelo cambia)
+    sin_vuelo = lambda fs: sorted(x for x in fs if not re.match(r"M3D[46]\b", x))   # noqa: E731
+    ok(sin_vuelo(f2) == sin_vuelo(base), "el fixture con oficio 2 conserva las fallas del de oficio 1")
 
     # ── negativo: la plaza de día sin la placa de la cifra; con la placa pasa
     f_plaza, _ = M3.revisar_m(plaza(2), ["9:16", "4:5"])

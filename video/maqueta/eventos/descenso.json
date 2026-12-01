@@ -1,6 +1,7 @@
 {
  "tipo": "descenso",
  "clase": "evento",
+ "sfx": "erupcion",
  "cuando": "un flujo piroclástico baja en pulsos por una barranca desde el cráter, deja el depósito gris y, si se desborda, cubre unos lugares",
  "parametros": {
   "pieza": {

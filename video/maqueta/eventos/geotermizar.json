@@ -1,6 +1,7 @@
 {
  "tipo": "geotermizar",
  "clase": "evento",
+ "sfx": "vapor",
  "cuando": "una geotérmica binaria por fases: se abre la ladera, brilla el yacimiento, el fluido sube, se separa, mueve la turbina y vuelve por la reinyección",
  "parametros": {
   "pieza": {

@@ -1,6 +1,7 @@
 {
  "tipo": "energizarbarrio",
  "clase": "evento",
+ "sfx": "corriente",
  "cuando": "la luz llega a un barrio por tramos: subestación, media en los postes, transformador del poste, acometida, la casa y la cuadra",
  "parametros": {
   "pieza": {

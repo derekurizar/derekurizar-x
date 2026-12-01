@@ -1,6 +1,7 @@
 {
  "tipo": "agrietarvia",
  "clase": "evento",
+ "sfx": "crujido",
  "cuando": "el asfalto de un tramo de carretera se raja: fisuras que nacen en un punto y corren de borde a borde por los carriles, sin hundimiento ni grada",
  "parametros": {
   "pieza": {

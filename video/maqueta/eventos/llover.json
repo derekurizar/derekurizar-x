@@ -1,6 +1,7 @@
 {
  "tipo": "llover",
  "clase": "evento",
+ "sfx": "trueno",
  "cuando": "lluvia de días sobre un área (un temporal, un huracán que no entra): nubes, cortinas de lluvia y suelo que se tiñe; bruma 0 = sin tapar el relieve",
  "parametros": {
   "area": {

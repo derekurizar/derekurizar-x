@@ -1,6 +1,7 @@
 {
  "tipo": "restablecer",
  "clase": "evento",
+ "sfx": "corriente",
  "cuando": "el regreso tras un apagón total, por fases sobre una islasred: arranque en negro, energizar, sincronizar islas, recerrar y energía auxiliar",
  "parametros": {
   "pieza": {

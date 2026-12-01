@@ -84,9 +84,26 @@ def oficio(m):
         return 1
 
 
+SFX_CALLA = "ninguno"   # m608: `sfx: "ninguno"` (o null) calla el sonido por defecto de un evento
+
+
+def sfx_de(o, of=1, clase="evento"):
+    """m608 · el efecto que suena con un evento (o con una marca, anotación, titular, cifra…): el suyo; un EVENTO sin la
+    clave `sfx` y con oficio ≥ 2 suena con el de su ficha (`sfx` de video/maqueta/eventos/<tipo>.json); `sfx: null` o
+    «ninguno» lo calla. Con oficio 1, exactamente lo de antes (solo el suyo). → id o None."""
+    if not isinstance(o, dict):
+        return None
+    if "sfx" in o:
+        v = o.get("sfx")
+        return v if v and v != SFX_CALLA else None
+    if clase == "evento" and of >= 2:
+        return (ficha(o.get("tipo"), "evento") or {}).get("sfx") or None
+    return None
+
+
 TIPOS_PARAM = ("numero", "entero", "texto", "bool", "lugar", "lugares", "pieza", "puntos", "lista", "posicion", "ancla", "anclas", "claves", "mezcla", "circulos", "lista_objetos", "lista_numeros")
 COMUNES = {"pieza": ("id", "tipo"), "evento": ("tipo", "t", "dur", "sfx"), "anotacion": ("tipo", "t", "hasta", "sfx"),   # campos comunes (no van en la ficha)
-           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar", "notas")}   # escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298; notas: texto libre del director (m535)
+           "mundo": ("escala", "lugares", "piezas", "capas", "escena", "hora", "hora_razon", "ambiente", "suelo", "mar", "notas", "sonido")}   # sonido: la cama del mundo (m608; `ambiente` es VISUAL); escena: la ficha de la escena viva (video3d.py, C3D14); suelo/mar: m298; notas: texto libre del director (m535)
 # capas del dibujo del terreno que el guion puede apagar (mundo.capas; por defecto todas encendidas). Hoy las usa el
 # estilo `plano`: curvas de nivel, líneas del fondo del mar y retícula de paralelos y meridianos (usuario, 2026-11-15:
 # con `plano` se pregunta siempre si se quieren todas o una versión limpia)
@@ -338,8 +355,29 @@ ZONAS = {
             "seguir_y": 84, "seguir_der": 85, "cierre_y": 190, "cierre_gap": 56, "frase_px": 72, "red_px": 52, "red_txt": 42,
             "red_gap": 14, "sombra_arriba": 420, "sombra_abajo": 620, "centro_y": 650},
 }
+# m599 · LA PORTADA se compone para sí misma (oficio ≥ 2): no lleva subtítulos, así que la fila (ESQUEMA · @handle), el pie
+# y lo más bajo de una cifra bajan casi al borde y el punto que mira la cámara cae en el centro de lo que queda libre entre
+# el titular y esa fila (no en el `centro_y` del video, que sube al sujeto para dejar sitio a los subtítulos). Lo calcula
+# zona_portada(); video3d.portada lo pone en la copia de la maqueta que dibuja (`portada: {formato: {…}}`) y resolver lo
+# aplica solo con oficio ≥ 2: la portada de un trabajo anterior se ve como siempre.
+ZONA_PORTADA = {"9:16": {"fila_y": 1716, "pie_y": 1770, "cifra_fin": 1660, "fin_marcas": 1690},
+                "4:5": {"fila_y": 1236, "pie_y": 1290, "cifra_fin": 1196, "fin_marcas": 1220}}
+CAMPOS_PORTADA = ("centro_y", "fila_y", "pie_y", "cifra_fin", "fin_marcas")
+
+
+def zona_portada(formato, titular=None):
+    """m599 · lo que la portada cambia de la zona de `formato`: la fila, el pie y la cifra abajo, y `centro_y` en el centro
+    del hueco entre la caja del titular (`titular`: {kicker, texto}, el de la portada; sin él, dos renglones) y la fila.
+    {} en modo pieza (la maqueta alojada en otro flujo no tiene portada)."""
+    if formato not in ZONA_PORTADA:
+        return {}
+    Z = dict(ZONAS[formato], **ZONA_PORTADA[formato])
+    y1 = CT.caja_titular(Z, titular or {"kicker": "X", "texto": "X" * 40})[3]
+    return dict(ZONA_PORTADA[formato], centro_y=int(round((y1 + 40 + Z["fin_marcas"]) / 2.0)))
+
+
 CARPETA = {"9:16": "9x16", "4:5": "4x5"}
-MARGEN_PIEZA = 40      # px: en modo pieza las marcas guardan este margen con los bordes del lienzo
+MARGEN_PIEZA = 40     # px: en modo pieza las marcas guardan este margen con los bordes del lienzo
 TRABADO_S = 1.5       # M3D14: lo que la cámara sigue no se queda quieto más de esto
 SEPARACION_PX = 60     # M3D11: lo mínimo entre el ancla de una marca y la pieza de la que se declara separada
 
@@ -426,6 +464,20 @@ def capa_de(estilo_id, of=1):
     for n in sorted(por, key=int):
         if int(n) <= of:
             c.update(por[n])
+    return c
+
+
+def cfg_de(est, of=1):
+    """El `cfg` del motor de un estilo (estilos.json) tal como rige con el oficio `of`: `cfg.oficio` = {"2": {clave: valor}}
+    pisa esas claves SOLO en una maqueta con `oficio` ≥ 2 (m597, m598, m603: sombras, contacto, pie, luz de cielo y tinta
+    suavizada; m602, el grano, se midió y quedó como estaba); un valor que es un objeto se FUNDE con el del estilo (`tinta: {ss: 2}` conserva su `px`). Una maqueta
+    anterior ve el cfg de siempre (sin la clave `oficio`)."""
+    c = dict(est.get("cfg") or {})
+    por = c.pop("oficio", None) or {}
+    for n in sorted(por, key=int):
+        if int(n) <= of:
+            for k, v in por[n].items():
+                c[k] = dict(c[k], **v) if isinstance(v, dict) and isinstance(c.get(k), dict) else v
     return c
 
 
@@ -619,10 +671,91 @@ def punto_en_s(cad, s):
 
 
 # ---------- cámara y proyección (la misma función que motor.js) ----------
+# LA CÁMARA CONTINUA (m596, oficio ≥ 2). Las claves resueltas de una maqueta de oficio 2 llevan `curva: 2` (lo pone
+# `resolver`; viaja a motor.js, que repite esta cuenta en `camaraEn`: scripts/pruebas/maqueta_camara.py exige que las dos
+# den el mismo número). Sin `curva`, la cámara de siempre: cada vuelo entre dos claves con e = −(cos πu − 1)/2 (velocidad
+# CERO en cada clave). Con `curva: 2`, cada parámetro (lo que mira x/y/alt, azimut, elevación, fov y el LOGARITMO de la
+# distancia: el acercamiento se reparte parejo) es una Hermite cúbica MONÓTONA por las claves:
+#   · una clave intermedia es un PUNTO DE PASO: su velocidad es la media armónica (con los pesos de PCHIP) de las pendientes
+#     de los dos vuelos que une, y nunca más de CURVA_TOPE (1.5) veces la menor → entre dos claves el valor no sale del
+#     intervalo que definen (sin sobrepaso: Fritsch–Carlson pide ≤ 3) y el pico de velocidad de un vuelo es ≤ 1.5 veces su
+#     media (con la curva de siempre es π/2 ≈ 1.57: lo que hoy pasa M3D3 lo sigue pasando);
+#   · velocidad cero (sale y llega suave) en la primera y la última clave, en la que lleve `para: true`, en la que SIGUE
+#     a algo que se mueve o es vecina de una que lo sigue (en lo que mira: el punto sale de dónde está el móvil en t) y,
+#     por parámetro, donde el movimiento cambia de sentido o uno de los dos vuelos no lo mueve: dos claves seguidas con el
+#     mismo valor dan un vuelo EXACTAMENTE quieto (las pausas escritas se respetan).
+CURVA_TOPE = 1.5
+CURVA_PARAMS = ("x", "y", "alt", "azimut", "elevacion", "fov", "ldist")
+
+
+def _curva_v(k, p):
+    return math.log(max(k["dist"], 1e-9)) if p == "ldist" else k[p]
+
+
+def curva_tg(claves, i, p):
+    """La velocidad (unidades del parámetro `p` por segundo) con que la cámara continua pasa por la clave i."""
+    if i <= 0 or i >= len(claves) - 1:
+        return 0.0
+    a, b, c = claves[i - 1], claves[i], claves[i + 1]
+    if b.get("para") or (p in ("x", "y", "alt") and (a.get("sigue") or b.get("sigue") or c.get("sigue"))):
+        return 0.0   # lo que mira junto a algo que se mueve: el vuelo vecino interpola el móvil en t, no un punto fijo
+    h0, h1 = b["t"] - a["t"], c["t"] - b["t"]
+    if h0 <= 0 or h1 <= 0:
+        return 0.0
+    vb = _curva_v(b, p)
+    d0, d1 = (vb - _curva_v(a, p)) / h0, (_curva_v(c, p) - vb) / h1
+    if d0 * d1 <= 0:
+        return 0.0
+    w0, w1 = 2 * h1 + h0, h1 + 2 * h0
+    m = (w0 + w1) / (w0 / d0 + w1 / d1)
+    tope = CURVA_TOPE * min(abs(d0), abs(d1))
+    return max(-tope, min(tope, m))
+
+
+def curva_pico(claves, i, p):
+    """El pico de |velocidad| del parámetro `p` (por segundo) en el vuelo de la clave i a la i + 1 de una cámara continua
+    (la derivada de la Hermite es una parábola: el pico está en un extremo o en su vértice). M3D3 lo mide con esto."""
+    a, b = claves[i], claves[i + 1]
+    h = b["t"] - a["t"]
+    if h <= 0:
+        return 0.0
+    d, ma, mb = (_curva_v(b, p) - _curva_v(a, p)) / h, curva_tg(claves, i, p), curva_tg(claves, i + 1, p)
+    q2, q1 = 3 * (ma + mb) - 6 * d, 6 * d - 4 * ma - 2 * mb            # v(u) = ma + q1·u + q2·u²
+    pico = max(abs(ma), abs(mb))
+    if abs(q2) > 1e-12 and 0 < -q1 / (2 * q2) < 1:
+        pico = max(pico, abs(ma - q1 * q1 / (4 * q2)))
+    return pico
+
+
+def _camara_continua(claves, i, t):
+    a, b = claves[i], claves[min(i + 1, len(claves) - 1)]
+    h = b["t"] - a["t"]
+    u = min(1, max(0, (t - a["t"]) / h)) if h > 0 else 0
+    h01, h10, h11 = u * u * (3 - 2 * u), u * (1 - u) * (1 - u), u * u * (u - 1)
+    j = min(i + 1, len(claves) - 1)
+    mueve = bool(a.get("sigue") or b.get("sigue"))
+    # el punto que mira cada clave: fijo, o —si sigue algo que se mueve— dónde está eso en t
+    pa, pb = (a["_pos"](t) if a.get("_pos") else (a["x"], a["y"], a["alt"])), (b["_pos"](t) if b.get("_pos") else (b["x"], b["y"], b["alt"]))
+    c = {}
+    for p in CURVA_PARAMS:
+        n = ("x", "y", "alt").index(p) if p in ("x", "y", "alt") else -1
+        va, vb = (pa[n], pb[n]) if n >= 0 else (_curva_v(a, p), _curva_v(b, p))
+        v = va + (vb - va) * h01 + h * (h10 * curva_tg(claves, i, p) + h11 * curva_tg(claves, j, p))
+        if not (mueve and n >= 0):
+            v = min(max(va, vb), max(min(va, vb), v))             # sin sobrepaso, tampoco por redondeo
+        c[p] = v
+    d = min(max(a["dist"], b["dist"]), max(min(a["dist"], b["dist"]), math.exp(c.pop("ldist"))))
+    c["dist"], c["dist_km"] = d, d * (a["dist_km"] / a["dist"] if a["dist"] else 0.0)
+    c["cerca"] = a.get("cerca", 0.5)
+    return c
+
+
 def camara_en(claves, t):
     i = 0
     while i < len(claves) - 2 and t > claves[i + 1]["t"]:
         i += 1
+    if claves[0].get("curva") == 2:
+        return _camara_continua(claves, i, t)
     a, b = claves[i], claves[min(i + 1, len(claves) - 1)]
     u = min(1, max(0, (t - a["t"]) / (b["t"] - a["t"]))) if b["t"] > a["t"] else 0
     e = -(math.cos(math.pi * u) - 1) / 2
@@ -633,6 +766,27 @@ def camara_en(claves, t):
         c[k] = pa[i] + (pb[i] - pa[i]) * e
     c["cerca"] = a.get("cerca", 0.5)
     return c
+
+
+TOPES_CAMARA = (("paneo", 0.85), ("giro", 45.0), ("cabeceo", 30.0), ("zoom", 1.1))   # M3D3: por segundo (paneo: en distancias de cámara)
+
+
+def velocidades_camara(cam, n):
+    """M3D3 del vuelo de la clave resuelta n a la n + 1 → [(nombre, pico, tope)]. Con la curva de siempre el pico es π/2
+    veces la media del vuelo; con la cámara continua (`curva: 2`), el pico de su curva (`curva_pico`: entre 1 y 1.5 veces
+    la media, así que un vuelo que pasa con la curva de siempre pasa también con la continua). El paneo se mide en
+    distancias de cámara (la media geométrica de las dos claves) y el zoom en logaritmo, como siempre."""
+    a, b = cam[n], cam[n + 1]
+    dt = max(1e-9, b["t"] - a["t"])
+    dmed = math.sqrt(max(1e-12, a["dist"] * b["dist"]))
+    if a.get("curva") == 2:
+        v = {"paneo": math.hypot(curva_pico(cam, n, "x"), curva_pico(cam, n, "y")) / dmed, "giro": curva_pico(cam, n, "azimut"),
+             "cabeceo": curva_pico(cam, n, "elevacion"), "zoom": curva_pico(cam, n, "ldist")}
+    else:
+        pico = math.pi / 2
+        v = {"paneo": math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / dmed / dt * pico, "giro": abs(b["azimut"] - a["azimut"]) / dt * pico,
+             "cabeceo": abs(b["elevacion"] - a["elevacion"]) / dt * pico, "zoom": abs(math.log(max(1e-12, b["dist"]) / max(1e-12, a["dist"]))) / dt * pico}
+    return [(k, v[k], tope) for k, tope in TOPES_CAMARA]
 
 
 def ojo_de(c):
@@ -753,6 +907,12 @@ def resolver(m, formato, avisos=None):
              "@texto": tokens["noche"]["texto"], "@tinta": tokens["noche"]["tinta_sobre_acento"]}
     color = lambda v: roles.get(v, v)
     Z = zona_de(formato); Z["velo"] = est["capa"]["velo"]
+    if oficio(m) >= 2 and isinstance(m.get("portada"), dict) and isinstance(m["portada"].get(formato), dict) and not Z.get("pieza"):
+        # m599 · la copia que dibuja la portada (video3d.portada) trae su zona propia: centro_y, fila, pie y cifra
+        for k, v in m["portada"][formato].items():
+            if k not in CAMPOS_PORTADA or not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 < v < Z["H"]:
+                raise Falla("M3D1", "portada.%s.%s: va un número de píxeles dentro del lienzo (campos: %s)" % (formato, k, ", ".join(CAMPOS_PORTADA)))
+            Z[k] = v
     alt_km = S.suelo                                     # altura del suelo en unidades del mundo (pais: km), ya exagerada
 
     # lugares: los del set, los que PUBLICAN las piezas (`_lugares`: «<id de la pieza>.<lugar>» siempre y «<lugar>» si
@@ -879,11 +1039,18 @@ def resolver(m, formato, avisos=None):
     X.protagonista = prota
 
     # eventos: igual que las piezas (ficha + reglas del tipo); el adelanto de la portada lo dice la ficha
-    catalogo_sfx = {e["id"] for e in cargar_json(os.path.join(RAIZ, "design", "sfx", "catalogo.json"))["efectos"]}
+    catalogo_sfx = {e["id"]: e.get("clase", "interfaz") for e in cargar_json(os.path.join(RAIZ, "design", "sfx", "catalogo.json"))["efectos"]}
 
     def sfx_ok(o, que):
-        if o.get("sfx") and o["sfx"] not in catalogo_sfx:
+        if o.get("sfx") and o["sfx"] != SFX_CALLA and o["sfx"] not in catalogo_sfx:
             raise Falla("M3D2", "%s: el efecto «%s» no está en design/sfx/catalogo.json" % (que, o["sfx"]))
+        if o.get("sfx") and catalogo_sfx.get(o["sfx"]) == "ambiente":   # m608: una cama no es un golpe
+            raise Falla("M3D2", "%s: «%s» es una cama de ambiente (va en `mundo.sonido`), no el efecto de un momento" % (que, o["sfx"]))
+
+    son = (m.get("mundo") or {}).get("sonido")   # m608: la cama del mundo, una de la clase ambiente o «ninguno»
+    if son is not None and son != SFX_CALLA and catalogo_sfx.get(son) != "ambiente":
+        raise Falla("M3D2", "mundo.sonido «%s» no es una cama de ambiente de design/sfx/catalogo.json (hay: %s, o «ninguno»)"
+                    % (son, ", ".join(sorted(i for i, c in catalogo_sfx.items() if c == "ambiente"))))
 
     eventos = X.eventos
     for n, e in enumerate(m.get("eventos") or []):
@@ -936,6 +1103,8 @@ def resolver(m, formato, avisos=None):
         if k.get(campo) is None and k.get(otro) is not None:
             raise Falla("M3D3", "cámara, clave %d: en un mundo de escala %s la distancia va en `%s` (%s), no en `%s`" % (n, S.escala, campo, CF["unidad"], otro))
         d = float(k.get(campo, 0))
+        if k.get("para") is not None and not isinstance(k["para"], bool):
+            raise Falla("M3D3", "cámara, clave %d: `para` es true o false (true: la cámara se detiene en esta clave; con `oficio` ≥ 2 las demás claves intermedias son puntos de paso)" % n)
         el = 89.0 if k.get("cenital") is True else float(k.get("elevacion", 0))
         # `mira_lev_m`: la cámara mira a esa altura sobre el suelo (la copa de un árbol, la pluma de una grúa, media ladera)
         lev_c = float(k.get("mira_lev_m", 0) or 0) / S.unidad_m
@@ -945,6 +1114,12 @@ def resolver(m, formato, avisos=None):
         clave = {"t": float(k.get("t", -1)), "x": l["x"], "y": l["y"], "alt": round(alt_km(l["x"], l["y"]) + lev_c, 3), "lev": round(lev_c, 4),
                  "dist": d, "dist_km": d * S.km, "cerca": CF["cerca"], "azimut": float(k.get("azimut", 0)), "elevacion": el,
                  "fov": float(k.get("fov", 50))}
+        if oficio(m) >= 2:
+            # m596 · la cámara continua: `curva: 2` en cada clave resuelta (camara_en y camaraEn de motor.js la leen de aquí);
+            # `para: true` detiene la cámara en esa clave. Una maqueta anterior no lleva ninguna de las dos: la curva de siempre
+            clave["curva"] = 2
+            if k.get("para") is True:
+                clave["para"] = True
         if sigue:
             clave["sigue"] = sigue
             clave["_pos"] = (lambda A, lv: (lambda t: (lambda q: (q[0], q[1], alt_km(q[0], q[1]) + lv))(MV.ancla_en(A, t, X.moviles))))(sigue, lev_c)
@@ -1034,7 +1209,7 @@ def resolver(m, formato, avisos=None):
         capa["cierre"] = {"t": t0, "frase": ci.get("frase") or "", "palabras": pal_c, "redes": ci.get("redes") or [],
                           "t_redes": round(float(ci.get("t_redes", fin_frase + 0.35)), 3), "sfx": ci.get("sfx"),
                           "nota": str(ci.get("nota") or "").strip()}   # una serie 3D, desde la parte 2: «Empieza por la Parte 1 · …»
-    cfg = dict(est["cfg"])
+    cfg = cfg_de(est, of)   # m597–m603: con oficio ≥ 2 rige `cfg.oficio` del estilo
     # LA HORA (mundo.hora, sobre un estilo que declare `horas`): el cielo, la luz, el tinte, las luces encendidas, las estrellas
     hora = mundo.get("hora")
     colores_est = dict(est["colores"])
@@ -1161,15 +1336,14 @@ def gates_formato(m, R):
         for campo, (lo, hi, u, nombre) in rangos.items():
             if not lo <= k[campo] <= hi:
                 F("M3D3", "clave %d: `%s` = %g fuera de rango (%g–%g %s%s)" % (n, nombre, k[campo], lo, hi, u, "" if campo != "dist" else " en un mundo de escala %s" % S.escala))
-    # velocidad tope por tramo (el pico de la curva es π/2 veces la media) y el ojo por encima del relieve
+    # velocidad tope por tramo (el pico de la curva es π/2 veces la media; con la cámara continua, el de su curva:
+    # `velocidades_camara`) y el ojo por encima del relieve
+    arreglos = {"paneo": "aleja las claves en t o acerca los puntos que mira", "giro": "reparte el giro de azimut en más segundos (tope 45°/s)",
+                "cabeceo": "reparte el cambio de elevación en más segundos (tope 30°/s)", "zoom": "reparte el cambio de %s en más segundos (tope ×3 por segundo)" % CF["campo"]}
     for n, (a, b) in enumerate(zip(cam, cam[1:])):
-        dt, pico = b["t"] - a["t"], math.pi / 2
-        dmed = math.sqrt(a["dist"] * b["dist"])
-        v = {"paneo": (math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / dmed / dt * pico, 0.85, "aleja las claves en t o acerca los puntos que mira"),
-             "giro": (abs(b["azimut"] - a["azimut"]) / dt * pico, 45, "reparte el giro de azimut en más segundos (tope 45°/s)"),
-             "cabeceo": (abs(b["elevacion"] - a["elevacion"]) / dt * pico, 30, "reparte el cambio de elevación en más segundos (tope 30°/s)"),
-             "zoom": (abs(math.log(b["dist"] / a["dist"])) / dt * pico, 1.1, "reparte el cambio de %s en más segundos (tope ×3 por segundo)" % CF["campo"])}
-        for nombre, (val, tope, arreglo) in v.items():
+        dt = b["t"] - a["t"]
+        for nombre, val, tope in velocidades_camara(cam, n):
+            arreglo = arreglos[nombre]
             if val > tope * 1.001:
                 F("M3D3", "cámara, de la clave %d a la %d (%.1f s): %s demasiado rápido (%.2f, tope %.2f): marea; %s" % (n, n + 1, dt, nombre, val, tope, arreglo))
     paso = 0.1
@@ -2094,8 +2268,14 @@ def cargar_texto(ruta):
 
 def efectos_de(m):
     if TR.es_tramos(m):
-        return TR.efectos(m)
+        return TR.efectos(m, sys.modules[__name__])
     C = m.get("capa") or {}
+    if oficio(m) >= 2:   # m608: los eventos sin `sfx` suenan con el de su ficha; «ninguno» calla
+        lista = [[e["t"], sfx_de(e, 2)] for e in m.get("eventos") or [] if sfx_de(e, 2)]
+        lista += [[o["t"], sfx_de(o, 2, k)] for k in ("titulares", "cifras") for o in C.get(k) or [] if sfx_de(o, 2, k)]
+        lista += [[o["t"], sfx_de(o, 2, k)] for k in ("marcas", "anotaciones") for o in m.get(k) or [] if sfx_de(o, 2, k)]
+        lista += [[C[k]["t"], sfx_de(C[k], 2, k)] for k in ("seguir", "cierre") if sfx_de(C.get(k), 2, k)]
+        return sorted([round(float(t), 3), s] for t, s in lista)
     lista = [[e["t"], e["sfx"]] for e in m.get("eventos") or [] if e.get("sfx")]
     lista += [[o["t"], o["sfx"]] for k in ("titulares", "cifras") for o in C.get(k) or [] if o.get("sfx")]
     lista += [[o["t"], o["sfx"]] for k in ("marcas", "anotaciones") for o in m.get(k) or [] if o.get("sfx")]
@@ -2748,6 +2928,14 @@ def revisar_ficha(fi, clase, tipo, ruta_js):
     bp = fi.get("base_prueba")
     if bp is not None and not (isinstance(bp, str) and os.path.isfile(os.path.join(os.path.dirname(FIXTURE), bp + ".json"))):
         f.append("%s.json: `base_prueba` es el nombre de un fixture de video/maqueta/fixture/ (sin .json): la base sobre la que el check prueba el ejemplo" % que)
+    if fi.get("sfx") is not None:   # m608: el sonido por defecto de un evento (suena con oficio ≥ 2 si el evento no trae `sfx`)
+        try:
+            cl = {e["id"]: e.get("clase", "interfaz") for e in cargar_json(os.path.join(RAIZ, "design", "sfx", "catalogo.json"))["efectos"]}
+        except (OSError, ValueError, KeyError):
+            cl = {}
+        if clase != "evento" or cl.get(fi["sfx"]) != "evento":
+            f.append("%s.json: `sfx` (solo eventos) es un sonido de clase evento de design/sfx/catalogo.json (%s): suena por defecto con oficio ≥ 2"
+                     % (que, ", ".join(sorted(i for i, c in cl.items() if c == "evento"))))
     ad = fi.get("adelanto")
     if ad is not None and (clase != "evento" or not isinstance(ad, dict) or not ad or set(ad) - {"s", "dur"}):
         f.append("%s.json: `adelanto` (solo eventos) es {\"s\": segundos} o {\"dur\": fracción de la duración}: cuánto lleva un evento que empieza en la portada" % que)

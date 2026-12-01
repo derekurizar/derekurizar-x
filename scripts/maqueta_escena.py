@@ -259,6 +259,65 @@ def fuera_del_mundo(M3, R, t):
     return (fuera / float(nx * ny), suelo / float(nx * ny))
 
 
+PORTADA_VACIA = {"desde": 0.6, "aviso": 0.6, "rejilla": (12, 10)}   # m599: la franja de abajo de la portada (de 0.6·H al borde) y desde cuánto se avisa
+
+
+def portada_vacia(M3, R, t):
+    """m599 · la portada con media pantalla vacía: la parte de la franja de abajo del cuadro (de PORTADA_VACIA["desde"]·H al
+    borde: lo que en el video tapan los subtítulos y la interfaz, y en la portada se ve entero) que cae en SUELO SIN NADA.
+    Un rayo por celda hasta el plano del suelo (como fuera_del_mundo); el cielo y el horizonte no cuentan como vacío. En un
+    mundo de cerca, vacío = suelo que no tapa ninguna cosa con volumen (su rectángulo en pantalla); en un mapa, el mar, lo
+    que queda fuera de la caja del mundo o fuera del país. → fracción 0–1 de las celdas de la franja."""
+    Z, S = R["zona"], R["_set"]
+    cam = M3.camara_en(R["camara"], t)
+    W, H, sube = Z["W"], Z["H"], Z["H"] / 2 - Z["centro_y"]
+    pr = M3.proyector(cam, W, H, sube)
+    cerca = R["mundo"]["escala"] in ESCALAS_CERCA
+    rects = []
+    if cerca:
+        for c in cosas(M3, R, t):
+            if c["h"] > 0 and c["nivel"] != "fondo":
+                r = _rect(c, pr, S)
+                if r:
+                    rects.append(r)
+    ex, ey, ez = M3.ojo_de(cam)
+    fx, fy, fz = cam["x"] - ex, cam["y"] - ey, cam["alt"] - ez
+    n = math.sqrt(fx * fx + fy * fy + fz * fz) or 1e-9
+    fx, fy, fz = fx / n, fy / n, fz / n
+    rx, ry = fy, -fx
+    n = math.hypot(rx, ry) or 1e-9
+    rx, ry = rx / n, ry / n
+    ux, uy, uz = ry * fz, -rx * fz, rx * fy - ry * fx
+    foco = 1 / math.tan(math.radians(cam["fov"]) / 2)
+    cx0, cy0, cx1, cy1 = R["mundo"]["caja"]
+    frontera = R.get("frontera") or []
+    nx, ny = PORTADA_VACIA["rejilla"]
+    y0 = PORTADA_VACIA["desde"] * H
+    vacio = 0
+    for j in range(ny):
+        py = y0 + (j + 0.5) * (H - y0) / ny
+        b = (1 - 2 * (py + sube) / H) / foco
+        for i in range(nx):
+            px = (i + 0.5) * W / nx
+            if any(r[0] <= px <= r[2] and r[1] <= py <= r[3] for r in rects):
+                continue                      # una cosa
+            a = (2 * px / W - 1) * (W / float(H)) / foco
+            dx, dy, dz = fx + a * rx + b * ux, fy + a * ry + b * uy, fz + b * uz
+            if dz >= -1e-6:
+                continue                      # cielo
+            k = (cam["alt"] - ez) / dz
+            if k > 12 * cam["dist"]:
+                continue                      # horizonte
+            gx, gy = ex + k * dx, ey + k * dy
+            if cerca or not (cx0 <= gx <= cx1 and cy0 <= gy <= cy1):
+                vacio += 1                    # suelo sin nada (o fuera del mapa)
+            elif hasattr(S, "metros") and S.metros(gx, gy) <= 0.5:
+                vacio += 1                    # el mar
+            elif frontera and not any(_en_poligono(gx, gy, [q[0] for q in an], [q[1] for q in an]) for an in frontera):
+                vacio += 1                    # fuera del país
+    return vacio / float(nx * ny)
+
+
 def muestra(M3, R, t, pr=None):
     """Una muestra en t → {ocupacion, claves (cosas distintas en cuadro), escenarios, objetos, gente, mueve, mira_dist}."""
     Z, S = R["zona"], R["_set"]

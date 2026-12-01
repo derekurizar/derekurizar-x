@@ -1,6 +1,7 @@
 {
  "tipo": "magma",
  "clase": "evento",
+ "sfx": "erupcion",
  "cuando": "el magma que nace en una subduccion: el manto de encima se enciende, sube por el conducto al cráter y la fila de cráteres se enciende",
  "parametros": {
   "pieza": {

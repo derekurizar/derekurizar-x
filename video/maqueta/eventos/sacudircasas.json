@@ -1,6 +1,7 @@
 {
  "tipo": "sacudircasas",
  "clase": "evento",
+ "sfx": "retumbo",
  "cuando": "sacudida sobre una casaconfinada: el adobe se agrieta, se abre y su techo de teja cae entre polvo; la confinada se mece y queda en pie",
  "parametros": {
   "pieza": {

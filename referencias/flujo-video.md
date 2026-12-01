@@ -149,7 +149,7 @@ cuadros, `critica.json`).
   ya contada) y `portada_adivina.png` (las opciones a la vista). `entregar` copia todas.
 - **Música** solo del catálogo fijo `design/musica/catalogo.json` (se elige por tema; entre las que tocan, la usada
   hace más tiempo **contando todos los flujos y cada parte de serie**: una sola `video.elegir_musica`), con **ducking** bajo la voz (sidechain). **Efectos** solo del catálogo fijo
-  `design/sfx/catalogo.json` (27 WAV; el uso de cada uno, en el catálogo y en `EFECTOS` de `scripts/sfx.py`), disparados
+  `design/sfx/catalogo.json` (los 30 de clase interfaz; el uso de cada uno, en el catálogo y en `EFECTOS` de `scripts/sfx.py`; los 24 de evento y ambiente son solo de /video-3d), disparados
   por los eventos de cada escena. **`/video` nunca genera música ni efectos.**
 - **Estilo Noche** (decisión del usuario, 2026-10-28; reglas y tokens en `referencias/diseno/sistema.md`), el mismo de
   las tarjetas de X:
@@ -291,7 +291,7 @@ corte, se construye como mejora aparte.
 | **V13 zona segura** | `grabar` (y `animaciones.py --check`) | cada 0.5 s y en el último cuadro, `V.medirZona()` (`video/comun.js`) mide lo visible al menos a media opacidad (texto, SVG, imágenes, cajas con fondo; también dentro de la tarjeta, con su transform): nada sale del recorte lateral (57 px), entra en la barra de arriba (y < 215), baja de los subtítulos (top de `#subs` − 30) ni entra en la columna de íconos (x > 900 desde y 1070); en 4:5, solo el fin antes de los subtítulos. Durante un foco de la tarjeta se mide solo la caja enfocada (el resto sale de cuadro a propósito) y el paso de un foco a otro no se mide. Escribe `revision/zona[_4x5].json`; falla (los clips quedan escritos). `revisar` dibuja la zona en rojo sobre `contacto.png` |
 | V7 animación | `grabar` | el último cuadro de cada tarjeta animada es idéntico a su render estático (`scripts/video_animar.js --check`, ≤ 0.1 % de píxeles); el foco vive fuera del iframe y `__caja` no lanza |
 | V8 salida | `montar` | 1080×1920 con audio; −14 ±1.5 LUFS; true peak ≤ −1 dBTP (música 0.22 con ducking; efectos del catálogo; loudnorm en dos pasadas) |
-| K2 efectos | `validate.py` / `sfx.py --check` | `design/sfx/catalogo.json` con los ids fijos de `sfx.py` (27), cada WAV presente, duración 0.1–4 s coherente con la cabecera, ganancia −40–0 dB |
+| K2 efectos | `validate.py` / `sfx.py --check` | `design/sfx/catalogo.json` con los ids fijos de `sfx.py` (30 de interfaz, 13 de evento y 11 de ambiente, cada uno con su `clase`), cada WAV presente, duración coherente con la cabecera (interfaz 0.1–4 s, evento 0.3–5 s, ambiente 8–15 s mono 48 kHz a −23 ±1 LUFS con la costura del bucle sin clic), ganancia −40–0 dB |
 | K3 iconos | `validate.py` / `iconos.py --check` | `design/iconos/catalogo.json` (biblioteca FIJA: 50 iconos Lucide, tag fijado, licencia ISC; `make iconos` la baja UNA vez): cada SVG presente, 24×24, ninguno fuera del catálogo, `LICENSE.txt`. Solo se comprueba si el catálogo existe; el guion la usa con `icono: "<id>"` en gancho, golpe y definición (V1) |
 
 Crítico (`referencias/roles/video-critico.md` + `video-critico/video.md`, C1–C12): gancho en silencio · razón para quedarse · «¿por qué seguiría

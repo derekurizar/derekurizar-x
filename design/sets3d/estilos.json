@@ -171,7 +171,20 @@
      "relieve": 0.35,
      "luz": 0.5
     },
-    "resalte_px": 320
+    "resalte_px": 320,
+    "oficio": {
+     "2": {
+      "sombras": 0.35,
+      "volumen": 0.2,
+      "sombra_contacto": 0.16,
+      "pie": 0.3,
+      "hemi": {
+       "k": 0.12,
+       "arriba": "luz",
+       "abajo": "ambiente"
+      }
+     }
+    }
    },
    "capa": {
     "sombra": "#16181D",
@@ -465,6 +478,21 @@
      "px": 1.7,
      "fuerza": 0.9,
      "arista": 0.004
+    },
+    "oficio": {
+     "2": {
+      "sombras": 0.3,
+      "sombra_contacto": 0.16,
+      "pie": 0.25,
+      "hemi": {
+       "k": 0.08,
+       "arriba": "caliente",
+       "abajo": "mar"
+      },
+      "tinta": {
+       "ss": 2
+      }
+     }
     }
    },
    "capa": {
@@ -564,7 +592,20 @@
      "relieve": 0.0,
      "luz": 0.0
     },
-    "resalte_px": 320
+    "resalte_px": 320,
+    "oficio": {
+     "2": {
+      "sombras": 0.35,
+      "volumen": 0.2,
+      "sombra_contacto": 0.16,
+      "pie": 0.3,
+      "hemi": {
+       "k": 0.12,
+       "arriba": "luz",
+       "abajo": "ambiente"
+      }
+     }
+    }
    },
    "capa": {
     "sombra": "#16181D",
@@ -663,7 +704,12 @@
      "relieve": 0.0,
      "luz": 0.0
     },
-    "resalte_px": 320
+    "resalte_px": 320,
+    "oficio": {
+     "2": {
+      "sombras": 0.2
+     }
+    }
    },
    "capa": {
     "sombra": "#0A1A2F",

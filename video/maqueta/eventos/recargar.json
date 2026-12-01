@@ -1,6 +1,7 @@
 {
  "tipo": "recargar",
  "clase": "evento",
+ "sfx": "filtracion",
  "cuando": "la recarga de un acuífero: llueve sobre cerros con nombre, el agua entra al suelo y baja por la roca hasta las capas bajo el valle; sin caudal",
  "parametros": {
   "lugares": {

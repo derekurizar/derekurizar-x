@@ -1,9 +1,10 @@
 {
  "version": 1,
- "_comentario": "Biblioteca FIJA de efectos de /video, generada UNA vez con el nodo sfx (eleven_text_to_sound_v2) e importada con scripts/sfx.py --importar. /video nunca genera efectos; para cambiar uno, reimportar la url de otra variación.",
+ "_comentario": "Biblioteca FIJA de efectos, generada UNA vez con el nodo sfx (eleven_text_to_sound_v2) e importada con scripts/sfx.py --importar. Tres clases: interfaz (los 30 de /video y la mesa), evento y ambiente (los sonidos del mundo de /video-3d, m608). Ningún flujo genera efectos; para cambiar uno, reimportar otra variación.",
  "efectos": [
   {
    "id": "whoosh",
+   "clase": "interfaz",
    "archivo": "whoosh.wav",
    "duracion_s": 0.68,
    "uso": "entrada de tarjeta",
@@ -15,6 +16,7 @@
   },
   {
    "id": "tic",
+   "clase": "interfaz",
    "archivo": "tic.wav",
    "duracion_s": 0.267,
    "uso": "fin de conteo",
@@ -26,6 +28,7 @@
   },
   {
    "id": "pulso",
+   "clase": "interfaz",
    "archivo": "pulso.wav",
    "duracion_s": 0.6,
    "uso": "cifra del gancho completa",
@@ -37,6 +40,7 @@
   },
   {
    "id": "impacto",
+   "clase": "interfaz",
    "archivo": "impacto.wav",
    "duracion_s": 0.88,
    "uso": "escena golpe",
@@ -48,6 +52,7 @@
   },
   {
    "id": "grave",
+   "clase": "interfaz",
    "archivo": "grave.wav",
    "duracion_s": 1.36,
    "uso": "giro (enlace «pero»)",
@@ -59,6 +64,7 @@
   },
   {
    "id": "riser",
+   "clase": "interfaz",
    "archivo": "riser.wav",
    "duracion_s": 1.614,
    "uso": "2 s antes del pago",
@@ -70,6 +76,7 @@
   },
   {
    "id": "resolucion",
+   "clase": "interfaz",
    "archivo": "resolucion.wav",
    "duracion_s": 1.6,
    "uso": "pregunta del cierre",
@@ -81,6 +88,7 @@
   },
   {
    "id": "foco",
+   "clase": "interfaz",
    "archivo": "foco.wav",
    "duracion_s": 0.577,
    "uso": "inicio del zoom",
@@ -92,6 +100,7 @@
   },
   {
    "id": "voto",
+   "clase": "interfaz",
    "archivo": "voto.wav",
    "duracion_s": 0.127,
    "uso": "cada tanda de asientos del hemiciclo",
@@ -103,6 +112,7 @@
   },
   {
    "id": "mazo",
+   "clase": "interfaz",
    "archivo": "mazo.wav",
    "duracion_s": 2.0,
    "uso": "resultado de la votación",
@@ -114,6 +124,7 @@
   },
   {
    "id": "sello",
+   "clase": "interfaz",
    "archivo": "sello.wav",
    "duracion_s": 0.266,
    "uso": "sello sobre papel",
@@ -125,6 +136,7 @@
   },
   {
    "id": "whip",
+   "clase": "interfaz",
    "archivo": "whip.wav",
    "duracion_s": 0.48,
    "uso": "transición rápida (whip) en un «pero»",
@@ -136,6 +148,7 @@
   },
   {
    "id": "papel",
+   "clase": "interfaz",
    "archivo": "papel.wav",
    "duracion_s": 0.527,
    "uso": "entrada de un documento o recorte",
@@ -147,6 +160,7 @@
   },
   {
    "id": "marcador",
+   "clase": "interfaz",
    "archivo": "marcador.wav",
    "duracion_s": 0.48,
    "uso": "subrayado de una fecha o cifra",
@@ -158,6 +172,7 @@
   },
   {
    "id": "obturador",
+   "clase": "interfaz",
    "archivo": "obturador.wav",
    "duracion_s": 0.392,
    "uso": "entrada de una foto",
@@ -169,6 +184,7 @@
   },
   {
    "id": "polaroid",
+   "clase": "interfaz",
    "archivo": "polaroid.wav",
    "duracion_s": 1.071,
    "uso": "foto que se revela (polaroid)",
@@ -180,6 +196,7 @@
   },
   {
    "id": "teclas",
+   "clase": "interfaz",
    "archivo": "teclas.wav",
    "duracion_s": 0.341,
    "uso": "texto que se teclea (lugar, fecha, expediente)",
@@ -191,6 +208,7 @@
   },
   {
    "id": "campanilla",
+   "clase": "interfaz",
    "archivo": "campanilla.wav",
    "duracion_s": 0.425,
    "uso": "fin de una línea tecleada",
@@ -202,6 +220,7 @@
   },
   {
    "id": "cuerda",
+   "clase": "interfaz",
    "archivo": "cuerda.wav",
    "duracion_s": 0.748,
    "uso": "hilo que se tiende entre dos fotos",
@@ -213,6 +232,7 @@
   },
   {
    "id": "hojas",
+   "clase": "interfaz",
    "archivo": "hojas.wav",
    "duracion_s": 0.943,
    "uso": "calendario que pasa hojas (salto de tiempo)",
@@ -224,6 +244,7 @@
   },
   {
    "id": "carpeta",
+   "clase": "interfaz",
    "archivo": "carpeta.wav",
    "duracion_s": 0.584,
    "uso": "carpeta de tramo (cambio de acto)",
@@ -235,6 +256,7 @@
   },
   {
    "id": "alfiler",
+   "clase": "interfaz",
    "archivo": "alfiler.wav",
    "duracion_s": 0.48,
    "uso": "alfiler que cae en el mapa",
@@ -246,6 +268,7 @@
   },
   {
    "id": "escaner",
+   "clase": "interfaz",
    "archivo": "escaner.wav",
    "duracion_s": 1.36,
    "uso": "luz de escáner sobre un documento",
@@ -257,6 +280,7 @@
   },
   {
    "id": "casete",
+   "clase": "interfaz",
    "archivo": "casete.wav",
    "duracion_s": 0.771,
    "uso": "inicio de una cita grabada (video, audio, llamada)",
@@ -268,6 +292,7 @@
   },
   {
    "id": "lampara",
+   "clase": "interfaz",
    "archivo": "lampara.wav",
    "duracion_s": 0.107,
    "uso": "luz sobre la pieza nombrada",
@@ -279,6 +304,7 @@
   },
   {
    "id": "roce",
+   "clase": "interfaz",
    "archivo": "roce.wav",
    "duracion_s": 0.294,
    "uso": "foto o ficha que se voltea",
@@ -290,6 +316,7 @@
   },
   {
    "id": "disco",
+   "clase": "interfaz",
    "archivo": "disco.wav",
    "duracion_s": 1.091,
    "uso": "objeto que entra (un disco)",
@@ -301,6 +328,7 @@
   },
   {
    "id": "billetes",
+   "clase": "interfaz",
    "archivo": "billetes.wav",
    "duracion_s": 0.892,
    "uso": "billetes que pasan de mano (ruta del dinero)",
@@ -312,6 +340,7 @@
   },
   {
    "id": "impresora",
+   "clase": "interfaz",
    "archivo": "impresora.wav",
    "duracion_s": 1.36,
    "uso": "ticket o recibo que se imprime",
@@ -323,6 +352,7 @@
   },
   {
    "id": "tictac",
+   "clase": "interfaz",
    "archivo": "tictac.wav",
    "duracion_s": 1.496,
    "uso": "reloj que avanza (horas que pasan)",
@@ -331,6 +361,316 @@
    "prompt_influence": 0.7,
    "generation_id": "NnFz3P3YVdlR9rv4n3VO",
    "flow_id": "yZmEHwMw1YVsn7EW81Zk"
+  },
+  {
+   "id": "retumbo",
+   "clase": "evento",
+   "archivo": "retumbo.wav",
+   "duracion_s": 4.0,
+   "uso": "sacudida: terremoto, casas que se mecen, onda, ruptura",
+   "ganancia_db": -7,
+   "prompt": "Earthquake shaking a house: windows, dishes and furniture rattling loudly and roof tiles clattering over a low ground rumble, clearly audible mid-range, swells and fades, no voices, no music",
+   "prompt_influence": 0.6,
+   "generation_id": "dg8hkHzS9FbxaxGAmWFG",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "derrumbe",
+   "clase": "evento",
+   "archivo": "derrumbe.wav",
+   "duracion_s": 4.0,
+   "uso": "deslave, alud: tierra y rocas que bajan",
+   "ganancia_db": -7,
+   "prompt": "Landslide: a heavy mass of wet earth and rocks sliding and tumbling down a slope, ends in a deep thud, no voices, no music",
+   "prompt_influence": 0.6,
+   "generation_id": "hQGfZQYoVFse5hNnHO98",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "hundimiento",
+   "clase": "evento",
+   "archivo": "hundimiento.wav",
+   "duracion_s": 3.0,
+   "uso": "el suelo que cede: hundimiento, socavón, bus que cae",
+   "ganancia_db": -2,
+   "prompt": "Ground collapsing: pavement and soil caving in with a deep hollow thud and falling debris, no voices",
+   "prompt_influence": 0.6,
+   "generation_id": "XdxbBKcvalJTdV3DnD9F",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "crujido",
+   "clase": "evento",
+   "archivo": "crujido.wav",
+   "duracion_s": 1.966,
+   "uso": "grieta en un muro o en la vía",
+   "ganancia_db": -2,
+   "prompt": "Concrete and masonry cracking and splitting, dry structural crack with small debris falling, close-mic, short tail",
+   "prompt_influence": 0.65,
+   "generation_id": "etjs8I2gP159UITrpqiQ",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "crecida",
+   "clase": "evento",
+   "archivo": "crecida.wav",
+   "duracion_s": 3.998,
+   "uso": "el agua que sube o se junta: crecida, embalse, vertedero, confluencia",
+   "ganancia_db": -10,
+   "prompt": "Sudden surge of rushing floodwater, heavy turbulent river swelling fast, powerful low roar, no voices, no music",
+   "prompt_influence": 0.6,
+   "generation_id": "PaAsDZxFyfcxzeD214Pg",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "trueno",
+   "clase": "evento",
+   "archivo": "trueno.wav",
+   "duracion_s": 3.48,
+   "uso": "la lluvia que empieza (al inicio de llover)",
+   "ganancia_db": -9,
+   "prompt": "A single thunder clap rolling away into the distance, no rain, no voices",
+   "prompt_influence": 0.6,
+   "generation_id": "Rfqb5XTgjV0hvqyNPynB",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "erupcion",
+   "clase": "evento",
+   "archivo": "erupcion.wav",
+   "duracion_s": 4.0,
+   "uso": "erupción: flujo piroclástico, magma",
+   "ganancia_db": -11,
+   "prompt": "Volcanic eruption blast: deep explosive boom followed by a roaring ash column, distant and powerful, heavy low end, no voices",
+   "prompt_influence": 0.6,
+   "generation_id": "zEYr3BNmv2HWGDUMjHLL",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "corriente",
+   "clase": "evento",
+   "archivo": "corriente.wav",
+   "duracion_s": 2.0,
+   "uso": "la energía que llega: energizar, transmitir",
+   "ganancia_db": -11,
+   "prompt": "Electrical transformer powering up: a heavy breaker switch clunk right at the start, then a loud buzzing mains hum rising and holding, no silence at the start, no voices",
+   "prompt_influence": 0.65,
+   "generation_id": "3KzYV7dPJkmaW9eNXdWZ",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "apagon",
+   "clase": "evento",
+   "archivo": "apagon.wav",
+   "duracion_s": 1.76,
+   "uso": "la energía que se va: apagar",
+   "ganancia_db": -14,
+   "prompt": "Electric power shutting down: descending hum winding down to silence with a soft click, short",
+   "prompt_influence": 0.65,
+   "generation_id": "xZ1KL9ogH9luvx50NZ6t",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "turbina",
+   "clase": "evento",
+   "archivo": "turbina.wav",
+   "duracion_s": 3.48,
+   "uso": "máquina que arranca: turbina, ingenio",
+   "ganancia_db": -13,
+   "prompt": "Large industrial turbine spinning up, rising mechanical whine over a heavy machinery hum, no voices",
+   "prompt_influence": 0.6,
+   "generation_id": "IxpttSCa7lrAYUqCHq51",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "frenazo",
+   "clase": "evento",
+   "archivo": "frenazo.wav",
+   "duracion_s": 1.6,
+   "uso": "un vehículo que frena",
+   "ganancia_db": -17,
+   "prompt": "Car tires screeching on asphalt in a short hard brake, no crash, no horn",
+   "prompt_influence": 0.65,
+   "generation_id": "Flvy1z49cZy1rLH8kLQA",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "vapor",
+   "clase": "evento",
+   "archivo": "vapor.wav",
+   "duracion_s": 2.48,
+   "uso": "vapor o fuga a presión: geotermia, fuga",
+   "ganancia_db": -15,
+   "prompt": "Burst of pressurized steam hissing out of a pipe, strong at first then easing, no voices",
+   "prompt_influence": 0.6,
+   "generation_id": "xoidawr8SxL4w5CYQOkQ",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "filtracion",
+   "clase": "evento",
+   "archivo": "filtracion.wav",
+   "duracion_s": 2.992,
+   "uso": "agua que se infiltra o recarga el suelo",
+   "ganancia_db": -1,
+   "prompt": "Water seeping and trickling down through soil and gravel, soft and close, no birds, no voices",
+   "prompt_influence": 0.6,
+   "generation_id": "nRNXc6XA9tJL1SNoeUUV",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7"
+  },
+  {
+   "id": "amb-lluvia",
+   "clase": "ambiente",
+   "archivo": "amb-lluvia.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: mientras llueve",
+   "ganancia_db": -21,
+   "prompt": "Steady heavy tropical rain falling on roofs and vegetation, constant, no thunder, no voices, no music",
+   "prompt_influence": 0.5,
+   "generation_id": "k50X1avRTrUB0JARIiE1",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-rio",
+   "clase": "ambiente",
+   "archivo": "amb-rio.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: junto a un río",
+   "ganancia_db": -21,
+   "prompt": "River flowing steadily over rocks, constant water stream, natural, no birds, no voices",
+   "prompt_influence": 0.5,
+   "generation_id": "CxRjDVmxkdiYfqzW1QZQ",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-viento",
+   "clase": "ambiente",
+   "archivo": "amb-viento.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: ladera o cumbre con viento",
+   "ganancia_db": -21,
+   "prompt": "Wind blowing through tall grass and pine trees on a hillside, airy rustling whoosh with clear mid and high frequencies, steady and even, no voices, no music, no low rumble",
+   "prompt_influence": 0.5,
+   "generation_id": "qQITxnCJnAjIkcdRxH77",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-ciudad",
+   "clase": "ambiente",
+   "archivo": "amb-ciudad.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: ciudad de día (tráfico lejano)",
+   "ganancia_db": -21,
+   "prompt": "Distant city traffic ambience: steady hum of cars and buses, an occasional far horn, daytime, no close voices, no music",
+   "prompt_influence": 0.5,
+   "generation_id": "gK4fKF8vzzRyTuwb5yZ4",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-pueblo",
+   "clase": "ambiente",
+   "archivo": "amb-pueblo.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: plaza de un pueblo de día",
+   "ganancia_db": -21,
+   "prompt": "Small town plaza ambience: distant people murmuring, a few birds, light daytime activity, no music, no intelligible words",
+   "prompt_influence": 0.5,
+   "generation_id": "0PUJ6VG9H6xBaHuz8KDQ",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-campo",
+   "clase": "ambiente",
+   "archivo": "amb-campo.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: campo de día",
+   "ganancia_db": -21,
+   "prompt": "Countryside daytime ambience: birds singing, light breeze in the trees, a few insects, peaceful, no voices",
+   "prompt_influence": 0.5,
+   "generation_id": "5dbTthzAdxHLQdcGwPoJ",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-noche",
+   "clase": "ambiente",
+   "archivo": "amb-noche.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: de noche (grillos, ranas)",
+   "ganancia_db": -21,
+   "prompt": "Tropical night ambience: crickets and a few frogs, calm and steady, no voices, no music",
+   "prompt_influence": 0.5,
+   "generation_id": "eIwqiVGxQaxgAc1gTQN8",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-selva",
+   "clase": "ambiente",
+   "archivo": "amb-selva.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: selva o bosque húmedo",
+   "ganancia_db": -21,
+   "prompt": "Dense tropical rainforest ambience: insects, distant exotic birds, humid air, steady, no voices",
+   "prompt_influence": 0.5,
+   "generation_id": "27KVke4uXwqR5p4OxL0d",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-fabrica",
+   "clase": "ambiente",
+   "archivo": "amb-fabrica.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: dentro de una planta o fábrica",
+   "ganancia_db": -21,
+   "prompt": "Industrial plant interior ambience: steady heavy machinery hum and conveyor rumble, constant, no voices, no alarms",
+   "prompt_influence": 0.5,
+   "generation_id": "S2dJKxKecefMIlrbTf7p",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-subsuelo",
+   "clase": "ambiente",
+   "archivo": "amb-subsuelo.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: bajo tierra (túnel, colector)",
+   "ganancia_db": -21,
+   "prompt": "Underground concrete tunnel room tone: steady soft air hiss with a faint constant water trickle, even level, no drone, no musical tones, no music, no voices",
+   "prompt_influence": 0.55,
+   "generation_id": "O4rznFU8XkF9Fqc8BwYt",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
+  },
+  {
+   "id": "amb-costa",
+   "clase": "ambiente",
+   "archivo": "amb-costa.wav",
+   "duracion_s": 12.0,
+   "uso": "cama: orilla de lago o costa en calma",
+   "ganancia_db": -21,
+   "prompt": "Small lake waves lapping gently and continuously at a pebble shore, even and steady level, no big waves, no wind, no birds, no voices",
+   "prompt_influence": 0.55,
+   "generation_id": "wuQMcBo3pFHItZEsTZ1L",
+   "flow_id": "7AEJowX4G2lCSg7hbDj7",
+   "loop": true,
+   "lufs": -23.0
   }
  ]
 }

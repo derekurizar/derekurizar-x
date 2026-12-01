@@ -1,6 +1,7 @@
 {
  "tipo": "frenar",
  "clase": "evento",
+ "sfx": "frenazo",
  "cuando": "el tráfico frena en un punto y se forma la cola hacia atrás (un choque, un semáforo, un bloqueo, una hora pico)",
  "parametros": {
   "flujo": {

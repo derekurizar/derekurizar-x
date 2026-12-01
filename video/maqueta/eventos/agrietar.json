@@ -1,6 +1,7 @@
 {
  "tipo": "agrietar",
  "clase": "evento",
+ "sfx": "crujido",
  "cuando": "una fuga de tubería abre una grieta entre las casas de un barrio y parte un muro: casas marcadas en el acento, algunas vacías, pocos salen con bultos",
  "parametros": {
   "pieza": {

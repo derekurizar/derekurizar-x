@@ -1,6 +1,7 @@
 {
  "tipo": "procesaringenio",
  "clase": "evento",
+ "sfx": "turbina",
  "cuando": "el ingenio de azúcar por etapas sobre una ingeniocorte, cuando la voz nombra cada una; lo que corre va de la caña verde al cristal blanco",
  "parametros": {
   "pieza": {

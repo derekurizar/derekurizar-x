@@ -107,7 +107,7 @@
       const carroGeo = (rot, col) => {
         const O = MAQ.OBJETOS.carro; if (!O) return null;
         const p = parte(0, 0, rot, 0), acc = malla.nueva(), c = new THREE.Color();
-        for (const pt of O.partes(ctx)) {
+        for (const pt of O.partes(ctx).filter((q) => !q.grupo || q.grupo === (O.formas || [])[0])) {   // m601: con oficio 2, una carrocería (la primera)
           const a = pt.geo.toNonIndexed().attributes.position.array, base = pt.tinte ? col : pt.color, kL = pt.luz && noche ? 1.7 : 1;
           for (let i = 0; i < a.length; i += 9) {
             const e1 = [a[i + 3] - a[i], a[i + 4] - a[i + 1], a[i + 5] - a[i + 2]], e2 = [a[i + 6] - a[i], a[i + 7] - a[i + 1], a[i + 8] - a[i + 2]];

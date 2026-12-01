@@ -1,6 +1,7 @@
 {
  "tipo": "transmitir",
  "clase": "evento",
+ "sfx": "corriente",
  "cuando": "la energía en una línea de alta tensión: sale de torre en torre, se junta con la de otras plantas en el nodo o las plantas se despachan",
  "parametros": {
   "pieza": {

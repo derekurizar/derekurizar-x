@@ -1,6 +1,7 @@
 {
  "tipo": "apagar",
  "clase": "evento",
+ "sfx": "apagon",
  "cuando": "las luces de unos lugares se apagan de a poco (el apagón, lo que se pierde)",
  "parametros": {
   "lugares": {

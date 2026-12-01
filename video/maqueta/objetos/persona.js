@@ -75,6 +75,50 @@
     const b = Math.acos(Math.max(-1, Math.min(1, (L2 * L2 + d * d - L1 * L1) / (2 * L2 * d))));
     return [fT - a - th, a + b];
   };
+  // OFICIO 2 (m601; solo con `maqueta.oficio` ≥ 2 —M.oficio—; con 1, la geometría y la pose exactas de antes): que cien
+  // personas no sean cien maniquíes iguales. Por instancia y deterministas (ctx.hash de la instancia + la semilla): la
+  // ESTATURA (de 0.92 a 1.08 de la nominal: escala del `cuerpo` desde los pies, solo en las poses libres —de pie, caminar,
+  // hablar, gesticular, sorber—, donde nada tiene que alcanzar un punto fijo) y TRES SILUETAS de ropa y pelo: la camisa de
+  // siempre; gorra con visera y complexión ancha (playera holgada, hombros y panza); chumpa larga con cuello y mangas hasta
+  // la muñeca, con el pelo con volumen. Toda la ropa nueva lleva `tinte` (el color de la instancia, más oscuro en la
+  // chumpa): en /pueblo-100 el COLOR del evento sigue mandando y dos grupos no se confunden. Sin tocar poses ni accesorios
+  // (con el delantal puesto o el sombrero, la ropa de la silueta se aparta). Los grupos `v_*` cuelgan del esqueleto.
+  const of2 = (ctx) => ((ctx.M && ctx.M.oficio) || 1) >= 2;
+  const LIBRES = ["de_pie", "caminar", "hablar", "gesticular", "sorber"];
+  const SILUETAS = [[], ["v_gorra", "v_ancho"], ["v_chumpa", "v_manga_d", "v_manga_i", "v_pelo"]], PESO_SIL = [0.4, 0.3, 0.3];
+  const VGR = ["v_gorra", "v_ancho", "v_chumpa", "v_manga_d", "v_manga_i", "v_pelo"];
+  const silueta = (ctx, i) => { const u = ctx.hash(i, 601); return u < PESO_SIL[0] ? 0 : u < PESO_SIL[0] + PESO_SIL[1] ? 1 : 2; };
+  const estatura = (ctx, i) => 0.92 + 0.16 * ctx.hash(i, 604);
+  function oficio2(G, i, ctx, nom) {
+    const k = silueta(ctx, i), sil = SILUETAS[k];
+    for (const g of VGR) G[g] = [0, 0, 0, 0, 0, 0, sil.indexOf(g) >= 0 ? 1 : 0];
+    if (G.sombrero[6]) G.v_gorra[6] = 0;                                         // el sombrero de ala va en vez de la gorra
+    if (G.delantal[6] || G.costal[6]) { G.v_ancho[6] = 0; G.v_chumpa[6] = 0; }    // el delantal y la correa quedan por fuera
+    if (LIBRES.indexOf(nom) >= 0) G.cuerpo[6] = estatura(ctx, i);
+  }
+  function partesV(ctx, T, blanco, pelo, oscuro) {
+    const osc = blanco.clone().multiplyScalar(0.78);
+    const P = [
+      // GORRA con visera al frente (sobre el casquete del pelo)
+      { geo: new T.SphereGeometry(0.142, 10, 6, 0, TAU, 0, 0.5 * Math.PI).scale(1, 0.82, 1).translate(-0.005, 1.63, 0), color: osc, tinte: true, grupo: "v_gorra" },
+      { geo: B(T, 0.16, 0.022, 0.2, 0.17, 1.635, 0), color: osc, tinte: true, grupo: "v_gorra" },
+      // COMPLEXIÓN ANCHA: la playera holgada, los hombros y la panza
+      { geo: B(T, 0.34, LT - 0.02, 0.48, 0, CADERA - 0.03, 0), color: blanco, tinte: true, grupo: "v_ancho" },
+      { geo: B(T, 0.26, 0.08, 0.54, 0, HOMBRO - 0.07, 0), color: blanco, tinte: true, grupo: "v_ancho" },
+      { geo: new T.SphereGeometry(0.17, 10, 8).scale(0.75, 1, 1.3).translate(0.07, CADERA + 0.12, 0), color: blanco, tinte: true, grupo: "v_ancho" },
+      // CHUMPA larga (hasta la cadera), con cuello, el cierre al frente y las mangas hasta la muñeca
+      { geo: B(T, 0.32, LT + 0.14, 0.44, 0, CADERA - 0.12, 0), color: osc, tinte: true, grupo: "v_chumpa" },
+      { geo: B(T, 0.2, 0.07, 0.3, -0.03, HOMBRO + 0.0, 0), color: osc, tinte: true, grupo: "v_chumpa" },
+      { geo: B(T, 0.012, LT + 0.1, 0.03, 0.162, CADERA - 0.1, 0), color: oscuro, grupo: "v_chumpa" },
+      { geo: B(T, 0.1, CODO - MUNECA - 0.01, 0.1, 0, MUNECA + 0.03, HZ), color: osc, tinte: true, grupo: "v_manga_d" },
+      { geo: B(T, 0.1, CODO - MUNECA - 0.01, 0.1, 0, MUNECA + 0.03, -HZ), color: osc, tinte: true, grupo: "v_manga_i" },
+      // el PELO con volumen: copete y nuca
+      { geo: new T.SphereGeometry(0.15, 10, 8, 0, TAU, 0, 0.55 * Math.PI).scale(1.02, 0.95, 1).translate(-0.02, 1.625, 0), color: pelo, grupo: "v_pelo" },
+      { geo: B(T, 0.11, 0.05, 0.18, 0.05, 1.705, 0), color: pelo, grupo: "v_pelo" },
+      { geo: B(T, 0.06, 0.07, 0.2, -0.115, 1.53, 0), color: pelo, grupo: "v_pelo" },
+    ];
+    return P;
+  }
   MAQ.OBJETOS.persona = {
     medidas: { largo_m: 0.5, ancho_m: 0.5, alto_m: 1.75 },
     poses: POSES,
@@ -110,6 +154,10 @@
       // los costales de la pila (descargar): sin padre, quietos en el marco del objeto; la pose los pone en su lugar
       pila0: { pivote: [0, 0, 0] }, pila1: { pivote: [0, 0, 0] }, pila2: { pivote: [0, 0, 0] }, pila3: { pivote: [0, 0, 0] },
       pila4: { pivote: [0, 0, 0] }, pila5: { pivote: [0, 0, 0] }, pila6: { pivote: [0, 0, 0] }, pila7: { pivote: [0, 0, 0] },
+      // m601 (oficio 2): la ropa y el pelo de cada silueta, colgados del esqueleto (con oficio 1 ninguna parte los usa)
+      v_gorra: { pivote: [0, CUELLO, 0], padre: "cabeza" }, v_pelo: { pivote: [0, CUELLO, 0], padre: "cabeza" },
+      v_ancho: { pivote: [0, CADERA, 0], padre: "torso" }, v_chumpa: { pivote: [0, CADERA, 0], padre: "torso" },
+      v_manga_d: { pivote: [0, CODO, HZ], padre: "antebrazo_d" }, v_manga_i: { pivote: [0, CODO, -HZ], padre: "antebrazo_i" },
     },
     // sentado_sorber: 0–1, la taza arriba en t (con el periodo y la fase que la pieza le pasó a la pose)
     tazaArriba(t, periodo, fase) { return sorbo(fr(t / periodo + fase) * periodo); },
@@ -227,8 +275,10 @@
         { geo: B(T, 0.085, CODO - MUNECA + 0.02, 0.085, 0, MUNECA, z), color: piel, grupo: "antebrazo_" + s },
         { geo: B(T, 0.09, 0.09, 0.075, 0.005, MUNECA - 0.09, z), color: piel, grupo: "antebrazo_" + s },
       );
+      if (of2(ctx)) P.push(...partesV(ctx, T, blanco, pelo, oscuro));   // m601
       return P;
     },
+    silueta, estatura,                     // m601: la silueta (0–2) y la estatura de la instancia i con oficio 2
     // la pose en t (función pura). est = {vel (m/s o null), pose (nombre u objeto {nombre, periodo, fase, saco, banco})}
     pose(t, i, ctx, est) {
       const h = ctx.hash, E = est || {};
@@ -604,6 +654,7 @@
         pon("cabeza", [0, 0.14 * mira, quieto ? -0.05 : -0.3]);
       }
       if (O.mochila) G.mochila[6] = 1;   // m404: la mochila, en cualquier pose
+      if (of2(ctx)) oficio2(G, i, ctx, nom);   // m601: silueta y estatura
       return G;
     },
   };

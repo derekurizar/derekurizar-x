@@ -91,10 +91,12 @@ def mezclar_voz(trabajo, E, offs, D, segs):
     return voz
 
 
-def pista_final(voz, fondo, efectos, D, segs):
+def pista_final(voz, fondo, efectos, D, segs, cama=None, musica_env=None):
     """La mezcla de un video de mesa: la voz nivelada, la música con ducking y los efectos del plano ([(t, id)], tres tomas de
     cada uno) a −14 LUFS → segs/mezcla_final.wav. La usan el 16:9 (cmd_audio) y el vertical (scripts/video_hf.py).
-    → (ruta, medición, número de efectos)."""
+    /video-3d con oficio ≥ 2 (m608, m609; scripts/sonido3d.py) pasa además `cama` (un WAV de ambiente ya a su nivel, que
+    entra sin ducking) y `musica_env` (la ganancia de la música en el tiempo: respiro y subida). Sin ellos, la mezcla es
+    exactamente la de antes. → (ruta, medición, número de efectos)."""
     gv = VD.VOZ_LUFS - VD.medir(voz)["input_i"]
     cat = {x["id"]: x for x in leer(os.path.join(VD.SFX_DIR, "catalogo.json"))["efectos"]}
     # «_silencio» (la mesa con oficio, 2026-11-18): la música calla 0.6 s antes de una revelación (el golpe `silencio` del plano)
@@ -126,7 +128,15 @@ def pista_final(voz, fondo, efectos, D, segs):
           "[1:a]aformat=channel_layouts=stereo,volume=%s,afade=t=in:st=0:d=1,afade=t=out:st=%.2f:d=4%s[m0];"
           "[m0][k]sidechaincompress=%s[m];[v][m][2:a]amix=inputs=3:duration=first:normalize=0[a]" % (gv, VD.MUSICA_VOLUMEN, D - 4, calla, VD.DUCK))
     mezcla = os.path.join(segs, "mezcla.wav")
-    VD.ff("-i", voz, "-i", fondo, "-i", fx, "-filter_complex", fc, "-map", "[a]", "-ar", "48000", mezcla)
+    if cama or musica_env:
+        env = ",volume='%s':eval=frame" % musica_env if musica_env else ""
+        fc = ("[0:a]volume=%.2fdB,asplit=2[v][k];"
+              "[1:a]aformat=channel_layouts=stereo,volume=%s,afade=t=in:st=0:d=1,afade=t=out:st=%.2f:d=4%s%s[m0];"
+              "[m0][k]sidechaincompress=%s[m];[v][m][2:a]%samix=inputs=%d:duration=first:normalize=0[a]" % (
+                  gv, VD.MUSICA_VOLUMEN, D - 4, calla, env, VD.DUCK, "[3:a]" if cama else "", 4 if cama else 3))
+        VD.ff("-i", voz, "-i", fondo, "-i", fx, *(["-i", cama] if cama else []), "-filter_complex", fc, "-map", "[a]", "-ar", "48000", mezcla)
+    else:
+        VD.ff("-i", voz, "-i", fondo, "-i", fx, "-filter_complex", fc, "-map", "[a]", "-ar", "48000", mezcla)
     m1 = VD.medir(mezcla)
     final = os.path.join(segs, "mezcla_final.wav")
     filtro = "loudnorm=I=%s:TP=-1.5:LRA=11:measured_I=%.2f:measured_TP=%.2f:measured_LRA=%.2f:measured_thresh=%.2f:offset=%.2f:linear=true%s"

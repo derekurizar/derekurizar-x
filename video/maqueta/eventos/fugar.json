@@ -1,6 +1,7 @@
 {
  "tipo": "fugar",
  "clase": "evento",
+ "sfx": "filtracion",
  "cuando": "agua potable en pulsos por el tubo de una callecorte hacia las casas; una parte se escapa por la toma clandestina (chorro) y la fuga (moja la tierra)",
  "parametros": {
   "pieza": {

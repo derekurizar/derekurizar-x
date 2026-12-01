@@ -1,6 +1,7 @@
 {
  "tipo": "socavar",
  "clase": "evento",
+ "sfx": "hundimiento",
  "cuando": "socavón en corte por fases (grieta, caverna, colapso): la calle cae al hueco y queda el cráter; sobre una pieza socavon la mueve fase por fase",
  "parametros": {
   "pieza": {

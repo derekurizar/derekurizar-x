@@ -48,8 +48,17 @@ import time
 
 import maqueta_cache as CA
 
-TRANSICIONES = {"corte": None, "fundido": "fade", "oscuro": "fadeblack"}   # → la transición de xfade de ffmpeg
+TRANSICIONES = {"corte": None, "fundido": "fade", "oscuro": "fadeblack", "acercamiento": "fade"}   # → la transición de xfade de ffmpeg
 FUNDIDO_DEF, FUNDIDO_MIN, FUNDIDO_MAX = 0.5, 0.3, 0.8
+# m600 · ACERCAMIENTO (del lugar al mapa y vuelta): el tramo que sale termina moviendo la cámara (se aleja del lugar o baja
+# sobre el punto del mapa) y el que entra empieza a otra escala y sigue el MISMO movimiento hasta su primera clave; se cruzan
+# con un fundido corto (ACERCAMIENTO_S) en el momento en que la cámara más se mueve. Las claves las pone `acercamientos`
+# (lo llama video3d.construir con oficio ≥ 2); el render es el de un fundido (xfade «fade»).
+ACERCAMIENTO_S = 0.4         # el fundido de un acercamiento (fundido_s por defecto)
+ACERCAMIENTO_VUELO = 1.2     # s: lo que dura el movimiento de cada lado antes (el que sale) o después (el que entra) del límite
+ACERCAMIENTO_MIN = 0.6       # s: el vuelo del que sale empieza al menos esto antes del límite (si su última clave cae después, llega a ella antes)
+ACERCAMIENTO_ZOOM = 0.63     # log(distancia) por segundo de vuelo: el pico de la curva (π/2 · media con la de siempre, ≤ 1.5 · media con la continua) queda ≤ 1.0, bajo el tope de M3D3 (1.1)
+ORDEN_ESCALA = {"esquema": 0, "ciudad": 1, "pais": 2}
 TRAMO_MIN = 2.5        # s: un tramo más corto no deja ver su mundo
 PRESET_UNION = "ultrafast"   # m579: el preset de x264 al unir los tramos en la placa (un intermedio a crf 8)
 OSCURO_PRONTO_S = 8.0  # m613: un paso por negro antes de este segundo parece el final del video (aviso)
@@ -69,7 +78,63 @@ def es_tramos(m):
 
 
 def fundido(tr):
-    return 0.0 if tr.get("transicion", "fundido") == "corte" else float(tr.get("fundido_s", FUNDIDO_DEF))
+    tt = tr.get("transicion", "fundido")
+    return 0.0 if tt == "corte" else float(tr.get("fundido_s", ACERCAMIENTO_S if tt == "acercamiento" else FUNDIDO_DEF))
+
+
+def acercamientos(m):
+    """m600 · las claves de cámara de cada `transicion: "acercamiento"` (lo llama video3d.construir con oficio ≥ 2; muta m).
+    Hacia la escala MENOR (mapa → lugar) la cámara entra: el que sale baja sobre lo que mira y el que entra empieza más
+    lejos y baja hasta su primera clave; hacia la mayor o la misma (lugar → mapa) sale: el que sale sube y el que entra
+    empieza más cerca de lo que mira y sube. El punto de unión es lo que mira cada lado en su clave del límite (solo cambia
+    la distancia: ni el punto, ni el giro, ni la elevación).
+    El que sale se queda en su última clave hasta ACERCAMIENTO_VUELO antes del límite y vuela hasta medio fundido después
+    (el final de lo que se graba de él); el que entra parte medio fundido antes (su cuadro 0) y llega a su primera clave
+    ACERCAMIENTO_VUELO después. La distancia cambia a ritmo parejo (ACERCAMIENTO_ZOOM en log por segundo) y cada lado
+    lleva una clave de PASO justo en el límite: con la cámara continua (m596) la cámara cruza el fundido a esa velocidad,
+    la mayor de su vuelo salvo el pico de 4/3; con la curva de siempre se detiene un instante en el límite. Con las dos el
+    pico queda bajo el tope de zoom de M3D3 (1.1). → [(n, sentido, factor sale, factor entra)]."""
+    T, mundos, hechos = m.get("tramos") or [], m.get("mundos") or {}, []
+    v = ACERCAMIENTO_ZOOM
+    for n in range(1, len(T)):
+        B, A = T[n], T[n - 1]
+        if B.get("transicion") != "acercamiento" or not A.get("camara") or not B.get("camara"):
+            continue
+        L, half = float(B["desde"]), fundido(B) / 2
+        ea, eb = ((mundos.get(x["mundo"]) or {}).get("escala") or "pais" for x in (A, B))
+        entra = ORDEN_ESCALA.get(ea, 2) > ORDEN_ESCALA.get(eb, 2)
+        sg = -1.0 if entra else 1.0            # + aleja (log de la distancia sube), − acerca
+        ca, cb = sorted(A["camara"], key=lambda k: k["t"]), sorted(B["camara"], key=lambda k: k["t"])
+
+        def clave(k, t, logf):
+            o = {c: w for c, w in k.items() if c not in ("_enc", "para")}
+            o["t"] = round(t, 4)
+            for campo in ("dist_km", "dist_m"):
+                if isinstance(k.get(campo), (int, float)):
+                    o[campo] = round(k[campo] * math.exp(logf), 4)
+            return o
+        # el que sale: quieto en su última clave hasta t0; de ahí, a ritmo parejo, por el límite hasta el final de lo grabado
+        ult = ca[-1]
+        if L - float(ult["t"]) < ACERCAMIENTO_MIN:
+            # su última clave cae casi en el límite: llega a ella ACERCAMIENTO_MIN antes (su vuelo anterior se acorta; M3D3 lo mide)
+            nt = L - ACERCAMIENTO_MIN
+            if len(ca) > 1 and nt - float(ca[-2]["t"]) < 0.3:
+                continue   # no hay sitio: queda un fundido corto sin vuelo (la cámara del guion manda)
+            ca[-1] = ult = dict(ult, t=round(max(nt, float(A["desde"])), 4))
+        t0 = max(float(ult["t"]), L - ACERCAMIENTO_VUELO)
+        if t0 > float(ult["t"]) + 1e-3:
+            ca.append(clave(ult, t0, 0.0))
+        ca += [clave(ult, L, sg * v * (L - t0)), clave(ult, L + half, sg * v * (L + half - t0))]
+        # el que entra: desde medio fundido antes del límite, por el límite, hasta su primera clave en t1
+        pri = cb[0]
+        t1 = L + ACERCAMIENTO_VUELO
+        if len(cb) > 1:
+            t1 = min(t1, (L + float(cb[1]["t"])) / 2)
+        t1 = max(t1, L + half + 0.1)
+        nuevas = [clave(pri, L - half, -sg * v * (t1 - (L - half))), clave(pri, L, -sg * v * (t1 - L)), dict(pri, t=round(t1, 4))]
+        A["camara"], B["camara"] = ca, nuevas + cb[1:]
+        hechos.append((n, "entra" if entra else "sale", round(math.exp(v * (L + half - t0)), 3), round(math.exp(v * (t1 - (L - half))), 3)))
+    return hechos
 
 
 def forma(m):
@@ -133,9 +198,12 @@ def forma(m):
                 if not (a - 1e-6 <= t0 and fin <= b + 1e-6):
                     F("%s: %s %d (%s) va de %.2f a %.2f y el tramo de %.2f a %.2f: cada cosa vive dentro de su tramo"
                       % (que, k[:-1] if k != "anotaciones" else "anotación", i, o.get("tipo") or o.get("texto") or "", t0, fin, a, b))
+        # m600: junto a un `acercamiento`, la cámara llega hasta lo que se graba del tramo (medio fundido más allá del límite)
+        ca = a - (fundido(tr) / 2 if n > 0 and tt == "acercamiento" else 0.0)
+        cb = b + (fundido(T[n + 1]) / 2 if n + 1 < len(T) and isinstance(T[n + 1], dict) and T[n + 1].get("transicion") == "acercamiento" else 0.0)
         for i, k in enumerate(tr.get("camara") or []):
-            if not a - 1e-6 <= float(k.get("t", -1)) <= b + 1e-6:
-                F("%s: la clave de cámara %d (t = %.2f) cae fuera del tramo (%.2f–%.2f)" % (que, i, float(k.get("t", -1)), a, b))
+            if not ca - 1e-6 <= float(k.get("t", -1)) <= cb + 1e-6:
+                F("%s: la clave de cámara %d (t = %.2f) cae fuera del tramo (%.2f–%.2f)" % (que, i, float(k.get("t", -1)), ca, cb))
         if not tr.get("camara"):
             F("%s: sin cámara (al menos una clave en `desde`)" % que)
     sobran = [k for k in mundos if k not in usados]
@@ -171,7 +239,7 @@ def cruces(m):
         if tt == "oscuro" and L < OSCURO_PRONTO_S:
             avisos.append("M3D13 %s: entra por `oscuro` a los %.1f s: un paso por negro en los primeros %g s parece el final del video y "
                           "corta el gancho; entra por `fundido` o por `corte`" % (nombre(n), L, OSCURO_PRONTO_S))
-        if tt != "fundido":
+        if tt not in ("fundido", "acercamiento"):   # m600: un acercamiento también cruza los dos mundos (un fundido corto)
             continue
         d = fundido(tr)
         a, b = L - d / 2, L + d / 2
@@ -308,6 +376,8 @@ def partir(m):
                "_tramo": {"n": n, "de": len(T), "id": tr.get("id") or tr["mundo"], "off": round(off, 4)}}
         if "oficio" in m:
             sub["oficio"] = m["oficio"]   # el oficio visual es del video entero
+        if "portada" in m:
+            sub["portada"] = m["portada"]   # m599: la zona propia de la portada (la copia que dibuja video3d.portada)
         if m.get("video"):
             sub["video"] = True   # un video de /video-3d: sus tramos de cerca pasan los gates de la escena viva (M3D15–M3D19)
         if prota:
@@ -328,6 +398,8 @@ def capa_global(m):
          "capa": copy.deepcopy(m.get("capa") or {}), "_capa_global": True}
     if "oficio" in m:
         g["oficio"] = m["oficio"]
+    if "portada" in m:
+        g["portada"] = m["portada"]
     # el aviso «Esquema · no es un lugar real» solo mientras se ve un mundo esquema (no sobre el mapa real)
     g["capa"]["aviso_ventanas"] = [[tr["desde"], tr["hasta"]] for tr in m["tramos"] if (m["mundos"][tr["mundo"]] or {}).get("escala") == "esquema"]
     # y el pie (las fuentes de los geodatos) solo mientras se ve un mapa: un esquema no usa ninguno
@@ -363,10 +435,19 @@ def revisar_m(m, formatos, M3):
     return fallas, list(dict.fromkeys(avisos))
 
 
-def efectos(m):
+def efectos(m, M3=None):
     """[[t, sfx], …] de todos los tramos (tiempos del video) y de la capa."""
+    if M3 is None:
+        import maqueta3d as M3
     C = m.get("capa") or {}
     lista = []
+    if M3.oficio(m) >= 2:   # m608: los eventos sin `sfx` suenan con el de su ficha; «ninguno» calla (M3.sfx_de)
+        for tr in m.get("tramos") or []:
+            lista += [[e["t"], M3.sfx_de(e, 2)] for e in tr.get("eventos") or [] if M3.sfx_de(e, 2)]
+            lista += [[o["t"], M3.sfx_de(o, 2, k)] for k in ("marcas", "anotaciones") for o in tr.get(k) or [] if M3.sfx_de(o, 2, k)]
+        lista += [[o["t"], M3.sfx_de(o, 2, k)] for k in ("titulares", "cifras") for o in C.get(k) or [] if M3.sfx_de(o, 2, k)]
+        lista += [[C[k]["t"], M3.sfx_de(C[k], 2, k)] for k in ("seguir", "cierre") if M3.sfx_de(C.get(k), 2, k)]
+        return sorted([round(float(t), 3), s] for t, s in lista)
     for tr in m.get("tramos") or []:
         lista += [[e["t"], e["sfx"]] for e in tr.get("eventos") or [] if e.get("sfx")]
         lista += [[o["t"], o["sfx"]] for k in ("marcas", "anotaciones") for o in tr.get(k) or [] if o.get("sfx")]

@@ -255,7 +255,14 @@ de `digesto --ficha`), que escribe solo `maqueta3d.py catalogo --registrar` desd
   `salida/portada_4x5.png` (4:5, la miniatura del feed; m614): el cuadro cero del video sin subtítulos, dibujado por
   `maqueta3d.py cuadro` (`video3d.py portada <TRABAJO> [--formato 9:16|4:5]` las rehace solas, las dos a la vez). La
   9:16 es el archivo que `caption.md` pide como miniatura; `entregar` falla si falta. Sin la 4:5, `entregar` falla en
-  los TRABAJOS preparados desde el 2026-12-02 (`OFICIO_DESDE`) y solo avisa en los anteriores.
+  los TRABAJOS preparados desde el 2026-12-02 (`OFICIO_DESDE`) y solo avisa en los anteriores. **La portada se compone
+  para sí misma** (m599, oficio 2; `video3d.maqueta_portada`): sin subtítulos, la fila (ESQUEMA · @handle), el pie y la
+  cifra bajan casi al borde y el punto que mira la cámara cae en el centro del hueco entre el titular y esa fila
+  (`maqueta3d.zona_portada`, viaja como `portada` en la copia que dibuja). `guion.portada_encuadre: {acercar: K}`
+  (0.5–1; `aplicar --elemento portada_encuadre --set acercar=K`, `--quitar acercar`) acerca la cámara SOLO en la
+  portada. `guion --check` y `storyboard` avisan «PORTADA media portada vacía» si la franja de abajo (desde 0.6·H) cae en
+  suelo sin nada en más del 60 % (`maqueta_escena.portada_vacia`: en un mapa, el mar o fuera del país) y traen el
+  `acercar` que lo arregla. Un trabajo anterior conserva su portada aunque se vuelva a montar.
 - **El render no repite lo ya grabado (m576).** Cada tramo se guarda por su huella en
   `render3d/<formato>/tramos/<huella>.mp4` (todo lo que entra a su render: la sub-maqueta resuelta, el motor, la capa,
   sus módulos, su set, la versión de HyperFrames y los parámetros; `scripts/maqueta_cache.py`). Tras un retoque
@@ -280,6 +287,36 @@ de `digesto --ficha`), que escribe solo `maqueta3d.py catalogo --registrar` desd
 - **Subtítulos y mezcla comunes.** El `.srt` es el de `video.texto_srt` (por oración, 2 líneas de ≤ 42 caracteres, sin
   solapes) y la mezcla, la de `youtube.mezclar_voz` + `youtube.pista_final` (la de los videos de mesa: ducking, tres
   tomas de cada efecto, fundido final de 4 s, limitador).
+- **Sonido del mundo** (m608, m609; usuario, 2026-12-01: la biblioteca crece; solo con `maqueta.oficio` ≥ 2, los TRABAJOS
+  desde el 2026-12-02; con oficio 1 `montar` da las mismas órdenes de ffmpeg que antes). `design/sfx/catalogo.json` tiene
+  tres clases (`sfx.py`): los 30 de **interfaz** de siempre (los únicos que conocen la mesa y los demás flujos), 13 de
+  **evento** (retumbo, derrumbe, hundimiento, crujido, crecida, trueno, erupcion, corriente, apagon, turbina, frenazo,
+  vapor, filtracion; ≤ 5 s, ≈ −28 LUFS en la mezcla) y 11 **ambientes** (`amb-*`: bucles de 12 s a −23 LUFS sin recortar
+  ni fundir, con la costura comprobada por K2). Generados una vez (flow `7AEJowX4G2lCSg7hbDj7`) y elegidos por medidas:
+  **nadie los oyó todavía**; `amb-viento`, `amb-subsuelo` y `amb-costa` son los menos seguros.
+  - **Eventos que suenan solos**: la ficha de un evento físico trae su `sfx` (`video/maqueta/eventos/<tipo>.json`; el
+    digesto «Sonido del mundo» lista cuál); un evento sin `sfx` suena con ese; `sfx: null` o `"ninguno"` lo calla; un
+    `sfx` propio manda. Lo resuelve `maqueta3d.sfx_de` (lo usan `efectos_de`, `maqueta_tramos.efectos` y `video3d.py
+    efectos`).
+  - **Cama de cada mundo**: `mundos.<id>.sonido` (`mundo.ambiente` es VISUAL), un `amb-*` o `"ninguno"` (M3D2 si es otra
+    cosa, o si un evento pide una cama). Sin la clave (`scripts/sonido3d.py`, `cama_de`): mientras llueve `amb-lluvia`
+    (desde el segundo en que empieza a llover, con 1 s de fundido); el **mapa sin cama** (no es un lugar que suene: la
+    música lo lleva sola); de noche `amb-noche`; ciudad `amb-ciudad`; un esquema con `hora` por su receta (ciudad y
+    carretera → `amb-ciudad`, campo → `amb-campo`, plaza → `amb-pueblo`, costa → `amb-costa`); un esquema sin `hora` (un
+    mecanismo) sin cama. Va fija, sin ducking, 26 LU bajo la voz (ganancia −21 dB del catálogo), 5 dB más baja en el
+    gancho, y se funde cruzada centrada en el corte del tramo con la duración de su transición (`fundido`, `oscuro`,
+    `acercamiento`; un `corte` funde 0.1 s para no hacer clic); dos tramos seguidos con la misma cama no se cortan.
+  - **La música con forma** (m609): calla 0.7 s antes del clímax (el último evento con sonido del mundo entre el 40 % del
+    video y 2 s antes del cierre; si no hay, el efecto con más ganancia) y vuelve con su golpe; en el gancho entra 0.7 s
+    después del evento del cuadro cero, que suena solo; sube 3 dB desde la escena del cierre. `video3d.py efectos
+    <TRABAJO>` lista camas, momentos y sonidos de ficha; `python3 scripts/sonido3d.py MAQUETA [--tiempos T]` lo mismo
+    sobre cualquier maqueta.
+  - **Rotación** (m609, aviso, nunca falla): `preparar` y `guion --check` avisan si la pista sonó ≥ 2 veces, la paleta va
+    en ≥ 3 o el primer efecto del gancho se repite ≥ 2 veces en los últimos 5 videos 3D; la música sigue por tema (H8m),
+    así que el aviso nombra las otras pistas del mismo tema.
+  - Piloto (2026-12-01, `sesiones/_piloto_sonido/`: mitch-1998, sismo-tiquisate, debajo-de-la-calle, remezclados sin
+    volver a renderizar): voz − (música + efectos + cama) en lo hablado baja 0.5–1.8 dB; la cama queda 26.2–26.7 LU bajo la
+    voz; −14.1 LUFS y ≤ −1.35 dBTP en el mp4 (retumbo bajó de −5 a −7 dB por eso).
 - **Estimación.** Los segundos estimados salen de `video.segundos_voz` (≈ 15.5 caracteres por segundo con las cifras ya
   en palabras), como en los demás flujos.
 - **Rotación (G3D2).** La familia del gancho de los últimos 2 videos 3D (`memoria/videos3d.json`) queda marcada «NO
@@ -394,7 +431,9 @@ Familias de gancho 3D (los 5 candidatos son de familias distintas):
 ```
 
 - **Varios mundos:** en vez de `mundo`, `"mundos": {"finca": {…}, "pais": {…}}`, y cada escena dice el suyo
-  (`"mundo": "finca"`); la primera escena de un cambio puede llevar `"transicion": "corte|fundido|oscuro"` y `fundido_s`.
+  (`"mundo": "finca"`); la primera escena de un cambio puede llevar `"transicion": "corte|fundido|oscuro|acercamiento"` y
+  `fundido_s` (`acercamiento`, m600: del lugar al mapa y vuelta; `construir` mueve la cámara de los dos tramos por el
+  límite, `maqueta_tramos.acercamientos`; solo desde `OFICIO_DESDE`, C3D12).
   Las escenas seguidas del mismo mundo forman un tramo. Sin `mundos`, un solo mundo como siempre.
 - **Cambio de mundo a mitad de una escena** (2026-11-16): `"cambios": [{"dice": "Y en una cafetería", "mundo": "ciudad",
   "transicion": "fundido"}]`. Desde esa frase la escena sigue en el otro mundo: cada cámara, evento, marca y anotación va
@@ -411,7 +450,8 @@ Familias de gancho 3D (los 5 candidatos son de familias distintas):
   clave con `al: "fin"` hace que el vuelo dure toda la escena.
 - **Marcas y cifras:** viven hasta el final de su escena, o `hasta: N` (el final de la escena N), `hasta_dice` o
   `dura` (segundos). Las cifras llevan `cifra` (el id verificado), `rotulo` y, si salen de una sola fuente, `fuente`.
-- **Eventos:** `dur` en segundos o `hasta_dice`; `sfx` es un id de `design/sfx/catalogo.json`. Un `correranios` con
+- **Eventos:** `dur` en segundos o `hasta_dice`; `sfx` es un id de `design/sfx/catalogo.json` (de interfaz o de evento,
+  nunca un `amb-*`; con oficio 2 el evento sin `sfx` suena con el de su ficha y `"ninguno"` lo calla: § Sonido del mundo). Un `correranios` con
   contador lee cada año en pantalla: `cifra_por_anio` (el prefijo, «anio-») y la cifra verificada de cada año de `de` a
   `a` (C3D5, m355).
 - **Lugares que publica una pieza:** una marca o la cámara pueden usar `<id de la pieza>.<lugar>` (`orilla-hoy.tular`):
@@ -498,19 +538,19 @@ de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre la
 | C3D3 | Cada lugar que la voz nombra tiene su marca (en esa escena o viva de antes) o es adonde mira la cámara; las marcas y la cámara usan lugares que existen (del set, de la receta, de `mundo.lugares` o publicados por una pieza: `<pieza>.<lugar>`) |
 | C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente; aviso si la voz la atribuye o repite una fórmula de atribución. Una cifra **en disputa** (dos fuentes que no coinciden; `datos --sumar` la trae marcada) solo sale con `disputa: true`, su `fuente` en pantalla y atribuida en la voz (m524) |
 | C3D5 | Cada número que se lee en pantalla tiene respaldo (como V2 para la voz), también cada año del contador de un `correranios`; el número de una dirección («zona 6», «12 calle») no cuenta (m509) |
-| C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular; `portada_t` válido y aviso si la portada muestra el evento a medias |
+| C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular; `portada_t` válido y aviso si la portada muestra el evento a medias; `portada_encuadre` es `{acercar: 0.5–1}` (m599) |
 | C3D7 | Ritmo: aviso a los 6 s sin nada nuevo en pantalla; falla a los 9 s. Con la maqueta ya armada, aviso «el mismo plano» (m612): ≥ 5 s con la cámara casi quieta (menos de 15 % de distancia, 10° de giro y 5° de elevación) y sin que entre un evento, una marca, una anotación, una cifra ni un titular; una clave de cámara que no cambia el plano no cuenta como algo nuevo |
 | C3D8 | El cierre: frase final corta, sin anunciar el final, sin «sígueme» ni fuentes en la voz, ≤ 160 caracteres |
 | C3D9 | Duración estimada dentro del objetivo ±20 %; aviso si un video de más de 60 s no trae ningún `sfx` (m403, m413) |
 | C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle), con el comando que lo prueba (`aplicar --sugerir bucle`). Aviso «el último cuadro queda casi negro» (m612): la luminancia estimada del mundo bajo el velo del cierre cae por debajo de 1.2 % (lo decide el usuario) |
-| C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido` u `oscuro`, y todo mundo se usa; un mundo solo lleva claves del catálogo (las notas del director, en `notas`; m535) |
+| C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido`, `oscuro` o `acercamiento` (este solo desde `OFICIO_DESDE`, m600), y todo mundo se usa; un mundo solo lleva claves del catálogo (las notas del director, en `notas`; m535) |
 | C3D13 | No se vuelve a un mundo a mitad del video (solo el cierre puede volver al del gancho) |
 | C3D14 | **La ficha de escena:** cada mundo de cerca (`esquema`, `ciudad`) trae `escena: {que_pasa, quien, con_que, se_mueve, sostiene[]}`: lo que ocurre ahí en la realidad, quién lo hace, con qué y qué se mueve en pantalla |
 | C3D15 | **Realidad:** cada entrada de `escena.sostiene` es `{que, hecho: <id verificado>}` o `{que, generico: true}`; si todo es genérico, `escena.ilustrativa` dice por qué (un mecanismo, un lugar cualquiera) |
 | C3D16 | **Se explica:** al entrar a un mundo de cerca, un titular o una marca dice dónde estamos en los primeros 3 s |
 | C3D17 | **Gente:** si `escena.quien` nombra personas, en la escena hay ≥ 2 haciendo algo (objetos con `gente`, piezas con `personas`) |
 | C3D18 | **Un objeto, un papel:** el mismo objeto no se rotula como dos cosas distintas (la casa no es beneficio, bodega y tostador) |
-| C3D19 | **La hora:** `mundos.<id>.hora` (`amanecer`, `dia`, `atardecer`, `noche`) distinta del día lleva `hora_razon`; un salto de hora entre escenas de cerca seguidas entra con `oscuro`, con `fundido` si el mundo es además otro lugar (otra escala, set o receta; m476), o lleva `salto_hora` (la frase de la voz) |
+| C3D19 | **La hora:** `mundos.<id>.hora` (`amanecer`, `dia`, `atardecer`, `noche`) distinta del día lleva `hora_razon`; un salto de hora entre escenas de cerca seguidas entra con `oscuro`, con `fundido` (o `acercamiento`) si el mundo es además otro lugar (otra escala, set o receta; m476), o lleva `salto_hora` (la frase de la voz) |
 | C3D20 | **El mapa es un momento** (usuario, 2026-11-30): sin `mundos.<id>.mapa_razon`, un rato seguido en mundos `pais` dura ≤ 8 s (con la voz real falla desde 10 s y avisa entre 8 y 10), todos juntos suman ≤ 20 % del video y un video con mundos de cerca no **abre** en el mapa. Con `mapa_razon` (una frase de ≥ 30 caracteres: qué cruza o cubre el territorio y por qué se entiende desde arriba) el mapa se queda; si pasa de 30 % del video, `guion --check` avisa y **la sesión le enseña al usuario el storyboard y la razón antes de la voz**. El crítico juzga la razón (3C10). Se mide sobre la maqueta construida (`revisar_mapa`: `guion --check` con los segundos estimados, `tiempos` con los reales) e imprime siempre «mapa del país: X s (Y %)…». FALLA en los TRABAJOS preparados desde el 2026-11-30; aviso en los anteriores; `/relieve` no entra |
 | C3D11 | Un pin cuyo texto dice una distancia («A 25 km») declara `separada_de` con la pieza de la que está a esa distancia: M3D11 mide que en pantalla no queden pegados |
 

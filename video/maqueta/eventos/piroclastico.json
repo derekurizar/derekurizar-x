@@ -1,6 +1,7 @@
 {
  "tipo": "piroclastico",
  "clase": "evento",
+ "sfx": "erupcion",
  "cuando": "flujo piroclástico de cerca: pulsos de nube gris bajan por la barranca, el último se desborda junto al puente y entierra la aldea hasta el techo",
  "parametros": {
   "pieza": {

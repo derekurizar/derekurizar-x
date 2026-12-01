@@ -7,7 +7,9 @@ por cuánto pasa o falla cada gate que depende de la cámara. Lo llama `video3d.
     sujetos(M3, R, refs, t)          a qué hay que mirar: lugares, piezas, actores o [x, y] → puntos del mundo
     proponer(M3, m, marca, …)        candidatas de la clave marcada, cada una revisada con los gates de verdad
 
-Una sola verdad: la cámara y la proyección son `camara_en`, `ojo_de` y `proyector` de maqueta3d.py; las cajas de la capa,
+Una sola verdad: la cámara y la proyección son `camara_en`, `ojo_de`, `proyector` y `velocidades_camara` (M3D3) de
+maqueta3d.py —con `oficio` ≥ 2 (m596) la cámara continua: la clave propuesta es un PUNTO DE PASO por el que la cámara
+pasa sin detenerse y su vuelo se mide con las vecinas—; las cajas de la capa,
 `caja_tarjeta`, `banda_titular`, `caja_cifra` y `se_pisan`; lo que hay en el mundo, `cosas`, `_rect`, `muestra`,
 `zona_libre` y `fuera_del_mundo` de maqueta_escena.py. El VEREDICTO de una candidata lo dan los gates de verdad sobre el
 tramo ya resuelto con ella; las medidas de aquí repiten la cuenta de cada gate solo para decir POR CUÁNTO (y
@@ -23,7 +25,6 @@ import re
 
 FORMATOS = ("9:16", "4:5")
 ENCUADRE = ("mira", "azimut", "elevacion", "dist_km", "dist_m", "mira_lev_m", "mira_lev_km", "fov", "cenital")
-TOPES = (("paneo", 0.85), ("giro", 45.0), ("cabeceo", 30.0), ("zoom", 1.1))   # M3D3: los de gates_formato
 LLENOS = (0.78, 0.55)          # cuánto de la zona libre ocupa lo que se mira: «lleno» y «con aire»
 GIROS = (0, 15, -15, 30, -30, 45, -45, 60, -60, 90, -90, 135, -135, 180)
 GIROS_LIBRE = (0, 15, -15, 30, -30, 45, -45, 60, -60)   # sin --ver ni --desde: solo arreglar
@@ -122,13 +123,11 @@ def _proy(M3, R, t):
     return M3.proyector(M3.camara_en(R["camara"], t), Z["W"], Z["H"], Z["H"] / 2 - Z["centro_y"])
 
 
-def velocidades(a, b):
-    """M3D3 entre dos claves resueltas → [(nombre, valor, tope)] (la cuenta de gates_formato: el pico es π/2 veces la media)."""
-    dt, pico = max(1e-9, b["t"] - a["t"]), math.pi / 2
-    dmed = math.sqrt(max(1e-12, a["dist"] * b["dist"]))
-    v = {"paneo": math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / dmed / dt * pico, "giro": abs(b["azimut"] - a["azimut"]) / dt * pico,
-         "cabeceo": abs(b["elevacion"] - a["elevacion"]) / dt * pico, "zoom": abs(math.log(max(1e-12, b["dist"]) / max(1e-12, a["dist"]))) / dt * pico}
-    return [(n, v[n], tope) for n, tope in TOPES]
+def velocidades(M3, cam, j):
+    """M3D3 del vuelo de la clave resuelta j a la j + 1 → [(nombre, valor, tope)]: la cuenta de gates_formato
+    (`M3.velocidades_camara`: con la curva de siempre el pico es π/2 veces la media; con la cámara continua de oficio ≥ 2,
+    m596, el pico de su curva, que depende también de las claves vecinas: la clave del medio es un punto de paso)."""
+    return M3.velocidades_camara(cam, j)
 
 
 def marca_vista(M3, R, k):
@@ -272,7 +271,7 @@ def medir(M3, R, a, b, idx=()):
     for j in pares:
         if cam[j + 1]["t"] <= cam[j]["t"] or all(cam[j][k] == cam[j + 1][k] for k in ("x", "y", "dist", "azimut", "elevacion")):
             continue   # la misma clave repetida (un tramo abre en su primera clave): no hay vuelo
-        nombre, val, tope = max(velocidades(cam[j], cam[j + 1]), key=lambda x: x[1] / x[2])
+        nombre, val, tope = max(velocidades(M3, cam, j), key=lambda x: x[1] / x[2])
         out.append(_fila("M3D3", "vuelo clave %d→%d (%.1f s)" % (j, j + 1, cam[j + 1]["t"] - cam[j]["t"]), val / tope, "%s %.2f" % (nombre, val), val <= tope * 1.001, "≤ %g" % tope))
     sobra, t_s = despeje(M3, R, a, b)
     if sobra != float("inf"):
@@ -680,7 +679,7 @@ def proponer(M3, m, marca, ventana, ver=None, desde=None, tam=None, fija=(), max
                     falta += max(0.0, 0.7 - (evento_visto(M3, R2, e) if evento_visto(M3, R2, e) is not None else 1.0))
             for j in sorted({q for i_ in idx for q in (i_ - 1, i_) if 0 <= q < len(R2["camara"]) - 1}):
                 if R2["camara"][j + 1]["t"] > R2["camara"][j]["t"]:
-                    falta += max(0.0, max(v / tope for _, v, tope in velocidades(R2["camara"][j], R2["camara"][j + 1])) - 0.97)
+                    falta += max(0.0, max(v / tope for _, v, tope in velocidades(M3, R2["camara"], j)) - 0.97)
         # en un mapa (pais) el norte va arriba: girarlo cuesta más que mover lo que mira; de cerca, girar es lo natural
         c["costo"] = (20.0 * max(0.0, max(c["sujeto"].values()) - 1.0) + 12.0 * falta + 6.0 * c["tapado"] + 4.0 * max(0.0, borde - 0.3)
                       + c["giro"] / (10.0 if escala == "pais" else 30.0) + c["cabeceo"] / 12.0

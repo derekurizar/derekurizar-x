@@ -6556,7 +6556,7 @@
       "archivo": "video/maqueta/motor.js:939-945 (camaraEn) · scripts/maqueta3d.py:583 (camara_en)",
       "problema": "A1 · La cámara interpola cada tramo con e = −(cos πu − 1)/2, así que su velocidad es cero en cada clave: en las 31 maquetas hay 231 claves intermedias donde el giro sigue en el mismo sentido (se detiene y vuelve a arrancar a mitad de un movimiento) y 137 tramos de menos de 2 s. La distancia es lineal: en los 13 acercamientos de más de ×4 casi todo el zoom aparente ocurre al final.",
       "propuesta": "Curva continua (Catmull-Rom o Hermite) en las claves intermedias, con suavizado solo en la primera, la última y las que lleven `para: true`, y la distancia en escala logarítmica; cambiar a la vez camaraEn y camara_en (los gates reimplementan la cámara). FECHADO: cambia cómo se ve un entregado si se re-renderiza. Con piloto.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m597",
@@ -6567,7 +6567,7 @@
       "archivo": "design/sets3d/estilos.json · video/maqueta/motor.js:1089-1124",
       "problema": "A2 · Solo el estilo día trae `cfg.sombras`: en color, contorno, voxel, plano y noche nada proyecta sombra ni tiene oclusión de contacto, y las cosas no se asientan en el piso (visto en la portada del ingenio, estilo contorno). Blender sí tiene oclusión y penumbra.",
       "propuesta": "Activar `sombras` (0.3–0.45) en color, contorno y voxel en mundos de cerca (el pase ya existe) y un oscurecido por vértice al pie de malla.pared y malla.caja. FECHADO o con versión del estilo.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m598",
@@ -6578,7 +6578,7 @@
       "archivo": "video/maqueta/motor.js:53,1133,1171",
       "problema": "A3 · Los render targets de tinta y resplandor no tienen suavizado y la tinta sale de una profundidad sin suavizar (setPixelRatio(1)): contornos escalonados en árboles y barandas (visto en la portada del ingenio) que parpadean con la cámara en movimiento y empeoran con la recompresión de las plataformas.",
       "propuesta": "Supermuestreo opcional (`M.ssaa` 1.5–2 con el lienzo fijo en W×H) y `samples: 4` en esos targets. Opcional o fechado; cuesta 2–4× de relleno por cuadro.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m599",
@@ -6589,7 +6589,7 @@
       "archivo": "video/maqueta/motor.js:60 · scripts/video3d.py (portada, portada_t)",
       "problema": "A4 · Portadas con la mitad inferior vacía (geotérmica: de y ≈ 1340 a 1920 solo losas; pobreza: un tercio de césped; ingenio: mitad de suelo; stan: 25 % de mar): la zona sube al sujeto para dejar sitio a subtítulos que la portada no lleva.",
       "propuesta": "Portada con su propio centro_y (el sujeto centrado) y la opción de acercar la cámara solo para la portada. Solo cambia la portada si se regenera.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m600",
@@ -6600,7 +6600,7 @@
       "archivo": "scripts/maqueta_tramos.py:264-267",
       "problema": "A5 · Un fundido monta dos mundos con sus rótulos: en sismo-tiquisate (t = 10.15) la casa, la gente y el mapa se superponen y «Monitoreo en todo el país» queda como un fantasma sobre un techo. Hay 110 fundidos, 20 «oscuro» y 6 cortes.",
       "propuesta": "Una transición «acercamiento» (el tramo A termina subiendo sobre el punto y el B empieza a la misma escala aparente, sin pasar por negro), junto con el gate de marcas en el fundido.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m601",
@@ -6611,7 +6611,7 @@
       "archivo": "video/maqueta/objetos/carro.js · bus.js · moto.js · arbol.js · persona.js",
       "problema": "A6 · Los objetos que salen en 4–9 videos son los más pobres: carro (26 líneas, 3 cajas y 4 cilindros), bus (25), moto (24), árbol (18, un icosaedro) y las 100 figuras idénticas del pueblo; en cambio volteo (262), camioncana (246) o embarazada (261) se usaron una sola vez.",
       "propuesta": "Una ronda para subir de nivel carro, bus, moto, árbol y persona (chaflanes, ruedas con aro, 2–3 siluetas de árbol, variación de alto y complexión) con la misma interfaz partes(). FECHADO con `version` en la ficha.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m602",
@@ -6622,7 +6622,7 @@
       "archivo": "video/maqueta/motor.js:66,106",
       "problema": "A7 · El grano no depende del tiempo: es un patrón fijo a la pantalla, como polvo en el vidrio, mientras el mundo se mueve, y le cuesta bits al recompresor.",
       "propuesta": "Atarlo al cuadro o bajarlo a casi cero salvo en noche, donde evita las bandas del degradado.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m603",
@@ -6633,7 +6633,7 @@
       "archivo": "video/maqueta/motor.js:56,374,722",
       "problema": "A8 · Sin luz de cielo ni mapeo de tonos en three: una cara en sombra es el mismo color más oscuro; se nota sobre todo en color y contorno.",
       "propuesta": "Luz hemisférica barata con dos colores del estilo (tinte frío abajo, cálido arriba). FECHADO.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m604",
@@ -6688,7 +6688,7 @@
       "archivo": "design/sfx/catalogo.json · video/maqueta/eventos/*.json · scripts/video3d.py:2369-2376",
       "problema": "S1 · Ningún sonido sale del mundo: los 30 efectos del catálogo son de interfaz (whoosh, tic, pulso, grave…), ninguna ficha de evento trae `sfx` y no hay ambiente; mitch (inundación) y stan (lluvia) llevan 5 efectos genéricos cada uno.",
       "propuesta": "DECISIÓN DEL USUARIO (la biblioteca crece solo cuando él lo pide): ≈ 12 efectos de ambiente y de evento (lluvia, río crecido, viento, retumbo, tráfico, plaza, máquinas, agua, crujido), un `sfx` por defecto en la ficha de los eventos físicos y una pista de ambiente por mundo a −24/−28 dB bajo la voz. Solo pide re-mezclar, no re-renderizar.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m609",
@@ -6699,7 +6699,7 @@
       "archivo": "scripts/video3d.py (mezcla) · design/musica/catalogo.json",
       "problema": "S2 · La música es un solo bucle igual del gancho al cierre; obsidiana-1, obsidiana-2 y jade-1 sonaron 5 veces cada una (22 pistas en catálogo) y el primer efecto del gancho es «grave» en 7 videos y «whoosh» en 5. Tampoco hay rotación de paleta: obsidiana (10) y jade (9) cubren 19 de 31 videos, y día domina 48 de 114 mundos.",
       "propuesta": "Silencio o filtrado de 0.5–1 s antes del evento del gancho y del clímax, subida en el cierre, y rotación forzada de pista, paleta y primer efecto sobre los últimos videos (como C3D1 hace con el estilo).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m610",

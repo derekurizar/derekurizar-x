@@ -1,6 +1,7 @@
 {
  "tipo": "ruptura",
  "clase": "evento",
+ "sfx": "retumbo",
  "cuando": "una falla se rompe desde un punto y el frente corre por la traza (el instante del terremoto)",
  "parametros": {
   "pieza": {

@@ -1,6 +1,7 @@
 {
  "tipo": "energizar",
  "clase": "evento",
+ "sfx": "corriente",
  "cuando": "la energía que viaja por una línea o ruta: pulsos de luz corren entre dos de sus lugares, la dejan encendida y cada nodo destella",
  "parametros": {
   "pieza": {

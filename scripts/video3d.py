@@ -146,6 +146,7 @@ OLA_I_DESDE = "2026-11-30"
 # `construir` les pone `maqueta.oficio` (maqueta3d.OFICIO_MAX). Un video anterior no lo lleva: si se vuelve a renderizar,
 # sale igual que cuando se entregó (usuario, 2026-12-01: «no hay que cambiar ningún video existente»).
 OFICIO_DESDE = "2026-12-02"
+TRANSICIONES_GUION = ("corte", "fundido", "oscuro", "acercamiento")   # m600: acercamiento solo con oficio 2 (C3D12)
 # C3D20 · el mapa es un momento (usuario, 2026-11-30, sobre «Chixoy hasta tu casa»: 62 de 101 s iban sobre el mapa del
 # país con líneas; «primero puede ver algo en 3D mostrando cómo es en realidad y quizá solo un momento el mapa con las
 # líneas para entenderlo»). Un mundo de escala `pais` es el MAPA: sirve para decir DÓNDE, un momento, después de haber
@@ -866,8 +867,16 @@ def revisar_guion(g, st, trabajo):
         for e in escenas:
             if e.get("mundo") not in MUNDOS:
                 fallas.append("C3D12 escena %s: `mundo` «%s» no está en `mundos` (hay: %s)" % (e.get("n"), e.get("mundo"), ", ".join(MUNDOS)))
-            if e.get("transicion") is not None and e.get("transicion") not in ("corte", "fundido", "oscuro"):
-                fallas.append("C3D12 escena %s: `transicion` «%s» (hay: corte, fundido, oscuro)" % (e.get("n"), e.get("transicion")))
+            if e.get("transicion") is not None and e.get("transicion") not in TRANSICIONES_GUION:
+                fallas.append("C3D12 escena %s: `transicion` «%s» (hay: %s)" % (e.get("n"), e.get("transicion"), ", ".join(TRANSICIONES_GUION)))
+        # m600 · `acercamiento` (del lugar al mapa y vuelta): la cámara de los dos tramos la pone `construir` con el oficio 2;
+        # en un trabajo anterior no hay oficio y sería un fundido corto sin movimiento: no vale
+        for e in escenas:
+            for tr_a in [e.get("transicion")] + [cb.get("transicion") for cb in e.get("cambios") or []]:
+                if tr_a != "acercamiento":
+                    continue
+                if str(st.get("fecha") or "") < OFICIO_DESDE:
+                    fallas.append("C3D12 escena %s: `transicion: \"acercamiento\"` es del oficio 2 (trabajos desde %s): aquí usa fundido o corte" % (e.get("n"), OFICIO_DESDE))
         sobran = [k for k in MUNDOS if k not in {e.get("mundo") for e in escenas} | {cb.get("mundo") for e in escenas for cb in e.get("cambios") or []}]
         if sobran:
             fallas.append("C3D12 los mundos %s no se usan en ninguna escena: quítalos" % ", ".join("«%s»" % k for k in sobran))
@@ -896,7 +905,7 @@ def revisar_guion(g, st, trabajo):
             lugar = (mu_h.get("escala"), mu_h.get("set"), mu_h.get("receta"))
             # m476: si además de la hora cambia el LUGAR (otra escala, otro set u otra receta), el fundido ya dice que es
             # otro sitio y otro momento: no hace falta pasar por negro (el cuadro negro lo marcó el crítico, 3C10)
-            otro_lugar = trans == "fundido" and lugar_prev is not None and lugar != lugar_prev
+            otro_lugar = trans in ("fundido", "acercamiento") and lugar_prev is not None and lugar != lugar_prev
             if hora_prev is not None and h != hora_prev and trans != "oscuro" and not otro_lugar:
                 dicho = e_h.get("salto_hora")
                 if not (dicho and VD._norm(dicho) in VD._norm(e_h.get("texto") or "")):
@@ -1161,6 +1170,10 @@ def revisar_guion(g, st, trabajo):
         pt = g.get("portada_t")
         if pt is not None and pt != "evento" and not (isinstance(pt, (int, float)) and not isinstance(pt, bool) and 0 <= pt <= x1["estimado_s"]):
             fallas.append("C3D6 `portada_t` va en segundos dentro del gancho (0–%.1f s) o \"evento\" (al terminar su primer evento)" % x1["estimado_s"])
+        pe = g.get("portada_encuadre")   # m599: la cámara de la portada (solo la portada)
+        if pe is not None and not (isinstance(pe, dict) and set(pe) <= {"acercar"} and isinstance(pe.get("acercar"), (int, float)) and not isinstance(pe.get("acercar"), bool)
+                                   and ACERCAR_PORTADA[0] <= pe["acercar"] < ACERCAR_PORTADA[1]):
+            fallas.append("C3D6 `portada_encuadre` es {acercar: K} con K de %g a menos de %g (la distancia de la cámara de la portada × K; solo la portada)" % ACERCAR_PORTADA)
         ev0 = next((ev for ev in g1.get("eventos") or [] if not ev.get("dice") and isinstance(ev.get("dur"), (int, float))), None)
         if pt is None and ev0 and ev0["dur"] > 0:
             ad = M3.adelanto_de(ev0.get("tipo"), ev0["dur"])
@@ -1290,9 +1303,15 @@ def revisar_guion(g, st, trabajo):
         fallas.append("C3D9 duración estimada %.0f s; el objetivo es %d s (±%d %%)" % (estimado, objetivo, TOL * 100))
     if estimado > DURACION_MAX_S:
         fallas.append("C3D9 duración estimada %.0f s: un video 3D dura a lo más %d s (3 min)" % (estimado, DURACION_MAX_S))
-    if estimado > SFX_AVISO_S and not tiene_sfx(escenas):
+    of_g = M3.OFICIO_MAX if str(st.get("fecha") or "") >= OFICIO_DESDE else 1   # el oficio que `construir` le pondrá
+    por_ficha = of_g >= 2 and any(M3.sfx_de(ev, of_g) for e in escenas for ev in e.get("eventos") or [])   # m608
+    if estimado > SFX_AVISO_S and not tiene_sfx(escenas) and not por_ficha:
         avisos.append("C3D9 ≈ %.0f s sin ningún efecto de sonido: pon `sfx` (design/sfx/catalogo.json) al menos en el evento del gancho "
                       "y en los cambios de mundo (m403, m413)" % estimado)
+    # m609: pista, paleta y primer efecto del gancho que repiten lo de los últimos videos 3D (aviso; rotar dentro del tema)
+    import sonido3d as SO
+    gancho_evs = sorted((e for e in (escenas[0].get("eventos") or []) if isinstance(e, dict)), key=lambda e: float(e.get("t") or 0)) if escenas else []
+    avisos += SO.avisos_rotacion(st, next((x for x in (M3.sfx_de(ev, of_g) for ev in gancho_evs) if x), None))
     # PB / RL (m-2026-11-20): en una saga (modo pueblo o relieve) cada número que el pueblo o el mapa muestra sale de una
     # cifra verificada, con la escena que eligió la forma del dato (scripts/video3d_modos.py)
     if st.get("modo") == "express":   # /noticia-express: NX1–NX9 (scripts/express.py), con todo lo que el guion dice y su duración
@@ -1656,6 +1675,8 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
             # (= el límite de su tramo) termina medio fundido antes (y la que entra en el límite, medio fundido después),
             # si le queda su tiempo de lectura; lo que no cabe lo dice M3D13. Sin `oficio`, la maqueta sale como siempre
             M3.TR.recortar_cruces(maqueta, M3)
+            # m600: las claves de cámara de cada `acercamiento` (el que sale vuela por el límite y el que entra lo continúa)
+            M3.TR.acercamientos(maqueta)
     tiempos = {"real": real, "total_s": total,
                "escenas": [{"n": x["n"], "off": x["off"], "dur": x["dur"], "fin_voz": round(x["fin_voz"], 3)} for x in tl]}
     return maqueta, tiempos, avisos
@@ -1756,6 +1777,9 @@ def cmd_preparar(a):
         print("SERIE %s · parte %d de %d · plan %s" % (a.serie, a.parte, a.de, rel(ruta_plan_serie(a.serie))))
     print("TRABAJO %s · paleta %s · música %s · objetivo %d s%s" % (rel(trabajo), paleta, estado(trabajo)["musica"], a.duracion,
                                                                " · fuentes propias: %s" % ", ".join(propios) if propios else ""))
+    import sonido3d as SO   # m609: la pista o la paleta que repiten lo de los últimos videos 3D (aviso, no falla)
+    for x in SO.avisos_rotacion(estado(trabajo)):
+        print("AVISO", x)
     print(rel(trabajo))
     return 0
 
@@ -1974,15 +1998,15 @@ CUANDO_CORTO = 10                    # palabras de «para qué sirve» en la lí
 # ficha completa; None = sin catálogo; critico = `catalogo --para critico`) · reglas (los recordatorios del final).
 DIGESTO_PLAN = {
     "direccion": {"estilos": "todo", "lugares": "resumen", "hechos": True, "rendimiento": (),
-                  "catalogo": {"objeto": "corta", "*": "cuando"}, "reglas": ("mapa",)},
+                  "catalogo": {"objeto": "corta", "*": "cuando"}, "reglas": ("mapa", "sonido")},
     "ganchos": {"estilos": "linea", "lugares": "principales", "hechos": True, "rendimiento": ("familia", "visual"),
                 "catalogo": {"evento": "corta", "*": "nombre"}, "reglas": ()},
     "guion": {"estilos": "linea", "lugares": "usados", "hechos": False, "rendimiento": ("cierre", "duracion"),
-              "catalogo": {"evento": "corta", "anotacion": "corta", "*": "nombre"}, "reglas": ("mapa", "caption")},
+              "catalogo": {"evento": "corta", "anotacion": "corta", "*": "nombre"}, "reglas": ("mapa", "caption", "sonido")},
     "cierres": {"estilos": None, "lugares": None, "hechos": False, "rendimiento": ("cierre",), "catalogo": None, "reglas": ()},
     "correccion": {"estilos": "linea", "lugares": None, "hechos": False, "rendimiento": (), "catalogo": "nombre", "reglas": ("mapa", "caption")},
     "critico": {"estilos": "linea", "lugares": None, "hechos": True, "rendimiento": ("familia", "visual", "cierre", "duracion"),
-                "catalogo": "critico", "reglas": ()},
+                "catalogo": "critico", "reglas": ("sonido",)},
 }
 SESION_CON_TIPOS = ("direccion.json", "ganchos.json", "guion.json", "plantilla.json")
 GUIA_DIRECTOR = "referencias/roles/video3d-director"
@@ -2382,6 +2406,9 @@ def cmd_digesto(a):
             print("\nEl mapa es un momento (C3D20): lo que la voz nombra y tiene cuerpo (una presa, una planta, unas torres, un edificio) se ve "
                   "de cerca y en 3D, como es. Un mundo `pais` se queda ≤ %d s seguidos y ≤ %d %% del video, y no abre un video que tiene mundos de "
                   "cerca; solo si lo que se cuenta ES el territorio, `mundos.<id>.mapa_razon` (una frase) lo deja quedarse." % (MAPA_MOMENTO_S, round(100 * MAPA_TOTAL)))
+        if "sonido" in P["reglas"]:   # m608: los sonidos del mundo en pocas líneas
+            import sonido3d as SO
+            print("\n" + "\n".join(SO.lineas_digesto()))
         if "caption" in P["reglas"]:
             print("\n`caption` (obligatorio, V5): tiktok, instagram, facebook y shorts (título ≤ %d caracteres en la primera línea + #Shorts); "
                   "las cifras en dígitos, sin anunciar el video." % VD.SHORTS_TITULO)
@@ -2443,7 +2470,7 @@ def cmd_guion(a):
     ruta = os.path.join(trabajo, "maqueta.json")
     escribir(ruta, maqueta)
     escribir(ruta_t, tiempos)
-    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real) + pistas_fundido(trabajo, g, maqueta) + pistas_plano(maqueta) + pistas_cierre(maqueta):
+    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real) + pistas_fundido(trabajo, g, maqueta) + pistas_plano(maqueta) + pistas_cierre(maqueta) + pistas_portada(trabajo, maqueta):
         print("AVISO", x)
     f_mapa, av_mapa, l_mapa = revisar_mapa(st, maqueta, tiempos["total_s"], real=real)   # C3D20: con los segundos de la maqueta
     if l_mapa:
@@ -2620,7 +2647,7 @@ def tiempos_clave(maqueta):
             out.append(round(t, 2))
     # un fundido se mira cerca de la mitad de su cruce (se ven los dos mundos); un corte o un paso por negro no tienen qué mostrar
     cruces = [round(tr["desde"] - 0.08 * float(tr.get("fundido_s", 0.5)), 2) for tr in (maqueta.get("tramos") or [])[1:]
-              if tr.get("transicion", "fundido") == "fundido"]
+              if tr.get("transicion", "fundido") in ("fundido", "acercamiento")]
     return sorted(set(out + cruces))
 
 
@@ -2669,6 +2696,8 @@ def cmd_storyboard(a):
         return falla("falta maqueta.json: corre guion --check primero")
     maqueta = leer(ruta)
     fmts = formatos(a)
+    for x in pistas_portada(trabajo, maqueta):   # m599: la portada también se mira aquí (con oficio ≥ 2)
+        print("AVISO", x)
     # las hojas de escena salen SIEMPRE (también con un solo mundo: escenas/único/): así nadie corre aparte
     # `maqueta3d.py escena --hoja` después del storyboard (los workflows lo mandaban y se dibujaban dos veces)
     con_escenas = not getattr(a, "sin_escenas", False)
@@ -2871,10 +2900,14 @@ def sonido_de(maqueta):
     cierre de la capa): los que traen `sfx` son, uno por uno, su lista (lo coteja scripts/pruebas/video3d_oficio.py)."""
     C = maqueta.get("capa") or {}
     out = []
+    of = M3.oficio(maqueta)
 
     def sumar(o, clase, que, tramo=None):
         if isinstance(o, dict) and o.get("t") is not None:
-            out.append({"t": round(float(o["t"]), 3), "sfx": o.get("sfx") or None, "clase": clase, "que": str(que or "").strip(), "tramo": tramo})
+            # m608: con oficio ≥ 2 un evento sin `sfx` suena con el de su ficha (`defecto`); «ninguno» lo calla
+            sfx = M3.sfx_de(o, of, clase) if of >= 2 else (o.get("sfx") or None)
+            out.append({"t": round(float(o["t"]), 3), "sfx": sfx, "clase": clase, "que": str(que or "").strip(), "tramo": tramo,
+                        "defecto": bool(sfx and "sfx" not in o)})
 
     for tr in (maqueta.get("tramos") or [maqueta]):
         tid = tr.get("id") if maqueta.get("tramos") else None
@@ -2909,7 +2942,7 @@ def cmd_efectos(a):
     donde = lambda x: " [%s]" % x["tramo"] if x.get("tramo") else ""   # noqa: E731
     print("sonido · %s · %.1f s · %d efecto(s) (los que `montar` mezcla; ids de design/sfx/catalogo.json)" % (rel(trabajo), total, len(suenan)))
     for x in suenan:
-        print("  %6.2f s  %-10s %s %s%s" % (x["t"], x["sfx"], x["clase"], x["que"], donde(x)))
+        print("  %6.2f s  %-10s %s %s%s%s" % (x["t"], x["sfx"], x["clase"], x["que"], donde(x), " (el de su ficha)" if x.get("defecto") else ""))
     if mudos:
         print("eventos SIN sonido (3C14: ¿alguno debería sonar?): %d" % len(mudos))
         for x in mudos:
@@ -2927,6 +2960,15 @@ def cmd_efectos(a):
         marcas = [0.0] + [x["t"] for x in suenan] + [total]
         hueco, desde = max((b - a_, a_) for a_, b in zip(marcas, marcas[1:]))
         print("silencio de efectos más largo: %.1f s (del segundo %.1f al %.1f)" % (hueco, desde, desde + hueco))
+    # m608, m609: las camas de ambiente de cada mundo y la forma de la música (solo con oficio ≥ 2)
+    import sonido3d as SO
+    print("\n".join(SO.lineas_sonido(maqueta)))
+    if M3.oficio(maqueta) >= 2:
+        ruta_t = os.path.join(trabajo, "tiempos.json")
+        mom = SO.momentos(maqueta, leer(ruta_t) if os.path.exists(ruta_t) else None)
+        print("música: calla %.1f s en el gancho (%s) y antes del clímax (%s); sube %g dB desde el cierre (%s)" % (
+            SO.RESPIRO_S, *("%.2f s" % mom[k] if mom[k] is not None else "—" for k in ("gancho", "climax")), SO.SUBIDA_DB,
+            "%.2f s" % mom["cierre"] if mom["cierre"] is not None else "—"))
     return 0
 
 
@@ -2944,6 +2986,31 @@ def portada_t(trabajo, maqueta):
 
 
 PORTADAS = {"9:16": "portada.png", "4:5": "portada_4x5.png"}   # m614: la del 4:5 es la miniatura del feed (Instagram, Facebook)
+ACERCAR_PORTADA = (0.5, 1.0)   # m599: `guion.portada_encuadre.acercar`: la distancia de la cámara en la portada, × esto
+
+
+def maqueta_portada(trabajo, maqueta, t, acercar=None):
+    """m599 · la copia de la maqueta que dibuja la portada (con oficio ≥ 2; la de un trabajo anterior sale como siempre):
+    sin subtítulos, con la zona PROPIA de cada formato (maqueta3d.zona_portada: la fila y el pie abajo, el sujeto en el
+    centro del hueco entre el titular de la portada y la fila) y, si el guion declara `portada_encuadre: {acercar: k}`
+    (0.5–1), la cámara del tramo de la portada k veces más cerca. Solo la portada: el video no cambia."""
+    m = copy.deepcopy(maqueta)
+    m["capa"] = dict(m["capa"], palabras=[])   # la portada va limpia: sin el subtítulo de la primera palabra
+    if M3.oficio(m) < 2:
+        return m
+    tits = [o for o in (m["capa"].get("titulares") or []) if isinstance(o, dict)]
+    tit = next((o for o in tits if o.get("t", 0) <= t + 1e-6 < o.get("hasta", 1e9)), tits[0] if tits else None)
+    m["portada"] = {f: M3.zona_portada(f, tit) for f in FORMATOS}
+    ruta = os.path.join(trabajo, "guion.json")
+    k = acercar if acercar is not None else ((leer(ruta).get("portada_encuadre") or {}) if os.path.exists(ruta) else {}).get("acercar")
+    if isinstance(k, (int, float)) and not isinstance(k, bool) and ACERCAR_PORTADA[0] <= k < ACERCAR_PORTADA[1]:
+        trs = m.get("tramos") or [m]
+        tr = next((x for x in trs if x.get("desde", 0) <= t + 1e-6 < x.get("hasta", 1e9)), trs[0])
+        for c in tr.get("camara") or []:
+            for campo in ("dist_km", "dist_m"):
+                if isinstance(c.get(campo), (int, float)):
+                    c[campo] = round(c[campo] * k, 4)
+    return m
 
 
 def portada(trabajo, fmts=("9:16", "4:5")):
@@ -2952,8 +3019,8 @@ def portada(trabajo, fmts=("9:16", "4:5")):
     mismo archivo que entregan los demás flujos y el que caption.md pide como miniatura. Los dos formatos se dibujan a la
     vez, cada uno en su carpeta (portada/, portada_4x5/). → 0 ok."""
     maqueta = leer(os.path.join(trabajo, "maqueta.json"))
-    maqueta["capa"] = dict(maqueta["capa"], palabras=[])   # la portada va limpia: sin el subtítulo de la primera palabra
     t = portada_t(trabajo, maqueta)
+    maqueta = maqueta_portada(trabajo, maqueta, t)   # m599: sin subtítulos y, con oficio ≥ 2, compuesta para sí misma
     carpetas = {f: os.path.join(trabajo, "portada" + SUFIJO_FORMATO[f]) for f in fmts}
     for f in fmts:
         escribir(os.path.join(carpetas[f], "maqueta.json"), maqueta)
@@ -2968,6 +3035,52 @@ def portada(trabajo, fmts=("9:16", "4:5")):
         shutil.copyfile(png, dst)
         print("portada: el cuadro cero en %s, sin subtítulos → %s" % (f, rel(dst)))
     return 0
+
+
+ACERCAR_PRUEBA = (0.85, 0.7, 0.6, 0.5)   # m599: las distancias que prueba el aviso de la portada vacía, de menos a más cerca
+
+
+def vacia_portada(m, t, formato):
+    """m599: la parte de la franja de abajo de la portada que cae en suelo sin nada (maqueta_escena.portada_vacia), con la
+    maqueta de la portada (`maqueta_portada`) en el tramo del segundo t."""
+    import maqueta_encuadre as EN
+    partes = EN.partes(M3, m)
+    info, sub = next(((i, s_) for i, s_ in partes if i["desde"] <= t + 1e-6 < i["hasta"]), partes[0])
+    R = M3.resolver(sub, formato, [])
+    return M3.ESC.portada_vacia(M3, R, t - info["off"])
+
+
+def pistas_portada(trabajo, maqueta):
+    """m599 · AVISO «media portada vacía» (solo con oficio ≥ 2: la portada de un trabajo anterior no se recompone): con la
+    zona propia de la portada, la franja de abajo cae en suelo sin nada en más de PORTADA_VACIA["aviso"] del cuadro. Dice la
+    medida de cada formato y, si acercar la cámara de la portada lo arregla en los dos, el `aplicar` listo."""
+    if M3.oficio(maqueta) < 2:
+        return []
+    try:
+        t = portada_t(trabajo, maqueta)
+        tope = M3.ESC.PORTADA_VACIA["aviso"]
+        med = {f: vacia_portada(maqueta_portada(trabajo, maqueta, t), t, f) for f in FORMATOS}
+        if max(med.values()) <= tope:
+            return []
+        k0 = ((leer(os.path.join(trabajo, "guion.json")).get("portada_encuadre") or {}).get("acercar") or 1.0)
+        arreglo = None
+        for k in ACERCAR_PRUEBA:
+            if k >= k0 - 1e-9:
+                continue
+            m2 = {f: vacia_portada(maqueta_portada(trabajo, maqueta, t, acercar=k), t, f) for f in FORMATOS}
+            if max(m2.values()) <= tope:
+                arreglo = (k, m2)
+                break
+    except (M3.Falla, KeyError, TypeError, ValueError, StopIteration):
+        return []
+    txt = "PORTADA media portada vacía: en la portada (t = %.2f s) la franja de abajo cae en suelo sin nada en %s (se avisa desde %d %%)" % (
+        t, " y ".join("%d %% en %s" % (round(100 * v), f) for f, v in med.items()), round(100 * tope))
+    if arreglo:
+        return [txt + ": con la cámara de la portada %g veces más cerca queda en %s → python3 scripts/video3d.py aplicar %s --elemento portada_encuadre "
+                "--set acercar=%g --por \"m599 portada vacía\" (solo cambia la portada; míralo con `video3d.py portada`)"
+                % (arreglo[0], " y ".join("%d %%" % round(100 * v) for v in arreglo[1].values()), rel(trabajo), arreglo[0])]
+    return [txt + ": acercarla no basta; que la cámara del gancho mire más abajo o más cerca del sujeto (`video3d.py encuadre %s --escena 1 --clave 0 "
+            "--ver <sujeto> --tam lleno`) o elige otro `portada_t`" % rel(trabajo)]
 
 
 def cmd_portada(a):
@@ -3014,7 +3127,16 @@ def cmd_montar(a):
             VD.musica_bucle(os.path.join(RAIZ, "design", "musica", pista["archivo"]), D, fondo)
             # 3. los efectos que la maqueta declara en sus eventos y 4. la mezcla con ducking a −14 LUFS (dos pasadas de
             #    loudnorm; limitador si el pico se pasa) → segs/mezcla_final.wav
-            maestro, _, n_efectos = YT.pista_final(voz, fondo, efectos, D, segs)
+            cama = env = None
+            if M3.oficio(maqueta) >= 2:
+                # m608, m609 (oficio ≥ 2): la cama de ambiente de cada mundo bajo la voz y la música con forma (respiro antes
+                # del gancho y del clímax, subida en el cierre). Con oficio 1, la mezcla de siempre, byte a byte
+                import sonido3d as SO
+                camas = SO.camas_de(maqueta)
+                cama = SO.pista_cama(camas, D, (T["escenas"][0]["off"] + T["escenas"][0]["dur"]) if T.get("escenas") else None, segs, VD.ff)
+                env = SO.envolvente(SO.momentos(maqueta, T), D)
+                print("sonido del mundo: %s" % (", ".join("%s %.1f–%.1f s" % (c["id"], c["desde"], c["hasta"]) for c in camas if c["id"]) or "sin camas"))
+            maestro, _, n_efectos = YT.pista_final(voz, fondo, efectos, D, segs, cama=cama, musica_env=env)
             print("audio: %d voces · música %s · %d efectos" % (len(T["escenas"]), st["musica"], n_efectos))
         video = os.path.join(sal, nombre)
 
@@ -3574,7 +3696,34 @@ def cmd_aplicar(a):
         return aplicar_caption(a, trabajo, ruta, original, g)
     if a.elemento.split(".")[0] in ("mundo", "mundos"):
         return aplicar_pieza(a, trabajo, ruta, original, g)
-    if a.elemento == "portada_t":
+    if a.elemento == "portada_encuadre":
+        # m599: la cámara de la portada (solo la portada; con oficio ≥ 2): --set acercar=K (0.5–1: la distancia × K);
+        # --quitar acercar la devuelve a la del video. El rastro va en guion.ajustes como los demás
+        a.escena, clase, idx = 1, "portada_encuadre", ""
+        pe = dict(g.get("portada_encuadre") or {})
+        cambios = {}
+        for par in a.set or []:
+            k, igual, val = par.partition("=")
+            v = valor_de(val) if igual else None
+            if k.strip() != "acercar" or not isinstance(v, (int, float)) or isinstance(v, bool) or not ACERCAR_PORTADA[0] <= v < ACERCAR_PORTADA[1]:
+                return falla("--elemento portada_encuadre va con --set acercar=K (de %g a menos de %g: la distancia de la cámara de la portada × K) («%s»)" % (ACERCAR_PORTADA + (par,)))
+            cambios["acercar"] = v
+        quita = [k for k in (a.quitar or []) if k == "acercar"]
+        if not cambios and not quita:
+            return falla("nada que aplicar: --set acercar=K o --quitar acercar")
+        antes = {"portada_encuadre": g.get("portada_encuadre")}
+        pe.update(cambios)
+        for k in quita:
+            pe.pop(k, None)
+        if pe:
+            g["portada_encuadre"] = pe
+        else:
+            g.pop("portada_encuadre", None)
+        g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": 1, "elemento": "portada_encuadre",
+                                            "antes": antes, "cambios": cambios, "quita": quita, "por": a.por or ""})
+        por_elemento = {"portada_encuadre": cambios}
+        a.quitar = quita or None
+    elif a.elemento == "portada_t":
         # m415: la portada (cuadro 0) es del guion, no de una escena: --set valor=S (segundos dentro del gancho) o
         # valor="evento"; --quitar valor la devuelve al cuadro 0. El rastro va en guion.ajustes como los demás
         a.escena, clase, idx = 1, "portada_t", ""
@@ -3597,7 +3746,7 @@ def cmd_aplicar(a):
         a.quitar = ["portada_t"] if quita else None
     else:
         if a.escena is None:
-            return falla("--escena N va con todo --elemento salvo portada_t")
+            return falla("--escena N va con todo --elemento salvo portada_t y portada_encuadre")
         esc = next((e for e in g.get("escenas") or [] if e.get("n") == a.escena), None)
         if not esc:
             return falla("el guion no tiene la escena %s" % a.escena)

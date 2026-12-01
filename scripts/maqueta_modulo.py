@@ -720,8 +720,9 @@ def psnr(a, b):
     return None if not m else (float("inf") if m.group(1) == "inf" else float(m.group(1)))
 
 
-def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=None, mira=None):
-    """→ (rc, retorno dict). estilo / hora / mira: m380 (fuerzan la hoja; mira solo en la maqueta mínima)."""
+def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=None, mira=None, oficio=None):
+    """→ (rc, retorno dict). estilo / hora / mira: m380 (fuerzan la hoja; mira solo en la maqueta mínima). oficio: m601 (la
+    maqueta de prueba con ese `oficio`: un módulo que cambia con oficio ≥ 2 se mira con las dos hojas, la de 1 y la de 2)."""
     p = partir(spec)
     if not p:
         return 2, {"fallas": ["uso: <clase>/<tipo> con clase piezas|eventos|objetos|mundos y tipo en minúsculas (p. ej. eventos/onda)"]}
@@ -769,6 +770,9 @@ def check(spec, maqueta=None, sin_render=False, salida=None, estilo=None, hora=N
             nota += " · hoja forzada: %s" % poner_hora(m, estilo, hora)
         elif escala_m in ("esquema", "ciudad") and not (M3.catalogo_estilos().get(m.get("estilo")) or {}).get("horas") and estilo_con_horas():
             nota += " · %s" % poner_hora(m, estilo_con_horas(), "dia")
+    if oficio:                  # m601: la hoja del oficio pedido (la maqueta de prueba lo lleva; sin él, como la maqueta lo traiga)
+        m["oficio"] = int(oficio)
+        R["avisos"].append("maqueta de prueba con oficio %d" % int(oficio))
     ruta = os.path.join(dest, "maqueta.json")
     if propia == ruta:          # la --maqueta del constructor se llama así: no se pisa
         ruta = os.path.join(dest, "maqueta_check.json")
@@ -979,6 +983,8 @@ def main():
         s.add_argument("--estilo", help="fuerza el estilo de la hoja (m380; p. ej. dia, noche, contorno)")
         s.add_argument("--hora", help="fuerza la hora de la hoja en un estilo con horas (m380; amanecer, dia, atardecer, noche)")
         s.add_argument("--mira", help="«lon,lat» (o «x,y» en un esquema): adónde mira la cámara de la maqueta mínima (m380)")
+        if nombre == "check":
+            s.add_argument("--oficio", type=int, choices=(1, 2), help="la maqueta de prueba con ese `oficio` (m601: un módulo que cambia con oficio ≥ 2 se mira con las dos hojas)")
         if nombre == "registrar":
             s.add_argument("--redibujar", action="store_true", help="vuelve a dibujar aunque el último check haya pasado con estos mismos archivos")
         s.add_argument("--motor", help=argparse.SUPPRESS)   # pruebas: una copia de video/maqueta/ con módulos rotos a propósito
@@ -1019,7 +1025,7 @@ def main():
         else:
             rc, R = check(a.modulo, maqueta, a.sin_render, a.salida, a.estilo, a.hora, mira)
     else:
-        rc, R = check(a.modulo, maqueta, a.sin_render, a.salida, a.estilo, a.hora, mira)
+        rc, R = check(a.modulo, maqueta, a.sin_render, a.salida, a.estilo, a.hora, mira, getattr(a, "oficio", None))
     if rc == 2:
         print("ERROR " + R["fallas"][0], file=sys.stderr)
         return 2

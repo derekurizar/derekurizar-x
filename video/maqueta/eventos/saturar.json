@@ -1,6 +1,7 @@
 {
  "tipo": "saturar",
  "clase": "evento",
+ "sfx": "filtracion",
  "cuando": "lluvia sobre la cima de un taludcorte: el agua entra, su nivel sube dentro del cerro, la cara se moja y brotan hilos de agua",
  "parametros": {
   "pieza": {

@@ -8,9 +8,22 @@ comparten los modos DIRECCIÓN, GUION y RETOQUE VISUAL (y sus correcciones).
 - **Tantos mundos como la historia necesite** (usuario, 2026-11-15): una historia de ruta o de proceso pasa por varios
   lugares y escalas (la ladera de la finca → el camión en la carretera → el mapa del país → el muelle). Cada mundo tiene
   su escala (las del catálogo), sus piezas y su `protagonista` (lo único en acento **en ese mundo**). El paso entre
-  escalas se cuenta con la cámara: acércate al punto en el mapa y funde al mundo de cerca (`transicion`: `fundido` por
-  defecto, `corte` cuando el contraste es el punto, `oscuro` para un salto de tiempo). Un mundo de más (que no cuenta
-  algo propio) se quita; un tramo dura al menos 2.5 s.
+  escalas se cuenta con la cámara: acércate al punto en el mapa y funde al mundo de cerca. Cuándo cada `transicion`:
+  `corte` = un cambio seco (el contraste es el punto); `fundido` (por defecto) = el mismo lugar en otro momento, o dos
+  sitios que comparten algo en cuadro (si cambia la hora, que la nueva encaje: C3D19); `oscuro` = un salto de tiempo,
+  nunca en los primeros 8 s; `acercamiento` (m600, oficio 2) = **del lugar al mapa y vuelta**: el que sale sube (o baja
+  sobre el punto del mapa) y el que entra sigue el mismo movimiento desde otra escala, con un fundido corto (0.4 s) en el
+  momento de más movimiento; la cámara de los dos lados la pone `construir` (no escribas esas claves), así que la
+  primera clave del mundo que entra y la última del que sale miran el **punto de unión**. Un mundo de más (que no
+  cuenta algo propio) se quita; un tramo dura al menos 2.5 s.
+- **Cada mundo suena a su lugar** (m608, oficio 2): `mundos.<id>.sonido` es su cama de ambiente, un bucle bajo la voz
+  (26 LU por debajo, fijo, fundido con la transición): `amb-ciudad`, `amb-pueblo`, `amb-campo`, `amb-noche`,
+  `amb-lluvia`, `amb-rio`, `amb-viento`, `amb-selva`, `amb-fabrica`, `amb-subsuelo` o `amb-costa`; `"ninguno"` la calla.
+  Sin la clave, `montar` decide: mientras llueve (un evento de lluvia o de agua que entra al suelo) `amb-lluvia`; el **mapa**
+  (escala `pais`) sin cama; de noche `amb-noche`; una ciudad `amb-ciudad`; un esquema **con `hora`** (un lugar vivido)
+  por su receta (ciudad o carretera → ciudad, campo, plaza → pueblo, costa). Un esquema sin `hora` suele ser un
+  mecanismo (la Tierra en corte, una planta por dentro) y va sin cama: si es un lugar (un colector, una fábrica, la
+  orilla de un río), pónsela tú. `video3d.py efectos <TRABAJO>` dice qué cama suena en cada tramo y por qué.
 - **Cada mundo puede tener su estilo** (`mundos.<id>.estilo`; usuario, 2026-11-16: «mientras todo haga sentido»: la
   escena de cerca de día, el mapa de noche, con su razón); un estilo de Blender no dibuja todas las escalas (la marca
   «blender» de cada tipo en el catálogo dice qué dibuja).

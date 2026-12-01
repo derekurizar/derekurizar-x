@@ -1,6 +1,7 @@
 {
  "tipo": "deslave",
  "clase": "evento",
+ "sfx": "derrumbe",
  "cuando": "el cerro cae sobre la carretera: de una berma de un taludcorte cae tierra con concreto, tapa N carriles del pie y deja la cicatriz",
  "parametros": {
   "pieza": {

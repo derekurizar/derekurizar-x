@@ -1,6 +1,7 @@
 {
  "tipo": "alud",
  "clase": "evento",
+ "sfx": "derrumbe",
  "cuando": "alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan, faldalago o faldacanton y sepulta el pueblo",
  "parametros": {
   "pieza": {

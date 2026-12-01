@@ -1,6 +1,7 @@
 {
  "tipo": "terremoto",
  "clase": "evento",
+ "sfx": "retumbo",
  "cuando": "la sacudida en un escenario con edificios, sin epicentro ni onda: todo tiembla, caen techos, torres y muros por partes, sube el polvo y la gente huye",
  "parametros": {
   "pieza": {

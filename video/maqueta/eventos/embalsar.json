@@ -1,6 +1,7 @@
 {
  "tipo": "embalsar",
  "clase": "evento",
+ "sfx": "crecida",
  "cuando": "un embalse por fases: el agua corre a la bocatoma, se aclara y deja ver el valle viejo, brilla o desfoga al río",
  "parametros": {
   "pieza": {

@@ -1,6 +1,7 @@
 {
  "tipo": "cortarcarga",
  "clase": "evento",
+ "sfx": "apagon",
  "cuando": "el corte automático de carga por etapas: chispazo en un interruptor y su sector se apaga, los esenciales siguen; el colapso total o el regreso",
  "parametros": {
   "pieza": {

@@ -1,6 +1,7 @@
 {
  "tipo": "infiltrar",
  "clase": "evento",
+ "sfx": "filtracion",
  "cuando": "llueve sobre una acuiferocorte: en el cerro el agua entra hasta el nivel; en la ciudad el asfalto y los techos la escurren a un tragante sin entrar",
  "parametros": {
   "pieza": {

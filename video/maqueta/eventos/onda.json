@@ -1,6 +1,7 @@
 {
  "tipo": "onda",
  "clase": "evento",
+ "sfx": "retumbo",
  "cuando": "la sacudida que se propaga: un anillo que crece desde un lugar o desde toda una falla",
  "parametros": {
   "radio_km": {

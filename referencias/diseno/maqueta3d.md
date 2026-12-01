@@ -123,7 +123,15 @@ pasan los mismos gates y dejan las mismas salidas (ver «Motor Blender»).
   defecto; 20–75). El punto que mira está a la altura del relieve ahí (ya exagerada). Entre claves se interpola cada
   parámetro (también esa altura) con `e = -(cos(pi*u) - 1)/2`; antes de la primera y después de la última, la cámara
   queda en esa clave. La misma función vive en `video/maqueta/motor.js` y en `maqueta3d.py` (para proyectar pines y
-  eventos en los gates). Una clave puede caer al final de una escena: solo cambia su `t`. Referencia: con `fov` 50, el
+  eventos en los gates). Una clave puede caer al final de una escena: solo cambia su `t`.
+  **La cámara continua (m596, `oficio` ≥ 2):** las claves intermedias son **puntos de paso**: la cámara pasa por ellas
+  sin frenar (cada parámetro, y el logaritmo de la distancia para que el acercamiento se reparta parejo, es una Hermite
+  monótona: sin sobrepaso, pico ≤ 1.5 veces la media del vuelo). Sale y llega suave en la primera y la última clave, se
+  **detiene** en la que lleve **`para: true`**, junto a lo que sigue a un móvil y donde un parámetro cambia de sentido;
+  dos claves iguales seguidas siguen siendo un vuelo exactamente quieto. Un movimiento largo NO necesita claves cada
+  1–2 s: con dos claves (o tres, si el camino dobla) basta; pon `para: true` donde la voz pide que el plano se asiente.
+  `camaraEn` (motor.js) y `camara_en` (maqueta3d.py) repiten la cuenta (`curva_tg`) y `scripts/pruebas/maqueta_camara.py`
+  exige el mismo número en ≥ 200 instantes; los gates, Blender, la placa, el encuadre y el contraste usan `camara_en`. Referencia: con `fov` 50, el
   país entero cabe en 9:16 desde `dist_km` ≈ 1000–1150 con `elevacion` ≈ 68; a 150–250 km se lee un valle.
 - **`eventos`**: lo que pasa en el mundo, con `t` y `dur`. Un evento puede llevar `sfx` (id de
   `design/sfx/catalogo.json`): el motor no lo suena; `maqueta3d.py render` lo lista en `efectos.json` para la mezcla
@@ -203,7 +211,7 @@ el motor y la proyección de los gates.
 |---|---|
 | M3D1 | Forma y versión; `estilo` del catálogo (de motor three o blender); `set` y `paleta` existen; el `set` es de la escala del mundo |
 | M3D2 | Piezas, trazos, lugares, `protagonista` y `sfx` referenciados existen; cada evento con sus campos; el mundo, cada pieza y cada evento están en el catálogo, su motor dibuja el estilo y **su ficha incluye la escala del mundo** |
-| M3D3 | Cámara: claves crecientes desde `t = 0`, la distancia en la unidad de la escala (`dist_km` en pais, `dist_m` en ciudad y esquema) y en su rango, parámetros en rango, velocidad tope por tramo (paneo ≤ 0.85 de la distancia por segundo, giro ≤ 45°/s, cabeceo ≤ 30°/s, zoom ≤ ×3 por segundo; el pico de la curva es π/2 veces la media) y el ojo siempre por encima del suelo (más el despeje de su escala: 1.5 km, 6 m, 4 m) |
+| M3D3 | Cámara: claves crecientes desde `t = 0`, la distancia en la unidad de la escala (`dist_km` en pais, `dist_m` en ciudad y esquema) y en su rango, parámetros en rango, velocidad tope por tramo (paneo ≤ 0.85 de la distancia por segundo, giro ≤ 45°/s, cabeceo ≤ 30°/s, zoom ≤ ×3 por segundo; el pico de la curva es π/2 veces la media; con la cámara continua de `oficio` ≥ 2, el pico de su curva, ≤ 1.5 veces la media: `velocidades_camara`); `para` es true o false y el ojo siempre por encima del suelo (más el despeje de su escala: 1.5 km, 6 m, 4 m) |
 | M3D4 (anotaciones) | Cada anotación cabe en el video, lo que dice se alcanza a leer (sus reglas → `textos`) y, si está atada al 3D (reglas → `anclas`), al menos la mitad de sus anclas está en cuadro ≥ 80 % de su ventana; ninguna sigue en pantalla cuando entra el cierre (M3D5) |
 | M3D4 | Cada marca cae dentro del cuadro, con su tarjeta bajo el titular vivo y su ancla sobre la banda de abajo, ≥ 80 % de su ventana, y dura lo que se tarda en leer (0.5 s + 0.3 s por palabra, mínimo 1.2 s); ≤ 3 marcas a la vez; dos tarjetas no se pisan |
 | M3D5 | Titulares y cifras: tiempo de lectura; dos titulares no se pisan; una cifra a la vez; la cifra no tapa una marca viva (≤ 20 % del tiempo que comparten y, con `oficio` ≥ 2, **nada** en los 0.5 s en que la cifra entra: m606); nada sigue en pantalla cuando entra el cierre; `seguir` no cae sobre un titular. **El contraste (m611):** cada texto de la capa contra lo que el mundo le pone debajo, estimado sobre los datos (`scripts/maqueta_contraste.py`, «El contraste de la capa»): con `oficio` ≥ 2 FALLA la cifra, su rótulo o las palabras ya dichas del subtítulo que miden menos de 3:1; el titular, las palabras aún no dichas (2.6:1) y el pie solo avisan; con oficio 1, un aviso por formato |
@@ -213,7 +221,7 @@ el motor y la proyección de los gates.
 | M3D9 | El gancho es un evento que se VE en el cuadro 0: hay un evento visible en la portada (los que traen `adelanto` en su ficha: hoy `ruptura`, `onda`, `deslizar`, `resaltar`) con `t ≤ 0.1` y su origen cae dentro del cuadro en `t = 0` (aviso si ningún titular empieza en `t ≤ 0.1`: la portada saldría sin titular) |
 | M3D10 | Todo lo anterior se cumple en los dos formatos (9:16 y 4:5 encuadran distinto) |
 | M3D12 | Un `esquema` no se lee como un lugar real: lleva `capa.aviso` con «Esquema» (en modo pieza sin capa lo pone la mesa que lo aloja: aviso), y ni sus lugares (id y nombre, los de la receta y los de `mundo.lugares`) ni el texto de sus marcas llevan el nombre de un lugar real de `design/sets3d/guatemala/lugares.json` |
-| M3D13 | Tramos (un video con varios mundos, «Varios mundos: tramos»): `mundos` es {id: mundo} y no hay `mundo`; los tramos van seguidos de 0 a `duracion_s`, sin hueco ni encime, cada uno ≥ 2.5 s, en un mundo que existe; `transicion` es `corte`, `fundido` u `oscuro` (`fundido_s` 0.3–0.8, ≤ la mitad de cada tramo vecino); cámara, eventos, marcas y anotaciones viven dentro de su tramo; todo mundo se usa. **Los cruces (m613):** ninguna marca ni anotación sigue viva (ni entra) durante un `fundido` (medio `fundido_s` a cada lado del límite, donde se ven los dos mundos a la vez), salvo que la misma esté en los dos tramos; ninguna cifra entra o sale dentro del fundido (sí puede cruzarlo entera): FALLA con `oficio` ≥ 2, AVISO en las maquetas anteriores; con `oficio` ≥ 2 `video3d.construir` ya las aparta solo medio fundido del límite (`maqueta_tramos.recortar_cruces`) si les queda su tiempo de lectura, así que el gate solo falla por lo que no cabe o por una maqueta escrita a mano; el arreglo es acortar su `hasta` (`video3d.py guion --check` y `tiempos` imprimen el `aplicar … --set dura=X` listo) o anclarla antes. Un `oscuro` antes del segundo 8 solo avisa |
+| M3D13 | Tramos (un video con varios mundos, «Varios mundos: tramos»): `mundos` es {id: mundo} y no hay `mundo`; los tramos van seguidos de 0 a `duracion_s`, sin hueco ni encime, cada uno ≥ 2.5 s, en un mundo que existe; `transicion` es `corte`, `fundido`, `oscuro` o `acercamiento` (`fundido_s` 0.3–0.8, ≤ la mitad de cada tramo vecino); cámara, eventos, marcas y anotaciones viven dentro de su tramo (junto a un `acercamiento`, la cámara llega hasta medio fundido más allá del límite, m600); todo mundo se usa. **Los cruces (m613):** ninguna marca ni anotación sigue viva (ni entra) durante un `fundido` o un `acercamiento` (medio `fundido_s` a cada lado del límite, donde se ven los dos mundos a la vez), salvo que la misma esté en los dos tramos; ninguna cifra entra o sale dentro del fundido (sí puede cruzarlo entera): FALLA con `oficio` ≥ 2, AVISO en las maquetas anteriores; con `oficio` ≥ 2 `video3d.construir` ya las aparta solo medio fundido del límite (`maqueta_tramos.recortar_cruces`) si les queda su tiempo de lectura, así que el gate solo falla por lo que no cabe o por una maqueta escrita a mano; el arreglo es acortar su `hasta` (`video3d.py guion --check` y `tiempos` imprimen el `aplicar … --set dura=X` listo) o anclarla antes. Un `oscuro` antes del segundo 8 solo avisa |
 | M3D20 | El rótulo y lo que señala. **Aviso:** la tarjeta de una marca no cubre más de la mitad del tiempo que comparten en pantalla al actor que la cámara sigue, al protagonista ni a un actor que está junto a su ancla (propone subir `alto` o anclarla a un lado). **Ancla visible (m610, fechado: FALLA con `oficio` ≥ 2, aviso antes; solo en un video):** el ancla de una marca no queda detrás de un cerro, de un edificio o de otra cosa más del 30 % de su ventana (el pin se dibujaría sobre lo que la tapa). El mismo rayo de M3D18: «Lo que se mira, se ve» |
 | M3D11 | Separación: una marca con `separada_de` guarda ≥ 60 px en pantalla entre su ancla y el punto más cercano de esa pieza en ≥ 80 % de su ventana (en 9:16 y 4:5, o en el lienzo de la pieza). La falla dice cuántos px hubo y propone una cámara más cenital o más cercana |
 
@@ -911,7 +919,8 @@ estilo que declare `horas` en `design/sets3d/estilos.json` (hoy, `dia`). Sin `ho
 - **El mapa también:** piezas `rios`, `lagos` y `carreteras` (escala `pais`, set `guatemala`; OpenStreetMap, ODbL: el pie
   dice «OpenStreetMap», M3D7). `nombres` elige cuáles; una segunda pieza con un solo nombre se puede `resaltar`.
 
-**Sombras reales** (`cfg.sombras` del estilo, 0–1; hoy `dia` y sus horas; solo en mundos de cerca). Un mapa de profundidad
+**Sombras reales** (`cfg.sombras` del estilo, 0–1; hoy `dia` y sus horas, y con oficio 2 también `color`, `contorno`,
+`voxel` y `plano`: «Luz, sombras y nitidez con oficio 2»; solo en mundos de cerca). Un mapa de profundidad
 desde la luz (2048², ortográfico, centrado en lo que mira la cámara y alineado a su rejilla) que **todas** las superficies
 leen en `niebla()` (`enSombra(pos)` en `GLSL_COMUN`): ningún módulo cambia. La normal de la cara sale de las derivadas, así
 solo se oscurecen las caras que miran a la luz. Proyectan sombra las mallas opacas (ni líneas, ni puntos, ni lo
@@ -924,6 +933,60 @@ queda más oscuro (la misma normal por derivadas). **Resplandor** (`cfg.respland
 sobre la imagen ya dibujada se suma la escena a un cuarto de tamaño, cortada a lo más brillante y desenfocada; la imagen
 de base no cambia y el cielo queda fuera. Pendiente (no hecho): dibujar a 2× y reducir, y más segmentos en los módulos
 viejos (los nuevos siguen la vara del constructor).
+
+### Luz, sombras y nitidez con oficio 2 (m597, m598, m602, m603; 2026-12-01)
+
+Todo cambia la imagen, así que vive en el bloque **`cfg.oficio`** = `{"2": {clave: valor}}` de cada estilo en
+`estilos.json`, que `maqueta3d.cfg_de(estilo, oficio)` funde sobre su `cfg` **solo** con `maqueta.oficio` ≥ 2 (un objeto se
+funde: `tinta: {ss: 2}` conserva su `px`; `mundo.hora` sigue mandando encima). Una maqueta anterior recibe el cfg de siempre
+y `motor.js` no hace nada nuevo sin su clave (fixtures idénticos, PSNR inf). Nada de esto toca el mapa (`pais`).
+
+| Estilo | Con oficio 2 |
+|---|---|
+| `color`, `voxel` | `sombras` 0.35 (el pase de profundidad de siempre), `volumen` 0.2, `sombra_contacto` 0.16, `pie` 0.3, `hemi` 0.12 (`luz` arriba, `ambiente` abajo) |
+| `contorno` | `sombras` 0.3, `sombra_contacto` 0.16, `pie` 0.25, `hemi` 0.08 (`caliente` / `mar`), `tinta.ss` 2 |
+| `plano` | `sombras` 0.2 (leve: asienta las casas sobre la calle sin cambiar el plano) |
+| `noche`, `dia`, Blender | igual (de noche la sombra no se lee y el resplandor ya trae su luz; `dia` ya tenía sombras y contacto: no se duplican) |
+
+- **Sombras y contacto (m597).** Las máquinas, muros y árboles proyectan su sombra; los objetos de la flota y sus
+  adjuntos llevan el disco de contacto de `dia` (`sombra_contacto`). **`pie`** (0–1): las caras verticales de
+  `malla.pared` y `malla.caja` que nacen en su suelo se parten a 0.6 m y su borde de abajo se oscurece por color de vértice
+  (sin pase extra; `caraPie`).
+- **Luz de cielo (m603, `hemi = {k, arriba, abajo}`):** en `niebla()`, la cara que mira arriba toma el tinte del color
+  `arriba` del estilo y la que mira al suelo el de `abajo`, con la luminancia normalizada (volumen, no otra paleta). Los
+  colores van por su NOMBRE del estilo, nunca un hex. El contraste de la capa (M3D5) ya refleja `volumen` en el suelo; la
+  luz de cielo no cambia la luminancia y las sombras solo oscurecen, así que `cosas_luz` no se movió.
+- **Tinta suavizada (m598, `tinta.ss: 2`):** la profundidad de la tinta se pinta al doble de lado y la línea de cada píxel
+  es el promedio de sus cuatro submuestras: se acaban los contornos escalonados y el punteado dentro de los árboles y las
+  barandas. El vecino del filtro va a round(px) + ¼ de píxel: con una muestra por píxel el `px` 1.7 caía en el texel de
+  2 px (una línea de ≈ 4 px) y al doble de lado caía a 1.5 px; el primer intento salió de la mitad de grosor y los objetos
+  de `contorno` perdían casi todo su contorno (visto en el piloto del ingenio). No se supermuestrea el lienzo entero (`setPixelRatio`): los puntos, los anchos de línea, las estrellas y el grano
+  están en píxeles y cambiarían de tamaño. El halo (`resplandor`) pinta su escena con MSAA ×4 con oficio 2.
+- **El grano (m602): sigue fijo a la pantalla, medido.** Se probó atarlo al cuadro (el patrón cambia con `round(t·fps)`) y
+  bajarlo fuera de `noche`, con 90 cuadros (3 s) y H.264 crf 18 (la entrega) y crf 28 (como recomprime una plataforma);
+  «banda» = la corrida más larga de un mismo valor en columnas del cielo, en el crf 28:
+
+  | Variante | dia (el-trebol, `desnivel`): crf 18 · crf 28 · banda | noche (debajo-de-la-calle, `colector`): crf 18 · crf 28 · banda |
+  |---|---|---|
+  | fijo (el de siempre: .012 / .022) | 2443 KB · 564 KB · 70 px | 3343 KB · 458 KB · 13 px |
+  | atado al cuadro | 2228 KB · 545 KB · 94 px | 12420 KB · 341 KB · 31 px |
+  | fijo, un tercio | 2125 KB · 562 KB · 84 px | 1500 KB · 354 KB · 42 px |
+  | sin grano | 2007 KB · 593 KB · 83 px | 1095 KB · 406 KB · 90 px |
+
+  Atado al cuadro, la recompresión se come el ruido que cambia y vuelven las bandas (y de noche la entrega pesa ×3.7);
+  bajarlo da las mismas bandas que no tenerlo. El grano fijo es el único que tramó el degradado, y en la recompresión
+  apenas cuesta. No se cambió nada.
+
+Costo (ms por cuadro 9:16, `cuadro` de 61 cuadros menos 1, dos veces, con otros agentes en la máquina):
+
+| Piloto (mundo, estilo) | oficio 1 | oficio 2 |
+|---|---|---|
+| ingenio-por-dentro (`ingenio`, contorno: sombras + tinta ss 2) | 138 | 157 (+14 %) |
+| ingenio en color (`sesiones/_piloto_luz/ingenio-color`) | 460 | 452 (ruido) |
+| el-trebol (`obra`, contorno, ciudad) | 116 | 118 (+2 %) |
+| debajo-de-la-calle (`colector`, noche: halo con MSAA) | 380 | 387 (+2 %) |
+
+Debajo de ≈ 20 %: todo encendido por defecto con oficio 2. Prueba: `scripts/pruebas/maqueta_luz_oficio.py`.
 
 **Gente con oficio** (`motor.js → flota`):
 - `pose(t, i, ctx, {vel, pose})`: `vel` (m/s) la pasan el actor y el tráfico (de pie no se camina); `pose` es el nombre que
@@ -961,6 +1024,40 @@ de prueba guardada en su carpeta; `capas_usadas()` dice qué capas usa un mundo 
   venía moviendo, se queda quieto más de 1.5 s con la cámara encima, falla (el barco que se detiene en medio del mar
   porque su `mover` termina antes que el tramo). Arreglo: alargar el `mover` (o las `claves`) hasta que la cámara lo suelte.
 
+### Los objetos más usados con oficio (m601, 2026-12-01; solo con `oficio` ≥ 2)
+
+Carro, bus, moto, árbol, persona y mujer son los objetos que más se ven y eran los más pobres. Con `maqueta.oficio` ≥ 2
+(`M.oficio` en el módulo) cambian; con 1, la geometría y la pose son exactamente las de antes (los fixtures salen
+idénticos). Lo que se mantiene: las **medidas exteriores** de la ficha (las leen M3D18 y la sombra de contacto), el origen
+en el suelo al centro, el eje de avance en +x, los `faros`/`pilotos` de noche y todas las poses.
+
+- **Formas por instancia.** Un objeto con `formas: [...]` declara cada forma como un **grupo sin padre** y su `pose` deja a
+  escala 0 las que no son (la elegida no se toca): la forma sale de `ctx.hash(i, 601)` (instancia + semilla de la flota),
+  fija en el tiempo. Carro: sedán (cofre, cabina de vidrio con el parabrisas inclinado, baúl), camioneta (cabina hasta
+  atrás) y pickup (palangana abierta); comunes: llantas con aro claro, faros, pilotos, parachoques. Bus: urbano (frente
+  plano, letrero de ruta, ventanas con parales, puerta) y camioneta extraurbana (nariz del motor, franja clara,
+  parrilla del techo con bultos). Moto (con piloto de piernas, brazos y casco con visor): de calle, de reparto (caja
+  atrás) y con pasajero. Árbol: redonda (copa de varios volúmenes), extendida (copa plana de sombrilla sobre ramas) y
+  conífera, giradas y de 0.9 a 1.04 de su tamaño; la **palma** solo si la pieza la pide: `ctx.flota("arbol", n, {pose:
+  "palma"})` (o el nombre de otra silueta, o una función `(i, t) → nombre`): una palma no sale al azar en una calle de
+  tierra fría. Las cajas de `ambiente.py → tapan` no cambian: son de los árboles propios de `piezas/ambiente.js`.
+- **Persona y mujer.** Estatura de 0.92 a 1.08 (escala del `cuerpo` desde los pies) **solo en las poses libres** (de_pie,
+  caminar, hablar, gesticular, sorber: nada tiene que alcanzar un punto fijo); persona con tres siluetas (la camisa de
+  siempre · gorra y complexión ancha · chumpa larga con mangas y el pelo con volumen; grupos `v_*` colgados del
+  esqueleto), mujer con tres peinados (moño y trenza · suelto · cola) y una de cada tres con blusa y talle anchos (grupos
+  `vm_*`). La ropa nueva lleva `tinte`/`tinte2`: en /pueblo-100 el color del evento sigue mandando. El sombrero de ala
+  aparta la gorra; el delantal, la gabacha y el costal apartan la ropa ancha. Mujer y persona siguen siendo objetos
+  distintos (la mujer no dibuja los `v_*`).
+- **Lo que una pieza debe saber.** Con formas, la flota tiene **varias mallas**: `flota.mesh` es solo la de las partes
+  comunes. Para subir un objeto a otra altura se usa `poner(…, {z})`, nunca `mesh.setMatrixAt` (así lo hace ahora
+  `pasodesnivel.js` con oficio 2; con oficio 1, como antes). Quien lee `O.partes(ctx)` para armar su propia malla toma una
+  sola forma: `partes.filter(p => !p.grupo || p.grupo === O.formas[0])` (`eventos/transformar.js`).
+- **Costo:** `trafico` (fixture con oficio 2) de ≈ 425 a ≈ 460 ms por cuadro; el tramo de el-trebol, igual (≈ 1.65 s).
+- **Blender** no dibuja objetos (las fichas son `motores: ["three"]`): nada que reconstruir.
+- **Probar:** `maqueta_modulo.py check objetos/<tipo> --oficio 2` (y sin la bandera, la hoja de antes);
+  `scripts/pruebas/maqueta_objetos_oficio.py` (node + three.js, sin render: oficio 1 idéntico, formas deterministas
+  dentro de las medidas, estatura y siluetas, reglas de accesorios).
+
 ## Varios mundos: tramos (`scripts/maqueta_tramos.py`)
 
 Usuario, 2026-11-15: **el orquestador usa cuantos mundos, eventos y escenas la historia necesite.** Una ruta o un proceso
@@ -976,9 +1073,18 @@ puede volver a un mundo ya visto. En el `maqueta.json`, en vez de `mundo`, `cama
 ```
 
 - **Tiempos absolutos** del video en todo (como siempre). Cada tramo es la ventana `[desde, hasta)` de su mundo.
-- **Transición** (en el tramo que entra): `corte`, `fundido` (las dos imágenes se cruzan; por defecto) u `oscuro` (baja
-  al oscuro y sube); `fundido_s` 0.3–0.8 s (0.5). El cruce queda centrado en el límite: cada tramo se graba con medio
-  fundido de más a cada lado y el video dura exactamente `duracion_s`.
+- **Transición** (en el tramo que entra): `corte`, `fundido` (las dos imágenes se cruzan; por defecto), `oscuro` (baja
+  al oscuro y sube) o `acercamiento` (m600); `fundido_s` 0.3–0.8 s (0.5; 0.4 en un acercamiento). El cruce queda
+  centrado en el límite: cada tramo se graba con medio fundido de más a cada lado y el video dura exactamente
+  `duracion_s`. **Acercamiento** (del lugar al mapa y vuelta): un fundido corto (xfade `fade`) y la cámara de los dos
+  tramos la pone `maqueta_tramos.acercamientos` (la llama `video3d.construir` con oficio 2): hacia la escala menor
+  (mapa → lugar) entra, si no sale; el que sale queda en su última clave hasta 1.2 s antes del límite (si cae a menos de
+  0.6 s, llega a ella 0.6 s antes) y vuela a ritmo parejo (0.63 en log de la distancia por segundo) con una clave de
+  paso EN el límite hasta medio fundido después; el que entra parte medio fundido antes a la escala que continúa el
+  movimiento, pasa por el límite y llega a su primera clave 1.2 s después (o a medio camino de la segunda). Solo cambia
+  la distancia. Con la cámara continua (m596) cruza el fundido a velocidad plena; con la de siempre se detiene un
+  instante en el límite; con las dos el pico (4/3 o π/2 de 0.63) pasa el tope de zoom de M3D3. M3D13 deja esas claves
+  medio fundido fuera del tramo y cuenta el acercamiento como cruce.
 - **Protagonista por mundo** (`mundos.<id>.protagonista`): lo único en el acento en ese mundo. Sin él, vale el global si
   es una pieza de ese mundo.
 - **Estilo por mundo** (`mundos.<id>.estilo`; sin él, el global; usuario 2026-11-16). Un estilo de Blender solo dibuja `pais`: con un esquema o una ciudad,

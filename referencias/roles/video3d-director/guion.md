@@ -17,7 +17,14 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
    con distancia lleva `separada_de`. `secuencia` agrupa las escenas cuya voz se graba de corrido.
 5. **Sonido** (m403, m413): el evento del gancho lleva su `sfx` y cada cambio de mundo también (en su primer evento o
    en la escena que abre el mundo), siempre un id de `design/sfx/catalogo.json` (nunca uno nuevo: regla 9); un video de
-   más de 60 s sin ningún `sfx` sale mudo de efectos y `guion --check` lo avisa (C3D9).
+   más de 60 s sin ningún `sfx` sale mudo de efectos y `guion --check` lo avisa (C3D9). **Con oficio 2 (m608, los
+   TRABAJOS desde el 2026-12-02) los eventos físicos suenan solos**: un sismo, una caída de tierra, un socavón, la
+   lluvia… sin `sfx` suenan con el de su ficha (retumbo, derrumbe, hundimiento, trueno…; la lista, en el digesto «Sonido
+   del mundo»); no les pongas `whoosh` o `grave` encima por costumbre: el golpe de interfaz va donde no hay sonido del
+   mundo (un `resaltar`, un `trazar`, el primer evento del mapa). `sfx: "ninguno"` calla el de la ficha (un evento que se
+   repite cada pocos segundos). Un evento puede pedir cualquier sonido de clase evento (`sfx: "crujido"`), nunca una
+   cama. `guion --check` avisa (m609) si la pista, la paleta o el primer efecto del gancho repiten los de los últimos
+   videos 3D: rota el efecto del gancho dentro de lo que el evento pide.
 6. `guion.json` lleva también `idea_visual`, `estilo`, `protagonista`, `mundos` (o `mundo` si es uno solo),
    `no_afirmar`, `promesa` si la hay, el cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres, sin anunciar el final, con
    su cámara que vuelve al gancho) y el `caption` (obligatorio, V5: `tiktok`, `instagram`, `facebook` y `shorts`, este
@@ -62,7 +69,9 @@ preparaste un archivo `{cifras: […]}` con su url y su cita literal, `archivo_d
 ```
 
 - **Varios mundos:** en vez de `mundo`, `"mundos": {"finca": {…}, "mapa": {…}}`, y cada escena dice el suyo
-  (`"mundo": "finca"`); la primera escena de un cambio puede llevar `"transicion": "corte|fundido|oscuro"` y `fundido_s`.
+  (`"mundo": "finca"`); la primera escena de un cambio puede llevar `"transicion": "corte|fundido|oscuro|acercamiento"` y `fundido_s` (cuándo cada una: `mundos.md`; `acercamiento`, del
+  lugar al mapa y vuelta, solo en trabajos de oficio 2). Si `guion --check` o `storyboard` avisa «PORTADA media portada
+  vacía», corre el `aplicar --elemento portada_encuadre --set acercar=K` que trae (solo cambia la portada).
   Las escenas seguidas del mismo mundo forman un tramo.
 - **Cambio de mundo a mitad de una escena** (2026-11-16): `"cambios": [{"dice": "Y en una cafetería", "mundo": "calle",
   "transicion": "fundido"}]`. Desde esa frase la escena sigue en el otro mundo: cada cámara, evento, marca y anotación va
@@ -73,7 +82,9 @@ preparaste un archivo `{cifras: […]}` con su url y su cita literal, `archivo_d
   la escena).
 - **Cámara:** cada clave es el encuadre al que la cámara **llega** en ese momento; el vuelo ocurre entre claves. Una
   clave con `al: "fin"` hace que el vuelo dure toda la escena. El campo de distancia y su rango, por escala, están al
-  final del catálogo de tu digesto («Mundo: …»).
+  final del catálogo de tu digesto («Mundo: …»). En un TRABAJO nuevo (`oficio` 2) la cámara es continua: una clave
+  intermedia es un **punto de paso** (no frena ahí); `para: true` la detiene en esa clave (donde la voz pide que el plano
+  se asiente). Un movimiento largo no necesita una clave cada 1–2 s: dos o tres bastan.
 - **Marcas y cifras:** viven hasta el final de su escena, o `hasta: N` (el final de la escena N), `hasta_dice` o `dura`
   (segundos). Las cifras llevan `cifra` (el id verificado), `rotulo` y, si salen de una sola fuente, `fuente`. Dos cifras
   en una oración: la primera lleva `hasta_dice` con la frase de la segunda.

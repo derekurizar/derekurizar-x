@@ -61,6 +61,9 @@ camera.setViewOffset(W, H, 0, H / 2 - M.zona.centro_y, W, H);
 const RES = new THREE.Vector2(W, H);
 
 // GLSL común: ruido fijo por píxel (grano y tramado), fondo y niebla (la «encendida» de las fallas es del mundo pais)
+// m603: el código de la luz de cielo entra al shader SOLO si el estilo la trae (cfg.hemi, que solo existe con oficio ≥ 2):
+// compilarlo apagado ya movía el redondeo de la GPU un nivel en algunos píxeles de lo entregado
+const HEMI_GLSL = !!(CFG.hemi && CFG.hemi.k > 0);
 const GLSL_COMUN = `
   uniform vec3 cFondo, cFondo2; uniform vec2 uRes; uniform float uGrano;
   float ruido(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }
@@ -73,6 +76,7 @@ const GLSL_COMUN = `
     return mix(mix(a, b, f.x), mix(c, d, f.x), f.y); }
   uniform vec3 uHora;                                    // la hora: el color de la luz sobre todo lo que no emite (blanco de día)
   uniform sampler2D tSombra; uniform mat4 uSombraM; uniform float uSombraK, uSombraTx, uSombraTxW, uVolumen; uniform vec3 uLuzW;
+  ${HEMI_GLSL ? "uniform float uHemi; uniform vec3 cHemiA, cHemiB;" : ""}   // m603: luz de cielo (solo en el shader si el estilo la trae)
   // la normal de la cara en pos, sacada de las derivadas (sin atributos) y vuelta hacia la cámara; cero en un punto sin cara
   vec3 caraN(vec3 pos) {
     vec3 dn = cross(dFdx(pos), dFdy(pos)); float ln = length(dn);
@@ -99,17 +103,22 @@ const GLSL_COMUN = `
     float luz = 1.0;
     if (uSombraK > 0.0 || uVolumen > 0.0) { vec3 n = caraN(pos);
       luz = (1.0 - uSombraK * enSombra(pos, n)) * (1.0 + uVolumen * (n.y * 0.5 - 0.16) * step(0.5, dot(n, n))); }
+    // m603 (cfg.hemi, oficio ≥ 2): LUZ DE CIELO. Lo que mira arriba toma el tinte cálido del estilo y lo que mira al suelo el
+    // frío, con la luminancia normalizada (volumen, no otra paleta); un punto sin cara (un halo) no cambia
+    ${HEMI_GLSL ? `if (uHemi > 0.0) { vec3 n = caraN(pos);
+      if (dot(n, n) > 0.5) { vec3 h = mix(cHemiB, cHemiA, n.y * 0.5 + 0.5); c *= mix(vec3(1.0), h / max(dot(h, vec3(0.2126, 0.7152, 0.0722)), 1e-4), uHemi); } }` : ""}
     return mix(c * uHora * luz, fondoEn(frag), smoothstep(uNiebla.x, uNiebla.y, distance(pos, cameraPosition)));
   }
   vec3 salida(vec3 c, vec2 frag) {   // lineal → sRGB + grano fijo
     c = mix(c * 12.92, 1.055 * pow(max(c, vec3(0.0)), vec3(0.41666)) - 0.055, step(0.0031308, c));
-    return c + (ruido(frag) - 0.5) * uGrano;
+    return c + (ruido(frag) - 0.5) * uGrano;   // m602 (medido): el grano sigue fijo; atado al cuadro costaba ×3.7 y perdía el tramado al recomprimir
   }`;
 const NIEBLA = new THREE.Vector2(3000, 9000);
 // SOMBRAS REALES (estilos con cfg.sombras, en mundos de cerca): un mapa de profundidad desde la luz, que TODAS las
 // superficies leen en niebla() (GLSL_COMUN), sin tocar los módulos. Estos uniformes se comparten (la misma referencia en
 // cada material) y se llenan más abajo, cuando existen la luz y la cámara.
-const U_SOMBRA = { tSombra: { value: null }, uSombraM: { value: new THREE.Matrix4() }, uSombraK: { value: 0 }, uLuzW: { value: new THREE.Vector3(0, 1, 0) }, uSombraTx: { value: 1 / 2048 }, uSombraTxW: { value: 0.1 }, uVolumen: { value: 0 } };
+const U_SOMBRA = { tSombra: { value: null }, uSombraM: { value: new THREE.Matrix4() }, uSombraK: { value: 0 }, uLuzW: { value: new THREE.Vector3(0, 1, 0) }, uSombraTx: { value: 1 / 2048 }, uSombraTxW: { value: 0.1 }, uVolumen: { value: 0 },
+  uHemi: { value: 0 }, cHemiA: { value: new THREE.Color(1, 1, 1) }, cHemiB: { value: new THREE.Color(1, 1, 1) } };
 const UT = { value: 0 };   // el segundo del cuadro, para lo que se mueve solo en un shader (las nubes, el brillo del agua): función pura de t
 const TINTE = (() => { const t = CFG.tinte || [1, 1, 1]; return new THREE.Vector3(t[0], t[1], t[2]); })();
 const uComun = () => ({ cFondo: { value: lin(COL.fondo) }, cFondo2: { value: lin(COL.fondo2) }, uRes: { value: RES }, uGrano: { value: CFG.grano }, uNiebla: { value: NIEBLA }, uHora: { value: TINTE }, uT: UT, ...U_SOMBRA });
@@ -373,6 +382,22 @@ function sombra(nx, ny, nz) {        // factor de luz de una cara con normal (nx
   if (ES.modo === 2) return lam < 0.22 ? 0.62 : lam < 0.62 ? 0.82 : 1.0;      // contorno: tres tonos
   return 0.5 + 0.62 * lam;
 }
+// m597 · EL PIE (cfg.pie, 0–1, solo en el `cfg.oficio` de los estilos de cerca): una cara VERTICAL de malla.pared o
+// malla.caja que nace en su suelo se parte a PIE_M metros y su borde de abajo se oscurece (contacto con el suelo sin pase
+// extra, por color de vértice). P: las cuatro esquinas de la cara (columnas 0–3 y 1–2); sin `pie`, la cara de siempre
+const PIE = MU.escala !== "pais" ? clamp(CFG.pie || 0) : 0, PIE_M = 0.6;
+function caraPie(acc, P, k, col, apoyada) {
+  const q = acc.pos.length / 3, H = Math.abs(P[3][1] - P[0][1]);
+  if (!(PIE > 0) || !apoyada || !(H > 1e-6)) {
+    for (const p of P) { acc.pos.push(p[0], p[1], p[2]); acc.col.push(col.r * k, col.g * k, col.b * k); }
+    acc.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); return;
+  }
+  const abajo = P[0][1] <= P[3][1], hp = Math.min(PIE_M / MU.unidad_m, H * 0.5), f = abajo ? hp / H : 1 - hp / H;
+  const L = (a, b) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f], m03 = L(P[0], P[3]), m12 = L(P[1], P[2]);
+  [P[0], P[1], m12, m03, m03, m12, P[2], P[3]].forEach((p, i) => { const kk = k * ((abajo ? i < 2 : i > 5) ? 1 - PIE : 1);
+    acc.pos.push(p[0], p[1], p[2]); acc.col.push(col.r * kk, col.g * kk, col.b * kk); });
+  acc.idx.push(q, q + 1, q + 2, q, q + 2, q + 3, q + 4, q + 5, q + 6, q + 4, q + 6, q + 7);
+}
 const malla = {
   // un acumulador: posiciones, colores e índices; `geometria(acc)` lo vuelve BufferGeometry
   nueva: () => ({ pos: [], col: [], idx: [] }),
@@ -415,6 +440,7 @@ const malla = {
     const n = d.length, h = grosor / 2;
     const nor = (i) => { const a = d[Math.max(0, i - 1)], b = d[Math.min(n - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; };
     const cara = (P, nx, ny, nz) => { const k = sombra(nx, ny, nz), q = acc.pos.length / 3;
+      if (PIE > 0 && ny === 0) return caraPie(acc, P, k, color, lev0 <= 0.3 / MU.unidad_m);   // m597: el pie de la cara vertical
       for (const p of P) { acc.pos.push(p[0], p[1], p[2]); acc.col.push(color.r * k, color.g * k, color.b * k); }
       acc.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); };
     const pie = (x, y, z, lev) => [x, ctx.suelo(x, y) + z + lev, -y];
@@ -447,6 +473,7 @@ const malla = {
     const ux = Math.cos(rumbo), uy = Math.sin(rumbo), vx = -uy, vy = ux, l = largo / 2, w = ancho / 2, g = ctx.suelo(x, y) + z;
     const P = (s, t, lev) => [x + ux * s + vx * t, g + lev, -(y + uy * s + vy * t)];
     const cara = (Q, nx, ny, nz, col) => { const k = sombra(nx, ny, nz), q = acc.pos.length / 3;
+      if (PIE > 0 && ny === 0) return caraPie(acc, Q, k, col, lev0 <= 0.3 / MU.unidad_m);   // m597: el pie de la cara vertical
       for (const p of Q) { acc.pos.push(p[0], p[1], p[2]); acc.col.push(col.r * k, col.g * k, col.b * k); }
       acc.idx.push(q, q + 1, q + 2, q, q + 2, q + 3); };
     cara([P(l, -w, lev0), P(l, w, lev0), P(l, w, lev1), P(l, -w, lev1)], ux, 0, -uy, color);
@@ -936,8 +963,42 @@ function miraDe(k, t) {
   if (!k.sigue) return [k.x, k.y, k.alt];
   const q = anclaEn(k.sigue, t); return [q.x, q.y, altura(q.x, q.y) + (q.lev - (k.sigue.lev || 0)) + (k.lev || 0)];   // lev: `mira_lev_m` de la clave (q.lev: lo que sube un camino con z)
 }
+// LA CÁMARA CONTINUA (m596, oficio ≥ 2): las claves llevan `curva: 2` (las pone maqueta3d.resolver) y cada parámetro —lo
+// que mira, azimut, elevación, fov y el LOGARITMO de la distancia— es una Hermite cúbica monótona por las claves: una
+// clave intermedia es un punto de paso (velocidad = media armónica de los dos vuelos, tope 1.5 veces el menor: sin
+// sobrepaso) y la velocidad es cero en la primera, la última, la que lleva `para`, la que sigue a un móvil (o es vecina de una que lo sigue) y donde el
+// parámetro cambia de sentido o no se mueve. Es la MISMA cuenta que maqueta3d.py (curva_tg, _camara_continua): los gates
+// la repiten y scripts/pruebas/maqueta_camara.py exige el mismo número. Sin `curva`, la cámara de siempre (abajo)
+const CURVA_TOPE = 1.5, CURVA_PARAMS = ["x", "y", "alt", "azimut", "elevacion", "fov", "ldist"];
+const curvaV = (k, p) => p === "ldist" ? Math.log(Math.max(k.dist, 1e-9)) : k[p];
+function curvaTg(i, p) {
+  if (i <= 0 || i >= CL.length - 1) return 0;
+  const a = CL[i - 1], b = CL[i], c = CL[i + 1];
+  if (b.para || ((p === "x" || p === "y" || p === "alt") && (a.sigue || b.sigue || c.sigue))) return 0;   // junto a un móvil: lo interpolado es el móvil en t
+  const h0 = b.t - a.t, h1 = c.t - b.t;
+  if (h0 <= 0 || h1 <= 0) return 0;
+  const vb = curvaV(b, p), d0 = (vb - curvaV(a, p)) / h0, d1 = (curvaV(c, p) - vb) / h1;
+  if (d0 * d1 <= 0) return 0;
+  const w0 = 2 * h1 + h0, w1 = h1 + 2 * h0, m = (w0 + w1) / (w0 / d0 + w1 / d1), tope = CURVA_TOPE * Math.min(Math.abs(d0), Math.abs(d1));
+  return Math.max(-tope, Math.min(tope, m));
+}
+function camaraContinua(i, t) {
+  const j = Math.min(i + 1, CL.length - 1), a = CL[i], b = CL[j], h = b.t - a.t;
+  const u = h > 0 ? clamp((t - a.t) / h) : 0, h01 = u * u * (3 - 2 * u), h10 = u * (1 - u) * (1 - u), h11 = u * u * (u - 1);
+  const mueve = !!(a.sigue || b.sigue), pa = miraDe(a, t), pb = miraDe(b, t), c = {};
+  for (const p of CURVA_PARAMS) {
+    const n = p === "x" ? 0 : p === "y" ? 1 : p === "alt" ? 2 : -1;
+    const va = n >= 0 ? pa[n] : curvaV(a, p), vb = n >= 0 ? pb[n] : curvaV(b, p);
+    let v = va + (vb - va) * h01 + h * (h10 * curvaTg(i, p) + h11 * curvaTg(j, p));
+    if (!(mueve && n >= 0)) v = Math.min(Math.max(va, vb), Math.max(Math.min(va, vb), v));   // sin sobrepaso, tampoco por redondeo
+    c[p] = v;
+  }
+  const d = Math.min(Math.max(a.dist, b.dist), Math.max(Math.min(a.dist, b.dist), Math.exp(c.ldist)));
+  return { x: c.x, y: c.y, alt: c.alt, dist: d, az: c.azimut, el: c.elevacion, fov: c.fov };
+}
 function camaraEn(t) {
   let i = 0; while (i < CL.length - 2 && t > CL[i + 1].t) i++;
+  if (CL[0].curva === 2) return camaraContinua(i, t);
   const a = CL[i], b = CL[Math.min(i + 1, CL.length - 1)];
   const u = b.t > a.t ? clamp((t - a.t) / (b.t - a.t)) : 0, e = -(Math.cos(Math.PI * u) - 1) / 2;
   const L = (k) => a[k] + (b[k] - a[k]) * e;
@@ -1097,6 +1158,11 @@ const SOMBRAS = (() => {
   U_SOMBRA.uVolumen.value = CFG.volumen || 0;
   return { rt, cam, mat, tam, ocultos: [] };
 })();
+// m603 · LUZ DE CIELO (cfg.hemi = {k, arriba, abajo}: dos colores DEL ESTILO por su nombre; solo en el `cfg.oficio` de los
+// estilos de cerca, así que una maqueta anterior no la ve): en mundos de cerca, nunca en el mapa (el relieve ya trae su luz)
+if (MU.escala !== "pais" && CFG.hemi && CFG.hemi.k > 0 && COL[CFG.hemi.arriba] && COL[CFG.hemi.abajo]) {
+  U_SOMBRA.uHemi.value = CFG.hemi.k; U_SOMBRA.cHemiA.value.copy(lin(COL[CFG.hemi.arriba])); U_SOMBRA.cHemiB.value.copy(lin(COL[CFG.hemi.abajo]));
+}
 function proyectaSombra(o) {   // ¿este objeto tapa la luz? mallas opacas con volumen (ni líneas, ni puntos, ni lo transparente, ni el fondo)
   const m = o.material;
   return o.isMesh && m && !m.transparent && m.depthWrite !== false && m.depthTest !== false && !(m.uniforms && m.uniforms.uAncho) && !o.userData.sinSombra;
@@ -1130,7 +1196,8 @@ const RESPLANDOR = (() => {
   const k = MU.escala !== "pais" ? (CFG.resplandor || 0) : 0;
   if (!(k > 0)) return null;
   const w = Math.round(W / 4), h = Math.round(H / 4);
-  const a = new THREE.WebGLRenderTarget(w, h, { depthBuffer: true }), b = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }), c = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false });
+  // m598: con oficio ≥ 2 la escena del halo se pinta con MSAA ×4 (sus bordes brillantes ya no titilan al moverse la cámara)
+  const a = new THREE.WebGLRenderTarget(w, h, M.oficio >= 2 ? { depthBuffer: true, samples: 4 } : { depthBuffer: true }), b =new THREE.WebGLRenderTarget(w, h, { depthBuffer: false }), c = new THREE.WebGLRenderTarget(w, h, { depthBuffer: false });
   const vs = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }";
   const blur = new THREE.ShaderMaterial({ uniforms: { tex: { value: null }, dir: { value: new THREE.Vector2() }, umbral: { value: 2 } }, vertexShader: vs, depthTest: false, depthWrite: false,
     fragmentShader: `uniform sampler2D tex; uniform vec2 dir; uniform float umbral; varying vec2 vUv;
@@ -1168,18 +1235,29 @@ function pasarResplandor() {
 const TINTA = (() => {
   const o = MU.escala !== "pais" ? CFG.tinta : null;
   if (!o || !(o.fuerza > 0)) return null;
-  const rt = new THREE.WebGLRenderTarget(W, H, { depthBuffer: true }); rt.depthTexture = new THREE.DepthTexture(W, H);
+  // m598 (tinta.ss = 2, oficio ≥ 2): la profundidad se pinta al doble de lado y la línea de cada píxel es el promedio de sus
+  // cuatro submuestras (supermuestreo SOLO de la tinta: el lienzo, los puntos y los anchos en píxeles no cambian). Sin `ss`,
+  // la línea de siempre (una muestra por píxel: escalonada en árboles y barandas)
+  // El grosor: con una muestra por píxel el vecino a `px` cae en el texel más cercano (1.7 → 2 px: una línea de ≈ 4 px);
+  // al doble de lado caería a 1.5 px y el promedio la suaviza: salía de la MITAD de grosor y los contornos de los objetos se
+  // perdían. Con `ss` el vecino va a round(px) + ¼ de píxel (el mismo grosor de siempre, con el borde suave)
+  const SS = o.ss === 2 ? 2 : 1, PX = SS === 2 ? Math.max(1, Math.round(o.px || 1.3)) + 0.25 : (o.px || 1.3);
+  const rt = new THREE.WebGLRenderTarget(W * SS, H * SS, { depthBuffer: true }); rt.depthTexture = new THREE.DepthTexture(W * SS, H * SS);
   const mat = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true,
-    uniforms: { tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2((o.px || 1.3) / W, (o.px || 1.3) / H) }, uNF: { value: new THREE.Vector2(1, 1000) },
-      cTinta: { value: lin(COL.linea).clone().convertLinearToSRGB() }, uK: { value: o.fuerza }, uUmbral: { value: o.arista || 0.004 }, uDist: { value: 1 } },
+    uniforms: { tD: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2(PX / W, PX / H) }, uNF: { value: new THREE.Vector2(1, 1000) },
+      cTinta: { value: lin(COL.linea).clone().convertLinearToSRGB() }, uK: { value: o.fuerza }, uUmbral: { value: o.arista || 0.004 }, uDist: { value: 1 },
+      uSub: { value: new THREE.Vector2(0.25 / W, 0.25 / H) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `uniform sampler2D tD; uniform vec2 uPx, uNF; uniform vec3 cTinta; uniform float uK, uUmbral, uDist; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tD; uniform vec2 uPx, uNF, uSub; uniform vec3 cTinta; uniform float uK, uUmbral, uDist; varying vec2 vUv;
       float w(vec2 uv) { float d = texture2D(tD, uv).x * 2.0 - 1.0; return (uNF.y + uNF.x - d * (uNF.y - uNF.x)) / (2.0 * uNF.x * uNF.y); }   // 1/z
-      void main(){
-        float c = w(vUv), l = w(vUv - vec2(uPx.x, 0.0)), r = w(vUv + vec2(uPx.x, 0.0)), u = w(vUv + vec2(0.0, uPx.y)), d = w(vUv - vec2(0.0, uPx.y));
+      float linea(vec2 p) {
+        float c = w(p), l = w(p - vec2(uPx.x, 0.0)), r = w(p + vec2(uPx.x, 0.0)), u = w(p + vec2(0.0, uPx.y)), d = w(p - vec2(0.0, uPx.y));
         float m = max(c, max(max(l, r), max(u, d)));
         float e = (abs(l + r - 2.0 * c) + abs(u + d - 2.0 * c)) / m;
-        float a = smoothstep(uUmbral, uUmbral * 3.0, e) * uK * (1.0 - smoothstep(1.3, 3.0, 1.0 / (m * uDist)));   // lejos (más de ~2 distancias de lo que mira la cámara) la línea se apaga: allá todo es quiebre
+        return smoothstep(uUmbral, uUmbral * 3.0, e) * uK * (1.0 - smoothstep(1.3, 3.0, 1.0 / (m * uDist)));   // lejos (más de ~2 distancias de lo que mira la cámara) la línea se apaga: allá todo es quiebre
+      }
+      void main(){
+        ${SS === 2 ? "float a = 0.25 * (linea(vUv + vec2(-uSub.x, -uSub.y)) + linea(vUv + vec2(uSub.x, -uSub.y)) + linea(vUv + vec2(-uSub.x, uSub.y)) + linea(vUv + uSub));" : "float a = linea(vUv);"}
         if (a < 0.004) discard;
         gl_FragColor = vec4(cTinta, a); }` });
   const escena = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); quad.frustumCulled = false; escena.add(quad);

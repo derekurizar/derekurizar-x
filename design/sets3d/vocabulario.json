@@ -15346,6 +15346,7 @@
   {
    "tipo": "agrietar",
    "clase": "evento",
+   "sfx": "crujido",
    "cuando": "una fuga de tubería abre una grieta entre las casas de un barrio y parte un muro: casas marcadas en el acento, algunas vacías, pocos salen con bultos",
    "parametros": {
     "pieza": {
@@ -15514,6 +15515,7 @@
   {
    "tipo": "agrietarvia",
    "clase": "evento",
+   "sfx": "crujido",
    "cuando": "el asfalto de un tramo de carretera se raja: fisuras que nacen en un punto y corren de borde a borde por los carriles, sin hundimiento ni grada",
    "parametros": {
     "pieza": {
@@ -15721,6 +15723,7 @@
   {
    "tipo": "alud",
    "clase": "evento",
+   "sfx": "derrumbe",
    "cuando": "alud de lodo sin erupción: lo alto de la ladera se desprende, baja por el cauce de una faldavolcan, faldalago o faldacanton y sepulta el pueblo",
    "parametros": {
     "pieza": {
@@ -15810,6 +15813,7 @@
   {
    "tipo": "amplificar",
    "clase": "evento",
+   "sfx": "retumbo",
    "cuando": "la misma sacudida en una suelocorte: frentes chicos y rápidos en la roca, capas blandas que se ondulan más y van al acento; o el sondeo",
    "parametros": {
     "pieza": {
@@ -15910,6 +15914,7 @@
   {
    "tipo": "apagar",
    "clase": "evento",
+   "sfx": "apagon",
    "cuando": "las luces de unos lugares se apagan de a poco (el apagón, lo que se pierde)",
    "parametros": {
     "lugares": {
@@ -17005,6 +17010,7 @@
   {
    "tipo": "cortarcarga",
    "clase": "evento",
+   "sfx": "apagon",
    "cuando": "el corte automático de carga por etapas: chispazo en un interruptor y su sector se apaga, los esenciales siguen; el colapso total o el regreso",
    "parametros": {
     "pieza": {
@@ -17403,6 +17409,7 @@
   {
    "tipo": "descenso",
    "clase": "evento",
+   "sfx": "erupcion",
    "cuando": "un flujo piroclástico baja en pulsos por una barranca desde el cráter, deja el depósito gris y, si se desborda, cubre unos lugares",
    "parametros": {
     "pieza": {
@@ -17520,6 +17527,7 @@
   {
    "tipo": "deslave",
    "clase": "evento",
+   "sfx": "derrumbe",
    "cuando": "el cerro cae sobre la carretera: de una berma de un taludcorte cae tierra con concreto, tapa N carriles del pie y deja la cicatriz",
    "parametros": {
     "pieza": {
@@ -17649,6 +17657,7 @@
   {
    "tipo": "deslavebarrio",
    "clase": "evento",
+   "sfx": "derrumbe",
    "cuando": "la ladera de un barranco poblado se desliza y su lodo toca unas pocas casas del pie (media pared, techos torcidos); los vecinos salen a mirar",
    "parametros": {
     "pieza": {
@@ -17897,6 +17906,7 @@
   {
    "tipo": "embalsar",
    "clase": "evento",
+   "sfx": "crecida",
    "cuando": "un embalse por fases: el agua corre a la bocatoma, se aclara y deja ver el valle viejo, brilla o desfoga al río",
    "parametros": {
     "pieza": {
@@ -18097,6 +18107,7 @@
   {
    "tipo": "energizar",
    "clase": "evento",
+   "sfx": "corriente",
    "cuando": "la energía que viaja por una línea o ruta: pulsos de luz corren entre dos de sus lugares, la dejan encendida y cada nodo destella",
    "parametros": {
     "pieza": {
@@ -18161,6 +18172,7 @@
   {
    "tipo": "energizarbarrio",
    "clase": "evento",
+   "sfx": "corriente",
    "cuando": "la luz llega a un barrio por tramos: subestación, media en los postes, transformador del poste, acometida, la casa y la cuadra",
    "parametros": {
     "pieza": {
@@ -18491,6 +18503,7 @@
   {
    "tipo": "frenar",
    "clase": "evento",
+   "sfx": "frenazo",
    "cuando": "el tráfico frena en un punto y se forma la cola hacia atrás (un choque, un semáforo, un bloqueo, una hora pico)",
    "parametros": {
     "flujo": {
@@ -18553,6 +18566,7 @@
   {
    "tipo": "fugar",
    "clase": "evento",
+   "sfx": "filtracion",
    "cuando": "agua potable en pulsos por el tubo de una callecorte hacia las casas; una parte se escapa por la toma clandestina (chorro) y la fuga (moja la tierra)",
    "parametros": {
     "pieza": {
@@ -18774,6 +18788,7 @@
   {
    "tipo": "geotermizar",
    "clase": "evento",
+   "sfx": "vapor",
    "cuando": "una geotérmica binaria por fases: se abre la ladera, brilla el yacimiento, el fluido sube, se separa, mueve la turbina y vuelve por la reinyección",
    "parametros": {
     "pieza": {
@@ -18920,6 +18935,7 @@
   {
    "tipo": "infiltrar",
    "clase": "evento",
+   "sfx": "filtracion",
    "cuando": "llueve sobre una acuiferocorte: en el cerro el agua entra hasta el nivel; en la ciudad el asfalto y los techos la escurren a un tragante sin entrar",
    "parametros": {
     "pieza": {
@@ -19202,6 +19218,7 @@
   {
    "tipo": "llover",
    "clase": "evento",
+   "sfx": "trueno",
    "cuando": "lluvia de días sobre un área (un temporal, un huracán que no entra): nubes, cortinas de lluvia y suelo que se tiñe; bruma 0 = sin tapar el relieve",
    "parametros": {
     "area": {
@@ -19390,6 +19407,7 @@
   {
    "tipo": "magma",
    "clase": "evento",
+   "sfx": "erupcion",
    "cuando": "el magma que nace en una subduccion: el manto de encima se enciende, sube por el conducto al cráter y la fila de cráteres se enciende",
    "parametros": {
     "pieza": {
@@ -19814,6 +19832,7 @@
   {
    "tipo": "onda",
    "clase": "evento",
+   "sfx": "retumbo",
    "cuando": "la sacudida que se propaga: un anillo que crece desde un lugar o desde toda una falla",
    "parametros": {
     "radio_km": {
@@ -20137,6 +20156,7 @@
   {
    "tipo": "piroclastico",
    "clase": "evento",
+   "sfx": "erupcion",
    "cuando": "flujo piroclástico de cerca: pulsos de nube gris bajan por la barranca, el último se desborda junto al puente y entierra la aldea hasta el techo",
    "parametros": {
     "pieza": {
@@ -20459,6 +20479,7 @@
   {
    "tipo": "procesaringenio",
    "clase": "evento",
+   "sfx": "turbina",
    "cuando": "el ingenio de azúcar por etapas sobre una ingeniocorte, cuando la voz nombra cada una; lo que corre va de la caña verde al cristal blanco",
    "parametros": {
     "pieza": {
@@ -20549,6 +20570,7 @@
   {
    "tipo": "recargar",
    "clase": "evento",
+   "sfx": "filtracion",
    "cuando": "la recarga de un acuífero: llueve sobre cerros con nombre, el agua entra al suelo y baja por la roca hasta las capas bajo el valle; sin caudal",
    "parametros": {
     "lugares": {
@@ -20729,6 +20751,7 @@
   {
    "tipo": "restablecer",
    "clase": "evento",
+   "sfx": "corriente",
    "cuando": "el regreso tras un apagón total, por fases sobre una islasred: arranque en negro, energizar, sincronizar islas, recerrar y energía auxiliar",
    "parametros": {
     "pieza": {
@@ -20818,6 +20841,7 @@
   {
    "tipo": "ruptura",
    "clase": "evento",
+   "sfx": "retumbo",
    "cuando": "una falla se rompe desde un punto y el frente corre por la traza (el instante del terremoto)",
    "parametros": {
     "pieza": {
@@ -20917,6 +20941,7 @@
   {
    "tipo": "sacudircasas",
    "clase": "evento",
+   "sfx": "retumbo",
    "cuando": "sacudida sobre una casaconfinada: el adobe se agrieta, se abre y su techo de teja cae entre polvo; la confinada se mece y queda en pie",
    "parametros": {
     "pieza": {
@@ -21033,6 +21058,7 @@
   {
    "tipo": "saturar",
    "clase": "evento",
+   "sfx": "filtracion",
    "cuando": "lluvia sobre la cima de un taludcorte: el agua entra, su nivel sube dentro del cerro, la cara se moja y brotan hilos de agua",
    "parametros": {
     "pieza": {
@@ -21259,6 +21285,7 @@
   {
    "tipo": "socavar",
    "clase": "evento",
+   "sfx": "hundimiento",
    "cuando": "socavón en corte por fases (grieta, caverna, colapso): la calle cae al hueco y queda el cráter; sobre una pieza socavon la mueve fase por fase",
    "parametros": {
     "pieza": {
@@ -21530,6 +21557,7 @@
   {
    "tipo": "terremoto",
    "clase": "evento",
+   "sfx": "retumbo",
    "cuando": "la sacudida en un escenario con edificios, sin epicentro ni onda: todo tiembla, caen techos, torres y muros por partes, sube el polvo y la gente huye",
    "parametros": {
     "pieza": {
@@ -21865,6 +21893,7 @@
   {
    "tipo": "transmitir",
    "clase": "evento",
+   "sfx": "corriente",
    "cuando": "la energía en una línea de alta tensión: sale de torre en torre, se junta con la de otras plantas en el nodo o las plantas se despachan",
    "parametros": {
     "pieza": {
@@ -22114,6 +22143,7 @@
   {
    "tipo": "turbinar",
    "clase": "evento",
+   "sfx": "turbina",
    "cuando": "una hidroeléctrica por fases: el agua entra por el túnel, oscila en la chimenea, cae, hace girar las unidades y genera hacia la línea",
    "parametros": {
     "pieza": {

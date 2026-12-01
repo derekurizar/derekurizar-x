@@ -1,6 +1,7 @@
 {
  "tipo": "turbinar",
  "clase": "evento",
+ "sfx": "turbina",
  "cuando": "una hidroeléctrica por fases: el agua entra por el túnel, oscila en la chimenea, cae, hace girar las unidades y genera hacia la línea",
  "parametros": {
   "pieza": {

@@ -328,6 +328,8 @@
             const u0 = (((c.s0 + c.v * t) % s.LT) + s.LT) % s.LT, u = c.dir > 0 ? u0 : s.LT - u0, P = en(s.F, s.S, u);
             const z = s.Z[P.k] + (s.Z[P.k + 1] - s.Z[P.k]) * P.f + s.lev, d = -c.dir * s.W * 0.25;
             const kk = clamp(u0 / 10, 0, 1) * clamp((s.LT - u0) / 10, 0, 1);
+            // m601: con oficio 2 el carro tiene varias mallas (sus carrocerías): la altura va por poner(…, {z}), que las sube todas
+            if ((ctx.M.oficio || 1) >= 2) { s.flE.poner(i, P.x + P.nx * d, P.y + P.ny * d, P.dx * c.dir, P.dy * c.dir, kk, 0, null, { z: P.g + z * M }); return; }
             s.flE.poner(i, P.x + P.nx * d, P.y + P.ny * d, P.dx * c.dir, P.dy * c.dir, kk);
             s.flE.mesh.getMatrixAt(i, s.m4); s.m4.elements[13] = P.g + z * M; s.flE.mesh.setMatrixAt(i, s.m4);
           });

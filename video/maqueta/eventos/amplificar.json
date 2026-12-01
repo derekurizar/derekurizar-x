@@ -1,6 +1,7 @@
 {
  "tipo": "amplificar",
  "clase": "evento",
+ "sfx": "retumbo",
  "cuando": "la misma sacudida en una suelocorte: frentes chicos y rápidos en la roca, capas blandas que se ondulan más y van al acento; o el sondeo",
  "parametros": {
   "pieza": {

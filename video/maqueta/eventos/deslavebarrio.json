@@ -1,6 +1,7 @@
 {
  "tipo": "deslavebarrio",
  "clase": "evento",
+ "sfx": "derrumbe",
  "cuando": "la ladera de un barranco poblado se desliza y su lodo toca unas pocas casas del pie (media pared, techos torcidos); los vecinos salen a mirar",
  "parametros": {
   "pieza": {
