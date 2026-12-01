@@ -153,6 +153,19 @@ def ejecutar(cmd):
     return subprocess.run([sys.executable, os.path.join(SCRIPTS, cmd[0])] + cmd[1:], cwd=RAIZ).returncode
 
 
+def reponer_anuncio(trabajo, decir):
+    """`tiempos` vuelve a escribir escenas.json sin la pausa de anuncio: si el usuario la pidió (video.json → anuncio), se
+    repone en el mismo sitio (scripts/anuncio.py). → código de salida."""
+    vj = os.path.join(trabajo, "video.json")
+    an = (leer(vj).get("anuncio") if os.path.exists(vj) else None) or {}
+    if not an.get("marca"):
+        return 0
+    import anuncio as AN
+    c, m = AN.inyectar(trabajo, an["marca"], an.get("plantilla"), None, bool(an.get("sin_aprobar")))
+    decir(("FALLA  " if c else "anuncio: ") + m)
+    return c
+
+
 def guardar(trabajo, estado):
     with open(os.path.join(trabajo, ESTADO), "w", encoding="utf-8") as f:
         json.dump(estado, f, ensure_ascii=False, indent=1)
@@ -200,6 +213,8 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
             return PAUSA
         decir("── %d/%d · %s" % (k + 1, len(pasos), " ".join(p["cmd"][1:2] + p["cmd"][3:])))
         rc = ejecutar(p["cmd"])
+        if rc == 0 and p["id"] == "tiempos":
+            rc = reponer_anuncio(trabajo, decir)
         H = huellas(clase, trabajo)   # después de correr: `tiempos` y `armar` no cambian la voz ni el guion, pero el plano puede nacer en su paso
         estado["pasos"][p["id"]] = {"ok": rc == 0, "codigo": rc, "huellas": {d: H[d] for d in p["depende"]},
                                     "cuando": datetime.datetime.now().isoformat(timespec="seconds")}

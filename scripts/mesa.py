@@ -289,9 +289,14 @@ def resolver(ctx, P):
         # la mesa anterior se queda hasta que la primera pieza de esta va a caer (sin mesa vacía entre las dos)
         M["ini"] = cuadro(o if (k == 0 or M["clase"] != "mesa" or mesas[k - 1]["clase"] in PROPIAS) else max(o, g1 - LEAD - 0.15))
         M["cap"] = cap_de(ctx, M["idx"][0])
+    n = 0
     for k, M in enumerate(mesas):
         M["fin"] = mesas[k + 1]["ini"] if k + 1 < len(mesas) else ctx["total"]
-        M["id"] = "m%d" % (k + 1)
+        if M["clase"] == "anuncio":   # la pausa de anuncio (scripts/anuncio.py) no corre la numeración: los clips de maqueta y de
+            M["id"] = "man"           # tablero ya grabados se llaman como su mesa, y el anuncio entra sobre un video ya producido
+            continue
+        n += 1
+        M["id"] = "m%d" % n
     return mesas, fallas
 
 

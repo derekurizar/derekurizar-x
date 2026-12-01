@@ -338,7 +338,8 @@ def inyectar(trabajo, mid, plantilla=None, tras=None, sin_aprobar=False):
     E["anuncio"] = {"marca": mid, "tras": "e%d" % es[i]["n"], "en": round(offs_de(E)[0][i + 1], 3), "dur": round(dur, 3)}
     voz_escena(trabajo, A, dur)
     escribir(fe, E)
-    st["anuncio"] = {"marca": mid, "plantilla": A["plantilla"], "pedido": "usuario", "tras": "e%d" % es[i]["n"]}
+    st["anuncio"] = dict({"marca": mid, "plantilla": A["plantilla"], "pedido": "usuario", "tras": "e%d" % es[i]["n"]},
+                         **({"sin_aprobar": True} if sin_aprobar else {}))
     escribir(fv, st)
     return 0, "anuncio «%s» (%s, %.1f s) tras e%d, al %.0f %% · el video pasa de %.1f a %.1f s · sin anuncio: %s" % (
         mid, A["plantilla"], dur, es[i]["n"], fr * 100, total, E["total_s"], rel(sin))

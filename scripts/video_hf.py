@@ -73,8 +73,10 @@ BARRAS_MIN, BARRAS_MAX = 2, 5   # la pieza `barra`: la comparación de 2 a 5 val
 BARRA_FILA = 128
 PIEZAS_NUEVAS_V = MS.PIEZAS_OFICIO   # la mesa con oficio (2026-11-18): regla de años, módulo del constructor
                                                                          # (video/mesa/modulos/) y las piezas para explicar (3b)
+import anuncio as AN   # la pausa de anuncio y el mensaje del cierre (referencias/flujo-anuncio.md)
+
 REGLAS = {"MESA_S": (3.0, 24.0), "MESA_PIEZAS": 6, "HUECO_MAX_S": 4.0, "ENTRE_GOLPES_S": 0.4, "FOTO_USOS_MAX": 1, "FOTO_SEPARACION_S": 0,
-          "PROPIAS": ("cierre",), "TABLERO": TABLEROS_V, "TIPOS": MS.TIPOS + PIEZAS_V + PIEZAS_NUEVAS_V + MS.MARCAS_MESA, "ARCHIVO": MS.ARCHIVO + ("red", "cambio"),
+          "PROPIAS": ("cierre", AN.TIPO), "TABLERO": TABLEROS_V, "TIPOS": MS.TIPOS + PIEZAS_V + PIEZAS_NUEVAS_V + MS.MARCAS_MESA, "ARCHIVO": MS.ARCHIVO + ("red", "cambio"),
           "TABLERO_PIEZAS": ("tarjeta",),   # m320: la tarjeta puede contarse con piezas (`"tablero": false` en la mesa: una `barra`)
           "TABLERO_SOLO": True, "HUECO_TABLERO_S": 6.0,
           # la maqueta 3D (mesa.py): un clip del lienzo del tablero para los dos formatos; en un vertical caben pocas
@@ -222,6 +224,8 @@ CSS = """
 .cie .li{font-size:74px;text-transform:none;line-height:1}
 .cie .fin{font-size:58px;line-height:1.14;font-weight:700}
 .cie .sg{font-size:120px;color:$acento}
+.cie .anm{display:flex;align-items:center;gap:22px;border-top:5px solid;padding-top:18px;font-size:36px;line-height:1.2;font-weight:700}
+.cie .anm svg{flex:none;width:52px;height:43px;fill:none;stroke-width:2;stroke-linejoin:round}
 .cie .p1{font-size:28px;font-weight:600;color:$acento;white-space:nowrap}
 .cie .rd{display:flex;align-items:center;gap:26px;font-size:58px;font-weight:700;white-space:nowrap}
 .cie .rd svg{flex:none;box-sizing:content-box;width:50px;height:50px;padding:16px;background:$papel;fill:$tinta;stroke:$tinta}
@@ -230,7 +234,7 @@ CSS = """
 
 def colores_v(E):
     """Los colores de la mesa vertical: los comunes de la mesa (mesa.colores_mesa, también los del 16:9)."""
-    return colores_mesa(E)
+    return dict(colores_mesa(E), **AN.colores())   # más el amarillo del anuncio (solo suyo)
 
 
 def votacion_de(trabajo, clave):
@@ -350,13 +354,30 @@ def contexto_v(trabajo):
 def seguir_de(ctx):
     """El «Sígueme» de la mitad del video (V25): el que trae la escena o, si no, hacia el 50 % (videos de ≥ 45 s). → segundo global o None."""
     for i, S in enumerate(ctx["es"]):
-        if isinstance(S.get("seguir"), dict) and S["tipo"] != "cierre":
+        if isinstance(S.get("seguir"), dict) and S["tipo"] != "cierre" and not tramo_anuncio(ctx):
             return round(ctx["offs"][i] + float(S["seguir"].get("desde", 1.0)), 3)
     if ctx["total"] < 45:
         return None
     mitad = ctx["total"] * 0.5
-    cand = [(abs(o + 1.0 - mitad), o + 1.0) for o, S in zip(ctx["offs"], ctx["es"]) if S["tipo"] not in TABLEROS_V + ("cierre",) and 0.4 <= (o + 1.0) / ctx["total"] <= 0.65]
+    an = tramo_anuncio(ctx)
+    lejos = lambda t: an is None or t + SEGUIR_S < an[0] - SEGUIR_ANUNCIO_S or t > an[1] + SEGUIR_ANUNCIO_S   # noqa: E731
+    cand = [(abs(o + 1.0 - mitad), o + 1.0) for o, S in zip(ctx["offs"], ctx["es"]) if S["tipo"] not in TABLEROS_V + ("cierre", AN.TIPO) and 0.4 <= (o + 1.0) / ctx["total"] <= 0.65
+            and lejos(o + 1.0)]
+    if not cand and an is not None:   # con anuncio y sin sitio en la ventana: el «Sígueme» se corre hasta el 75 %
+        cand = [(abs(o + 1.0 - mitad), o + 1.0) for o, S in zip(ctx["offs"], ctx["es"]) if S["tipo"] not in TABLEROS_V + ("cierre", AN.TIPO)
+                and 0.3 <= (o + 1.0) / ctx["total"] <= 0.75 and lejos(o + 1.0)]
     return round(min(cand)[1], 3) if cand else None
+
+
+SEGUIR_ANUNCIO_S = 6.0   # el «Sígueme» de la mitad no se pega al anuncio: al menos estos segundos antes o después
+
+
+def tramo_anuncio(ctx):
+    """(inicio, fin) de la escena `anuncio` en el video, o None."""
+    for i, S in enumerate(ctx["es"]):
+        if S["tipo"] == AN.TIPO:
+            return ctx["offs"][i], ctx["offs"][i] + S["dur"]
+    return None
 
 
 ACTO_VACIAS = set("a al ante con de del desde e el en entre es hasta la las lo los mas o para por que se sin su sus u un una uno y".split())
@@ -473,7 +494,7 @@ def resolver_v(ctx, P):
         M["fin"] = mesas[k + 1]["ini"] if k + 1 < len(mesas) else ctx["total"]
     previo = ""
     for M in mesas:   # el golpe de arriba que sigue en pantalla cuando una mesa no trae el suyo
-        if M["clase"] == "cierre":
+        if M["clase"] in ("cierre", AN.TIPO):
             continue
         M.pop("_hereda", None)
         propio = titulos_de(ctx, M)
@@ -490,6 +511,9 @@ def resolver_v(ctx, P):
         M = dentro[0] if dentro else min(cand, key=lambda M: abs(M["ini"] + 0.6 - sg), default=None)
         if M is not None:
             ctx["seguir_en"] = (M["id"], round(sg if dentro else M["ini"] + 0.6, 3))
+            an = tramo_anuncio(ctx)
+            if an is not None and an[0] - SEGUIR_ANUNCIO_S < ctx["seguir_en"][1] + SEGUIR_S and ctx["seguir_en"][1] < an[1] + SEGUIR_ANUNCIO_S:
+                ctx["seguir_en"] = None   # quedó pegado al anuncio: mejor sin «Sígueme» de la mitad que encima de él
     return mesas, [codigo(x) for x in f]
 
 
@@ -498,6 +522,8 @@ def titulos_de(ctx, M):
     """Los golpes de arriba de una mesa: [(segundo global, texto)]. El del plano (`titulo`) o el que la escena ya trae."""
     es, E = ctx["es"], ctx["E"]
     S = es[M["idx"][0]]
+    if M["clase"] == AN.TIPO:
+        return []
     if M["clase"] == "cierre":
         ci, T = E.get("cierre") or {}, S.get("T") or {}
         sig = (E.get("serie") or {}).get("siguiente") or {}
@@ -1343,6 +1369,28 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
     S = es[M["idx"][0]]
     d = M["fin"] - M["ini"]
     M["_barre"] = not ultima
+    if M["clase"] == AN.TIPO:
+        # la pausa de anuncio: la plantilla de la marca en la columna de la mesa, con su rótulo y su cuenta; nada más en pantalla
+        A = S.get("anuncio") or {}
+        cab = cabeza(ctx, Fz, "")
+        z = Fz.get("escala", 1)
+        x0, col, y0 = Fz["x0"], Fz["x1b" if fmt == "9:16" else "x1"] - Fz["x0"], cab["barra"] + 48
+        alto = Fz["y1"] - y0
+        if A.get("logo"):
+            usados.add(A["logo"])
+        cuerpo, n, seg = AN.html_de(A, m.id + "-an", "assets/" + A["logo"] if A.get("logo") else None)
+        m.css = m.css + "\n" + AN.css()
+        marco = '<div class="an-marco" style="--an:%s"></div>' % C["anuncio"] if AN.plantillas()[A["plantilla"]].get("marco") else ""
+        m.html.append('<div id="%s-an" class="clip an-zona" data-start="0" data-duration="%.3f" data-track-index="1" data-layout-allow-overlap style="left:%dpx;top:%dpx;'
+                      'width:%dpx;height:%dpx;--an:%s;--an-tinta:%s;--an-filo:%s;--an-papel:%s;--an-oscuro:%s;--an-mesa:%s;--an-gris:%s">'
+                      '<div style="zoom:%s;width:%dpx;height:%dpx">%s</div></div>%s'
+                      % (m.id, d, x0, y0, col, alto, C["anuncio"], C["anunciotinta"], C["anunciofilo"], C["papel"], C["tinta"], C["mesa"], C["gris"],
+                         z, int(col / z), int(alto / z), cuerpo, marco))
+        m.tl += AN.tweens(A, m.id + "-an", n, seg)
+        m.tl.append('tl.fromTo("#%s-an",{opacity:1},{opacity:0,duration:.25,ease:"none",immediateRender:false},%.3f);' % (m.id, max(0.3, d - 0.28)))
+        m.sfx += [(M["ini"] + 0.25, "campanilla"), (M["fin"] - 0.3, "whoosh")]
+        m.barrer = False
+        return m.cerrar(), m.sfx, {"cab": cab, "tits": [(M["ini"], "")], "piezas": [], "compactas": [], "fallas": []}
     if M["clase"] == "cierre":
         E = ctx["E"]
         ci, T = E.get("cierre") or {}, S.get("T") or {}
@@ -1375,7 +1423,8 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
         y_sg = y0 + h_fin + 34
         dos = fmt == "4:5"
         filas = -(-len(redes) // 2) if dos else len(redes)
-        paso = int(min(108, max(88, (Fz["y1"] - (y_sg + 136)) / float(max(1, filas)))))
+        msj = 104   # el alto del mensaje fijo «Si quieres anunciarte…» (AN.MENSAJE), bajo las redes
+        paso = int(min(108, max(80, (Fz["y1"] - msj - (y_sg + 136)) / float(max(1, filas)))))
         m.html.append('<div id="%s-fin" class="cie clip" data-start="%.3f" data-duration="%.3f" data-track-index="4" style="left:%dpx;top:%dpx;width:%dpx">'
                       '<div id="%s-fin-in" class="fin">%s</div></div>' % (m.id, t_b, d - t_b, x0, y0, col, m.id, esc(fin_txt)))
         m.tl.append('tl.fromTo("#%s-fin-in",{y:30,opacity:0},{y:0,opacity:1,duration:.5,ease:"power3.out"},%.3f);' % (m.id, t_b))
@@ -1391,6 +1440,12 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
                           '<div id="%s-rd%d-in" class="rd"%s><svg viewBox="0 0 24 24">%s</svg><span>%s</span></div></div>'
                           % (m.id, j, tj, max(0.2, d - tj), 1 + j % 3, cx, cy, m.id, j, ' style="font-size:44px"' if dos else "", iconos_redes()[r["red"]], esc(r.get("handle"))))
             m.tl.append('tl.fromTo("#%s-rd%d-in",{x:-40,opacity:0},{x:0,opacity:1,duration:.35,ease:"power3.out"},%.3f);' % (m.id, j, tj))
+        # el mensaje fijo del cierre (usuario, 2026-11-30): entra con «Sígueme en» para que alcance a leerse en la cola
+        y_m = min(Fz["y1"] - msj + 14, y_sg + 136 + paso * filas + 10)
+        m.html.append('<div id="%s-an" class="cie clip" data-start="%.3f" data-duration="%.3f" data-track-index="7" style="left:%dpx;top:%dpx;width:%dpx">'
+                      '<div id="%s-an-in" class="anm" style="border-top-color:%s"><svg viewBox="0 0 22 18" style="stroke:%s"><path d="M1 1H21V13H9L4 17V13H1Z"/></svg>'
+                      '<span>%s</span></div></div>' % (m.id, t_s, d - t_s, x0, y_m, col, m.id, C["anuncio"], C["anuncio"], esc(AN.MENSAJE)))
+        m.tl.append('tl.fromTo("#%s-an-in",{opacity:0},{opacity:1,duration:.35,ease:"none"},%.3f);' % (m.id, t_s + 0.15))
         m.barrer = False
         return m.cerrar(), m.sfx, {"cab": cab, "tits": tits, "piezas": [], "compactas": [], "fallas": []}
     # la mesa con oficio (2026-11-18): una superficie por tramo (noche, corcho, expediente: del tema) y, al cambiar de tramo,
@@ -1576,7 +1631,7 @@ def tramos_barra(ctx):
     es, offs, out = ctx["es"], ctx["offs"], []
     act = object()
     for i, S in enumerate(es):
-        k = ("cierre",) if S["tipo"] == "cierre" else S.get("acto")
+        k = ("cierre",) if S["tipo"] == "cierre" else (AN.TIPO, i) if S["tipo"] == AN.TIPO else S.get("acto")
         if k != act or k is None:
             out.append([offs[i], None])
             act = k
@@ -1677,9 +1732,12 @@ def armar(trabajo, fmt, portada=False):
     sobre, tl = [], []
     DT = D + bucle   # la duración del video: con el bucle del final
     tr = [] if portada else tramos_barra(ctx)
+    an_t = tramo_anuncio(ctx)   # la pausa de anuncio: su tramo de la barra va en amarillo y nada del video sigue encima
     if tr:
         sobre.append('      <div id="barra" class="clip" data-start="0" data-duration="%.4f" data-track-index="5" data-layout-ignore style="left:%dpx;top:%dpx;width:%dpx">%s</div>'
-                     % (DT, x0, cab0["barra"], col, "".join('<i style="flex:%.2f"><b id="bp%d"></b></i>' % (b - a_, j) for j, (a_, b) in enumerate(tr))))
+                     % (DT, x0, cab0["barra"], col, "".join(
+                         ('<i style="flex:%.2f;background:%s"><b id="bp%d" style="background:%s"></b></i>' % (b - a_, C["anunciofilo"], j, C["anuncio"]))
+                         if an_t is not None and abs(a_ - an_t[0]) < 0.05 else '<i style="flex:%.2f"><b id="bp%d"></b></i>' % (b - a_, j) for j, (a_, b) in enumerate(tr))))
     for j, (a_, b) in enumerate(tr):
         tl.append('tl.fromTo("#bp%d",{scaleX:0,transformOrigin:"0%% 50%%"},{scaleX:1,duration:%.3f,ease:"none"},%.3f);' % (j, b - a_, a_))
         if bucle:
@@ -1717,6 +1775,11 @@ def armar(trabajo, fmt, portada=False):
         sobre.append('      <div id="ejm%d" class="clip mono ejm" data-start="%.3f" data-duration="%.3f" data-track-index="9" data-layout-ignore style="right:%dpx;top:%dpx">Ejemplo</div>'
                      % (j, a_, b - a_, W - (Fz["x1b"] if fmt == "9:16" else Fz["x1"]), cab0["kicker"] - 10))
     titulos.sort(key=lambda x: x[0])
+    if an_t is not None and not portada:
+        antes = [x for x in titulos if x[0] < an_t[0] - 0.01]
+        if antes and not any(abs(x[0] - an_t[1]) < 0.3 for x in titulos if x[1]):
+            titulos.append([round(an_t[1], 3), antes[-1][1], antes[-1][2]])   # la mesa que sigue heredaba el golpe: vuelve con ella
+        titulos.sort(key=lambda x: x[0])
     runs = []
     for t, txt, cab in titulos:
         if runs and runs[-1][1] == txt:
@@ -2322,7 +2385,7 @@ def borrador_v(ctx):
     mostrados = set()   # /congreso: las votaciones que ya tuvieron su hemiciclo 3D
     for i, S in enumerate(es):
         cl, tipo, pal = S["clave"], S["tipo"], S.get("palabras") or []
-        if tipo == "cierre":
+        if tipo in ("cierre", AN.TIPO):
             continue
         if tipo in TABLEROS_V:
             mesas.append({"escenas": [cl], "golpes": []})
@@ -2429,6 +2492,9 @@ def cmd_digesto(a):
     for i, S in enumerate(es):
         if S["tipo"] == "cierre":
             print("\n%s  %s · cierre (lo arma el script; no va en el plano)" % (VD_mmss(offs[i]), S["clave"]))
+            continue
+        if S["tipo"] == AN.TIPO:
+            print("\n%s  %s · anuncio de %.0f s (lo arma el script; no va en el plano)" % (VD_mmss(offs[i]), S["clave"], S["dur"]))
             continue
         tab = S["tipo"] in TABLEROS_V
         print("\n%s  %s · %s%s · %.1f s%s" % (VD_mmss(offs[i]), S["clave"], S["tipo"], " (TABLERO: va sola; un golpe tuyo entra ≥ 1 s después de su último paso y la retira)" if tab else "",
@@ -2586,7 +2652,11 @@ def hoja_v(ctx, mesas):
     for M in mesas:
         tit = "; ".join(t for _, t in titulos_de(ctx, M))
         if M["clase"] == "cierre":
-            L.append("| %s | %s | (cierre) | Conclusiones, frase final y «Sígueme en» |" % (VD_mmss(M["ini"]), tit))
+            L.append("| %s | %s | (cierre) | Conclusiones, frase final, «Sígueme en» y el mensaje para anunciarse |" % (VD_mmss(M["ini"]), tit))
+            continue
+        if M["clase"] == AN.TIPO:
+            A_ = ctx["es"][M["idx"][0]].get("anuncio") or {}
+            L.append("| %s | | (anuncio) | Pausa de anuncio de %.0f s: %s, plantilla %s |" % (VD_mmss(M["ini"]), M["fin"] - M["ini"], A_.get("nombre") or "sin anunciante", A_.get("plantilla")))
             continue
         ev = eventos_de(ctx, M)
         pasos = pasos_tablero(ctx, M) if M["clase"] == "tablero" else []
