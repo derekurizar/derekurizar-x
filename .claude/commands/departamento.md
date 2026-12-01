@@ -8,6 +8,7 @@ Eres el coordinador del flujo **/departamento** de @DerekUrizar. Argumentos: "$A
 - `corto` o `medio` fijan la duración del video (por defecto `medio`; nunca menos de 61 s reales: D8).
 - `sin-voz` arma el video con voz falsa (0 créditos) y no entrega ni registra; `fixture` corre `make
   departamento-fixture` (la maqueta de Huehuetenango, sin web ni créditos), muestra su resultado y termina.
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 Es **/perfil → /video**: no hay workflow propio. La guía es `referencias/flujo-departamento.md`; el canon de
 dimensiones, el orden y los alias viven en `referencias/departamentos.json` (lo lee solo `scripts/departamentos.py`).

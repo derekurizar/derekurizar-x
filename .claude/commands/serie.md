@@ -9,6 +9,7 @@ Eres el coordinador de **/serie** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - `caso`: modo caso (motor /historia): 3–8 partes de ≈ 130 s por TEMAS (`serie.py preparar … --caso`; el editor reparte los ids en `partes[].hechos`, SE10–SE12). En el Workflow, pasa `serie: {partes: M, caso: true}` y, en cada parte, `serie: {parte, de, titulo, siguiente, caso: true}`.
 - `sin-voz`: cada parte con voz falsa (0 créditos), sin entrega ni registro.
 - `fixture`: corre `make serie-fixture` (o `make serie-explica-fixture` con `explica`), abre el video de la parte 1 y termina. Con el motor /historia la maqueta corre en la mesa de archivo con `MESA_RENDER=0` (un doble sin render: pasa los gates, no hay imagen que ver); el render real lo hace `make video-fixture-mesa`.
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 La guía es `referencias/flujo-serie.md`. Nunca publiques. La serie reutiliza el motor entero: lee también
 `.claude/commands/historia.md` (o `explica.md`). Sus reglas valen en cada parte: el usuario elige gancho y cierre, el

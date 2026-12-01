@@ -4,6 +4,8 @@ description: "El mapa de un dato — la saga de /video-3d en modo relieve (9:16 
 
 # /relieve $ARGUMENTS
 
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
+
 Es `/video-3d` en **modo relieve**: sigue `.claude/commands/video-3d.md` y `referencias/flujo-video3d.md` (§ «Modos
 pueblo y relieve») con estas diferencias. Usuario, 2026-11-19: **sin barras**; el mapa desde arriba, cada departamento
 con su forma y su nombre, y se tiene que entender cuál tiene el problema. **El país va siempre por departamento; por

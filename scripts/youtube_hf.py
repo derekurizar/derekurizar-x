@@ -143,6 +143,8 @@ CSS = """
 
 
 # ---------- contexto: escenas, tiempos, capítulos ----------
+from anuncio import MENSAJE as AN_MENSAJE   # el mensaje fijo del cierre (referencias/flujo-anuncio.md)
+
 def contexto(trabajo):
     import youtube as YT
     E = leer(os.path.join(trabajo, "escenas.json"))
@@ -625,7 +627,7 @@ def mesa_html(ctx, M, F, elenco, usados, primera=False, ultima=False):
         for j, r in enumerate(rs):
             cuerpo += '<div id="%s-r%d" class="li cond">%s</div>' % (m.id, j, esc(r))
         cuerpo += '<div id="%s-fin" class="fin">%s</div>' % (m.id, esc(ci.get("final") or ""))
-        cuerpo += '<div id="%s-sus"><div class="sus"><div class="cond">Suscríbete</div></div><div class="han mono">%s</div></div>' % (m.id, esc(yt))
+        cuerpo += '<div id="%s-sus"><div class="sus"><div class="cond">Suscríbete</div></div><div class="han mono">%s</div><div class="han mono" style="margin-top:18px;text-transform:none;letter-spacing:.02em">%s</div></div>' % (m.id, esc(yt), esc(AN_MENSAJE))
         m.html.append('<div id="%s-cie" class="cie clip" data-start="0" data-duration="%.3f" data-track-index="1">%s</div>' % (m.id, M["fin"] - M["ini"], cuerpo))
         for j in range(len(rs)):
             m.tl.append('tl.fromTo("#%s-r%d",{x:-60,opacity:0},{x:0,opacity:1,duration:.45,ease:"power3.out"},%.3f);' % (m.id, j, max(0.0, ts[j] - 0.1)))

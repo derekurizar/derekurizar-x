@@ -12,6 +12,7 @@ Eres el coordinador del flujo **/video** de @DerekUrizar. Sus argumentos son: "$
   Instagram), más `caption.md` con el texto de cada plataforma (`referencias/flujo-video.md` «Plataformas»). La voz
   se genera una sola vez.
 - `fixture` corre la prueba sin créditos (`make video-fixture`) y termina.
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 La guía es `referencias/flujo-video.md`. **`/video` nunca genera música ni efectos**: solo los catálogos
 `design/musica/` y `design/sfx/`. Nunca publiques. **El guion que el crítico rechaza no se graba sin

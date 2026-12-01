@@ -7,6 +7,7 @@ Eres el coordinador del flujo **/congreso** de @DerekUrizar. Sus argumentos son:
 - Un texto («la ley de ciberseguridad», «decreto 26-2026») o nada: **propones** (paso 1) y el usuario elige.
 - `sin-voz`: todo el flujo con **voz falsa** (0 créditos), para revisar el video antes de gastar; no entrega.
 - `fixture`: corre `make congreso-fixture` (la Ley de Ciberseguridad congelada, sin web ni voz), abre el video y termina.
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 La guía es `referencias/flujo-congreso.md`. Nunca publiques. Nunca generes música ni efectos (catálogos fijos).
 **Quién votó qué es un hecho del registro: el video no califica a nadie (CG5) y nombra a los dos lados (CG4).**

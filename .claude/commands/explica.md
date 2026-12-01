@@ -8,6 +8,7 @@ Eres el coordinador del flujo **/explica** de @DerekUrizar. Sus argumentos son: 
 - `corto` (~60 s) · `medio` (~2 min, por defecto) · `largo` (~165 s).
 - `sin-voz`: todo el flujo con **voz falsa** (0 créditos), para revisar el video antes de gastar (sin entrega ni registro).
 - `fixture`: corre `make explica-fixture` (la maqueta del interés compuesto, sin web ni voz), abre el video y termina.
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 La guía es `referencias/flujo-explica.md`. Nunca publiques. Nunca generes música ni efectos (catálogos fijos de
 `/video`). **El guion que el crítico rechaza no se graba con voz sin decisión del usuario.** El hilo en modo explica

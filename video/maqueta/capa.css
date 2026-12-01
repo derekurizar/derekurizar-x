@@ -30,6 +30,9 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 #progreso { position: absolute; top: var(--barra-y); left: var(--izq); width: var(--col); display: flex; gap: 10px; }
 #progreso i { flex: 1; height: 6px; background: color-mix(in srgb, var(--ink) 28%, transparent); border-radius: 3px; overflow: hidden; }
 #progreso i b { display: block; height: 100%; width: 0; background: var(--ink); }
+/* la pausa de anuncio (scripts/anuncio.py): su tramo, en el amarillo que es solo suyo */
+#progreso i.an { flex: 0 0 30px; background: var(--an-filo); }
+#progreso i.an b { background: var(--an); }
 /* titular: kicker en Mono y el texto como el golpe de arriba (Archivo 900 condensado, mayúsculas), alineado a la izquierda */
 /* Pureza y nitidez (ola I, 2026-11-30): nada de `will-change: transform` en lo que se ESCALA al entrar (marcas, cifras,
    «Sígueme»…). Con él, Chrome dibuja la capa una sola vez, a la escala del primer cuadro en que aparece (0.6), y después
@@ -101,6 +104,9 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
 #cierre .sigue .h { font: 800 var(--red-txt)/1 Archivo, sans-serif; letter-spacing: -.005em; }
 #cierre .sigue.enfila { display: flex; flex-wrap: wrap; align-items: center; column-gap: 40px; }
 #cierre .sigue.enfila .fila { width: 100%; }
+#cierre .sigue .anm { width: 100%; margin-top: 30px; padding-top: 18px; border-top: 4px solid var(--an); display: flex; align-items: center; gap: 20px;
+  font: 700 32px/1.2 Archivo, sans-serif; }
+#cierre .sigue .anm svg { flex: none; width: 50px; height: 41px; fill: none; stroke: var(--an); stroke-width: 2; stroke-linejoin: round; }
 #cierre .sigue .nota { width: 100%; margin-top: 34px; font: 600 28px/1.2 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 /* ANOTACIONES atadas al 3D (video/maqueta/anotaciones/*.js): una capa SVG para lo que se dibuja en el suelo (anillos que
    pulsan, el círculo o la regla de una medida) y una de texto (etiquetas que siguen a un móvil, el reloj). En crema: el

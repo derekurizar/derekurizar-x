@@ -1028,6 +1028,41 @@ def registrar_youtube(d, estado="publicable", dry_run=False):
     return 0
 
 
+def registrar_anuncio(d, dry_run=False):
+    """La pausa de anuncio de un video ya registrado (scripts/anuncio.py entregar deja <DIR>/anuncio.json): en su registro
+    queda `anuncio` {marca, plantilla, dur_s, en_s, fecha} y `duracion_s` pasa a la del video con anuncio. Sin anuncio.json
+    (se quitó), el registro pierde la marca."""
+    d = os.path.relpath(os.path.abspath(d), RAIZ)
+    fa = os.path.join(RAIZ, d, "anuncio.json")
+    an = leer(fa) if os.path.exists(fa) else None
+    hechos = 0
+    for nombre in ("videos", "historias", "explica", "congreso", "videos3d", "series"):
+        ruta = os.path.join(RAIZ, "memoria", nombre + ".json")
+        if not os.path.exists(ruta):
+            continue
+        M = leer(ruta)
+        cambio = False
+        regs = [r for v in M.values() if isinstance(v, list) for r in v if isinstance(r, dict)]
+        regs += [p for r in regs for p in (r.get("partes") or []) if isinstance(p, dict)]
+        for r in regs:
+            if r.get("ruta") != d and not (r.get("hilo") and r["hilo"].rstrip("/") + "/video" == d):
+                continue
+            if an:
+                r["anuncio"] = {k: an.get(k) for k in ("marca", "plantilla", "dur_s", "en_s", "fecha")}
+                if an.get("duracion_s") and "duracion_s" in r:
+                    r["duracion_s"] = an["duracion_s"]
+            else:
+                r.pop("anuncio", None)
+            cambio, hechos = True, hechos + 1
+        if cambio and not dry_run:
+            escribir(ruta, M)
+    if not hechos:
+        print("ERROR: ningún registro de memoria/ apunta a %s (¿el video ya se registró con su flujo?)" % d, file=sys.stderr)
+        return 1
+    print("anuncio %s en %d registro(s) de %s%s" % ("anotado" if an else "quitado", hechos, d, " (dry-run)" if dry_run else ""))
+    return 0
+
+
 def marcar_agenda(flujo, pieza_id, ruta, tema="", slug="", parte=None, fixture=False):
     """m063: la pieza recién registrada marca `producido` el espacio de la agenda que tenía su tema. Lo escribe
     scripts/agenda.py (ligar_pieza); aquí solo se llama y se dice qué pasó. Una maqueta nunca toca la agenda."""
@@ -1252,6 +1287,7 @@ def main():
     g.add_argument("--carrusel", metavar="DIR", help="registra el carrusel de /carrusel entregado en DIR (<original>/carrusel) en memoria/carruseles.json")
     g.add_argument("--serie", metavar="DIR", help="registra la serie de /serie (series/<fecha>-<slug>, con serie.json) en memoria/series.json")
     g.add_argument("--youtube", metavar="DIR", help="registra el video largo de /youtube-long (series/<fecha>-<slug>/youtube) en memoria/youtube.json")
+    g.add_argument("--anuncio", metavar="DIR", help="anota en el registro del video entregado en DIR (con anuncio.json, de `anuncio.py entregar`) la pausa de anuncio que lleva y su duración nueva")
     g.add_argument("--mejoras", metavar="ARCHIVO", help="añade las mejoras al framework de una corrida (JSON {flujo, pieza, mejoras[]}) a memoria/mejoras.json")
     g.add_argument("--costo", metavar="ARCHIVO", help="guarda lo que midió costo.py de una corrida (JSON de costo.py --registrar) en memoria/costos.json")
     g.add_argument("--quitar-costo", metavar="RUN", help="quita de memoria/costos.json una corrida mal asignada (m351; con --pieza, solo si es de esa pieza)")
@@ -1268,6 +1304,8 @@ def main():
     p.add_argument("--pieza", help="con --quitar-costo: solo si la corrida está ligada a esta pieza (id o slug)")
     p.add_argument("--reasignar", action="store_true", help="con --costo: una corrida ya registrada con otra pieza pasa a esta (m362)")
     a = p.parse_args()
+    if a.anuncio:
+        return registrar_anuncio(a.anuncio, a.dry_run)
     if a.mejoras:
         return registrar_mejoras(a.mejoras, a.dry_run)
     if a.costo:

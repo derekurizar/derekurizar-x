@@ -7004,7 +7004,7 @@ def cmd_entregar(a):
                      "golpe": e.get("golpe"), "cinetico": e.get("cinetico"), "adivina": e.get("adivina"), "icono": e.get("icono"), "pantalla": e["pantalla"], "voz": e["voz"],
                      **({"animacion": s.get("animacion"), "mecanismo": (e.get("explica") or {}).get("mecanismo")}
                         if e.get("tipo") == "explica" else {}),
-                     "dur": s["dur"]} for e, s in zip(loc["escenas"], E["escenas"])],
+                     "dur": s["dur"]} for e, s in zip(loc["escenas"], [s for s in E["escenas"] if s.get("tipo") != "anuncio"])],
         "cierre": g["cierre"], "caption": g["caption"],
     }
     con_eleccion(entrega, trabajo, g)

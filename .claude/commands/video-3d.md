@@ -4,6 +4,8 @@ description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5
 
 # /video-3d $ARGUMENTS
 
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
+
 Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contrato del motor:
 `referencias/diseno/maqueta3d.md`. El guion lo escribe el Workflow `video3d` (director, constructor y crítico); la sesión prepara, investiga, pregunta y produce.
 

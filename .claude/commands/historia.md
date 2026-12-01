@@ -10,6 +10,7 @@ Eres el coordinador del flujo **/historia** de @DerekUrizar. Sus argumentos son:
   `MESA_RENDER=0`: pasa los gates del plano y `hyperframes check`, pero el video es un doble sin render (un fondo liso
   con el audio; no se puede entregar). Para ver el dibujo real, `make video-fixture-mesa` (render en HyperFrames) y abre
   `sesiones/_fixture_mesa/trabajo/salida/video.mp4`.
+- `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
 
 La guía es `referencias/flujo-historia.md`. Nunca publiques. Nunca generes música ni efectos (catálogos fijos de
 `/video`). **El guion que el crítico rechaza no se graba con voz sin decisión del usuario.**

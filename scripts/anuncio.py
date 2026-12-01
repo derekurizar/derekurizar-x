@@ -18,6 +18,7 @@ Subcomandos:
   marca aprobar <id> --por <quién>    el usuario aprobó la hoja de la marca
   previa <id|libre> [--plantilla id]  hoja PNG 9:16 y 4:5 de cómo se ve (sesiones/_anuncios/<id>/)
   inyectar <TRABAJO> --marca <id|libre> [--plantilla id] [--tras eN] [--sin-aprobar]
+  entregar <TRABAJO> [--destino DIR]  la versión con anuncio pasa a la carpeta de entrega; la limpia queda en sin_anuncio/
   quitar <TRABAJO>                    vuelve al video sin anuncio
   check <TRABAJO>                     AD1–AD8 sobre un trabajo
 Salida: 0 ok · 1 fallo · 2 uso incorrecto."""
@@ -284,6 +285,15 @@ def escena(A, dur, acto):
 
 def inyectar(trabajo, mid, plantilla=None, tras=None, sin_aprobar=False):
     """Inserta la escena `anuncio` en TRABAJO/escenas.json (y guarda la versión sin anuncio). → (0, mensaje) | (1, error)."""
+    f3, st3 = estado_3d(trabajo)
+    if f3:
+        if mid != LIBRE:
+            f = revisar_marca(mid)
+            if f:
+                return 1, "\n".join(f)
+            if not (marca(mid).get("aprobada") or {}).get("por") and not sin_aprobar:
+                return 1, "AD5 la marca «%s» no está aprobada: anuncio.py previa %s, y con el visto bueno del usuario: anuncio.py marca aprobar %s --por usuario" % (mid, mid, mid)
+        return inyectar_3d(trabajo, f3, st3, mid, plantilla, tras, sin_aprobar)
     fe, fv = os.path.join(trabajo, "escenas.json"), os.path.join(trabajo, "video.json")
     if not os.path.exists(fe) or not os.path.exists(fv):
         return 1, "no hay escenas.json o video.json en %s: el anuncio entra sobre un video ya producido (falta `tiempos`)" % rel(trabajo)
@@ -346,6 +356,11 @@ def inyectar(trabajo, mid, plantilla=None, tras=None, sin_aprobar=False):
 
 
 def quitar(trabajo):
+    f3, st3 = estado_3d(trabajo)
+    if f3:
+        st3.pop("anuncio", None)
+        escribir(f3, st3)
+        return 0, "sin anuncio: %s (sigue: video3d.py producir %s --desde tiempos --sin-escucha)" % (rel(f3), rel(trabajo))
     fe, fo, fv = (os.path.join(trabajo, n) for n in ("escenas.json", "escenas.sin_anuncio.json", "video.json"))
     if not os.path.exists(fe):
         return 1, "no hay escenas.json en %s" % rel(trabajo)
@@ -364,6 +379,29 @@ def quitar(trabajo):
 
 def revisar(trabajo):
     """AD1–AD8 sobre un trabajo → fallas."""
+    f3, st3 = estado_3d(trabajo)
+    if f3:   # /video-3d: el anuncio vive en el estado y se empalma al montar
+        an, f = st3.get("anuncio"), []
+        if not an:
+            return f
+        if an.get("pedido") != "usuario":
+            f.append("AD7 el anuncio no lo pidió el usuario (video3d.json → anuncio.pedido)")
+        if not DUR_MIN <= float(an.get("dur") or 0) <= DUR_MAX:
+            f.append("AD2 el anuncio dura %s s: va de %g a %g s" % (an.get("dur"), DUR_MIN, DUR_MAX))
+        ft = os.path.join(trabajo, "tiempos.json")
+        if os.path.exists(ft):
+            T = leer(ft)
+            no = elegible(st3, float(T["total_s"]))
+            if no:
+                f.append(no)
+            t = t_3d(st3, T["escenas"])
+            if t is None or not VENTANA_AMPLIA[0] <= t / float(T["total_s"]) <= VENTANA_AMPLIA[1]:
+                f.append("AD3 el anuncio (tras %s) no cae entre el %d y el %d %% del video" % (an.get("tras"), VENTANA_AMPLIA[0] * 100, VENTANA_AMPLIA[1] * 100))
+            if float(T["total_s"]) + float(an.get("dur") or 0) > SHORTS_MAX_S:
+                f.append("AD2 con el anuncio el video pasa de los %d s de Shorts" % SHORTS_MAX_S)
+        if an.get("marca") != LIBRE:
+            f += revisar_marca(an.get("marca") or "")
+        return f
     fe, fv = os.path.join(trabajo, "escenas.json"), os.path.join(trabajo, "video.json")
     if not os.path.exists(fe):
         return []
@@ -408,6 +446,235 @@ def revisar(trabajo):
     if lg and (re.match(r"https?:", lg) or not os.path.isfile(os.path.join(trabajo, lg))):
         f.append("AD6 el logo del anuncio es un archivo local del trabajo: %s" % lg)
     return f
+
+
+# ---------- /video-3d: el anuncio se empalma sobre el render de la historia ----------
+# En 3D los tiempos de la maqueta (tiempos.json, maqueta.json) siguen siendo los de la HISTORIA: la cámara y el mundo no saben
+# del anuncio. `video3d.py tiempos` solo marca su tramo en la barra y aparta el «Sígueme»; `montar` corta el render en el
+# segundo del anuncio, mete un clip de la plantilla sobre el último cuadro (oscurecido) y corre la voz, los efectos y los
+# subtítulos que vienen después. Sirve igual para three.js, Blender y los videos de varios mundos.
+SEGUIR_LEJOS_S = 6.0
+BARRA3D_PX, BARRA3D_HUECO = 30, 10    # el ancho del tramo amarillo y el hueco entre tramos (video/maqueta/capa.css)
+FPS = 30
+
+
+def estado_3d(trabajo):
+    """(ruta, estado) del trabajo si es de /video-3d; si no, (None, None)."""
+    for n in ("video3d.json", "video.json"):
+        f = os.path.join(trabajo, n)
+        if os.path.exists(f):
+            st = leer(f)
+            if n == "video3d.json" or st.get("tipo") == "video3d":
+                return f, st
+            return None, None
+    return None, None
+
+
+def t_3d(st, tl):
+    """El segundo de la historia en que cae el anuncio (el inicio de la escena que sigue a `tras`), o None."""
+    an = (st or {}).get("anuncio") or {}
+    if not an.get("tras"):
+        return None
+    for k, x in enumerate(tl[:-1]):
+        if "e%d" % x["n"] == an["tras"]:
+            return float(tl[k + 1]["off"])
+    return None
+
+
+def tramos_barra3d(actos, D, t):
+    """La barra por actos con el tramo amarillo en `t`: [{a, z, flex} | {an: True}]. El acto donde cae se parte en dos."""
+    out = []
+    for k, a in enumerate(actos):
+        z = actos[k + 1] if k + 1 < len(actos) else D
+        if a + 0.05 < t < z - 0.05:
+            out += [{"a": a, "z": t, "flex": (t - a) / (z - a)}, {"an": True}, {"a": t, "z": z, "flex": (z - t) / (z - a)}]
+        else:
+            if abs(a - t) <= 0.05 and k > 0:
+                out.append({"an": True})
+            out.append({"a": a, "z": z, "flex": 1.0})
+    return out
+
+
+def barra3d_px(tramos, ancho):
+    """(x, ancho) del tramo amarillo dentro de la barra, en píxeles."""
+    libre = ancho - BARRA3D_HUECO * (len(tramos) - 1) - BARRA3D_PX
+    unidad = libre / sum(x["flex"] for x in tramos if not x.get("an"))
+    x = 0.0
+    for tr in tramos:
+        if tr.get("an"):
+            return x, BARRA3D_PX
+        x += tr["flex"] * unidad + BARRA3D_HUECO
+    raise ValueError("la barra no trae el tramo del anuncio")
+
+
+def de_3d(st, maqueta):
+    """El anuncio de un trabajo 3D ya con `tiempos` → {t, dur, marca, plantilla, actos, total} o None."""
+    an = (st or {}).get("anuncio")
+    if not an:
+        return None
+    pr = (maqueta.get("capa") or {}).get("progreso") or {}
+    if not pr.get("anuncio"):
+        raise SystemExit("ERROR video3d.json pide el anuncio de «%s» y maqueta.json no trae su tramo: corre `tiempos` y `render` otra vez" % an.get("marca"))
+    return dict(an, t=float(pr["anuncio"]["t"]), dur=float(pr["anuncio"]["dur"]), actos=pr["actos"], total=float(maqueta["duracion_s"]))
+
+
+def correr_3d(T, maqueta, efectos, an):
+    """Tiempos, palabras y efectos con el hueco del anuncio (copias: en disco siguen los de la historia)."""
+    import copy
+    t, d = an["t"], an["dur"]
+    c = lambda x: round(x + d, 4) if x >= t - 0.002 else x   # noqa: E731
+    T2 = dict(T, total_s=round(T["total_s"] + d, 4),
+              escenas=sorted([dict(e, off=c(e["off"])) for e in T["escenas"]] + [{"n": N_ESCENA, "off": t, "dur": d, "fin_voz": 0}], key=lambda e: e["off"]))
+    m2 = copy.deepcopy(maqueta)
+    m2["duracion_s"] = round(float(maqueta["duracion_s"]) + d, 4)
+    m2["capa"]["palabras"] = [dict(w, start=round(c(w["start"]), 3), end=round(c(w["end"]) if w["start"] >= t - 0.002 else w["end"], 3))
+                              for w in m2["capa"].get("palabras") or []]
+    ef = sorted([(round(c(x), 3), i) for x, i in efectos] + [(round(t + 0.25, 3), "campanilla"), (round(t + d - 0.3, 3), "whoosh")])
+    return T2, m2, ef
+
+
+CLIP3D = """<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=%(W)d, height=%(H)d" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: %(W)dpx; height: %(H)dpx; overflow: hidden; background: %(mesa)s; }
+      @font-face { font-family: 'Archivo'; font-weight: 100 900; font-stretch: 62%% 125%%; src: url('assets/fonts/archivo-wdth.woff2') format('woff2'); }
+      @font-face { font-family: 'JetBrains Mono'; font-weight: 100 800; src: url('assets/fonts/jetbrains-mono-var.woff2') format('woff2'); }
+      @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; src: url('assets/fonts/instrument-serif-400i.woff2') format('woff2'); }
+      #root { position: absolute; inset: 0; font-family: 'Archivo', sans-serif; }
+      #fondo, #velo { position: absolute; inset: 0; width: %(W)dpx; height: %(H)dpx; }
+      #velo { background: %(mesa)s; }
+      #av3 { position: absolute; left: %(bx).2fpx; top: %(by)dpx; width: %(bw)dpx; height: 6px; border-radius: 3px; overflow: hidden; }
+      #av3 b { display: block; height: 100%%; background: %(anuncio)s; }
+%(css)s
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="%(D).4f" data-width="%(W)d" data-height="%(H)d">
+      <img id="fondo" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="0" data-layout-ignore src="assets/fondo.png" alt="" />
+      <div id="velo" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="1" data-layout-ignore></div>
+      <div id="av3" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="2" data-layout-ignore><b id="av3-b"></b></div>
+      <div id="an3" class="clip an-zona" data-start="0" data-duration="%(D).4f" data-track-index="3" data-layout-allow-overlap style="left:%(x0)dpx;top:%(y0)dpx;width:%(col)dpx;height:%(alto)dpx;--an:%(anuncio)s;--an-tinta:%(anunciotinta)s;--an-filo:%(anunciofilo)s;--an-papel:%(papel)s;--an-oscuro:%(tinta)s;--an-mesa:%(mesa)s;--an-gris:%(gris)s">
+        <div style="zoom:%(zoom)s;width:%(colz)dpx;height:%(altoz)dpx">%(html)s</div>
+      </div>%(marco)s
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#velo",{opacity:0},{opacity:.88,duration:.3,ease:"none"},0);
+      tl.fromTo("#av3-b",{scaleX:0,transformOrigin:"0%% 50%%"},{scaleX:1,duration:%(D).3f,ease:"none"},0);
+%(tl)s
+      tl.fromTo("#an3",{opacity:1},{opacity:0,duration:.22,ease:"none",immediateRender:false},%(sale).3f);
+      tl.fromTo("#velo",{opacity:.88},{opacity:0,duration:.22,ease:"none",immediateRender:false},%(sale).3f);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
+"""
+ZONA3D = {"9:16": {"id": "9x16", "y1": 1280, "zoom": 1}, "4:5": {"id": "4x5", "y1": 1010, "zoom": 0.87}}
+
+
+def empalme_3d(trabajo, formato, an, st, calidad="standard"):
+    """El render de la historia con el anuncio empalmado → ruta (render3d/<fmt>/video_anuncio.mp4). Se rehace solo si el
+    render de la historia es más nuevo que el empalme."""
+    sys.path.insert(0, os.path.join(RAIZ, "scripts"))
+    import maqueta3d as M3
+    import mesa as MS
+    Fz, Z = ZONA3D[formato], M3.ZONAS[formato]
+    base = os.path.join(trabajo, "render3d", Fz["id"])
+    placa, out = os.path.join(base, "video.mp4"), os.path.join(base, "video_anuncio.mp4")
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(placa):
+        return out
+    t, d = an["t"], an["dur"]
+    A = anuncio_de(an["marca"], an.get("plantilla"))
+    A["dur"] = d
+    P = os.path.join(base, "anuncio")
+    shutil.rmtree(P, ignore_errors=True)
+    os.makedirs(os.path.join(P, "assets", "fonts"))
+    os.makedirs(os.path.join(P, "render"))
+    ffmpeg("-ss", "%.4f" % max(0.0, t - 1.0 / FPS), "-i", placa, "-frames:v", "1", os.path.join(P, "assets", "fondo.png"))
+    for fnt in ("archivo-wdth.woff2", "jetbrains-mono-var.woff2", "instrument-serif-400i.woff2"):
+        shutil.copyfile(os.path.join(RAIZ, "design", "fonts", fnt), os.path.join(P, "assets", "fonts", fnt))
+    MS.gsap_local(P)
+    logo = None
+    if A.get("logo"):
+        shutil.copyfile(os.path.join(marca_dir(an["marca"]), A["logo"]), os.path.join(P, "assets", A["logo"]))
+        logo = "assets/" + A["logo"]
+    cuerpo, n, seg = html_de(A, "an3", logo)
+    tk = leer(os.path.join(RAIZ, "design", "tokens.json"))["noche"]
+    q = tk["paletas"][st.get("paleta") or "obsidiana"]
+    col = Z["der"] - Z["izq"]
+    bx, bw = barra3d_px(tramos_barra3d(an["actos"], an["total"], t), col)
+    y0, z = Z["barra_y"] + 48, Fz["zoom"]
+    alto = Fz["y1"] - y0
+    C = colores()
+    marco = '\n      <div class="an-marco clip" data-start="0" data-duration="%.4f" data-track-index="4" data-layout-ignore style="--an:%s"></div>' % (d, C["anuncio"]) \
+        if plantillas()[A["plantilla"]].get("marco") else ""
+    open(os.path.join(P, "index.html"), "w", encoding="utf-8").write(CLIP3D % dict(
+        C, W=Z["W"], H=Z["H"], D=d, mesa=q["fondo_golpe"], papel=tk["texto"], tinta=tk["tinta_sobre_acento"], gris=q["serie"][2], css=css(),
+        bx=Z["izq"] + bx, by=Z["barra_y"], bw=bw, x0=Z["izq"], y0=y0, col=col, alto=alto, zoom=z, colz=int(col / z), altoz=int(alto / z), html=cuerpo,
+        marco=marco, tl="\n".join("      " + x for x in tweens(A, "an3", n, seg)), sale=max(0.3, d - 0.25)))
+    escribir(os.path.join(P, "hyperframes.json"), {"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+                                                    "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
+                                                    "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
+                                                    "media": {"autoProxy": True}, "authoringSkill": "hyperframes"})
+    escribir(os.path.join(P, "meta.json"), {"id": "anuncio-%s" % Fz["id"], "name": "anuncio (%s)" % formato})
+    registro = os.path.join(P, "render", "render.log")
+    rc, vencido = MS.render_hf(P, ["--quality", calidad, "--workers", "1", "-o", "render/video.mp4"], MS.limite_render(d), registro)
+    clip = os.path.join(P, "render", "video.mp4")
+    if rc or vencido or not os.path.exists(clip):
+        raise RuntimeError("el clip del anuncio no se renderizó (%s)" % rel(registro))
+    ffmpeg("-i", placa, "-i", clip, "-filter_complex",
+           "[0:v]trim=0:%.4f,setpts=PTS-STARTPTS,fps=%d,format=yuv420p[a];[0:v]trim=start=%.4f,setpts=PTS-STARTPTS,fps=%d,format=yuv420p[c];"
+           "[1:v]trim=0:%.4f,setpts=PTS-STARTPTS,fps=%d,scale=%d:%d,format=yuv420p[b];[a][b][c]concat=n=3:v=1:a=0[v]" % (t, FPS, t, FPS, d, FPS, Z["W"], Z["H"]),
+           "-map", "[v]", "-c:v", "libx264", "-preset", "medium", "-crf", "15", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an", out)
+    print("anuncio %s: empalmado a los %.1f s (%.1f s) → %s" % (formato, t, d, rel(out)))
+    return out
+
+
+def inyectar_3d(trabajo, fv, st, mid, plantilla, tras, sin_aprobar):
+    ft = os.path.join(trabajo, "tiempos.json")
+    if not os.path.exists(ft):
+        return 1, "no hay tiempos.json en %s: el anuncio entra sobre un video ya producido" % rel(trabajo)
+    T = leer(ft)
+    es = T["escenas"]
+    total = float(T["total_s"])
+    no = elegible(st, total)
+    if no:
+        return 1, no
+    try:
+        A = anuncio_de(mid, plantilla)
+    except ValueError as ex:
+        return 1, "AD5 %s" % ex
+    dur = A["dur"]
+    if A.get("voz"):
+        dv = duracion(os.path.join(marca_dir(mid), A["voz"]))
+        dur = max(dur, VOZ_ENTRA_S + dv + VOZ_AIRE_S)
+        if dur > DUR_MAX:
+            return 1, "AD2 la voz de la marca dura %.1f s: con su entrada y su aire el anuncio pasaría de %g s" % (dv, DUR_MAX)
+    if total + dur > SHORTS_MAX_S:
+        return 1, "AD2 con el anuncio el video duraría %.0f s: pasa de los %d s de Shorts" % (total + dur, SHORTS_MAX_S)
+    E = {"transicion_s": 0.0, "escenas": [{"n": e["n"], "dur": e["dur"], "tipo": "gancho" if k == 0 else "cierre" if k == len(es) - 1 else "escena"}
+                                          for k, e in enumerate(es)]}
+    i, fr = colocar(E, tras)
+    if i is None:
+        return 1, fr
+    sal, sin = os.path.join(trabajo, "salida"), os.path.join(trabajo, "salida", "sin_anuncio")
+    if os.path.isdir(sal) and not os.path.isdir(sin) and not st.get("anuncio"):
+        os.makedirs(sin)
+        for n in sorted(os.listdir(sal)):
+            if os.path.isfile(os.path.join(sal, n)):
+                shutil.copy2(os.path.join(sal, n), os.path.join(sin, n))
+    voz_escena(trabajo, A, dur)
+    st["anuncio"] = dict({"marca": mid, "plantilla": A["plantilla"], "pedido": "usuario", "tras": "e%d" % es[i]["n"], "dur": round(dur, 3)},
+                         **({"sin_aprobar": True} if sin_aprobar else {}))
+    escribir(fv, st)
+    return 0, "anuncio «%s» (%s, %.1f s) tras e%d, al %.0f %% · el video pasa de %.1f a %.1f s · sigue: video3d.py producir %s --desde tiempos --sin-escucha" % (
+        mid, A["plantilla"], dur, es[i]["n"], fr * 100, total, total + dur, rel(trabajo))
 
 
 # ---------- la hoja previa ----------
@@ -544,6 +811,77 @@ def cmd_quitar(a):
     return c
 
 
+ARCHIVOS = ("video.mp4", "video_4x5.mp4", "subtitulos.srt")
+
+
+def caption_con_publicidad(texto, nombre):
+    """caption.md con la publicidad declarada: un aviso arriba y «Publicidad: <marca>» al final del bloque de cada app."""
+    linea = "Publicidad: %s" % nombre
+    if linea in texto:
+        return texto
+    out, dentro = [], False
+    for ln in texto.split("\n"):
+        if ln.strip() == "```":
+            if dentro:
+                out.append(linea)
+            dentro = not dentro
+        out.append(ln)
+    aviso = ("**Este video lleva un anuncio de %s.** Al publicarlo, activa en cada app la etiqueta de contenido de marca o "
+             "colaboración pagada. La versión sin anuncio está en `sin_anuncio/`.\n" % nombre)
+    return aviso + "\n" + "\n".join(out)
+
+
+def cmd_entregar(a):
+    """La versión con anuncio pasa a ser la de la carpeta de entrega; la que estaba queda en <DESTINO>/sin_anuncio/."""
+    import datetime
+    trabajo = os.path.abspath(a.trabajo)
+    f3, st3 = estado_3d(trabajo)
+    fv = os.path.join(trabajo, "video.json")
+    st = st3 if f3 else (leer(fv) if os.path.exists(fv) else {})
+    an = st.get("anuncio")
+    if not an:
+        return falla("este trabajo no tiene anuncio (anuncio.py inyectar %s --marca …)" % rel(trabajo))
+    f = revisar(trabajo)
+    if f:
+        return falla("\n".join(f))
+    destino = a.destino or st.get("ruta")
+    if not destino:
+        return falla("--destino: la carpeta de entrega del video (la que imprimió `entregar`)")
+    destino = os.path.join(RAIZ, destino) if not os.path.isabs(destino) else destino
+    sal = os.path.join(trabajo, "salida")
+    if not os.path.isdir(destino) or not os.path.exists(os.path.join(destino, "video.mp4")):
+        return falla("%s no es una entrega (no trae video.mp4): entrega primero el video con su flujo" % rel(destino))
+    for n in ARCHIVOS[:2]:
+        if not os.path.exists(os.path.join(sal, n)):
+            return falla("falta salida/%s con el anuncio: vuelve a grabar y montar los dos formatos" % n)
+    d_sin = duracion(os.path.join(sal, "sin_anuncio", "video.mp4")) if os.path.exists(os.path.join(sal, "sin_anuncio", "video.mp4")) else None
+    d_con = duracion(os.path.join(sal, "video.mp4"))
+    if d_sin is not None and d_con - d_sin < DUR_MIN - 1.0:
+        return falla("salida/video.mp4 dura %.1f s y el de sin anuncio %.1f s: el video aún no se ha vuelto a montar con el anuncio" % (d_con, d_sin))
+    sin = os.path.join(destino, "sin_anuncio")
+    if not os.path.isdir(sin):   # la entrega que había es la versión sin anuncio: se guarda una vez
+        os.makedirs(sin)
+        for n in ARCHIVOS + ("caption.md",):
+            if os.path.exists(os.path.join(destino, n)):
+                shutil.copy2(os.path.join(destino, n), os.path.join(sin, n))
+    for n in ARCHIVOS:
+        if os.path.exists(os.path.join(sal, n)):
+            shutil.copy2(os.path.join(sal, n), os.path.join(destino, n))
+    nombre = None if an["marca"] == LIBRE else marca(an["marca"])["nombre"]
+    fc = os.path.join(sin, "caption.md")
+    if nombre and os.path.exists(fc):
+        open(os.path.join(destino, "caption.md"), "w", encoding="utf-8").write(caption_con_publicidad(open(fc, encoding="utf-8").read(), nombre))
+    fe = os.path.join(trabajo, "escenas.json")
+    en = (leer(fe).get("anuncio") or {}).get("en") if os.path.exists(fe) and not f3 else None
+    if f3:
+        en = t_3d(st, leer(os.path.join(trabajo, "tiempos.json"))["escenas"])
+    escribir(os.path.join(destino, "anuncio.json"), {"marca": an["marca"], "nombre": nombre, "plantilla": an.get("plantilla"), "en_s": en,
+                                                     "dur_s": round(d_con - d_sin, 1) if d_sin is not None else None, "duracion_s": round(d_con, 1),
+                                                     "fecha": datetime.date.today().isoformat(), "pedido": an.get("pedido")})
+    print("entregado con anuncio en %s (%.1f s) · sin anuncio: %s · sigue: memoria.py --anuncio %s" % (rel(destino), d_con, rel(sin), rel(destino)))
+    return 0
+
+
 def cmd_check(a):
     f = revisar(os.path.abspath(a.trabajo))
     for x in f:
@@ -579,6 +917,10 @@ def main():
     p = sub.add_parser("quitar")
     p.add_argument("trabajo")
     p.set_defaults(fn=cmd_quitar)
+    p = sub.add_parser("entregar")
+    p.add_argument("trabajo")
+    p.add_argument("--destino", help="la carpeta de entrega (en /video-3d sale de video3d.json → ruta)")
+    p.set_defaults(fn=cmd_entregar)
     p = sub.add_parser("check")
     p.add_argument("trabajo")
     p.set_defaults(fn=cmd_check)

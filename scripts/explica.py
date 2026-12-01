@@ -1520,7 +1520,7 @@ def cmd_entregar(a):
     oy = os.path.join(trabajo, "oyente.json")
     devuelta = leer(oy).get("explicacion_devuelta") if os.path.exists(oy) else None
     escenas = []
-    for e, s_ in zip(loc["escenas"], E["escenas"]):
+    for e, s_ in zip(loc["escenas"], [s for s in E["escenas"] if s.get("tipo") != "anuncio"]):
         eg = escenas_g[e["n"] - 1] if e["n"] - 1 < len(escenas_g) else {}
         escenas.append({"n": e["n"], "tipo": e["tipo"], "acto": e.get("acto"), "pantalla": e.get("pantalla"), "voz": e.get("voz"),
                         "dur": s_["dur"], "ejemplo": bool(e.get("ejemplo")), "afirmaciones": eg.get("afirmaciones") or [],

@@ -116,7 +116,8 @@ def huellas(clase, trabajo):
     """Lo que cada paso usa: si cambia, lo hecho con la versión anterior ya no vale."""
     j = lambda *x: os.path.join(trabajo, *x)   # noqa: E731
     audio = j("nuevas", "audio") if clase == "largo" else j("audio")
-    voces = sorted(os.path.join(audio, f) for f in (os.listdir(audio) if os.path.isdir(audio) else []) if f.endswith(".mp3"))
+    # la voz de la pausa de anuncio (voz_900_r.mp3, scripts/anuncio.py) no es voz del guion: inyectar un anuncio no rehace `tiempos`
+    voces = sorted(os.path.join(audio, f) for f in (os.listdir(audio) if os.path.isdir(audio) else []) if f.endswith(".mp3") and f != "voz_900_r.mp3")
     guion = [j("montaje.json")] if clase == "largo" else [j("guion.json"), j("locucion.json")]
     return {"voz": _sha(voces), "guion": _sha(guion), "plano": _sha([j("plano.json")])}
 
@@ -158,7 +159,7 @@ def reponer_anuncio(trabajo, decir):
     repone en el mismo sitio (scripts/anuncio.py). → código de salida."""
     vj = os.path.join(trabajo, "video.json")
     an = (leer(vj).get("anuncio") if os.path.exists(vj) else None) or {}
-    if not an.get("marca"):
+    if not an.get("marca") or leer(vj).get("tipo") == "video3d":   # en /video-3d el anuncio vive en el estado: `tiempos` no lo borra
         return 0
     import anuncio as AN
     c, m = AN.inyectar(trabajo, an["marca"], an.get("plantilla"), None, bool(an.get("sin_aprobar")))

@@ -4,6 +4,8 @@ description: Un hecho que acaba de pasar (un temblor, una ley recién aprobada, 
 
 # /noticia-express $ARGUMENTS
 
+- `anuncio:…`: este flujo **nunca** lleva anuncio (videos de menos de 60 s); si lo piden, dilo y sigue sin él.
+
 Guía completa: `referencias/flujo-express.md` (léela antes de empezar). Es el modo `express` de `/video-3d`
 (`referencias/flujo-video3d.md`); lo propio vive en `scripts/express.py` (gates NX1–NX10). **Cada minuto cuenta**: no
 abras caminos que la guía no pide.

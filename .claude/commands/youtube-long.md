@@ -7,6 +7,7 @@ Argumentos: `$ARGUMENTS`
   `memoria/series.json`).
 - `sin-voz`: las uniones con voz falsa, 0 créditos, sin entrega ni memoria.
 - `fixture`: `make youtube-fixture` (la maqueta, sin web ni créditos) y para.
+- `anuncio:…`: el video largo 16:9 **todavía no lleva pausa de anuncio** (sus partes verticales sí, con `/inyectar-anuncio`; el montaje las toma sin ella): si lo piden, dilo y sigue sin él. Su pantalla final sí muestra el mensaje para anunciarse.
 
 Nunca publiques. Lee `referencias/flujo-youtube.md` antes de empezar.
 

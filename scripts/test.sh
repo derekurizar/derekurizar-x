@@ -2603,6 +2603,7 @@ paso "la mesa con oficio (2026-11-18): regla, hilo, luz y módulo con sus gates,
 paso "3c · miniaturas 3D (tope por video, three.js solo si hace falta) y /congreso con el pleno 3D y sus votos oficiales (CG11)" python3 scripts/pruebas/mesa_miniatura.py
 paso "3b · piezas para explicar: cada100, puntos, equivale, sigla, tacha, etapas, cambio y trayectoria con sus gates (y negativos), HTML y sonidos" python3 scripts/pruebas/mesa_explica.py
 paso "la mesa con oficio en el 16:9 de /youtube-long (2026-11-20): CSS de cada pieza, entradas, superficie y carpeta por acto, miniatura, sonidos y Portada A (YT26)" python3 scripts/pruebas/youtube_oficio.py
+paso "la pausa de anuncio (2026-11-30): dónde cae, quién puede, ficha de marca, plantillas, inyectar y quitar, AD1–AD8, /video-3d, caption y el mensaje del cierre" python3 scripts/pruebas/anuncio.py
 paso "módulos de la mesa: catálogo coherente (K5) y la ficha y el lint del disco (mesa_modulo.py check --sin-render)" bash -c "python3 scripts/mesa_modulo.py --check >/dev/null && python3 scripts/mesa_modulo.py check disco --sin-render >/dev/null"
 paso "ola 1 · /video-3d (22 negativos M3D sin render, caption V5, srt, escuchar, 4:5, rotación)" python3 scripts/pruebas/ola1_video3d.py
 paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--voz/--sugerir, veto H37, caption con respaldo, disputa, m535)" python3 scripts/pruebas/olai_video3d.py

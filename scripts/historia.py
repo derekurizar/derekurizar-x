@@ -6087,7 +6087,7 @@ def cmd_entregar(a):
         print("AVISO sin critica.json: la historia se entrega sin la revisión del crítico")
     credito = lambda fid: {k: (fotos.get(fid) or {}).get(k) for k in ("credito", "origen", "licencia")} if fid in fotos else None  # noqa: E731
     escenas = []
-    for e, s_ in zip(loc["escenas"], E["escenas"]):
+    for e, s_ in zip(loc["escenas"], [s for s in E["escenas"] if s.get("tipo") != "anuncio"]):
         eg = escenas_g[e["n"] - 1] if e["n"] - 1 < len(escenas_g) else {}
         escenas.append({"n": e["n"], "tipo": e["tipo"], "pantalla": e.get("pantalla"), "voz": e.get("voz"), "dur": s_["dur"],
                         "hechos": eg.get("hechos") or [], "fotos": [credito(x) for x in fotos_de_escena(eg) if credito(x)],

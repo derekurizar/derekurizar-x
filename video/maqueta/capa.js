@@ -89,6 +89,10 @@
       for (const x of anotEst) x.def.en(t, x.st, A, x.lista);
     }
     // barra de progreso
+    if (C.progreso && C.progreso.anuncio) {   // con pausa de anuncio: cada tramo trae su ventana; el amarillo se llena de un golpe al pasar su segundo
+      BARRAS.forEach((b) => { const d = b.parentNode.dataset;
+        b.style.width = d.a === undefined ? (t >= C.progreso.anuncio.t ? '100%' : '0') : (clamp((t - +d.a) / Math.max(0.01, +d.z - +d.a)) * 100).toFixed(2) + '%'; });
+    } else
     BARRAS.forEach((b, i) => { const a = ACTOS[i], z = i + 1 < ACTOS.length ? ACTOS[i + 1] : M.dur; b.style.width = (clamp((t - a) / Math.max(0.01, z - a)) * 100).toFixed(2) + '%'; });
     // titulares: suben 26 px y aparecen; salen desvaneciéndose
     let bandaTit = Z.banda_sin;

@@ -7,6 +7,7 @@ Eres el coordinador del flujo **/sabias** de @DerekUrizar. Sus argumentos son: "
 - Cualquier otro texto es una **pista** para `/dato`: primero se produce el dato y luego su video.
 - `sin-voz`: todo el flujo con **voz falsa** (0 créditos), para revisar el video antes de gastar; no entrega.
 - `fixture`: corre `make sabias-fixture` (el dato de prueba, sin web ni voz), abre el video y termina.
+- `anuncio:…`: este flujo **nunca** lleva anuncio (videos de menos de 60 s); si lo piden, dilo y sigue sin él.
 
 La guía es `referencias/flujo-sabias.md`. Nunca publiques. Nunca generes música ni efectos (catálogos fijos de
 `/video`). **El guion que el crítico rechaza no se graba con voz sin decisión del usuario.**

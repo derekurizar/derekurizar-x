@@ -1556,6 +1556,13 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
     def libre(t):
         return not any(len(ti["texto"]) > 14 and min(ti["hasta"], t + SEGUIR_S) - max(ti["t"], t) > 0 for ti in titulares)
     candidatos = [total * (0.25 + 0.01 * k) for k in range(51)]
+    # la pausa de anuncio (scripts/anuncio.py; solo si el usuario la pidió): cae tras la escena `tras`, en el segundo t_an de la
+    # historia. Los tiempos de la maqueta siguen siendo los de la historia: el anuncio se empalma al montar. Aquí solo se
+    # aparta el «Sígueme» de la mitad y se marca su tramo en la barra
+    import anuncio as AN
+    t_an = AN.t_3d(st, tl)
+    if t_an is not None:
+        candidatos = [t for t in candidatos if t + SEGUIR_S <= t_an - AN.SEGUIR_LEJOS_S or t >= t_an + AN.SEGUIR_LEJOS_S] or candidatos
     t_seguir = min([t for t in candidatos if libre(t) and t + SEGUIR_S <= fin_titulares] or [total * 0.5], key=lambda t: abs(t - total * 0.5))
     palabras = [{"text": w["text"], "start": round(x["off"] + w["start"], 3), "end": round(x["off"] + w["end"], 3)}
                 for x in tl for w in x["pantalla"]]
@@ -1580,6 +1587,8 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
     capa = {"titulares": titulares, "cifras": cifras, "palabras": palabras, "progreso": {"actos": actos},
             "seguir": {"t": cuadro(t_seguir), "dur": SEGUIR_S},
             "pie": g.get("pie") or " · ".join(pies), "handle": HANDLE}
+    if t_an is not None:
+        capa["progreso"]["anuncio"] = {"t": cuadro(t_an), "dur": float(st["anuncio"]["dur"])}
     if (g.get("aviso") or "").strip():   # «Maqueta · no a escala», «Traza esquemática»…: solo cuando el guion lo pide
         capa["aviso"] = g["aviso"].strip()
     elif any(v.get("escala") == "esquema" for v in MUNDOS.values()):   # M3D12: un esquema no es un lugar real
@@ -2337,11 +2346,21 @@ def cmd_montar(a):
     os.makedirs(sal, exist_ok=True)
     fallas = []
     maestro = os.path.join(segs, "mezcla_final.wav")
+    import anuncio as AN
+    an = AN.de_3d(st, maqueta)   # la pausa de anuncio: se empalma aquí, sobre el render de la historia
+    efectos = efectos_de(trabajo, maqueta)
+    if an:
+        T, maqueta, efectos = AN.correr_3d(T, maqueta, efectos, an)
     for f in formatos(a):
         carpeta, nombre, lados = FORMATOS[f]
         mudo = os.path.join(trabajo, "render3d", carpeta, "video.mp4")
         if not os.path.exists(mudo):
             return falla("falta %s: corre render --formato %s" % (rel(mudo), f))
+        if an:
+            try:
+                mudo = AN.empalme_3d(trabajo, f, an, st)
+            except (RuntimeError, ValueError, OSError) as ex:
+                return falla("el anuncio no se pudo empalmar en %s: %s" % (f, ex))
         D = VD.ffprobe_dur(mudo)
         if abs(D - T["total_s"]) > 2.0 / FPS + 0.01:
             fallas.append("V8 %s dura %.2f s y la voz %.2f s: vuelve a renderizar tras tiempos" % (f, D, T["total_s"]))
@@ -2354,7 +2373,7 @@ def cmd_montar(a):
             VD.musica_bucle(os.path.join(RAIZ, "design", "musica", pista["archivo"]), D, fondo)
             # 3. los efectos que la maqueta declara en sus eventos y 4. la mezcla con ducking a −14 LUFS (dos pasadas de
             #    loudnorm; limitador si el pico se pasa) → segs/mezcla_final.wav
-            maestro, _, n_efectos = YT.pista_final(voz, fondo, efectos_de(trabajo, maqueta), D, segs)
+            maestro, _, n_efectos = YT.pista_final(voz, fondo, efectos, D, segs)
             print("audio: %d voces · música %s · %d efectos" % (len(T["escenas"]), st["musica"], n_efectos))
         video = os.path.join(sal, nombre)
 

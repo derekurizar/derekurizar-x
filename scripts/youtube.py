@@ -191,6 +191,7 @@ def cargar_parte(k, trabajo):
     """Lo de una parte que el montaje usa: guion (texto, hechos por escena), escenas.json (tiempos reales) y locucion."""
     g = leer(os.path.join(trabajo, "guion.json"))
     E = leer(os.path.join(trabajo, "escenas.json"))
+    E["escenas"] = [S for S in E["escenas"] if S.get("tipo") != "anuncio"]   # el montaje largo no hereda la pausa de anuncio de una parte
     loc = leer(os.path.join(trabajo, "locucion.json"))
     return {"n": k, "trabajo": trabajo, "guion": g, "E": E, "loc": loc}
 
@@ -381,6 +382,8 @@ def revisar_serie(S, base):
                 f.append("la parte %d no tiene %s" % (p["n"], req))
         if os.path.exists(os.path.join(t, "escenas.json")):
             for S_ in leer(os.path.join(t, "escenas.json"))["escenas"]:
+                if S_.get("tipo") == "anuncio":
+                    continue
                 if not os.path.exists(os.path.join(t, "audio", "voz_%d_r.mp3" % S_["n"])):
                     f.append("la parte %d no tiene la voz final de la escena %d (audio/voz_%d_r.mp3)" % (p["n"], S_["n"], S_["n"]))
     if len(S.get("partes") or []) < 2:

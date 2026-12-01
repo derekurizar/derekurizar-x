@@ -955,7 +955,10 @@ def resolver(m, formato, avisos=None):
     dur = float(m.get("duracion_s", 0))
     capa = {"titulares": [dict(o) for o in C.get("titulares") or []], "cifras": [dict(o) for o in C.get("cifras") or []],
             "palabras": C.get("palabras") or [],
-            "progreso": None if (Z.get("pieza") and not C.get("progreso")) else {"actos": (C.get("progreso") or {}).get("actos") or [0.0]},
+            "progreso": None if (Z.get("pieza") and not C.get("progreso")) else dict(
+                {"actos": (C.get("progreso") or {}).get("actos") or [0.0]},
+                # la pausa de anuncio (scripts/anuncio.py): su tramo amarillo en la barra, en el segundo `t` de la historia
+                **({"anuncio": (C.get("progreso") or {})["anuncio"]} if (C.get("progreso") or {}).get("anuncio") else {})),
             "seguir": C.get("seguir"), "aviso": C.get("aviso") or "", "pie": C.get("pie") or "", "handle": C.get("handle") or "", "subs_hasta": dur + 1,
             "aviso_ventanas": C.get("aviso_ventanas"),   # video con tramos: el aviso «Esquema» solo mientras se ve un esquema
             "pie_ventanas": C.get("pie_ventanas")}       # … y el pie de fuentes solo mientras se ve un mapa
@@ -1666,6 +1669,8 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
                 "tarjeta-bg": cc["tarjeta_bg"], "tarjeta-ink": cc["tarjeta_ink"], "radio": "%dpx" % R["radio"], "izq": "%dpx" % Z["izq"],
                 "col": "%dpx" % (Z["der"] - Z["izq"]), "sombra-op": R["capa_num"]["sombra_op"], "vineta-op": R["capa_num"]["vineta_op"],
                 "anfitrion": R["anfitrion"]}
+    import anuncio as AN_   # el amarillo del anuncio (solo suyo): el tramo de la barra y el filo del mensaje del cierre
+    vars_css.update({"an": AN_.colores()["anuncio"], "an-filo": AN_.colores()["anunciofilo"]})
     for k in ("barra_y", "tit_y", "tit_px", "cifra_fin", "cifra_px", "rotulo_px", "cifra_ancho", "fila_y", "subs_y", "subs_px", "pie_y", "marca_px", "seguir_y",
               "seguir_der", "cierre_y", "cierre_gap", "frase_px", "red_px", "red_txt", "red_gap", "sombra_arriba", "sombra_abajo"):
         vars_css[k.replace("_", "-")] = "%dpx" % Z[k]
@@ -1683,7 +1688,13 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     if ci:
         L.append(clip("velo", ci["t"], D - ci["t"], 2, '<div class="velo"></div>'))
     if C["progreso"]:
-        L.append(clip("arriba", 0, D, 3, '<div id="progreso">%s</div>' % ("<i><b></b></i>" * len(C["progreso"]["actos"]))))
+        if C["progreso"].get("anuncio"):   # con anuncio: el acto donde cae se parte en dos y entre ellos va el tramo amarillo
+            import anuncio as AN
+            barras = "".join('<i class="an"><b></b></i>' if x.get("an") else '<i style="flex:%.4f" data-a="%.4f" data-z="%.4f"><b></b></i>' % (x["flex"], x["a"], x["z"])
+                             for x in AN.tramos_barra3d(C["progreso"]["actos"], D, C["progreso"]["anuncio"]["t"]))
+        else:
+            barras = "<i><b></b></i>" * len(C["progreso"]["actos"])
+        L.append(clip("arriba", 0, D, 3, '<div id="progreso">%s</div>' % barras))
     for n, o in enumerate(C["titulares"]):
         k = '<div class="kicker">%s</div>' % esc(o["kicker"]) if o.get("kicker") else ""
         L.append(clip("tit-%d" % n, o["t"], o["hasta"] - o["t"], 4, '<div class="titulo">%s<div class="texto">%s</div></div>' % (k, esc(o.get("texto", "")))).replace(
@@ -1735,7 +1746,9 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
             '<div class="i"><svg viewBox="0 0 24 24">%s</svg></div>' % ICONOS[normal(r.get("nombre"))] if normal(r.get("nombre")) in ICONOS else "", esc(r.get("handle", ""))) for r in ci["redes"])
         L.append(clip("cierre", ci["t"], D - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s%s</div></div>'
                       % (frase, " enfila" if formato == "4:5" else "", boton, redes,
-                         '<div class="nota">%s</div>' % esc(ci["nota"]) if ci.get("nota") else "")))
+                         ('<div class="nota">%s</div>' % esc(ci["nota"]) if ci.get("nota") else "")
+                         # el mensaje fijo del cierre (usuario, 2026-11-30): entra con «Sígueme en»
+                         + '<div class="anm"><svg viewBox="0 0 22 18"><path d="M1 1H21V13H9L4 17V13H1Z"/></svg><span>%s</span></div>' % esc(AN_.MENSAJE))))
     if R.get("anotaciones"):   # las anotaciones (pulso, medida, etiqueta, reloj) las dibuja capa.js con sus módulos: una capa SVG
         # y una de texto, debajo de titulares, cifras y subtítulos (van justo tras las sombras en el DOM; su pista, aparte)
         L.insert(1, clip("anot", 0, D, p0 + 5, '<div id="anot"><svg class="anot-svg" width="%d" height="%d" viewBox="0 0 %d %d"></svg><div class="anot-txt"></div></div>'

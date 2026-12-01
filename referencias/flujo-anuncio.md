@@ -59,8 +59,21 @@ aparta al menos 6 s).
 | AD7 | Solo si el usuario lo pidió (`video.json → anuncio.pedido`) |
 | AD8 | Nunca en videos de menos de 60 s, ni en `/sabias` ni en `/noticia-express` |
 
-## Estado (2026-11-30)
+## En /video-3d
 
-Hecho: token, módulo, plantillas, fichas, hoja previa y el motor de la **mesa vertical** (piloto en
-`sesiones/_piloto_anuncio/`). Falta: el motor propio y el 3D, el 16:9 de `/youtube-long`, el sufijo en cada comando,
-`/inyectar-anuncio`, la línea «Publicidad» de los captions, el registro en memoria y métricas, y sus pruebas.
+Los tiempos de la maqueta siguen siendo los de la historia: la cámara y el mundo no saben del anuncio. `inyectar` lo anota
+en `video3d.json → anuncio` (`tras`, `dur`); `tiempos` marca su tramo amarillo en la barra (`capa.progreso.anuncio`) y aparta
+el «Sígueme» de la mitad; `montar` corta el render en ese segundo, mete un clip de la plantilla sobre el último cuadro
+oscurecido (`render3d/<fmt>/anuncio/`) y corre la voz, los efectos y los subtítulos que siguen
+(`render3d/<fmt>/video_anuncio.mp4`). Sirve igual con three.js, con Blender y con varios mundos.
+
+## Entrega
+
+`anuncio.py entregar <TRABAJO> [--destino DIR]`: el video con anuncio pasa a ser el de la carpeta de entrega, el que estaba
+queda en `sin_anuncio/`, `caption.md` gana «Publicidad: <marca>» en cada app y queda `anuncio.json`; `memoria.py --anuncio
+DIR` lo anota en el registro del video. `/youtube-long` toma las partes sin su pausa de anuncio.
+
+## Pendiente
+
+El 16:9 de `/youtube-long` no lleva pausa de anuncio (solo el mensaje en su pantalla final) y los trabajos viejos del
+motor propio tampoco. La voz de la marca se graba aparte (una vez por marca).
