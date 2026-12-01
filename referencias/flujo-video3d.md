@@ -474,7 +474,7 @@ que ellos mismos borran. Ninguno escribe en el TRABAJO, salvo `guion --check --b
 
 | Comando | Qué devuelve |
 |---|---|
-| `video3d.py encuadre <TRABAJO> --escena N [--clave I] [--ver QUÉ[,…]] [--desde LADO] [--tam lleno\|aire] [--dist D] [--fija azimut\|elevacion\|dist]` | 1–3 claves de cámara candidatas, **cada una ya revisada con los gates de verdad del tramo en 9:16 y 4:5** (M3D3 velocidad y suelo, M3D4 marcas, M3D5, M3D6, M3D11, M3D14–M3D21), con lo que miden, el fragmento de la clave y el `aplicar` listo. `--ver`: un lugar (como en `mira`), el id de una pieza o de un actor, o `'[x, y]'`. Sin `--ver` cambia lo menos posible para que pase lo que la escena obliga a tener en cuadro (sus marcas, los puntos de sus eventos). Con `--ver`, las candidatas llenan la zona libre con eso (`lleno`, `con aire`) o, si es un punto, van a su distancia de lectura (M3D18). `tapado` es lo único que no mide ningún gate: cuánto de lo que se mira queda detrás de la caja de otra cosa (estimado) |
+| `video3d.py encuadre <TRABAJO> --escena N [--clave I] [--ver QUÉ[,…]] [--desde LADO] [--tam lleno\|aire] [--dist D] [--fija azimut\|elevacion\|dist]` | 1–3 claves de cámara candidatas, **cada una ya revisada con los gates de verdad del tramo en 9:16 y 4:5** (M3D3 velocidad y suelo, M3D4 marcas, M3D5, M3D6, M3D11, M3D14–M3D21), con lo que miden, el fragmento de la clave y el `aplicar` listo. `--ver`: un lugar (como en `mira`), el id de una pieza o de un actor, o `'[x, y]'`. Sin `--ver` cambia lo menos posible para que pase lo que la escena obliga a tener en cuadro (sus marcas, los puntos de sus eventos). Con `--ver`, las candidatas llenan la zona libre con eso (`lleno`, `con aire`) o, si es un punto, van a su distancia de lectura (M3D18). `tapado` (cuánto de lo que se mira queda detrás de otra cosa o del relieve) usa el mismo rayo que M3D18 y M3D20 (m610) |
 | `video3d.py encuadre <TRABAJO> --escena N [--clave I] --medir` | La clave que la escena **ya** tiene: una fila por cosa que mide un gate, en los dos formatos, con ✓ o ✗ y el umbral (cuánto le falta o le sobra) |
 | `video3d.py encuadre <TRABAJO> --mundo ID --ver QUÉ` | Lo mismo para un mundo suelto, **antes de que exista el guion** (el mundo sale de `guion.json` o de `direccion.json`): la clave con la que escribir la escena |
 | `video3d.py guion <TRABAJO> --check --breve [--avisos]` | El mismo gate en corto: cada FALLA una vez (por regla y por cosa, 9:16 y 4:5 juntos), con su comando listo (`encuadre` si la arregla la cámara, `aplicar` si es una ventana o un `alto`) y una línea de totales; los AVISO, contados |
@@ -499,10 +499,10 @@ de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre la
 | C3D4 | Cada cifra entra cuando la voz la dice, con su id verificado y su rótulo; la de una sola fuente lleva la fuente; aviso si la voz la atribuye o repite una fórmula de atribución. Una cifra **en disputa** (dos fuentes que no coinciden; `datos --sumar` la trae marcada) solo sale con `disputa: true`, su `fuente` en pantalla y atribuida en la voz (m524) |
 | C3D5 | Cada número que se lee en pantalla tiene respaldo (como V2 para la voz), también cada año del contador de un `correranios`; el número de una dirección («zona 6», «12 calle») no cuenta (m509) |
 | C3D6 | El gancho: evento y cámara en el cuadro cero, voz ≤ 6 s, «Guatemala» en ≤ 6 s, titular; `portada_t` válido y aviso si la portada muestra el evento a medias |
-| C3D7 | Ritmo: aviso a los 6 s sin nada nuevo en pantalla; falla a los 9 s |
+| C3D7 | Ritmo: aviso a los 6 s sin nada nuevo en pantalla; falla a los 9 s. Con la maqueta ya armada, aviso «el mismo plano» (m612): ≥ 5 s con la cámara casi quieta (menos de 15 % de distancia, 10° de giro y 5° de elevación) y sin que entre un evento, una marca, una anotación, una cifra ni un titular; una clave de cámara que no cambia el plano no cuenta como algo nuevo |
 | C3D8 | El cierre: frase final corta, sin anunciar el final, sin «sígueme» ni fuentes en la voz, ≤ 160 caracteres |
 | C3D9 | Duración estimada dentro del objetivo ±20 %; aviso si un video de más de 60 s no trae ningún `sfx` (m403, m413) |
-| C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle), con el comando que lo prueba (`aplicar --sugerir bucle`) |
+| C3D10 | El cierre lleva su cámara; aviso si no vuelve a mirar lo que abrió el gancho (el bucle), con el comando que lo prueba (`aplicar --sugerir bucle`). Aviso «el último cuadro queda casi negro» (m612): la luminancia estimada del mundo bajo el velo del cierre cae por debajo de 1.2 % (lo decide el usuario) |
 | C3D12 | Varios mundos: cada escena dice un mundo de `mundos` (y no hay `mundo` a la vez), la `transicion` es `corte`, `fundido` u `oscuro`, y todo mundo se usa; un mundo solo lleva claves del catálogo (las notas del director, en `notas`; m535) |
 | C3D13 | No se vuelve a un mundo a mitad del video (solo el cierre puede volver al del gancho) |
 | C3D14 | **La ficha de escena:** cada mundo de cerca (`esquema`, `ciudad`) trae `escena: {que_pasa, quien, con_que, se_mueve, sostiene[]}`: lo que ocurre ahí en la realidad, quién lo hace, con qué y qué se mueve en pantalla |
@@ -515,7 +515,11 @@ de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre la
 | C3D11 | Un pin cuyo texto dice una distancia («A 25 km») declara `separada_de` con la pieza de la que está a esa distancia: M3D11 mide que en pantalla no queden pegados |
 
 Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura, separación, en 9:16 y 4:5) los corre
-`maqueta3d.py check` sobre `maqueta.json`, al final de `guion --check` y de `tiempos`.
+`maqueta3d.py check` sobre `maqueta.json`, al final de `guion --check` y de `tiempos`. Desde m610 miden también **si lo
+que se mira se ve** (M3D18: nada ajeno delante más de 1.5 s, ningún primer plano que no sea el sujeto ≥ 15 % del cuadro
+más de 2 s, lo que la cámara sigue o el actor protagonista ≥ 80 px —una persona, 40—; M3D20: el ancla de una marca no
+queda detrás de un cerro o de un edificio): fallan en los trabajos con `oficio` 2 y avisan en los anteriores; el mensaje
+trae su `video3d.py encuadre … --ver <sujeto>` (`referencias/diseno/maqueta3d.md` → «Lo que se mira, se ve»).
 
 ## Verdad
 

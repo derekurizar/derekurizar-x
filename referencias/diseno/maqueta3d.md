@@ -206,7 +206,7 @@ el motor y la proyección de los gates.
 | M3D3 | Cámara: claves crecientes desde `t = 0`, la distancia en la unidad de la escala (`dist_km` en pais, `dist_m` en ciudad y esquema) y en su rango, parámetros en rango, velocidad tope por tramo (paneo ≤ 0.85 de la distancia por segundo, giro ≤ 45°/s, cabeceo ≤ 30°/s, zoom ≤ ×3 por segundo; el pico de la curva es π/2 veces la media) y el ojo siempre por encima del suelo (más el despeje de su escala: 1.5 km, 6 m, 4 m) |
 | M3D4 (anotaciones) | Cada anotación cabe en el video, lo que dice se alcanza a leer (sus reglas → `textos`) y, si está atada al 3D (reglas → `anclas`), al menos la mitad de sus anclas está en cuadro ≥ 80 % de su ventana; ninguna sigue en pantalla cuando entra el cierre (M3D5) |
 | M3D4 | Cada marca cae dentro del cuadro, con su tarjeta bajo el titular vivo y su ancla sobre la banda de abajo, ≥ 80 % de su ventana, y dura lo que se tarda en leer (0.5 s + 0.3 s por palabra, mínimo 1.2 s); ≤ 3 marcas a la vez; dos tarjetas no se pisan |
-| M3D5 | Titulares y cifras: tiempo de lectura; dos titulares no se pisan; una cifra a la vez; la cifra no tapa una marca viva (≤ 20 % del tiempo que comparten y, con `oficio` ≥ 2, **nada** en los 0.5 s en que la cifra entra: m606); nada sigue en pantalla cuando entra el cierre; `seguir` no cae sobre un titular |
+| M3D5 | Titulares y cifras: tiempo de lectura; dos titulares no se pisan; una cifra a la vez; la cifra no tapa una marca viva (≤ 20 % del tiempo que comparten y, con `oficio` ≥ 2, **nada** en los 0.5 s en que la cifra entra: m606); nada sigue en pantalla cuando entra el cierre; `seguir` no cae sobre un titular. **El contraste (m611):** cada texto de la capa contra lo que el mundo le pone debajo, estimado sobre los datos (`scripts/maqueta_contraste.py`, «El contraste de la capa»): con `oficio` ≥ 2 FALLA la cifra, su rótulo o las palabras ya dichas del subtítulo que miden menos de 3:1; el titular, las palabras aún no dichas (2.6:1) y el pie solo avisan; con oficio 1, un aviso por formato |
 | M3D6 | Cada evento cabe en la duración y su centro se ve en cámara ≥ 60 % de lo que dura (en una ruptura, sus frentes) |
 | M3D7 | `pie`, `handle`, `seguir` y `cierre` presentes (`aviso` es opcional); el pie nombra las fuentes de las capas del set que se usan (`fuente.json → pie_claves`): las del mundo (`capas` de su ficha: el relieve), las de las piezas (`capas` de su ficha o un parámetro con `capa`) y los lugares si hay marcas. Un set de ciudad pide «Mapzen» y «OpenStreetMap» |
 | M3D8 | Un estilo por mundo (ningún `estilo` por toma, pieza o evento; con tramos, `mundos.<id>.estilo`) |
@@ -214,7 +214,7 @@ el motor y la proyección de los gates.
 | M3D10 | Todo lo anterior se cumple en los dos formatos (9:16 y 4:5 encuadran distinto) |
 | M3D12 | Un `esquema` no se lee como un lugar real: lleva `capa.aviso` con «Esquema» (en modo pieza sin capa lo pone la mesa que lo aloja: aviso), y ni sus lugares (id y nombre, los de la receta y los de `mundo.lugares`) ni el texto de sus marcas llevan el nombre de un lugar real de `design/sets3d/guatemala/lugares.json` |
 | M3D13 | Tramos (un video con varios mundos, «Varios mundos: tramos»): `mundos` es {id: mundo} y no hay `mundo`; los tramos van seguidos de 0 a `duracion_s`, sin hueco ni encime, cada uno ≥ 2.5 s, en un mundo que existe; `transicion` es `corte`, `fundido` u `oscuro` (`fundido_s` 0.3–0.8, ≤ la mitad de cada tramo vecino); cámara, eventos, marcas y anotaciones viven dentro de su tramo; todo mundo se usa. **Los cruces (m613):** ninguna marca ni anotación sigue viva (ni entra) durante un `fundido` (medio `fundido_s` a cada lado del límite, donde se ven los dos mundos a la vez), salvo que la misma esté en los dos tramos; ninguna cifra entra o sale dentro del fundido (sí puede cruzarlo entera): FALLA con `oficio` ≥ 2, AVISO en las maquetas anteriores; con `oficio` ≥ 2 `video3d.construir` ya las aparta solo medio fundido del límite (`maqueta_tramos.recortar_cruces`) si les queda su tiempo de lectura, así que el gate solo falla por lo que no cabe o por una maqueta escrita a mano; el arreglo es acortar su `hasta` (`video3d.py guion --check` y `tiempos` imprimen el `aplicar … --set dura=X` listo) o anclarla antes. Un `oscuro` antes del segundo 8 solo avisa |
-| M3D20 (aviso) | El rótulo no tapa lo que señala: la tarjeta de una marca no cubre más de la mitad del tiempo que comparten en pantalla al actor que la cámara sigue, al protagonista ni a un actor que está junto a su ancla. No falla: propone subir `alto` o anclarla a un lado |
+| M3D20 | El rótulo y lo que señala. **Aviso:** la tarjeta de una marca no cubre más de la mitad del tiempo que comparten en pantalla al actor que la cámara sigue, al protagonista ni a un actor que está junto a su ancla (propone subir `alto` o anclarla a un lado). **Ancla visible (m610, fechado: FALLA con `oficio` ≥ 2, aviso antes; solo en un video):** el ancla de una marca no queda detrás de un cerro, de un edificio o de otra cosa más del 30 % de su ventana (el pin se dibujaría sobre lo que la tapa). El mismo rayo de M3D18: «Lo que se mira, se ve» |
 | M3D11 | Separación: una marca con `separada_de` guarda ≥ 60 px en pantalla entre su ancla y el punto más cercano de esa pieza en ≥ 80 % de su ventana (en 9:16 y 4:5, o en el lienzo de la pieza). La falla dice cuántos px hubo y propone una cámara más cenital o más cercana |
 
 Cada falla dice el gate, el formato, la pieza y cómo arreglarlo. Los avisos (no fallan): una ruptura que pide más
@@ -289,9 +289,12 @@ además pone la clase **`oficio-2` en `<html>`**; en `capa.css`, reglas que empi
 `estilos.json`, el bloque **`capa.oficio`** = `{"2": {clave: valor}}`, que pisa esas claves de la capa del estilo solo desde
 ese oficio (`maqueta3d.capa_de(estilo, oficio)`; nunca se cambia la clave suelta: la leen los videos entregados).
 
-- **Contraste en mundos claros (m604).** Los estilos de mundo claro con tinta crema (`dia`, `color`, `contorno`, `voxel`)
-  llevan `capa.oficio.2 = {sub_no: 0.58, cifra_respaldo: 0.45}` y `plano` (que también dibuja grises medios) solo
-  `sub_no: 0.55`. `sub_no` sube las palabras aún no dichas del subtítulo (`--subs-no`; antes .38: «en la ciudad.» casi
+- **Contraste en mundos claros (m604; ajustado por la medida de m611).** Los estilos de mundo claro con tinta crema
+  (`dia`, `color`, `contorno`, `voxel`) llevan `capa.oficio.2 = {sub_no: 0.66, cifra_respaldo: 0.45}` (el `sub_no` nació
+  en .58; la medida lo subió a .66, el de los estilos de Blender) y `plano` (que también dibuja grises medios) solo
+  `sub_no: 0.55`. `color` y `contorno`, cuyas piezas más claras (edificios de papel, calzadas crema) dejaban las palabras
+  ya dichas del subtítulo por debajo de 3:1, suben además el degradado: `sombra_op` .9 y .85 (de .75; `capa_num` del
+  maqueta resuelto ya sale de `capa_de`, así que con oficio 1 siguen en .75). `sub_no` sube las palabras aún no dichas del subtítulo (`--subs-no`; antes .38: «en la ciudad.» casi
   no se leía sobre el pasto o el pavimento). `cifra_respaldo` (`--cifra-respaldo`) pone detrás de la cifra una placa del
   color de `--sombra` con esa opacidad, ceñida a su texto (`.oficio-2 .cifra::before`, con el `radio` del estilo): un
   «66» crema sobre pavimento beige no se leía. Para que la placa (y la zona ocupada de m606) no salga más ancha que lo
@@ -328,6 +331,85 @@ ese oficio (`maqueta3d.capa_de(estilo, oficio)`; nunca se cambia la clave suelta
   cuadro que se pide.
 - Pruebas: `scripts/pruebas/maqueta_capa_oficio.py` (corre `capa.js` con node y un DOM de mentira: oficio 1 = la cuenta
   de siempre; oficio 2 = recolocar, apagar, anticipar, continuidad y seek puro).
+- **Ancla visible (m610).** El pin de una marca cuyo ancla queda detrás de un cerro, de un edificio o de otra cosa se
+  apaga en esos tramos de su ventana (`tapada`, que mide `maqueta3d.py` con el rayo de M3D20 y viaja en la marca) y
+  vuelve cuando el ancla se ve, con la misma rampa de 0.2 s. Detalle en «Lo que se mira, se ve».
+
+### El contraste de la capa (m611, 2026-12-01; `scripts/maqueta_contraste.py`, dentro de M3D5)
+
+La capa crema sobre un mundo claro no se leía (cocinar-leña: el «66» sobre el pavimento beige; debajo-de-la-calle: «30
+metros de hondo y 20» apagado sobre el gris del corte) y ningún gate lo medía. Ahora `check` estima, **sobre los datos y sin
+mirar un píxel**, la razón de contraste de WCAG (luminancia relativa) de cada texto contra su fondo efectivo, cada medio
+segundo de su ventana, en 9:16 y 4:5. `python3 scripts/maqueta_contraste.py medir <maqueta.json>` da la tabla (un renglón
+por texto y tramo: mínimo, mediana, sobre qué) antes de sacar un cuadro; `--json`, las muestras.
+
+**Cómo se estima el fondo.** (1) La caja del texto sale de la zona del formato y de las medidas de `capa.css`
+(`cajas_cifra`, `caja_titular`, `caja_subs`, `caja_pie`). (2) Una rejilla de 6 × 3 puntos de la caja se proyecta al mundo
+con la cámara de ese instante: cada punto cae en una **cosa** con volumen (`maqueta_escena.cosas` y su rectángulo en
+pantalla), en el **suelo** (el relieve teñido por altura y el mar en un mapa; el suelo de la receta —pavimento, campo,
+arena— o el plano exterior en un esquema) o en el **cielo** (el degradado de fondo). El tono de cada superficie es el del
+estilo: `tonos()` es el espejo de `TONOS` de `motor.js` y de la tinta del relieve de `mundos/pais.js`, con la hora
+(`cfg.tinte`), la luz del cielo y la bruma. (3) Cuenta el cuantil 0.8 más adverso: el tono más parecido a la tinta que
+ocupa al menos una quinta parte de la caja. (4) Encima se compone, en sRGB, lo que la capa pone en medio: la viñeta, los
+degradados `.sombra` con su `sombra_op` a esa altura, el velo del cierre, la placa `cifra_respaldo` (oficio 2) y la parte
+del halo (`text-shadow`) que de verdad oscurece el borde de la letra (medida en cuadros con y sin texto, en el anillo de
+2 a 8 px: cifra .30, rótulo .17, subtítulo .16, titular .40). (5) La tinta es `ink` del estilo de ESE mundo (con tramos,
+la de la ventana de tinta); las palabras no dichas, a `sub_no`; el pie, al 80 %.
+
+**Una pieza no dice de qué color se pinta** (mezcla los tonos del estilo a su gusto). Bajo una caja que cae sobre cosas con
+volumen se supone el tono adverso del estilo, **`capa.cosas_luz`** de `estilos.json`: una luminancia relativa, el percentil
+90 de lo que de verdad hubo bajo los textos en 643 cuadros sin texto de los 31 videos entregados (noche .16 · plano .20 ·
+voxel .65 · dia .68 · contorno .76 · color .85; a otra hora del mundo se multiplica por su tinte y por la altura de su
+sol). Un estilo de three nuevo lleva el suyo (la prueba lo exige); sin él se supone casi blanco. Es el **caso peor
+razonable**, no el píxel: sobre unas casas oscuras la cifra se lee y la medida, con oficio 1, la da igual por mala.
+
+**Qué falla y qué avisa** (`TEXTOS`). FALLA (solo con `oficio` ≥ 2; gate fechado): la **cifra** y su **rótulo** con ≥ 30 %
+de su ventana bajo 3:1, y las **palabras ya dichas** del subtítulo con una racha de ≥ 1.5 s bajo 3:1. AVISO (uno por
+formato, con los tres peores): el **titular** (3:1), las **palabras aún no dichas** (2.6:1) y el **pie** (3:1). Con oficio 1
+todo cabe en ese aviso y `check` conserva sus fallas (las 31 entregadas: las mismas de antes). La palabra que suena va
+sobre su píldora (tinta sobre `ink`, ≥ 14:1 en todos los estilos; la prueba exige 4.5) y no depende del mundo. La
+falla dice el texto, los segundos del video, sobre qué cae, cuánto mide y qué hacer: otra escena u otro encuadre para la
+cifra, otra hora del mundo, o el respaldo del estilo.
+
+**Calibración** (2026-12-01). Los umbrales se fijaron mirando 24 recortes de cuadros con texto (12 que la medida daba
+por ilegibles y 12 por buenos, de 13 videos) y los dos casos conocidos con oficio 1 y 2, y cotejando el modelo con los
+píxeles de 643 cuadros sin texto de los 31 videos entregados (el p80 adverso de la misma caja, con la misma placa y el
+mismo halo):
+
+| Estilo | cifra, oficio 1 → 2 | subtítulo dicho, 1 → 2 | no dicho, 1 → 2 | modelo y píxeles de acuerdo, oficio 1 → 2 (cifra · dicho · no dicho) |
+|---|---|---|---|---|
+| noche | 13.4 (sin placa) | 15.7 | 3.3 | 100 % · 100 % · 96 % |
+| plano | 6.3 (sin placa) | 9.4 | 2.7 → 4.0 | 100 % · 100 % · 60 % → 100 % |
+| dia | 2.6 → 5.9 | 4.0 | 1.7 → 2.5 | 32 % → 100 % · 99 % · 96 % → 47 % |
+| color | 4.1 → 7.8 | 4.6 → 5.3 | 1.8 → 3.2 | 93 % → 100 % · 98 % → 100 % · 100 % → 95 % |
+| contorno | 2.8 → 6.3 | 3.2 → 3.5 | 1.5 → 2.3 | 56 % → 100 % · 58 % → 97 % · 100 % → 87 % |
+| voxel | 2.9 → 6.3 | 4.4 | 1.8 → 2.7 | 83 % → 100 % · 100 % · 100 % |
+| Blender (tinta oscura) | 10–15 | 10–13 | 4.4–5.2 | (sin cuadros de calibración: Cycles) |
+
+Las razones son la mediana del modelo. Donde no hay acuerdo el modelo casi siempre es **pesimista** (en `dia`, 116 de
+179 cifras con oficio 1 y 126 de 261 subtítulos no dichos con oficio 2: supone bajo la caja la pieza más clara del
+estilo); optimista, 5 de 179 y 12 de 261. Con oficio 2 ninguna cifra ni rótulo queda bajo 3:1, ni en el modelo ni en los
+píxeles; del subtítulo dicho, 2 de 643 cajas en el modelo y 2 en los píxeles.
+
+Lo que se vio: por debajo de 3:1 una cifra o un rótulo crema se lee mal o no se lee («44» sobre techos blancos y «66»
+sobre el pavimento 2.5, «30» sobre la calzada de `contorno` 2.3, «5.06 metros» sobre edificios de papel 2.0, «7.1»
+sobre el mar claro 2.9) y con la placa del oficio 2 todos pasan de 5.5 y se leen de sobra; una cifra a 3.1 («menos de
+500» sobre el mapa de `color`) se lee justa y de 4.3 para arriba, bien. Las palabras dichas entre 2.7 y 3.0 se leen con
+esfuerzo. Las no dichas del caso de la calle miden 2.4 con oficio 1 (mal) y 3.5 con oficio 2 (bien), de ahí el 2.6. Los dos
+casos conocidos salen mal con oficio 1 y bien con oficio 2 (la prueba lo fija): las cifras de cocinar-leña, de 2.4–2.6 a
+5.5–5.8. Dos de los 12 «buenos» no lo eran (el «44» de pobreza sobre su plaza y el «600» de Mitch sobre la mancha de
+lluvia): son lo que la medida no ve.
+
+**Lo que la medida no ve** (por eso es M3D5 con arreglo «mira el cuadro», y la regla 3C14 del crítico sigue): una pieza
+que pinta el suelo o el mapa de claro sin volumen (la plaza de un `pueblo` de personas, una explanada, la mancha de un
+`mapadato`, las nubes de un `ciclon`, las celdas de `coberturaceldas`: ahí el modelo es optimista), las líneas finas, las
+sombras arrojadas, los textos de las anotaciones y la tarjeta de una marca bajo una cifra (eso es «tapa la marca»). En
+`dia` y `contorno`, sobre las piezas más claras, las palabras aún no dichas siguen en ≈ 2.1:1 con oficio 2 (aviso): para
+llevarlas a 2.6 haría falta `sombra_op` 1 (se probó: oscurece media pantalla de un mundo de día; no se aplicó).
+
+Espejos que la prueba vigila (`scripts/pruebas/maqueta_contraste.py`): los modos de `ESTILOS` y el bloque `TONOS` de
+`motor.js` (`TONOS_HUELLA`: si cambia, la prueba pide actualizar `tonos()`), los degradados `.sombra` y la opacidad del
+pie de `capa.css`, y el `sub_no` por defecto.
 
 ## Añadir vocabulario
 
@@ -680,13 +762,90 @@ menos 5 puntos (entre 70 y 90 %). La vara sube, nunca baja de los umbrales de pa
 | M3D15 · cuadro lleno | Las cajas de lo que no es fondo, proyectadas, cubren ≥ 35 % de la zona libre en ≥ 70 % de las muestras |
 | M3D16 · variedad | En ≥ 70 % de las muestras se ven ≥ 4 cosas distintas (tipos y `contiene`; todo el fondo cuenta una) con un `escenario` o ≥ 6 objetos en cuadro |
 | M3D17 · vida | En ≥ 70 % de las muestras algo en cuadro se mueve: un actor o un vehículo con velocidad, un tipo `animado` o un evento en curso |
-| M3D18 · a su distancia | Lo que la cámara mira no queda a más del doble de su `distancia_m` máxima más de la mitad del tramo (fuera de rango: aviso). La distancia es la de cada parte de `_cosas` (`distancia_m` en `cosas_pieza`) o la que la pieza resuelta trae en `_distancia_m`; si no, la de su ficha (m457: un pueblo de personas se lee a 20–90 m; uno de casas, hasta 260) |
+| M3D18 · a su distancia y a la vista | Lo que la cámara mira no queda a más del doble de su `distancia_m` máxima más de la mitad del tramo (fuera de rango: aviso; **con `oficio` ≥ 2, ni una vez más: ×1**, m610) y **se ve** (m610, abajo: nada ajeno delante, ningún primer plano que no sea el sujeto, y lo que la cámara sigue no es un punto). La distancia es la de cada parte de `_cosas` (`distancia_m` en `cosas_pieza`) o la que la pieza resuelta trae en `_distancia_m`; si no, la de su ficha (m457: un pueblo de personas se lee a 20–90 m; uno de casas, hasta 260) |
 | M3D19 · nada flota | Un actor levantado (`lev_m`) tiene debajo algo que lo sostiene |
 | M3D21 · el borde del mundo | En ninguna muestra más de 60 % del cuadro cae, bajo el horizonte, fuera de la caja del mundo (el exterior vacío); desde 35 %, aviso. Medido sobre los 85 tramos de cerca entregados al 2026-11-30 (máximo 29 %). m519: la cámara terminó mirando un lugar sin suelo y nadie lo vio |
 
 `python3 scripts/maqueta3d.py escena MAQUETA [--mundo ID] [--hoja --salida DIR]` imprime la medida de cada tramo (aunque el
 maqueta no traiga `video`) y, con `--hoja`, 6 cuadros de cada mundo para mirarlo. Caso de prueba:
 `video/maqueta/fixture/escena_viva.json`; pruebas: `scripts/pruebas/maqueta_escena.py`.
+
+### Lo que se mira, se ve (m610, 2026-12-01)
+
+La falta que más repetía el crítico 3D era 3C11 (37 veces en las críticas guardadas) y la encontraba a ojo: algo delante
+de lo que se mira, el sujeto hecho un punto, un pin dibujado sobre el cerro que tapa su lugar. Ahora lo miden los gates,
+**sobre los datos y con un mismo rayo** de la cámara al sujeto (`maqueta_escena.py`: `tapan`, `tapa`, `se_ve`, `anclas`;
+umbrales en `VER`). Son gates **fechados**: FALLA con `oficio` ≥ 2 y AVISO en una maqueta anterior (los 31 videos
+entregados pasan `check` con las mismas fallas; ganaron 22 avisos). Una muestra cada 0.5 s del tramo (el ancla, cada 0.25 s).
+
+| Medida | Gate | Falla (oficio ≥ 2) si… |
+|---|---|---|
+| **Tapado** | M3D18 | lo que la cámara mira (el punto de `mira`, a media altura del cuerpo si es un lugar de una pieza entera) queda detrás de algo ajeno más de **1.5 s seguidos** |
+| **Primer plano** | M3D18 | UNA cosa ajena, delante de lo que se mira (o un edificio del set o un árbol que lo contiene), llena **≥ 15 %** del cuadro —o de su zona libre— más de **2 s seguidos**. La parte se cuenta con una rejilla de 12 × 18 rayos contra la caja girada, no con el rectángulo que la encierra |
+| **Tamaño** | M3D18 | lo que la cámara sigue, o el actor protagonista mientras está en cuadro, mide menos de **80 px** de lado mayor (una persona: **40 px** de alto) más de **2 s seguidos**. Los px son los de 9:16 (1920 de alto); en 4:5, en proporción (56 y 28) |
+| Gente (solo aviso) | M3D18 | una persona puesta en el mundo (un actor con `gente`) pasa ≥ 30 % del tramo en cuadro y nunca llega a **30 px** de alto: es un punto |
+| **Ancla visible** | M3D20 | el ancla de una marca queda tapada más del **30 %** de su ventana (en cualquier escala: en `pais`, por el relieve) |
+
+**Qué tapa.** Solo lo que tiene un cuerpo que los datos conocen: los actores y las flotas (la caja de su objeto), las partes
+que una pieza publica en `_cosas`, los edificios del set (la caja girada más chica que encierra su polígono; para saber si
+un punto está «en» el edificio, el polígono), lo que publica la regla **`tapan(pz, um)`** de un tipo y, en `pais` y `ciudad`,
+el relieve (16 puntos del rayo contra `suelo`). La pieza `ambiente` publica así sus copas, alcorques, pinos y ranchos
+(`scripts/maqueta_tipos/ambiente.py → tapan`: cajas algo menores que lo que dibuja `ambiente.js`; no entran en `cosas`, así
+que M3D15–M3D17 miden lo de siempre). **No tapa** la caja de la ficha de una pieza entera (`gruesa` en `cosas`: un lugar con
+huecos; una grúa hace «alta» toda la estación), ni el suelo de un esquema (su relieve lo pone cada pieza y Python no lo
+conoce entero), ni las palmeras, postes y lo bajo del ambiente.
+
+**Qué es el sujeto (y por eso no tapa).** La pieza de la que es el lugar que se mira (`mira: "beneficio.patio"` → la pieza
+`beneficio` y todas sus partes), la pieza entre cuyas partes cae el punto, la de la cosa de la historia que está en el punto
+(la fila de volteos que la cámara recorre), la cosa que contiene el punto, lo que la cámara sigue y un actor a menos del
+15 % de la distancia de la cámara (el criterio de M3D20). Una persona tampoco tapa un ancla (el pin de «Emergencia» sobre
+quien espera en la puerta se lee bien).
+
+**El mensaje** dice qué tapa a qué, desde qué segundo del tramo, cuánto, y trae `video3d.py encuadre <TRABAJO> --escena <N>
+--ver <sujeto>` con el sujeto ya escrito; `guion --check --breve` le pone el TRABAJO, la escena y la clave. `encuadre
+--medir` trae las mismas cuentas por escena («nada delante de lo que se mira», «primer plano que no es el sujeto», «tamaño
+de …», «ancla de … a la vista») y el `tapado` de sus candidatas es este mismo rayo (más las cajas gruesas, solo para estimar).
+
+**Calibración** (los 31 `videos3d/*/maqueta.json`: 91 tramos de cerca y 309 marcas, en 9:16 y 4:5; cada caso marcado se
+confirmó mirando su cuadro):
+
+| Medida | Umbral probado → tramos entregados que marcaría (videos) | Elegido |
+|---|---|---|
+| Primer plano, racha > 2 s | ≥ 12 %: 3 (acuífero, el-trébol, ingenio) · **≥ 15 %: 2** (el prisma de OSM de el-trébol e6, 21 % 4.5 s: el caso del crítico; el techo en primer plano de acuífero, tramo «pozo», 27.3–31.8 s: 27 %) · ≥ 20 %: 2 · ≥ 25 %: 1 · ≥ 30 %: 0 | 15 % |
+| Tapado, racha | > 0.5 s … > 3 s: **0** en todos (con el sujeto bien definido, ningún entregado tapa lo que mira) | 1.5 s |
+| Tamaño, racha > 2 s | persona < 30 px · cosa < 60: 1 (migrante) · **< 40 · < 80: 2** (embarazada e9: el carro a 200–230 m mide 67 px, el caso del crítico; migrante, tramo «camino», 55–60 s: el protagonista a 26 px) · < 50 · < 100: 2 | 40 · 80 |
+| Gente que nunca se lee | < 20 px: 2 · **< 30 px: 5 tramos en 4 videos** (el-trébol 13–26 px, fuego 13 px, reforma 29 px, edificios 28 px) · < 40 px: 7 en 6 (también los vecinos ya arreglados de cocinar-leña, 31–36 px; antes del arreglo medían 14–17) | 30 px |
+| Ancla tapada | > 0 %: **0 de 309 marcas** | 30 % |
+
+Lo que la medida **no ve** (y sigue siendo del crítico): lo que una pieza monolítica tiene dentro (los pinos de
+`lineatransmision` que tapaban el patio en chixoy e7, el árbol de `garitasur` en el-trébol e5, la reja de vigas del ingenio):
+una pieza que quiera que sus árboles o sus muros cuenten los publica con `tapan` o en `_cosas`. Y el tamaño de lo que no es
+un actor (las balsas de `orillabalsas`, los aisladores): eso lo dice su `distancia_m` (M3D18, ya sin margen con `oficio` 2).
+Los casos de café (e3, e8) no se pudieron rehacer: su guion de antes no se guardó (se prueban con un caso sintético).
+
+**En la imagen (solo `oficio` ≥ 2).** `escribir_proyecto` anota en cada marca los tramos de su ventana en que su ancla
+queda tapada (`tapada: [[a, b], …]`, el mismo rayo) y `capa.js` **apaga el pin** ahí, con la rampa de 0.2 s de la capa con
+oficio 2, en vez de dibujarlo sobre el cerro o el edificio (subirlo lo dejaría señalando el aire). Piloto:
+`sesiones/_piloto_ancla/maqueta.json`. Pruebas: `scripts/pruebas/maqueta_se_ve.py`.
+
+### El mismo plano y el cierre casi negro (m612, avisos de `video3d.py guion --check`)
+
+- **C3D7 «el mismo plano».** C3D7 cuenta cada clave de cámara como algo nuevo; con la cámara de verdad
+  (`maqueta_escena.planos_quietos`: respecto al primer cuadro de la ventana, Δdistancia < 15 %, Δazimut < 10°, Δelevación
+  < 5° y lo que mira se corre < 15 % de la distancia), se avisa si pasan **≥ 5 s** con el mismo plano y sin que entre nada:
+  ni un evento (mientras dura, algo se mueve), una marca, una anotación, una cifra o un titular. Calibración: con esos
+  umbrales, 5 ventanas en 5 de los 31 entregados (biosfera 50.8–56.1 s, «siete segundos sin nada nuevo en el 3D» según su
+  crítico; atitlán, reclamo, embarazada, ingenio); con 15°: 7; con 20 %/20°/6°: 8; con 25 %/25°/8°: 12. **Lo que no
+  avisa, a propósito:** la cámara quieta mientras entran cosas (46 ventanas de ≥ 6 s en los 31: es la regla del usuario,
+  «entra en pantalla lo que la voz nombra»), y por eso tampoco el cierre de chixoy de antes del arreglo (tres claves casi
+  iguales, pero con una cifra y una marca en medio) ni los «cuadros 1–4» de volcanes; contar «≥ 3 claves seguidas con el
+  mismo plano» los atrapa solo con umbrales de 25 %/25°, que marcan 28 ventanas en 18 de los 31.
+- **C3D10 «el último cuadro casi negro».** La luminancia relativa esperada del último cuadro (`video3d.luz_del_cierre`:
+  lo que el mundo pone bajo una rejilla del cuadro en el último instante —`maqueta_contraste.Mundo`, los tonos del estilo
+  con su hora y su bruma— con la capa y el velo del cierre encima) por debajo de **1.2 %** (`CIERRE_NEGRO`). Es un aviso:
+  el cierre lo elige el usuario. Calibración: < 0.8 %: 7 de 31 · **< 1.2 %: 9** (los ocho cierres en estilo `noche`, entre
+  ellos carreteras-capital 0.6 % y fuego 0.7 %, y frontera-recta) · < 2 %: 11 · < 4 %: 17. avenida-reforma (4.5 %, estilo
+  `dia`) no es casi negra: en su último cuadro se ven la calle, los árboles y la gente (se miró).
 
 ## La hora: amanecer, día, atardecer y noche (`mundo.hora`)
 

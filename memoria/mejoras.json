@@ -6710,7 +6710,7 @@
       "archivo": "scripts/maqueta_escena.py · scripts/maqueta3d.py:629 (raycast del suelo) · video/maqueta/capa.js:107",
       "problema": "G1 · La falta que más repite el crítico es 3C11 (37 veces) y ningún gate la mide: un árbol, una persona o un prisma de OpenStreetMap tapa al sujeto (café e3 y e8, el-trébol e5–e7); el sujeto es «un punto a tamaño de teléfono» (M3D18 solo avisa con margen ×2); un rótulo queda detrás de un cerro o un edificio y se sigue dibujando.",
       "propuesta": "Tres medidas con un mismo rayo cámara→sujeto contra las cajas de _cosas, las flotas y el suelo: «primer plano» (algo más cerca que 0.5·dist tapa el centro más del 30 % del tramo), «tamaño en pantalla» (alto proyectado ≥ 40 px persona / 60 px vehículo o edificio en el 70 % de su ventana) y «ancla visible»; capa.js apaga el punto con la misma prueba. No cambia nada entregado.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m611",
@@ -6721,7 +6721,7 @@
       "archivo": "scripts/maqueta3d.py · design/sets3d/estilos.json",
       "problema": "G2 · Ningún gate mide el contraste del texto sobre el suelo real que tiene debajo (ver T1).",
       "propuesta": "Luminancia de la tinta contra el tono del estilo bajo la caja de la cifra o del subtítulo (colores del estilo + raycast a esa fila, mezclado con el alfa del degradado): falla por debajo de 3:1 en la cifra y de 4.5:1 en subtítulos.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m612",
@@ -6732,7 +6732,7 @@
       "archivo": "scripts/maqueta_escena.py · scripts/video3d.py (C3D7, C3D10)",
       "problema": "G3 · Escenas casi idénticas seguidas (cierre de chixoy: tres cuadros iguales, ≈ 6 s quietos; volcanes, cuadros 1–4) y finales casi negros (carreteras, fuego, avenida) solo los ve el crítico a ojo.",
       "propuesta": "Aviso de «el mismo plano» desde 5 s (Δdist < 15 %, Δazimut < 10°, Δelevación < 5° y sin pieza, evento, marca ni cifra nueva) y aviso por la luminancia esperada del último cuadro (tonos del suelo × velo del estilo).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m613",

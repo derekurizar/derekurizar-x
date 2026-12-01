@@ -55,7 +55,7 @@ for k in E:
     ok(M3.capa_de(k, 1) == {a: b for a, b in E[k]["capa"].items() if a != "oficio"}, "capa_de(%s, 1): la capa de siempre" % k)
 for k in claros:
     ok(M3.capa_de(k, 1).get("sub_no") is None and M3.capa_de(k, 1).get("cifra_respaldo") is None, "capa_de(%s, 1): sin sub_no ni respaldo" % k)
-    ok(0.5 <= M3.capa_de(k, 2).get("sub_no", 0) <= 0.62 and 0 < M3.capa_de(k, 2).get("cifra_respaldo", 0) <= 0.6, "capa_de(%s, 2): sub_no ≈ .55–.6 y respaldo" % k)
+    ok(0.5 <= M3.capa_de(k, 2).get("sub_no", 0) <= 0.7 and 0 < M3.capa_de(k, 2).get("cifra_respaldo", 0) <= 0.6, "capa_de(%s, 2): sub_no ≈ .55–.7 (m611 lo subió de .58 a .66) y respaldo" % k)
 ok(M3.capa_de("noche", 2) == M3.capa_de("noche", 1), "noche (mundo oscuro) no cambia con el oficio")
 ok(M3.capa_de("papel", 2).get("sub_no") == E["papel"]["capa"]["sub_no"] and M3.capa_de("papel", 2).get("cifra_respaldo") is None, "papel (tinta sobre claro): su sub_no de siempre y sin respaldo")
 ok(M3.capa_de("no-existe", 2) == {}, "capa_de de un estilo que no existe: {}")

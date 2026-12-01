@@ -2443,7 +2443,7 @@ def cmd_guion(a):
     ruta = os.path.join(trabajo, "maqueta.json")
     escribir(ruta, maqueta)
     escribir(ruta_t, tiempos)
-    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real) + pistas_fundido(trabajo, g, maqueta):
+    for x in pistas_lectura(trabajo, g, maqueta, estimado=not real) + pistas_fundido(trabajo, g, maqueta) + pistas_plano(maqueta) + pistas_cierre(maqueta):
         print("AVISO", x)
     f_mapa, av_mapa, l_mapa = revisar_mapa(st, maqueta, tiempos["total_s"], real=real)   # C3D20: con los segundos de la maqueta
     if l_mapa:
@@ -2529,6 +2529,82 @@ def pistas_fundido(trabajo, g, maqueta):
                        "de lectura): ánclala a una frase anterior (`dice`), pásala a la escena anterior o entra al mundo siguiente por `corte`"
                        % (que, h["limite"], max(0.0, h["desde"] - h["t"]), nec))
     return out
+
+
+CIERRE_NEGRO = 0.012   # m612: luminancia relativa (0–1) estimada del último cuadro por debajo de la cual es «casi negro» (≈ 28/255 en sRGB)
+
+
+def pistas_plano(maqueta):
+    """m612 · C3D7 con la cámara de verdad: «el mismo plano». C3D7 cuenta cada clave de cámara como algo nuevo; aquí una
+    clave que casi no cambia el encuadre no cuenta (maqueta_escena.planos_quietos: Δdist < 15 %, Δazimut < 10°, Δelevación
+    < 5°) y se avisa si en una de esas ventanas pasan ≥ 5 s sin que ENTRE nada: ni un evento (mientras dura, algo se
+    mueve), ni una marca, una anotación, una cifra o un titular. Hasta el velo del cierre. → textos de aviso."""
+    import maqueta_encuadre as EN
+    C = maqueta.get("capa") or {}
+    fin = float((C.get("cierre") or {}).get("t", maqueta.get("duracion_s") or 0) or 0)
+    seg, out = M3.ESC.PLANO["segundos"], []
+    tramos = maqueta["tramos"] if isinstance(maqueta.get("tramos"), list) else [maqueta]
+    try:
+        partes = EN.partes(M3, maqueta)
+    except (M3.Falla, KeyError, TypeError, ValueError):
+        return out
+    for (info, sub), tr in zip(partes, tramos):
+        try:
+            R = M3.resolver(sub, "9:16", [])
+        except (M3.Falla, KeyError, TypeError, ValueError):
+            continue
+        # lo que entra, en segundos del video: (desde, hasta) — un evento ocupa lo que dura; lo demás, un instante
+        entra = [(float(e["t"]), float(e["t"]) + float(e.get("dur") or 0)) for e in tr.get("eventos") or [] if isinstance(e.get("t"), (int, float))]
+        entra += [(float(o["t"]), float(o["t"])) for k in ("marcas", "anotaciones") for o in tr.get(k) or [] if isinstance(o.get("t"), (int, float))]
+        entra += [(float(o["t"]), float(o["t"])) for k in ("cifras", "titulares") for o in C.get(k) or [] if isinstance(o.get("t"), (int, float))]
+        if (C.get("seguir") or {}).get("t") is not None:
+            entra.append((float(C["seguir"]["t"]), float(C["seguir"]["t"])))
+        for a, b in M3.ESC.planos_quietos(M3, R):
+            A, B = a + info["off"], min(b + info["off"], fin)
+            if B - A < seg:
+                continue
+            cortes = sorted({A, B} | {x for e in entra for x in e if A < x < B})
+            for u, v in zip(cortes, cortes[1:]):
+                if v - u >= seg - 1e-6 and not any(e[0] < u + 1e-6 and e[1] > v - 1e-6 for e in entra if e[1] > e[0]):
+                    out.append("C3D7 el mismo plano: de %.1f a %.1f s (%.1f s, tramo «%s») la cámara casi no cambia (menos de %d %% de distancia, %d° de giro y %d° de "
+                               "elevación) y no entra nada nuevo, ni un evento, una marca o una cifra: que una clave de cámara cambie el plano de verdad (otro lado, "
+                               "más cerca) o que algo entre con la voz" % (u, v, v - u, info["id"], round(100 * M3.ESC.PLANO["dist"]), M3.ESC.PLANO["azimut"], M3.ESC.PLANO["elevacion"]))
+    return out
+
+
+def luz_del_cierre(maqueta, formato="9:16"):
+    """m612: la luminancia relativa (0–1) que se espera del ÚLTIMO cuadro, sin píxeles: lo que el mundo pone bajo una rejilla
+    del cuadro en el último instante (maqueta_contraste.Mundo: los tonos del estilo, la hora, la bruma) con la capa y el
+    velo del cierre encima (0.66–0.84 según el estilo). → (con el velo, el mundo solo, estilo, velo) o None si no se puede medir."""
+    import maqueta_contraste as CT
+    import maqueta_encuadre as EN
+    ci = (maqueta.get("capa") or {}).get("cierre") or {}
+    if ci.get("t") is None:
+        return None
+    info, sub = EN.partes(M3, maqueta)[-1]
+    R = M3.resolver(sub, formato, [])
+    of = M3.oficio(maqueta)
+    W = CT.Mundo(M3, R, M3.capa_de(R["estilo"], of), of)
+    Z, dur = R["zona"], float(maqueta.get("duracion_s") or 0)
+    con, sin, n = [], [], 8
+    for j in range(n):
+        for c, _, px, py in W.bajo(dur - info["off"] - 0.05, (0.0, Z["H"] * j / float(n), float(Z["W"]), Z["H"] * (j + 1) / float(n))):
+            sin.append(CT.lum(c))
+            con.append(CT.lum(W.con_capa(c, px, py, dur, float(ci["t"]))))
+    return sum(con) / len(con), sum(sin) / len(sin), R["estilo"], Z["velo"]
+
+
+def pistas_cierre(maqueta):
+    """m612 · C3D10: el último cuadro casi negro. Es un AVISO (el cierre lo elige el usuario): dice lo que se va a ver."""
+    try:
+        r = luz_del_cierre(maqueta)
+    except Exception:  # noqa: BLE001 (una medida estimada nunca tumba el gate)
+        return []
+    if not r or r[0] >= CIERRE_NEGRO:
+        return []
+    return ["C3D10 el último cuadro queda casi negro: luminancia estimada %.1f %% (el mundo «%s» da %.1f %% y el velo del cierre lo cubre al %d %%; se avisa por "
+            "debajo de %.1f %%). La frase final y «Sígueme en» se leen, pero el mundo ya no se ve: si el cierre debe dejarlo a la vista, que su última clave de cámara "
+            "termine sobre algo con luz (lo encendido, el agua, la pieza del gancho)" % (100 * r[0], r[2], 100 * r[1], round(100 * r[3]), 100 * CIERRE_NEGRO)]
 
 
 def tiempos_clave(maqueta):

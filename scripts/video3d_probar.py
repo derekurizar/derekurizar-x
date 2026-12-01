@@ -247,6 +247,10 @@ def arreglo(V3, trabajo, g, partes, x, pistas):
             return None
         cam = _clave_en(sub, o.get("t", 0) + (o.get("dur", 0) if mo.group(1) == "evento" else o.get("hasta", o.get("t", 0)) - o.get("t", 0)) / 2.0)
         return enc(cam) + "   # la cámara que deja %s en cuadro" % ("el evento" if mo.group(1) == "evento" else "la anotación") if cam else None
+    mo = re.search(r"desde el segundo ([\d.]+)", msg)
+    if x["regla"] in ("M3D18", "M3D20") and mo:   # m610: lo que se mira no se ve, es un punto, o el ancla de una marca quedó tapada
+        marca, ver = _clave_en(sub, float(mo.group(1))), re.search(r"--ver ('[^']*'|[^\s`]+)", msg)
+        return enc(marca, (" --ver %s" % ver.group(1) if ver else "") + "   # la clave que deja eso a la vista y de buen tamaño") if marca else None
     if x["regla"] in ("M3D15", "M3D18") and (sub.get("camara") or [{}])[-1].get("_enc"):
         marca = next(c["_enc"] for c in sub["camara"] if c.get("_enc"))
         return "%s encuadre %s --escena %s --clave %s --ver <pieza o lugar>   # acerca la cámara a lo que pasa (una clave por vez)" % (v3, T, marca[1], marca[2])

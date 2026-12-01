@@ -39,6 +39,7 @@ import versiones             # noqa: E402  (la versión de HyperFrames, en un so
 import maqueta_tramos as TR  # noqa: E402  (varios mundos en un video: tramos)
 import maqueta_cache as CA   # noqa: E402  (m576: lo ya grabado con lo mismo no se vuelve a grabar)
 import maqueta_escena as ESC  # noqa: E402  (la escena viva: M3D15–M3D19)
+import maqueta_contraste as CT  # noqa: E402  (m611: el contraste de los textos de la capa sobre el mundo, dentro de M3D5)
 from maqueta_tipos import _movimiento as MV  # noqa: E402  (lo que se mueve: actor, flujo; la cámara que sigue)
 from maqueta_tipos import _relieve as RL     # noqa: E402  (el relieve de pieza: `_alturas`)
 
@@ -1066,7 +1067,7 @@ def resolver(m, formato, avisos=None):
         "version": 1, "formato": formato, "W": Z["W"], "H": Z["H"], "fps": int(m.get("fps", 30)), "dur": dur, "estilo": est["id"], "paleta": m["paleta"],
         "motor": est["motor"], "blender": est.get("blender"),
         "col": col, "estilo_cfg": cfg, "capa_col": {k: color(v) for k, v in est["capa"].items() if isinstance(v, str)}, "radio": est["capa"]["radio"],
-        "capa_num": {k: est["capa"].get(k, 1) for k in ("sombra_op", "vineta_op")},
+        "capa_num": {k: capa_de(est["id"], of).get(k, 1) for k in ("sombra_op", "vineta_op")},   # m611: con oficio ≥ 2 rige `capa.oficio` (sombra_op de color y contorno)
         "exageracion": exag, "zona": Z, "protagonista": prota, "pieza": bool(Z.get("pieza")), "anfitrion": pal["fondo"],
         "solo_mundo": bool(m.get("_tramo")), "oficio": oficio(m),
         # m512: la maqueta de prueba de un módulo (maqueta_modulo.py check) lleva `_prueba: {tiempos}`: el motor ensaya esos
@@ -1248,6 +1249,15 @@ def gates_formato(m, R):
             if n_v >= 3 and n_c / float(n_v) > 0.5:
                 R.setdefault("_avisos_formato", []).append("M3D20 la marca «%s» tapa a «%s» %d %% del tiempo que comparten en pantalla: sube su `alto` (p. ej. %d) o ánclala a un lugar al lado"
                                                            % (k["texto"], pid, round(100 * n_c / float(n_v)), int(k["alto"]) + 120))
+    # M3D20 (m610) · … ni señala algo que no se ve: el ancla de una marca detrás de un cerro, de un edificio o de otra cosa
+    # (el pin se dibujaría sobre lo que la tapa). El mismo rayo de M3D18 (maqueta_escena.anclas). Gate fechado: FALLA con el
+    # oficio 2; en una maqueta anterior, aviso. Solo en un video de /video-3d (como la escena viva).
+    if m.get("video") and marcas and not pieza and not m.get("_capa_global"):
+        for msg in ESC.gates_ancla(sys.modules[__name__], m, R):
+            if oficio(m) >= 2:
+                F("M3D20", msg)
+            else:
+                R.setdefault("_avisos_formato", []).append("M3D20 %s (aviso en esta maqueta; con `oficio` 2 es falla)" % msg)
     t = 0.0
     while t < dur:
         vivas = [k for k in marcas if k["t"] <= t < k["hasta"]]
@@ -1632,12 +1642,36 @@ def revisar(ruta, formatos):
     return revisar_m(m, formatos)
 
 
+def contraste_capa(m, formatos, fallas, avisos):
+    """m611 · M3D5, el contraste de la capa (scripts/maqueta_contraste.py): cada texto de la capa contra el fondo que el
+    mundo le pone debajo, sobre los datos. Gate nuevo y FECHADO: una cifra, su rótulo o las palabras ya dichas del subtítulo
+    que no se leen FALLAN solo con `oficio` ≥ 2 (los TRABAJOS preparados desde video3d.OFICIO_DESDE); en una maqueta
+    anterior caben, con todo lo demás, en UN aviso por formato (un video ya entregado conserva sus fallas). El titular, las
+    palabras aún no dichas y el pie solo avisan (también en un aviso por formato). Se mide una vez, sobre el video entero
+    (no en cada tramo ni en la capa global); un video con los tramos mal formados o un mundo que no resuelve no se mide (ya
+    falla en su gate). → (fallas, avisos)"""
+    if m.get("_tramo") or m.get("_capa_global") or (TR.es_tramos(m) and TR.forma(m)):
+        return fallas, avisos
+    of2, resto = oficio(m) >= 2, {}
+    for nivel, g, f, corto, msg in CT.gates(sys.modules[__name__], m, formatos):
+        if of2 and nivel == "falla":
+            fallas.append("%s [%s] %s" % (g, f, msg))
+        else:
+            resto.setdefault(f, []).append(corto)
+    for f, xs in resto.items():
+        avisos.append("M3D5 [%s] contraste (estimado sobre los datos%s): %d texto(s) de la capa no llegan al mínimo sobre lo que tienen debajo — %s%s. %s"
+                      % (f, "" if of2 else "; maqueta de oficio 1: solo avisa", len(xs), "; ".join(xs[:3]), " y %d más" % (len(xs) - 3) if len(xs) > 3 else "",
+                         "Son los que solo avisan (el titular, las palabras aún no dichas del subtítulo, el pie): maqueta_contraste.py medir da el detalle" if of2 else
+                         "Con `oficio` ≥ 2 las cifras, sus rótulos y el subtítulo serían FALLA (detalle: maqueta_contraste.py medir)"))
+    return fallas, avisos
+
+
 def revisar_m(m, formatos):
     fallas, avisos = [], []
     if not isinstance(m, dict):
         return ["M3D1 el maqueta.json debe ser un objeto"], avisos
     if TR.es_tramos(m):    # varios mundos: M3D13 y los gates de cada tramo y de la capa (scripts/maqueta_tramos.py)
-        return TR.revisar_m(m, formatos, sys.modules[__name__])
+        return contraste_capa(m, formatos, *TR.revisar_m(m, formatos, sys.modules[__name__]))
     comunes = False
     for f in formatos:
         try:
@@ -1654,6 +1688,7 @@ def revisar_m(m, formatos):
         avisos += ["%s [%s] %s" % (x.split(" ", 1)[0], f, x.split(" ", 1)[1]) for x in (R.get("_avisos_escena") or []) + (R.get("_avisos_formato") or [])]
     if len(formatos) < 2 and not es_pieza(formatos[0]):
         avisos.append("M3D10 pide los dos formatos: se revisó solo %s (corre check sin --formato o con --formato ambos)" % formatos[0])
+    fallas, avisos = contraste_capa(m, formatos, fallas, avisos)
     return fallas, list(dict.fromkeys(avisos))
 
 
@@ -1748,6 +1783,15 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     renderizado y aquí solo va la capa 2D encima: un <video> (assets/placa.mp4, lo pone el render) o, para cuadros
     sueltos, las `fotos` (números de cuadro → assets/placa/c_NNNNN.png); las marcas, ya proyectadas por cuadro."""
     R = resolver(m, formato)
+    if R["oficio"] >= 2 and R["marcas"] and not R["pieza"]:
+        # m610 (oficio ≥ 2) · ANCLA VISIBLE: los tramos de su ventana en que el ancla de una marca queda detrás de un cerro, de
+        # un edificio o de otra cosa (el mismo rayo de M3D20: maqueta_escena.anclas) viajan en `tapada`; capa.js apaga ahí el
+        # pin, con rampa, en vez de dibujarlo sobre lo que lo tapa. Sin `oficio`, la maqueta no lo lleva y se ve como siempre.
+        for x in ESC.anclas(sys.modules[__name__], m, R):
+            if x["tramos"]:
+                R["marcas"][x["n"]]["tapada"] = x["tramos"]
+    for k in [k for k in R if k.startswith("_") and k not in ("_set", "_pie_claves", "_moviles", "_prueba")]:
+        R.pop(k)      # lo que las medidas dejan anotado para sí (maqueta_escena: _tapan, _ids, _altos…) no viaja al navegador
     S = R.pop("_set"); R.pop("_pie_claves"); R.pop("_moviles", None)
     for k in R["camara"]:
         k.pop("_pos", None)

@@ -568,3 +568,27 @@ def resolver(p, X, que):
 
 def centro(pz, G):
     return tuple(pz["centro"])
+
+
+# m610 · lo que del ambiente puede TAPAR lo que la cámara mira: la copa de un árbol, un pino, un rancho. (medio ancho, base y
+# alto del cuerpo, en metros por unidad de su escala; algo menos que lo que dibuja piezas/ambiente.js: lo que seguro tapa).
+# Las palmeras (hojas sueltas), los postes y lo bajo (arbustos, piedras, bancas) no tapan nada.
+TAPAN = {"copa": ("un árbol", 1.9, 2.5, 3.2, 1.0), "alcorque": ("un árbol", 1.9, 2.5, 3.2, 0.72), "pino": ("un pino", 1.0, 1.2, 5.5, 1.0)}
+RANCHO = (6.0, 4.4, 3.6)   # largo, ancho y alto con el techo
+
+
+def tapan(pz, um):
+    """Las cajas con cuerpo del ambiente, en unidades de la escena (um = unidades por metro), para el rayo de
+    maqueta_escena.tapan → [{clave, x, y, lev, l, a, h, dx, dy}]. No cuentan para llenar el cuadro (M3D15): solo tapan."""
+    items, out = pz.get("items") or {}, []
+    for clase, (nombre, r, z0, h, k) in TAPAN.items():
+        a = items.get(clase) or []
+        for i in range(0, len(a) - 3, 4):
+            e = a[i + 3] * k
+            out.append({"clave": nombre, "x": a[i], "y": a[i + 1], "lev": z0 * e * um, "l": 2 * r * e * um, "a": 2 * r * e * um, "h": h * e * um, "dx": 1.0, "dy": 0.0})
+    a = items.get("rancho") or []
+    for i in range(0, len(a) - 3, 4):
+        e = a[i + 3]
+        out.append({"clave": "un rancho", "x": a[i], "y": a[i + 1], "lev": 0.0, "l": RANCHO[0] * e * um, "a": RANCHO[1] * e * um, "h": RANCHO[2] * e * um,
+                    "dx": math.cos(a[i + 2]), "dy": math.sin(a[i + 2])})
+    return out

@@ -128,6 +128,11 @@
       dx += mov * k; sube += alza * k; op *= 1 - k * (1 - (1 - clamp(Math.max(pen, punto) / RAMPA)) * tallo); });
     return [dx, op, sube]; };
   if (OF2) A.esquivar = (t, x0, y0, w, h, px, py) => esquivar(t, x0, y0, w, h, px, py, Z.W - Z.corte);   // para las anotaciones (etiqueta)
+  // OFICIO 2 · m610 · ANCLA VISIBLE: el punto de una marca que queda detrás de un cerro, de un edificio o de otra cosa no se
+  // dibuja sobre lo que lo tapa: se apaga. Los tramos de su ventana en que pasa (`tapada`: [[a, b], …], segundos del mundo)
+  // los mide maqueta3d.py con el mismo rayo del gate M3D20 y se conocen de antemano: el pin se va en los AVISO s de antes
+  // y vuelve en los de después (seek puro, sin saltos). Una marca sin `tapada` (todas las de una maqueta anterior) vale 1.
+  const aLaVista = (o, t) => (o.tapada || []).reduce((v, w) => v * (1 - peso(t, w[0], w[1])), 1);
 
   // la TINTA de la capa sigue al estilo del mundo que se ve (video con tramos de estilos distintos): en cada ventana de
   // C.tinta_ventanas las variables de color de la capa son las de ese estilo; fuera, las del estilo de la capa (:root)
@@ -186,7 +191,7 @@
         const izq = Z.izq - 25, lib = Z.W - Z.corte - 3, der = lib - clamp((p[1] - a0 - Z.iconos_y) / 40 + 1) * Math.max(0, lib - (Z.iconos_x - 10));
         let dx = 0; if (p[0] - cw / 2 < izq) dx = izq - (p[0] - cw / 2); if (p[0] + cw / 2 > der) dx = der - (p[0] + cw / 2);
         const [mx, mop, sube] = esquivar(t, p[0] - cw / 2 + dx, p[1] - a0 - ch, cw, ch, p[0], p[1], der), a = a0 + sube;
-        el.style.opacity = (e * s * (1 - clamp((tch - (p[1] - a - ch)) / RAMPA)) * clamp((Z.fin_marcas - p[1]) / RAMPA + 1) * mop).toFixed(3);
+        el.style.opacity = (e * s * (1 - clamp((tch - (p[1] - a - ch)) / RAMPA)) * clamp((Z.fin_marcas - p[1]) / RAMPA + 1) * mop * aLaVista(o, t)).toFixed(3);
         el.style.transform = 'translate(' + p[0].toFixed(2) + 'px,' + p[1].toFixed(2) + 'px) scale(' + (0.6 + 0.4 * e).toFixed(4) + ')';
         el.style.setProperty('--alto', a.toFixed(2) + 'px');
         card.style.transform = 'translateX(calc(-50% + ' + (dx + mx).toFixed(2) + 'px))';

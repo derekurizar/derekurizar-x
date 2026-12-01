@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_comentario": "Catálogo de estilos de la maqueta 3D (/video-3d). Un estilo por mundo (M3D8; en un video con varios mundos cada uno puede tener el suyo, usuario 2026-11-16). motor: three (video/maqueta/motor.js dentro de HyperFrames) o blender (scripts/maqueta_blender.py renderiza la placa del mundo y la capa 2D de HyperFrames va encima; necesita Blender ≥ 5.0). Los colores con @ salen de la paleta del video en design/tokens.json → noche.paletas: @fondo, @fondo2 (fondo_acto2), @fondo3 (fondo_golpe), @acento, @texto, @tinta (tinta_sobre_acento). El acento es SOLO de la pieza `protagonista` del maqueta.json; lo demás que se enciende va en `secundario` y la capa 2D no usa el acento. cfg: medidas del estilo (anchos en px de MEDIO ancho de línea; luz.azimut = de dónde viene la luz, 0 norte y 90 este; fuera = cuánto queda de brillo fuera del país). Estilos de blender: `colores` suma mesa, fuera, canto, luces_apagadas y resalte; cfg.luz lleva sol, ambiente y angulo (penumbra); `blender` = motor (CYCLES|EEVEE), muestras, paso de la malla y la forma del relieve (liso: maqueta blanca con el mar un escalón abajo · base: el país recortado en una base con canto y foco corto · capas: curvas de nivel en cartulina). Su `capa` va en tinta sobre fondo claro. `capa.oficio` = {\"2\": {clave: valor}}: claves de la capa que rigen SOLO en una maqueta con `oficio` ≥ 2 (maqueta3d.capa_de; m604: sub_no y cifra_respaldo en los estilos de mundo claro); la clave suelta no se toca: la leen los videos entregados.",
+ "_comentario": "Catálogo de estilos de la maqueta 3D (/video-3d). Un estilo por mundo (M3D8; en un video con varios mundos cada uno puede tener el suyo, usuario 2026-11-16). motor: three (video/maqueta/motor.js dentro de HyperFrames) o blender (scripts/maqueta_blender.py renderiza la placa del mundo y la capa 2D de HyperFrames va encima; necesita Blender ≥ 5.0). Los colores con @ salen de la paleta del video en design/tokens.json → noche.paletas: @fondo, @fondo2 (fondo_acto2), @fondo3 (fondo_golpe), @acento, @texto, @tinta (tinta_sobre_acento). El acento es SOLO de la pieza `protagonista` del maqueta.json; lo demás que se enciende va en `secundario` y la capa 2D no usa el acento. cfg: medidas del estilo (anchos en px de MEDIO ancho de línea; luz.azimut = de dónde viene la luz, 0 norte y 90 este; fuera = cuánto queda de brillo fuera del país). Estilos de blender: `colores` suma mesa, fuera, canto, luces_apagadas y resalte; cfg.luz lleva sol, ambiente y angulo (penumbra); `blender` = motor (CYCLES|EEVEE), muestras, paso de la malla y la forma del relieve (liso: maqueta blanca con el mar un escalón abajo · base: el país recortado en una base con canto y foco corto · capas: curvas de nivel en cartulina). Su `capa` va en tinta sobre fondo claro. `capa.oficio` = {\"2\": {clave: valor}}: claves de la capa que rigen SOLO en una maqueta con `oficio` ≥ 2 (maqueta3d.capa_de; m604: sub_no y cifra_respaldo en los estilos de mundo claro; m611: sombra_op en color y contorno, cuyas piezas más claras dejaban el subtítulo bajo 3:1); la clave suelta no se toca: la leen los videos entregados. `capa.cosas_luz` (estilos de three; m611): la luminancia relativa del tono más adverso que una pieza suele poner bajo un texto en ese estilo (el percentil 90 de lo medido en los cuadros de los 31 videos entregados); solo la lee scripts/maqueta_contraste.py (el contraste de la capa, M3D5) y no cambia ningún píxel.",
  "estilos": [
   {
    "id": "noche",
@@ -90,7 +90,8 @@
     "radio": 12,
     "velo": 0.66,
     "sombra_op": 1,
-    "vineta_op": 0.6
+    "vineta_op": 0.6,
+    "cosas_luz": 0.16
    }
   },
   {
@@ -182,10 +183,12 @@
     "velo": 0.72,
     "sombra_op": 0.75,
     "vineta_op": 0,
+    "cosas_luz": 0.85,
     "oficio": {
      "2": {
-      "sub_no": 0.58,
-      "cifra_respaldo": 0.45
+      "sub_no": 0.66,
+      "cifra_respaldo": 0.45,
+      "sombra_op": 0.9
      }
     }
    }
@@ -285,9 +288,10 @@
     "velo": 0.72,
     "sombra_op": 0.75,
     "vineta_op": 0,
+    "cosas_luz": 0.68,
     "oficio": {
      "2": {
-      "sub_no": 0.58,
+      "sub_no": 0.66,
       "cifra_respaldo": 0.45
      }
     }
@@ -473,10 +477,12 @@
     "velo": 0.74,
     "sombra_op": 0.75,
     "vineta_op": 0,
+    "cosas_luz": 0.76,
     "oficio": {
      "2": {
-      "sub_no": 0.58,
-      "cifra_respaldo": 0.45
+      "sub_no": 0.66,
+      "cifra_respaldo": 0.45,
+      "sombra_op": 0.85
      }
     }
    }
@@ -570,9 +576,10 @@
     "velo": 0.72,
     "sombra_op": 0.75,
     "vineta_op": 0,
+    "cosas_luz": 0.65,
     "oficio": {
      "2": {
-      "sub_no": 0.58,
+      "sub_no": 0.66,
       "cifra_respaldo": 0.45
      }
     }
@@ -668,6 +675,7 @@
     "velo": 0.78,
     "sombra_op": 1,
     "vineta_op": 0.6,
+    "cosas_luz": 0.2,
     "oficio": {
      "2": {
       "sub_no": 0.55

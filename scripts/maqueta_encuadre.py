@@ -11,8 +11,8 @@ Una sola verdad: la cámara y la proyección son `camara_en`, `ojo_de` y `proyec
 `caja_tarjeta`, `banda_titular`, `caja_cifra` y `se_pisan`; lo que hay en el mundo, `cosas`, `_rect`, `muestra`,
 `zona_libre` y `fuera_del_mundo` de maqueta_escena.py. El VEREDICTO de una candidata lo dan los gates de verdad sobre el
 tramo ya resuelto con ella; las medidas de aquí repiten la cuenta de cada gate solo para decir POR CUÁNTO (y
-scripts/pruebas/encuadre.py comprueba que no se separan del gate). Lo único que aquí se mide y ningún gate mira es
-`tapado`: cuánto del sujeto queda detrás de la caja de otra cosa o del relieve (estimado, con cajas).
+scripts/pruebas/encuadre.py comprueba que no se separan del gate). `tapado` (cuánto del sujeto queda detrás de otra cosa o
+del relieve) usa el MISMO rayo que M3D18 y M3D20 (m610: maqueta_escena.tapan, tapa): una sola implementación.
 
 Las claves del guion llevan `_enc: ["camara", escena, índice]` cuando las marca `video3d.py encuadre`
 (video3d_probar.marcar): así se sabe qué clave de la maqueta (o cuáles: un tramo repite su primera clave al abrir) nació
@@ -88,6 +88,7 @@ def revisar_tramo(M3, sub, sin=()):
         except (KeyError, TypeError, ValueError, ZeroDivisionError) as e:
             fallas.append(("M3D1", f, "no se puede medir: %s (%s)" % (e, type(e).__name__)))
             continue
+        R["_m"] = sub      # la maqueta del tramo como se escribió (de qué pieza es cada `mira`: lo usan las medidas de m610)
         Rs[f] = R
         avisos += [(x.split(" ", 1)[0], f, x.split(" ", 1)[1]) for x in (R.get("_avisos_escena") or []) + (R.get("_avisos_formato") or [])]
     return Rs, fallas, avisos
@@ -252,7 +253,7 @@ def lectura(M3, R, ts):
         r = out.setdefault(c["clave"], [tuple(c["dist"]), 0, 0, 0, d, d])
         r[3] += 1
         r[4], r[5] = min(r[4], d), max(r[5], d)
-        if d > c["dist"][1] * U["lejos_x"]:
+        if d > c["dist"][1] * M3.ESC.lejos_x(R, U):
             r[1] += 1
         elif d > c["dist"][1] or d < c["dist"][0]:
             r[2] += 1
@@ -318,6 +319,27 @@ def medir(M3, R, a, b, idx=()):
         out.append(_fila("M3D15", "cuadro lleno (esta escena)", oc, "%d %%" % round(100 * oc), oc >= U["ocupacion"], "≥ %d %%" % round(100 * U["ocupacion"]), "el gate mide el tramo entero"))
         vida = sum(x["mueve"] for x in M) / float(len(M))
         out.append(_fila("M3D17", "algo se mueve (esta escena)", vida, "%d %%" % round(100 * vida), vida >= U["muestras_ok"], "≥ %d %%" % round(100 * U["muestras_ok"]), "el gate mide el tramo entero"))
+        # m610 · lo que se mira, se ve (la misma cuenta de maqueta_escena.gates_ver, en esta ventana)
+        E, V = M3.ESC, M3.ESC.VER
+        v = E.se_ve(M3, R.get("_m"), R, ts)
+        seg, t0, q = E._racha([(t, bool(k), k) for t, k, _ in v["mira"]])
+        out.append(_fila("M3D18", "nada delante de lo que se mira", seg, "%.1f s" % seg, seg <= V["tapa_s"] + 1e-6, "≤ %g s seguidos" % V["tapa_s"], "detrás de «%s» desde t = %.1f s" % (q, t0) if seg else ""))
+        seg, t0, q = E._racha([(t, c >= V["plano"], k) for t, c, k, _ in v["plano"]])
+        peor = max(v["plano"], key=lambda x: x[1])
+        out.append(_fila("M3D18", "primer plano que no es el sujeto", peor[1], "%d %%" % round(100 * peor[1]), seg <= V["plano_s"] + 1e-6,
+                         "< %d %% (o ≤ %g s)" % (round(100 * V["plano"]), V["plano_s"]), "«%s», %.1f s desde t = %.1f s" % (q, seg, t0) if seg else ("«%s»" % peor[2] if peor[2] else "")))
+        for pid, serie in v["sigue"].items():
+            minimo = (V["tam_gente"] if serie[0][2] else V["tam_sigue"]) * R["zona"]["H"] / 1920.0
+            seg, t0, _ = E._racha([(t, px < minimo, None) for t, px, _, _ in serie])
+            chico = min(px for _, px, _, _ in serie)
+            out.append(_fila("M3D18", "tamaño de «%s»" % pid, chico, "%d px" % round(chico), seg <= V["tam_s"] + 1e-6, "≥ %d px (o ≤ %g s)" % (round(minimo), V["tam_s"]),
+                             "%.1f s por debajo desde t = %.1f s" % (seg, t0) if seg else ""))
+    if not R["pieza"] and marcas:
+        for x in M3.ESC.anclas(M3, R.get("_m"), R):
+            k = R["marcas"][x["n"]]
+            if vivo(k) and x["tapada"] > 0:
+                out.append(_fila("M3D20", "ancla de «%s» a la vista" % x["texto"], x["tapada"], "%d %% tapada" % round(100 * x["tapada"]), x["tapada"] <= M3.ESC.VER["ancla"] + 1e-9,
+                                 "≤ %d %%" % round(100 * M3.ESC.VER["ancla"]), "detrás de «%s» desde t = %.1f s" % (x["quien"], x["tramos"][0][0])))
     return out
 
 
@@ -474,58 +496,21 @@ def distancia_para(M3, Rs, x, y, lev, az, el, fov, pts, t, lleno, ctx):
     return hi
 
 
-def _caja_tapa(e, p, c):
-    """¿El segmento del ojo `e` al punto `p` atraviesa la caja de la cosa `c` (z0 ya puesto)?"""
-    dx, dy = c["dx"], c["dy"]
-    loc = lambda q: ((q[0] - c["x"]) * dx + (q[1] - c["y"]) * dy, -(q[0] - c["x"]) * dy + (q[1] - c["y"]) * dx, q[2] - c["z0"])   # noqa: E731
-    a, b = loc(e), loc(p)
-    t0, t1 = 0.0, 0.97          # sin el último tramo: el punto está SOBRE su propia cosa
-    for i, (lo, hi) in enumerate(((-c["l"] / 2.0, c["l"] / 2.0), (-c["a"] / 2.0, c["a"] / 2.0), (0.0, c["h"]))):
-        d = b[i] - a[i]
-        if abs(d) < 1e-12:
-            if a[i] < lo or a[i] > hi:
-                return False
-            continue
-        u0, u1 = (lo - a[i]) / d, (hi - a[i]) / d
-        t0, t1 = max(t0, min(u0, u1)), min(t1, max(u0, u1))
-        if t0 > t1:
-            return False
-    return True
-
-
 def tapado(M3, R, c, suj, t):
-    """Parte de los puntos de los sujetos que queda detrás de la caja de OTRA cosa con volumen o del relieve, vista desde
-    la cámara `c` en t. Estimado: cajas, no la geometría; una cosa que contiene el punto (su propio escenario) no cuenta.
-    → (fracción, la cosa que más tapa)."""
-    S = R["_set"]
-    ojo = M3.ojo_de(c)
-    cosas = []
-    for k in M3.ESC.cosas(M3, R, t):
-        if k["h"] <= 0 or k["nivel"] == "fondo":
-            continue
-        cosas.append(dict(k, z0=(getattr(S, "suelo_base", S.suelo) if k.get("base") else S.suelo)(k["x"], k["y"]) + k["lev"]))
+    """Parte de los puntos de los sujetos que queda detrás de OTRA cosa o del relieve, vista desde la cámara `c` en t.
+    El mismo rayo de los gates (m610: maqueta_escena.tapan y tapa: actores y flotas, partes de las piezas, edificios del
+    set, las copas del ambiente y el relieve), más —solo para estimar aquí— la caja de la ficha de las piezas enteras
+    (`gruesas`). Lo de la pieza del propio sujeto y la cosa que contiene el punto no cuentan. → (fracción, la cosa que más tapa)."""
+    ojo, cajas = M3.ojo_de(c), M3.ESC.tapan(M3, R, t, gruesas=True)
+    propias = {s["pieza"] for s in suj if s.get("pieza")}
     tot, tapa, quien = 0, 0, {}
     for s in suj:
         for p in s["pts"]:
             tot += 1
-            oculto = None
-            for k in cosas:
-                lx, ly = (p[0] - k["x"]) * k["dx"] + (p[1] - k["y"]) * k["dy"], -(p[0] - k["x"]) * k["dy"] + (p[1] - k["y"]) * k["dx"]
-                if abs(lx) <= k["l"] / 2.0 + 1e-6 and abs(ly) <= k["a"] / 2.0 + 1e-6:
-                    continue    # el punto está dentro de esta cosa (o es una de sus esquinas): es ella misma
-                if _caja_tapa(ojo, p, k):
-                    oculto = k["clave"]
-                    break
-            if oculto is None and S.escala != "esquema":
-                for i in range(1, 16):
-                    u = i / 16.0 * 0.96
-                    x, y, z = (ojo[j] + (p[j] - ojo[j]) * u for j in range(3))
-                    if S.dentro(x, y) and S.suelo(x, y) > z + 0.02 * c["dist"]:
-                        oculto = "el relieve"
-                        break
-            if oculto:
+            o = M3.ESC.tapa(R, ojo, p, cajas, c["dist"], propias)
+            if o:
                 tapa += 1
-                quien[oculto] = quien.get(oculto, 0) + 1
+                quien[o["clave"]] = quien.get(o["clave"], 0) + 1
     return (tapa / float(tot) if tot else 0.0), (max(quien, key=quien.get) if quien else "")
 
 
