@@ -1,0 +1,15 @@
+{
+  "_comentario": "Las plantillas del anuncio (scripts/anuncio.py). `para`: marca | libre (el espacio sin anunciante). `marco`: el motor dibuja el marco amarillo a todo el cuadro. Campos: {{rotulo}} {{cuenta}} {{avance}} {{logo}} {{marca}} {{frase}} {{donde}} {{pie}} {{mensaje}} {{handle}}; `data-an` marca lo que entra, en orden. Colores solo por variables (--an, --an-tinta, --an-filo, --an-papel, --an-oscuro, --an-mesa, --an-gris).",
+  "plantillas": [
+    {"id": "mesa", "para": "marca", "archivo": "mesa.html", "defecto": true, "marco": false,
+     "descripcion": "Una tarjeta de papel con filo amarillo entre las piezas de la mesa: logo, marca, frase y dónde encontrarlo"},
+    {"id": "pantalla", "para": "marca", "archivo": "pantalla.html", "marco": true,
+     "descripcion": "A pantalla completa con marco amarillo: la marca en grande"},
+    {"id": "clasificado", "para": "marca", "archivo": "clasificado.html", "marco": false,
+     "descripcion": "Un aviso clasificado de periódico: para negocios locales"},
+    {"id": "patrocinio", "para": "marca", "archivo": "patrocinio.html", "marco": false,
+     "descripcion": "«Este video llega gracias a»: el logo solo, sobrio, para un patrocinador de la serie"},
+    {"id": "libre", "para": "libre", "archivo": "libre.html", "defecto": true, "marco": false,
+     "descripcion": "Sin anunciante: «Aquí va tu marca» y el mensaje para anunciarse"}
+  ]
+}

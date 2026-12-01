@@ -1,0 +1,11 @@
+{
+  "id": "ejemplo",
+  "nombre": "Café La Maqueta",
+  "frase": "El café de la esquina, tostado aquí mismo cada mañana.",
+  "donde": "Sexta avenida, zona uno",
+  "logo": "logo.svg",
+  "plantilla": "mesa",
+  "duracion_s": 8.0,
+  "voz": {"nombre": "El Faraon 4", "modelo": "eleven_multilingual_v2", "texto": "Café La Maqueta: el café de la esquina, tostado aquí mismo cada mañana.", "archivo": null},
+  "aprobada": null
+}

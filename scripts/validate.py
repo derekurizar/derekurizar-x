@@ -155,6 +155,12 @@ def validar_tokens():
         texto = noche.get("texto", "")
         if not re.fullmatch(r"#[0-9A-Fa-f]{6}", texto):
             err("tokens: noche sin texto válido")
+        an = noche.get("anuncio") or {}   # el amarillo del anuncio (scripts/anuncio.py): legible sobre su tinta y sobre cada fondo
+        an_ok = all(re.fullmatch(r"#[0-9A-Fa-f]{6}", an.get(c, "")) for c in ("amarillo", "tinta"))
+        if an and not an_ok:
+            err("tokens: noche.anuncio sin amarillo y tinta válidos")
+        elif an_ok and contraste(an["amarillo"], an["tinta"]) < 4.5:
+            err("tokens: noche.anuncio amarillo/tinta %.2f:1 < 4.5" % contraste(an["amarillo"], an["tinta"]))
         for k in tk.get("paletas", {}):
             n = (noche.get("paletas") or {}).get(k)
             if not n:
@@ -170,6 +176,8 @@ def validar_tokens():
                     c = contraste(n[fondo], color)
                     if c < piso:
                         err("tokens: noche %s %s/%s %.2f:1 < %s" % (k, nombre, fondo, c, piso))
+                if an_ok and contraste(n[fondo], an["amarillo"]) < 4.5:
+                    err("tokens: noche %s anuncio/%s %.2f:1 < 4.5" % (k, fondo, contraste(n[fondo], an["amarillo"])))
     if a1_bajas:  # esperado y documentado en referencias/diseno/sistema.md: a1 nunca va en texto pequeño
         warn("tokens: a1/bg < 3:1 en %d paleta(s) (%s): a1 solo en cifras grandes y marcas (sistema.md)" % (len(a1_bajas), ", ".join(a1_bajas)))
     return set(tk.get("paletas", {}))

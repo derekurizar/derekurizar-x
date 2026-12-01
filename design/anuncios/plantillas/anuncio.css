@@ -1,0 +1,51 @@
+.an-zona{position:absolute}
+.an{position:relative;width:100%;height:100%;display:flex;flex-direction:column;color:var(--an-papel);font-family:'Archivo',sans-serif}
+.an-cab{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.an-rot{flex:none;background:var(--an);color:var(--an-tinta);font:600 30px/1 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:16px 22px;white-space:nowrap}
+.an-sigue{font:600 26px/1 'JetBrains Mono',monospace;color:var(--an);white-space:nowrap;display:flex;align-items:center;gap:12px}
+.an-cuenta{position:relative;display:inline-block;width:2.6em;height:1em}
+.an-seg{position:absolute;left:0;top:0;opacity:0}
+.an-cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.an-base{display:flex;flex-direction:column;gap:18px}
+.an-av{display:block;height:8px;background:var(--an-filo)}
+.an-av b{display:block;height:100%;background:var(--an)}
+.an-pie{font:500 24px/1.3 'JetBrains Mono',monospace;color:var(--an-gris);text-transform:uppercase;letter-spacing:.06em}
+.an-logo{width:230px;height:230px;display:flex;align-items:center;justify-content:center}
+.an-logo img{max-width:100%;max-height:100%;display:block}
+.an-sinlogo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:5px solid currentColor;font-stretch:62%;font-weight:900;font-size:150px;line-height:1}
+.an-marca{font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.005em}
+.an-frase{font-weight:700;line-height:1.16}
+.an-donde{font:600 28px/1.25 'JetBrains Mono',monospace;letter-spacing:.04em}
+.an-marco{position:absolute;inset:0;border:22px solid var(--an);pointer-events:none}
+.an-tramo{background:var(--an-filo)}
+
+.an-mesa .an-tarjeta{background:var(--an-papel);color:var(--an-oscuro);border-top:22px solid var(--an);padding:48px 48px 44px;transform:rotate(-1.5deg);display:flex;flex-direction:column;gap:30px}
+.an-mesa .an-marca{font-size:118px}
+.an-mesa .an-frase{font-size:52px}
+
+.an-pantalla .an-cuerpo{gap:30px}
+.an-pantalla .an-logo{width:190px;height:190px;background:var(--an-papel);color:var(--an-oscuro);padding:22px}
+.an-pantalla .an-marca{font-size:150px;color:var(--an)}
+.an-pantalla .an-frase{font-size:54px;font-weight:800}
+.an-pantalla .an-donde{color:var(--an-gris);font-size:32px}
+
+.an-clasificado .an-tarjeta{background:var(--an-papel);color:var(--an-oscuro);padding:34px 44px 42px;transform:rotate(1.2deg);display:flex;flex-direction:column;gap:26px}
+.an-clasificado .an-seccion{font:600 26px/1 'JetBrains Mono',monospace;letter-spacing:.3em;text-transform:uppercase;text-align:center;padding:16px 0;border-top:6px solid var(--an-oscuro);border-bottom:2px solid var(--an-oscuro)}
+.an-clasificado .an-fila{display:flex;align-items:center;gap:34px}
+.an-clasificado .an-logo{width:190px;height:190px;flex:none}
+.an-clasificado .an-marca{font-size:96px}
+.an-clasificado .an-frase{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:66px;line-height:1.08}
+.an-clasificado .an-donde{border:3px solid var(--an-oscuro);padding:16px 20px;align-self:flex-start}
+
+.an-patrocinio .an-cuerpo{align-items:center;text-align:center;gap:30px}
+.an-patrocinio .an-gracias{font:600 30px/1.3 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--an-gris)}
+.an-patrocinio .an-logo{width:290px;height:290px;background:var(--an-papel);color:var(--an-oscuro);padding:40px}
+.an-patrocinio .an-marca{font-size:110px}
+.an-patrocinio .an-frase{font-size:46px;font-weight:600}
+.an-patrocinio .an-donde{color:var(--an)}
+
+.an-libre .an-caja{border:6px dashed var(--an);padding:56px 50px;transform:rotate(-1.5deg);display:flex;flex-direction:column;gap:36px}
+.an-libre .an-marca{font-size:150px;color:var(--an)}
+.an-libre .an-frase{font-size:58px}
+.an-libre .an-donde{font-family:'Archivo',sans-serif;font-size:44px;font-weight:700;letter-spacing:0;display:flex;align-items:center;gap:22px}
+.an-libre .an-donde svg{width:56px;height:46px;fill:none;stroke:var(--an);stroke-width:2;stroke-linejoin:round}
