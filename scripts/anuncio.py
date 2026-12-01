@@ -548,8 +548,11 @@ CLIP3D = """<!doctype html>
       #root { position: absolute; inset: 0; font-family: 'Archivo', sans-serif; }
       #fondo, #velo { position: absolute; inset: 0; width: %(W)dpx; height: %(H)dpx; }
       #velo { background: %(mesa)s; }
-      #av3 { position: absolute; left: %(bx).2fpx; top: %(by)dpx; width: %(bw)dpx; height: 6px; border-radius: 3px; overflow: hidden; }
-      #av3 b { display: block; height: 100%%; background: %(anuncio)s; }
+      #av3 { position: absolute; left: %(x0)dpx; top: %(by)dpx; width: %(col)dpx; height: 6px; }
+      #av3 i { position: absolute; top: 0; height: 6px; border-radius: 3px; overflow: hidden; background: %(filo)s; }
+      #av3 i.ya { background: %(papel)s; }
+      #av3 i.an { background: %(anunciofilo)s; }
+      #av3 i.an b { display: block; height: 100%%; background: %(anuncio)s; }
 %(css)s
     </style>
   </head>
@@ -557,7 +560,7 @@ CLIP3D = """<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="%(D).4f" data-width="%(W)d" data-height="%(H)d">
       <img id="fondo" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="0" data-layout-ignore src="assets/fondo.png" alt="" />
       <div id="velo" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="1" data-layout-ignore></div>
-      <div id="av3" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="2" data-layout-ignore><b id="av3-b"></b></div>
+      <div id="av3" class="clip" data-start="0" data-duration="%(D).4f" data-track-index="2" data-layout-ignore>%(barra)s</div>
       <div id="an3" class="clip an-zona" data-start="0" data-duration="%(D).4f" data-track-index="3" data-layout-allow-overlap style="left:%(x0)dpx;top:%(y0)dpx;width:%(col)dpx;height:%(alto)dpx;--an:%(anuncio)s;--an-tinta:%(anunciotinta)s;--an-filo:%(anunciofilo)s;--an-papel:%(papel)s;--an-oscuro:%(tinta)s;--an-mesa:%(mesa)s;--an-gris:%(gris)s">
         <div style="zoom:%(zoom)s;width:%(colz)dpx;height:%(altoz)dpx">%(html)s</div>
       </div>%(marco)s
@@ -596,7 +599,9 @@ def empalme_3d(trabajo, formato, an, st, calidad="standard"):
     shutil.rmtree(P, ignore_errors=True)
     os.makedirs(os.path.join(P, "assets", "fonts"))
     os.makedirs(os.path.join(P, "render"))
-    ffmpeg("-ss", "%.4f" % max(0.0, t - 1.0 / FPS), "-i", placa, "-frames:v", "1", os.path.join(P, "assets", "fondo.png"))
+    # el fondo de la pausa: el último cuadro de la historia, desenfocado (los subtítulos y los rótulos que traía no se leen); la
+    # barra de progreso se vuelve a dibujar encima, nítida
+    ffmpeg("-ss", "%.4f" % max(0.0, t - 1.0 / FPS), "-i", placa, "-frames:v", "1", "-vf", "boxblur=22:2", os.path.join(P, "assets", "fondo.png"))
     for fnt in ("archivo-wdth.woff2", "jetbrains-mono-var.woff2", "instrument-serif-400i.woff2"):
         shutil.copyfile(os.path.join(RAIZ, "design", "fonts", fnt), os.path.join(P, "assets", "fonts", fnt))
     MS.gsap_local(P)
@@ -608,7 +613,14 @@ def empalme_3d(trabajo, formato, an, st, calidad="standard"):
     tk = leer(os.path.join(RAIZ, "design", "tokens.json"))["noche"]
     q = tk["paletas"][st.get("paleta") or "obsidiana"]
     col = Z["der"] - Z["izq"]
-    bx, bw = barra3d_px(tramos_barra3d(an["actos"], an["total"], t), col)
+    trs = tramos_barra3d(an["actos"], an["total"], t)
+    libre_px = col - BARRA3D_HUECO * (len(trs) - 1) - BARRA3D_PX
+    unidad, x_, barra = libre_px / sum(x["flex"] for x in trs if not x.get("an")), 0.0, ""
+    for tr in trs:   # la misma barra que trae el render: lo ya visto, el tramo amarillo que se llena y lo que falta
+        w_ = BARRA3D_PX if tr.get("an") else tr["flex"] * unidad
+        barra += ('<i class="an" style="left:%.2fpx;width:%.2fpx"><b id="av3-b"></b></i>' % (x_, w_) if tr.get("an")
+                  else '<i%s style="left:%.2fpx;width:%.2fpx"></i>' % (' class="ya"' if tr["z"] <= t + 0.05 else "", x_, w_))
+        x_ += w_ + BARRA3D_HUECO
     y0, z = Z["barra_y"] + 48, Fz["zoom"]
     alto = Fz["y1"] - y0
     C = colores()
@@ -616,7 +628,7 @@ def empalme_3d(trabajo, formato, an, st, calidad="standard"):
         if plantillas()[A["plantilla"]].get("marco") else ""
     open(os.path.join(P, "index.html"), "w", encoding="utf-8").write(CLIP3D % dict(
         C, W=Z["W"], H=Z["H"], D=d, mesa=q["fondo_golpe"], papel=tk["texto"], tinta=tk["tinta_sobre_acento"], gris=q["serie"][2], css=css(),
-        bx=Z["izq"] + bx, by=Z["barra_y"], bw=bw, x0=Z["izq"], y0=y0, col=col, alto=alto, zoom=z, colz=int(col / z), altoz=int(alto / z), html=cuerpo,
+        by=Z["barra_y"], barra=barra, filo="rgba(246,242,232,.28)", x0=Z["izq"], y0=y0, col=col, alto=alto, zoom=z, colz=int(col / z), altoz=int(alto / z), html=cuerpo,
         marco=marco, tl="\n".join("      " + x for x in tweens(A, "an3", n, seg)), sale=max(0.3, d - 0.25)))
     escribir(os.path.join(P, "hyperframes.json"), {"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
                                                     "registry": "https://raw.githubusercontent.com/heygen-com/hyperframes/main/registry",
