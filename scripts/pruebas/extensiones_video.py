@@ -47,6 +47,9 @@ LISTA_BLANCA = {
     # deletreadas y la voz trabada) y vacía esa lista antes de cada medición, igual que hace video.cmd_tiempos. No es una
     # extensión (no cambia qué acepta ni cómo se comporta video.py): es el acumulador de resultados de una medición.
     ("video3d.py", "V20_FALLAS", "clear"): "vacía el acumulador de fallas de la voz real antes de medir (como video.cmd_tiempos)",
+    # m586: `probar`/`encuadre` construyen la maqueta con la voz real en una copia ligera (video3d.construir vuelve a medir
+    # la voz): mismo acumulador, misma razón
+    ("video3d_probar.py", "V20_FALLAS", "clear"): "vacía el acumulador antes de construir con la voz real en la copia de prueba",
 }
 METODOS_QUE_MUTAN = ("update", "append", "extend", "insert", "add", "pop", "popitem", "remove", "discard", "clear",
                      "setdefault", "sort", "reverse", "__setitem__", "__delitem__")

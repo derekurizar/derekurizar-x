@@ -207,14 +207,18 @@ if (!A.sin_verificar) {
 }
 
 // ── 2. Guion: el director rellena la plantilla ───────────────────────────────
-const DIRECTOR = `Eres el DIRECTOR de /video-3d en MODO express (lee referencias/roles/video3d-director.md y referencias/roles/video3d-director/express.md). TRABAJO = ${trabajo} · el hecho: «${tema}». ` +
-  `Insumos: python3 scripts/video3d.py digesto ${trabajo} (el hecho, lo que se puede decir con su respaldo y su hora de corte) y ${trabajo}/plantilla.json (la plantilla «${plantilla}»: el guion modelo que rellenas). ` +
+// m585: el director lee su núcleo y SOLO el archivo de express (más correccion.md en una corrección) y pide el digesto de
+// ese modo: antes leía la guía con todos los modos y un digesto de ≈ 20,000 palabras (el catálogo entero y los lugares
+// de todos los sets) para rellenar una plantilla que ya trae su vocabulario.
+const GUIA_DIRECTOR = { guion: guia('video3d-director', 'express'), correccion: guia('video3d-director', 'express', 'correccion') }
+const director = (modo) => `Eres el DIRECTOR de /video-3d en MODO express: ${GUIA_DIRECTOR[modo]}. No leas referencias/flujo-video3d.md ni los archivos de los otros modos. TRABAJO = ${trabajo} · el hecho: «${tema}». ` +
+  `Insumos: python3 scripts/video3d.py digesto ${trabajo} --para director --modo ${modo} (el hecho, lo que se puede decir con su respaldo y su hora de corte, y la ficha completa de lo que la plantilla usa; la de otro tipo: … digesto ${trabajo} --ficha <tipo>) y ${trabajo}/plantilla.json (la plantilla «${plantilla}»: el guion modelo que rellenas). ` +
   (notas ? `PEDIDOS DEL USUARIO (mandan sobre tu criterio, dentro de la plantilla): «${notas}». ` : '')
-const directivaGuion = (extra) => DIRECTOR +
+const directivaGuion = (extra) => director('guion') +
   `MODO GUION EXPRESS, UNA SOLA PASADA: (1) copia plantilla.guion a ${trabajo}/guion.json y rellénalo (voz, titular, marcas, cifras con su \`cifra\`, lugares reales del hecho, \`aviso\`, \`corte_dice\`, \`caption\`, \`plantilla: "${plantilla}"\`), sin cambiar mundos, estilo, hora ni tomas y SIN briefs; ` +
   `(2) escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas que cambian SOLO el titular y la voz de la escena 1 (mismo evento 3D y misma cámara, ± 8 caracteres entre ellos) y déjalos en python3 scripts/video3d.py ganchos ${trabajo} --check; el guion lleva el que mejor cumple R1–R15; ` +
   `(3) itera con python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D; ${DURACION_MIN_S}–${DURACION_MAX_S} s estimados, ≤ ${TECHO_REAL_S} s con la voz real), luego ${STORYBOARD}; mira la hoja; ` +
-  `(4) escribe ${trabajo}/cierres.json con ${CIERRES_N} cierres (c1 = el del guion), cada uno probado en una copia con guion --check. ` +
+  `(4) escribe ${trabajo}/cierres.json con ${CIERRES_N} cierres (c1 = el del guion) y pruébalos con python3 scripts/video3d.py cierres ${trabajo} --probar (cada uno puesto en una copia contra todos los gates; no copies el TRABAJO a mano). ` +
   'Si el hecho NO cabe en la plantilla (pide un mundo o una pieza que no trae), no la fuerces: devuelve cabe: false y di por qué en nota. ' + (extra || '') +
   'Retorno: {archivo, gate: ok|falla, fallas[], escenas, estimado_s, storyboard, briefs: [], cabe, nota, ganchos[]{id, familia, titular, voz}, recomendado (id), gancho_del_guion (id), cierres[]{id, forma, texto, final}}.'
 phase('Guion')
@@ -230,7 +234,7 @@ if (G.cabe === false) return cerrar({ trabajo, tema, veredicto: 'sin_plantilla',
 // ── 3. Crítica: una pasada ───────────────────────────────────────────────────
 phase('Crítica')
 const C = await rol(
-  `MODO 3D (${guia('video-critico', '3d')}), «Modo express»: TRABAJO = ${trabajo} · el hecho: «${tema}». UNA sola pasada. Lee ${trabajo}/guion.json, ${trabajo}/ganchos.json, python3 scripts/video3d.py digesto ${trabajo} (lo que se puede decir, con su respaldo y su corte) y UNA hoja por mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg. ` +
+  `MODO 3D (${guia('video-critico', '3d')}), «Modo express»: TRABAJO = ${trabajo} · el hecho: «${tema}». UNA sola pasada. Lee ${trabajo}/guion.json, ${trabajo}/ganchos.json, python3 scripts/video3d.py digesto ${trabajo} --para critico (lo que se puede decir, con su respaldo y su corte) y UNA hoja por mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg. ` +
     'Coteja cada frase y cada cosa dibujada con lo verificado: lo que bloquea es lo que el modo express dice (afirmar de más, preliminar sin corte, sin atribuir, alarma, culpa, un menor, morbo, daños o víctimas dibujados sin hecho). ' +
     `OFICIO (3C14, m615): corre python3 scripts/video3d.py efectos ${trabajo} (cada efecto con su segundo, los eventos SIN sonido y el silencio más largo) y mira UNA vez la hoja 4:5 del storyboard, ${trabajo}/storyboard_4x5/hoja_4x5.jpg (la deja el paso storyboard junto a la 9:16; si falta: python3 scripts/video3d.py storyboard ${trabajo} --formato 4:5 --sin-escenas, que no toca las hojas 9:16; se revisa igual que la 9:16 y, si en ella un mundo sale cortado o vacío, su hoja 4:5 está en ${trabajo}/escenas_4x5/<tramo>/hoja_4x5.jpg): ¿suena el evento del cuadro cero?, ¿se lee cada texto sobre su fondo?, ¿algún rótulo queda a medio apagar?, ¿la cámara frena a mitad de un movimiento?, ¿hay media pantalla vacía?, ¿el 4:5 corta o tapa algo? ` +
     `Puntúa el guion y cada mundo de cerca en \`escenas[]\` (${PUNTAJES_ESCENA.join(', ')}; 1–5, con que_falta), recomienda UN gancho de los ${CANDIDATOS} (gancho_recomendado) y escribe las faltas con su arreglo exacto (de texto, marcas, cifras o cámara: nunca una pieza ni un mundo nuevo). Escribe ${trabajo}/critica.json. ` +
@@ -239,7 +243,7 @@ const C = await rol(
 let pendientes = (C.faltas || []).filter((x) => x.gravedad === 'bloquea')
 if (pendientes.length) {
   log(`Crítica: ${pendientes.length} falta(s) que bloquean → una corrección del director.`)
-  G = await conRep('Corrección express', (fallos) => rol(DIRECTOR +
+  G = await conRep('Corrección express', (fallos) => rol(director('correccion') +
     `MODO CORRECCIÓN EXPRESS: el guion ya existe; aplica SOLO estas faltas del crítico, con su arreglo, sin salirte de la plantilla ni cambiar el evento del cuadro cero: ${JSON.stringify(pendientes)}. ` +
     `Si tocas la voz de la escena 1, actualiza los ${CANDIDATOS} ganchos; si tocas el cierre, los ${CIERRES_N} cierres. Deja python3 scripts/video3d.py guion ${trabajo} --check en 0, y storyboard y hojas al día. ` +
     (fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : '') +
@@ -267,9 +271,9 @@ if (ELIGE_USUARIO && !(gancho && cierre)) {
 const ganchoFinal = gancho || G.gancho_del_guion || recomendado, cierreFinal = cierre || 'c1'
 if ((ganchoFinal && ganchoFinal !== G.gancho_del_guion) || cierreFinal !== 'c1') {
   phase('Antes de la voz')
-  G = await conRep('Antes de la voz', (fallos) => rol(DIRECTOR +
+  G = await conRep('Antes de la voz', (fallos) => rol(director('correccion') +
     `MODO ANTES DE LA VOZ: el usuario eligió el gancho «${ganchoFinal}» y el cierre «${cierreFinal}» (un id de ${trabajo}/cierres.json, o el texto que dictó: entonces ponlo tal cual). ` +
-    `Pon el gancho con python3 scripts/video3d.py ganchos ${trabajo} --usar ${/^g\d+$/.test(ganchoFinal) ? ganchoFinal : '<id>'} (si dictó un texto, escríbelo en la escena 1 sin cambiar su evento ni su cámara), pon el cierre en la escena de cierre (\`texto\` y \`final\`) y rehaz los captions desde ese cierre, con su hora de corte. Nada más cambia. ` +
+    `Pon el gancho con python3 scripts/video3d.py ganchos ${trabajo} --usar ${/^g\d+$/.test(ganchoFinal) ? ganchoFinal : '<id>'} (si dictó un texto, escríbelo en la escena 1 sin cambiar su evento ni su cámara), pon el cierre con python3 scripts/video3d.py cierres ${trabajo} --usar <id> (si dictó un texto, en la escena de cierre: \`texto\` y \`final\`) y rehaz los captions desde ese cierre, con su hora de corte. Nada más cambia. ` +
     `Deja python3 scripts/video3d.py guion ${trabajo} --check en 0 y el storyboard al día. ` + (fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : '') +
     'Retorno: el mismo de MODO GUION EXPRESS.',
     { agentType: 'video3d-director', schema: S.guion, phase: 'Antes de la voz', label: 'antes-de-la-voz' }),

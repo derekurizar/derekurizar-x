@@ -27,7 +27,7 @@ hogares o menos de 1 % (P5), un dato dentro de otro (P6), flujos de un año (P7)
    desglose (si suman 100, que sumen) en la misma edición de la fuente.» Suma con `video3d.py datos --sumar`.
 4. **La forma:** `python3 scripts/video3d.py forma <TRABAJO>` → `forma.json` (escenas posibles y los únicos números que
    el pueblo puede mostrar). Si falla, falta forma: vuelve a la investigación por el desglose o cambia de tema.
-5. **Workflow `video3d`** como en /video-3d, con `angulo`: «MODO pueblo: lee referencias/roles/video3d-director/pueblo.md
-   y <TRABAJO>/forma.json; la escena es <la que eligió la forma>» (más lo que pida el usuario). El usuario elige gancho y
-   cierre (regla 11). `guion --check` corre además los gates PB (cada número del pueblo sale de una cifra verificada).
+5. **Workflow `video3d`** como en /video-3d, con `modo: "pueblo"`: el director lo recibe como su guía de saga
+   (`referencias/roles/video3d-director/pueblo.md`) y su digesto trae la forma del dato (`<TRABAJO>/forma.json`) con la
+   escena que eligió. `angulo` es solo para lo que pida el usuario (m585). El usuario elige gancho y cierre (regla 11). `guion --check` corre además los gates PB (cada número del pueblo sale de una cifra verificada).
 6. Voz, tiempos, render, montaje, entrega, memoria y costo: igual que /video-3d (la entrega guarda `modo: pueblo`).

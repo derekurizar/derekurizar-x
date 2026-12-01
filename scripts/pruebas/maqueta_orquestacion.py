@@ -11,6 +11,9 @@ Rápidas (sin render, < 5 s):
   3. video3d.js: para en elegir_gancho, devuelve cierres, usa agentRol/conReparacion/guia, lee el catálogo, ≤ 3
      constructores a la vez; plano.js: la fase del constructor es opcional y acotada (una vez).
   4. Los dos agentes nuevos existen con su modelo y herramientas, y sus guías también.
+  5. m585 · el director por modo: cada modo que piden video3d.js y express.js (guia('video3d-director', …)) tiene su archivo
+     con su apartado «Herramientas» y su fila en el núcleo; ninguna directiva ni el agente mandan leer flujo-video3d.md
+     ni piden el digesto entero. Negativos: un modo sin archivo, la directiva de antes y un digesto sin --modo fallan.
 Con --render: además la pureza muerde (un módulo que acumula estado entre cuadros) y pasa en eventos/onda (≈ 30 s).
 
 Uso: python3 scripts/pruebas/maqueta_orquestacion.py [--render]   · exit 0 ok · 1 falla
@@ -111,7 +114,8 @@ def sin_tipos_a_mano():
     ok(len(tipos) >= 5, "el catálogo está vacío o casi: corre maqueta3d.py catalogo --registrar")
     archivos = [".claude/workflows/video3d.js", ".claude/workflows/plano.js", ".claude/agents/video3d-director.md",
                 ".claude/agents/maqueta-constructor.md", "referencias/roles/video3d-director.md", "referencias/roles/maqueta-constructor.md",
-                "referencias/roles/video-realizador.md", "referencias/roles/video-critico/3d.md", "referencias/roles/explica-editor.md"]
+                "referencias/roles/video-realizador.md", "referencias/roles/video-critico/3d.md", "referencias/roles/explica-editor.md",
+                ".claude/workflows/express.js"] + ["referencias/roles/video3d-director/%s.md" % m for m in MODOS_DIRECTOR]
     for r in archivos:
         if not ok(os.path.isfile(os.path.join(RAIZ, r)), "falta %s" % r):
             continue
@@ -122,8 +126,65 @@ def sin_tipos_a_mano():
         for n, ln in enumerate(src.splitlines(), 1):
             con_tilde = set(re.findall(r"`([a-z_]+)`", ln)) & tipos
             ok(len(con_tilde) < 3, "%s:%d lista tipos del catálogo a mano (%s): que lea `maqueta3d.py catalogo`" % (r, n, ", ".join(sorted(con_tilde))))
-        if r.endswith((".js", "director.md", "constructor.md", "realizador.md")):
+        if r.endswith(("video3d.js", "plano.js", "director.md", "constructor.md", "realizador.md")):
             ok("catalogo" in src, "%s no manda a leer el catálogo (maqueta3d.py catalogo)" % r)
+
+
+# m585 · los modos del director: el núcleo y UN archivo por modo (más `mundos`, que comparten los modos que arman lo que se ve)
+MODOS_DIRECTOR = ("direccion", "mundos", "ganchos", "guion", "correccion", "cierres")
+ROL_DIRECTOR = "video3d-director"
+
+
+def revisar_guias_director(fuentes, agente, nucleo, existe):
+    """fuentes: {workflow: código} · agente: .claude/agents/video3d-director.md · nucleo: referencias/roles/video3d-director.md ·
+    existe(modo) → ¿está referencias/roles/video3d-director/<modo>.md? → [fallas]"""
+    f, pedidos = [], set()
+    for nombre, src in fuentes.items():
+        for modos in re.findall(r"guia\('%s'((?:,\s*'[a-z0-9-]+')+)\)" % ROL_DIRECTOR, src):
+            for modo in re.findall(r"'([a-z0-9-]+)'", modos):
+                pedidos.add(modo)
+                if not existe(modo):
+                    f.append("%s pide guia('%s', '%s') y referencias/roles/%s/%s.md no existe" % (nombre, ROL_DIRECTOR, modo, ROL_DIRECTOR, modo))
+        if not re.search(r"guia\('%s'," % ROL_DIRECTOR, src):
+            f.append("%s: el director no recibe su guía con guia('%s', <modo>) (núcleo + solo su modo)" % (nombre, ROL_DIRECTOR))
+        if re.search(r"\blee [^`'\n]{0,160}referencias/flujo-video3d\.md", src):
+            f.append("%s: una directiva vuelve a mandar leer referencias/flujo-video3d.md entero" % nombre)
+        if re.search(r"lee referencias/roles/%s\.md(?! \(el núcleo\))" % ROL_DIRECTOR, src):
+            f.append("%s: una directiva manda leer la guía del director sin decir su modo" % nombre)
+        if re.search(r"video3d\.py digesto \$\{trabajo\}(?! --(para|ficha|lugares))", src):
+            f.append("%s: una directiva pide el digesto entero (sin --para ni --modo)" % nombre)
+    faltan = [m for m in MODOS_DIRECTOR if m not in pedidos and any("video3d.js" in n for n in fuentes)]
+    if faltan:
+        f.append("video3d.js no pide los modos %s del director" % ", ".join(faltan))
+    for modo in sorted(pedidos | set(MODOS_DIRECTOR)):
+        if existe(modo) and ("`%s.md`" % modo) not in nucleo:
+            f.append("el núcleo del director no tiene la fila de %s.md" % modo)
+    if re.search(r"\blee\b[^.]{0,200}`referencias/flujo-video3d\.md`", agente) and not re.search(r"No leas `referencias/flujo-video3d\.md`", agente):
+        f.append("el agente video3d-director vuelve a mandar leer referencias/flujo-video3d.md")
+    if "--para director --modo" not in agente:
+        f.append("el agente video3d-director no pide el digesto de su modo (--para director --modo)")
+    return f
+
+
+def guias_por_modo():
+    carpeta = os.path.join(RAIZ, "referencias", "roles", ROL_DIRECTOR)
+    existe = lambda m: os.path.isfile(os.path.join(carpeta, m + ".md"))   # noqa: E731
+    fuentes = {n: leer(".claude/workflows/" + n) for n in ("video3d.js", "express.js")}
+    agente, nucleo = leer(".claude/agents/video3d-director.md"), leer("referencias/roles/video3d-director.md")
+    for x in revisar_guias_director(fuentes, agente, nucleo, existe):
+        ok(False, "m585 · " + x)
+    for m in sorted(n[:-3] for n in os.listdir(carpeta) if n.endswith(".md")):
+        ok(re.search(r"^## Herramientas$", leer("referencias/roles/%s/%s.md" % (ROL_DIRECTOR, m)), re.M), "m585 · %s.md no tiene su apartado «## Herramientas»" % m)
+    ok("referencias/flujo-video3d.md" in nucleo and re.search(r"No leas `referencias/flujo-video3d\.md`", nucleo), "m585 · el núcleo dice que el director no lee flujo-video3d.md")
+    # negativos: la revisión muerde
+    ok(any("cierres.md no existe" in x for x in revisar_guias_director(fuentes, agente, nucleo, lambda m: m != "cierres")), "m585 negativo: un modo del workflow sin su archivo debería fallar")
+    vieja = {"video3d.js": fuentes["video3d.js"] + "\nconst X = `Eres el DIRECTOR de /video-3d (lee referencias/roles/video3d-director.md y referencias/flujo-video3d.md). Insumo: python3 scripts/video3d.py digesto ${trabajo} (trae el catálogo). `\n"}
+    fv = revisar_guias_director(vieja, agente, nucleo, existe)
+    ok(any("flujo-video3d.md entero" in x for x in fv) and any("sin decir su modo" in x for x in fv) and any("digesto entero" in x for x in fv),
+       "m585 negativo: la directiva de antes (guía entera, flujo entero, digesto entero) debería fallar por las tres cosas: %s" % fv)
+    ok(any("no pide el digesto de su modo" in x for x in revisar_guias_director(fuentes, agente.replace("--para director --modo", "--modo"), nucleo, existe)),
+       "m585 negativo: un agente que no pide el digesto de su modo debería fallar")
+    ok(any("fila de guion.md" in x for x in revisar_guias_director(fuentes, agente, nucleo.replace("`guion.md`", "guion"), existe)), "m585 negativo: un modo sin su fila en el núcleo debería fallar")
 
 
 def workflows():
@@ -161,6 +222,7 @@ def main():
     sin_tipos_a_mano()
     workflows()
     agentes()
+    guias_por_modo()
     if "--render" in sys.argv:
         pureza_render()
     for f in FALLAS:

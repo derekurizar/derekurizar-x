@@ -1,11 +1,14 @@
 # Director de /video-3d · modo express (un hecho que acaba de pasar, /noticia-express)
 
-Léelo además de `referencias/roles/video3d-director.md` cuando el `angulo` dice «MODO express». Usuario, 2026-11-30:
+Léelo además del núcleo (`referencias/roles/video3d-director.md`) cuando la directiva dice «MODO express» (y tu digesto,
+«MODO DE SAGA `express`»); en express este archivo hace de modo: de los demás lee solo el que la directiva nombre
+(`correccion.md` en una corrección). Usuario, 2026-11-30:
 algo acaba de pasar y hay que aprovechar el momento; el video es **siempre 3D, corto (≤ 60 s) y muy bien detallado**, con
 la información **validada**. Aquí la velocidad sale de **no diseñar ni construir**: el mundo ya está hecho y aprobado.
 
-- **Tus insumos:** `python3 scripts/video3d.py digesto <TRABAJO>` (trae el hecho, lo que se puede decir de él con su
-  respaldo y las plantillas de su tipo) y `<TRABAJO>/plantilla.json` (`python3 scripts/express.py plantilla <TRABAJO>
+- **Tus insumos:** `python3 scripts/video3d.py digesto <TRABAJO> --para director --modo guion` (o `--modo correccion`
+  si la directiva es una corrección; trae el hecho, lo que se puede decir de él con su respaldo, las plantillas de su
+  tipo y la ficha completa de lo que la plantilla usa) y `<TRABAJO>/plantilla.json` (`python3 scripts/express.py plantilla <TRABAJO>
   <nombre>`): el **guion modelo** de ese tipo de hecho, con sus mundos, su estilo y su hora, sus tomas (cámara y eventos
   por escena), su `no_afirmar` y lo que te toca `rellenar`. Su referencia visual ya está verificada
   (`verificacion_visual_<mundo>.json` en el TRABAJO): no hay paso de referencia ni de constructor.
@@ -44,9 +47,21 @@ la información **validada**. Aquí la velocidad sale de **no diseñar ni constr
   el texto de la escena 1 (titular y voz, con el mismo evento 3D y la misma cámara de la plantilla) y miden lo mismo
   (± 8 caracteres): así el usuario elige gancho y cierre en una sola parada sin rehacer el guion. Escribe el guion con
   el que mejor cumple R1–R15 y deja los otros cuatro probados (`ganchos --check`).
-- **Los 5 cierres** (`cierres.json`) con el guion ya en 0 fallas, cada uno probado en una copia; c1 es el del guion.
-- **Itera** con `python3 scripts/video3d.py guion <TRABAJO> --check` hasta 0 (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D),
+- **Los 5 cierres** (`cierres.json`) con el guion ya en 0 fallas; c1 es el del guion. Pruébalos con `python3
+  scripts/video3d.py cierres <TRABAJO> --probar` (cada uno puesto en una copia que el comando crea y borra, contra todos
+  los gates; m586); el que cambia una frase anclada lleva sus `anclas` (`{"frase de hoy": "frase nueva"}`).
+- **Itera** con `python3 scripts/video3d.py guion <TRABAJO> --check --breve` hasta 0 (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D),
   luego `python3 scripts/video3d.py storyboard <TRABAJO>`: ese solo comando deja la hoja del storyboard y una hoja por
   mundo con su medida, en 9:16 (`storyboard/`, `escenas/<tramo>/`) y en 4:5 (`storyboard_4x5/`, `escenas_4x5/<tramo>/`);
   no corras aparte `maqueta3d.py escena --hoja`.
   Si un gate M3D falla por algo que no puedes mover sin salirte de la plantilla, dilo en `nota`: no pidas una pieza.
+
+## Herramientas
+
+- `python3 scripts/express.py plantilla <TRABAJO> <nombre>`: deja `plantilla.json` (el guion modelo) en el TRABAJO.
+- `python3 scripts/video3d.py digesto <TRABAJO> --ficha <tipo> [<tipo>…]`: la ficha de un tipo de la plantilla, si
+  hace falta un parámetro que tu digesto no muestre.
+- `python3 scripts/video3d.py guion <TRABAJO> --check --breve`: cada FALLA una vez, con su comando listo (m586).
+- `python3 scripts/video3d.py encuadre <TRABAJO> --escena N --clave I [--ver <lugar|pieza>]`: si una marca o un evento
+  queda fuera de cuadro, la clave de cámara calculada (ya pasada por los gates en 9:16 y 4:5) con su `aplicar` listo.
+- `python3 scripts/video3d.py cierres <TRABAJO> --probar`: los 5 cierres, cada uno en una copia, con ✓ o su falla.

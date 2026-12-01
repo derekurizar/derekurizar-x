@@ -1,7 +1,8 @@
 # Director de /video-3d · modo hipótesis («¿Qué pasaría si…?»)
 
-Léelo además de `referencias/roles/video3d-director.md` cuando el tema es un escenario que no ha ocurrido (formato 5 del
-banco `ideas/video-3d.md`, o un tema que pregunta «qué pasaría si»). Usuario, 2026-11-18: un caso hipotético se cuenta
+Léelo además del núcleo (`referencias/roles/video3d-director.md`) y del archivo de tu modo cuando la directiva («GUÍA
+DE SAGA») o tu digesto («MODO DE SAGA») dicen `hipotesis`: el tema es un escenario que no ha ocurrido (formato 5 del
+banco `ideas/video-3d.md`, o un tema que pregunta «qué pasaría si») y su verificación trae `escenario.papel`. Usuario, 2026-11-18: un caso hipotético se cuenta
 como hipótesis de punta a punta; no se ancla en una fecha del pasado.
 
 - **El gancho va en condicional y sin fecha:** el evento del cuadro cero es el escenario («si se fuera la luz en todo el
@@ -18,3 +19,8 @@ como hipótesis de punta a punta; no se ancla en una fecha del pasado.
 - **Lo que se dibuja también es hipótesis:** un apagón que se extiende, una isla que vuelve, un alcance; el titular o
   el aviso lo dicen («Escenario», «Así sería»). Nada de lo dibujado como escenario lleva fecha.
 - **El cierre** dice la consecuencia del escenario (qué queda en juego), no el precedente.
+
+## Herramientas
+
+- Tu digesto (`--para director --modo <tu modo>`) trae las cifras; el `escenario.papel` de cada hecho está en los
+  `verificacion_<eje>.json` de los agentes `hipotesis-*`: lee de ahí solo los hechos que vayas a anclar.

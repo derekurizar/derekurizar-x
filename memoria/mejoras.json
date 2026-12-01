@@ -6248,7 +6248,7 @@
       "archivo": "scripts/video3d.py",
       "problema": "Con la voz real una escena quedó en 6.2 s y dos fallas dependían una de otra (M3D13 de un evento y M3D4 de una marca): cada ajuste suelto fallaba por la otra y se deshacía, y `--borrar` no se puede combinar con `--set`.",
       "propuesta": "Que `aplicar` acepte varias operaciones en un solo ajuste (`--borrar` de un elemento junto con `--set ELEMENTO@…`), o que solo deshaga cuando aparece una falla NUEVA.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m569",
@@ -6325,7 +6325,7 @@
       "archivo": "scripts/maqueta_tramos.py:283-304 · scripts/maqueta3d.py:2296-2298",
       "problema": "R1 · La capa 2D (subtítulos, cifras, titulares, cierre) se dibuja en una segunda pasada completa de HyperFrames sobre la placa ya unida. Medido en 30 videos: se lleva el 54 % del render en 9:16 y el 60 % en 4:5 (≈ 135 ms por cuadro la capa frente a ≈ 51 ms un tramo 3D); los dos videos de un solo mundo, que la dibujan junto al 3D, tardan 2.8–3.1 s de render por segundo de video frente a 6–13 s.",
       "propuesta": "Que cada tramo dibuje la capa global en su propio render con el tiempo absoluto (motor.js ya llama __capa(t) por cuadro; el corrimiento existe en _corre y _ventana) y una sola codificación final. Ganancia estimada: −45–55 % del paso render (6–8 min por video de 100 s). Riesgo: las transiciones «oscuro» (22 de 112) piden pintar el velo en el navegador bajo la capa; alternativa: capa sola con alfa y composición en ffmpeg. Con piloto y comparación de cuadros.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m576",
@@ -6336,7 +6336,7 @@
       "archivo": "scripts/producir.py:93 · scripts/maqueta_tramos.py · scripts/mesa_tramos.py (huella)",
       "problema": "R2 · No hay caché por tramo en 3D, y el paso render depende de la huella de guion.json y locucion.json enteros: `aplicar --elemento caption`, que no cambia un píxel, re-renderiza los dos formatos (≈ 15 min). Si falla el 4:5, al reanudar se rehace también el 9:16. Rastro en disco: café 21 carpetas de tramo para 9 tramos, chixoy 12 para 7.",
       "propuesta": "Huella por tramo con la receta de mesa_tramos.huella (sub-maqueta de partir(), motor.js, capa.js, módulos y set usados, estilos.json, versión de HyperFrames, formato) y tramos guardados por huella; render atado al sha de maqueta.json; cada formato marcado como hecho por separado. Ningún píxel cambia.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m577",
@@ -6413,7 +6413,7 @@
       "archivo": ".claude/workflows/video3d.js:561-567,578-582,626-636",
       "problema": "O1 · El Workflow se detiene 2.9 veces por pieza y un tercio de esas paradas no son decisiones del usuario: faltan_datos (7 de 26 corridas), construir (5 de 26) y corregir con arreglos ya probados (3–4 de 26). Cada una es una ronda de reanudar con riesgo de copiar mal los argumentos.",
       "propuesta": "Resolverlas dentro del Workflow: un verificador que corre `datos --sumar` (patrón de express.js:174), una vuelta más de construir() con tope de 1, y aplicar los arreglos probados como hace /historia. De ≈ 2.9 a ≈ 2.3 paradas; el usuario sigue eligiendo gancho y cierre.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m584",
@@ -6435,7 +6435,7 @@
       "archivo": ".claude/workflows/video3d.js:212-213,74-77 · .claude/agents/video3d-director.md · scripts/video3d.py (digesto)",
       "problema": "O3 · Cada director (222 agentes medidos) lee ≈ 20,000 palabras de digesto (el catálogo entero de 217 entradas, 13,267 palabras, y los 1,053 lugares de los 5 sets) más 11,500 de guías con todos los modos (roles/video3d-director.md y flujo-video3d.md completos). El digesto no cabe en una salida y el agente lo recorre con grep (4.96 por agente).",
       "propuesta": "Digesto por modo (`digesto --para director --modo direccion|ganchos|guion|cierres|correccion`, con M3.lineas_catalogo por escala y lugares solo de los sets usados), guía del director partida por modo como video-critico/, quitar la lectura completa de flujo-video3d.md y leer el modo de la saga de video3d.json. ≈ 2.4 M tokens por pieza (inferido).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m586",
@@ -6446,7 +6446,7 @@
       "archivo": "scripts/video3d.py (guion --check, aplicar --sugerir) · scripts/maqueta3d.py · referencias/roles/video3d-director.md:178-186",
       "problema": "O4 · El director prueba contra el gate a ciegas: 24 `guion --check` por guion de mediana (máximo 86), cada turno sobre un contexto de ≈ 138 K. De los 91 ajustes posteriores a la voz, 41 son de cámara (3C11 ×21, M3D4 ×17, M3D5 ×11). No existen `video3d.py cierres` ni `probar`, que /video y /historia sí tienen: el director copia el TRABAJO cinco veces para probar cierres.",
       "propuesta": "`maqueta3d.py encuadre <maqueta> --escena N` que calcule la cámara con las medidas de M3D3/4/6/18/21 antes de escribirla; `guion --check --breve` con solo las FALLA y su comando aplicar listo; `cierres --probar` y `probar --cambios` portados de historia.py. ≈ 3 M por pieza (inferido) y menos retoques de cámara tras la voz.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m587",

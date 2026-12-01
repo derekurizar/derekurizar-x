@@ -14,6 +14,14 @@ que depende la caché al reanudar (posicional por directiva y opciones).
                     nada (aviso); faltan_datos fuera del primer guion se reanuda con un reintento, no con otro args.datos
   3C14 (m615)       el esquema de la crítica admite 3C14 y rechaza 3C15; el crítico recibe `video3d.py efectos` y la hoja 4:5
   capas (m594)      con el estilo plano, elegir_gancho trae `capas_plano` y el marcador en reanudar.pistas
+  por modo (m585)   cada directiva del director nombra SOLO los archivos de su modo y pide el digesto de ese modo; ninguna manda
+                    leer flujo-video3d.md; la saga llega por args.modo como guía (no como pedido del usuario); el crítico pide
+                    `digesto --para critico`; negativo: args.modo que no es una saga
+  dentro (m583)     tres paradas que no son del usuario se resuelven dentro, cada una con (a) el camino que se resuelve, (b) el
+                    tope agotado, que devuelve la parada de siempre, y (c) al reanudar, las directivas anteriores no cambian:
+                    faltan_datos (un verificador suma lo que falta y el guion se repite; sin web no hay verificador),
+                    construir (una vuelta más del constructor) y corregir con arreglos ya probados (se aplican; lo que el
+                    guion no acepta va a `mejoras`)
   núcleo (m594)     video3d.js y express.js llevan el bloque común sin la verificación mecánica ni el rechequeo, y sin el
                     esquema S.rechequeo de relleno; los demás workflows lo llevan entero; el bloque <reanudar> es idéntico
                     en los dos
@@ -157,6 +165,27 @@ RNX = {"guion-express": GUION_NX,
 ANX = {"trabajo": TX, "tema": "Sismo de prueba", "plantilla": "sismo", "sin_verificar": True}
 
 
+# m583: lo que devuelven los agentes en los tres caminos que ahora se resuelven dentro del Workflow
+GUION_FALTA = dict(GUION_MAL, faltan_datos=["1541 · escena 2"], archivo_datos=T + "/faltan.json")
+VERIF_OK = {"archivo": T + "/verificacion_faltantes.json", "sumadas": ["1541 · anio-1541"], "sin_verificar": []}
+VERIF_PARCIAL = {"archivo": T + "/verificacion_faltantes.json", "sumadas": [], "sin_verificar": ["1541 · ninguna fuente trae el año"]}
+BRIEF = {"id": "b1", "mundo": "finca", "clase": "pieza", "escala": "esquema", "que_se_ve": "una ladera", "frase": "La ladera cedió."}
+GUION_M3D = dict(GUION, gate="falla", fallas=["M3D16 tramo finca: el cuadro va vacío (18 %)"], briefs=[BRIEF])
+MOD_OK = {"tipo": "laderax", "clase": "pieza", "check": "ok", "registrado": True, "reutilizado": False, "ejemplo": {"id": "ladera", "tipo": "laderax"}}
+MOD_MAL = {"tipo": "laderax", "clase": "pieza", "check": "falla", "registrado": False, "reutilizado": False, "fallas": ["la hoja sale vacía"]}
+
+
+def falta_bloquea(n, probado=True):
+    f = {"escena": n, "regla": "3C2", "gravedad": "bloquea", "que": "la escena %d no muestra lo que dice" % n, "arreglo": "aplicar --escena %d --elemento camara:0 --set azimut=20" % n}
+    if probado is not None:
+        f["probado"] = probado
+    return f
+
+
+def critica_corregir(vuelta, faltas):
+    return {"archivo": T + "/critica.json", "vuelta": vuelta, "veredicto": "corregir", "puntajes": PUNTAJES, "faltas": faltas}
+
+
 def marcador(v):
     return isinstance(v, str) and re.fullmatch(r"<[^<>]+>", v) is not None
 
@@ -188,6 +217,41 @@ def main():
         {"nombre": "faltan-antes-voz", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", cierre="c3"),
          "respuestas": dict(R3D, **{"antes-de-la-voz": dict(GUION_MAL, faltan_datos=["1541 · escena 2"])})},
         {"nombre": "plano", "archivo": "video3d.js", "args": A3D, "respuestas": dict(R3D, direccion=direccion("plano"))},
+        # m585: la saga llega por args.modo (o por un angulo antiguo «MODO relieve…»); negativo: un modo que no es una saga
+        {"nombre": "saga", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", modo="pueblo"), "respuestas": R3D},
+        {"nombre": "saga-angulo", "archivo": "video3d.js", "args": dict(A3D, angulo="MODO relieve: lee la guía y forma.json"), "respuestas": R3D},
+        {"nombre": "saga-mala", "archivo": "video3d.js", "args": dict(A3D, modo="express"), "respuestas": R3D},
+        # m583 · faltan_datos: se resuelve dentro · lo no verificado no entra · tope agotado · sin web no hay verificador
+        {"nombre": "datos-dentro", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_OK, "guion-datos": GUION})},
+        {"nombre": "datos-parcial", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_PARCIAL, "guion-datos": GUION})},
+        {"nombre": "datos-agotado", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_OK, "guion-datos": GUION_FALTA})},
+        {"nombre": "datos-sin-web", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", sin_web=True),
+         "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_OK, "guion-datos": GUION})},
+        {"nombre": "datos-antes-voz", "archivo": "video3d.js", "args": dict(A3D, gancho="g2", cierre="c3"),
+         "respuestas": dict(R3D, **{"antes-de-la-voz": GUION_FALTA, "verificador-faltantes-antes-de-la-voz": VERIF_OK, "antes-de-la-voz-datos": GUION})},
+        # m583 · construir: una vuelta más del constructor dentro · el constructor no entrega a la primera · tope agotado
+        {"nombre": "construir-dentro", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, guion=GUION_M3D, **{"constructor-b1": MOD_OK, "guion-construido": GUION_M3D, "guion-construido-2": GUION})},
+        {"nombre": "construir-reintenta", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, guion=GUION_M3D, **{"constructor-b1": [MOD_MAL, MOD_OK], "guion-construido-2": GUION})},
+        {"nombre": "construir-agotado", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, guion=GUION_M3D, **{"constructor-b1": MOD_OK, "guion-construido": GUION_M3D, "guion-construido-2": GUION_M3D})},
+        # m583 · corregir: la última crítica solo bloquea con arreglos probados · uno no entra · uno sin probar · el gate los rechaza
+        {"nombre": "probados-dentro", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3), falta_bloquea(5)]),
+                                    "arreglos-probados": dict(GUION, aplicadas=[3, 5], sin_aplicar=[])})},
+        {"nombre": "probados-parcial", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3), falta_bloquea(5)]),
+                                    "arreglos-probados": dict(GUION, aplicadas=[3], sin_aplicar=[2], fallas=["SIN APLICAR: el arreglo de la escena 5 rompe M3D4"])})},
+        {"nombre": "probados-sin-probar", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3), falta_bloquea(5, None)]),
+                                    "arreglos-probados": GUION})},
+        {"nombre": "probados-rechazados", "archivo": "video3d.js", "args": dict(A3D, gancho="g2"),
+         "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3)]),
+                                    "arreglos-probados": GUION_MAL})},
         {"nombre": "nx-parada", "archivo": "express.js", "args": ANX, "respuestas": RNX},
         {"nombre": "nx-rechazado", "archivo": "express.js", "args": ANX, "respuestas": dict(RNX, **{"guion-express": dict(GUION_NX, gate="falla", fallas=["NX7 62 s"])})},
     ])
@@ -251,6 +315,87 @@ def main():
     ok(pl.get("veredicto") == "elegir_gancho" and "plano" in str(pl.get("capas_plano")) and marcador((pl.get("reanudar") or {}).get("pistas")),
        "con el estilo plano, elegir_gancho trae capas_plano y el marcador en reanudar.pistas: %s" % pl.get("reanudar"))
 
+    # ── m585 · el director por modo ──
+    de = {x["label"]: x for x in c["llamadas"]}
+    for etiqueta, archivos, modo in (("direccion", "SOLO direccion.md y mundos.md", "direccion"), ("ganchos", "SOLO ganchos.md", "ganchos"),
+                                     ("guion", "SOLO guion.md y mundos.md", "guion"), ("cierres", "SOLO cierres.md", "cierres")):
+        pr = de.get(etiqueta, {}).get("prompt", "")
+        ok("referencias/roles/video3d-director.md (el núcleo)" in pr and archivos in pr and ("--para director --modo %s " % modo) in pr,
+           "m585: la directiva «%s» nombra el núcleo, %s y el digesto --modo %s: %s" % (etiqueta, archivos, modo, pr[:260]))
+    todas = [x for k in R for x in R[k]["llamadas"] if x["agentType"] == "video3d-director"]
+    ok(todas and all("--para director --modo " in x["prompt"] and "SOLO " in x["prompt"] for x in todas), "m585: TODA directiva del director pide el digesto de su modo y nombra solo sus archivos")
+    ok(not any(re.search(r"\blee [^.]{0,120}referencias/flujo-video3d\.md", x["prompt"]) for k in R for x in R[k]["llamadas"]),
+       "m585: ninguna directiva manda leer referencias/flujo-video3d.md")
+    ok(not any(re.search(r"video3d\.py digesto \S+(?! --(para|ficha|lugares))\s*[(:]", x["prompt"]) for k in R for x in R[k]["llamadas"]),
+       "m585: nadie pide ya el digesto entero (siempre --para, --ficha o --lugares)")
+    ok("--para critico" in de.get("seleccion-1", {}).get("prompt", ""), "m585: la selección lee el digesto del crítico (--para critico)")
+    ok("GUÍA DE SAGA" not in de["guion"]["prompt"] and "«MODO DE SAGA»" in de["guion"]["prompt"], "m585: sin args.modo, la directiva manda a mirar la primera línea del digesto («MODO DE SAGA»)")
+    sg = {x["label"]: x["prompt"] for x in R["saga"]["llamadas"]}
+    ok(all("pueblo.md" in sg.get(k, "") and "GUÍA DE SAGA «pueblo»" in sg.get(k, "") and "no un pedido del usuario" in sg.get(k, "") and "PEDIDOS DEL USUARIO" not in sg.get(k, "")
+           for k in ("direccion", "ganchos", "guion", "cierres")), "m585: con args.modo = pueblo cada directiva del director nombra pueblo.md como guía de saga, no como pedido del usuario")
+    ok("relieve.md" in (R["saga-angulo"]["llamadas"] or [{}])[0].get("prompt", ""), "m585: un angulo antiguo «MODO relieve…» se sigue entendiendo como la saga")
+    ok("args.modo" in (R["saga-mala"].get("error") or "") and not R["saga-mala"]["llamadas"], "m585 negativo: args.modo = express falla antes de lanzar un agente: %s" % (R["saga-mala"].get("error") or R["saga-mala"].get("retorno")))
+
+    # ── m583 · faltan_datos se resuelve dentro ──
+    dd = R["datos-dentro"]
+    rd = dd.get("retorno") or {}
+    ok(rd.get("veredicto") == "elegir_cierre" and [x["label"] for x in dd["llamadas"]] == ["direccion", "ganchos", "seleccion-1", "guion", "verificador-faltantes", "guion-datos", "critica-1", "cierres"],
+       "m583: al guion le falta un dato → verificador → guion con los datos → sigue hasta elegir_cierre: %s · %s" % (rd.get("veredicto") or dd.get("error"), [x["label"] for x in dd["llamadas"]]))
+    ver = next((x for x in dd["llamadas"] if x["label"] == "verificador-faltantes"), {})
+    ok(ver.get("agentType") == "historia-verificador" and "1541 · escena 2" in ver.get("prompt", "") and ("datos %s --sumar %s/verificacion_faltantes.json" % (T, T)) in ver.get("prompt", "")
+       and "LO QUE NO SE VERIFICA NO ENTRA" in ver.get("prompt", "") and (T + "/faltan.json") in ver.get("prompt", ""),
+       "m583: el verificador recibe lo que falta, el archivo del director, la regla y el `datos --sumar`")
+    gd = next((x["prompt"] for x in dd["llamadas"] if x["label"] == "guion-datos"), "")
+    ok("DATOS VERIFICADOS DENTRO DEL WORKFLOW" in gd and "1541 · anio-1541" in gd and "NO ENTRAN" not in gd, "m583: el guion se repite con lo que el verificador sumó")
+    ok((rd.get("verificado_dentro") or {}).get("guion", {}).get("sumadas") == ["1541 · anio-1541"], "m583: el retorno dice qué se verificó dentro: %s" % rd.get("verificado_dentro"))
+    ok(prefijo_igual(c["llamadas"], dd["llamadas"], 4), "m583: el camino que se resuelve dentro no cambia las directivas anteriores (dirección, ganchos, selección y el primer guion)")
+    gp = next((x["prompt"] for x in R["datos-parcial"]["llamadas"] if x["label"] == "guion-datos"), "")
+    ok("NO ENTRAN: 1541 · ninguna fuente trae el año" in gp and "H37" in gp and (R["datos-parcial"].get("retorno") or {}).get("veredicto") == "elegir_cierre",
+       "m583: lo que no se verifica NO entra: el director reescribe la frase sin eso")
+    da = R["datos-agotado"].get("retorno") or {}
+    ok(da.get("veredicto") == "faltan_datos" and (da.get("reanudar") or {}).get("reintento") == {"guion-datos": 1} and "datos" not in (da.get("reanudar") or {})
+       and [x["label"] for x in R["datos-agotado"]["llamadas"]].count("verificador-faltantes") == 1 and da.get("verificado_dentro"),
+       "m583 tope: si tras UNA vuelta aún falta el dato, vuelve faltan_datos con el reintento de «guion-datos» (un solo verificador): %s" % (da.get("reanudar") or R["datos-agotado"].get("error")))
+    dw = R["datos-sin-web"]
+    ok((dw.get("retorno") or {}).get("veredicto") == "faltan_datos" and marcador(((dw.get("retorno") or {}).get("reanudar") or {}).get("datos"))
+       and not any(x["label"].startswith("verificador") for x in dw["llamadas"]), "m583 negativo: sin web (args.sin_web) no se lanza el verificador y vuelve la parada de siempre")
+    dv = R["datos-antes-voz"]
+    ok((dv.get("retorno") or {}).get("veredicto") == "listo_para_voz" and [x["label"] for x in dv["llamadas"]][-3:] == ["antes-de-la-voz", "verificador-faltantes-antes-de-la-voz", "antes-de-la-voz-datos"],
+       "m583: antes de la voz también se verifica dentro: %s" % ((dv.get("retorno") or {}).get("veredicto") or dv.get("error")))
+
+    # ── m583 · construir: una vuelta más dentro ──
+    cd = R["construir-dentro"]
+    ok((cd.get("retorno") or {}).get("veredicto") == "elegir_cierre" and [x["label"] for x in cd["llamadas"]][3:8] == ["guion", "constructor-b1", "guion-construido", "constructor-b1", "guion-construido-2"],
+       "m583: el guion sigue fallando solo por M3D → una vuelta más del constructor → pasa: %s · %s" % ((cd.get("retorno") or {}).get("veredicto") or cd.get("error"), [x["label"] for x in cd["llamadas"]]))
+    cons = [x["prompt"] for x in cd["llamadas"] if x["label"] == "constructor-b1"]
+    ok(len(cons) == 2 and cons[0] != cons[1] and "vuelta 2" in cons[1] and "M3D16" in cons[1], "m583: el segundo encargo al constructor es otro (dice la vuelta y las fallas M3D)")
+    cr = R["construir-reintenta"]
+    ok((cr.get("retorno") or {}).get("veredicto") == "elegir_cierre" and [x["label"] for x in cr["llamadas"]][3:7] == ["guion", "constructor-b1", "constructor-b1", "guion-construido-2"],
+       "m583: si el constructor no entrega a la primera, tiene una vuelta más: %s" % [x["label"] for x in cr["llamadas"]])
+    ca = R["construir-agotado"].get("retorno") or {}
+    ok(ca.get("veredicto") == "construir" and marcador((ca.get("reanudar") or {}).get("pistas")) and len(ca.get("briefs") or []) == 1
+       and [x["label"] for x in R["construir-agotado"]["llamadas"]].count("constructor-b1") == 2,
+       "m583 tope: tras dos vueltas del constructor vuelve la parada `construir` de siempre: %s" % (ca.get("veredicto") or R["construir-agotado"].get("error")))
+    ok(prefijo_igual(c["llamadas"], cd["llamadas"], 3), "m583: construir dentro no cambia las directivas anteriores")
+
+    # ── m583 · corregir con arreglos ya probados ──
+    pd = R["probados-dentro"]
+    rp = pd.get("retorno") or {}
+    ok(rp.get("veredicto") == "elegir_cierre" and rp.get("aprobado_por") == "arreglos_probados" and rp.get("correcciones_aprobadas") is False
+       and [x["label"] for x in pd["llamadas"]][4:] == ["critica-1", "correccion-1", "critica-2", "arreglos-probados", "cierres"],
+       "m583: la última crítica solo bloquea con arreglos probados → se aplican y sigue a los cierres: %s · %s" % (rp.get("veredicto") or pd.get("error"), [x["label"] for x in pd["llamadas"]]))
+    ap = next((x["prompt"] for x in pd["llamadas"] if x["label"] == "arreglos-probados"), "")
+    ok("TAL CUAL" in ap and '"escena":5' in ap and "sin_aplicar" in ap and "SOLO correccion.md" in ap, "m583: el director recibe los arreglos probados para aplicarlos tal cual")
+    pp = R["probados-parcial"].get("retorno") or {}
+    ok(pp.get("veredicto") == "elegir_cierre" and pp.get("arreglos_sin_aplicar") == 1 and [m.get("escena") for m in pp.get("mejoras") or []] == [5]
+       and (pp.get("mejoras") or [{}])[0].get("gravedad") == "bloquea", "m583: el arreglo que el guion real no aceptó llega a la parada del cierre en `mejoras`: %s" % pp.get("mejoras"))
+    ps = R["probados-sin-probar"]
+    ok((ps.get("retorno") or {}).get("veredicto") == "corregir" and marcador(((ps.get("retorno") or {}).get("reanudar") or {}).get("correcciones_aprobadas"))
+       and not any(x["label"] == "arreglos-probados" for x in ps["llamadas"]), "m583 negativo: con una falta que bloquea SIN probar, la parada `corregir` de siempre (no se aplica nada solo)")
+    pr = R["probados-rechazados"]
+    ok((pr.get("retorno") or {}).get("veredicto") == "corregir" and len((pr.get("retorno") or {}).get("faltas_pendientes") or []) == 1
+       and any("queda «corregir»" in a for a in (pr.get("retorno") or {}).get("avisos") or []), "m583 tope: si el gate rechaza los arreglos probados en el guion real, vuelve `corregir`: %s" % ((pr.get("retorno") or {}).get("veredicto") or pr.get("error")))
+
     # express
     nx = R["nx-parada"]
     rn = nx.get("retorno") or {}
@@ -258,6 +403,9 @@ def main():
        and all((rn.get("reanudar") or {}).get(k) == v for k, v in ANX.items()), "express.js: la parada trae `reanudar` con los dos marcadores: %s" % (rn.get("reanudar") or nx.get("error")))
     critnx = next((x["prompt"] for x in nx["llamadas"] if x["label"] == "critica-express"), "")
     ok("video3d.py efectos " + TX in critnx and "3C14" in critnx, "express.js: el crítico recibe `video3d.py efectos` y la regla 3C14")
+    gnx = next((x["prompt"] for x in nx["llamadas"] if x["label"] == "guion-express"), "")
+    ok("SOLO express.md" in gnx and "--para director --modo guion " in gnx and "--para critico" in critnx,
+       "m585: express.js: el director lee solo express.md y pide el digesto --modo guion; el crítico, --para critico")
     args_nx = args_del_error(R["nx-rechazado"].get("error"))
     ok(args_nx and args_nx.get("reintento") == {"guion-express": 1}, "express.js: el guion rechazado deja los args con su reintento: %s" % (args_nx or R["nx-rechazado"].get("error")))
 
@@ -269,6 +417,19 @@ def main():
         {"nombre": "sin-llenar", "archivo": "video3d.js", "args": sin_llenar, "respuestas": R3D},
         {"nombre": "antes-de-la-voz", "archivo": "video3d.js", "args": con_cierre, "respuestas": R3D},
         {"nombre": "guion-forzado", "archivo": "video3d.js", "args": args_r or {}, "respuestas": R3D},
+        # m583: al reanudar, lo resuelto dentro sale igual (mismas directivas) y solo corre lo nuevo
+        {"nombre": "datos-dentro-cierre", "archivo": "video3d.js", "args": dict(rd.get("reanudar") or {}, cierre="c3"),
+         "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_OK, "guion-datos": GUION})},
+        {"nombre": "datos-agotado-reanuda", "archivo": "video3d.js", "args": da.get("reanudar") or {},
+         "respuestas": dict(R3D, guion=GUION_FALTA, **{"verificador-faltantes": VERIF_OK, "guion-datos": GUION})},
+        {"nombre": "construir-dentro-cierre", "archivo": "video3d.js", "args": dict(((cd.get("retorno") or {}).get("reanudar") or {}), cierre="c2"),
+         "respuestas": dict(R3D, guion=GUION_M3D, **{"constructor-b1": MOD_OK, "guion-construido": GUION_M3D, "guion-construido-2": GUION})},
+        {"nombre": "probados-dentro-cierre", "archivo": "video3d.js", "args": dict(rp.get("reanudar") or {}, cierre="c4"),
+         "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3), falta_bloquea(5)]),
+                                    "arreglos-probados": dict(GUION, aplicadas=[3, 5], sin_aplicar=[])})},
+        {"nombre": "probados-aprobadas", "archivo": "video3d.js", "args": dict(((ps.get("retorno") or {}).get("reanudar") or {}), correcciones_aprobadas=True),
+         "respuestas": dict(R3D, **{"critica-1": critica_corregir(1, [falta_bloquea(2)]), "correccion-1": GUION, "critica-2": critica_corregir(2, [falta_bloquea(3), falta_bloquea(5, None)]),
+                                    "correcciones-aprobadas": GUION})},
         {"nombre": "nx-voz", "archivo": "express.js", "args": nx_elegido, "respuestas": RNX},
         {"nombre": "nx-sin-llenar", "archivo": "express.js", "args": rn.get("reanudar") or {}, "respuestas": RNX},
     ])
@@ -289,6 +450,19 @@ def main():
     con = [x["label"] for x in gf["llamadas"] if "REINTENTO 1" in x["prompt"]]
     ok(con == ["guion"] and prefijo_igual(f["llamadas"], gf["llamadas"], 3), "el reintento cambia SOLO la directiva del guion; dirección, ganchos y selección quedan igual (caché): %s" % con)
     ok(((gf.get("retorno") or {}).get("reanudar") or {}).get("reintento") == {"guion": 1}, "el reintento sigue en el `reanudar` de la parada siguiente (quitarlo rehacía el guion)")
+    # m583 · al reanudar, las directivas anteriores no cambian
+    for nombre, antes, nuevas in (("datos-dentro-cierre", dd, ["antes-de-la-voz"]), ("construir-dentro-cierre", cd, ["antes-de-la-voz"]),
+                                  ("probados-dentro-cierre", pd, ["antes-de-la-voz"]), ("probados-aprobadas", ps, ["correcciones-aprobadas", "cierres"])):
+        x, n0 = R2[nombre], len(antes["llamadas"])
+        ok(prefijo_igual(antes["llamadas"], x["llamadas"], n0) and [y["label"] for y in x["llamadas"]][n0:] == nuevas,
+           "m583 · %s: al reanudar, las %d directivas anteriores no cambian (caché) y solo corre %s: %s" % (nombre, n0, nuevas, (x.get("error") or [y["label"] for y in x["llamadas"]][n0:])))
+    ok((R2["datos-dentro-cierre"].get("retorno") or {}).get("veredicto") == "listo_para_voz", "m583: con lo verificado dentro y el cierre elegido → listo_para_voz")
+    ok((R2["probados-aprobadas"].get("retorno") or {}).get("aprobado_por") == "usuario", "m583: en la parada `corregir` de siempre, quien aprueba es el usuario")
+    ar = R2["datos-agotado-reanuda"]
+    con = [x["label"] for x in ar["llamadas"] if "REINTENTO 1" in x["prompt"]]
+    ok((ar.get("retorno") or {}).get("veredicto") == "elegir_cierre" and con == ["guion-datos"] and prefijo_igual(R["datos-agotado"]["llamadas"], ar["llamadas"], 5),
+       "m583: tras el tope, el `reanudar` fuerza solo «guion-datos»; el primer guion y el verificador salen de la caché: %s" % (con or ar.get("error")))
+
     nv = R2["nx-voz"]
     ok((nv.get("retorno") or {}).get("veredicto") == "listo_para_voz" and prefijo_igual(nx["llamadas"], nv["llamadas"], 2)
        and [x["label"] for x in nv["llamadas"]][2:] == ["antes-de-la-voz"], "express.js: con gancho y cierre elegidos solo corre «antes-de-la-voz» → listo_para_voz: %s"

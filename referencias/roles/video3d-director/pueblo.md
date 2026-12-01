@@ -1,7 +1,8 @@
 # Director de /video-3d · modo pueblo («Si Guatemala fuera un pueblo de 100», /pueblo-100)
 
-Léelo además de `referencias/roles/video3d-director.md` cuando el `angulo` dice «MODO pueblo». Usuario, 2026-11-19: es
-una SAGA; el escenario es siempre el mismo pueblo y la escena la elige la forma del dato, no el tema.
+Léelo además del núcleo (`referencias/roles/video3d-director.md`) y del archivo de tu modo cuando la directiva («GUÍA
+DE SAGA») o tu digesto («MODO DE SAGA») dicen `pueblo`: sale de `video3d.json`, no es un pedido del usuario. Usuario,
+2026-11-19: es una SAGA; el escenario es siempre el mismo pueblo y la escena la elige la forma del dato, no el tema.
 
 - **Lee `<TRABAJO>/forma.json`** (`python3 scripts/video3d.py forma <TRABAJO>`): las escenas posibles (P1–P10) y
   `permitidos`, los ÚNICOS números que el pueblo puede mostrar (cada uno sale de una cifra verificada: un porcentaje
@@ -34,3 +35,8 @@ una SAGA; el escenario es siempre el mismo pueblo y la escena la elige la forma 
   dibujado no contradice la frase.
 - **Kicker de la saga:** «EL PUEBLO DE 100 · <N>» (N = el episodio: los videos de la saga ya hechos + 1, del digesto).
 - **El cierre** dice la consecuencia («en tu cuadra, más de la mitad»), no repite el número.
+
+## Herramientas
+
+- `python3 scripts/video3d.py forma <TRABAJO>`: las escenas posibles y los únicos números que el pueblo puede mostrar
+  (tu digesto ya trae su resumen, «La forma del dato»).

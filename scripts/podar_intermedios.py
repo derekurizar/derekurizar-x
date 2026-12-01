@@ -23,9 +23,12 @@ Qué borra (solo lo que `grabar`, `montar` y `revisar` vuelven a generar):
   hf/<proyecto>/render/         el render de HyperFrames, su caché (.hyperframes/) y, en un proyecto generado por
                                 `proyecto` (con mesas.json), sus assets copiados
   revision/c_*.png              los cuadros sueltos de la revisión (las hojas de contacto y los .json se quedan)
-  render3d/<formato>/proyecto/  /video-3d (m579): los tramos, la placa encadenada y el proyecto de la capa de un render
-                                TERMINADO (con su video.mp4 al lado, que se queda con render.log y efectos.json);
-                                `video3d.py entregar` ya lo borra en el trabajo que entrega
+  render3d/<formato>/proyecto/  /video-3d (m579): los proyectos de los tramos, la placa encadenada y el proyecto de la capa
+                                de un render TERMINADO (con su video.mp4 al lado, que se queda con render.log y
+                                efectos.json); `video3d.py entregar` ya lo borra en el trabajo que entrega
+  render3d/<formato>/tramos/    /video-3d (m576): la caché de tramos ya grabados (<huella>.mp4, placa-<huella>.mp4 e
+                                indice.json; scripts/maqueta_cache.py), con la misma condición; sin ella un retoque
+                                vuelve a grabar el video entero, que es lo que pasaba antes
   lo mismo dentro de tablero/ y variante_b/
 
 Qué conserva SIEMPRE: audio/ (la voz grabada cuesta créditos), los guiones, plano*.json, escenas.json, locucion.json,
@@ -186,18 +189,24 @@ def entrega_de(trabajo, raiz):
     return ruta, origen
 
 
+SUBCARPETAS_3D = ("proyecto", "tramos")   # de render3d/<formato>/: los proyectos y la placa (m579) y la caché de tramos (m576)
+
+
 def intermedios_3d(trabajo):
-    """m579 · /video-3d: los `render3d/<formato>/proyecto/` de un render TERMINADO (su video.mp4 está al lado): los tramos
-    grabados, la placa encadenada y el proyecto de la capa (0.1–2.7 GB por video). `render` los rehace enteros cada vez: no
-    guardan nada que se reutilice. Se quedan video.mp4 (lo usan `montar` y /inyectar-anuncio), render.log y efectos.json."""
+    """m579, m576 · /video-3d: los `render3d/<formato>/proyecto/` (los proyectos de los tramos, la placa encadenada y el
+    proyecto de la capa) y `render3d/<formato>/tramos/` (la caché de tramos ya grabados: scripts/maqueta_cache.py) de un
+    render TERMINADO (su video.mp4 está al lado): 0.1–2.7 GB por video. Sirven mientras el video se retoca (un `render`
+    solo vuelve a grabar el tramo que cambió); entregado, `render` los rehace si hiciera falta. Se quedan video.mp4 (lo
+    usan `montar` y /inyectar-anuncio), render.log y efectos.json."""
     base = os.path.join(trabajo, "render3d")
     if not os.path.isdir(base) or os.path.islink(base):
         return []
     out = []
     for f in sorted(os.listdir(base)):
-        d, p = os.path.join(base, f), os.path.join(base, f, "proyecto")
-        if os.path.isdir(d) and not os.path.islink(d) and os.path.isdir(p) and not os.path.islink(p) and os.path.isfile(os.path.join(d, "video.mp4")):
-            out.append(p)
+        d = os.path.join(base, f)
+        if not (os.path.isdir(d) and not os.path.islink(d) and os.path.isfile(os.path.join(d, "video.mp4"))):
+            continue
+        out += [p for p in (os.path.join(d, x) for x in SUBCARPETAS_3D) if os.path.isdir(p) and not os.path.islink(p)]
     return out
 
 

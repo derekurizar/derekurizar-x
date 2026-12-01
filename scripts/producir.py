@@ -23,6 +23,11 @@ Reanudación: `<TRABAJO>/producir.json` guarda por paso si terminó bien y la hu
 Al repetir, se salta lo que ya está hecho y sigue igual; si cambió la voz, el guion o el plano, rehace desde el primer
 paso que dependía de eso. `--todo` rehace todo; `--desde` y `--hasta` acotan; `--pasos` solo lista la cadena.
 
+El `render` de /video-3d (m576) depende de lo que de verdad entra al render: `maqueta.json`. Si `tiempos` se repite (un
+caption retocado cambia guion.json) y deja la misma maqueta, el render ya hecho VALE y no se repite (≈ 15 min menos);
+`--desde render` o `--todo` lo fuerzan, y aun así cada tramo y cada formato ya grabados con lo mismo salen de la caché
+(scripts/maqueta_cache.py): si falló el 4:5, repetir no rehace el 9:16.
+
 `--entregar` (m592; solo /video-3d): con la cadena completa sigue con lo que antes eran cuatro comandos a mano:
 `video3d.py entregar` → `memoria.py --video3d <entrega>` → `costo.py --registrar --pieza video3d-<slug> --flujo video3d
 --trabajo <TRABAJO> --entrega <entrega>` → `validate.py`. Se detiene en el primero que falle; repetirlo vuelve a correr
@@ -82,8 +87,10 @@ def script_de(clase, st):
     return SCRIPT_DE.get(st.get("tipo"), "video.py")
 
 
-def paso(pid, script, args, depende, etiqueta=None):
-    return {"id": pid, "cmd": [script] + list(args), "depende": tuple(depende), "etiqueta": etiqueta or pid}
+def paso(pid, script, args, depende, etiqueta=None, vale=False):
+    """`vale`: el paso no se repite solo porque uno anterior se repitió: si terminó bien y lo que usa (`depende`) no
+    cambió, lo hecho vale (m576: el render 3D, que depende de maqueta.json)."""
+    return {"id": pid, "cmd": [script] + list(args), "depende": tuple(depende), "etiqueta": etiqueta or pid, "vale": bool(vale)}
 
 
 def cadena(clase, st, trabajo, a):
@@ -101,7 +108,7 @@ def cadena(clase, st, trabajo, a):
     if not a.sin_escucha:
         c.append(paso("escuchar", s, ["escuchar", T], ("voz", "guion")))
     if clase == "3d":
-        return c + [paso("render", s, ["render", T], ("voz", "guion")), paso("montar", s, ["montar", T], ("voz", "guion"))]
+        return c + [paso("render", s, ["render", T], ("maqueta",), vale=True), paso("montar", s, ["montar", T], ("voz", "guion", "maqueta"))]
     dep = ("voz", "guion", "plano") if clase == "mesa" else ("voz", "guion")
     if clase == "mesa":
         c.append(paso("plano", s, ["plano", T, "--check", "--hoja"] + (["--borrador"] if a.borrador else []), dep))
@@ -130,7 +137,8 @@ def huellas(clase, trabajo):
     # la voz de la pausa de anuncio (voz_900_r.mp3, scripts/anuncio.py) no es voz del guion: inyectar un anuncio no rehace `tiempos`
     voces = sorted(os.path.join(audio, f) for f in (os.listdir(audio) if os.path.isdir(audio) else []) if f.endswith(".mp3") and f != "voz_900_r.mp3")
     guion = [j("montaje.json")] if clase == "largo" else [j("guion.json"), j("locucion.json")]
-    return {"voz": _sha(voces), "guion": _sha(guion), "plano": _sha([j("plano.json")])}
+    return {"voz": _sha(voces), "guion": _sha(guion), "plano": _sha([j("plano.json")]),
+            "maqueta": _sha([j("maqueta.json")])}   # m576: lo que entra al render de /video-3d (lo escribe `tiempos`)
 
 
 def falta_plano(clase, st, trabajo, a):
@@ -275,6 +283,7 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
     if estado.get("clase") != clase or estado.get("render") != bool(a.render):
         estado = {"clase": clase, "render": bool(a.render), "pasos": {}}
     k0 = desde_donde(pasos, estado, huellas(clase, trabajo), a)
+    antes = dict(estado.get("pasos") or {})   # lo hecho al empezar: un paso que `vale` se conserva aunque uno anterior se repita
     fin = ids.index(a.hasta) if a.hasta else len(pasos) - 1
     if k0 > fin:
         decir("producir: nada que hacer en %s (%s ya está hecho con esta voz, este guion y este plano; --todo lo rehace)"
@@ -291,6 +300,14 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
             decir("PAUSA (código 3): falta el paso «Plano». Lanza %s y repite `producir`: reanuda aquí. "
                   "(En una maqueta o con sin-voz: --borrador.)" % wf)
             return PAUSA
+        if p["vale"] and k > k0 and not a.todo:
+            e, H = antes.get(p["id"]) or {}, huellas(clase, trabajo)
+            if e.get("ok") and all((e.get("huellas") or {}).get(d) == H[d] for d in p["depende"]):
+                decir("── %d/%d · %s: ya hecho con %s y no cambió · no se repite (--desde %s lo fuerza)"
+                      % (k + 1, len(pasos), p["id"], " y ".join("esta " + d if d != "guion" else "este guion" for d in p["depende"]), p["id"]))
+                estado["pasos"][p["id"]] = e
+                guardar(trabajo, estado)
+                continue
         decir("── %d/%d · %s" % (k + 1, len(pasos), " ".join(p["cmd"][1:2] + p["cmd"][3:])))
         rc = cronometrar(trabajo, p["id"], p["cmd"], ejecutar)
         if rc == 0 and p["id"] == "tiempos":

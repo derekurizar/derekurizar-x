@@ -314,7 +314,8 @@ ese oficio (`maqueta3d.capa_de(estilo, oficio)`; nunca se cambia la clave suelta
   la caja (el ancla no está a su derecha) y el que tiene el punto debajo de la cifra (6 px dentro de su caja). El margen
   derecho de las tarjetas junto a los iconos se angosta de a poco (40 px), no de golpe. También se anticipa
   0.2 s. En un video con tramos las marcas viven en el tramo y la cifra en la capa global: con oficio 2 el tramo lleva
-  sus cifras **solo para medirlas** y `capa.js` deja ahí titulares y cifras en opacidad 0 (`MAQUETA.solo_mundo`; el
+  sus cifras y, grabado en una pasada (m575, lo normal: «El render de los tramos»), las dibuja él mismo; por el camino
+  de dos pasadas (`MAQUETA_CAPA_APARTE=1`) las lleva **solo para medirlas** y `capa.js` deja ahí titulares y cifras en opacidad 0 (`MAQUETA.solo_mundo`; el
   `visibility: hidden` del clip no basta, HyperFrames lo reescribe: en los videos con oficio 1 el titular de un tramo se
   dibuja dos veces, en el tramo y en la capa, uno sobre otro; con oficio 2, una). El gate **M3D5** se endurece a la par
   (arriba).
@@ -831,9 +832,12 @@ puede volver a un mundo ya visto. En el `maqueta.json`, en vez de `mundo`, `cama
   ya en su primera clave) que pasa los gates de siempre (M3D1–M3D4, M3D6, M3D8, M3D11, M3D12; M3D9, el gancho en el
   cuadro 0, solo el primer tramo; de M3D5, que una cifra no tape una marca); la capa global pasa M3D5 y M3D7 una vez.
   Las fallas dicen el tramo y su desfase («[tramo 2 «ruta», 9.2–31.5 s del video; tiempos del tramo +8.90]»).
-- **Render:** cada tramo con su motor y sin capa (solo el mundo, sus marcas y sus anotaciones: `solo_mundo`) →
-  `placa.mp4` encadenada con ffmpeg (`xfade`) → la capa global en MODO PLACA encima (`placa.js`). `cuadro` arma cada
-  cuadro igual (el mundo de su tramo y la capa encima); en un fundido muestra solo el tramo de ese segundo.
+- **Render:** dos caminos, según el `oficio` de la maqueta (abajo, «El render de los tramos»). De siempre, **dos
+  pasadas**: cada tramo con su motor y sin capa (solo el mundo, sus marcas y sus anotaciones: `solo_mundo`) →
+  `placa.mp4` encadenada con ffmpeg (`xfade`) → la capa global en MODO PLACA encima (`placa.js`). Con `oficio` ≥ 2,
+  **una pasada**: cada tramo dibuja también la capa del video y los tramos se unen con una sola codificación. En los
+  dos, cada tramo se guarda por su huella y no se vuelve a grabar si nada de lo suyo cambió. `cuadro` arma cada cuadro
+  como las dos pasadas (el mundo de su tramo y la capa encima); en un fundido muestra solo el tramo de ese segundo.
   `efectos.json` reúne los `sfx` de todos los tramos.
 - **Cambio a mitad de escena** (`cambios: [{dice, mundo, transicion}]` en la escena): el tramo se parte en esa frase; cada
   cosa va al tramo de su ancla.
@@ -841,6 +845,71 @@ puede volver a un mundo ya visto. En el `maqueta.json`, en vez de `mundo`, `cama
   llevar `transicion` y `fundido_s`); `construir` hace un tramo por racha de escenas del mismo mundo (C3D12).
 - Caso de prueba: `video/maqueta/fixture/tramos.json` (campo → país → costa, fundido y corte); pruebas
   `scripts/pruebas/maqueta_tramos.py`.
+
+### El render de los tramos: la caché (m576) y una sola pasada (m575)
+
+**La caché (todos los trabajos; ningún píxel cambia).** `scripts/maqueta_cache.py`. Cada tramo grabado se guarda como
+`render3d/<formato>/tramos/<huella>.mp4`, con su `indice.json`. La **huella** es el sha1 de todo lo que llega al
+renderizador para ese tramo y ese formato: el proyecto de HyperFrames recién escrito (`index.html`, que lleva dentro
+`plantilla.html`, `capa.css` y los clips; y `assets/`: `datos.js` = la sub-maqueta de `partir()` ya resuelta para ese
+formato, `motor.js` o `placa.js`, `capa.js`, los módulos y el set que ESE tramo usa, three.js, GSAP y las fuentes), más
+la versión de HyperFrames (`scripts/versiones.py`), el fps, el crf y la calidad. Retocar una marca de un tramo cambia
+solo su huella; cambiar `motor.js` o `capa.js` las cambia todas; un caption (que vive en `guion.json`) no cambia
+ninguna. Un tramo guardado vale si su archivo sigue ahí con los cuadros que se anotaron. `indice.json → final` anota
+con qué huellas se hizo `video.mp4`: si son las mismas, el formato entero ya está hecho (repetir `render` porque falló
+el 4:5 no rehace el 9:16; y un video de un solo mundo tampoco se repite). Lo que el video ya no usa se borra de la
+caché al terminar bien. En un tramo de **Blender** la placa se guarda aparte (`placa-<huella>.mp4`,
+`maqueta3d.huella_placa`: el mundo resuelto, la cámara, los eventos, DÓNDE están las marcas, los archivos del set,
+`maqueta_blender.py` y el Blender instalado): retocar un titular o el texto de una marca no vuelve a correr Blender.
+`video3d.py entregar` borra `tramos/` junto con `proyecto/` (salvo `--conservar-intermedios`) y `make
+podar-intermedios` la lista en los trabajos ya entregados. En `producir`, el paso `render` depende de `maqueta.json`
+(no del guion ni de la voz): un caption retocado repite `tiempos` y `montar`, no el render.
+
+**Una pasada (solo con `oficio` ≥ 2).** La segunda pasada de HyperFrames, la que ponía la capa sobre `placa.mp4`, se
+llevaba el 54–60 % del render (decodificaba la placa a PNG cuadro a cuadro). Con oficio 2 cada tramo dibuja también
+la **capa del video** (titulares, cifras, subtítulos, progreso, «Sígueme», fila, pie, cierre) en su propio render, y
+los tramos se unen con ffmpeg en la ÚNICA codificación con pérdida (antes: tramo crf 18 → placa crf 8 → PNG → final
+crf 18; ahora: tramo crf 10 con la capa → unión a crf 18 con los parámetros de HyperFrames `delivery`).
+
+- **El segundo del video.** `maqueta_tramos.con_capa` le pasa a cada sub-maqueta `_capa_video` = {la maqueta de
+  `capa_global`, `n0`: el cuadro del video en que cae su cuadro 0, `oscuro`}. `escribir_proyecto` la resuelve y deja en
+  `MAQUETA.capa` la capa del VIDEO en sus tiempos (los del video) y en `MAQUETA.capa_video` {n0, dur, velo, vars,
+  oscuro}; en `capa.js`, `abs(t) = (round(t·fps) + n0) / fps` es el segundo de la capa (el MISMO número que recibe la
+  pasada de la capa) y `t` sigue siendo el del mundo (cámara, marcas, anotaciones). Las marcas y las etiquetas esquivan
+  titulares y cifras con el reloj de su mundo (`t + off`, el de siempre), no con el de la capa: en un tramo que entra un
+  cuadro tarde se apartan en el mismo cuadro del tramo que por el camino de dos pasadas.
+- **`n0` se mide, no se calcula** (`plan_union`): el mismo grafo de `encadenar` (los mismos `xfade` y `concat`, con los
+  mismos offsets) corre sobre entradas de 2×2 px con los cuadros de cada tramo. Los offsets van con 4 decimales y
+  `xfade` arranca en el primer cuadro cuyo tiempo llega al offset: un tramo que empieza en 4.6667 s entra en el cuadro
+  141, no en el 140 (así era ya con dos pasadas; lo nuevo es que la capa lo sabe). Si HyperFrames saca otros cuadros
+  que los previstos (`cuadros_hf`), el plan se rehace.
+- **Los clips**, recortados a los cuadros del tramo (`ventana_local`): se ven EXACTAMENTE en los mismos cuadros del
+  video que en la pasada de la capa (`cuadros_clip` repite la regla de HyperFrames; los bordes locales van a medio
+  cuadro). Cada tramo lleva solo los titulares, las cifras, el «Sígueme» y el cierre que caen en su ventana (un
+  titular retocado vuelve a grabar solo los tramos que lo ven) y TODAS las palabras del subtítulo (se trocean igual).
+- **El orden y la tinta.** La capa del video va en su contenedor `.cg`, DESPUÉS de las marcas y las anotaciones del
+  tramo (encima, como quedaba sobre la placa). Sus variables de color son las del estilo de la capa (el del primer
+  tramo) y las de cada ventana de tinta, puestas en `.cg` (`maqueta3d.vars_tinta`; si la capa gana una variable por
+  estilo, va ahí también); las marcas del tramo siguen con las del estilo de SU mundo, en `:root`.
+- **Cruces.** En un `fundido` la capa es la misma en los dos tramos (sale del segundo del video), así que la mezcla la
+  deja igual; lo del mundo (una marca viva) se cruza con él, como antes. Un **`oscuro`** se une como un fundido simple
+  y el paso por negro lo pinta cada tramo SOBRE su mundo y BAJO la capa (`velos_oscuro`, `velo_de`; en `capa.js`, un
+  `backdrop-filter` en `#negro`): la capa queda entera, como quedaba sobre la placa. `xfade=fadeblack` funde hacia
+  Y = 0 (bajo el negro de video), no hacia negro: por eso el velo es ganancia y resta (g·RGB − c), no una opacidad.
+- **Lo que no cambia.** Sin `oficio`, el camino de dos pasadas, byte a byte en lo que escribe. Un lienzo de pieza, dos
+  pasadas. Un video de un solo mundo ya era una pasada; uno con `tramos` de un solo tramo se graba a crf 18 y ese
+  archivo es el video. Un tramo de Blender entra en el mismo esquema: su pasada de HyperFrames (la de sus marcas)
+  dibuja además la capa del video, así que el mundo pasa una vez por HyperFrames y no dos (si lo toca un `oscuro`,
+  HyperFrames deja la captura rápida en ese tramo por el `backdrop-filter` y captura por pantalla: sale igual, algo más
+  lento).
+- **Disco.** Los tramos con capa son intermedios a crf 10 (2.5–3.3 MB por segundo de video en 9:16): menos de la mitad que la
+  placa a crf 8 más los tramos del camino de dos pasadas (un video de 104 s: 285 MB frente a 626 MB en 9:16). Se borran al entregar, con `proyecto/`.
+- **`MAQUETA_CAPA_APARTE=1`** fuerza las dos pasadas también con oficio 2 (la salida, si algo se ve mal, y la vara
+  para comparar).
+- Pruebas: `scripts/pruebas/maqueta_render_cache.py` (huellas, índice, orquestación con un grabador de mentira,
+  `producir`, poda) y `scripts/pruebas/maqueta_una_pasada.py` (cuadros, proyecto, clips cuadro a cuadro frente a la
+  pasada de la capa, el plan frente a una unión de verdad, el velo frente a `fadeblack`, orquestación); las dos con
+  `--render` fuera de `RAPIDO`.
 
 ## Mundos: pais, ciudad y esquema
 

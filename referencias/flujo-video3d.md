@@ -51,7 +51,7 @@ entrega) y `scripts/maqueta3d.py` (gates M3D, cuadros sueltos, render).
 | 7b | **Revisión de escenas:** una hoja por mundo y su medida; el crítico puntúa detalle, vida, realismo y claridad; ≤ 2 vuelve al director o al constructor. Las mejoras probadas se aplican solas | `video3d.py storyboard` (deja también las hojas de escena, 9:16 y 4:5) · Workflow |
 | — | **Retoque visual** (la voz ya existe): cambia solo lo que se ve; lo que el crítico ve se corrige en la misma corrida (una pasada del director; `correcciones` suma lo que se vio en las hojas) y, si algo cambió, el crítico vuelve a mirar solo esos mundos (`segunda_lectura`: los puntajes del retorno son los de después de corregir). Con 5 o más mundos de cerca en `mundos`, el director trabaja de 3 en 3 | Workflow con `desde: "retoque_visual"` + `notas` [+ `mundos`, `correcciones`] |
 | 8 | Voz (ElevenLabs, El Faraon 4), lote por lote. La escucha independiente (V11) ya no es un paso suelto: la corre `producir` | `voz --plan` → MCP → `descargar --estado` por lote (o `--nodos` si el estado llegó en el chat); si el MCP se cae: `voz-mcp.md` § «Si el MCP se cae a mitad» |
-| 9 | Tiempos reales (si un gate M3D falla, se ajusta lo que se ve con `aplicar`, nunca a mano; ver «`aplicar`», abajo) | `tiempos` · `aplicar` |
+| 9 | Tiempos reales (si un gate M3D falla, se ajusta lo que se ve con `aplicar`, nunca a mano; la cámara se **calcula** con `encuadre` antes de aplicarla; ver «`aplicar`» y «Calcular antes de probar», abajo) | `tiempos` · `encuadre` · `aplicar` |
 | 10 | Render en 9:16 y 4:5 | `render` |
 | 11 | Montaje: voz, música del tema con ducking, efectos, −14 LUFS; `.srt` y portada | `montar` |
 | 9–12 | **En un comando** (m592): la cadena de producción y, al terminar, la entrega, el registro, el costo y `validate` | `producir <TRABAJO> --entregar` (`tiempos` → `escuchar` → `render` → `montar` → `entregar` → `memoria.py --video3d` → `costo.py --registrar` → `validate.py`; nunca en una maqueta ni con voz falsa) |
@@ -96,8 +96,9 @@ pasó): `hipotesis-investigador` ⇢ `hipotesis-verificador` (`referencias/roles
 `escenario.papel`: `calculado` (norma, plan o estudio oficial que ya lo proyecta), `dependencia` (qué depende de qué en
 Guatemala), `precedente` (lo más cerca que llegó el país, como prueba a mitad del video), `referencia` (el mismo
 escenario en otro país, con su `pais`, nunca trasladado) y `proyeccion` (lo que dice un experto, atribuido). El
-director lee su modo `referencias/roles/video3d-director/hipotesis.md`: el gancho va en condicional y sin la fecha de
-un precedente. Los archivos son los mismos (`hallazgos_<eje>.json`, `verificacion_<eje>.json`, `datos --sumar`).
+director lee su guía de saga `referencias/roles/video3d-director/hipotesis.md` (el Workflow se la da con `modo:
+"hipotesis"`, y su digesto la anuncia igual cuando la verificación trae `escenario.papel`): el gancho va en condicional y
+sin la fecha de un precedente. Los archivos son los mismos (`hallazgos_<eje>.json`, `verificacion_<eje>.json`, `datos --sumar`).
 
 ### Modos pueblo y relieve: las sagas (`/pueblo-100`, `/relieve`; usuario, 2026-11-19)
 
@@ -116,7 +117,9 @@ aplica); `forma` escribe `<TRABAJO>/forma.json` con las escenas posibles y los n
   publica la pieza, `mapa.gt16`). **Nunca los 340 municipios a la vez:** por municipio se entra a un departamento.
 - Los límites salen de la capa `divisiones` del set (geoBoundaries, CC BY 3.0 IGO; 22 departamentos y 340 municipios,
   `build_set3d.py guatemala --capa divisiones`); el pie nombra «geoBoundaries». Ids: `video3d_modos.py ids`.
-- El director lee su modo (`referencias/roles/video3d-director/pueblo.md` o `relieve.md`); el kicker lleva el número de
+- El director lee su guía de saga (`referencias/roles/video3d-director/pueblo.md` o `relieve.md`): sale del `modo` de
+  `video3d.json` (la sesión lo pasa al Workflow en `args.modo` y el digesto del director lo anuncia en su primera línea),
+  no del `angulo`, que es solo para lo que pida el usuario (m585). El kicker lleva el número de
   episodio de la saga (el digesto lo cuenta de `memoria/videos3d.json → modo`). Pruebas sin render:
   `python3 scripts/pruebas/video3d_modos.py`. Lienzo de diseño aprobado: https://claude.ai/artifact/K1aJzJBTXkGSRD11enkauK.
 
@@ -126,15 +129,62 @@ Desde el 2026-11-15 la dirección, los ganchos, el guion y el `maqueta.json` no 
 
 | Fase | Quién | Qué deja |
 |---|---|---|
-| Dirección | `video3d-director` (opus; `referencias/roles/video3d-director.md`) | `direccion.json`: idea visual, criterio (`lugar` o `mecanismo`), escala (`pais`, `ciudad`, `esquema`), estilo con `razon` y `confianza`, mundo, borrador y **la dirección por frase**: para cada oración, el verbo visual del catálogo que la cuenta; `briefs[]` con lo que falta |
+| Dirección | `video3d-director` (opus; `referencias/roles/video3d-director.md` es su núcleo y `referencias/roles/video3d-director/` trae un archivo por modo) | `direccion.json`: idea visual, criterio (`lugar` o `mecanismo`), escala (`pais`, `ciudad`, `esquema`), estilo con `razon` y `confianza`, mundo, borrador y **la dirección por frase**: para cada oración, el verbo visual del catálogo que la cuenta; `briefs[]` con lo que falta |
 | Constructor | `maqueta-constructor` (opus; `referencias/roles/maqueta-constructor.md`), uno por brief, ≤ 3 a la vez | un módulo nuevo del vocabulario (`video/maqueta/<clase>/<tipo>.js` + ficha), probado con `scripts/maqueta_modulo.py check` (lint, pureza, hojas de día y de noche con la cámara que encuadra el ejemplo a su `distancia_m`; `--estilo`, `--hora`, `--mira lon,lat`; `necesita` en la ficha suma piezas al ejemplo; borra de `sesiones/_modulos/<tipo>/` solo lo suyo) y registrado (`registrar` reusa el check que pasó con los mismos archivos); o «ya existía» |
 | — | el usuario | el estilo, si la confianza es baja (`elegir_estilo`, cuadros en `estilos/<id>/`) |
 | Ganchos | el director (el único que tiene el estilo, el mundo y el catálogo: más simple que darle a `video-gancho` un modo 3D) | `ganchos.json` + hojas (`ganchos --check --cuadros`) |
 | Selección | `video-critico` (selección del gancho 3D) | `seleccion.json`; luego **el usuario elige** (`elegir_gancho`) |
-| Guion | el director | narración, `direccion.json` final, `guion.json`, `guion --check` en 0, `storyboard`; un brief nuevo va al constructor UNA vez |
-| Crítica | `video-critico` en «Modo 3D» (≤ 2 pasadas; el director corrige) | `critica.json` |
-| Cierres | el director | `cierres.json` (5, cada uno probado en una copia con `guion --check`); **el usuario elige** (`elegir_cierre`) |
+| Guion | el director (y, si falta una cifra, un `historia-verificador`: abajo) | narración, `direccion.json` final, `guion.json`, `guion --check` en 0, `storyboard`; un brief nuevo va al constructor (una vuelta más si el guion sigue fallando solo por M3D) |
+| Crítica | `video-critico` en «Modo 3D» (≤ 2 pasadas; el director corrige; si la última solo bloquea con arreglos ya probados, se aplican) | `critica.json` |
+| Cierres | el director | `cierres.json` (5, probados con `video3d.py cierres <TRABAJO> --probar`: cada uno puesto en una copia contra todos los gates; m586); **el usuario elige** (`elegir_cierre`) |
 | Antes de la voz | el director (y el constructor, una vez, si una mejora pide una pieza) | solo al reanudar con `args.cierre`, `args.mejoras_aprobadas` o `args.correcciones_texto`: el cierre elegido en el guion, las mejoras aprobadas, el caption rehecho desde ese cierre, `guion --check` y `storyboard` → `listo_para_voz`. **Al 2026-12-01 esta fase tiene 0 corridas reales** (auditoría de /video-3d, m594): es el camino, pero su primera corrida real es un piloto y hay que mirar su retorno con cuidado; su recorrido (paradas, `reanudar`, qué directivas cambian) se prueba con agentes simulados en `scripts/pruebas/video3d_workflow.py` |
+
+**El director lee por modo** (m585). La auditoría midió 39.5 M de tokens de mediana por pieza, el 52 % del director, y
+el 94 % son relecturas: cada turno de un agente relee todo lo que cargó al empezar. Cada llamada del director (222
+medidas) leía su guía con los cinco modos, esta guía entera (≈ 12,700 palabras entre las dos) y un digesto de ≈ 20,000
+(el catálogo completo, 217 entradas, y los 1,053 lugares de los sets) que no cabe en una salida. Ahora:
+
+- **La guía**: el núcleo (`referencias/roles/video3d-director.md`: modos, insumos, briefs, lo que no se negocia) y SOLO
+  el archivo de su modo (`direccion.md`, `ganchos.md`, `guion.md`, `correccion.md`, `cierres.md`; `mundos.md` lo
+  comparten los modos que arman lo que se ve; más el de la saga: `pueblo.md`, `relieve.md`, `hipotesis.md`,
+  `express.md`). Las directivas lo dicen con `guia('video3d-director', <modo>)`. **El director ya no lee esta guía**: lo
+  que necesitaba de ella (la idea visual, el gancho en 3D, la forma de `guion.json`, los gates, `aplicar`, la verdad)
+  está en su núcleo o en su modo. Cada archivo de modo cierra con «Herramientas».
+- **El digesto**: `video3d.py digesto <TRABAJO> --para director --modo direccion|ganchos|guion|cierres|correccion` trae
+  lo de ese paso. Del catálogo, **la ficha completa solo de lo que el TRABAJO ya usa** (lo que citan `direccion.json`,
+  `ganchos.json`, `guion.json` y `plantilla.json`) y lo demás en una línea por tipo (DIRECCIÓN: su «para qué» entero;
+  GUION y GANCHOS: los eventos y anotaciones, corto) o solo por su nombre; de los lugares, los de los sets que usa. Lo
+  que falte se pide suelto, varios en una llamada: `digesto <TRABAJO> --ficha <tipo> [<tipo>…]` y `digesto <TRABAJO>
+  --lugares <set> [filtro, otro filtro]`. `--para critico` es el del crítico (cifras, rotación, rendimiento real y qué
+  hay en el catálogo). Sin banderas sale entero, como siempre.
+- **La saga** llega como guía, no como pedido: el `modo` de `video3d.json` viaja en `args.modo` (`pueblo`, `relieve`,
+  `hipotesis`) y el digesto lo anuncia en su primera línea («MODO DE SAGA»). `angulo` queda para lo que pidió el usuario.
+
+| Palabras que carga el director | antes (cada llamada) | DIRECCIÓN | GANCHOS | GUION | CORRECCIÓN | CIERRES |
+|---|---|---|---|---|---|---|
+| guía (núcleo + modo) | 12,692 | 3,850 | 2,150 | 4,658 | 2,419 (3,687 si arma mundos) | 1,892 |
+| digesto · `mitch-1998` (5 mundos; 1,824 palabras son sus cifras) | 19,962 | 9,027 | 4,487 | 5,179 | 3,580 | 2,091 |
+| digesto · `sismo-tiquisate` (express: guía 4,217 → 2,677) | 20,265 | — | — | 4,449 | 3,972 | — |
+
+(Medido el 2026-12-01 sobre esas dos sesiones; DIRECCIÓN, en un trabajo recién preparado: con `direccion.json` ya
+escrito, una reparación, 10,563. El digesto del crítico pesa 2,876 y 3,175. `scripts/pruebas/
+video3d_digesto.py` vigila que cada modo pese una fracción del entero y que ninguna línea pase de 2,000 caracteres;
+`scripts/pruebas/maqueta_orquestacion.py`, que cada modo tenga su archivo y que ninguna directiva mande leer la guía
+entera.)
+
+**Tres paradas que ya no son del usuario** (m583). El Workflow se detenía 2.9 veces por pieza y un tercio de esas
+paradas no eran decisiones: ahora se resuelven dentro, cada una con su tope, y solo si no alcanza vuelve la parada de
+siempre (el usuario sigue eligiendo el estilo dudoso, el gancho y el cierre):
+
+- **Falta una cifra** (el 27 % de las piezas): un `historia-verificador` busca lo que el guion pide con las reglas de
+  siempre (fuente primaria, segunda fuente, cita literal guardada), escribe `verificacion_faltantes.json`, corre `datos
+  --sumar` y la fase se repite con esos datos (etiqueta `<fase>-datos`). **Lo que no se verifica no entra**: el director
+  reescribe esa frase sin el número. Una vuelta por fase; sin web (`args.fixture`, `args.sin_web`) no hay verificador.
+- **El guion solo falla por M3D que arregla una pieza** (19 %): el constructor tiene una vuelta más dentro, con las
+  fallas M3D en su encargo (`guion-construido-2`).
+- **La última crítica solo bloquea con arreglos que el crítico ya probó** (15 %; la regla de /historia): si además
+  ningún puntaje del guion ni de una escena quedó bajo, el director los aplica tal cual y el guion sigue a los cierres
+  con `aprobado_por: "arreglos_probados"`; el que el guion real no acepte va a `mejoras`, en la parada del cierre.
 
 Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
 
@@ -158,13 +208,16 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
 
 - `elegir_estilo`: `args.estilo` = el id elegido, o `{mundo: estilo}` cuando va uno por mundo (la `propuesta_por_mundo`
   que devuelve la parada, tal cual); el director lo copia a `mundos.<id>.estilo` (m349).
-- `faltan_datos`: la sesión suma lo verificado con `datos --sumar` y reanuda con `args.datos`.
-- `construir` (m369): el guion solo falla por gates M3D que arregla una pieza (trae `briefs`); el constructor no los
-  resolvió en la corrida. Se construye (o se ajusta la pieza) y se reanuda con `args.pistas` = lo que se hizo o se midió;
-  `args.pistas` llega también al MODO GUION en cualquier reanudación.
-- `corregir` tras la crítica (m363): el usuario revisa `faltas_pendientes`; si las aprueba, `args.correcciones_aprobadas`
-  (`true`, o el texto de lo que aprobó) hace que el director las aplique en una pasada y el Workflow sigue a las mejoras
-  probadas y a los 5 cierres, sin otra crítica.
+- `faltan_datos` (solo si el verificador de dentro no alcanzó, no terminó o no hay web; trae `verificado_dentro`): la
+  sesión suma lo verificado con `datos --sumar` y reanuda con `reanudar`, que ya trae el reintento de la fase
+  (`guion-datos`…) o, sin verificador, pide `args.datos`.
+- `construir` (m369; solo tras las dos vueltas del constructor): el guion sigue fallando solo por gates M3D que arregla
+  una pieza (trae `briefs`). Se construye (o se ajusta la pieza a mano) y se reanuda con `args.pistas` = lo que se hizo
+  o se midió; `args.pistas` llega también al MODO GUION en cualquier reanudación.
+- `corregir` tras la crítica (m363; solo si alguna falta que bloquea no está probada, un puntaje quedó bajo o el gate
+  rechazó los arreglos probados): el usuario revisa `faltas_pendientes`; si las aprueba,
+  `args.correcciones_aprobadas` (`true`, o el texto de lo que aprobó) hace que el director las aplique en una pasada y
+  el Workflow sigue a las mejoras probadas y a los 5 cierres, sin otra crítica (`aprobado_por: "usuario"`).
 - `elegir_cierre` (ola I: m469, m477, m496, m498, m505): `args.cierre` = el id (`c1`…`c5`) o el texto que dicte el
   usuario; `args.mejoras_aprobadas` = `true` o los números de las `mejoras` sin probar que aprobó; `args.correcciones_texto`
   = lo que quiera cambiar del texto. Con los demás args tal cual (los de `reanudar`), todo lo anterior sale de la caché
@@ -186,8 +239,8 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   cierra con `guion --check` y el storyboard.
 
 El vocabulario (qué se puede dibujar) **no se lista en ningún workflow ni guía**: todos leen el catálogo
-(`maqueta3d.py catalogo --para sesion|realizador|critico [--escala E]`), que escribe solo `maqueta3d.py catalogo
---registrar` desde las fichas (W15 de `check_workflows.py` y `scripts/pruebas/maqueta_orquestacion.py` lo vigilan).
+(`maqueta3d.py catalogo --para sesion|realizador|critico [--escala E]`; el director, a través de su digesto por modo y
+de `digesto --ficha`), que escribe solo `maqueta3d.py catalogo --registrar` desde las fichas (W15 de `check_workflows.py` y `scripts/pruebas/maqueta_orquestacion.py` lo vigilan).
 
 ## A la par de los demás flujos de video
 
@@ -203,11 +256,24 @@ El vocabulario (qué se puede dibujar) **no se lista en ningún workflow ni guí
   `maqueta3d.py cuadro` (`video3d.py portada <TRABAJO> [--formato 9:16|4:5]` las rehace solas, las dos a la vez). La
   9:16 es el archivo que `caption.md` pide como miniatura; `entregar` falla si falta. Sin la 4:5, `entregar` falla en
   los TRABAJOS preparados desde el 2026-12-02 (`OFICIO_DESDE`) y solo avisa en los anteriores.
-- **Intermedios del render (m579).** La placa encadenada de un video con varios mundos se une con el preset `ultrafast`
+- **El render no repite lo ya grabado (m576).** Cada tramo se guarda por su huella en
+  `render3d/<formato>/tramos/<huella>.mp4` (todo lo que entra a su render: la sub-maqueta resuelta, el motor, la capa,
+  sus módulos, su set, la versión de HyperFrames y los parámetros; `scripts/maqueta_cache.py`). Tras un retoque
+  (`aplicar` sobre una marca, una cámara, un evento) `render` vuelve a grabar solo los tramos que cambiaron; si falló el
+  4:5, repetirlo no rehace el 9:16; y en `producir` el render depende de `maqueta.json`, así que un caption retocado no
+  lo repite. Ningún píxel cambia por la caché.
+- **Una pasada con `oficio` ≥ 2 (m575).** En los TRABAJOS preparados desde el 2026-12-02 cada tramo dibuja también la
+  capa 2D del video (titulares, cifras, subtítulos, progreso, «Sígueme», cierre) y los tramos se unen con una sola
+  codificación: ya no hay segunda pasada de HyperFrames sobre la placa (era el 54–60 % del render). Se ve igual que por
+  el camino de dos pasadas (pilotos: los mismos cuadros, PSNR medio ≈ 45 dB; «Costos»). `MAQUETA_CAPA_APARTE=1
+  python3 scripts/video3d.py render <TRABAJO>` fuerza las dos pasadas si algo se viera mal. Los trabajos anteriores (sin
+  `oficio`) se graban como siempre. Detalle: `referencias/diseno/maqueta3d.md` «El render de los tramos».
+- **Intermedios del render (m579).** Por el camino de dos pasadas, la placa encadenada se une con el preset `ultrafast`
   (un intermedio a crf 8) y entra al proyecto de la capa como enlace duro, sin copiarse. `entregar` borra
-  `render3d/<formato>/proyecto/` (los tramos, la placa y la capa: 0.1–2.7 GB por video) y deja `video.mp4`, `render.log`
-  y `efectos.json`; `--conservar-intermedios` (o `--salida`, una prueba) no borra nada. Los de los trabajos entregados
-  antes los lista `make podar-intermedios` (solo borra con `CONFIRMAR=1`, y eso lo decide el usuario).
+  `render3d/<formato>/proyecto/` y `render3d/<formato>/tramos/` (los proyectos, la placa, la capa y la caché de tramos:
+  0.1–2.7 GB por video) y deja `video.mp4`, `render.log` y `efectos.json`; `--conservar-intermedios` (o `--salida`, una
+  prueba) no borra nada. Los de los trabajos entregados antes los lista `make podar-intermedios` (solo borra con
+  `CONFIRMAR=1`, y eso lo decide el usuario).
 - **Escucha (V11).** `video3d.py escuchar <TRABAJO>` reenvía a `video.py escuchar` (whisper.cpp local: transcribe cada
   voz sin el guion y coteja las cifras). Con voz falsa no se corre.
 - **9:16 y 4:5.** `entregar` falla si falta `salida/video_4x5.mp4`; `--sin-4x5` entrega solo el 9:16 a propósito.
@@ -396,6 +462,32 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
   corre con la voz real (m542).
 - **`--voz N --cambia "frase" --por-texto "frase"`:** para una retoma que pide otra frase (V23): cambia el texto de la
   escena, la narración y toda ancla que la cite; corre `guion --check` y deja dicho qué regrabar (`voz --sueltas N`) (m531).
+- **`--lote JSON|ARCHIVO`** (m568): varios cambios en **un** ajuste (un `borrar` con un `set` de otro elemento, dos fallas
+  que dependen una de otra). Se prueban juntos en una copia y solo se escriben si pasan (con voz real, también si no
+  dejan ninguna falla nueva y arreglan alguna); cada cambio deja su rastro. Las formas: `video3d.py probar --help`.
+
+### Calcular antes de probar: `encuadre`, `--breve`, `probar` y `cierres` (m586)
+
+Nadie prueba contra el gate a ciegas ni copia el TRABAJO a mano: estos comandos miden, proponen y prueban en una copia
+que ellos mismos borran. Ninguno escribe en el TRABAJO, salvo `guion --check --breve` (lo mismo que `guion --check`) y
+`cierres --usar`. Viven en `scripts/video3d_probar.py` y `scripts/maqueta_encuadre.py`.
+
+| Comando | Qué devuelve |
+|---|---|
+| `video3d.py encuadre <TRABAJO> --escena N [--clave I] [--ver QUÉ[,…]] [--desde LADO] [--tam lleno\|aire] [--dist D] [--fija azimut\|elevacion\|dist]` | 1–3 claves de cámara candidatas, **cada una ya revisada con los gates de verdad del tramo en 9:16 y 4:5** (M3D3 velocidad y suelo, M3D4 marcas, M3D5, M3D6, M3D11, M3D14–M3D21), con lo que miden, el fragmento de la clave y el `aplicar` listo. `--ver`: un lugar (como en `mira`), el id de una pieza o de un actor, o `'[x, y]'`. Sin `--ver` cambia lo menos posible para que pase lo que la escena obliga a tener en cuadro (sus marcas, los puntos de sus eventos). Con `--ver`, las candidatas llenan la zona libre con eso (`lleno`, `con aire`) o, si es un punto, van a su distancia de lectura (M3D18). `tapado` es lo único que no mide ningún gate: cuánto de lo que se mira queda detrás de la caja de otra cosa (estimado) |
+| `video3d.py encuadre <TRABAJO> --escena N [--clave I] --medir` | La clave que la escena **ya** tiene: una fila por cosa que mide un gate, en los dos formatos, con ✓ o ✗ y el umbral (cuánto le falta o le sobra) |
+| `video3d.py encuadre <TRABAJO> --mundo ID --ver QUÉ` | Lo mismo para un mundo suelto, **antes de que exista el guion** (el mundo sale de `guion.json` o de `direccion.json`): la clave con la que escribir la escena |
+| `video3d.py guion <TRABAJO> --check --breve [--avisos]` | El mismo gate en corto: cada FALLA una vez (por regla y por cosa, 9:16 y 4:5 juntos), con su comando listo (`encuadre` si la arregla la cámara, `aplicar` si es una ventana o un `alto`) y una línea de totales; los AVISO, contados |
+| `video3d.py probar <TRABAJO> --cambios JSON\|ARCHIVO` | Un lote de cambios contra **todos** los gates (`guion --check` y, con voz real, `tiempos`) en una copia: `PASA` o `NO PASA` con las fallas, cuáles son nuevas y cuáles ya estaban. Formas: `{escena, elemento, set, quitar}`, `{escena, agregar, set}`, `{escena, elemento, borrar}`, `{escena, voz: {cambia, por}}`, `{elemento: "mundos.<m>.<pieza>"\|"caption"\|"portada_t", set}`, `{cierre: "c3"}` |
+| `video3d.py cierres <TRABAJO> --probar [ID …]` | Cada candidato de `cierres.json` puesto en una copia, con ✓ o su primera falla, y `RETORNO {elegibles, rechazadas}`. Un candidato que cambia lo que se ve lo dice en `anclas` (`{"frase de hoy": "frase nueva"}`) o en `escena` (las claves de la escena de cierre que reemplaza) |
+| `video3d.py cierres <TRABAJO> --usar ID` | El cierre que eligió el usuario, en `guion.json` (voz, frase final, narración, anclas, `guion.cierre_elegido`), si pasa los gates |
+
+`encuadre` no ve píxeles: después de `aplicar`, el cuadro se mira (`maqueta3d.py cuadro` o el storyboard). Medido el
+2026-12-01 sobre copias de 12 escenas reales cuya cámara se ajustó a mano después de la voz, con la clave de antes del
+ajuste restaurada: la primera candidata pasó `guion --check` y `tiempos` en las 12; en las 6 que se ajustaron por un
+gate (M3D3, M3D4, M3D6) lo arregló a la primera, y en las 6 que se ajustaron por lo que vio el crítico (3C11, 3C2) dio
+un cuadro legible, igual al ajuste a mano en una y por debajo de él en otra: ahí decide quien mira la hoja. Las medidas
+de `maqueta_encuadre.py` coinciden con los gates en las 3,128 cotejadas sobre las maquetas entregadas.
 
 ## Concordancia: gates C3D (`video3d.py guion --check`)
 
@@ -463,7 +555,7 @@ Los gates M3D (dónde cae cada pin, velocidad de la cámara, tiempos de lectura,
 
 El `video-critico` tiene su modo 3D en `referencias/roles/video-critico/3d.md` (3C1–3C14: el cuadro
 cero, la concordancia, un protagonista, el estilo, lo dibujado también se afirma, el bucle, quien no sabe nada, lo que
-se lee tres veces y, desde el 2026-12-01, **el oficio**). Prueba cada arreglo en una copia del TRABAJO antes de proponerlo.
+se lee tres veces y, desde el 2026-12-01, **el oficio**). Prueba cada arreglo antes de proponerlo con `video3d.py probar <TRABAJO> --cambios …` (en una copia que el comando crea y borra; m586).
 
 **3C14 «oficio»** (m615): las trece reglas anteriores no preguntaban por el acabado. El crítico contesta seis preguntas
 con su evidencia: ¿el evento suena?, ¿se lee cada texto sobre su fondo?, ¿algún rótulo queda a medio apagar?, ¿la
@@ -489,8 +581,9 @@ El esquema de la crítica de `video3d.js` admite `3C1`–`3C14` y `C1`–`C12`; 
 - El cuadro cero es la portada: el titular y el evento se ven desde `t = 0`.
 - La voz tiene que nombrar el hecho («el terremoto»), no solo sus piezas (la falla, el epicentro).
 - Los años que dice la voz necesitan su cifra (V2/C3D5): `datos --sumar` la saca de la fecha de cada hecho verificado
-  cuya cita trae el año (m301, cuatro capitales). Si aun así falta una, el Workflow se detiene con `faltan_datos` en vez
-  de gastar reparaciones que el director no puede hacer, y se reanuda con `args.datos`.
+  cuya cita trae el año (m301, cuatro capitales). Si aun así falta una, el director no gasta reparaciones que no puede
+  hacer: la devuelve en `faltan_datos` y un verificador la busca y la suma dentro del Workflow (m583); solo si eso no
+  alcanza se detiene con `faltan_datos`.
 - Con la voz real los tiempos se mueven: `tiempos` vuelve a correr los gates M3D y a veces hay que ajustar una clave de
   cámara o la duración de un titular, sin tocar la voz: con `video3d.py aplicar` (m303).
 
@@ -531,6 +624,16 @@ de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
 - Con mundos de cerca llenos y sombras reales (el café, 2026-11-16: 112 s en 9 tramos): 1.7–2.1 s por segundo de video
   en cada tramo y, con el encadenado y la placa de la capa, 402 s en 9:16 y 313 s en 4:5 (≈ 3.6× y 2.8× la duración).
   El mismo video sin sombras y con 6 tramos tardaba 331 s y 222 s: el detalle y las sombras cuestan ≈ +20–40 %.
+- **Una pasada (m575, TRABAJOS con `oficio` ≥ 2; medido el 2026-12-01 en la misma máquina, un render a la vez):** sin la
+  segunda pasada de HyperFrames el render de un video con varios mundos tarda ≈ 2.0–2.2 s por segundo de video y por
+  formato, la mitad. «El sismo» (52.9 s, 4 tramos): 9:16 de 227 s a 117 s y 4:5 de 198 s a 109 s. «Edificios que
+  aguantan» (104.2 s, 7 tramos): 9:16 de 400 s a 205 s y 4:5 de 338 s a 190 s (los dos formatos, de 12.3 min a 6.6 min).
+  Los mismos cuadros y PSNR medio de 44.5–45.2 dB entre los dos caminos (mínimo ≥ 42.8 dB: ruido de códec), también con
+  dos cruces por `oscuro`.
+- **Caché de tramos (m576):** repetir `render` sin cambios tarda menos de un segundo (escribe los proyectos y compara
+  huellas: «El sismo», los dos formatos, 0.7 s); tras retocar una marca solo se graba su tramo (y, por el camino de dos
+  pasadas, la capa; por el de una, la unión): «El sismo» con una marca del tramo 3 retocada, 39.5 s los dos formatos en
+  vez de 225 s (por una pasada) o 424 s (por dos).
 - Render Blender (`arquitecto`, `diorama`, `papel`): 0.5–0.85 s por cuadro de placa más ≈ 5 s de capa 2D por segundo
   de video: un video de 45 s tarda ≈ 16–22 min por formato (3 min ≈ 65–90 min por formato) (12–16 veces más que three.js). Elige un estilo de Blender
   cuando la forma o la luz lo valgan, no por costumbre. La primera vez, Cycles compila sus kernels (≈ 3.5 min).

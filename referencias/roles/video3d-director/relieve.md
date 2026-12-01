@@ -1,6 +1,7 @@
 # Director de /video-3d · modo relieve (el mapa de un dato, /relieve)
 
-Léelo además de `referencias/roles/video3d-director.md` cuando el `angulo` dice «MODO relieve». Usuario, 2026-11-19:
+Léelo además del núcleo (`referencias/roles/video3d-director.md`) y del archivo de tu modo cuando la directiva («GUÍA
+DE SAGA») o tu digesto («MODO DE SAGA») dicen `relieve`: sale de `video3d.json`, no es un pedido del usuario. Usuario, 2026-11-19:
 **sin barras ni columnas**: el mapa visto desde arriba, cada departamento con su forma y su nombre, en un gradiente; se
 tiene que entender CUÁL departamento tiene el problema. Por municipio, el mapa entra a UN departamento en grande; nunca
 los 340 municipios a la vez.
@@ -24,3 +25,9 @@ los 340 municipios a la vez.
   levantar` con `t` 0 y `peores: 1`. Familia `revelacion` o `contraste`.
 - **Kicker de la saga:** «EL MAPA DE · <N>». La cifra del peor y la del país van en `cifras`, con su `cifra` verificada.
 - **El cierre** vuelve al peor (el bucle) y dice la consecuencia, no el ranking.
+
+## Herramientas
+
+- `python3 scripts/video3d.py forma <TRABAJO>`: los mapas, el ranking y los `valores` exactos (tu digesto ya trae su
+  resumen, «La forma del dato»).
+- `python3 scripts/video3d_modos.py ids [--departamento GTxx]`: los ids de cada unidad del mapa.

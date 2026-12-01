@@ -17,7 +17,18 @@
   if (OF2) document.documentElement.classList.add('oficio-2');
   // un TRAMO (solo el mundo, sus marcas y anotaciones; la capa va aparte, encima) trae sus titulares y, con oficio 2, sus
   // cifras SOLO para medirlos: ahí no se dibujan (el `visibility: hidden` del clip no basta: HyperFrames lo vuelve a poner)
-  const MEDIR = OF2 && !!M.solo_mundo;
+  // m575 · … salvo que el tramo traiga la CAPA DEL VIDEO (MAQUETA.capa_video, solo con oficio 2): entonces la dibuja él
+  // mismo y ya no hay segunda pasada. Sus tiempos son los del VIDEO: el cuadro local k del tramo es el cuadro n0 + k del
+  // video y `abs(t)` da su segundo, (n0 + k) / fps, el MISMO número que recibiría la pasada de la capa. Lo del tramo (sus
+  // marcas, sus anotaciones, la cámara) sigue en su tiempo local. Sin capa_video nada cambia: abs(t) = t.
+  const CG = (OF2 && M.capa_video) || null;
+  const abs = CG ? (t) => (Math.round(t * M.fps) + CG.n0) / M.fps : (t) => t;
+  // … y las marcas y las etiquetas del tramo esquivan titulares y cifras con el reloj de SU mundo (t + el segundo del video
+  // en que empieza el tramo), como cuando el tramo los llevaba solo para medirlos: un tramo puede entrar un cuadro tarde
+  // en la unión, y el rótulo se sigue apartando en el mismo cuadro del tramo que antes
+  const delMundo = CG ? (t) => t + CG.off : (t) => t;
+  const DUR = CG ? CG.dur : M.dur, VELO = CG ? CG.velo : Z.velo;
+  const MEDIR = OF2 && !!M.solo_mundo && !CG;
 
   // subtítulos: trozos de ≤ 26 caracteres (como video/comun.js); corta tras puntuación fuerte y no deja una palabra vacía al final
   const normal = (w) => (w || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '');
@@ -96,13 +107,13 @@
   const AVISO = 0.2, TALLO_MIN = 18, RAMPA = 6, AIRE = 28;
   const peso = (t, a, b) => clamp((t - a) / AVISO + 1) * clamp((b - t) / AVISO + 1);
   // hasta dónde baja el titular (con su margen de 14 px); sin titular, la barra de progreso
-  const techo = (t) => TIT.reduce((y, { o }, i) => Math.max(y, Z.banda_sin + peso(t, o.t, o.hasta) * (medidas.tit[i] + 14 - Z.banda_sin)), Z.banda_sin);
+  const techo = (t) => TIT.reduce((y, { o }, i) => Math.max(y, Z.banda_sin + peso(delMundo(t), o.t, o.hasta) * (medidas.tit[i] + 14 - Z.banda_sin)), Z.banda_sin);
   // la caja [x0, y0, w, h] de un rótulo con su ancla en (px, py) frente a la cifra viva → [dx, op, sube]. Primero se CORRE a
   // la derecha de la cifra, sin soltar su tallo (el ancla queda a ≥ 18 px de su borde) ni pasar de `der`; lo que así no
   // libra SUBE: el rótulo queda encima de la cifra con el tallo más largo a su lado (solo si el ancla está a la derecha
   // de la caja: el tallo no la cruza). Se apaga lo que ni así libra y el rótulo cuyo punto queda debajo de la cifra.
   const esquivar = (t, x0, y0, w, h, px, py, der) => { let dx = 0, sube = 0, op = 1; const G = AIRE - RAMPA;
-    CIF.forEach(({ o }, i) => { const k = peso(t, o.t, o.hasta); if (k <= 0) return;
+    CIF.forEach(({ o }, i) => { const k = peso(delMundo(t), o.t, o.hasta); if (k <= 0) return;
       const [cx, cy, cw, ch] = medidas.cif[i], x1 = cx + cw, y1 = cy + ch, X = x0 + dx, Y = y0 - sube;
       const oy = Math.min(Y + h, y1 + AIRE) - Math.max(Y, cy - AIRE);   // cuánto entra, en vertical, en la cifra con su aire
       let mov = 0, alza = 0, tallo = 1;
@@ -120,15 +131,27 @@
 
   // la TINTA de la capa sigue al estilo del mundo que se ve (video con tramos de estilos distintos): en cada ventana de
   // C.tinta_ventanas las variables de color de la capa son las de ese estilo; fuera, las del estilo de la capa (:root)
+  // (m575: en un tramo con la capa del video, esas variables van en SU contenedor, .cg: las marcas y las anotaciones del
+  // tramo siguen con las del estilo de su mundo, en :root. Ahí «fuera de ventana» es el estilo de la capa: CG.vars.)
   const TV = C.tinta_ventanas || [], TV_VARS = [...new Set(TV.flatMap((v) => Object.keys(v.vars)))];
+  const cgEl = CG ? document.querySelector('.cg') : null, negro = CG ? document.querySelector('#negro .negro') : null;
+  if (cgEl) for (const n in CG.vars) cgEl.style.setProperty('--' + n, String(CG.vars[n]));
   let tvAct = -2;
   const tinta = (t) => { let k = -1; for (let i = 0; i < TV.length; i++) if (t >= TV[i].desde && t < TV[i].hasta) { k = i; break; }
-    if (k === tvAct) return; tvAct = k; const raiz = document.documentElement.style;
-    for (const n of TV_VARS) { if (k < 0) raiz.removeProperty('--' + n); else raiz.setProperty('--' + n, String(TV[k].vars[n])); } };
+    if (k === tvAct) return; tvAct = k; const raiz = cgEl ? cgEl.style : document.documentElement.style;
+    for (const n of TV_VARS) { if (k >= 0) raiz.setProperty('--' + n, String(TV[k].vars[n])); else if (cgEl) raiz.setProperty('--' + n, String(CG.vars[n])); else raiz.removeProperty('--' + n); } };
 
   window.__capa = function (t, proyectar, mundo) {
     if (!medidas) medir();
-    if (TV.length) tinta(t);
+    const T = abs(t);   // el segundo de la capa (titulares, cifras, subtítulos, progreso, «Sígueme», cierre); `t` es el del mundo
+    if (TV.length) tinta(T);
+    // m575 · el paso por negro de un `oscuro`: lo que ffmpeg hacía al unir (fadeblack), ahora bajo la capa del video. El
+    // velo no tiene color: apaga lo que tiene DETRÁS (el mundo, sus marcas y sus anotaciones) a g·RGB − c, que es
+    // brightness(g / k) contrast(k) con k = 1 + 2c/255 (maqueta_tramos.velo_de dice g y c de cada cuadro)
+    if (negro) { const n = Math.round(t * M.fps); let g = 1, c = 0;
+      for (const o of CG.oscuro) if (n >= o.k0 && n < o.k0 + o.g.length) { g = o.g[n - o.k0]; c = o.c[n - o.k0]; }
+      const k = 1 + 2 * c / 255, f = g >= 1 && c <= 0 ? 'none' : 'brightness(' + (g / k).toFixed(5) + ') contrast(' + k.toFixed(5) + ')';
+      if (negro.dataset.f !== f) { negro.dataset.f = f; negro.style.backdropFilter = f; negro.style.webkitBackdropFilter = f; } }
     if (ANOT.length && mundo && svgAnot) {
       A.p = proyectar; A.mundo = mundo;
       if (!anotEst) { anotEst = []; const R = window.MAQ && window.MAQ.ANOTACIONES || {};
@@ -140,16 +163,16 @@
     // barra de progreso
     if (C.progreso && C.progreso.anuncio) {   // con pausa de anuncio: cada tramo trae su ventana; el amarillo se llena de un golpe al pasar su segundo
       BARRAS.forEach((b) => { const d = b.parentNode.dataset;
-        b.style.width = d.a === undefined ? (t >= C.progreso.anuncio.t ? '100%' : '0') : (clamp((t - +d.a) / Math.max(0.01, +d.z - +d.a)) * 100).toFixed(2) + '%'; });
+        b.style.width = d.a === undefined ? (T >= C.progreso.anuncio.t ? '100%' : '0') : (clamp((T - +d.a) / Math.max(0.01, +d.z - +d.a)) * 100).toFixed(2) + '%'; });
     } else
-    BARRAS.forEach((b, i) => { const a = ACTOS[i], z = i + 1 < ACTOS.length ? ACTOS[i + 1] : M.dur; b.style.width = (clamp((t - a) / Math.max(0.01, z - a)) * 100).toFixed(2) + '%'; });
+    BARRAS.forEach((b, i) => { const a = ACTOS[i], z = i + 1 < ACTOS.length ? ACTOS[i + 1] : DUR; b.style.width = (clamp((T - a) / Math.max(0.01, z - a)) * 100).toFixed(2) + '%'; });
     // titulares: suben 26 px y aparecen; salen desvaneciéndose
     let bandaTit = Z.banda_sin;
-    TIT.forEach(({ o, el }, i) => { let [e, s] = vida(t, o.t, o.hasta); if (o.t <= 0.1) e = 1;   // el cuadro 0 es la portada: ese titular ya está completo
+    TIT.forEach(({ o, el }, i) => { let [e, s] = vida(T, o.t, o.hasta); if (o.t <= 0.1) e = 1;   // el cuadro 0 es la portada: ese titular ya está completo
       el.style.opacity = MEDIR ? '0' : (e * s).toFixed(3); el.style.transform = 'translateY(' + ((1 - e) * 26).toFixed(2) + 'px)';
-      if (t >= o.t && t < o.hasta) bandaTit = Math.max(bandaTit, medidas.tit[i] + 14); });
+      if (T >= o.t && T < o.hasta) bandaTit = Math.max(bandaTit, medidas.tit[i] + 14); });
     // cifras: el valor crece un poco al entrar
-    CIF.forEach(({ o, el }) => { const [e, s] = vida(t, o.t, o.hasta, 0.35, 0.25);
+    CIF.forEach(({ o, el }) => { const [e, s] = vida(T, o.t, o.hasta, 0.35, 0.25);
       el.style.opacity = MEDIR ? '0' : (e * s).toFixed(3); el.style.transform = 'scale(' + (0.9 + 0.1 * e).toFixed(4) + ')'; });
     // marcas: el punto sigue su ancla; la tarjeta no se sale de los márgenes y se desvanece antes de pisar el titular o el pie
     const tch = OF2 ? techo(t) : 0;
@@ -178,24 +201,24 @@
     });
     // subtítulos: el trozo que suena (queda 0.5 s tras su última palabra)
     let act = null;
-    for (const tr of TROZOS) { if (tr.a <= t + 0.02) act = tr; else break; }
-    if (act && (t > act.b + 0.5 || t >= C.subs_hasta)) act = null;
+    for (const tr of TROZOS) { if (tr.a <= T + 0.02) act = tr; else break; }
+    if (act && (T > act.b + 0.5 || T >= C.subs_hasta)) act = null;
     for (const tr of TROZOS) {
       const si = tr === act; if (tr.si !== si) { tr.d.className = si ? 'si' : ''; tr.si = si; }
-      if (si) { let k = -1; tr.ps.forEach((p, i) => { if (p.start <= t + 0.02) k = i; });
+      if (si) { let k = -1; tr.ps.forEach((p, i) => { if (p.start <= T + 0.02) k = i; });
         tr.sp.forEach((s, i) => { const c = i > k ? 'no' : i === k ? 'ahora' : ''; if (s.className !== c) s.className = c; }); }
     }
     // «Sígueme» a mitad: entra, se toca («Siguiendo») y se va
-    if (seg) { const o = C.seguir, [e, s] = vida(t, o.t, o.t + o.dur, 0.3, 0.3), u = (t - o.t) / o.dur;
+    if (seg) { const o = C.seguir, [e, s] = vida(T, o.t, o.t + o.dur, 0.3, 0.3), u = (T - o.t) / o.dur;
       seg.style.opacity = (e * s).toFixed(3); seg.style.transform = 'translateY(' + ((1 - e) * -16).toFixed(2) + 'px) scale(' + (1 + 0.05 * Math.max(0, 1 - Math.abs(u - 0.45) / 0.06)).toFixed(4) + ')';
       const hecho = u >= 0.45; if (segBt.classList.contains('hecho') !== hecho) segBt.classList.toggle('hecho', hecho);
       const cam = u > 0.5 && u < 0.8 ? Math.sin((u - 0.5) / 0.3 * Math.PI * 4) * 14 * (1 - (u - 0.5) / 0.3) : 0; segCam.style.transform = 'rotate(' + cam.toFixed(2) + 'deg)'; }
     // cierre: velo, la frase palabra a palabra y «Sígueme en»
     if (cie) { const o = C.cierre;
-      velo.style.opacity = (clamp((t - o.t) / 0.6) * Z.velo).toFixed(3);
-      FRASE.forEach((s, i) => { const ya = t >= o.palabras[i].start; if (s.classList.contains('ya') !== ya) s.classList.toggle('ya', ya); });
-      const e = eo((t - o.t_redes) / 0.45);
+      velo.style.opacity = (clamp((T - o.t) / 0.6) * VELO).toFixed(3);
+      FRASE.forEach((s, i) => { const ya = T >= o.palabras[i].start; if (s.classList.contains('ya') !== ya) s.classList.toggle('ya', ya); });
+      const e = eo((T - o.t_redes) / 0.45);
       sigue.style.opacity = e.toFixed(3); sigue.style.transform = 'translateY(' + ((1 - e) * 22).toFixed(2) + 'px)';
-      const hecho = t >= o.t_redes + 1.0; if (cieBt.classList.contains('hecho') !== hecho) cieBt.classList.toggle('hecho', hecho); }
+      const hecho = T >= o.t_redes + 1.0; if (cieBt.classList.contains('hecho') !== hecho) cieBt.classList.toggle('hecho', hecho); }
   };
 })();

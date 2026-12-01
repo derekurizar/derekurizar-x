@@ -4,7 +4,8 @@ Un maqueta.json con `tramos` y `mundos` (en vez de un solo `mundo`) se parte en 
 siempre sabe revisar y grabar (three.js o Blender). Cada tramo es una ventana de tiempo [desde, hasta) del video con su
 mundo, su cámara, sus eventos, sus marcas y sus anotaciones (tiempos absolutos). Un mundo se puede repetir en varios
 tramos (finca → mapa → puerto → mapa). La capa 2D (titulares, cifras, subtítulos, progreso, «Sígueme», cierre) es una
-sola, continua, encima de todo: se graba en MODO PLACA sobre los tramos ya encadenados.
+sola, continua, encima de todo: se graba en MODO PLACA sobre los tramos ya encadenados o, con `oficio` ≥ 2, dentro de
+cada tramo (abajo, «El RENDER»).
 
     {"version": 1, "estilo": "noche", "paleta": "cacao", "fps": 30, "duracion_s": 15,
      "mundos": {"finca": {"escala": "esquema", "receta": "campo", "piezas": […], "protagonista": "cosecha"},
@@ -26,8 +27,16 @@ sola, continua, encima de todo: se graba en MODO PLACA sobre los tramos ya encad
   (FALLA con `oficio` ≥ 2, AVISO en las maquetas anteriores) y aviso por un `oscuro` en los primeros 8 s. Con
   `oficio` ≥ 2, video3d.construir ya las aparta solo (`recortar_cruces`) si les queda su tiempo de lectura.
 
+- El RENDER (`renderizar`) tiene dos caminos. De siempre, DOS PASADAS: cada tramo sin capa → la placa encadenada → la capa
+  2D en MODO PLACA encima. Con `oficio` ≥ 2 (m575), UNA PASADA: cada tramo dibuja también la capa del video con el segundo
+  del video de cada cuadro (`con_capa`, `plan_union`) y los tramos se unen con la única codificación con pérdida; un
+  `oscuro` lo pinta cada tramo bajo su capa (`velos_oscuro`). MAQUETA_CAPA_APARTE=1 fuerza las dos pasadas. En los dos
+  caminos cada tramo se guarda por su huella y no se vuelve a grabar si nada de lo suyo cambió (m576,
+  scripts/maqueta_cache.py). Contrato: referencias/diseno/maqueta3d.md «El render de los tramos».
+
 Lo usa scripts/maqueta3d.py (revisar_m, renderizar, cuadro, efectos_de) cuando el maqueta.json trae `tramos`.
 """
+import collections
 import copy
 import json
 import math
@@ -35,12 +44,23 @@ import os
 import re
 import shutil
 import subprocess
+import time
+
+import maqueta_cache as CA
 
 TRANSICIONES = {"corte": None, "fundido": "fade", "oscuro": "fadeblack"}   # → la transición de xfade de ffmpeg
 FUNDIDO_DEF, FUNDIDO_MIN, FUNDIDO_MAX = 0.5, 0.3, 0.8
 TRAMO_MIN = 2.5        # s: un tramo más corto no deja ver su mundo
 PRESET_UNION = "ultrafast"   # m579: el preset de x264 al unir los tramos en la placa (un intermedio a crf 8)
 OSCURO_PRONTO_S = 8.0  # m613: un paso por negro antes de este segundo parece el final del video (aviso)
+# m575 (oficio ≥ 2) · UNA PASADA: cada tramo dibuja también la capa del video y se unen con una sola codificación final
+CRF_TRAMO = 10               # el crf de un tramo que lleva la capa: un intermedio casi sin pérdida (lo que se entrega sale de la unión)
+ENV_DOS_PASADAS = "MAQUETA_CAPA_APARTE"   # =1 fuerza el camino de dos pasadas (placa encadenada + capa encima) también con oficio 2
+# la codificación final de la unión: la de HyperFrames en `--quality delivery --crf 18` (su chunkEncoder), para que el video
+# entregado salga con lo mismo que siempre (x264 fast, sin cuadros B, BT.709)
+SALIDA_FINAL = ["-an", "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-bf", "0", "-x264-params",
+                "aq-mode=3:aq-strength=0.8:deblock=1,1:colorprim=bt709:transfer=bt709:colormatrix=bt709", "-colorspace", "bt709", "-color_primaries", "bt709",
+                "-color_trc", "bt709", "-color_range", "tv", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]
 CAMPOS_TRAMO = ("id", "mundo", "desde", "hasta", "transicion", "fundido_s", "camara", "eventos", "marcas", "anotaciones")
 
 
@@ -366,28 +386,44 @@ def _cuadros(ruta):
         return -1
 
 
-def encadenar(partes, fps, destino):
-    """partes: [(mp4, info)] en orden → `destino` (H.264 casi sin pérdida, yuv420p): corte = uno tras otro; fundido u
-    oscuro = xfade centrado en el límite (cada tramo trae medio fundido de más a cada lado)."""
-    cmd = ["ffmpeg", "-v", "error", "-y"]
-    for p, _ in partes:
-        cmd += ["-i", p]
+def grafo_union(infos, oscuro="fadeblack"):
+    """El grafo de filtros que une los tramos (sin la cola): → ([filtros], etiqueta de salida); [] y "[s0]" con un solo
+    tramo. `oscuro`: la transición de xfade de un `oscuro` (fadeblack; con la capa dentro de cada tramo, m575, es `fade`: el
+    paso por negro ya lo pintó cada tramo bajo su capa)."""
     # todas las entradas a la misma base de tiempo (AVTB): concat la cambia a 1/1000000 y xfade exige que sus dos
     # entradas coincidan, así que un corte seguido de un fundido fallaba con «Invalid argument» (-22)
-    fc = ["[%d:v]settb=AVTB[s%d]" % (i, i) for i in range(len(partes))] if len(partes) > 1 else []
-    cur, largo = "[s0]", partes[0][1]["dur"]
-    for i in range(1, len(partes)):
-        info = partes[i][1]
+    fc = ["[%d:v]settb=AVTB[s%d]" % (i, i) for i in range(len(infos))] if len(infos) > 1 else []
+    cur, largo = "[s0]", infos[0]["dur"]
+    for i in range(1, len(infos)):
+        info = infos[i]
         sal = "[v%d]" % i
         tr = TRANSICIONES.get(info["transicion"])
         if tr:
             d = info["fundido"]
-            fc.append("%s[s%d]xfade=transition=%s:duration=%.4f:offset=%.4f%s" % (cur, i, tr, d, largo - d, sal))
+            fc.append("%s[s%d]xfade=transition=%s:duration=%.4f:offset=%.4f%s" % (cur, i, oscuro if tr == "fadeblack" else tr, d, largo - d, sal))
             largo += info["dur"] - d
         else:
             fc.append("%s[s%d]concat=n=2:v=1:a=0%s" % (cur, i, sal))
             largo += info["dur"]
         cur = sal
+    return fc, cur
+
+
+def encadenar(partes, fps, destino, final=None):
+    """partes: [(mp4, info)] en orden → `destino` (H.264 casi sin pérdida, yuv420p): corte = uno tras otro; fundido u
+    oscuro = xfade centrado en el límite (cada tramo trae medio fundido de más a cada lado).
+    `final` (m575: los tramos ya traen la capa) = los cuadros que debe tener el video: `destino` es entonces lo que se
+    entrega (SALIDA_FINAL, la única codificación con pérdida), el `oscuro` es un fundido simple y el croma no se remuestrea
+    al pasar por xfade (vecino más cercano: 4:2:0 → 4:4:4 → 4:2:0 devuelve lo que entró)."""
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    for p, _ in partes:
+        cmd += ["-i", p]
+    fc, cur = grafo_union([x for _, x in partes], "fade" if final else "fadeblack")
+    if final:
+        cola = "fps=%s,tpad=stop_mode=clone:stop=2,format=yuv420p" % fps   # dos cuadros de holgura al final; -frames:v deja los justos
+        cmd += ["-filter_complex", "sws_flags=neighbor;" + ";".join(fc + ["%s%s[out]" % (cur if fc else "[0:v]", cola)]), "-map", "[out]", "-frames:v", str(int(final))]
+        r = subprocess.run(cmd + SALIDA_FINAL + [destino], capture_output=True, text=True)
+        return r.returncode, " ".join(r.stderr.split())[-300:]
     if fc:
         cmd += ["-filter_complex", ";".join(fc) + ";%sfps=%s,format=yuv420p[out]" % (cur, fps), "-map", "[out]"]
     else:
@@ -402,28 +438,224 @@ def encadenar(partes, fps, destino):
     return r.returncode, " ".join(r.stderr.split())[-300:]
 
 
-def renderizar(m, f, proy, final, registro, M3):
-    """Un formato (o lienzo de pieza) de una maqueta con tramos: cada tramo con su motor → la placa encadenada → la capa
-    2D en MODO PLACA encima → `final`. → 0 ok · 1 falla."""
+PASO_PLAN = 60000   # el plan de la unión marca cada tramo con un gris de 16 bits; entre uno y otro caben los pesos del cruce
+
+
+def plan_union(infos, cuentas, fps):
+    """m575 · dónde cae cada tramo en el video ya unido, medido con el MISMO grafo que une los tramos de verdad
+    (`grafo_union`: los mismos xfade y concat con los mismos offsets) sobre entradas de 2×2 px con los cuadros de cada
+    tramo (`cuentas`). No se calcula a mano: los offsets van con 4 decimales y xfade arranca en el primer cuadro cuyo
+    tiempo llega al offset, así que un tramo puede entrar un cuadro después de lo que dice la cuenta redonda.
+    → {"n0": [el cuadro del video en que cae el cuadro 0 de cada tramo], "total": cuadros del video unido,
+       "cruce": [None | [peso del tramo que SALE en cada cuadro del cruce, desde n0 del que entra] por tramo]}.
+    El peso (el `progress` de xfade: 1 = solo el que sale, 0 = solo el que entra) sirve para pintar el velo de un `oscuro`."""
+    n = len(infos)
+    if n == 1:
+        return {"n0": [0], "total": int(cuentas[0]), "cruce": [None]}
+    paso = PASO_PLAN // n
+    cmd = ["ffmpeg", "-v", "error"]
+    for i, c in enumerate(cuentas):   # cada cuadro lleva en el píxel 0 su número dentro del tramo y en el 1 la marca de su tramo
+        cmd += ["-f", "lavfi", "-i", "nullsrc=s=2x2:r=%s,format=gray16le,geq=lum='if(eq(X\\,0)\\,N\\,%d)',trim=end_frame=%d" % (fps, (i + 1) * paso, int(c))]
+    fc, cur = grafo_union(infos, "fade")
+    r = subprocess.run(cmd + ["-filter_complex", ";".join(fc) + ";%sfps=%s,format=gray16le[out]" % (cur, fps), "-map", "[out]", "-f", "rawvideo", "-"], capture_output=True)
+    if r.returncode != 0 or not r.stdout or len(r.stdout) % 8:
+        raise RuntimeError("no se pudo medir la unión de los tramos (ffmpeg %d: %s)" % (r.returncode, " ".join(r.stderr.decode("utf-8", "replace").split())[-200:]))
+    px = [(int.from_bytes(r.stdout[k:k + 2], "little"), int.from_bytes(r.stdout[k + 2:k + 4], "little")) for k in range(0, len(r.stdout), 8)]
+    n0, cruce = [0], [None]
+    for i in range(1, n):
+        # los cuadros en que el tramo se ve solo dicen dónde cayó su cuadro 0 (k − j). El primer cuadro de un cruce puede
+        # parecer puro sin serlo (xfade trunca: un avance de 0.99995 deja la marca intacta y el número un cuadro corto),
+        # así que manda el valor que más se repite; y un tramo se ve solo durante segundos
+        puros = collections.Counter(k - j for k, (j, marca) in enumerate(px) if marca == (i + 1) * paso).most_common(2)
+        if not puros or puros[0][1] < 2 or (len(puros) > 1 and puros[1][1] * 4 > puros[0][1]):
+            raise RuntimeError("la unión no deja el tramo %d en un solo sitio (%s)" % (i + 1, puros))
+        n0.append(puros[0][0])
+        if TRANSICIONES.get(infos[i]["transicion"]):
+            pesos = []
+            for k in range(n0[i], len(px)):
+                if px[k][1] >= (i + 1) * paso:
+                    break
+                pesos.append(round(((i + 1) * paso - px[k][1]) / float(paso), 4))
+            cruce.append(pesos)
+        else:
+            cruce.append(None)
+    return {"n0": n0, "total": len(px), "cruce": cruce}
+
+
+def _suave(a, b, x):
+    t = min(1.0, max(0.0, (x - a) / (b - a)))
+    return t * t * (3.0 - 2.0 * t)
+
+
+NEGRO_BAJO = 16 * 255.0 / 219.0   # el negro de xfade es Y = 0, 16 niveles BAJO el negro de video (Y = 16): 18.63 niveles de RGB
+CARGA_SALE = 0.8                  # mientras el avance pasa de aquí (el primer quinto del cruce) aún se ve el tramo que sale
+
+
+def velo_de(p):
+    """El velo de un `oscuro` en un cuadro de avance p (el `progress` de xfade: 1 → 0) → ((g, c) del que sale, (g, c) del que
+    entra): cada tramo deja su mundo en g·RGB − c (recortado en 0) BAJO la capa del video, y un fundido simple de los dos
+    (sale·p + entra·(1 − p)) da lo que daba fadeblack sobre los mundos solos:
+        sale·p·s1 + entra·(1 − p)·(1 − s2) − NEGRO_BAJO·negro,   s1 = suave(0.8, 1, p) · s2 = suave(0.2, 1, p) · negro = lo que falta hasta 1
+    El término del negro (fadeblack funde hacia Y = 0, no hacia el negro de video: la imagen se apaga antes de lo que
+    haría un velo negro) lo carga UNO de los dos tramos, el que todavía tiene imagen: el que sale en el primer quinto
+    del cruce y el que entra después (ahí el que sale ya es negro del todo)."""
+    s1, s2 = _suave(0.8, 1.0, p), _suave(0.2, 1.0, p)
+    negro = max(0.0, 1.0 - p * s1 - (1.0 - p) * (1.0 - s2))
+    sale = p >= CARGA_SALE
+    return ((round(s1, 5), round(NEGRO_BAJO * negro / p, 3) if sale else 0.0),
+            (round(1.0 - s2, 5), round(NEGRO_BAJO * negro / (1.0 - p), 3) if not sale else 0.0))
+
+
+def velos_oscuro(infos, plan):
+    """m575 · el paso por negro de cada `oscuro`, como velo que cada tramo pinta SOBRE su mundo (y sus marcas) y BAJO la
+    capa del video: así la capa, que va encima y es la misma en los dos tramos, queda entera al unirlos con un fundido
+    simple, como quedaba sobre la placa. → por tramo, [{k0: cuadro local en que empieza, g: [ganancia por cuadro], c:
+    [lo que se resta, en niveles de 0 a 255]}] (`velo_de`; capa.js lo pinta con un backdrop-filter)."""
+    out = [[] for _ in infos]
+    for i in range(1, len(infos)):
+        if infos[i]["transicion"] != "oscuro" or not plan["cruce"][i]:
+            continue
+        pares = [velo_de(p) for p in plan["cruce"][i]]
+        out[i - 1].append({"k0": plan["n0"][i] - plan["n0"][i - 1], "g": [s[0] for s, _ in pares], "c": [s[1] for s, _ in pares]})
+        out[i].append({"k0": 0, "g": [e[0] for _, e in pares], "c": [e[1] for _, e in pares]})
+    return out
+
+
+def una_pasada(m, f, M3):
+    """m575 · ¿cada tramo dibuja también la capa del video (sin la segunda pasada sobre la placa)? Con `oficio` ≥ 2, en un
+    formato de video (no en un lienzo de pieza) y salvo que MAQUETA_CAPA_APARTE=1 pida el camino de dos pasadas."""
+    return M3.oficio(m) >= 2 and not M3.es_pieza(f) and os.environ.get(ENV_DOS_PASADAS, "") in ("", "0")
+
+
+def con_capa(m, partes, plan):
+    """m575 · cada sub-maqueta de `partir` con la capa del VIDEO para dibujarla en su propio render: `_capa_video` =
+    {maqueta: la de `capa_global`, n0: el cuadro del video de su cuadro 0, oscuro: sus velos}."""
+    g, velos = capa_global(m), velos_oscuro([i for i, _ in partes], plan)
+    return [(info, dict(sub, _capa_video={"maqueta": g, "n0": plan["n0"][k], "oscuro": velos[k]})) for k, (info, sub) in enumerate(partes)]
+
+
+def huella_tramo(sub, f, proy, crf, M3):
+    """m576 · escribe el proyecto de un tramo en `proy` y da su huella (scripts/maqueta_cache.py) → (huella, huella de su
+    placa de Blender o None)."""
+    R = M3.escribir_proyecto(sub, f, proy)
+    hp = M3.huella_placa(sub, f) if R["motor"] == "blender" else None
+    return CA.huella_proyecto(proy, f, R["fps"], crf, hp or ""), hp
+
+
+def renderizar(m, f, proy, final, registro, M3, cache=None):
+    """Un formato (o lienzo de pieza) de una maqueta con tramos → `final`. → 0 ok · 1 falla.
+    De siempre (DOS PASADAS): cada tramo con su motor → la placa encadenada → la capa 2D en MODO PLACA encima.
+    Con `oficio` ≥ 2 (m575, UNA PASADA): cada tramo dibuja también la capa del video, con el segundo del video de cada
+    cuadro, y los tramos se unen con una sola codificación final (`una_pasada`).
+    En los dos (m576): cada tramo se guarda por su huella en `cache` (scripts/maqueta_cache.py) y no se vuelve a grabar si
+    nada de lo suyo cambió; y si `final` ya se hizo con las mismas huellas, no se toca."""
     os.makedirs(proy, exist_ok=True)
+    cache = cache or CA.carpeta(proy)
     fps = int(m.get("fps", 30))
-    partes = []
-    for info, sub in partir(m):
-        d = os.path.join(proy, "tramo-%02d-%s" % (info["n"] + 1, info["id"]))
-        os.makedirs(d, exist_ok=True)
-        mp4 = os.path.join(d, "video.mp4")
-        print("tramo %d/%d «%s» (%s, %.1f s)…" % (info["n"] + 1, len(m["tramos"]), info["id"], info["mundo"], info["dur"]))
-        if M3.renderizar(sub, f, os.path.join(d, "proyecto"), mp4, os.path.join(d, "render.log")):
+    partes_m = partir(m)
+    infos = [i for i, _ in partes_m]
+    espera = M3.cuadros_hf(m["duracion_s"], fps)
+    junto = una_pasada(m, f, M3)
+    crf = (M3.CRF_FINAL if len(partes_m) == 1 else CRF_TRAMO) if junto else M3.CRF_FINAL
+    carpetas = ["tramo-%02d-%s" % (i["n"] + 1, i["id"]) for i in infos]
+    for x in os.listdir(proy):   # lo que dejó un render anterior con otros tramos (o con el otro camino) ya no es de este
+        viejo = os.path.join(proy, x)
+        if (x.startswith("tramo-") and x not in carpetas) or (junto and x in ("capa", "placa.mp4")):
+            shutil.rmtree(viejo, ignore_errors=True) if os.path.isdir(viejo) else os.remove(viejo)
+    cuentas = [M3.cuadros_hf(sub["duracion_s"], fps) for _, sub in partes_m]
+    t0, lineas = time.time(), []
+    for intento in (1, 2):
+        # 1. el plan: el proyecto y la huella de cada tramo (sin grabar nada)
+        try:
+            plan = plan_union(infos, cuentas, fps) if junto else None
+        except RuntimeError as ex:
+            print("FALLA tramos (%s): %s" % (f, ex)); return 1
+        partes_r = con_capa(m, partes_m, plan) if junto else partes_m
+        huellas = []
+        for (info, sub), nombre in zip(partes_r, carpetas):
+            d = os.path.join(proy, nombre)
+            os.makedirs(d, exist_ok=True)
+            if os.path.isfile(os.path.join(d, "video.mp4")):   # el tramo de un render de antes de la caché
+                os.remove(os.path.join(d, "video.mp4"))
+            huellas.append(huella_tramo(sub, f, os.path.join(d, "proyecto"), crf, M3))
+        if junto:
+            h_final = CA.sha_de("una-pasada", [h for h, _ in huellas], [[i["transicion"], i["fundido"], round(i["dur"], 4)] for i in infos], fps, espera, SALIDA_FINAL)
+        else:
+            M3.escribir_proyecto(capa_global(m), f, os.path.join(proy, "capa"), placa_externa=True)
+            h_final = CA.sha_de("dos-pasadas", [h for h, _ in huellas], [[i["transicion"], i["fundido"], round(i["dur"], 4)] for i in infos], fps, PRESET_UNION,
+                                CA.huella_proyecto(os.path.join(proy, "capa"), f, fps, M3.CRF_FINAL, "placa"))
+        if CA.final_vigente(cache, h_final, final):
+            print("render %s: %s ya está hecho con estos mismos %d tramos y esta misma capa (caché, huella %s): no se vuelve a grabar"
+                  % (f, final, len(infos), h_final[:10]))
+            return 0
+        CA.olvidar_final(cache)
+        # 2. los tramos que falten
+        partes, reales = [], []
+        for (info, sub), nombre, (h, hp) in zip(partes_r, carpetas, huellas):
+            d, mp4 = os.path.join(proy, nombre), CA.ruta(cache, h)
+            que = "tramo %d/%d «%s» (%s, %.1f s)" % (info["n"] + 1, len(infos), info["id"], info["mundo"], info["dur"])
+            e = CA.vigente(cache, h)
+            if e:
+                print("%s: ya grabado con esto mismo (caché, huella %s)" % (que, h[:10]))
+                lineas.append("%s · caché %s" % (que, h[:10]))
+            else:
+                print(que + "…")
+                os.makedirs(cache, exist_ok=True)
+                t1 = time.time()
+                if M3.renderizar(sub, f, os.path.join(d, "proyecto"), mp4, os.path.join(d, "render.log"), crf=crf, cache=cache, anota_final=False):
+                    return 1
+                e = CA.anotar(cache, h, id=info["id"], n=info["n"] + 1, segundos=round(time.time() - t1, 1), crf=crf, capa=bool(junto))
+                lineas.append("%s · %.1f s · %s" % (que, time.time() - t1, h[:10]))
+            partes.append((mp4, info))
+            reales.append(int(e["cuadros"]))
+        if not junto or reales == cuentas:
+            break
+        # HyperFrames sacó otros cuadros que los previstos: si eso mueve dónde cae algún tramo, la capa que llevan no vale
+        try:
+            otro = plan_union(infos, reales, fps)
+        except RuntimeError as ex:
+            print("FALLA tramos (%s): %s" % (f, ex)); return 1
+        if (otro["n0"], otro["cruce"]) == (plan["n0"], plan["cruce"]):
+            break
+        if intento == 2:
+            print("FALLA tramos (%s): los tramos no salen con los cuadros previstos (%s en vez de %s) y la capa no cae en su segundo: "
+                  "renderiza con %s=1 (el camino de dos pasadas)" % (f, reales, cuentas, ENV_DOS_PASADAS)); return 1
+        print("AVISO tramos (%s): HyperFrames sacó %s cuadros por tramo y se preveían %s: se rehace el plan de la unión" % (f, reales, cuentas))
+        cuentas = reales
+    vivas = {"tramos": {h for h, _ in huellas}, "placas": {hp for _, hp in huellas if hp}}
+    if junto:
+        # 3. una pasada: la unión ES el video (la única codificación con pérdida)
+        tmp = final + "._union.mp4"
+        t1 = time.time()
+        if len(partes) == 1:   # un solo tramo: ya se grabó como se entrega; nada que unir ni que volver a codificar
+            M3.enlazar(partes[0][0], tmp)
+            rc, err = 0, ""
+        else:
+            rc, err = encadenar(partes, fps, tmp, final=espera)
+        n = _cuadros(tmp) if rc == 0 else -1
+        if rc or n != espera:
+            print("FALLA tramos (%s): el video unido tiene %d cuadros y se esperaban %d (ffmpeg %d: %s)" % (f, n, espera, rc, err)); return 1
+        os.replace(tmp, final)
+        seg = time.time() - t0
+        lineas.append("unión de %d tramos · %d cuadros · %.1f s" % (len(partes), n, time.time() - t1))
+        with open(registro, "w", encoding="utf-8") as fh:
+            fh.write("una pasada (m575): cada tramo con la capa del video, unidos con una sola codificación\n" + "\n".join(lineas) + "\n")
+        print("render %s: %s · %d tramos con su capa, unidos · %d cuadros (%.2f s a %d fps) · %.1f s (%.2f s por segundo de video)"
+              % (f, final, len(partes), n, n / float(fps), fps, seg, seg / float(m["duracion_s"])))
+    else:
+        # 3. dos pasadas: la placa encadenada y la capa 2D encima
+        placa = os.path.join(proy, "placa.mp4")
+        rc, err = encadenar(partes, fps, placa)
+        espera = int(round(float(m["duracion_s"]) * fps))
+        n = _cuadros(placa) if rc == 0 else -1
+        if rc or abs(n - espera) > 1:
+            print("FALLA tramos (%s): la placa encadenada tiene %d cuadros y se esperaban %d (ffmpeg %d: %s)" % (f, n, espera, rc, err)); return 1
+        print("placa %s: %d tramos encadenados · %d cuadros" % (f, len(partes), n))
+        if M3.renderizar(capa_global(m), f, os.path.join(proy, "capa"), final, registro, placa=placa):
             return 1
-        partes.append((mp4, info))
-    placa = os.path.join(proy, "placa.mp4")
-    rc, err = encadenar(partes, fps, placa)
-    espera = int(round(float(m["duracion_s"]) * fps))
-    n = _cuadros(placa) if rc == 0 else -1
-    if rc or abs(n - espera) > 1:
-        print("FALLA tramos (%s): la placa encadenada tiene %d cuadros y se esperaban %d (ffmpeg %d: %s)" % (f, n, espera, rc, err)); return 1
-    print("placa %s: %d tramos encadenados · %d cuadros" % (f, len(partes), n))
-    return M3.renderizar(capa_global(m), f, os.path.join(proy, "capa"), final, registro, placa=placa)
+    CA.anotar_final(cache, h_final, final)
+    CA.podar(cache, vivas)
+    return 0
 
 
 def tramo_en(m, t):

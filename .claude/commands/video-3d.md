@@ -30,10 +30,13 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    fechado como cifra `anio-AAAA`: lo que la voz dirá) y anota en el guion lo que NO se puede dibujar (`no_afirmar`).
    **Si el tema es hipotético** («¿Qué pasaría si…?», formato 5 de `ideas/video-3d.md`), la investigación es de los
    agentes `hipotesis-investigador` ⇢ `hipotesis-verificador` (lo calculado, las dependencias, el precedente, los casos de
-   otros países y las proyecciones, cada uno con su `escenario.papel`), no de los de /historia; y el `angulo` del
-   Workflow pide al director su modo hipótesis (`referencias/roles/video3d-director/hipotesis.md`: gancho en condicional
-   y sin fecha). Usuario, 2026-11-18.
-4. **Workflow `video3d`** (0 créditos; `.claude/workflows/video3d.js`): `{trabajo: <TRABAJO>, tema: "<tema>", angulo?}`.
+   otros países y las proyecciones, cada uno con su `escenario.papel`), no de los de /historia; y el Workflow lleva
+   `modo: "hipotesis"`: el director lo lee como su guía de saga (`referencias/roles/video3d-director/hipotesis.md`:
+   gancho en condicional y sin fecha), no como un pedido en `angulo`. Usuario, 2026-11-18.
+4. **Workflow `video3d`** (0 créditos; `.claude/workflows/video3d.js`): `{trabajo: <TRABAJO>, tema: "<tema>", angulo?,
+   modo?}`. `angulo` es solo lo que pidió el usuario; `modo` (`pueblo`, `relieve`, `hipotesis`) es el de `video3d.json` y
+   le da al director su guía de saga. El director lee su núcleo y solo el archivo de su modo, y pide el digesto de ese
+   modo (`video3d.py digesto <TRABAJO> --para director --modo …`, m585): no le pases la guía del flujo ni el digesto entero.
    La sesión ya no escribe a mano la dirección, los ganchos, el guion ni el `maqueta.json`: el agente `video3d-director`
    escribe la **dirección visual por frase** (`direccion.json`: idea visual, criterio, escala `pais|ciudad|esquema`,
    estilo con razón y confianza, el verbo del catálogo que cuenta cada oración), un `maqueta-constructor` construye lo
@@ -70,13 +73,17 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    `guion --check` y el storyboard → `listo_para_voz` (con `sin_aplicar[]` para el reporte). Esta fase («Antes de la
    voz») no tiene todavía una corrida real: en la primera, mira su retorno con cuidado y anota lo que falle. Nada de eso se hace ya a mano ni con agentes
    sueltos; un ajuste suelto posterior va con `video3d.py aplicar` (también `--elemento caption`, `--agregar`, `--voz`). Con
-   `veredicto: "corregir"`, decide con el usuario las `faltas_pendientes` (si las aprueba, reanuda con
-   `args.correcciones_aprobadas` y el Workflow sigue a los cierres, m363); con `"construir"` (el guion solo falla por M3D que
-   arregla una pieza), lanza al constructor con los `briefs` y reanuda con `args.pistas` (m369); con `"no_es_3d"`, propón el flujo de la `nota`;
-   con `"faltan_datos"` (al guion le falta una cifra en `base/datos.json`, que el director no escribe), revisa las de
-   `faltan` (y su `archivo_datos`, si lo trae), súmalas con `datos --sumar` y reanuda con `resumeFromRunId` y los args
-   de `reanudar` (en el primer guion, con `datos` = lo que sumaste; en una fase posterior ya traen el `reintento` de esa
-   fase: no cambies `datos`, que rehace el guion).
+   `veredicto: "no_es_3d"`, propón el flujo de la `nota`.
+   **Tres paradas ya no llegan casi nunca: el Workflow las resuelve dentro** (m583). Si al guion le falta una cifra, un
+   verificador la busca, la suma con `datos --sumar` y el guion se repite (lo que no se verifica no entra); si el guion
+   solo falla por M3D que arregla una pieza, el constructor tiene una vuelta más; si la última crítica solo bloquea con
+   arreglos que el crítico ya probó, se aplican (`aprobado_por: "arreglos_probados"`; lo que el guion no acepte llega en
+   `mejoras`). Solo si eso no alcanza vuelven: `"corregir"` (decide con el usuario las `faltas_pendientes`; si las
+   aprueba, reanuda con `args.correcciones_aprobadas` y el Workflow sigue a los cierres, m363); `"construir"` (lanza al
+   constructor con los `briefs`, o ajusta la pieza, y reanuda con `args.pistas`, m369); y `"faltan_datos"` (revisa las
+   de `faltan`, lo que ya se buscó en `verificado_dentro` y su `archivo_datos`, súmalas con `datos --sumar` y reanuda con
+   `resumeFromRunId` y los args de `reanudar` tal cual: traen el `reintento` de la fase; solo sin verificador, en un
+   fixture o con `sin_web`, piden `datos` = lo que sumaste).
    Los avisos `NÚCLEO` del Workflow son cambios que el constructor no pudo hacer en `motor.js`: anótalos en «Mejoras al
    framework».
 8. **Voz.** **Antes de gastar créditos, el mapa** (C3D20; usuario, 2026-11-30: el mapa del país es un momento, primero

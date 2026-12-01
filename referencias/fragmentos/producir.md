@@ -46,6 +46,12 @@ y, al repetirlo, **reanuda ahí**: no rehace lo que ya terminó con esta voz, es
 El estado queda en `<TRABAJO>/producir.json` (por paso: si terminó bien y la huella de la voz, el guion y el plano que
 usó). Si cambia la voz o el guion, rehace desde `tiempos`; si cambia el plano, desde `plano`.
 
+En `/video-3d` el paso `render` depende de lo que de verdad entra al render, **`maqueta.json`** (m576): si `tiempos` se
+repite y deja la misma maqueta (un caption retocado solo cambia `guion.json`), el render ya hecho vale y no se repite
+(«ya hecho con esta maqueta»); `montar` sí. `--desde render` y `--todo` lo fuerzan, y aun así lo ya grabado con lo
+mismo sale de la caché (`render3d/<formato>/tramos/`): cada tramo por su huella y cada formato por las suyas, de modo
+que si falló el 4:5, repetir no rehace el 9:16.
+
 `<TRABAJO>/producir.log` (m590) guarda una línea JSON por paso corrido de verdad (`paso`, `inicio`, `fin`, `segundos`,
 `codigo`), también los de la entrega y los que después se rehicieron: `costo.py --registrar` los suma a los minutos
 activos de la pieza (`minutos_producir`), que es con lo que `/agenda` planifica.

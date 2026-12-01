@@ -28,8 +28,9 @@ mejoró o empeoró (R5, dos años) y un departamento por dentro (R6, municipios)
    mismo año (`calculo`); un absoluto solo si la voz lo pide. Sin las 22 no hay mapa.» Suma con `datos --sumar`.
 4. **La forma:** `python3 scripts/video3d.py forma <TRABAJO>` → `forma.json` (los mapas, el ranking, los `valores` exactos
    que la pieza `mapadato` lleva y las escenas). Ids: `python3 scripts/video3d_modos.py ids [--departamento GTxx]`.
-5. **Workflow `video3d`** con `angulo`: «MODO relieve: lee referencias/roles/video3d-director/relieve.md y
-   <TRABAJO>/forma.json» (más lo que pida el usuario). El usuario elige gancho y cierre. `guion --check` corre además
+5. **Workflow `video3d`** con `modo: "relieve"`: el director lo recibe como su guía de saga
+   (`referencias/roles/video3d-director/relieve.md`) y su digesto trae la forma del dato (`<TRABAJO>/forma.json`).
+   `angulo` es solo para lo que pida el usuario (m585). El usuario elige gancho y cierre. `guion --check` corre además
    los gates RL (valores verificados y crudos, la otra serie de R5, cada nombre pegado a su unidad). El pie nombra
    «geoBoundaries».
 6. Voz, tiempos, render, montaje, entrega, memoria y costo: igual que /video-3d (la entrega guarda `modo: relieve`).

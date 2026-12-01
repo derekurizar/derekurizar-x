@@ -14,6 +14,8 @@ cámara y la proyección): nunca miden píxeles, y valen igual para los dos moto
   maqueta3d.py cuadro MAQUETA --t S [--t S …] --salida DIR [--formato F] [--hoja]   PNG de cuadros sueltos
   maqueta3d.py proyecto MAQUETA --dir DIR [--formato F]           el proyecto de HyperFrames
   maqueta3d.py render MAQUETA --dir DIR [--formato F]             DIR/<9x16|4x5>/video.mp4 + DIR/efectos.json
+        lo ya grabado con lo mismo no se repite (m576: DIR/<formato>/tramos/, scripts/maqueta_cache.py); con tramos y
+        `oficio` ≥ 2 cada tramo dibuja también la capa 2D, en una pasada (m575; MAQUETA_CAPA_APARTE=1 fuerza las dos)
   maqueta3d.py pieza MAQUETA --lienzo ANCHOxALTO --salida ARCHIVO.mp4 [--borrador]
         MODO PIEZA: la maqueta alojada en el cuadro de otro flujo (solo el mundo y sus pines, en un lienzo libre)
         check y cuadro lo aceptan con --pieza --lienzo ANCHOxALTO
@@ -35,6 +37,7 @@ sys.path.insert(0, AQUI)
 import build_set3d as SET3D  # noqa: E402  (lector del PNG del relieve)
 import versiones             # noqa: E402  (la versión de HyperFrames, en un solo sitio: scripts/versiones.py)
 import maqueta_tramos as TR  # noqa: E402  (varios mundos en un video: tramos)
+import maqueta_cache as CA   # noqa: E402  (m576: lo ya grabado con lo mismo no se vuelve a grabar)
 import maqueta_escena as ESC  # noqa: E402  (la escena viva: M3D15–M3D19)
 from maqueta_tipos import _movimiento as MV  # noqa: E402  (lo que se mueve: actor, flujo; la cámara que sigue)
 from maqueta_tipos import _relieve as RL     # noqa: E402  (el relieve de pieza: `_alturas`)
@@ -1655,6 +1658,91 @@ def revisar_m(m, formatos):
 
 
 # ---------- proyecto de HyperFrames ----------
+CRF_FINAL = 18            # el crf de lo que se entrega
+FRONTERA_CUADRO = 1e-3    # como HyperFrames: a menos de una milésima de cuadro, un tiempo ES ese cuadro
+
+
+def cuadros_hf(dur_s, fps):
+    """Los cuadros que HyperFrames saca de una composición de `dur_s` segundos (su durationToFrameCount): el entero más
+    cercano si queda a menos de una milésima de cuadro; si no, hacia arriba (5.2667 s a 30 fps son 159 cuadros, no 158)."""
+    crudo = float(dur_s) * fps
+    cerca = math.floor(crudo + 0.5)
+    return int(cerca if abs(crudo - cerca) <= FRONTERA_CUADRO else math.ceil(crudo))
+
+
+def clip_visible(t, ini, d, fps, dur):
+    """¿HyperFrames enseña en el segundo t un clip con data-start `ini` y data-duration `d` (tal como están escritos) en
+    una composición de `dur` s? Es SU regla (runtime 0.9.x): el inicio y el fin se pegan al cuadro si quedan a menos de una
+    milésima de él; se ve con inicio ≤ t < fin, y también pasado el fin si el clip llega al final de la composición."""
+    def pegar(x):
+        o = x * fps
+        i = math.floor(o + 0.5)
+        return i / fps if abs(o - i) <= FRONTERA_CUADRO else x
+    s, e = pegar(ini), pegar(ini + d)
+    casi = lambda a, b: abs(a - b) <= 4 * sys.float_info.epsilon * max(1.0, abs(a), abs(b))   # noqa: E731
+    return (t >= s or casi(t, s)) and ((t < e and not casi(t, e)) or (dur > 0 and e >= dur - 1e-6))
+
+
+def cuadros_clip(ini, d, fps, dur):
+    """Los cuadros [k0, k1) de una composición de `dur` s en que HyperFrames enseña un clip escrito con el `clip` de
+    escribir_proyecto (data-start round(ini, 3), data-duration round(max(0.04, d), 3)). El cuadro n está en t = n / fps."""
+    ini0, d0 = round(ini, 3), round(max(0.04, d), 3)
+    total = cuadros_hf(dur, fps)
+    k0 = max(0, int(math.floor(ini0 * fps)) - 2)
+    while k0 < total and not clip_visible(k0 / fps, ini0, d0, fps, dur):
+        k0 += 1
+    k1 = k0
+    while k1 < total and clip_visible(k1 / fps, ini0, d0, fps, dur):
+        k1 += 1
+    return k0, k1
+
+
+def ventana_local(ini, d, fps, dur, n0, cuadros, dur_local):
+    """m575 · un clip de la capa del VIDEO (ini, d en segundos del video, que dura `dur`) visto desde un tramo cuyo cuadro 0
+    es el cuadro `n0` del video y que tiene `cuadros` cuadros (dura `dur_local`) → (inicio, duración) en segundos del
+    tramo, con 5 decimales, o None si no le toca ningún cuadro. Se ve EXACTAMENTE en los mismos cuadros del video que en
+    la pasada de la capa (`cuadros_clip`): los bordes van a medio cuadro, lejos de cualquier redondeo, y el que llega al
+    final del tramo se comprueba con la regla de HyperFrames (un tramo de 5.2667 s tiene 159 cuadros y su final queda a una
+    milésima del cuadro 158: un clip que «termina» ahí se apagaba en el último cuadro)."""
+    k0, k1 = cuadros_clip(ini, d, fps, dur)
+    a, b = max(k0, n0) - n0, min(k1, n0 + cuadros) - n0
+    if b <= a:
+        return None
+    ini_l = 0.0 if a <= 0 else round((a - 0.5) / fps, 5)
+    hasta_el_final = b >= cuadros
+    d_l = round((float(dur_local) if hasta_el_final else (b - 0.5) / fps) - ini_l, 5)
+    for _ in range(200):   # hasta el final: que el último cuadro del tramo lo vea de verdad (una centésima de milisegundo cada vez)
+        if not hasta_el_final or clip_visible((cuadros - 1) / fps, ini_l, d_l, fps, float(dur_local)):
+            break
+        d_l = round(d_l + 1e-5, 5)
+    return (ini_l, d_l)
+
+
+def vars_tinta(R):
+    """Las variables de color de la capa que salen del ESTILO, completas: las que escribir_proyecto pone en :root y las que
+    una ventana de tinta cambia (resolver → capa.tinta_ventanas); lo opcional que el estilo no define, con el valor que le
+    da capa.css. Si la capa gana una variable por estilo, va aquí también (m575: un tramo se las pone a la capa del video)."""
+    cc, ce = R["capa_col"], capa_de(R["estilo"], R["oficio"])
+    v = {"ink": cc["ink"], "tinta": cc["tinta"], "sombra": cc["sombra"], "tarjeta-bg": cc["tarjeta_bg"], "tarjeta-ink": cc["tarjeta_ink"],
+         "sombra-op": R["capa_num"]["sombra_op"], "vineta-op": R["capa_num"]["vineta_op"], "radio": "%dpx" % R["radio"]}
+    for k, (var, defecto) in CAPA_OPCIONALES.items():
+        v[var] = ce[k] if ce.get(k) is not None else defecto
+    return v
+
+
+def capa_video_de(m, formato, R):
+    """m575 · la capa del VIDEO que un tramo dibuja en su propio render. maqueta_tramos.renderizar se la pasa en
+    `_capa_video` = {maqueta: la de `capa_global`, n0: el cuadro del video en que cae su cuadro 0, oscuro: los velos de un
+    paso por negro}; aquí se resuelve para ese formato → {n0, cuadros, dur, capa, velo, vars, oscuro}. None si la maqueta
+    no la trae, si no es de oficio ≥ 2 o en modo pieza: ahí el tramo se graba como siempre, sin la capa."""
+    cv = m.get("_capa_video")
+    if not isinstance(cv, dict) or R["oficio"] < 2 or R["pieza"]:
+        return None
+    G = resolver(cv["maqueta"], formato)
+    return {"n0": int(cv["n0"]), "cuadros": cuadros_hf(R["dur"], R["fps"]), "dur": G["dur"], "capa": G["capa"], "velo": G["zona"]["velo"],
+            "vars": vars_tinta(G), "oscuro": cv.get("oscuro") or []}
+
+
 def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     """El proyecto de HyperFrames. Motor three: el lienzo WebGL (motor.js). Motor blender (MODO PLACA): el mundo llega ya
     renderizado y aquí solo va la capa 2D encima: un <video> (assets/placa.mp4, lo pone el render) o, para cuadros
@@ -1666,7 +1754,10 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     Z, C, D, esc = R["zona"], R["capa"], R["dur"], lambda s: html.escape(str(s), quote=True)
     placa = R["motor"] == "blender" or placa_externa   # placa_externa: la capa de un video con tramos (el mundo ya viene grabado)
     solo_mundo = R["solo_mundo"]                       # un tramo: el mundo, sus marcas y sus anotaciones; la capa va aparte, encima
-    if solo_mundo:   # el tramo no dibuja la capa: los titulares van ocultos (capa.js los mide para que las marcas no los pisen)
+    # m575 (oficio ≥ 2): … salvo que el tramo traiga la capa del VIDEO (`_capa_video`, la pone maqueta_tramos.renderizar): la
+    # dibuja él mismo, con el segundo del video de cada cuadro, y ya no hace falta la segunda pasada sobre la placa
+    CV = capa_video_de(m, formato, R) if solo_mundo else None
+    if solo_mundo and not CV:   # el tramo no dibuja la capa: los titulares van ocultos (capa.js los mide para que las marcas no los pisen)
         # … y, con oficio ≥ 2 (m606), también lleva las cifras: la caja de la cifra viva es zona ocupada para marcas y etiquetas.
         # Ahí capa.js deja titulares y cifras en opacidad 0 (MAQUETA.solo_mundo): el `visibility` del clip lo maneja HyperFrames
         R["capa"] = C = dict(C, cifras=C["cifras"] if R["oficio"] >= 2 else [], palabras=[], progreso=None, seguir=None, cierre=None, aviso="", pie="", handle="")
@@ -1710,9 +1801,6 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
         guion_motor = "".join('<script src="assets/modulos/%s"></script>\n    ' % x for x in mods) + '<script type="module" src="assets/motor.js"></script>'
     for f in ("placa.js" if placa else "motor.js", "capa.js"):
         shutil.copyfile(os.path.join(MOTOR, f), os.path.join(A, f))
-    with open(os.path.join(A, "datos.js"), "w", encoding="utf-8") as f:
-        f.write("window.MAQUETA = " + json.dumps(R, ensure_ascii=False, separators=(",", ":")) + ";\n")
-
     cc = R["capa_col"]
     vars_css = {"w": "%dpx" % Z["W"], "h": "%dpx" % Z["H"], "bg": R["col"]["fondo"], "ink": cc["ink"], "tinta": cc["tinta"], "sombra": cc["sombra"],
                 "tarjeta-bg": cc["tarjeta_bg"], "tarjeta-ink": cc["tarjeta_ink"], "radio": "%dpx" % R["radio"], "izq": "%dpx" % Z["izq"],
@@ -1733,26 +1821,44 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
         return '      <div id="%s" class="clip %s" data-start="%s" data-duration="%s" data-track-index="%d">%s</div>' % (i, clase, round(ini, 3), round(max(0.04, d), 3), pista, dentro)
     pieza = R["pieza"]
     # modo pieza: sin degradados para el texto; una viñeta que funde los bordes con el fondo del anfitrión (el de la paleta)
-    L = [] if solo_mundo else [clip("sombras", 0, D, 1, '<div class="borde"></div>' if pieza else '<div class="sombra vineta"></div><div class="sombra arriba"></div><div class="sombra abajo"></div>')]
+    sombras = '<div class="borde"></div>' if pieza else '<div class="sombra vineta"></div><div class="sombra arriba"></div><div class="sombra abajo"></div>'
+    L = [] if solo_mundo else [clip("sombras", 0, D, 1, sombras)]
+    # Lc, clipc, Dc: dónde van, cómo se recortan y cuánto dura lo que es de la CAPA DEL VIDEO. De siempre, la misma lista, el
+    # mismo clip y la misma duración. En un tramo con la capa del video (m575) sus tiempos son los del VIDEO: cada clip se
+    # recorta a los cuadros del tramo (`clipc` da "" si no le toca ninguno) y todos van en una lista aparte, que queda ENCIMA
+    # de las marcas y las anotaciones del tramo (como quedaba la capa sobre la placa)
+    Lc, clipc, Dc = L, clip, D
+    if CV:
+        Dc, G = CV["dur"], CV["capa"]
+
+        def clipc(i, ini, d, pista, dentro, clase="marco"):   # noqa: F811
+            v = ventana_local(ini, d, R["fps"], Dc, CV["n0"], CV["cuadros"], D)
+            return clip(i, v[0], v[1], pista, dentro, clase).replace('data-start="%s" data-duration="%s"' % (round(v[0], 3), round(max(0.04, v[1]), 3)),
+                                                                     'data-start="%.5f" data-duration="%.5f"' % v) if v else ""
+        con_clip = lambda o: bool(clipc("x", o["t"], o["hasta"] - o["t"], 0, ""))   # noqa: E731
+        R["capa"] = C = dict(G, titulares=[o for o in G["titulares"] if con_clip(o)], cifras=[o for o in G["cifras"] if con_clip(o)],
+                             tinta_ventanas=[v for v in G["tinta_ventanas"] if clipc("x", v["desde"], v["hasta"] - v["desde"], 0, "")])
+        R["capa_video"] = {"n0": CV["n0"], "off": float((m.get("_tramo") or {}).get("off") or 0.0), "dur": Dc, "velo": CV["velo"], "vars": CV["vars"], "oscuro": CV["oscuro"]}
+        Lc = [clipc("sombras", 0, Dc, 1, sombras)]
     ci = C.get("cierre")
     if ci:
-        L.append(clip("velo", ci["t"], D - ci["t"], 2, '<div class="velo"></div>'))
+        Lc.append(clipc("velo", ci["t"], Dc - ci["t"], 2, '<div class="velo"></div>'))
     if C["progreso"]:
         if C["progreso"].get("anuncio"):   # con anuncio: el acto donde cae se parte en dos y entre ellos va el tramo amarillo
             import anuncio as AN
             barras = "".join('<i class="an"><b></b></i>' if x.get("an") else '<i style="flex:%.4f" data-a="%.4f" data-z="%.4f"><b></b></i>' % (x["flex"], x["a"], x["z"])
-                             for x in AN.tramos_barra3d(C["progreso"]["actos"], D, C["progreso"]["anuncio"]["t"]))
+                             for x in AN.tramos_barra3d(C["progreso"]["actos"], Dc, C["progreso"]["anuncio"]["t"]))
         else:
             barras = "<i><b></b></i>" * len(C["progreso"]["actos"])
-        L.append(clip("arriba", 0, D, 3, '<div id="progreso">%s</div>' % barras))
+        Lc.append(clipc("arriba", 0, Dc, 3, '<div id="progreso">%s</div>' % barras))
     for n, o in enumerate(C["titulares"]):
         k = '<div class="kicker">%s</div>' % esc(o["kicker"]) if o.get("kicker") else ""
-        L.append(clip("tit-%d" % n, o["t"], o["hasta"] - o["t"], 4, '<div class="titulo">%s<div class="texto">%s</div></div>' % (k, esc(o.get("texto", "")))).replace(
-            'class="clip marco"', 'class="clip marco" style="visibility: hidden"' if solo_mundo else 'class="clip marco"'))
+        Lc.append(clipc("tit-%d" % n, o["t"], o["hasta"] - o["t"], 4, '<div class="titulo">%s<div class="texto">%s</div></div>' % (k, esc(o.get("texto", "")))).replace(
+            'class="clip marco"', 'class="clip marco" style="visibility: hidden"' if solo_mundo and not CV else 'class="clip marco"'))
     for n, o in enumerate(C["cifras"]):
         r = '<div class="rotulo">%s</div>' % esc(o["rotulo"]) if o.get("rotulo") else ""
         fu = '<div class="fuente">Fuente: %s</div>' % esc(o["fuente"]) if o.get("fuente") else ""
-        L.append(clip("cifra-%d" % n, o["t"], o["hasta"] - o["t"], 5, '<div class="cifra"><div class="valor">%s</div>%s%s</div>' % (esc(o.get("valor", "")), r, fu)))
+        Lc.append(clipc("cifra-%d" % n, o["t"], o["hasta"] - o["t"], 5, '<div class="cifra"><div class="valor">%s</div>%s%s</div>' % (esc(o.get("valor", "")), r, fu)))
     libres = []   # pistas de las marcas: las que se solapan van en pistas distintas
     for n, k in sorted(enumerate(R["marcas"]), key=lambda x: x[1]["t"]):
         pista = next((i for i, fin in enumerate(libres) if fin <= k["t"]), len(libres))
@@ -1762,47 +1868,64 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
                       '<div class="pin" style="--alto: %dpx"><div class="stem"></div><div class="dot"></div><div class="card"><b>%s</b>%s</div></div>' % (k["alto"], esc(k["texto"]), sub)))
     p0 = 6 + max(1, len(libres))
     fila = ('<span class="aviso">%s</span>' % esc(C["aviso"]) if C["aviso"] else "") + ('<span class="handle">%s</span>' % esc(C["handle"]) if C["handle"] else "")
-    D_fila = ci["t"] if ci else D   # el cierre ya muestra las redes: la fila (aviso y handle) se va cuando entra
+    D_fila = ci["t"] if ci else Dc   # el cierre ya muestra las redes: la fila (aviso y handle) se va cuando entra
     if C.get("aviso_ventanas") is not None and C["aviso"]:   # tramos: el aviso solo en sus ventanas; fuera, el handle solo
         solo = '<span class="handle">%s</span>' % esc(C["handle"]) if C["handle"] else ""
         cortes = sorted({0.0, D_fila} | {min(D_fila, max(0.0, float(x))) for v in C["aviso_ventanas"] for x in v})
         for i, (a0, a1) in enumerate(zip(cortes, cortes[1:])):
             con = any(v[0] <= (a0 + a1) / 2 < v[1] for v in C["aviso_ventanas"])
             if a1 - a0 > 1e-3 and (con or solo):
-                L.append(clip("filac-%d" % i, a0, a1 - a0, p0, '<div id="fila">%s</div>' % (fila if con else solo)))
+                Lc.append(clipc("filac-%d" % i, a0, a1 - a0, p0, '<div id="fila">%s</div>' % (fila if con else solo)))
     elif fila:   # sin aviso, el handle ocupa su lugar
-        L.append(clip("filac", 0, D_fila, p0, '<div id="fila">%s</div>' % fila))
+        Lc.append(clipc("filac", 0, D_fila, p0, '<div id="fila">%s</div>' % fila))
     if C["palabras"]:
-        L.append(clip("subsc", 0, D, p0 + 1, '<div id="subs"></div>'))
+        Lc.append(clipc("subsc", 0, Dc, p0 + 1, '<div id="subs"></div>'))
     if C["pie"] and C.get("pie_ventanas") is not None:   # tramos: el pie solo sobre los mapas (ventanas seguidas, una sola)
         juntas = []
-        for v0, v1 in sorted((max(0.0, float(v[0])), min(D, float(v[1]))) for v in C["pie_ventanas"]):
+        for v0, v1 in sorted((max(0.0, float(v[0])), min(Dc, float(v[1]))) for v in C["pie_ventanas"]):
             if juntas and v0 - juntas[-1][1] < 1e-3:
                 juntas[-1][1] = max(juntas[-1][1], v1)
             elif v1 - v0 > 1e-3:
                 juntas.append([v0, v1])
         for i, (v0, v1) in enumerate(juntas):
-            L.append(clip("piec-%d" % i, v0, v1 - v0, p0 + 2, '<div id="pie">%s</div>' % esc(C["pie"])))
+            Lc.append(clipc("piec-%d" % i, v0, v1 - v0, p0 + 2, '<div id="pie">%s</div>' % esc(C["pie"])))
     elif C["pie"]:
-        L.append(clip("piec", 0, D, p0 + 2, '<div id="pie">%s</div>' % esc(C["pie"])))
+        Lc.append(clipc("piec", 0, Dc, p0 + 2, '<div id="pie">%s</div>' % esc(C["pie"])))
     boton = ('<div class="bt"><span class="lbl">Seguir</span><span class="ya"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Siguiendo</span></div>')
     if C.get("seguir"):
         sg = C["seguir"]
-        L.append(clip("seguir", sg["t"], sg["dur"], p0 + 3, '<div class="vseguir">%s<div class="cam"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>'
-                      '<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div></div>' % boton))
+        Lc.append(clipc("seguir", sg["t"], sg["dur"], p0 + 3, '<div class="vseguir">%s<div class="cam"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>'
+                        '<path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div></div>' % boton))
     if ci:
         frase = "".join("<span>%s</span>" % esc(p["text"]) for p in ci["palabras"])
         redes = "".join('<div class="c">%s<span class="h">%s</span></div>' % (
             '<div class="i"><svg viewBox="0 0 24 24">%s</svg></div>' % ICONOS[normal(r.get("nombre"))] if normal(r.get("nombre")) in ICONOS else "", esc(r.get("handle", ""))) for r in ci["redes"])
-        L.append(clip("cierre", ci["t"], D - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s%s</div></div>'
+        Lc.append(clipc("cierre", ci["t"], Dc - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s%s</div></div>'
                       % (frase, " enfila" if formato == "4:5" else "", boton, redes,
                          ('<div class="nota">%s</div>' % esc(ci["nota"]) if ci.get("nota") else "")
                          # el mensaje fijo del cierre (usuario, 2026-11-30): entra con «Sígueme en»
                          + '<div class="anm"><svg viewBox="0 0 22 18"><path d="M1 1H21V13H9L4 17V13H1Z"/></svg><span>%s</span></div>' % esc(AN_.MENSAJE))))
     if R.get("anotaciones"):   # las anotaciones (pulso, medida, etiqueta, reloj) las dibuja capa.js con sus módulos: una capa SVG
         # y una de texto, debajo de titulares, cifras y subtítulos (van justo tras las sombras en el DOM; su pista, aparte)
-        L.insert(1, clip("anot", 0, D, p0 + 5, '<div id="anot"><svg class="anot-svg" width="%d" height="%d" viewBox="0 0 %d %d"></svg><div class="anot-txt"></div></div>'
-                         % (Z["W"], Z["H"], Z["W"], Z["H"])))
+        # (m575: con la capa del video en su lista aparte, quedan donde quedaban entre las marcas del tramo: tras su primer clip,
+        # que era un titular o una cifra si el tramo tenía alguno)
+        L.insert(0 if CV and (C["titulares"] or C["cifras"]) else 1,
+                 clip("anot", 0, D, p0 + 5, '<div id="anot"><svg class="anot-svg" width="%d" height="%d" viewBox="0 0 %d %d"></svg><div class="anot-txt"></div></div>'
+                      % (Z["W"], Z["H"], Z["W"], Z["H"])))
+    if CV:
+        # el tramo calla en la capa lo que el video ya no tiene en sus cuadros (capa.js los busca por su clip)
+        if not any('id="seguir"' in x for x in Lc):
+            C["seguir"] = None
+        if not any('id="cierre"' in x for x in Lc):
+            C["cierre"] = None
+        if CV["oscuro"]:   # el paso por negro de un `oscuro`: un velo sobre el mundo y sus marcas, DEBAJO de la capa del video
+            # (sin color propio: capa.js le pone un backdrop-filter que apaga lo que tiene detrás; maqueta_tramos.velo_de)
+            Lc.insert(0, clip("negro", 0, D, p0 + 6, '<div class="negro" style="position: absolute; inset: 0"></div>'))
+        # la capa del video, en su propio contenedor: capa.js le pone ahí las variables de color del estilo de la capa y de la
+        # tinta de cada ventana (las marcas y las anotaciones del tramo siguen con las del estilo de SU mundo, en :root)
+        L = L + ['      <div class="cg" style="color: var(--ink)">'] + [x for x in Lc if x] + ['      </div>']
+    with open(os.path.join(A, "datos.js"), "w", encoding="utf-8") as f:   # al final: en un tramo con la capa del video, ya recortada a sus cuadros
+        f.write("window.MAQUETA = " + json.dumps(R, ensure_ascii=False, separators=(",", ":")) + ";\n")
     doc = cargar_texto(os.path.join(MOTOR, "plantilla.html"))
     for k, v in (("@FONDO@", fondo), ("@MOTOR@", guion_motor), ("@RAIZ_CSS@", raiz_css), ("@CSS@", cargar_texto(os.path.join(MOTOR, "capa.css"))), ("@W@", str(Z["W"])), ("@H@", str(Z["H"])),
                  ("@D@", str(D)), ("@FPS@", str(R["fps"])), ("@ESTILO@", R["estilo"]), ("@CAPA@", "\n".join(L))):
@@ -2326,7 +2449,10 @@ def cmd_render(a):
         json.dump(efectos_de(m), f, ensure_ascii=False)
     for f in formatos:
         base = os.path.join(a.dir, CARPETA[f])
-        if renderizar(m, f, os.path.join(base, "proyecto"), os.path.join(base, "video.mp4"), os.path.join(base, "render.log")):
+        # m576: con su caché al lado (<formato>/tramos/): lo ya grabado con lo mismo no se vuelve a grabar, y un formato
+        # que ya salió no se rehace porque el otro falle
+        if renderizar(m, f, os.path.join(base, "proyecto"), os.path.join(base, "video.mp4"), os.path.join(base, "render.log"),
+                      cache=CA.carpeta(os.path.join(base, "proyecto"))):
             return 1
     print("efectos: %s (%d)" % (os.path.join(a.dir, "efectos.json"), len(efectos_de(m))))
     return 0
@@ -2346,14 +2472,39 @@ def enlazar(origen, destino):
         return "copia"
 
 
-def renderizar(m, f, proy, final, registro, placa=None):
+def huella_placa(m, f):
+    """m576 · la huella de la PLACA de Blender de una maqueta (o de un tramo) en un formato: todo lo que maqueta_blender.py
+    lee para dibujar el mundo. La maqueta resuelta sin lo que es solo de la capa 2D (titulares, cifras, anotaciones y el
+    texto de las marcas: de ellas la placa solo usa DÓNDE están, para la base del diorama), los archivos del set, el propio
+    maqueta_blender.py y el Blender instalado. Cambiar un titular no rehace la placa; mover la cámara, sí."""
+    R = resolver(m, f)
+    S = R["_set"]
+    fuera = ("capa", "anotaciones", "marcas", "capa_col", "capa_num", "radio", "solo_mundo", "anfitrion", "_set", "_pie_claves", "_moviles", "_prueba")
+    datos = {k: v for k, v in R.items() if k not in fuera}
+    datos["marcas"] = [[k["x"], k["y"]] for k in R["marcas"]]
+    exe = blender_bin()
+    return CA.sha_de("placa", CA.ESQUEMA, f, datos, [[nombre, CA.sha_archivo(origen).hexdigest()] for origen, nombre in S.archivos()],
+                     CA.sha_archivo(BLENDER_PY).hexdigest(), [exe, os.path.getsize(exe), int(os.path.getmtime(exe))] if exe else None)
+
+
+def renderizar(m, f, proy, final, registro, placa=None, crf=CRF_FINAL, cache=None, anota_final=True):
     """Un formato (o un lienzo de pieza) → `final` (H.264 yuv420p, sin audio, duracion_s ± 1 cuadro). → 0 ok · 1 falla.
-    Con `tramos` (varios mundos) lo hace maqueta_tramos.py; `placa` = el mp4 de los tramos ya encadenados (la capa encima)."""
+    Con `tramos` (varios mundos) lo hace maqueta_tramos.py; `placa` = el mp4 de los tramos ya encadenados (la capa encima).
+    `cache` (m576, scripts/maqueta_cache.py): la carpeta donde se guarda lo ya grabado. Si `final` ya se hizo con esta
+    misma huella, no se rehace (`anota_final`; un tramo no lo usa: lo guarda maqueta_tramos por su huella); y la placa de
+    Blender se guarda ahí por la suya. `crf`: el de este render (18 = lo que se entrega)."""
     if TR.es_tramos(m):
-        return TR.renderizar(m, f, proy, final, registro, sys.modules[__name__])
+        return TR.renderizar(m, f, proy, final, registro, sys.modules[__name__], cache=cache)
     if True:
         os.makedirs(proy, exist_ok=True)
         R = escribir_proyecto(m, f, proy, placa_externa=bool(placa))
+        hp = huella_placa(m, f) if cache and not placa and R["motor"] == "blender" else None
+        huella = CA.huella_proyecto(proy, f, R["fps"], crf, hp or "") if cache and anota_final and not placa else None
+        if huella and CA.final_vigente(cache, huella, final):
+            print("render %s: %s ya está hecho con esta misma maqueta (caché, huella %s): no se vuelve a grabar" % (f, final, huella[:10]))
+            return 0
+        if huella:
+            CA.olvidar_final(cache)
         crudo = final + "._hf.mp4"
         for x in (crudo, final):
             if os.path.exists(x):
@@ -2364,13 +2515,13 @@ def renderizar(m, f, proy, final, registro, placa=None):
             extra = ["--video-frame-format", "png"]
         elif R["motor"] == "blender":
             # la placa: Blender renderiza el mundo cuadro a cuadro → assets/placa.mp4 (casi sin pérdida); HyperFrames pone la capa 2D
-            rc, seg_placa = placa_video(m, f, proy, registro, R)
+            rc, seg_placa = placa_video(m, f, proy, registro, R, cache=cache, huella=hp)
             if rc:
                 return 1
             extra = ["--video-frame-format", "png"]
         # un solo proceso de Chrome SIEMPRE: con varios, el video tiembla
         def orden_hf(factor):
-            return (HF + ["render", "--fps", str(R["fps"]), "--workers", "1", "--crf", "18", "--quality", "delivery", "--browser-gpu",
+            return (HF + ["render", "--fps", str(R["fps"]), "--workers", "1", "--crf", str(crf), "--quality", CA.CALIDAD, "--browser-gpu",
                           "--protocol-timeout", str(protocolo_ms(R["dur"], factor))] + extra + ["-o", os.path.abspath(crudo)])
         # m370: con el vigía, un render que se cuelga al arrancar el navegador (o deja de sacar cuadros) se mata a los
         # ≈ 90 s y se reintenta UNA vez, en vez de esperar todo su límite. m468, m492: si una captura pasa su tiempo de
@@ -2409,13 +2560,15 @@ def renderizar(m, f, proy, final, registro, placa=None):
         if (st["codec_name"], st["pix_fmt"], st["width"], st["height"]) == ("h264", "yuv420p", R["W"], R["H"]) and not audio:
             os.replace(crudo, final)
         else:
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", crudo, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p",
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", crudo, "-an", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-pix_fmt", "yuv420p",
                             "-r", str(R["fps"]), "-movflags", "+faststart", final], check=True)
             os.remove(crudo)
         cuadros, espera = int(st["nb_read_packets"]), round(R["dur"] * R["fps"])
         shutil.rmtree(os.path.join(proy, "renders"), ignore_errors=True)
         if abs(cuadros - espera) > 1:
             print("FALLA render %s: salieron %d cuadros y se esperaban %d (±1)" % (f, cuadros, espera)); return 1
+        if huella:
+            CA.anotar_final(cache, huella, final)
         if R["motor"] == "blender":
             print("render %s: %s · %d×%d · %d cuadros (%.2f s a %d fps) · placa de Blender %.1f s (%.2f s por cuadro) + capa 2D %.1f s = %.1f s (%.1f s por segundo de video)"
                   % (f, final, R["W"], R["H"], cuadros, cuadros / R["fps"], R["fps"], seg_placa, seg_placa / max(1, cuadros), seg, seg + seg_placa, (seg + seg_placa) / R["dur"]))
@@ -2427,10 +2580,15 @@ def renderizar(m, f, proy, final, registro, placa=None):
     return 0
 
 
-def placa_video(m, f, proy, registro, R):
+def placa_video(m, f, proy, registro, R, cache=None, huella=None):
     """MODO PLACA: Blender → PNG de todos los cuadros → proy/assets/placa.mp4 (H.264 crf 8, BT.709; los PNG se borran).
-    → (0 ok | 1 falla, segundos)."""
+    → (0 ok | 1 falla, segundos). Con `cache` y `huella` (m576, `huella_placa`): la placa se guarda como
+    <cache>/placa-<huella>.mp4 y, si ya está ahí con sus cuadros, Blender no vuelve a correr (se enlaza)."""
     t0 = time.time()
+    if cache and huella and CA.vigente(cache, huella, "placas"):
+        enlazar(CA.ruta(cache, huella, "placas"), os.path.join(proy, "assets", "placa.mp4"))
+        print("placa %s (Blender): ya renderizada con este mismo mundo y esta misma cámara (caché, huella %s)" % (f, huella[:10]))
+        return 0, time.time() - t0
     ruta = os.path.join(proy, "maqueta.json")
     with open(ruta, "w", encoding="utf-8") as fh:
         json.dump(m, fh, ensure_ascii=False)
@@ -2449,6 +2607,10 @@ def placa_video(m, f, proy, registro, R):
     shutil.rmtree(tmp, ignore_errors=True)
     if r.returncode != 0 or not os.path.exists(placa):
         print("FALLA placa (%s): ffmpeg no armó assets/placa.mp4: %s" % (f, " ".join(r.stderr.split())[-200:])); return 1, time.time() - t0
+    if cache and huella:
+        os.makedirs(cache, exist_ok=True)
+        enlazar(placa, CA.ruta(cache, huella, "placas"))
+        CA.anotar(cache, huella, "placas", segundos=round(time.time() - t0, 1))
     return 0, time.time() - t0
 
 
