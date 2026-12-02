@@ -659,6 +659,13 @@ Ninguna entrada nueva toca `motor.js`, `maqueta3d.py` ni otra entrada: el núcle
 Blender (`maqueta_blender.py`) no usa módulos: dibuja los tipos de hoy con sus propias ramas; una entrada nueva declara
 `"motores": ["three"]` hasta que alguien la escriba ahí.
 
+**Antes de escribir una entrada (m587).** `python3 scripts/maqueta_modulo.py similares "<lo que tiene que verse>" --clase X
+--escala Y` da los 3 tipos del catálogo más parecidos (por su ficha: nombre, `cuando`, `contiene`, `animado`, parámetros;
+TF-IDF en stdlib): el director los cita en el brief y el constructor reutiliza si uno sirve. `maqueta_modulo.py contrato
+--clase pieza|evento|objeto` imprime la hoja del constructor: los trozos de esta guía que su clase necesita, sacados de
+aquí (la lista vive en `CONTRATO` de `maqueta_modulo.py`; si un trozo cambia de comienzo, `contrato --check` y su prueba
+fallan). Lo que se escribe aquí para los constructores va en uno de esos trozos o en la lista.
+
 ## Lo que se mueve, las líneas que se pintan y las anotaciones (Fases 2 y 3)
 
 Para contar un MECANISMO (cómo se forma una cola, cómo viaja una señal, quién manda su ubicación): objetos que se mueven

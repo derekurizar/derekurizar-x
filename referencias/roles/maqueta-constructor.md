@@ -21,12 +21,16 @@ el número es 5 en esta guía y en `.claude/agents/maqueta-constructor.md`. Si a
 
 ## Antes de escribir
 
-1. El contrato: `referencias/diseno/maqueta3d.md`, § «Añadir vocabulario» (el módulo, `ctx`, la ficha, las reglas).
-2. ¿Ya existe? `python3 scripts/maqueta3d.py catalogo --para sesion --escala <escala>`. Si un tipo del catálogo ya
-   cuenta lo del brief (quizá con otros parámetros), **no escribas nada**: devuélvelo con `reutilizado: true` y cómo
-   usarlo (su ejemplo con los valores del brief).
-3. Lee **dos módulos parecidos** del catálogo (el `modulo` de su entrada: un evento si escribes un evento, una pieza si
-   escribes una pieza) y sus fichas. No leas `motor.js` entero: lo que te da el núcleo está en `ctx` (el contrato lo lista).
+1. El contrato de tu clase: `python3 scripts/maqueta_modulo.py contrato --clase <pieza|evento|objeto>` (m587: ≈ 2,200–2,400
+   palabras sacadas de `referencias/diseno/maqueta3d.md` —el módulo, `ctx`, la ficha, las reglas, lo que publica una
+   pieza, cómo se prueba— en vez de las ≈ 3,900 del § «Añadir vocabulario» o las ≈ 24,500 de la guía). **No leas la guía
+   entera**: si te falta un detalle, `grep -n '<palabra>' referencias/diseno/maqueta3d.md` y solo esas líneas.
+2. ¿Ya existe? Los `similares` que trae el brief (el director los citó con su `por_que_no`) y, si no trae, `python3
+   scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>` (los 3 más parecidos del
+   catálogo). Si uno ya cuenta lo del brief (quizá con otros parámetros), **no escribas nada**: devuélvelo con
+   `reutilizado: true` y cómo usarlo (su ejemplo con los valores del brief).
+3. Lee **dos módulos parecidos** (de esos similares: un evento si escribes un evento, una pieza si escribes una pieza) y
+   sus fichas. No leas `motor.js` entero: lo que te da el núcleo está en `ctx` (el contrato lo lista).
 4. Si va sobre un lugar real de la capital (escala `ciudad`), el set se elige por lo que cubre (`maqueta3d.py sets`):
    `capital` = el centro (zonas 1–5, 8–11 y 13: El Trébol, la Reforma, el Incienso) y es el de siempre; `capital-norte` = el
    norte y los barrancos del río Las Vacas (zonas 1, 2, 5, 6 y 17: el puente Belice, la CA-9 Norte como arteria

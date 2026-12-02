@@ -89,8 +89,8 @@ reportan».
 | 1 | Preparar y anotar el hecho (arranca el reloj) | `video3d.py preparar <slug> --tema "…" --modo express --musica-tema <tema> --duracion 50` · `express.py evento <TRABAJO> --tipo … --que … --cuando … --donde …` |
 | 2 | Traer la plantilla de su tipo | `express.py plantillas <tipo>` · `express.py plantilla <TRABAJO> <nombre>` |
 | 3 | Verificación: dos investigadores en paralelo (oficial · prensa) y un verificador; si el hecho central no alcanza, **no hay video** (`no_verificado`) | Workflow `express` |
-| 4 | Guion: el director rellena la plantilla (sin constructor), 5 ganchos sobre el mismo cuadro cero, `guion --check` en 0, storyboard y 5 cierres | Workflow `express` |
-| 5 | Crítica, una pasada; lo que bloquea vuelve al director una vez | Workflow `express` |
+| 4 | Guion: el director rellena la plantilla (sin constructor), `guion --check` en 0 y storyboard | Workflow `express` |
+| 5 | En paralelo (m588): un director escribe los 5 ganchos sobre el mismo cuadro cero (g1 = la escena 1 del guion), otro los 5 cierres probados y el crítico hace su pasada; lo que bloquea vuelve al director una vez. Un gancho o un cierre que no sale no tumba la corrida: la parada ofrece g1 o c1 y que el usuario dicte el suyo | Workflow `express` |
 | 6 | **La única parada:** el usuario elige gancho y cierre (`elegir_gancho_y_cierre`) | reanudar con los args de `reanudar` (los de la corrida, con un marcador `<…>` en `gancho` y en `cierre`: se llenan los dos) → `listo_para_voz`; una fase rechazada se fuerza con el `reintento` que trae su error, sin corrida nueva (m589: «Paradas y cómo se reanuda» en `flujo-video3d.md`) |
 | 7 | Voz (El Faraon 4, ≈ 750 créditos) y escucha | `referencias/fragmentos/voz-mcp.md` con `video3d.py` |
 | 8 | Tiempos, render 9:16 y 4:5 y montaje | `video3d.py producir <TRABAJO>` |
@@ -99,6 +99,10 @@ reportan».
 Los 5 ganchos cambian solo el texto de la escena 1 (mismo evento 3D, misma cámara): por eso elegir otro gancho en la
 parada no rehace el guion. `args.auto` deja la recomendación del crítico sin parar, **solo si el usuario lo pide**.
 `express.py reloj <TRABAJO>` dice los minutos desde el paso 1; la meta es ≤ 45.
+La fase de Verificación (paso 3) se prueba sin red con `scripts/pruebas/express_verificacion.py`: el Workflow con
+agentes simulados (sin `sin_verificar`; `no_verificado` por NX2 o sin investigadores) y los comandos del verificador
+de verdad sobre un hecho sintético (`historia.py hechos --check --eje nx`, `express.py evento --check`, `video3d.py
+datos --sumar`); `sin_verificar` queda solo para probar plantillas en obra.
 
 ## Estructura del video
 

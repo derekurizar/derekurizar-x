@@ -30,6 +30,11 @@ directiva pide** y dejas los gates en 0. Si la directiva es de RETOQUE VISUAL (o
   con su cifra y su alcance, una cifra de otro año con su año o en pasado (m495, m488).
 - No corras `tiempos`: aún no hay voz.
 - Lo que pida cambiar una pieza va en `briefs[]` (`modificar: true` si es un módulo que ya existe).
+- **Parada única** (m584, solo si la directiva lo dice): el guion se escribió con el gancho recomendado. Si el usuario
+  eligió ese mismo, NO corras `ganchos --usar` (borraría los ajustes de la escena 1): solo `guion.gancho.elegido_por =
+  "usuario"`. Si eligió otro, **primero** `ganchos <TRABAJO> --usar <id> --por usuario` (cambia la escena 1 y su frase en
+  la narración), luego la promesa, la portada, el bucle del cierre (`aplicar --sugerir bucle`) y los captions con el
+  gancho nuevo, y después el cierre; `guion --check` otra vez en 0.
 
 ## Retoque visual (la voz ya existe y no se toca)
 
@@ -71,6 +76,8 @@ El resto de sus banderas: `python3 scripts/video3d.py aplicar --help`.
 - `python3 scripts/video3d.py digesto <TRABAJO> --para director --modo correccion`: las cifras, la ficha completa de lo
   que el guion ya usa y el resto del catálogo por su nombre.
 - `… digesto <TRABAJO> --ficha <tipo> [<tipo>…]` y `… --lugares <set> [filtro]`: lo que un arreglo necesite de más.
+- `python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>` (m587): antes de un
+  brief, los 3 módulos más parecidos (`similares: [{tipo, por_que_no}]` en el brief, o usas uno y no hay brief).
 - `python3 scripts/video3d.py guion <TRABAJO> --check --breve`: el gate en corto (cada FALLA una vez, con su comando
   listo; `--avisos` los lista). Y `storyboard`, `tiempos` (solo con voz) y `aplicar`.
 - `python3 scripts/video3d.py encuadre <TRABAJO> --escena N --clave I [--ver …] [--desde …] [--medir]`: la clave de

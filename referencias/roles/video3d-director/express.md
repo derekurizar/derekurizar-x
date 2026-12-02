@@ -43,10 +43,13 @@ la información **validada**. Aquí la velocidad sale de **no diseñar ni constr
   4. **Qué sigue o qué hacer**: lo que la autoridad pidió o el siguiente paso (sanción, audiencia, monitoreo), verificado.
   5. **Cierre**: la consecuencia para quien mira (F1–F9); `final` ≤ 160 caracteres; sin anunciar el final.
   Sin promesa: en ≤ 60 s el gancho es la pregunta y el video la responde.
+- **Tres pasadas, una por directiva** (m588): «MODO GUION EXPRESS» escribe solo el guion (la escena 1 es el gancho que
+  mejor cumple R1–R15) y NO toca `ganchos.json` ni `cierres.json`; en cuanto vuelve, «MODO GANCHOS EXPRESS» y «MODO
+  CIERRES EXPRESS» corren a la vez que el crítico, y **ninguno de los dos toca `guion.json`**.
 - **Los 5 ganchos comparten el cuadro cero.** `ganchos.json` trae 5 candidatos de familias distintas que cambian SOLO
   el texto de la escena 1 (titular y voz, con el mismo evento 3D y la misma cámara de la plantilla) y miden lo mismo
-  (± 8 caracteres): así el usuario elige gancho y cierre en una sola parada sin rehacer el guion. Escribe el guion con
-  el que mejor cumple R1–R15 y deja los otros cuatro probados (`ganchos --check`).
+  (± 8 caracteres): así el usuario elige gancho y cierre en una sola parada sin rehacer el guion. g1 es la escena 1
+  del guion tal cual; los otros cuatro, probados con `ganchos --check` (sin `--usar`); `recomendado`, el mejor.
 - **Los 5 cierres** (`cierres.json`) con el guion ya en 0 fallas; c1 es el del guion. Pruébalos con `python3
   scripts/video3d.py cierres <TRABAJO> --probar` (cada uno puesto en una copia que el comando crea y borra, contra todos
   los gates; m586); el que cambia una frase anclada lleva sus `anclas` (`{"frase de hoy": "frase nueva"}`).

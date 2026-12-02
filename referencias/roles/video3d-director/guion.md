@@ -129,6 +129,8 @@ preparaste un archivo `{cifras: […]}` con su url y su cita literal, `archivo_d
   el trabajo usa, lo medido por cierre y por duración, la ficha completa de lo que el trabajo ya usa, los demás eventos
   y anotaciones en una línea y el resto del catálogo por su nombre.
 - `… digesto <TRABAJO> --ficha <tipo> [<tipo>…]` y `… --lugares <set> [filtro]`: lo que no esté en tu digesto.
+- `python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>` (m587): antes de un
+  brief, los 3 módulos más parecidos (`similares: [{tipo, por_que_no}]` en el brief, o usas uno y no hay brief).
 - `python3 scripts/video3d.py guion <TRABAJO> --check --breve` (los gates en corto; sin `--breve`, el listado de
   escenas con sus segundos) y `python3 scripts/video3d.py storyboard <TRABAJO>` (las hojas); no corras aparte
   `maqueta3d.py escena --hoja`.

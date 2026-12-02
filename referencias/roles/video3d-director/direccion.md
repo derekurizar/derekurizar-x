@@ -68,6 +68,8 @@ Cada mundo de cerca lleva además su ficha `escena`, su `hora` y, si no es el gl
 - `… digesto <TRABAJO> --ficha <tipo> [<tipo>…]`: antes de escribir `mundos.<id>.piezas`, la ficha entera de las piezas
   y los eventos que elegiste (una sola llamada).
 - `… digesto <TRABAJO> --lugares <set> [filtro]`: los ids de los lugares que la historia nombra.
+- `python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>` (m587): antes de cada
+  brief, los 3 módulos más parecidos; van en el brief como `similares: [{tipo, por_que_no}]`, o usas uno y no hay brief.
 - `python3 scripts/video3d.py estilo <TRABAJO> --check` (C3D1) y `python3 scripts/maqueta3d.py cuadro <ruta> --t 0.5
   --salida <dir>` (el cuadro de cada candidato de estilo).
 - `python3 scripts/maqueta3d.py escena <TRABAJO>/maqueta.json`: la medida de cada mundo (cuadro lleno, variedad, vida),

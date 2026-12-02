@@ -38,6 +38,8 @@ import build_set3d as SET3D  # noqa: E402  (lector del PNG del relieve)
 import versiones             # noqa: E402  (la versión de HyperFrames, en un solo sitio: scripts/versiones.py)
 import maqueta_tramos as TR  # noqa: E402  (varios mundos en un video: tramos)
 import maqueta_cache as CA   # noqa: E402  (m576: lo ya grabado con lo mismo no se vuelve a grabar)
+import maqueta_paralelo as PAR  # noqa: E402  (m578: varios renders de HyperFrames a la vez, solo si se pide)
+import maqueta_cuadros as CU    # noqa: E402  (m581: storyboard y hojas de escenas con un snapshot por tramo)
 import maqueta_escena as ESC  # noqa: E402  (la escena viva: M3D15–M3D19)
 import maqueta_contraste as CT  # noqa: E402  (m611: el contraste de los textos de la capa sobre el mundo, dentro de M3D5)
 from maqueta_tipos import _movimiento as MV  # noqa: E402  (lo que se mueve: actor, flujo; la cámara que sigue)
@@ -110,6 +112,7 @@ COMUNES = {"pieza": ("id", "tipo"), "evento": ("tipo", "t", "dur", "sfx"), "anot
 CAPAS_MUNDO = ("curvas", "batimetria", "reticula")
 REGLAS_DIR = os.path.join(AQUI, "maqueta_tipos")
 _VOCAB, _REGLAS = {}, {}
+_REGLAS_CERROJO = __import__("threading").RLock()   # m578: las reglas se importan una vez aunque las pidan varios hilos
 
 
 def vocabulario():
@@ -133,12 +136,17 @@ def ficha(tipo, clase=None):
 
 
 def reglas(tipo):
-    """Las reglas de un tipo que no caben en su ficha (scripts/maqueta_tipos/<tipo>.py) o None."""
-    if tipo not in _REGLAS:
-        _REGLAS[tipo] = None
-        if re.fullmatch(r"[a-z][a-z0-9_]*", str(tipo)) and os.path.isfile(os.path.join(REGLAS_DIR, tipo + ".py")):
-            import importlib
-            _REGLAS[tipo] = importlib.import_module("maqueta_tipos." + tipo)
+    """Las reglas de un tipo que no caben en su ficha (scripts/maqueta_tipos/<tipo>.py) o None. Con un cerrojo (m578: con
+    renders en paralelo, dos hilos pedían a la vez la regla de un mundo y uno la veía a medio importar: «sin reglas»)."""
+    if tipo in _REGLAS:
+        return _REGLAS[tipo]
+    with _REGLAS_CERROJO:
+        if tipo not in _REGLAS:
+            mod = None
+            if re.fullmatch(r"[a-z][a-z0-9_]*", str(tipo)) and os.path.isfile(os.path.join(REGLAS_DIR, tipo + ".py")):
+                import importlib
+                mod = importlib.import_module("maqueta_tipos." + tipo)
+            _REGLAS[tipo] = mod
     return _REGLAS[tipo]
 
 
@@ -2380,7 +2388,8 @@ def correr_vigilado(cmd, cwd, registro, limite, vigia):
     t0 = time.time()
     cmd = versiones.orden_hf(cmd)   # m582: el binario de HyperFrames ya resuelto, sin npx en cada llamada
     pr = subprocess.Popen(despierto(cmd), cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
-    lineas, estado = [], {"fase": None, "hecho": -1, "total": 0, "ultimo": time.time(), "espera_desde": None, "espera": 0.0, "capturo": False, "por_fase": {}}
+    lineas, estado = [], {"fase": None, "hecho": -1, "total": 0, "ultimo": time.time(), "espera_desde": None, "espera": 0.0, "capturo": False, "por_fase": {},
+                          "hueco_max": 0.0}
 
     def leer():
         for ln in pr.stdout:
@@ -2412,6 +2421,8 @@ def correr_vigilado(cmd, cwd, registro, limite, vigia):
                     done = -1
                 nuevo_max = done > estado["por_fase"].get(code, -1)
                 if (code == "capture" and nuevo_max) or (code != estado["fase"] and not estado["capturo"]) or (code != "capture" and not estado["capturo"] and nuevo_max):
+                    if code == "capture" and nuevo_max and estado["capturo"]:   # m578: el mayor hueco entre dos cuadros de la captura
+                        estado["hueco_max"] = max(estado["hueco_max"], time.time() - estado["ultimo"])
                     estado["ultimo"] = time.time()
                 estado["por_fase"][code] = max(estado["por_fase"].get(code, -1), done)
                 estado["fase"] = code
@@ -2439,12 +2450,14 @@ def correr_vigilado(cmd, cwd, registro, limite, vigia):
                 nota = ("\nVIGÍA: %.0f s sin un cuadro nuevo (fase %s, %d cuadros hechos): colgado, se detuvo (m370; MAQUETA_VIGIA_S lo cambia)"
                         % (vigia, estado["fase"], max(0, estado["hecho"])))
     hilo.join(timeout=10)
-    out = "".join(lineas) + nota
+    out = "".join(lineas) + nota + ("\nvigía: el mayor hueco sin un cuadro nuevo fue de %.1f s (umbral %.0f s)%s\n"
+                                    % (estado["hueco_max"], vigia, " · %d renders a la vez (m578)" % PAR.n_activo() if PAR.activo() else "") if vigia else "")
     if registro:
         with open(registro, "w", encoding="utf-8") as f:
             f.write(out)
     p = subprocess.CompletedProcess(cmd, rc, out, "")
     p.espera_s = estado["espera"]
+    p.hueco_max_s = estado["hueco_max"]
     return p, time.time() - t0
 
 
@@ -2529,6 +2542,22 @@ def cmd_cuadro(a):
     m = cargar_json(a.maqueta)
     os.makedirs(a.salida, exist_ok=True)
     tiempos = sorted(set(round(float(t), 3) for t in a.t))
+    escenas, cache = getattr(a, "escenas", None), getattr(a, "cache", None)
+    if escenas or cache:
+        # m581: con --escenas, la hoja de cada mundo (6 cuadros por tramo, la de `escena --hoja`) sale de los MISMOS snapshots
+        # que estos cuadros; con --cache, el cuadro del mundo de un tramo que no cambió no vuelve a abrir el navegador
+        M3 = sys.modules[__name__]
+        mas = CU.pedidos_escenas(m, escenas, M3) if escenas else []
+        for d, _, _ in mas:
+            shutil.rmtree(d, ignore_errors=True)
+        if TR.es_tramos(m):
+            rc = TR.cuadro(m, tiempos, formatos_de(a), a.salida, a.hoja, M3, cache=cache, mas=mas)
+        else:
+            rc = CU.lote_unico(a.maqueta, m, [(a.salida, tiempos, a.hoja)] + mas, formatos_de(a), M3)
+        if rc == 0 and escenas:
+            for f in formatos_de(a):   # y la medida de cada mundo (lo que `escena` imprime), sin volver a dibujar
+                cmd_escena(argparse.Namespace(maqueta=a.maqueta, mundo=None, formato=f, hoja=False, salida=escenas, vara=None))
+        return rc
     if TR.es_tramos(m):
         return TR.cuadro(m, tiempos, formatos_de(a), a.salida, a.hoja, sys.modules[__name__])
     # motor blender: el cuadro de la placa es el más cercano a t (n = round(t·fps)); la capa 2D se dibuja en t
@@ -2671,13 +2700,24 @@ def cmd_render(a):
     os.makedirs(a.dir, exist_ok=True)
     with open(os.path.join(a.dir, "efectos.json"), "w", encoding="utf-8") as f:
         json.dump(efectos_de(m), f, ensure_ascii=False)
-    for f in formatos:
+    def uno(f):
         base = os.path.join(a.dir, CARPETA[f])
         # m576: con su caché al lado (<formato>/tramos/): lo ya grabado con lo mismo no se vuelve a grabar, y un formato
         # que ya salió no se rehace porque el otro falle
-        if renderizar(m, f, os.path.join(base, "proyecto"), os.path.join(base, "video.mp4"), os.path.join(base, "render.log"),
-                      cache=CA.carpeta(os.path.join(base, "proyecto"))):
-            return 1
+        return renderizar(m, f, os.path.join(base, "proyecto"), os.path.join(base, "video.mp4"), os.path.join(base, "render.log"),
+                          cache=CA.carpeta(os.path.join(base, "proyecto")))
+    # m578 · --paralelo N (o MAQUETA_PARALELO=N): los formatos y los tramos a la vez, a lo más N renders de HyperFrames (cada
+    # uno con --workers 1). Sin él (1), en fila como siempre. scripts/maqueta_paralelo.py
+    n = PAR.cuantos(getattr(a, "paralelo", None))
+    t0 = time.time()
+    with PAR.lote(n, os.path.abspath(a.dir)):
+        if n > 1:
+            print("paralelo (m578): hasta %d renders de HyperFrames a la vez (cada uno con --workers 1), %s" % (n, " y ".join(formatos) + " a la vez" if len(formatos) > 1 else formatos[0]))
+        rcs = PAR.en_lote(uno, formatos, n)
+    if any(rcs):
+        return 1
+    if n > 1:
+        print("paralelo (m578): %s en %.1f s de reloj" % (" + ".join(formatos), time.time() - t0))
     print("efectos: %s (%d)" % (os.path.join(a.dir, "efectos.json"), len(efectos_de(m))))
     return 0
 
@@ -2752,10 +2792,11 @@ def renderizar(m, f, proy, final, registro, placa=None, crf=CRF_FINAL, cache=Non
         # protocolo (CAPTURE_PROTOCOL_TIMEOUT), se reintenta UNA vez con el doble
         factor, protocolo = 1, False
         for intento in (1, 2):
-            if vigia_s() > 0:
-                p, seg = correr_vigilado(orden_hf(factor), proy, registro, limite_render(R["dur"]), vigia_s())
-            else:
-                p, seg = correr(orden_hf(factor), proy, registro, limite=limite_render(R["dur"]))
+            with PAR.hueco():   # m578: con --paralelo N, a lo más N renders de HyperFrames a la vez; sin él, nada cambia
+                if vigia_s() > 0:
+                    p, seg = correr_vigilado(orden_hf(factor), proy, registro, limite_render(R["dur"]), vigia_s())
+                else:
+                    p, seg = correr(orden_hf(factor), proy, registro, limite=limite_render(R["dur"]))
             protocolo = p.returncode not in (0, 124, VIGIA_RC) and bool(RE_PROTOCOLO.search((p.stdout or "") + (p.stderr or "")))
             if p.returncode != VIGIA_RC and not protocolo:
                 break
@@ -3358,6 +3399,9 @@ def main():
     p.add_argument("--t", action="append", type=float, required=True, help="segundo del cuadro (se repite)"); p.add_argument("--salida", required=True)
     p.add_argument("--formato", default="9:16", **fmt); p.add_argument("--hoja", action="store_true", help="arma hoja_<formato>.jpg con todos los cuadros")
     p.add_argument("--pieza", **pz); p.add_argument("--lienzo", **lz)
+    p.add_argument("--escenas", metavar="DIR", help="m581: también la hoja de cada mundo (6 cuadros por tramo, como `escena --hoja`) en DIR/<tramo>/ y su medida, "
+                   "con los MISMOS snapshots (uno por tramo, a la vez entre tramos)")
+    p.add_argument("--cache", metavar="DIR", help="m581: guarda el cuadro del mundo de cada tramo por su huella; el tramo que no cambió no vuelve a abrir el navegador")
     p = sub.add_parser("pieza", help="modo pieza: ARCHIVO.mp4 del tamaño del lienzo + ARCHIVO.efectos.json"); p.add_argument("maqueta")
     p.add_argument("--lienzo", required=True, **lz); p.add_argument("--salida", required=True, metavar="ARCHIVO.mp4")
     p.add_argument("--borrador", action="store_true", help="sin gates: para mirar, nunca para entregar")
@@ -3369,6 +3413,8 @@ def main():
     p = sub.add_parser("proyecto", help="escribe el proyecto de HyperFrames"); p.add_argument("maqueta"); p.add_argument("--dir", required=True); p.add_argument("--formato", default="ambos", **fmt)
     p = sub.add_parser("render", help="DIR/<9x16|4x5>/video.mp4 + DIR/efectos.json"); p.add_argument("maqueta"); p.add_argument("--dir", required=True); p.add_argument("--formato", default="ambos", **fmt)
     p.add_argument("--borrador", action="store_true", help="sin gates: un candidato para mirar, nunca para entregar")
+    p.add_argument("--paralelo", type=int, metavar="N", help="m578 (APAGADO por defecto): hasta N renders de HyperFrames a la vez (los formatos y los tramos; "
+                   "cada uno con --workers 1; máx. %d); el lote toma el turno de HyperFrames una vez. Sin él, $%s o 1 = en fila" % (PAR.MAXIMO, PAR.ENV))
     p = sub.add_parser("catalogo", help="el vocabulario (piezas, eventos, objetos, mundos): legible, --registrar o --check")
     p.add_argument("--para", choices=["sesion", "realizador", "critico"], default="sesion", help="para quién (por defecto: %(default)s)")
     p.add_argument("--escala", choices=list(ESCALAS), help="solo lo de esa escala"); p.add_argument("--motor", choices=list(MOTORES), help="solo lo que dibuja ese motor")

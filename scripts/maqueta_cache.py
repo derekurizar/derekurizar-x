@@ -20,10 +20,12 @@ el formato entero ya está hecho (repetir `render` tras fallar el 4:5 no rehace 
 
 Solo biblioteca estándar; lo usan scripts/maqueta3d.py y scripts/maqueta_tramos.py. Ningún píxel cambia por la caché.
 """
+import contextlib
 import hashlib
 import json
 import os
 import subprocess
+import threading
 
 import versiones as VS
 
@@ -31,6 +33,14 @@ ESQUEMA = 1                 # sube si cambia QUÉ se guarda o cómo se graba un 
 INDICE = "indice.json"
 CALIDAD = "delivery"        # --quality de HyperFrames en todo render de la maqueta (lo que decide el preset de x264)
 FUERA = ("placa.mp4", "placa")   # de assets/: la placa llega después de escribir el proyecto; entra a la huella por `extra`
+_CERROJO = threading.RLock()     # m578, m580: con tramos en paralelo (o la placa de Blender adelantada) varios hilos anotan a la vez
+
+
+@contextlib.contextmanager
+def cerrojo():
+    """Leer, cambiar y guardar el índice sin que otro hilo del mismo render lo pise (cada formato tiene su caché)."""
+    with _CERROJO:
+        yield
 
 
 def sha_archivo(ruta, h=None):
@@ -139,10 +149,12 @@ def vigente(cache, huella, clase="tramos"):
 
 def anotar(cache, huella, clase="tramos", **datos):
     """Deja en el índice lo recién grabado (su archivo ya está en `ruta`). → la entrada."""
-    idx = leer(cache)
-    idx[clase][huella] = dict(datos, cuadros=cuadros(ruta(cache, huella, clase)))
-    guardar(cache, idx)
-    return idx[clase][huella]
+    n = cuadros(ruta(cache, huella, clase))
+    with cerrojo():
+        idx = leer(cache)
+        idx[clase][huella] = dict(datos, cuadros=n)
+        guardar(cache, idx)
+        return idx[clase][huella]
 
 
 def final_vigente(cache, huella, final):
@@ -154,17 +166,20 @@ def final_vigente(cache, huella, final):
 
 
 def anotar_final(cache, huella, final):
-    idx = leer(cache)
-    idx["final"] = {"huella": huella, "bytes": os.path.getsize(final), "cuadros": cuadros(final)}
-    guardar(cache, idx)
+    e = {"huella": huella, "bytes": os.path.getsize(final), "cuadros": cuadros(final)}
+    with cerrojo():
+        idx = leer(cache)
+        idx["final"] = e
+        guardar(cache, idx)
 
 
 def olvidar_final(cache):
     """Antes de rehacer `final`: lo anotado deja de valer (si el render se corta, no queda una nota vieja sobre un archivo nuevo)."""
-    if os.path.isfile(os.path.join(cache, INDICE)):
-        idx = leer(cache)
-        if idx.pop("final", None) is not None:
-            guardar(cache, idx)
+    with cerrojo():
+        if os.path.isfile(os.path.join(cache, INDICE)):
+            idx = leer(cache)
+            if idx.pop("final", None) is not None:
+                guardar(cache, idx)
 
 
 def podar(cache, vivas):
@@ -172,6 +187,11 @@ def podar(cache, vivas):
     anterior). `vivas` = {"tramos": {huellas}, "placas": {huellas}}. → cuántos archivos borró."""
     if not os.path.isdir(cache):
         return 0
+    with cerrojo():
+        return _podar(cache, vivas)
+
+
+def _podar(cache, vivas):
     idx, n = leer(cache), 0
     for clase in ("tramos", "placas"):
         for h in [h for h in idx[clase] if h not in vivas.get(clase, ())]:

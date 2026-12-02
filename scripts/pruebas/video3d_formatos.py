@@ -81,55 +81,53 @@ def valor(orden, bandera):
 
 
 def prueba_storyboard():
-    tandas, sueltas = [], []
-    real_par, real_cuadros = V3.en_paralelo, V3.cuadros
+    # m581: el storyboard y las hojas de escena son UNA tanda (una orden `cuadro … --escenas DIR --cache DIR` por formato,
+    # a la vez): los mismos snapshots dibujan los dos (scripts/maqueta_cuadros.py)
+    tandas = []
+    real_par = V3.en_paralelo
     V3.en_paralelo = lambda ordenes, rotulos=None: (tandas.append(([list(o) for o in ordenes], rotulos)), 0)[-1]
-    V3.cuadros = lambda ruta, tiempos, salida, formato="9:16", hoja=True: (sueltas.append((os.path.basename(salida), formato)), 0)[-1]
+    lado = lambda o, k: os.path.basename(valor(o, k)) if k in o else None   # noqa: E731
     try:
         # un mundo, los dos formatos (por defecto)
         t = trabajo("un-mundo", M3.cargar_json(M3.FIXTURE))
         rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=t, formato="ambos", sin_escenas=False))
-        ok(rc == 0 and len(tandas) == 2 and not sueltas, "storyboard: con un mundo y los dos formatos, dos tandas (el storyboard y la hoja de escena): %s" % len(tandas))
-        ok(len(tandas) == 2 and [(o[2], valor(o, "--formato"), os.path.basename(valor(o, "--salida"))) for o in tandas[1][0]] == [("escena", "9:16", "escenas"), ("escena", "4:5", "escenas_4x5")],
-           "storyboard: la hoja de escena sale SIEMPRE, también con un solo mundo (nadie corre aparte maqueta3d.py escena --hoja)")
         ords = tandas[0][0] if tandas else []
-        ok([(o[2], valor(o, "--formato"), os.path.basename(valor(o, "--salida")), "--hoja" in o) for o in ords] ==
-           [("cuadro", "9:16", "storyboard", True), ("cuadro", "4:5", "storyboard_4x5", True)], "storyboard: cada formato en su carpeta: %s" % [o[2:8] for o in ords])
-        ok(len(ords) == 2 and [x for x in ords[0] if x not in ("9:16", valor(ords[0], "--salida"))] == [x for x in ords[1] if x not in ("4:5", valor(ords[1], "--salida"))],
+        ok(rc == 0 and len(tandas) == 1, "storyboard: con un mundo y los dos formatos, UNA tanda (storyboard y hoja de escena juntos, m581): %s" % len(tandas))
+        ok([(o[2], valor(o, "--formato"), lado(o, "--salida"), "--hoja" in o, lado(o, "--escenas")) for o in ords] ==
+           [("cuadro", "9:16", "storyboard", True, "escenas"), ("cuadro", "4:5", "storyboard_4x5", True, "escenas_4x5")],
+           "storyboard: cada formato en su carpeta y la hoja de escena SIEMPRE, también con un solo mundo: %s" % [o[2:] for o in ords])
+        ok(all(valor(o, "--cache").endswith(os.path.join("render3d", M3.CARPETA[valor(o, "--formato")], "cuadros")) for o in ords),
+           "storyboard: la caché de cuadros de cada formato en render3d/<formato>/cuadros (m581)")
+        ok(len(ords) == 2 and [x for x in ords[0] if x not in ("9:16", valor(ords[0], "--salida"), valor(ords[0], "--escenas"), valor(ords[0], "--cache"))]
+           == [x for x in ords[1] if x not in ("4:5", valor(ords[1], "--salida"), valor(ords[1], "--escenas"), valor(ords[1], "--cache"))],
            "storyboard: los dos formatos dibujan los MISMOS segundos")
         ok(viejas(t) == [], "storyboard: sin --formato se limpian las cuatro carpetas: quedan %s" % viejas(t))
-        # varios mundos: además las hojas de escena, en los dos formatos
+        # varios mundos: el rótulo de cada formato
         tandas[:] = []
         t = trabajo("tramos", M3.cargar_json(M3.FIXTURE_TRAMOS))
         rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=t, formato="ambos", sin_escenas=False))
-        esc = tandas[1][0] if len(tandas) > 1 else []
-        ok(rc == 0 and len(tandas) == 2 and [(o[2], valor(o, "--formato"), os.path.basename(valor(o, "--salida")), "--hoja" in o) for o in esc] ==
-           [("escena", "9:16", "escenas", True), ("escena", "4:5", "escenas_4x5", True)], "storyboard: con varios mundos, las hojas de escena en escenas/ y escenas_4x5/: %s" % [o[2:] for o in esc])
-        ok(tandas[0][1] and "4:5" in tandas[0][1][1] and "igual que el 9:16" in tandas[0][1][1], "storyboard: la salida de cada formato lleva su rótulo: %s" % (tandas[0][1],))
+        ok(rc == 0 and len(tandas) == 1 and [lado(o, "--escenas") for o in tandas[0][0]] == ["escenas", "escenas_4x5"],
+           "storyboard: con varios mundos, las hojas de escena en escenas/ y escenas_4x5/")
+        ok(tandas and tandas[0][1] and "4:5" in tandas[0][1][1] and "igual que el 9:16" in tandas[0][1][1], "storyboard: la salida de cada formato lleva su rótulo")
         tandas[:] = []
         rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=t, formato="ambos", sin_escenas=True))
-        ok(rc == 0 and len(tandas) == 1, "storyboard --sin-escenas (negativo): no dibuja las hojas de escena: %d tandas" % len(tandas))
+        ok(rc == 0 and len(tandas) == 1 and not any("--escenas" in o for o in tandas[0][0]), "storyboard --sin-escenas (negativo): no dibuja las hojas de escena")
         # un solo formato: no toca las hojas del otro
-        tandas[:] = []
-        t = trabajo("solo-9x16", M3.cargar_json(M3.FIXTURE_TRAMOS))
-        rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=t, formato="9:16", sin_escenas=False))
-        ok(rc == 0 and sueltas == [("storyboard", "9:16")] and viejas(t) == ["escenas_4x5", "storyboard_4x5"],
-           "storyboard --formato 9:16 (negativo): rehace solo el 9:16 y deja las hojas 4:5: %s · quedan %s" % (sueltas, viejas(t)))
-        ok(len(tandas) == 1 and [valor(o, "--formato") for o in tandas[0][0]] == ["9:16"], "storyboard --formato 9:16: las hojas de escena, solo en 9:16")
-        sueltas[:] = []
-        t = trabajo("solo-4x5", M3.cargar_json(M3.FIXTURE))
-        rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=t, formato="4:5", sin_escenas=False))
-        ok(rc == 0 and sueltas == [("storyboard_4x5", "4:5")] and viejas(t) == ["escenas", "storyboard"],
-           "storyboard --formato 4:5 (negativo): rehace solo el 4:5 y deja las hojas 9:16: %s · quedan %s" % (sueltas, viejas(t)))
-        ok([(valor(o, "--formato"), os.path.basename(valor(o, "--salida"))) for x in tandas[1:] for o in x[0]] == [("4:5", "escenas_4x5")],
-           "storyboard --formato 4:5: la hoja de escena, solo en 4:5 y en escenas_4x5/")
-        # si el dibujo falla, no se dibujan las escenas y el comando falla
+        for fmt, nombre, quedan in (("9:16", "solo-9x16", ["escenas_4x5", "storyboard_4x5"]), ("4:5", "solo-4x5", ["escenas", "storyboard"])):
+            tandas[:] = []
+            t = trabajo(nombre, M3.cargar_json(M3.FIXTURE_TRAMOS if fmt == "9:16" else M3.FIXTURE))
+            rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=t, formato=fmt, sin_escenas=False))
+            ords = tandas[0][0] if tandas else []
+            ok(rc == 0 and [(valor(o, "--formato"), lado(o, "--salida"), lado(o, "--escenas")) for o in ords]
+               == [(fmt, "storyboard" + V3.SUFIJO_FORMATO[fmt], "escenas" + V3.SUFIJO_FORMATO[fmt])] and viejas(t) == quedan,
+               "storyboard --formato %s (negativo): rehace solo ese formato y deja las hojas del otro: %s · quedan %s" % (fmt, [o[2:] for o in ords], viejas(t)))
+        # si el dibujo falla, el comando falla
         V3.en_paralelo = lambda ordenes, rotulos=None: (tandas.append(1), 1)[-1]
         tandas[:] = []
         rc, _ = callado(V3.cmd_storyboard, argparse.Namespace(trabajo=trabajo("falla", M3.cargar_json(M3.FIXTURE_TRAMOS)), formato="ambos", sin_escenas=False))
-        ok(rc == 1 and len(tandas) == 1, "storyboard (negativo): si el storyboard falla, devuelve 1 y no sigue con las escenas")
+        ok(rc == 1 and len(tandas) == 1, "storyboard (negativo): si el dibujo falla, devuelve 1")
     finally:
-        V3.en_paralelo, V3.cuadros = real_par, real_cuadros
+        V3.en_paralelo = real_par
     ok(callado(V3.cmd_storyboard, argparse.Namespace(trabajo=os.path.join(TMP, "no-hay"), formato="ambos", sin_escenas=False))[0] == 1,
        "storyboard (negativo): sin maqueta.json falla")
     import subprocess

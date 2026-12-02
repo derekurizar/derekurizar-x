@@ -92,8 +92,16 @@ def main():
         open(os.path.join(t, d, "vieja.jpg"), "w").write("x")
     vistos = []
     original, original_par = V3.cuadros, V3.en_paralelo
+    # m581: el storyboard ya no llama a `cuadros` por formato, arma una orden por formato y las corre en paralelo
     V3.cuadros = lambda ruta, tiempos, salida, formato="9:16", hoja=True: (vistos.append((os.path.basename(salida), formato)), os.makedirs(salida, exist_ok=True), 0)[-1]
-    V3.en_paralelo = lambda ordenes, rotulos=None: 0   # las hojas de escena, que `storyboard` dibuja siempre: aquí tampoco se renderizan
+
+    def _par(ordenes, rotulos=None):
+        for o in ordenes:
+            sal = o[o.index("--salida") + 1]
+            vistos.append((os.path.basename(sal), o[o.index("--formato") + 1]))
+            os.makedirs(sal, exist_ok=True)
+        return 0
+    V3.en_paralelo = _par   # aquí no se renderiza nada
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             rc = V3.cmd_storyboard(argparse.Namespace(trabajo=t, formato="4:5", sin_escenas=False))

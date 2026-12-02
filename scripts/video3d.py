@@ -67,6 +67,9 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
                                      vez (m614): storyboard/hoja_9x16.jpg y storyboard_4x5/hoja_4x5.jpg; y una hoja
                                      por mundo con su medida en escenas/<tramo>/ y escenas_4x5/<tramo>/ (lo mismo que
                                      `maqueta3d.py escena --hoja`: no hace falta correrlo aparte)
+  ver TRABAJO [--generar] [--previa]  lo que el usuario ve antes de la voz (m591): el storyboard y UNA hoja por mundo
+                                     (9:16 y 4:5), la línea C3D20 y si conviene una previa con voz falsa (tema nuevo o
+                                     --previa) con sus comandos sobre una copia; no escribe (--generar: dibuja lo que falte)
   efectos TRABAJO                    lo que suena y cuándo: cada efecto con su segundo y qué lo dispara, los eventos sin
                                      sonido y el silencio más largo (la lista de la regla 3C14 del crítico; m615)
   voz | voz-falsa | descargar | partir | escuchar TRABAJO […]    → scripts/video.py (los mismos comandos de /video;
@@ -106,6 +109,7 @@ import verificacion as VM  # noqa: E402
 import video as VD  # noqa: E402
 import maqueta3d as M3  # noqa: E402  (el catálogo del vocabulario: maqueta3d.py catalogo)
 import video3d_probar as PR  # noqa: E402  (m586: encuadre, guion --check --breve, probar, cierres, aplicar --lote)
+import video3d_ver as VER  # noqa: E402  (m591: lo que el usuario ve antes de la voz: hojas, C3D20 y la previa)
 
 FPS = 30
 OBJETIVO_S, TOL = 45, 0.2            # duración por defecto y tolerancia de C3D9
@@ -2482,7 +2486,19 @@ def cmd_guion(a):
     print("→ %s y %s (tiempos %s) · C3D1–C3D%d, V2–V5 ok%s" % (rel(ruta_loc), rel(ruta), "reales: la voz no cambió" if real else "estimados",
                                                              C3D_ULTIMO, " salvo C3D20 (el mapa), que falla" if f_mapa else ""))
     rc = revisar_maqueta(ruta)
+    if not (f_mapa or rc):   # m593: la huella del motor y de los módulos (antes de la voz: la de listo_para_voz)
+        huella_modulos(trabajo)
     return 1 if f_mapa or rc else 0
+
+
+def huella_modulos(trabajo):
+    """m593 · guarda <TRABAJO>/modulos.json (scripts/maqueta_huella.py). Antes de la voz la rehace (el último `guion
+    --check` que pasa es el de listo_para_voz); con la voz ya grabada solo SUMA los tipos nuevos: un módulo que cambió
+    después tiene que seguir avisando en `producir`/`render`."""
+    import glob
+    import maqueta_huella as HU
+    con_voz = bool(glob.glob(os.path.join(trabajo, "audio", "voz_*_r.mp3")))
+    HU.guardar(trabajo, "con_voz" if con_voz else "antes_de_la_voz", solo_nuevos=con_voz)
 
 
 MARGEN_LECTURA = 1.15   # m508: con tiempos estimados, un titular a menos de 15 % de su tiempo de lectura suele fallar M3D5 con la voz real
@@ -2708,15 +2724,13 @@ def cmd_storyboard(a):
             shutil.rmtree(os.path.join(trabajo, nombre + SUFIJO_FORMATO[f]), ignore_errors=True)
     rotulos = ["── %s%s ──" % (f, " (el feed: se revisa igual que el 9:16)" if f == "4:5" else "") for f in fmts] if len(fmts) > 1 else None
     ts = tiempos_clave(maqueta)
-    if len(fmts) == 1:
-        rc = cuadros(ruta, ts, os.path.join(trabajo, "storyboard" + SUFIJO_FORMATO[fmts[0]]), fmts[0])
-    else:
-        rc = en_paralelo([orden_cuadros(ruta, ts, os.path.join(trabajo, "storyboard" + SUFIJO_FORMATO[f]), f) for f in fmts], rotulos)
-    if rc == 0 and con_escenas:
-        # una hoja por mundo (6 cuadros de cada tramo) y su medida: lo que miran el director, el crítico y el usuario
-        en_paralelo([[sys.executable, MAQUETA3D, "escena", ruta, "--formato", f, "--hoja", "--salida", os.path.join(trabajo, "escenas" + SUFIJO_FORMATO[f])]
-                     for f in fmts], rotulos)
-    return rc
+    # m581 · el storyboard y la hoja de cada mundo (6 cuadros de cada tramo, con su medida: lo que miran el director, el
+    # crítico y el usuario) salen de los MISMOS snapshots: uno por tramo, a la vez entre tramos (y uno de la capa por hoja); y el
+    # cuadro del mundo de un tramo que no cambió sale de la caché (render3d/<formato>/cuadros/, por la huella del tramo)
+    ordenes = [orden_cuadros(ruta, ts, os.path.join(trabajo, "storyboard" + SUFIJO_FORMATO[f]), f)
+               + (["--escenas", os.path.join(trabajo, "escenas" + SUFIJO_FORMATO[f])] if con_escenas else [])
+               + ["--cache", os.path.join(trabajo, "render3d", M3.CARPETA[f], "cuadros")] for f in fmts]
+    return en_paralelo(ordenes, rotulos)
 
 
 def cmd_ganchos(a):
@@ -2739,6 +2753,24 @@ def cmd_ganchos(a):
             if G.get(k) is not None:
                 g.setdefault(k, G[k])
         esc = dict(c["escena"], n=1, tipo="gancho")
+        # m584: cambiar de gancho con el guion ya escrito (la parada única) deja la narración de corrido con la voz nueva
+        # (como `cierres --usar` con el cierre); el gate no coteja narracion contra las escenas
+        viejo = next((e.get("texto") or "" for e in g.get("escenas") or [] if e.get("n") == 1 or e.get("tipo") == "gancho"), "")
+        nuevo_t = esc.get("texto") or ""
+        if viejo and nuevo_t and viejo != nuevo_t and isinstance(g.get("narracion"), (str, dict, list)):
+            hecho = [False]   # solo la primera vez que aparece: el gancho abre la narración
+
+            def narr(o):
+                if isinstance(o, str):
+                    i = -1 if hecho[0] else o.find(viejo)
+                    if i < 0:
+                        return o
+                    hecho[0] = True
+                    return o[:i] + nuevo_t + o[i + len(viejo):]
+                if isinstance(o, dict):
+                    return {k: narr(v) for k, v in o.items()}
+                return [narr(v) for v in o] if isinstance(o, list) else o
+            g["narracion"] = narr(g["narracion"])
         g["gancho"] = {"id": c["id"], "familia": c.get("familia"), "elegido_por": a.por}
         g["escenas"] = [esc] + [e for e in g.get("escenas") or [] if e.get("n") != 1 and e.get("tipo") != "gancho"]
         escribir(rg, g)
@@ -2865,6 +2897,13 @@ def cmd_render(a):
         return falla("no hay maqueta.json ni tiempos.json en %s: corre guion --check (y tiempos tras la voz)" % rel(trabajo))
     if not leer(os.path.join(trabajo, "tiempos.json")).get("real") and not a.estimado:
         return falla("maqueta.json tiene tiempos estimados: corre tiempos tras la voz (o render --estimado para una prueba)")
+    if not os.environ.get("HUELLA_DICHA"):   # m593: avisa (no falla) si el motor o un módulo cambió desde su huella; `producir` ya lo dijo
+        import maqueta_huella as HU
+        for x in HU.avisos(trabajo):
+            print(x)
+    n = getattr(a, "paralelo", None)
+    if n and n > 1:   # m578 (apagado por defecto): los dos formatos y los tramos a la vez en UN lote (scripts/maqueta_paralelo.py)
+        return subprocess.call([sys.executable, MAQUETA3D, "render", ruta, "--dir", os.path.join(trabajo, "render3d"), "--formato", a.formato, "--paralelo", str(n)])
     for f in formatos(a):
         rc = subprocess.call([sys.executable, MAQUETA3D, "render", ruta, "--dir", os.path.join(trabajo, "render3d"), "--formato", f])
         if rc:
@@ -3214,6 +3253,11 @@ def cmd_entregar(a):
             shutil.copyfile(os.path.join(sal, f), os.path.join(destino, f))
     shutil.copyfile(os.path.join(trabajo, "maqueta.json"), os.path.join(destino, "maqueta.json"))
     shutil.copyfile(os.path.join(trabajo, "tiempos.json"), os.path.join(destino, "tiempos.json"))   # los cortes reales por escena (metricas.py alinear)
+    # m593: la huella del motor y de los módulos con que se entrega (si cambiaron desde la del TRABAJO, se dice)
+    import maqueta_huella as HU
+    for x in ([] if os.environ.get("HUELLA_DICHA") else HU.avisos(trabajo)):
+        print(x)
+    HU.escribir(os.path.join(destino, HU.ARCHIVO), HU.huella(leer(os.path.join(trabajo, "maqueta.json")), "entrega"))
     estilos = {e["id"]: e for e in leer(ESTILOS)["estilos"]} if os.path.exists(ESTILOS) else {}
     nx_extra = {}
     if st.get("modo") == "express":   # /noticia-express: el hecho, su hora y el reloj de la corrida viajan con la entrega
@@ -3964,6 +4008,10 @@ def main():
     s.add_argument("--sugerir", nargs="?", const="auto", choices=("auto", "bucle"),
                    help="si el ajuste falla, prueba y dice qué pasa los gates: de una clave de cámara, azimuts y elevaciones (m381); de una marca, su `alto` y su ventana (m471). "
                         "`--sugerir bucle` (sin --elemento): pone el encuadre del gancho en la última clave del cierre y lo deja si pasa (C3D10, m460)")
+    s = sub.add_parser("ver", help="m591: lo que el usuario ve antes de la voz (storyboard, una hoja por mundo, C3D20, previa); no escribe")
+    s.add_argument("trabajo")
+    s.add_argument("--generar", action="store_true", help="si falta una hoja, corre storyboard (dibuja; 0 créditos)")
+    s.add_argument("--previa", action="store_true", help="el usuario pidió la previa con voz falsa: la recomienda aunque el tema no sea nuevo")
     s = sub.add_parser("storyboard")
     s.add_argument("--sin-escenas", action="store_true", help="solo la hoja del storyboard, sin la hoja ni la medida de cada mundo")
     s.add_argument("trabajo")
@@ -3975,6 +4023,8 @@ def main():
         s.add_argument("--formato", default="ambos", choices=("9:16", "4:5", "ambos"))
         if nombre == "render":
             s.add_argument("--estimado", action="store_true")
+            s.add_argument("--paralelo", type=int, metavar="N", help="m578, APAGADO por defecto: hasta N renders de HyperFrames a la vez (los dos formatos y los "
+                           "tramos, cada uno con --workers 1); sin él, en fila como siempre. Las medidas: referencias/flujo-video3d.md «Un render a la vez»")
         else:
             s.add_argument("--sin-portada", dest="sin_portada", action="store_true", help="no vuelve a dibujar salida/portada.png ni salida/portada_4x5.png")
     a = p.parse_args()
@@ -3987,6 +4037,7 @@ def main():
             "estilo": cmd_estilo, "serie": cmd_serie,
             "encuadre": lambda a: PR.cmd_encuadre(sys.modules[__name__], a), "probar": lambda a: PR.cmd_probar(sys.modules[__name__], a),
             "cierres": lambda a: PR.cmd_cierres(sys.modules[__name__], a),
+            "ver": lambda a: VER.cmd_ver(sys.modules[__name__], a),
             "forma": lambda a: MODOS_3D.cmd_forma(argparse.Namespace(trabajo=a.trabajo, modo=None))}[a.cmd](a)
 
 

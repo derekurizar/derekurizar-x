@@ -160,6 +160,9 @@ GUION_NX = {"archivo": TX + "/guion.json", "gate": "ok", "fallas": [], "escenas"
             "briefs": [], "cabe": True, "ganchos": [{"id": "g%d" % i, "familia": "f%d" % i, "titular": "T%d" % i, "voz": "V%d." % i} for i in range(1, 6)],
             "recomendado": "g1", "gancho_del_guion": "g1", "cierres": [{"id": "c%d" % i, "forma": "consecuencia", "final": "F%d." % i} for i in range(1, 6)]}
 RNX = {"guion-express": GUION_NX,
+       # m588: ganchos y cierres, cada uno de su director, en paralelo con el crítico
+       "ganchos-express": {"archivo": TX + "/ganchos.json", "gate": "ok", "fallas": [], "ganchos": GUION_NX["ganchos"], "recomendado": "g1"},
+       "cierres-express": {"archivo": TX + "/cierres.json", "cierres": GUION_NX["cierres"], "elegibles": ["c%d" % i for i in range(1, 6)]},
        "critica-express": {"archivo": TX + "/critica.json", "veredicto": "pasa", "puntajes": PUNTAJES, "faltas": [], "gancho_recomendado": "g2"},
        "antes-de-la-voz": GUION_NX}
 ANX = {"trabajo": TX, "tema": "Sismo de prueba", "plantilla": "sismo", "sin_verificar": True}
@@ -276,7 +279,7 @@ def main():
     reac = rc.get("reanudar") or {}
     ok(reac.get("gancho") == "g2" and marcador(reac.get("cierre")) and all(reac.get(k) == v for k, v in A3D.items()),
        "elegir_cierre trae `reanudar` con todo lo ya dado (gancho incluido) y el marcador en cierre: %s" % reac)
-    ok(set(rc.get("reanudar_opcional") or {}) == {"mejoras_aprobadas", "correcciones_texto"} and "mejoras_aprobadas" not in reac,
+    ok(set(rc.get("reanudar_opcional") or {}) == {"mejoras_aprobadas", "correcciones_texto", "previa"} and "mejoras_aprobadas" not in reac,
        "lo opcional (mejoras_aprobadas, correcciones_texto) va aparte, en reanudar_opcional: %s" % rc.get("reanudar_opcional"))
     ok([m.get("regla") for m in rc.get("mejoras") or []] == ["3C14"], "la falta 3C14 del crítico pasa el esquema y vuelve en `mejoras`: %s" % rc.get("mejoras"))
     crit = next((x["prompt"] for x in c["llamadas"] if x["label"] == "critica-1"), "")
@@ -464,8 +467,8 @@ def main():
        "m583: tras el tope, el `reanudar` fuerza solo «guion-datos»; el primer guion y el verificador salen de la caché: %s" % (con or ar.get("error")))
 
     nv = R2["nx-voz"]
-    ok((nv.get("retorno") or {}).get("veredicto") == "listo_para_voz" and prefijo_igual(nx["llamadas"], nv["llamadas"], 2)
-       and [x["label"] for x in nv["llamadas"]][2:] == ["antes-de-la-voz"], "express.js: con gancho y cierre elegidos solo corre «antes-de-la-voz» → listo_para_voz: %s"
+    ok((nv.get("retorno") or {}).get("veredicto") == "listo_para_voz" and prefijo_igual(nx["llamadas"], nv["llamadas"], 4)
+       and [x["label"] for x in nv["llamadas"]][4:] == ["antes-de-la-voz"], "express.js: con gancho y cierre elegidos solo corre «antes-de-la-voz» → listo_para_voz: %s"
        % ((nv.get("retorno") or {}).get("veredicto") or nv.get("error")))
 
     # ── el bloque común de solo núcleo y el bloque <reanudar> (estáticos) ──

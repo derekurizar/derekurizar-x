@@ -1,7 +1,7 @@
 export const meta = {
   name: 'video3d',
   description: 'Guion de /video-3d: director (dirección visual por frase con el catálogo de la maqueta) → constructor por cada brief → ganchos 3D → selección → el usuario elige → guion y storyboard → crítico en modo 3D (≤ 2 pasadas) → 5 cierres → (al reanudar con el cierre elegido) el cierre y las mejoras aprobadas, antes de la voz. 0 créditos.',
-  whenToUse: 'Tras `video3d.py preparar` (y la investigación). Se detiene con elegir_estilo (confianza baja; reanuda con args.estilo) y con elegir_gancho (reanuda con args.gancho); al final devuelve 5 cierres. args: {trabajo, tema, angulo (solo lo que pidió el usuario), modo (pueblo|relieve|hipotesis: el `modo` de video3d.json; el director lo lee como su guía de saga, no como un pedido), serie ({slug, parte, de, titulo, puente}: una parte de una serie 3D de 2 o 3 partes, solo si el usuario la pidió), estilo (id o {mundo: estilo}), gancho, datos, pistas, correcciones_aprobadas, cierre, mejoras_aprobadas, correcciones_texto, auto, fixture, sin_referencia, desde, notas, mundos, solo_mundos, correcciones, reintento, reintento_en, sin_web, permitir_fallback}. TRES PARADAS QUE NO SON DEL USUARIO SE RESUELVEN DENTRO (m583): si al guion le falta una cifra en base/datos.json, un verificador la busca, la suma con datos --sumar y el guion se repite (una vuelta; lo que no se verifica no entra y la frase se reescribe sin eso); si el guion solo falla por M3D que arregla una pieza, el constructor tiene una vuelta más; si la última crítica solo bloquea con arreglos que el crítico ya probó, se aplican (aprobado_por: arreglos_probados) y lo que el guion no acepte va a `mejoras`. Solo si eso no alcanza (o sin web: args.fixture, args.sin_web) vuelven las paradas de siempre: faltan_datos (suma lo verificado y reanuda con `reanudar`: trae el reintento de la fase, o pide args.datos), construir (construye o ajusta la pieza y reanuda con args.pistas) y corregir (si el usuario aprueba las faltas, args.correcciones_aprobadas y sigue a los cierres). Con elegir_cierre: reanuda con args.cierre (el id c1…c5 o el texto que dicte el usuario) y, si las aprobó, args.mejoras_aprobadas (true o los números de `mejoras`) y args.correcciones_texto (lo que el usuario quiera cambiar del texto): el director pone el cierre, aplica las mejoras y rehace el caption ANTES de la voz y devuelve listo_para_voz. CADA PARADA TRAE `reanudar`: los args de esta corrida tal cual más lo que pide, con un marcador «<…>» donde decide el usuario; cópialo entero con resumeFromRunId y llena los marcadores (si falta un arg ya dado, como datos o pistas, el guion se rehace). Si una fase se rechaza tras sus reparaciones y la causa se arregla fuera, el error trae los args con `reintento` ({etiqueta: N}; o reintento: N + reintento_en: etiqueta): fuerza SOLO esa llamada y lo anterior sale de la caché. desde: "retoque_visual" + notas = cambia solo lo que se ve (con la voz ya grabada corre también tiempos; sin audio todavía, solo guion --check), aplica lo que el crítico vio (y args.correcciones) y devuelve retoque_listo; con args.solo_mundos (ids) la crítica y las correcciones se quedan en esos mundos y lo que se vea en otros vuelve en `fuera_de_alcance`, sin aplicar. La voz y el render los hace la sesión.',
+  whenToUse: 'Tras `video3d.py preparar` (y la investigación). Se detiene con elegir_estilo (confianza baja; reanuda con args.estilo) y con elegir_gancho (reanuda con args.gancho); al final devuelve 5 cierres. args: {trabajo, tema, angulo (solo lo que pidió el usuario), modo (pueblo|relieve|hipotesis: el `modo` de video3d.json; el director lo lee como su guía de saga, no como un pedido), serie ({slug, parte, de, titulo, puente}: una parte de una serie 3D de 2 o 3 partes, solo si el usuario la pidió), estilo (id o {mundo: estilo}), gancho, datos, pistas, correcciones_aprobadas, cierre, mejoras_aprobadas, correcciones_texto, auto, fixture, sin_referencia, desde, notas, mundos, solo_mundos, correcciones, reintento, reintento_en, sin_web, permitir_fallback}. TRES PARADAS QUE NO SON DEL USUARIO SE RESUELVEN DENTRO (m583): si al guion le falta una cifra en base/datos.json, un verificador la busca, la suma con datos --sumar y el guion se repite (una vuelta; lo que no se verifica no entra y la frase se reescribe sin eso); si el guion solo falla por M3D que arregla una pieza, el constructor tiene una vuelta más; si la última crítica solo bloquea con arreglos que el crítico ya probó, se aplican (aprobado_por: arreglos_probados) y lo que el guion no acepte va a `mejoras`. Solo si eso no alcanza (o sin web: args.fixture, args.sin_web) vuelven las paradas de siempre: faltan_datos (suma lo verificado y reanuda con `reanudar`: trae el reintento de la fase, o pide args.datos), construir (construye o ajusta la pieza y reanuda con args.pistas) y corregir (si el usuario aprueba las faltas, args.correcciones_aprobadas y sigue a los cierres). Con elegir_cierre: reanuda con args.cierre (el id c1…c5 o el texto que dicte el usuario) y, si las aprobó, args.mejoras_aprobadas (true o los números de `mejoras`) y args.correcciones_texto (lo que el usuario quiera cambiar del texto): el director pone el cierre, aplica las mejoras y rehace el caption ANTES de la voz y devuelve listo_para_voz. CADA PARADA TRAE `reanudar`: los args de esta corrida tal cual más lo que pide, con un marcador «<…>» donde decide el usuario; cópialo entero con resumeFromRunId y llena los marcadores (si falta un arg ya dado, como datos o pistas, el guion se rehace). Si una fase se rechaza tras sus reparaciones y la causa se arregla fuera, el error trae los args con `reintento` ({etiqueta: N}; o reintento: N + reintento_en: etiqueta): fuerza SOLO esa llamada y lo anterior sale de la caché. desde: "retoque_visual" + notas = cambia solo lo que se ve (con la voz ya grabada corre también tiempos; sin audio todavía, solo guion --check), aplica lo que el crítico vio (y args.correcciones) y devuelve retoque_listo; con args.solo_mundos (ids) la crítica y las correcciones se quedan en esos mundos y lo que se vea en otros vuelve en `fuera_de_alcance`, sin aplicar. args.una_parada (m584, opción; el defecto son las dos paradas): el guion va con el gancho recomendado y el Workflow para UNA vez tras los cierres con elegir_gancho_y_cierre (reanudar llena gancho y cierre; si el usuario elige otro gancho, «Antes de la voz» lo pone y repite el gate). La parada del cierre trae ver (storyboard y una hoja por mundo), mapa (C3D20) y previa (m591; args.previa: true la pide y vuelve en listo_para_voz con sus comandos sobre una copia). La voz y el render los hace la sesión.',
   phases: [
     { title: 'Dirección', detail: 'video3d-director: direccion.json con la idea visual, el criterio (lugar o mecanismo), los mundos que la historia necesite (cada uno con su escala: pais, ciudad o esquema; tantos como haga falta, y se puede volver a uno), el estilo con razón y confianza, el borrador de la narración y el verbo visual del catálogo por frase; lo que el catálogo no tiene va en briefs[]' },
     { title: 'Referencia visual', detail: 'un historia-verificador por mundo de cerca (≤ 3 a la vez): cómo se ve ese lugar en la realidad, qué pasa ahí, con qué, y qué no se puede afirmar → verificacion_visual_<mundo>.json (los hechos que sostienen cada escena, C3D15)' },
@@ -58,6 +58,12 @@ const SE = A.serie && typeof A.serie === 'object' ? A.serie : null
 if (SE && !(SE.slug && SE.parte >= 1 && SE.de >= 2 && SE.de <= 3 && SE.parte <= SE.de)) throw new Error('args.serie: {slug, parte, de} con de 2 o 3 y parte de 1 a de (lo de video3d.json → serie).')
 const SERIE = SE ? ` SERIE 3D «${SE.slug}»: ESTA ES LA PARTE ${SE.parte} DE ${SE.de}${SE.titulo ? ` («${SE.titulo}»)` : ''} (referencias/flujo-video3d.md § «Serie 3D»; el digesto trae lo que ya contaron las otras partes). Se entiende sola y trae lo nuevo (≤ 2 hechos ya contados, en una frase; nunca «como vimos»); guion.serie = {slug, parte, de, titulo}; el titular del gancho lleva el kicker «Parte ${SE.parte} de ${SE.de}»; cada caption dice «Parte ${SE.parte} de ${SE.de}»${SE.parte > 1 ? ' y «Empieza por la Parte 1, fijada en mi perfil»; el estilo global, la paleta y, si se puede, el mundo `pais` son los de la parte 1 (no elijas otro estilo: confianza alta)' : ''}; ${SE.parte < SE.de ? `el cierre lleva \`invitacion\`, la última oración de la voz tras la frase final («Sígueme: en la … parte, …», ≤ 18 palabras, sin adelantar una cifra)${SE.puente ? `: el puente acordado es «${SE.puente}»` : ''}` : 'es la última: sin `invitacion`, paga lo que las partes anteriores dejaron abierto'}. Gates S3D1–S3D6 en \`guion --check\`.` : ''
 const ELIGE_USUARIO = !(A.auto || !!A.fixture)   // regla de oro 11: el usuario elige estilo dudoso, gancho y cierre
+// m584 · UNA SOLA PARADA (opción, apagada por defecto; el usuario sigue eligiendo gancho y cierre entre 5, regla 11): el
+// guion se escribe con el gancho que recomienda el crítico y el Workflow para UNA vez, tras los cierres, con los 5 ganchos,
+// los 5 cierres, las mejoras, la línea C3D20 y las hojas de cada mundo; si el usuario elige otro gancho, «Antes de la
+// voz» lo pone (ganchos --usar) y repite el gate. args.gancho NO entra en ninguna directiva anterior a esa fase: al
+// reanudar con gancho y cierre, todo lo anterior sale de la caché. La parada doble sigue siendo el defecto.
+const UNA_PARADA_PEDIDA = A.una_parada === true
 
 // <comun> generado por scripts/armar_workflows.py desde scripts/workflow_comun.js: no editar aquí
 // Código común de los workflows hilo.js, dato.js, investigacion.js y video.js (el sandbox de Workflow no importa módulos).
@@ -180,7 +186,9 @@ const S = {
         properties: { id: { type: 'string' }, mundo: { type: 'string' }, tipo_sugerido: { type: 'string' }, clase: { type: 'string', enum: ['pieza', 'evento', 'objeto'] }, escala: { type: 'string' },
           que_se_ve: { type: 'string' }, parametros: { type: 'string' }, frase: { type: 'string' },
           // m478: `sobre` = el id del brief de la pieza sobre la que corre este evento; m499: `modificar` = cambiar un módulo que ya existe
-          sobre: { type: 'string' }, modificar: { type: 'boolean' } } } },
+          sobre: { type: 'string' }, modificar: { type: 'boolean' },
+          // m587: los 3 módulos más parecidos (maqueta_modulo.py similares) y por qué no sirven
+          similares: { type: 'array', items: { type: 'object', required: ['tipo'], properties: { tipo: { type: 'string' }, por_que_no: { type: 'string' } } } } } } },
       nota: { type: 'string' },
     },
   },
@@ -245,7 +253,9 @@ const S = {
     properties: { archivo: { type: 'string', pattern: 'cierres\\.json$' },
       candidatos: { type: 'array', items: { type: 'object', required: ['id', 'forma', 'final'], properties: { id: { type: 'string' }, forma: { type: 'string' }, final: { type: 'string' } } } },
       elegibles: { type: 'array', items: { type: 'string' } },
-      rechazadas: { type: 'array', items: { type: 'object', required: ['id', 'falla'], properties: { id: { type: 'string' }, falla: { type: 'string' } } } } },
+      rechazadas: { type: 'array', items: { type: 'object', required: ['id', 'falla'], properties: { id: { type: 'string' }, falla: { type: 'string' } } } },
+      // m591: el RETORNO de `video3d.py ver` (storyboard, una hoja por mundo, la línea C3D20, la previa): lo que el usuario ve en la parada
+      ver: { type: 'object', properties: { storyboard: { type: 'object' }, hojas: { type: 'array', items: { type: 'object' } }, mapa: { type: 'object' }, previa: { type: 'object' }, faltan: { type: 'array' } } } },
   },
 }
 
@@ -280,11 +290,16 @@ const construidos = []
 // evento se probó con las medidas de otra pieza porque la suya aún no existía). `referencia` = lo que la referencia
 // visual verificó (cada rama pasa la suya).
 const claveBrief = (b) => String(b.tipo_sugerido || '').trim().toLowerCase() || `#${b.id}`
+// m587: un brief nuevo cita los módulos más parecidos del catálogo (`maqueta_modulo.py similares`) con su por_que_no;
+// si falta, AVISO (no se exige: el constructor los busca igual). `modificar: true` no los necesita (es ese módulo).
+const briefSinSimilares = (b) => !b.modificar && !(Array.isArray(b.similares) && b.similares.some((x) => x && x.tipo && String(x.por_que_no || '').trim()))
 async function construir(briefs, etapa, referencia) {
   const porMundo = {}
   const lista = (briefs || []).filter((b) => { const k = b.mundo || '(sin mundo)'; porMundo[k] = (porMundo[k] || 0) + 1; return porMundo[k] <= BRIEFS_POR_MUNDO }).slice(0, BRIEFS_MAX)
   if ((briefs || []).length > lista.length) avisar(`AVISO: ${briefs.length} briefs; se construyen ${lista.length} (≤ ${BRIEFS_POR_MUNDO} por mundo, ≤ ${BRIEFS_MAX} por video).`)
   if (!lista.length) return []
+  const sinSim = lista.filter(briefSinSimilares)
+  if (sinSim.length) avisar(`AVISO m587: ${sinSim.map((b) => b.id).join(', ')} sin «similares» (los 3 módulos más parecidos con su por_que_no: python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>); el constructor los busca antes de escribir.`)
   phase('Constructor')
   const grupos = []
   for (const b of lista) {
@@ -301,7 +316,7 @@ async function construir(briefs, etapa, referencia) {
       (referencia ? `Lo que la referencia visual verificó de ese lugar (dibuja solo eso; lo demás es genérico): ${referencia} ` : '') +
       (yaHechos ? `En esta misma tanda YA se construyó (si tu encargo corre sobre una de estas piezas, pruébalo con ELLA y lee su estado publicado, no copies sus cuentas): ${yaHechos}. ` : '') +
       (g.briefs.some((b) => b.modificar) ? 'El brief trae `modificar: true`: es CAMBIAR un módulo que ya existe (lo que se ve, no sus parámetros): edítalo como dice tu guía («Modificar un módulo que ya existe»), sin romper su ficha ni lo que ya lo usa, y vuelve a pasar check y registrar. ' :
-        'Mira primero si el catálogo ya lo tiene (python3 scripts/maqueta3d.py catalogo --para sesion --escala <escala>); si no, escribe el módulo y su ficha. ') +
+        'Mira primero si el catálogo ya lo tiene: los «similares» del brief y python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase> --escala <escala>; si uno sirve con sus parámetros, devuélvelo reutilizado. Si no, lee el contrato de tu clase (python3 scripts/maqueta_modulo.py contrato --clase <clase>, no la guía entera) y escribe el módulo y su ficha. ') +
       'Deja python3 scripts/maqueta_modulo.py check <clase>/<tipo> en 0, mira su hoja (de día y a otra hora) y regístralo con maqueta_modulo.py registrar. ' +
       'Retorno: {tipo, clase, modulo, check, registrado, reutilizado, fallas[], vueltas, lecturas, s_por_cuadro, ejemplo, nucleo[]}.',
     { agentType: 'maqueta-constructor', schema: S.modulo, phase: 'Constructor', label: `constructor-${g.briefs.map((b) => b.id).join('-') || g.clave}` })
@@ -591,16 +606,25 @@ if (SEL.ganador === null) {
   SEL = await seleccionar(2)
 }
 if (SEL.ganador === null) return cerrar({ trabajo, tema, veredicto: 'corregir', etapa: 'seleccion', faltas_pendientes: SEL.faltas, ganchos: K.candidatos, avisos: AVISOS_WF })
-if (ELIGE_USUARIO && !A.gancho) {
+// m584: con la pregunta de las capas del estilo plano pendiente (su respuesta, args.pistas, entra en el MODO GUION) la
+// parada única no puede escribir el guion antes de preguntar: vuelve la parada doble y `reanudar` la apaga
+const UNA_PARADA = ELIGE_USUARIO && UNA_PARADA_PEDIDA && !PREGUNTA_CAPAS
+if (ELIGE_USUARIO && !A.gancho && !UNA_PARADA) {
+  if (UNA_PARADA_PEDIDA) avisar('AVISO: args.una_parada con el estilo plano: antes del guion hay que preguntar las capas, así que esta corrida para dos veces (gancho y cierre); `reanudar` lleva una_parada: false (m584).')
   avisar(`Ganchos: el usuario elige entre ${K.candidatos.length} (recomendado ${SEL.ganador}, segundo ${SEL.segundo || '—'}); hojas en ${trabajo}/ganchos/<id>/`)
   return cerrar({ trabajo, veredicto: 'elegir_gancho', etapa: 'gancho', estilo, candidatos: K.candidatos, recomendado: SEL.ganador, segundo: SEL.segundo, por_que: SEL.por_que,
     ...(PREGUNTA_CAPAS ? { capas_plano: CAPAS_PLANO } : {}),
-    reanudar: reanudar({ gancho: pedir('el id del gancho que elija el usuario'), ...(PREGUNTA_CAPAS ? { pistas: pedir('las capas del estilo plano que eligió el usuario: «capas de plano: todas», o «limpio, sin curvas ni batimetria»') } : {}) }),
+    reanudar: reanudar({ gancho: pedir('el id del gancho que elija el usuario'), ...(PREGUNTA_CAPAS ? { pistas: pedir('las capas del estilo plano que eligió el usuario: «capas de plano: todas», o «limpio, sin curvas ni batimetria»') } : {}), ...(UNA_PARADA_PEDIDA ? { una_parada: false } : {}) }),
     construidos, avisos: AVISOS_WF })
 }
 const gancho = A.gancho || SEL.ganador
 if (!K.candidatos.some((c) => c.id === gancho)) fail(`args.gancho «${gancho}» no es un candidato de ganchos.json (${K.candidatos.map((c) => c.id).join(', ')}).`)
 const elegidoPor = A.gancho ? 'usuario' : 'critico'
+// m584: el gancho con que se ESCRIBE el guion. En la parada única es siempre el recomendado (así args.gancho, que llega al
+// reanudar, no cambia ninguna directiva anterior y todo sale de la caché); el del usuario lo pone «Antes de la voz».
+const ganchoGuion = UNA_PARADA ? SEL.ganador : gancho
+const porGuion = UNA_PARADA ? 'critico' : elegidoPor
+const CAMBIA_GANCHO = UNA_PARADA && !!A.gancho && A.gancho !== ganchoGuion
 
 // ── 5. Guion (+ storyboard; los briefs nuevos van al constructor UNA vez) ───────────────────────────────────────
 phase('Guion')
@@ -623,7 +647,7 @@ const directivaGuion = (extra) => director('guion') +
   (A.datos ? `DATOS SUMADOS POR LA SESIÓN desde la pasada anterior (base/datos.json): ${A.datos}. Si guion.json ya existe y ahora pasa guion --check, no lo reescribas: corre storyboard y las hojas. ` : '') +
   // m369: lo que la sesión midió fuera del Workflow (un gate M3D tras construir, una hoja) llega también al MODO GUION
   (A.pistas ? `PISTAS DE LA SESIÓN (lo que se midió fuera; aplícalo): «${String(A.pistas).trim()}». ` : '') +
-  `MODO GUION: el gancho es «${gancho}» (python3 scripts/video3d.py ganchos ${trabajo} --usar ${gancho} --por ${elegidoPor}); estilo «${estilo}». ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
+  `MODO GUION: el gancho es «${ganchoGuion}» (python3 scripts/video3d.py ganchos ${trabajo} --usar ${ganchoGuion} --por ${porGuion}); estilo «${estilo}». ${ESTILO_QUIEN}${ESTILO_MUNDOS}` +
   `Escribe PRIMERO la narración de corrido (guion.narracion), actualiza direccion.json → frases con ella y DESPUÉS repártela sin cambiar una palabra en las escenas que necesite (≥ ${ESCENAS_MIN}; ≈ una cada 7 s) con camara, eventos, marcas y cifras con anclas dice, el cierre y el caption. Cada mundo de cerca con su ficha \`escena\` (C3D14–C3D18) y su hora (C3D19). ` +
   (REFERENCIA_TXT ? `REFERENCIA VISUAL (usa sus ids en escena.sostiene; lo que no esté ahí es \`generico\` o va a no_afirmar): ${REFERENCIA_TXT} ` : '') +
   `Corre python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D20, M3D1–M3D21: cada escena de cerca llena, variada y viva), luego ${STORYBOARD}, y mira la hoja del storyboard y UNA hoja por mundo. ` +
@@ -825,7 +849,8 @@ let CIERRES = null
 if (ELIGE_USUARIO) {
   CIERRES = await conRep('Cierres', (fallos) => rol(director('cierres') +
     `MODO CIERRES: el guion está aprobado; NO cambies guion.json. Escribe ${trabajo}/cierres.json con ${CIERRES_N} cierres (c1 = el del guion tal cual; formas distintas de referencias/cierres.md) y pruébalos con python3 scripts/video3d.py cierres ${trabajo} --probar (pone cada uno en una copia que él mismo borra y corre todos los gates; el que cambia una frase anclada lleva sus \`anclas\`, como dice tu guía; NO copies el TRABAJO a mano); reescribe los que fallen y devuelve los elegibles y las rechazadas de su línea RETORNO. ` +
-      'Retorno: {archivo, candidatos[]{id, forma, final}, elegibles[] (los que pasan), rechazadas[]{id, falla}}.' +
+      `AL TERMINAR corre python3 scripts/video3d.py ver ${trabajo} --generar (no escribe nada salvo las hojas que falten; 0 créditos) y copia TAL CUAL el JSON de su línea RETORNO en \`ver\`: es lo que el usuario ve en la parada (m591). ` +
+      'Retorno: {archivo, candidatos[]{id, forma, final}, elegibles[] (los que pasan), rechazadas[]{id, falla}, ver}.' +
       (fallos.length ? ` REPARACIÓN: ${fallos.join('; ')}.` : ''),
     { agentType: 'video3d-director', schema: S.cierres, phase: 'Cierres', label: 'cierres' }),
   (r) => [...archivoEs(r, 'cierres.json'), ...(r.candidatos.length !== CIERRES_N ? [`${r.candidatos.length} cierres; van ${CIERRES_N}`] : []),
@@ -844,12 +869,47 @@ const TEXTO_ARG = String(A.correcciones_texto || '').trim()
 const MEJ = A.mejoras_aprobadas
 const mejorasOk = MEJ === true ? sinProbar : Array.isArray(MEJ) ? sinProbar.filter((_, i) => MEJ.map(Number).includes(i + 1)) : []
 if (MEJ && MEJ !== true && !Array.isArray(MEJ)) fail('args.mejoras_aprobadas: true (todas las mejoras sin probar) o la lista de sus números (1 = la primera de `mejoras`); el texto libre va en args.correcciones_texto.')
+// m591 · VER ANTES DE LA VOZ: la parada del cierre (y la única de m584) trae lo que `video3d.py ver` midió en la fase
+// Cierres: el storyboard y una hoja por mundo en 9:16 y 4:5, la línea C3D20 y la previa con voz falsa (recomendada en un
+// tema nuevo; args.previa = la pidió el usuario). args.previa NO entra en ninguna directiva: pedirla al reanudar no rehace
+// nada; la previa se corre sobre el guion final, tras «Antes de la voz», en una copia del TRABAJO (0 créditos).
+const VER = CIERRES && CIERRES.ver && CIERRES.ver.storyboard ? CIERRES.ver : null
+const PREVIA_PEDIDA = A.previa === true
+const verParada = VER ? { storyboard: VER.storyboard, hojas: VER.hojas || [], ...((VER.faltan || []).length ? { faltan: VER.faltan } : {}) }
+  : { storyboard: { '9:16': G.storyboard, '4:5': `${trabajo}/storyboard_4x5/hoja_4x5.jpg` }, hojas: null, nota: `faltan las hojas de cada mundo: python3 scripts/video3d.py ver ${trabajo} --generar (0 créditos)` }
+const mapaParada = VER ? (VER.mapa || null) : null
+const previaVer = VER && VER.previa ? VER.previa : null
+const previa = previaVer ? { ...previaVer, recomendada: !!previaVer.recomendada || PREVIA_PEDIDA, por_que: PREVIA_PEDIDA && !previaVer.recomendada ? 'la pidió el usuario' : previaVer.por_que }
+  : PREVIA_PEDIDA ? { recomendada: true, por_que: 'la pidió el usuario', comandos: null, nota: `los comandos: python3 scripts/video3d.py ver ${trabajo} --previa` } : null
+const REANUDAR_OPCIONAL = { mejoras_aprobadas: 'true, o la lista de los números de `mejoras` que aprobó el usuario (1 = la primera)', correcciones_texto: 'lo que el usuario quiera cambiar del texto',
+  previa: 'true si el usuario quiere ver el video con voz falsa antes de grabar la voz (0 créditos, ≈ 7 min; se corre tras «Antes de la voz»)' }
+
+// ── 7b. m584 · La parada única: gancho y cierre a la vez (solo con args.una_parada) ───────────────────────────────────
+if (UNA_PARADA && !(A.gancho && CIERRE_ARG)) {
+  avisar(`Parada única: el guion va con el gancho recomendado (${ganchoGuion}); el usuario elige gancho entre ${K.candidatos.length} y cierre${CIERRES ? ` entre ${CIERRES.elegibles.length}` : ' (dictado: los cierres no salieron)'}; si elige otro gancho, «Antes de la voz» lo pone y repite el gate.`)
+  return cerrar({
+    trabajo, tema, veredicto: 'elegir_gancho_y_cierre', etapa: 'parada_unica', una_parada: true, estilo,
+    candidatos: K.candidatos, recomendado: SEL.ganador, segundo: SEL.segundo, por_que: SEL.por_que, gancho_del_guion: ganchoGuion,
+    cierres: CIERRES ? CIERRES.candidatos.filter((c) => CIERRES.elegibles.includes(c.id)) : null, cierre_del_guion: 'c1',
+    mejoras: sinProbar, mapa: mapaParada, ver: verParada, previa,
+    aprobado_por: aprobadoPor, arreglos_sin_aplicar: quedaron.length, verificado_dentro: Object.keys(DATOS_DENTRO).length ? DATOS_DENTRO : null,
+    idea_visual: DIR.idea_visual, mundos: DIR.mundos, puntajes: critica.puntajes, escenas: critica.escenas || [],
+    referencias: REFERENCIAS.map((r) => ({ mundo: r.mundo, archivo: r.archivo, con_respaldo: r.se_puede_dibujar.length })),
+    storyboard: G.storyboard, tipos_usados: G.tipos_usados,
+    reanudar: reanudar({ gancho: pedir('el id del gancho que elija el usuario (g1…g5)'), cierre: pedir('c1…c5, o el texto del cierre que dicte el usuario') }),
+    reanudar_opcional: REANUDAR_OPCIONAL,
+    nota: `Enséñale al usuario los ${K.candidatos.length} ganchos (hojas en ${trabajo}/ganchos/<id>/; el guion ya va con ${ganchoGuion}, el recomendado), los cierres, las mejoras, la línea del mapa (C3D20) y las hojas de \`ver\`. Reanuda con resumeFromRunId y los args de \`reanudar\` con gancho y cierre llenos (y, si los pidió, las claves de \`reanudar_opcional\`): lo anterior sale de la caché y solo corre «Antes de la voz» → listo_para_voz.`,
+    construidos, avisos: AVISOS_WF,
+  })
+}
 if (CIERRE_ARG || mejorasOk.length || TEXTO_ARG) {
   phase('Antes de la voz')
   const cand = CIERRE_ARG && CIERRES ? CIERRES.candidatos.find((c) => c.id === CIERRE_ARG) : null
   if (CIERRE_ARG && /^c\d+$/.test(CIERRE_ARG) && !cand) fail(`args.cierre «${CIERRE_ARG}» no es un candidato de cierres.json (${CIERRES ? CIERRES.candidatos.map((c) => c.id).join(', ') : 'no hay cierres'}); para dictar uno, pasa su texto.`)
   const directivaVoz = (extra) => director('correccion') +
-    'MODO CORRECCIÓN ANTES DE LA VOZ: el guion está aprobado y AÚN NO HAY VOZ (se puede cambiar texto; no corras tiempos). No toques el gancho que eligió el usuario. ' +
+    'MODO CORRECCIÓN ANTES DE LA VOZ: el guion está aprobado y AÚN NO HAY VOZ (se puede cambiar texto; no corras tiempos). ' +
+    (CAMBIA_GANCHO ? `EL GANCHO QUE ELIGIÓ EL USUARIO es «${A.gancho}» y el guion se escribió con «${ganchoGuion}», el que recomendó el crítico (m584, parada única). Hazlo PRIMERO: python3 scripts/video3d.py ganchos ${trabajo} --usar ${A.gancho} --por usuario (reemplaza la escena 1 entera por la del candidato). Luego deja el resto coherente con el gancho nuevo, sin cambiar otras escenas si no hace falta: guion.narracion y direccion.json → frases con la voz nueva de la escena 1; que la escena 2 (la promesa) siga del gancho nuevo; la portada (portada_t) y la última clave de cámara del cierre de vuelta al encuadre del gancho nuevo (C3D10: python3 scripts/video3d.py aplicar ${trabajo} --sugerir bucle); los captions abren con el gancho nuevo. REPITE EL GATE con el gancho nuevo. ` :
+      UNA_PARADA ? `El usuario eligió «${ganchoGuion}», el gancho con que ya se escribió el guion: NO corras ganchos --usar (borraría los ajustes de la escena 1); solo anota guion.gancho.elegido_por = "usuario". ` : 'No toques el gancho que eligió el usuario. ') +
     (cand ? `EL CIERRE QUE ELIGIÓ EL USUARIO es el candidato ${cand.id} de ${trabajo}/cierres.json: ponlo TAL CUAL con python3 scripts/video3d.py cierres ${trabajo} --usar ${cand.id} (deja su texto, su final, la narración, sus anclas y guion.cierre_elegido = {id: "${cand.id}", por: "usuario"} si pasa los gates), con su clave de cámara de vuelta al gancho. ` : '') +
     (CIERRE_ARG && !cand ? `EL CIERRE QUE DICTÓ EL USUARIO va TAL CUAL como voz del cierre (su última oración es el final): «${CIERRE_ARG}»; anota guion.cierre_elegido = {id: "propio", por: "usuario"}. ` : '') +
     (mejorasOk.length ? `MEJORAS DEL CRÍTICO QUE EL USUARIO APROBÓ (no están probadas: resuélvelas con el catálogo, la cámara con video3d.py encuadre, y pruébalas antes de escribirlas con video3d.py probar --cambios; si una rompe un gate, déjala fuera y dilo en fallas[] con el prefijo «SIN APLICAR:»): ${JSON.stringify(mejorasOk)}. ` : '') +
@@ -881,11 +941,14 @@ if (CIERRE_ARG || mejorasOk.length || TEXTO_ARG) {
   log(`Antes de la voz: cierre ${cand ? cand.id : CIERRE_ARG ? 'dictado' : 'sin cambio'} · ${mejorasOk.length} mejora(s) · escenas ${[...new Set(aplicadasV)].join(', ') || '—'} · sin aplicar ${sinAplicar.length}`)
   return cerrar({
     trabajo, tema, veredicto: 'listo_para_voz', etapa: 'antes_de_la_voz', gancho, gancho_elegido_por: elegidoPor, estilo,
+    ...(UNA_PARADA ? { una_parada: true, gancho_del_guion: ganchoGuion, gancho_cambiado: CAMBIA_GANCHO } : {}),
+    // m591: la previa con voz falsa, sobre el guion final (recomendada en un tema nuevo o pedida con args.previa)
+    ver: verParada, previa: previa && previa.recomendada ? previa : null,
     cierre: cand ? cand.id : CIERRE_ARG ? 'propio' : null, mejoras_aplicadas: mejorasOk.length, corregidas: [...new Set(aplicadasV)], sin_aplicar: sinAplicar,
     mejoras_pendientes: sinProbar.filter((x) => !mejorasOk.includes(x)),
     aprobado_por: aprobadoPor, verificado_dentro: Object.keys(DATOS_DENTRO).length ? DATOS_DENTRO : null,
     puntajes: critica.puntajes, storyboard: G.storyboard, tipos_usados: G.tipos_usados, construidos, avisos: AVISOS_WF,
-    nota: 'El guion quedó con el cierre y las mejoras, sin voz todavía: sigue con la voz (referencias/fragmentos/voz-mcp.md). Lo «sin aplicar» va al reporte.',
+    nota: `El guion quedó con el cierre y las mejoras, sin voz todavía: ${previa && previa.recomendada ? 'PRIMERO la previa con voz falsa (los comandos de `previa`, en una copia; enséñale al usuario el video y bórrala), luego ' : ''}sigue con la voz (referencias/fragmentos/voz-mcp.md). Lo «sin aplicar» va al reporte.`,
   })
 }
 
@@ -900,9 +963,11 @@ return cerrar({
   referencias: REFERENCIAS.map((r) => ({ mundo: r.mundo, archivo: r.archivo, con_respaldo: r.se_puede_dibujar.length })),
   mejoras: sinProbar,
   storyboard: G.storyboard, tipos_usados: G.tipos_usados,
+  // m591: lo que el usuario ve antes de la voz (storyboard y una hoja por mundo en 9:16 y 4:5, la línea C3D20, la previa)
+  ver: verParada, mapa: mapaParada, previa,
   cierres: CIERRES ? CIERRES.candidatos.filter((c) => CIERRES.elegibles.includes(c.id)) : null,
   ...(CIERRES ? { reanudar: reanudar({ cierre: pedir('c1…c5, o el texto del cierre que dicte el usuario') }),
-    reanudar_opcional: { mejoras_aprobadas: 'true, o la lista de los números de `mejoras` que aprobó el usuario (1 = la primera)', correcciones_texto: 'lo que el usuario quiera cambiar del texto' } } : {}),
+    reanudar_opcional: REANUDAR_OPCIONAL } : {}),
   nota: 'Con el cierre elegido, reanuda con resumeFromRunId y los args de `reanudar` (los de esta corrida tal cual: estilo, gancho, datos, pistas, correcciones_aprobadas…), con cierre = el id c1…c5 o el texto que dicte el usuario y, si los pidió, las claves de `reanudar_opcional` (mejoras_aprobadas, correcciones_texto): el director pone el cierre, aplica las mejoras y rehace el caption antes de la voz → listo_para_voz.',
   construidos, avisos: AVISOS_WF,
 })

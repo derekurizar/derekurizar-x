@@ -47,6 +47,7 @@ import subprocess
 import time
 
 import maqueta_cache as CA
+import maqueta_paralelo as PAR
 
 TRANSICIONES = {"corte": None, "fundido": "fade", "oscuro": "fadeblack", "acercamiento": "fade"}   # → la transición de xfade de ffmpeg
 FUNDIDO_DEF, FUNDIDO_MIN, FUNDIDO_MAX = 0.5, 0.3, 0.8
@@ -623,6 +624,42 @@ def huella_tramo(sub, f, proy, crf, M3):
     return CA.huella_proyecto(proy, f, R["fps"], crf, hp or ""), hp
 
 
+def _que(info, n):
+    return "tramo %d/%d «%s» (%s, %.1f s)" % (info["n"] + 1, n, info["id"], info["mundo"], info["dur"])
+
+
+ENV_PLACA_ANTES = "MAQUETA_PLACA_ANTES"       # =0 apaga el adelanto de la placa de Blender (m580)
+
+
+def placas_antes(pendientes, f, fps, cache, M3):
+    """m580 · la placa de Blender de cada tramo pendiente, ADELANTADA: un hilo aparte la manda a la caché (placa-<huella>.mp4)
+    mientras HyperFrames graba los demás tramos; al llegar a su tramo, maqueta3d.placa_video la encuentra hecha y la enlaza.
+    Blender no es HyperFrames: no toma su candado ni cuenta en --paralelo. Mismo Blender, misma maqueta, misma huella: la
+    placa es la de siempre (solo cambia CUÁNDO se hace). MAQUETA_PLACA_ANTES=0 lo apaga.
+    pendientes: [(k, sub, carpeta del tramo, huella de su placa o None)] → {k: Future(→ 0 | 1)}."""
+    if os.environ.get(ENV_PLACA_ANTES, "") == "0":
+        return {}
+    cola = [(k, sub, d, hp) for k, sub, d, hp in pendientes if hp and not CA.vigente(cache, hp, "placas")]
+    if not cola:
+        return {}
+    import concurrent.futures as CF
+    pool = CF.ThreadPoolExecutor(max_workers=1)   # las placas, una tras otra (Blender ya usa todos los núcleos)
+
+    def una(sub, d, hp):
+        tmp = os.path.join(d, "placa_previa")
+        os.makedirs(os.path.join(tmp, "assets"), exist_ok=True)
+        try:
+            rc, seg = M3.placa_video(sub, f, tmp, os.path.join(d, "render.log"), {"dur": float(sub["duracion_s"]), "fps": fps}, cache=cache, huella=hp)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+        if not rc:
+            print("placa %s (Blender) adelantada: %.1f s, mientras rendían los otros tramos (m580)" % (f, seg))
+        return rc
+    out = {k: pool.submit(una, sub, d, hp) for k, sub, d, hp in cola}
+    pool.shutdown(wait=False)
+    return out
+
+
 def renderizar(m, f, proy, final, registro, M3, cache=None):
     """Un formato (o lienzo de pieza) de una maqueta con tramos → `final`. → 0 ok · 1 falla.
     De siempre (DOS PASADAS): cada tramo con su motor → la placa encadenada → la capa 2D en MODO PLACA encima.
@@ -670,25 +707,39 @@ def renderizar(m, f, proy, final, registro, M3, cache=None):
                   % (f, final, len(infos), h_final[:10]))
             return 0
         CA.olvidar_final(cache)
-        # 2. los tramos que falten
-        partes, reales = [], []
-        for (info, sub), nombre, (h, hp) in zip(partes_r, carpetas, huellas):
-            d, mp4 = os.path.join(proy, nombre), CA.ruta(cache, h)
-            que = "tramo %d/%d «%s» (%s, %.1f s)" % (info["n"] + 1, len(infos), info["id"], info["mundo"], info["dur"])
+        # 2. los tramos que falten: en fila (como siempre) o, con --paralelo N (m578), a lo más N a la vez; la placa de un
+        # tramo de Blender se adelanta (m580) y esos tramos van al final, para que su placa avance mientras rinden los demás
+        os.makedirs(cache, exist_ok=True)
+        partes = [(CA.ruta(cache, h), info) for (info, _), (h, _) in zip(partes_r, huellas)]
+        reales, lin, faltan = [None] * len(infos), [None] * len(infos), []
+        for k, ((info, sub), (h, hp)) in enumerate(zip(partes_r, huellas)):
             e = CA.vigente(cache, h)
             if e:
-                print("%s: ya grabado con esto mismo (caché, huella %s)" % (que, h[:10]))
-                lineas.append("%s · caché %s" % (que, h[:10]))
+                print("%s: ya grabado con esto mismo (caché, huella %s)" % (_que(info, len(infos)), h[:10]))
+                lin[k], reales[k] = "%s · caché %s" % (_que(info, len(infos)), h[:10]), int(e["cuadros"])
             else:
-                print(que + "…")
-                os.makedirs(cache, exist_ok=True)
-                t1 = time.time()
-                if M3.renderizar(sub, f, os.path.join(d, "proyecto"), mp4, os.path.join(d, "render.log"), crf=crf, cache=cache, anota_final=False):
-                    return 1
-                e = CA.anotar(cache, h, id=info["id"], n=info["n"] + 1, segundos=round(time.time() - t1, 1), crf=crf, capa=bool(junto))
-                lineas.append("%s · %.1f s · %s" % (que, time.time() - t1, h[:10]))
-            partes.append((mp4, info))
-            reales.append(int(e["cuadros"]))
+                faltan.append(k)
+        previas = placas_antes([(k, partes_r[k][1], os.path.join(proy, carpetas[k]), huellas[k][1]) for k in faltan], f, fps, cache, M3)
+
+        def grabar(k):
+            (info, sub), (h, hp), d = partes_r[k], huellas[k], os.path.join(proy, carpetas[k])
+            que = _que(info, len(infos))
+            print(que + "…")
+            t1 = time.time()
+            if k in previas and previas[k].result():
+                return 1
+            if M3.renderizar(sub, f, os.path.join(d, "proyecto"), CA.ruta(cache, h), os.path.join(d, "render.log"), crf=crf, cache=cache, anota_final=False):
+                return 1
+            e = CA.anotar(cache, h, id=info["id"], n=info["n"] + 1, segundos=round(time.time() - t1, 1), crf=crf, capa=bool(junto))
+            lin[k] = "%s · %.1f s · %s" % (que, time.time() - t1, h[:10])
+            reales[k] = int(e["cuadros"])
+            return 0
+        rcs = PAR.en_lote(grabar, sorted(faltan, key=lambda k: huellas[k][1] is not None), PAR.n_activo())
+        for fu in previas.values():
+            fu.cancel()
+        if any(rcs):
+            return 1
+        lineas += [x for x in lin if x]
         if not junto or reales == cuentas:
             break
         # HyperFrames sacó otros cuadros que los previstos: si eso mueve dónde cae algún tramo, la capa que llevan no vale
@@ -771,65 +822,10 @@ def mezclar(trans, p, a, b, destino):
     return subprocess.run(cmd, capture_output=True, text=True).returncode
 
 
-def cuadro(m, tiempos, formatos, salida, hoja, M3):
+def cuadro(m, tiempos, formatos, salida, hoja, M3, cache=None, mas=()):
     """Cuadros sueltos de una maqueta con tramos: para cada t, el cuadro del mundo de su tramo (con sus marcas) y la capa
-    global encima. → 0 ok · 1 falla."""
-    import argparse
-    fps = int(m.get("fps", 30))
-    os.makedirs(salida, exist_ok=True)
-    tmp = os.path.join(salida, "_tramos")
-    partes = partir(m)
-    for f in formatos:
-        carpeta = M3.carpeta_de(f)
-        por_tramo, cruces = {}, {}
-        for t in tiempos:
-            x = cruce_en(partes, t)        # en un fundido se ven los DOS mundos: se dibuja el cuadro de cada uno y se mezclan
-            if x:
-                cruces[t] = (x[0], x[1], x[2][0]["n"], x[3][0]["n"])
-            for info, sub in ([x[2], x[3]] if x else [tramo_en(m, t)]):
-                por_tramo.setdefault(info["n"], (info, sub, []))[2].append(t)
-        fotos, de_tramo = {}, {}
-        for n, (info, sub, ts) in sorted(por_tramo.items()):
-            d = os.path.join(tmp, "tramo-%02d" % (n + 1))
-            os.makedirs(d, exist_ok=True)
-            ruta = os.path.join(d, "maqueta.json")
-            with open(ruta, "w", encoding="utf-8") as fh:
-                json.dump(sub, fh, ensure_ascii=False)
-            locales = [round(t - info["off"], 3) for t in ts]
-            ns = argparse.Namespace(maqueta=ruta, t=locales, salida=d, formato=f if f in M3.ZONAS else "9:16", hoja=False,
-                                    pieza=not f in M3.ZONAS, lienzo=None if f in M3.ZONAS else f.replace(":", "x"), cmd="cuadro")
-            if M3.cmd_cuadro(ns):
-                return 1
-            for t, tl in zip(ts, locales):
-                de_tramo[(n, t)] = os.path.join(d, "%s_t%07.3f.png" % (carpeta, tl))
-                if t not in cruces:
-                    fotos[int(round(t * fps))] = de_tramo[(n, t)]
-        for t, (trans, avance, na, nb) in cruces.items():
-            mez = os.path.join(tmp, "cruce_%s_t%07.3f.png" % (carpeta, t))
-            if mezclar(trans, avance, de_tramo[(na, t)], de_tramo[(nb, t)], mez):
-                print("FALLA cuadro %s (tramos): no se pudo mezclar el cruce de %.2f s" % (f, t)); return 1
-            fotos[int(round(t * fps))] = mez
-        # la capa global en MODO PLACA, con cada cuadro del mundo como foto de la placa
-        proy = os.path.join(tmp, "capa", carpeta)
-        os.makedirs(proy, exist_ok=True)
-        M3.escribir_proyecto(capa_global(m), f, proy, sorted(fotos), placa_externa=True)
-        for nq, png in fotos.items():
-            shutil.copyfile(png, os.path.join(proy, "assets", "placa", "c_%05d.png" % nq))
-        snap = os.path.abspath(os.path.join(proy, "_cuadros"))
-        shutil.rmtree(snap, ignore_errors=True)
-        p, seg = M3.correr(M3.HF + ["snapshot", "--at", ",".join("%g" % t for t in tiempos), "--no-end", "--keep", "--browser-gpu", "--timeout", "120000", "-o", snap],
-                           proy, os.path.join(proy, "cuadro.log"))
-        pngs = sorted((x for x in os.listdir(snap) if x.endswith(".png")), key=lambda x: float(re.sub(r"[^0-9.]", "", x.rsplit("s.", 1)[0]) or 0)) if os.path.isdir(snap) else []
-        if p.returncode != 0 or len(pngs) != len(tiempos):
-            print("FALLA cuadro %s (tramos): hyperframes snapshot devolvió %d y %d de %d cuadros (ver %s)" % (f, p.returncode, len(pngs), len(tiempos), os.path.join(proy, "cuadro.log")))
-            return 1
-        salidas = []
-        for t, png in zip(sorted(tiempos), pngs):
-            dst = os.path.join(salida, "%s_t%07.3f.png" % (carpeta, t))
-            shutil.move(os.path.join(snap, png), dst); salidas.append(dst)
-        print("cuadros %s (tramos, %.1f s): %s" % (f, seg, " ".join(salidas)))
-        if hoja:
-            h = os.path.join(salida, "hoja_%s.jpg" % carpeta)
-            M3.hoja_de(salidas, h, 360 if len(salidas) > 3 else 540)
-            print("hoja %s: %s  (en orden: %s s)" % (f, h, ", ".join("%g" % t for t in sorted(tiempos))))
-    return 0
+    global encima. m581: lo hace scripts/maqueta_cuadros.py con UN snapshot por tramo (a la vez entre tramos) y uno de la
+    capa por pedido; `mas` = otros pedidos [(salida, segundos, hoja)] en los mismos snapshots (las hojas de escenas); `cache` = la
+    caché de cuadros del mundo por la huella de cada tramo. → 0 ok · 1 falla."""
+    import maqueta_cuadros as CU
+    return CU.lote_tramos(m, [(salida, tiempos, hoja)] + list(mas), formatos, M3, cache=cache)

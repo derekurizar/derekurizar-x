@@ -1,11 +1,11 @@
 export const meta = {
   name: 'express',
-  description: 'Guion de /noticia-express: verifica un hecho que acaba de pasar (oficial + prensa), el director rellena la plantilla 3D de su tipo (sin constructor), el crítico lo revisa una vez y se detiene UNA sola vez para que el usuario elija gancho y cierre. 0 créditos.',
+  description: 'Guion de /noticia-express: verifica un hecho que acaba de pasar (oficial + prensa), el director rellena la plantilla 3D de su tipo (sin constructor) y, en paralelo, otros dos directores escriben los 5 ganchos y los 5 cierres mientras el crítico lo revisa una vez y se detiene UNA sola vez para que el usuario elija gancho y cierre. 0 créditos.',
   whenToUse: 'Tras `video3d.py preparar <slug> --modo express`, `express.py evento` y `express.py plantilla`. args: {trabajo, tema, plantilla, gancho, cierre, auto, sin_verificar, notas, reintento, reintento_en, permitir_fallback}. Devuelve no_verificado (el hecho central no llega al mínimo: no hay video), sin_plantilla (el hecho no cabe en la plantilla), elegir_gancho_y_cierre (la única parada: trae `reanudar`, los args de esta corrida con un marcador «<…>» en gancho y en cierre; cópialo con resumeFromRunId y llena los dos) o listo_para_voz. Si una fase se rechaza tras sus reparaciones y la causa se arregla fuera, el error trae los args con `reintento` ({etiqueta: N}; o reintento: N + reintento_en: etiqueta): fuerza SOLO esa llamada y lo anterior sale de la caché. La voz, el render y la entrega los hace la sesión.',
   phases: [
     { title: 'Verificación', detail: 'dos historia-investigador en paralelo (fuentes oficiales · prensa) con express.py digesto y express.py leer (copia fechada de cada página); un historia-verificador cruza, marca lo preliminar con su hora de corte y deja express.py evento --check (NX1–NX6) en 0. Si el hecho central no tiene 1 fuente oficial o 2 medios de grupos distintos: no_verificado' },
-    { title: 'Guion', detail: 'video3d-director en MODO express: rellena la plantilla de escenario (plantilla.json) sin briefs ni constructor; 5 ganchos sobre el mismo cuadro cero, guion --check (C3D1–C3D20, NX1–NX10) en 0, storyboard, hojas de escena y 5 cierres probados' },
-    { title: 'Crítica', detail: 'video-critico en modo 3D · express, UNA pasada: lo dicho frente a lo verificado, lo preliminar con su corte, la atribución, lo sensible, lo dibujado y el oficio (3C14: lo que suena con sus segundos, los textos sobre su fondo, la cámara, el 4:5); lo que bloquea vuelve al director una vez' },
+    { title: 'Guion', detail: 'video3d-director en MODO express: rellena la plantilla de escenario (plantilla.json) sin briefs ni constructor; guion --check (C3D1–C3D20, NX1–NX10) en 0, storyboard y hojas de escena. Luego, EN PARALELO con el crítico (m588), un director escribe los 5 ganchos sobre el mismo cuadro cero (g1 = la escena 1 del guion; ganchos --check) y otro los 5 cierres probados (cierres --probar)' },
+    { title: 'Crítica', detail: 'video-critico en modo 3D · express, UNA pasada, a la vez que los ganchos y los cierres: lo dicho frente a lo verificado, lo preliminar con su corte, la atribución, lo sensible, lo dibujado y el oficio (3C14: lo que suena con sus segundos, los textos sobre su fondo, la cámara, el 4:5); lo que bloquea vuelve al director una vez' },
     { title: 'Antes de la voz', detail: 'solo al reanudar con el gancho y el cierre elegidos, si no son los que ya trae el guion: el director los pone (ganchos --usar, el cierre y los captions) y deja guion --check y el storyboard' },
   ],
 }
@@ -151,7 +151,8 @@ const S = {
       publicables: { type: 'integer' }, preliminares: { type: 'array', items: { type: 'string' } }, corte: { type: ['string', 'null'] }, nota: { type: 'string' } },
   },
   guion: {
-    type: 'object', required: ['archivo', 'gate', 'fallas', 'escenas', 'estimado_s', 'briefs', 'ganchos', 'recomendado', 'cierres'],
+    // m588: el guion ya no trae ganchos ni cierres (los escriben otros dos directores en paralelo con el crítico)
+    type: 'object', required: ['archivo', 'gate', 'fallas', 'escenas', 'estimado_s', 'briefs'],
     properties: { archivo: { type: 'string', pattern: 'guion\\.json$' }, gate: { type: 'string', enum: ['ok', 'falla'] },
       fallas: { type: 'array', items: { type: 'string' } }, escenas: { type: 'integer' }, estimado_s: { type: 'number' },
       storyboard: { type: 'string' }, briefs: { type: 'array', items: { type: 'object' } }, cabe: { type: 'boolean' }, nota: { type: 'string' },
@@ -160,6 +161,22 @@ const S = {
       recomendado: { type: ['string', 'null'] }, gancho_del_guion: { type: ['string', 'null'] },
       cierres: { type: 'array', items: { type: 'object', required: ['id', 'forma', 'final'],
         properties: { id: { type: 'string' }, forma: { type: 'string' }, texto: { type: 'string' }, final: { type: 'string' } } } } },
+  },
+  // m588: los 5 ganchos y los 5 cierres, cada uno de su director, en paralelo con el crítico
+  ganchos: {
+    type: 'object', required: ['archivo', 'gate', 'fallas', 'ganchos', 'recomendado'],
+    properties: { archivo: { type: 'string', pattern: 'ganchos\\.json$' }, gate: { type: 'string', enum: ['ok', 'falla'] }, fallas: { type: 'array', items: { type: 'string' } },
+      ganchos: { type: 'array', items: { type: 'object', required: ['id', 'familia', 'titular', 'voz'],
+        properties: { id: { type: 'string' }, familia: { type: 'string' }, titular: { type: 'string' }, voz: { type: 'string' } } } },
+      recomendado: { type: ['string', 'null'] } },
+  },
+  cierres: {
+    type: 'object', required: ['archivo', 'cierres', 'elegibles'],
+    properties: { archivo: { type: 'string', pattern: 'cierres\\.json$' },
+      cierres: { type: 'array', items: { type: 'object', required: ['id', 'forma', 'final'],
+        properties: { id: { type: 'string' }, forma: { type: 'string' }, texto: { type: 'string' }, final: { type: 'string' } } } },
+      elegibles: { type: 'array', items: { type: 'string' } },
+      rechazadas: { type: 'array', items: { type: 'object', required: ['id', 'falla'], properties: { id: { type: 'string' }, falla: { type: 'string' } } } } },
   },
   critica: {
     type: 'object', required: ['archivo', 'veredicto', 'puntajes', 'faltas'],
@@ -210,42 +227,64 @@ if (!A.sin_verificar) {
 // m585: el director lee su núcleo y SOLO el archivo de express (más correccion.md en una corrección) y pide el digesto de
 // ese modo: antes leía la guía con todos los modos y un digesto de ≈ 20,000 palabras (el catálogo entero y los lugares
 // de todos los sets) para rellenar una plantilla que ya trae su vocabulario.
-const GUIA_DIRECTOR = { guion: guia('video3d-director', 'express'), correccion: guia('video3d-director', 'express', 'correccion') }
+const GUIA_DIRECTOR = { guion: guia('video3d-director', 'express'), ganchos: guia('video3d-director', 'express'), cierres: guia('video3d-director', 'express'),
+  correccion: guia('video3d-director', 'express', 'correccion') }
 const director = (modo) => `Eres el DIRECTOR de /video-3d en MODO express: ${GUIA_DIRECTOR[modo]}. No leas referencias/flujo-video3d.md ni los archivos de los otros modos. TRABAJO = ${trabajo} · el hecho: «${tema}». ` +
   `Insumos: python3 scripts/video3d.py digesto ${trabajo} --para director --modo ${modo} (el hecho, lo que se puede decir con su respaldo y su hora de corte, y la ficha completa de lo que la plantilla usa; la de otro tipo: … digesto ${trabajo} --ficha <tipo>) y ${trabajo}/plantilla.json (la plantilla «${plantilla}»: el guion modelo que rellenas). ` +
   (notas ? `PEDIDOS DEL USUARIO (mandan sobre tu criterio, dentro de la plantilla): «${notas}». ` : '')
+// m588 · el guion primero; DESPUÉS, en paralelo, los 5 ganchos, los 5 cierres y el crítico (antes un solo director hacía
+// guion, ganchos y cierres en serie: 15 min y un contexto de hasta 191 K). Ninguno de los tres escribe guion.json.
 const directivaGuion = (extra) => director('guion') +
-  `MODO GUION EXPRESS, UNA SOLA PASADA: (1) copia plantilla.guion a ${trabajo}/guion.json y rellénalo (voz, titular, marcas, cifras con su \`cifra\`, lugares reales del hecho, \`aviso\`, \`corte_dice\`, \`caption\`, \`plantilla: "${plantilla}"\`), sin cambiar mundos, estilo, hora ni tomas y SIN briefs; ` +
-  `(2) escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas que cambian SOLO el titular y la voz de la escena 1 (mismo evento 3D y misma cámara, ± 8 caracteres entre ellos) y déjalos en python3 scripts/video3d.py ganchos ${trabajo} --check; el guion lleva el que mejor cumple R1–R15; ` +
-  `(3) itera con python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D; ${DURACION_MIN_S}–${DURACION_MAX_S} s estimados, ≤ ${TECHO_REAL_S} s con la voz real), luego ${STORYBOARD}; mira la hoja; ` +
-  `(4) escribe ${trabajo}/cierres.json con ${CIERRES_N} cierres (c1 = el del guion) y pruébalos con python3 scripts/video3d.py cierres ${trabajo} --probar (cada uno puesto en una copia contra todos los gates; no copies el TRABAJO a mano). ` +
+  `MODO GUION EXPRESS, UNA SOLA PASADA: (1) copia plantilla.guion a ${trabajo}/guion.json y rellénalo (voz, titular, marcas, cifras con su \`cifra\`, lugares reales del hecho, \`aviso\`, \`corte_dice\`, \`caption\`, \`plantilla: "${plantilla}"\`), sin cambiar mundos, estilo, hora ni tomas y SIN briefs; la escena 1 es el gancho que mejor cumple R1–R15 (será g1); ` +
+  `(2) itera con python3 scripts/video3d.py guion ${trabajo} --check hasta 0 fallas (C3D1–C3D20, NX1–NX10, V2–V5, H37, M3D; ${DURACION_MIN_S}–${DURACION_MAX_S} s estimados, ≤ ${TECHO_REAL_S} s con la voz real), luego ${STORYBOARD}; mira la hoja. ` +
+  'NO escribas ganchos.json ni cierres.json: en cuanto devuelvas, otros dos directores los escriben en paralelo con el crítico. ' +
   'Si el hecho NO cabe en la plantilla (pide un mundo o una pieza que no trae), no la fuerces: devuelve cabe: false y di por qué en nota. ' + (extra || '') +
-  'Retorno: {archivo, gate: ok|falla, fallas[], escenas, estimado_s, storyboard, briefs: [], cabe, nota, ganchos[]{id, familia, titular, voz}, recomendado (id), gancho_del_guion (id), cierres[]{id, forma, texto, final}}.'
+  'Retorno: {archivo, gate: ok|falla, fallas[], escenas, estimado_s, storyboard, briefs: [], cabe, nota, gancho_del_guion: "g1"}.'
+const directivaGanchos = (extra) => director('ganchos') +
+  `MODO GANCHOS EXPRESS (en paralelo con los cierres y el crítico: NO toques guion.json ni corras ganchos --usar). Lee la escena 1 de ${trabajo}/guion.json (ya pasa guion --check) y escribe ${trabajo}/ganchos.json con ${CANDIDATOS} candidatos de familias distintas: g1 = la escena 1 del guion TAL CUAL; los otros cuatro cambian SOLO el titular y la voz (mismo evento 3D y misma cámara, ± 8 caracteres entre ellos). ` +
+  `Déjalos en python3 scripts/video3d.py ganchos ${trabajo} --check y en recomendado el que mejor cumple R1–R15. ` + (extra || '') +
+  'Retorno: {archivo, gate: ok|falla, fallas[], ganchos[]{id, familia, titular, voz}, recomendado (id)}.'
+const directivaCierres = (extra) => director('cierres') +
+  `MODO CIERRES EXPRESS (en paralelo con los ganchos y el crítico: NO toques guion.json). Escribe ${trabajo}/cierres.json con ${CIERRES_N} cierres (c1 = el del guion tal cual; la consecuencia para quien mira, cada uno con un hecho verificado; formas distintas) y pruébalos con python3 scripts/video3d.py cierres ${trabajo} --probar (cada uno puesto en una copia contra todos los gates; no copies el TRABAJO a mano); reescribe los que fallen. ` + (extra || '') +
+  'Retorno: {archivo, cierres[]{id, forma, texto, final}, elegibles[] (los que pasan), rechazadas[]{id, falla}}.'
 phase('Guion')
 let G = await conRep('Guion express', (fallos) => rol(directivaGuion(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
   { agentType: 'video3d-director', schema: S.guion, phase: 'Guion', label: 'guion-express' }),
   (r) => r.cabe === false ? [] : r.gate !== 'ok' ? fallasDe(r, 'video3d.py guion --check') :
     [...archivoEs(r, 'guion.json'), ...(r.briefs.length ? ['en express no hay briefs: cuenta con lo que trae la plantilla'] : []),
-      ...(r.ganchos.length < CANDIDATOS ? [`faltan ganchos: ${r.ganchos.length} de ${CANDIDATOS}`] : []),
-      ...(r.cierres.length < CIERRES_N ? [`faltan cierres: ${r.cierres.length} de ${CIERRES_N}`] : []),
       ...(!r.storyboard ? ['devuelve la ruta de la hoja del storyboard'] : [])], 2)
 if (G.cabe === false) return cerrar({ trabajo, tema, veredicto: 'sin_plantilla', etapa: 'guion', plantilla, nota: G.nota, avisos: AVISOS_WF })
 
-// ── 3. Crítica: una pasada ───────────────────────────────────────────────────
+// ── 3. Ganchos, cierres y crítica, EN PARALELO (m588) ────────────────────────
+// Los tres leen el guion que ya pasa sus gates y ninguno lo escribe: ganchos.json, cierres.json y critica.json son de
+// cada uno. Un gancho o un cierre que no sale no tumba la corrida: la parada lo dice y el usuario dicta el suyo.
 phase('Crítica')
-const C = await rol(
+const ganchosP = conRep('Ganchos express', (fallos) => rol(directivaGanchos(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
+  { agentType: 'video3d-director', schema: S.ganchos, phase: 'Guion', label: 'ganchos-express' }),
+  (r) => r.gate !== 'ok' ? fallasDe(r, 'video3d.py ganchos --check') : [...archivoEs(r, 'ganchos.json'),
+    ...(r.ganchos.length < CANDIDATOS ? [`faltan ganchos: ${r.ganchos.length} de ${CANDIDATOS}`] : [])], 1)
+  .catch((e) => { avisar(`AVISO: los ganchos no salieron (${String(e.message).split('\n')[0]}): la parada ofrece el del guion (g1) y que el usuario dicte el suyo.`); return null })
+const cierresP = conRep('Cierres express', (fallos) => rol(directivaCierres(fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : ''),
+  { agentType: 'video3d-director', schema: S.cierres, phase: 'Guion', label: 'cierres-express' }),
+  (r) => [...archivoEs(r, 'cierres.json'), ...(r.cierres.length < CIERRES_N ? [`faltan cierres: ${r.cierres.length} de ${CIERRES_N}`] : []),
+    ...(r.elegibles.length < CIERRES_N ? [`solo ${r.elegibles.length} elegibles: reescribe ${(r.rechazadas || []).map((x) => x.id).join(', ')}`] : [])], 1)
+  .catch((e) => { avisar(`AVISO: los cierres no salieron (${String(e.message).split('\n')[0]}): la parada ofrece el del guion (c1) y que el usuario dicte el suyo.`); return null })
+const criticaP = rol(
   `MODO 3D (${guia('video-critico', '3d')}), «Modo express»: TRABAJO = ${trabajo} · el hecho: «${tema}». UNA sola pasada. Lee ${trabajo}/guion.json, ${trabajo}/ganchos.json, python3 scripts/video3d.py digesto ${trabajo} --para critico (lo que se puede decir, con su respaldo y su corte) y UNA hoja por mundo en ${trabajo}/escenas/<tramo>/hoja_9x16.jpg. ` +
     'Coteja cada frase y cada cosa dibujada con lo verificado: lo que bloquea es lo que el modo express dice (afirmar de más, preliminar sin corte, sin atribuir, alarma, culpa, un menor, morbo, daños o víctimas dibujados sin hecho). ' +
     `OFICIO (3C14, m615): corre python3 scripts/video3d.py efectos ${trabajo} (cada efecto con su segundo, los eventos SIN sonido y el silencio más largo) y mira UNA vez la hoja 4:5 del storyboard, ${trabajo}/storyboard_4x5/hoja_4x5.jpg (la deja el paso storyboard junto a la 9:16; si falta: python3 scripts/video3d.py storyboard ${trabajo} --formato 4:5 --sin-escenas, que no toca las hojas 9:16; se revisa igual que la 9:16 y, si en ella un mundo sale cortado o vacío, su hoja 4:5 está en ${trabajo}/escenas_4x5/<tramo>/hoja_4x5.jpg): ¿suena el evento del cuadro cero?, ¿se lee cada texto sobre su fondo?, ¿algún rótulo queda a medio apagar?, ¿la cámara frena a mitad de un movimiento?, ¿hay media pantalla vacía?, ¿el 4:5 corta o tapa algo? ` +
-    `Puntúa el guion y cada mundo de cerca en \`escenas[]\` (${PUNTAJES_ESCENA.join(', ')}; 1–5, con que_falta), recomienda UN gancho de los ${CANDIDATOS} (gancho_recomendado) y escribe las faltas con su arreglo exacto (de texto, marcas, cifras o cámara: nunca una pieza ni un mundo nuevo). Escribe ${trabajo}/critica.json. ` +
-    'Retorno: {archivo, veredicto: pasa|corregir, puntajes, escenas[], gancho_recomendado, faltas[]{escena, mundo, regla, gravedad: bloquea|mejora, que, arreglo, probado}}.',
+    `Puntúa el guion y cada mundo de cerca en \`escenas[]\` (${PUNTAJES_ESCENA.join(', ')}; 1–5, con que_falta), juzga la escena 1 como gancho (los otros candidatos se escriben a la vez que tú: no los esperes) y escribe las faltas con su arreglo exacto (de texto, marcas, cifras o cámara: nunca una pieza ni un mundo nuevo). Escribe ${trabajo}/critica.json. ` +
+    'Retorno: {archivo, veredicto: pasa|corregir, puntajes, escenas[], faltas[]{escena, mundo, regla, gravedad: bloquea|mejora, que, arreglo, probado}}.',
   { agentType: 'video-critico', schema: S.critica, phase: 'Crítica', label: 'critica-express' })
+const [K, CI, C] = await Promise.all([ganchosP, cierresP, criticaP])
+const GANCHOS = K ? K.ganchos : [], CIERRES = CI ? CI.cierres.filter((c) => CI.elegibles.includes(c.id)) : []
+log(`Ganchos ${GANCHOS.length} · cierres ${CIERRES.length} elegibles · crítica ${C.veredicto}`)
 let pendientes = (C.faltas || []).filter((x) => x.gravedad === 'bloquea')
 if (pendientes.length) {
   log(`Crítica: ${pendientes.length} falta(s) que bloquean → una corrección del director.`)
   G = await conRep('Corrección express', (fallos) => rol(director('correccion') +
     `MODO CORRECCIÓN EXPRESS: el guion ya existe; aplica SOLO estas faltas del crítico, con su arreglo, sin salirte de la plantilla ni cambiar el evento del cuadro cero: ${JSON.stringify(pendientes)}. ` +
-    `Si tocas la voz de la escena 1, actualiza los ${CANDIDATOS} ganchos; si tocas el cierre, los ${CIERRES_N} cierres. Deja python3 scripts/video3d.py guion ${trabajo} --check en 0, y storyboard y hojas al día. ` +
+    `Si tocas la voz de la escena 1, actualiza g1 en ${trabajo}/ganchos.json (y los otros si dejan de medir lo mismo, ± 8 caracteres) y vuelve a correr ganchos --check; si tocas el cierre, c1 en ${trabajo}/cierres.json y cierres --probar. Deja python3 scripts/video3d.py guion ${trabajo} --check en 0, y storyboard y hojas al día. ` +
     (fallos.length ? `REPARACIÓN: ${fallos.join('; ')}. ` : '') +
     'Retorno: el mismo de MODO GUION EXPRESS (con ganchos y cierres al día).',
     { agentType: 'video3d-director', schema: S.guion, phase: 'Crítica', label: 'correccion-express' }),
@@ -255,7 +294,7 @@ if (pendientes.length) {
 }
 const flojas = (C.escenas || []).filter((e) => PUNTAJES_ESCENA.some((k) => e[k] < PUNTAJE_ESCENA_MIN))
 if (flojas.length) avisar(`AVISO: el crítico puntúa por debajo de ${PUNTAJE_ESCENA_MIN} ${flojas.map((e) => e.mundo).join(', ')}: la plantilla «${plantilla}» necesita trabajo (no se arregla en la corrida).`)
-const recomendado = C.gancho_recomendado || G.recomendado || G.gancho_del_guion || (G.ganchos[0] || {}).id || null
+const recomendado = C.gancho_recomendado || (K && K.recomendado) || G.gancho_del_guion || (GANCHOS[0] || {}).id || 'g1'
 const base = { trabajo, tema, plantilla, escenas: G.escenas, estimado_s: G.estimado_s, storyboard: G.storyboard,
   puntajes: C.puntajes, escenas_mundo: C.escenas || [], faltas_pendientes: pendientes, mejoras: (C.faltas || []).filter((x) => x.gravedad === 'mejora'),
   verificacion: V ? { central: V.central, preliminares: V.preliminares || [], corte: V.corte || null } : null }
@@ -264,12 +303,12 @@ const base = { trabajo, tema, plantilla, escenas: G.escenas, estimado_s: G.estim
 const gancho = String(A.gancho || '').trim(), cierre = String(A.cierre || '').trim()
 if (ELIGE_USUARIO && !(gancho && cierre)) {
   return cerrar({ ...base, veredicto: 'elegir_gancho_y_cierre', etapa: 'parada',
-    ganchos: G.ganchos, gancho_del_guion: G.gancho_del_guion || null, recomendado, cierres: G.cierres, cierre_del_guion: 'c1',
+    ganchos: GANCHOS, gancho_del_guion: G.gancho_del_guion || 'g1', recomendado, cierres: CIERRES, cierre_del_guion: 'c1',
     reanudar: reanudar({ gancho: pedir('el id del gancho que elija el usuario, o el texto que dicte'), cierre: pedir('c1…c5, o el texto del cierre que dicte el usuario') }),
     avisos: AVISOS_WF })
 }
-const ganchoFinal = gancho || G.gancho_del_guion || recomendado, cierreFinal = cierre || 'c1'
-if ((ganchoFinal && ganchoFinal !== G.gancho_del_guion) || cierreFinal !== 'c1') {
+const ganchoFinal = gancho || G.gancho_del_guion || 'g1', cierreFinal = cierre || 'c1'
+if (ganchoFinal !== (G.gancho_del_guion || 'g1') || cierreFinal !== 'c1') {
   phase('Antes de la voz')
   G = await conRep('Antes de la voz', (fallos) => rol(director('correccion') +
     `MODO ANTES DE LA VOZ: el usuario eligió el gancho «${ganchoFinal}» y el cierre «${cierreFinal}» (un id de ${trabajo}/cierres.json, o el texto que dictó: entonces ponlo tal cual). ` +

@@ -958,6 +958,217 @@ def imprimir(rc, R):
     return rc
 
 
+# ── m587 · `similares` y `contrato`: lo que el director y el constructor leen ANTES de escribir un módulo ─────────────
+# De 145 encargos al constructor medidos al 2026-12-01, 134 fueron módulos nuevos y 6 reutilizaron uno: el director pide
+# sin mirar lo que ya hay. `similares` le da los 3 más parecidos del catálogo (stdlib, TF-IDF sobre la ficha; sin
+# modelos) y él los cita en el brief (`similares: [{tipo, por_que_no}]`). `contrato` es la hoja del constructor: lo de
+# referencias/diseno/maqueta3d.md que necesita para su clase, sacado de la guía (no copiado: si la guía cambia, cambia).
+VACIAS = set("""a al algo ante antes asi aun bajo cada como con contra cual cuando de del desde donde dos el ella ellas
+ellos en entre era es esa ese eso esta este esto estos estas fue ha hace hacia hasta hay la las le les lo los mas me mi
+mismo muy ni no nos o otra otro otros para pero poco por porque que se sea segun ser si sin sobre solo son su sus tal
+tambien tan te tiene todo todos tras tu un una uno unos unas va van ver ya y vez veces dos tres sea cuanto cuantos
+donde mientras luego entonces aqui ahi alli bien mal tipo tipos pieza piezas evento eventos objeto objetos escala
+numero texto lugar lugares id requerido descripcion defecto rango segundos segundo metros grados semilla""".split())
+
+
+def _sin_tildes(s):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(s).lower()) if unicodedata.category(c) != "Mn")
+
+
+def _raiz(w):
+    """Una raíz tosca en español (sin modelos): sin el plural y cortada a 6 letras («frenan», «frenar», «frena» → «frena»)."""
+    for suf in ("aciones", "acion", "mente", "ando", "iendo", "ados", "idas", "ido", "ada", "ado", "ar", "er", "ir", "es", "an", "en", "s"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            w = w[: -len(suf)]
+            break
+    return w[:6]
+
+
+def palabras(texto):
+    """El texto → raíces de sus palabras con significado (≥ 3 letras, sin las vacías)."""
+    return [_raiz(w) for w in re.findall(r"[a-zñ]{3,}", _sin_tildes(texto)) if w not in VACIAS]
+
+
+def texto_ficha(fi):
+    """Lo que dice una ficha, con su peso: el nombre y el `cuando` ×3, lo que `contiene` ×2, lo demás ×1."""
+    par = fi.get("parametros") or {}
+    partes = [(fi.get("tipo", ""), 3), (fi.get("cuando", ""), 3), (" ".join(map(str, fi.get("contiene") or [])), 2),
+              (fi.get("animado") if isinstance(fi.get("animado"), str) else "", 1), (" ".join(map(str, fi.get("poses") or [])), 1),
+              (" ".join("%s %s" % (k, (v or {}).get("descripcion", "")) for k, v in par.items() if isinstance(v, dict)), 1)]
+    return partes
+
+
+def similares(brief, clase=None, escala=None, n=3, V=None):
+    """m587 · los `n` módulos del catálogo más parecidos a un brief → [{tipo, clase, escalas, cuando, modulo, puntaje,
+    comunes}] (TF-IDF con coseno sobre la ficha; `clase` y `escala` filtran). Stdlib: palabras con su raíz tosca."""
+    import math
+    V = V if V is not None else M3.vocabulario()
+    cl = SINGULAR.get(clase, clase) if clase else None
+    docs = []
+    for t, fi in sorted(V.items()):
+        if cl and fi.get("clase") != cl:
+            continue
+        if escala and fi.get("escalas") and escala not in fi["escalas"]:
+            continue
+        tf = {}
+        for txt, peso in texto_ficha(fi):
+            for w in palabras(txt):
+                tf[w] = tf.get(w, 0) + peso
+        docs.append((t, fi, tf))
+    if not docs:
+        return []
+    df = {}
+    for _, _, tf in docs:
+        for w in tf:
+            df[w] = df.get(w, 0) + 1
+    N = len(docs)
+    idf = {w: math.log((N + 1) / (d + 0.5)) for w, d in df.items()}
+    q = {}
+    for w in palabras(brief):
+        q[w] = q.get(w, 0) + 1
+    qv = {w: c * idf.get(w, math.log(N + 1)) for w, c in q.items()}
+    qn = math.sqrt(sum(x * x for x in qv.values())) or 1.0
+    nombre = re.sub(r"[^a-z]", "", _sin_tildes(brief))
+    out = []
+    for t, fi, tf in docs:
+        dv = {w: (1 + math.log(c)) * idf[w] for w, c in tf.items()}
+        dn = math.sqrt(sum(x * x for x in dv.values())) or 1.0
+        comun = sorted((w for w in qv if w in dv), key=lambda w: -qv[w] * dv[w])
+        s = sum(qv[w] * dv[w] for w in comun) / (qn * dn)
+        if len(t) >= 4 and t in nombre:   # el brief nombra el tipo («una cola de carros» → `cola`)
+            s += 0.15
+        out.append({"tipo": t, "clase": fi.get("clase"), "escalas": fi.get("escalas") or [], "cuando": fi.get("cuando", ""),
+                    "modulo": fi.get("modulo"), "puntaje": round(s, 3), "comunes": comun[:6]})
+    out.sort(key=lambda x: (-x["puntaje"], x["tipo"]))
+    return out[:n]
+
+
+GUIA = os.path.join(RAIZ, "referencias", "diseno", "maqueta3d.md")
+# (sección de la guía, comienzo del bloque, [comienzos de los incisos que entran] o None = el bloque entero)
+_AV = "Añadir vocabulario"
+CONTRATO = {
+    "comun": [(_AV, "**Una entrada son", None), (_AV, "| Archivo", None), (_AV, "**El módulo** se registra", None),
+              (_AV, "```js", None), (_AV, "Todo es opcional salvo", None), (_AV, "`ctx` (lo que comparte", None),
+              (_AV, "**Lo que el núcleo suma (2026-11-20", ["*Firmas que no avisan"]),
+              (_AV, "**Lo que un módulo publica para otro", None),
+              (_AV, "**La ficha**", None), (_AV, "```json", None), (_AV, "- `clase`:", None),
+              (_AV, "**Cómo se prueba un módulo**", None),
+              (_AV, "Ninguna entrada nueva toca", None)],
+    "pieza": [(_AV, "**Las reglas**", None), (_AV, "**Lo que una pieza publica para sus eventos**", None),
+              (_AV, "**Lo que el núcleo suma (2026-11-20", ["*Fases de una pieza*"]),
+              (_AV, "**Lo que el núcleo suma para los constructores", ["*Geometría*", "*Material*", "*Zonas*", "*Lugares publicados"]),
+              (_AV, "**Lo que el núcleo suma (2026-11-30", ["`ctx.publicarCasas", "`malla.marcarLuz", "`flota.adjunto"])],
+    "evento": [(_AV, "**Las reglas**", None), (_AV, "**Lo que una pieza publica para sus eventos**", None),
+               (_AV, "**Lo que el núcleo suma (2026-11-20", ["*Fases de una pieza*"]),
+               (_AV, "**Lo que el núcleo suma (2026-11-30", ["`ctx.faseEscrita", "`ctx.reloj("]),
+               ("Lo que se mueve", "**Eventos de lo que se mueve**", None)],
+    "objeto": [("Lo que se mueve", "**Objetos**", None), ("Objetos articulados", "- **Objeto articulado**", ["**Objeto articulado**"]),
+               (_AV, "**Lo que el núcleo suma (2026-11-20", ["*La pose de una flota*", "*Persona*"]),
+               (_AV, "**Lo que el núcleo suma (2026-11-30", ["`flota.adjunto", "`flota.tinte", "`est.rumbo_atras"]),
+               ("Los objetos más usados con oficio", "Carro, bus, moto", None),
+               ("Los objetos más usados con oficio", "- **Formas por instancia", ["**Probar:**"])],
+}
+
+
+def secciones_guia(ruta=GUIA):
+    """maqueta3d.md → [(título de la sección, [bloques])]; un bloque = líneas separadas por una en blanco (un bloque de
+    código va entero)."""
+    with open(ruta, encoding="utf-8") as fh:
+        lineas = fh.read().split("\n")
+    out, bloque, codigo = [], [], False
+    for l in lineas:
+        if not codigo and re.match(r"#{1,6} ", l):
+            if bloque and out:
+                out[-1][1].append(bloque)
+            out.append((re.sub(r"^#+\s*", "", l).strip(), []))
+            bloque = []
+            continue
+        if l.startswith("```"):
+            codigo = not codigo
+        if not codigo and not l.strip():
+            if bloque and out:
+                out[-1][1].append(bloque)
+            bloque = []
+            continue
+        bloque.append(l)
+    if bloque and out:
+        out[-1][1].append(bloque)
+    return out
+
+
+def _incisos(bloque, prefijos):
+    """Del bloque, las líneas antes del primer inciso y los incisos («- …» con sus líneas de continuación) que empiezan
+    con alguno de los prefijos."""
+    cab, incisos = [], []
+    for l in bloque:
+        if l.startswith("- "):
+            incisos.append([l])
+        elif incisos and l.startswith("  "):
+            incisos[-1].append(l)
+        elif not incisos:
+            cab.append(l)
+    elegidos = [i for i in incisos if any(i[0][2:].startswith(p) for p in prefijos)]
+    return (cab if not bloque[0].startswith("- ") else []) + [l for i in elegidos for l in i], len(elegidos)
+
+
+def contrato(clase, ruta=GUIA):
+    """m587 · la hoja del constructor para una clase → (texto, faltan: los selectores que la guía ya no tiene)."""
+    cl = SINGULAR.get(clase, clase)
+    S = secciones_guia(ruta)
+    elegidos, faltan = {}, []   # (sección, bloque) → None (entero) o los prefijos de sus incisos
+    for sec, inicio, prefijos in CONTRATO["comun"] + CONTRATO.get(cl, []):
+        hallado = next(((i, j) for i, (titulo, bloques) in enumerate(S) if titulo.startswith(sec)
+                        for j, b in enumerate(bloques) if b[0].lstrip().startswith(inicio)), None)
+        if not hallado:
+            faltan.append("%s → %s" % (sec, inicio))
+        elif prefijos is None or elegidos.get(hallado, ()) is None:
+            elegidos[hallado] = None
+        else:
+            elegidos[hallado] = list(elegidos.get(hallado) or []) + list(prefijos)
+    trozos, sec_prev = [], None
+    for (i, j) in sorted(elegidos):   # en el orden de la guía, cada sección una vez
+        titulo, b = S[i][0], S[i][1][j]
+        prefijos = elegidos[(i, j)]
+        if prefijos:
+            b, k = _incisos(b, prefijos)
+            if k < len(prefijos):
+                faltan.append("%s → %s" % (titulo, " | ".join(prefijos)))
+        if i != sec_prev:
+            trozos.append("## %s" % titulo)
+            sec_prev = i
+        trozos.append("\n".join(b))
+    cab = ("# Contrato del módulo · clase %s (m587)\n\nSacado de `referencias/diseno/maqueta3d.md` por `maqueta_modulo.py contrato "
+           "--clase %s`: lo que el constructor necesita, no la guía entera. Si te falta un detalle, búscalo con `grep -n "
+           "'<palabra>' referencias/diseno/maqueta3d.md` y lee solo esas líneas." % (cl, cl))
+    return cab + "\n\n" + "\n\n".join(trozos) + "\n", faltan
+
+
+def cmd_similares(a):
+    r = similares(a.brief, a.clase, a.escala, a.n)
+    if not r:
+        print("ERROR ningún módulo del catálogo con clase=%s escala=%s" % (a.clase, a.escala), file=sys.stderr)
+        return 2
+    print("Los %d módulos del catálogo más parecidos a «%s»%s:" % (len(r), a.brief[:90], "".join(
+        " · %s" % x for x in (a.clase and "clase " + a.clase, a.escala and "escala " + a.escala) if x)))
+    for i, x in enumerate(r, 1):
+        print("%d. %-18s %.2f  %s (%s) — %s" % (i, x["tipo"], x["puntaje"], x["clase"], ", ".join(x["escalas"]) or "—", x["cuando"]))
+        print("   coincide: %s · ficha completa: python3 scripts/video3d.py digesto <TRABAJO> --ficha %s" % (", ".join(x["comunes"]) or "—", x["tipo"]))
+    print("En el brief: \"similares\": [{\"tipo\": …, \"por_que_no\": \"lo que el brief pide y ese módulo no hace\"}] "
+          "(si uno sirve con sus parámetros, no pidas un brief: úsalo)")
+    print("RETORNO " + json.dumps({"brief": a.brief, "clase": a.clase, "escala": a.escala, "similares": r}, ensure_ascii=False))
+    return 0
+
+
+def cmd_contrato(a):
+    txt, faltan = contrato(a.clase)
+    if faltan:   # la guía cambió y un trozo ya no está: la hoja sale igual, pero dilo (la prueba lo exige en 0)
+        for f in faltan:
+            print("AVISO contrato: la guía ya no tiene «%s» (actualiza CONTRATO en scripts/maqueta_modulo.py)" % f, file=sys.stderr)
+    sys.stdout.write(txt)
+    return 1 if faltan and a.check else 0
+
+
 def parse_mira(txt):
     """«lon,lat» (o «x,y» en un esquema) → [a, b]; None si no viene. ValueError si está mal."""
     if txt is None:
@@ -988,10 +1199,22 @@ def main():
         if nombre == "registrar":
             s.add_argument("--redibujar", action="store_true", help="vuelve a dibujar aunque el último check haya pasado con estos mismos archivos")
         s.add_argument("--motor", help=argparse.SUPPRESS)   # pruebas: una copia de video/maqueta/ con módulos rotos a propósito
+    s = sub.add_parser("similares", help="m587: los 3 módulos del catálogo más parecidos a un brief (el director los cita en el brief)")
+    s.add_argument("brief", help="el texto del brief (que_se_ve y parametros)")
+    s.add_argument("--clase", choices=sorted(set(M3.CLASES) | set(M3.CLASES.values())))
+    s.add_argument("--escala", choices=("pais", "ciudad", "esquema"))
+    s.add_argument("--n", type=int, default=3, help="cuántos (3 por defecto)")
+    s = sub.add_parser("contrato", help="m587: la hoja del constructor (≈ 2,000 palabras de maqueta3d.md) para una clase")
+    s.add_argument("--clase", required=True, choices=("pieza", "evento", "objeto", "piezas", "eventos", "objetos"))
+    s.add_argument("--check", action="store_true", help="exit 1 si un trozo de la hoja ya no está en la guía")
     a = ap.parse_args()
     if not a.cmd:
         ap.print_help()
         return 2
+    if a.cmd == "similares":
+        return cmd_similares(a)
+    if a.cmd == "contrato":
+        return cmd_contrato(a)
     try:
         mira = parse_mira(a.mira)
     except ValueError:

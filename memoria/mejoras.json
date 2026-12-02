@@ -6358,7 +6358,7 @@
       "archivo": "scripts/maqueta_tramos.py:289-296 · scripts/video3d.py (cmd_render) · referencias/flujo-video3d.md («Un render a la vez»)",
       "problema": "R4 · Todo corre en fila: los tramos uno tras otro y el 4:5 después del 9:16, con la máquina de 14 núcleos medio vacía. El 4:5 tiene 70 % de los píxeles y tarda lo mismo (4414 frente a 4434 s): el costo es fijo por cuadro, no de GPU. 20 registros muestran «Waiting for another render».",
       "propuesta": "Piloto: 2–3 tramos a la vez y los dos formatos en paralelo, cada uno con --workers 1 (candado de HyperFrames apagado solo en ese proceso). Ganancia inferida 1.5–2×; hay que medir el temblor y el vigía antes de encenderlo. Toca la decisión «un render a la vez»: la decide el usuario con el piloto.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m579",
@@ -6380,7 +6380,7 @@
       "archivo": "scripts/maqueta3d.py (placa_video) · scripts/maqueta_tramos.py",
       "problema": "R6 · En un tramo de Blender el mundo pasa dos veces por HyperFrames (la capa propia del tramo y luego la global; en mitch esa capa tardó 81.9 s para 29.7 s de video) y la placa de Blender no corre en paralelo con los tramos de three.js (stan: 55 min de reloj).",
       "propuesta": "Saltar la pasada de HyperFrames del tramo cuando no lleva marcas ni anotaciones (la placa ya es el tramo) y lanzar la placa de Blender mientras rinden los otros tramos.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m581",
@@ -6391,7 +6391,7 @@
       "archivo": "scripts/video3d.py:2106-2119 (cmd_storyboard) · .claude/workflows/video3d.js:316,360,380",
       "problema": "R7 · Storyboard y hojas de escenas abren un snapshot de HyperFrames por cuadro (5–7 s cada uno) y se repiten en cada vuelta de corrección: 1–4.4 min por vuelta (café: 148 + 116 s con 30 snapshots).",
       "propuesta": "Un solo snapshot por tramo que saque los cuadros del storyboard y de la hoja, en paralelo entre tramos y con caché por la huella del tramo. Ganancia inferida −50–70 % por vuelta.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m582",
@@ -6424,7 +6424,7 @@
       "archivo": ".claude/workflows/video3d.js:525-528,676-727 · .claude/commands/video-3d.md",
       "problema": "O2 · El usuario eligió el gancho recomendado por el crítico en 27 de 29 piezas, pero todo lo posterior espera esa parada (mediana 7 min, máximo 494) y luego hay otra para el cierre.",
       "propuesta": "DECISIÓN DEL USUARIO: escribir el guion con el gancho recomendado y parar una sola vez con gancho, cierre, mejoras, la línea C3D20 y las hojas de cada mundo; si elige otro gancho, la fase «Antes de la voz» lo cambia con `ganchos --usar` y repite el gate. El usuario sigue eligiendo los dos (regla 11). Riesgo medio: esa fase no se ha probado en una corrida real.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m585",
@@ -6457,7 +6457,7 @@
       "archivo": ".claude/agents/maqueta-constructor.md · scripts/maqueta_modulo.py · referencias/diseno/maqueta3d.md",
       "problema": "O5 · El constructor se lleva el 36 % de los tokens: de 145 encargos, 134 fueron módulos nuevos, 6 reutilizaron uno y 5 fallaron; 86 de 102 piezas y 57 de 68 eventos se usaron en un solo video; 115 de 145 avisan de límites del núcleo; la fase bloquea 20.3 min (mediana) antes de los ganchos.",
       "propuesta": "`maqueta_modulo.py similares \"<brief>\"` (los 3 módulos más parecidos, que el director cite en el brief con su por_que_no) y `contrato --clase X` (hoja de ≈ 2,000 palabras generada de maqueta3d.md); atacar primero los avisos del núcleo más repetidos. ≈ 5 M por pieza (inferido).",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m588",
@@ -6468,7 +6468,7 @@
       "archivo": ".claude/workflows/express.js:159-183,189-203",
       "problema": "O6 · En express un solo director hace guion, 5 ganchos y 5 cierres en serie (15 min y 6.8 M, con el contexto de 24 K a 191 K), y la fase Verificación nunca ha corrido: las 3 corridas usaron sin_verificar.",
       "propuesta": "Guion y luego, en paralelo, ganchos, cierres y crítico; probar la Verificación con un caso real o de prueba. 5–8 min menos por express.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m589",
@@ -6501,7 +6501,7 @@
       "archivo": ".claude/workflows/video3d.js (parada del cierre) · .claude/commands/video-3d.md",
       "problema": "O9 · Los retoques visuales costaron 192 M de tokens (16 % del total) en 10 corridas; 5 fueron por lo que el usuario vio en el video ya producido (café, trébol ×2, chixoy, debajo-de-la-calle).",
       "propuesta": "Que la parada del cierre muestre el storyboard y una hoja por mundo, y ofrecer una previa con voz falsa (voz-falsa → render --estimado, ≈ 7 min) en temas nuevos o cuando el usuario la pida.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m592",
@@ -6523,7 +6523,7 @@
       "archivo": "scripts/video3d.py (entregar, producir) · design/sets3d/vocabulario.json",
       "problema": "O11 · motor.js y los módulos son compartidos entre videos: un brief con `modificar: true` cambia cómo se vería un video ya entregado, sin aviso (m548, m552 y m553 son síntomas).",
       "propuesta": "Guardar el hash de cada tipo usado al llegar a listo_para_voz y al entregar; `producir` avisa si alguno cambió.",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "m594",

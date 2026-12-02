@@ -22,6 +22,8 @@ ve, sus `anclas` o su `escena`: abajo):
   frase). Reescribe los que fallen y vuelve a probar solo esos (`--probar c3 c5`). **No copies el TRABAJO a mano.**
 
 Retorno: `elegibles` (los que pasan) y `rechazadas` (con su falla): los de la línea `RETORNO` de `cierres --probar`.
+Al terminar, `python3 scripts/video3d.py ver <TRABAJO> --generar` y su línea `RETORNO`, tal cual, en `ver` (m591): el
+storyboard, una hoja por mundo, la línea C3D20 y la previa, lo que el usuario ve en la parada antes de la voz.
 
 ## Herramientas
 
@@ -29,3 +31,5 @@ Retorno: `elegibles` (los que pasan) y `rechazadas` (con su falla): los de la l�
   forma de cierre (sin catálogo: aquí no cambia lo que se ve).
 - `python3 scripts/video3d.py cierres <TRABAJO> --probar [ID …]`: cada candidato puesto en una copia contra todos los
   gates (✓ o su falla, y `RETORNO {elegibles, rechazadas}`); `guion.json` no se toca. Sin banderas, la lista.
+- `python3 scripts/video3d.py ver <TRABAJO> --generar`: lo que el usuario ve antes de la voz (m591); no escribe nada
+  salvo las hojas que falten (0 créditos).

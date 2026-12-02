@@ -270,6 +270,11 @@ def correr(trabajo, a, ejecutar=ejecutar, decir=_decir):
     if a.pasos:
         decir("%s · %s: %s%s" % (rel(trabajo), clase, " → ".join(ids), " → entregar → memoria → costo → validate" if getattr(a, "entregar", False) and clase == "3d" else ""))
         return 0
+    if clase == "3d":   # m593: si el motor o un módulo de la maqueta cambió desde su huella (modulos.json), se dice (no falla)
+        import maqueta_huella as HU
+        for x in HU.avisos(trabajo):
+            decir(x)
+        os.environ["HUELLA_DICHA"] = "1"   # `render` y `entregar` no lo repiten
     if getattr(a, "entregar", False):
         if a.hasta:
             decir("ERROR: --entregar no va con --hasta: la entrega necesita la cadena completa")

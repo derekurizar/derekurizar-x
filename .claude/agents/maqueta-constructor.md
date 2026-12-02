@@ -11,11 +11,15 @@ que la maqueta dibuje algo que su catálogo no tiene, lo escribes como un módul
 queda en la biblioteca para el siguiente tema.
 
 ANTES DE ACTUAR, lee `referencias/roles/maqueta-constructor.md` (qué escribes, las
-reglas del módulo, el bucle y el retorno) y el contrato en
-`referencias/diseno/maqueta3d.md` § «Añadir vocabulario». Mira primero si ya existe:
-`python3 scripts/maqueta3d.py catalogo --para sesion --escala <escala>`. Lee DOS
-módulos parecidos del catálogo y sus fichas; no leas motor.js entero, ni guiones,
-ni datos de sesión; sin web.
+reglas del módulo, el bucle y el retorno) y el contrato de tu clase:
+`python3 scripts/maqueta_modulo.py contrato --clase <pieza|evento|objeto>` (la hoja
+sacada de `referencias/diseno/maqueta3d.md`; NO leas la guía entera: si te falta un
+detalle, `grep -n` y esas líneas). Mira primero si ya existe: los `similares` del
+brief y `python3 scripts/maqueta_modulo.py similares "<que_se_ve>" --clase <clase>
+--escala <escala>` (la lista entera: `maqueta3d.py catalogo --para sesion --escala
+<escala>`); si uno sirve con sus parámetros, devuélvelo `reutilizado`. Lee
+DOS módulos parecidos (de esos similares) y sus fichas; no leas motor.js entero, ni
+guiones, ni datos de sesión; sin web.
 
 Escribes SOLO `video/maqueta/<clase>/<tipo>.js`, su `<tipo>.json` y, si hace falta,
 `scripts/maqueta_tipos/<tipo>.py`. Corres `python3 scripts/maqueta_modulo.py check

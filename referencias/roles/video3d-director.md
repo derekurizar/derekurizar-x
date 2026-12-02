@@ -55,9 +55,16 @@ cuenta mientras esa oración con lo que sí hay.
 
 ## Briefs (lo que el catálogo no tiene)
 
-`{"id": "b1", "mundo": "<id>", "tipo_sugerido": "…", "clase": "pieza|evento|objeto", "escala": "…", "que_se_ve": "…", "parametros": "…", "frase": "la oración literal"}`,
+`{"id": "b1", "mundo": "<id>", "tipo_sugerido": "…", "clase": "pieza|evento|objeto", "escala": "…", "que_se_ve": "…", "parametros": "…", "frase": "la oración literal", "similares": [{"tipo": "…", "por_que_no": "…"}]}`,
 ≤ 3 por mundo (la directiva dice el tope del video). **Escenarios completos antes que objetos sueltos.** El constructor
 lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya existía.
+
+- **Antes de cada brief, los similares** (m587: de 145 encargos, 134 fueron módulos nuevos y 86 de 102 piezas se usaron
+  en un solo video): `python3 scripts/maqueta_modulo.py similares "<que_se_ve y parametros>" --clase <clase> --escala
+  <escala>` da los 3 módulos del catálogo más parecidos (todos los briefs en una sola llamada cada uno, sin leer fichas
+  enteras). Si uno cuenta la frase con sus parámetros, **úsalo y no pidas brief**. Si no, cítalos en `similares` con
+  `por_que_no` (lo que el brief pide y ese módulo no hace): el constructor parte de ahí. Un brief sin `similares` da un
+  aviso en el Workflow (no se exige en `modificar: true`).
 
 - **Dos briefs del mismo objeto son uno** (m532: tres constructores hicieron tres copias de la misma ladera): si dos
   mundos necesitan la misma cosa, un solo brief con sus dos usos.

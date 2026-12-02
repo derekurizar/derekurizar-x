@@ -189,7 +189,7 @@ def entrega_de(trabajo, raiz):
     return ruta, origen
 
 
-SUBCARPETAS_3D = ("proyecto", "tramos")   # de render3d/<formato>/: los proyectos y la placa (m579) y la caché de tramos (m576)
+SUBCARPETAS_3D = ("proyecto", "tramos", "cuadros")   # de render3d/<formato>/: los proyectos y la placa (m579), la caché de tramos (m576) y la de cuadros del storyboard (m581)
 
 
 def intermedios_3d(trabajo):

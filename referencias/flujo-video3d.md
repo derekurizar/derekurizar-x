@@ -194,7 +194,7 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   sin llenar detiene el Workflow con un error. Ya no se repiten los args a mano: la caché de un Workflow es posicional
   por (directiva, opciones), y si al reanudar falta un arg que entra en una directiva (`datos`, `pistas`, `estilo`),
   esa llamada y todo lo que sigue se rehacen (el guion: 7.6 M de tokens de mediana). `elegir_cierre` trae además
-  `reanudar_opcional` (`mejoras_aprobadas`, `correcciones_texto`): se suman solo si el usuario los pidió.
+  `reanudar_opcional` (`mejoras_aprobadas`, `correcciones_texto`, `previa`): se suman solo si el usuario los pidió.
 - **`reintento`: forzar solo la fase que falló** (m589). Una fase que agota sus reparaciones repite su rechazo desde la
   caché aunque la causa ya esté arreglada fuera (un gate, un script, un dato): relanzar con los mismos args no sirve y
   una corrida nueva lo rehace todo (sismo-tiquisate: 9.4 M perdidos). El error de la fase termina con «REANUDAR» y los
@@ -222,6 +222,28 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   usuario; `args.mejoras_aprobadas` = `true` o los números de las `mejoras` sin probar que aprobó; `args.correcciones_texto`
   = lo que quiera cambiar del texto. Con los demás args tal cual (los de `reanudar`), todo lo anterior sale de la caché
   y corre solo la fase «Antes de la voz», que devuelve `listo_para_voz` con `corregidas[]` y `sin_aplicar[]`.
+- **Ver antes de la voz** (m591): la parada del cierre trae `ver` (el storyboard y UNA hoja por mundo, en 9:16 y 4:5),
+  `mapa` (la línea C3D20 y sus avisos) y `previa`. Lo arma `video3d.py ver <TRABAJO> --generar`, que corre el director
+  de los cierres (no escribe nada salvo las hojas que falten; 0 créditos) y la sesión puede correr también. La sesión
+  **le enseña al usuario esas hojas y la línea del mapa** antes de la voz. `previa.recomendada` en un tema nuevo (una
+  pieza, un evento o un estilo que ningún video entregado usó) o si el usuario la pide (`reanudar_opcional.previa`:
+  `args.previa: true`, que no entra en ninguna directiva): tras «Antes de la voz», `listo_para_voz` trae la previa con
+  sus comandos, sobre una **copia** (`sesiones/_previa_<slug>/`: `voz-falsa` → `tiempos` → `render --formato 9:16` →
+  `montar`, ≈ 7 min, 0 créditos); se le enseña el video, se borra la copia y sigue la voz real. La previa nunca toca
+  `audio/` ni los tiempos del TRABAJO.
+- **Parada única** (m584, **opción**: `args.una_parada: true`; **el defecto sigue siendo la parada doble**, gancho y
+  luego cierre, hasta que el usuario lo cambie). El guion se escribe con el gancho que recomienda el crítico (`--usar
+  <recomendado> --por critico`) y el Workflow para UNA vez, tras los cierres, con `elegir_gancho_y_cierre`: los 5
+  ganchos (y el recomendado, con el que va el guion), los 5 cierres, las `mejoras`, `mapa` (C3D20), `ver` y `previa`;
+  `reanudar` trae dos marcadores, `gancho` y `cierre` (sin el cierre no se sigue). El usuario sigue eligiendo los dos
+  (regla 11). Al reanudar, `args.gancho` no entra en ninguna directiva anterior: todo sale de la caché y corre solo
+  «Antes de la voz». Si eligió el **mismo** gancho, el director solo anota `guion.gancho.elegido_por = "usuario"` (sin
+  `ganchos --usar`, que borraría los ajustes de la escena 1); si eligió **otro**, lo pone con `ganchos <TRABAJO> --usar
+  <id> --por usuario` (reemplaza la escena 1 y su frase en la narración de corrido), deja la promesa, la portada, el
+  bucle del cierre (`aplicar --sugerir bucle`) y los captions con el gancho nuevo, y repite el gate. Con el estilo
+  `plano` (las capas se preguntan antes del guion) vuelve la parada doble y `reanudar` lleva `una_parada: false`.
+  Pruebas: `scripts/pruebas/video3d_una_parada.py` (el Workflow con agentes simulados y los comandos de verdad sobre
+  una copia del fixture); la fase con un gancho cambiado aún no tiene corrida real.
 - **Las capas de `plano` no son una parada propia** (m594): la pregunta («todas las capas o la versión limpia», abajo)
   la hace la **sesión** dentro de una parada que ya existe. Si `plano` es candidato en `elegir_estilo`, ahí, junto con
   el estilo; si el Workflow no paró por el estilo (confianza alta) y algún mundo va en `plano`, en `elegir_gancho`, que
@@ -232,6 +254,17 @@ Paradas y cómo se reanuda (siempre con `resumeFromRunId`):
   los objetos se construyen antes que los eventos, que reciben lo ya registrado; un brief con `modificar: true` cambia
   un módulo que ya existe. Con el estilo en duda, los cuadros de `estilos/` se rehacen con las piezas ya construidas
   antes de preguntar (m538).
+- **Antes del brief, los similares** (m587): `maqueta_modulo.py similares "<que_se_ve>" --clase X --escala Y` da los 3
+  módulos del catálogo más parecidos (TF-IDF sobre la ficha, stdlib; con el `cuando` de cada uno de los 217 tipos, el
+  propio sale entre los 3 primeros en 217 de 217). El director los cita en el brief (`similares: [{tipo, por_que_no}]`)
+  o usa uno y no pide brief; un brief nuevo sin ellos da un AVISO en `construir` (video3d.js, `briefSinSimilares`). El
+  constructor lee `maqueta_modulo.py contrato --clase pieza|evento|objeto` (≈ 2,200–2,400 palabras sacadas de
+  `diseno/maqueta3d.md`) en vez de la guía.
+- **La huella de los módulos** (m593, `scripts/maqueta_huella.py`): `motor.js`, `capa.js` y cada módulo que la maqueta usa
+  (`.js` + ficha + reglas) quedan con su sha1 en `<TRABAJO>/modulos.json` (lo rehace `guion --check` al pasar antes de la
+  voz, el de `listo_para_voz`; con la voz grabada solo suma tipos nuevos) y en `<entrega>/modulos.json` (`entregar`).
+  `producir` y `render` AVISAN, sin fallar, con la lista de lo que cambió; `maqueta_huella.py guardar <TRABAJO>` acepta
+  el cambio. Lo entregado antes del 2026-12-01 no tiene huella: no avisa.
 - **Retoque visual acotado** (m544): `args.solo_mundos` (ids, de cualquier escala) deja la crítica y sus correcciones en
   esos mundos; lo que el crítico vea en otro vuelve en `fuera_de_alcance`, sin aplicar. Sin él, el retoque es del video
   entero.
@@ -701,6 +734,32 @@ de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
   (lo mismo en tular-3, orilla-hoy-4 y drenaje-hoy-5 en 9:16). No hay nada que cachear en la placa de cierre ni en el
   resaltar de lagos. Desde entonces el render informa la espera aparte («más N s esperando el render de otra sesión») y
   la espera no cuenta para el límite. Para medir un tramo, mira «rendered in … · capture …» al final de su `render.log`.
+- **Render en paralelo (m578, APAGADO por defecto; lo enciende el usuario):** `video3d.py render <TRABAJO> --paralelo N` (o
+  `maqueta3d.py render … --paralelo N`, `MAQUETA_PARALELO=N`; máx. 4) corre a la vez los dos formatos y los tramos, a lo
+  más N renders de HyperFrames, cada uno con `--workers 1` (la regla «un solo proceso» sigue: un Chrome por render). El
+  lote toma UNA vez el turno de HyperFrames (su `render.lock`: otra sesión espera al lote entero) y sus hijos corren con
+  `HYPERFRAMES_RENDER_LOCK=off` (`scripts/maqueta_paralelo.py`). Piloto del 2026-12-01 (copias en `sesiones/_piloto_paralelo/`,
+  con otras sesiones trabajando en la máquina): «El sismo» (52.9 s, 4 tramos, oficio 2, los dos formatos) en fila 232 s,
+  `--paralelo 2` 118 s (los dos mp4 idénticos cuadro a cuadro), `--paralelo 3` 93 s (4:5 idéntico; en 9:16 un tramo
+  de mapa salió con 125 cuadros distintos, PSNR medio 61 dB y mínimo 52 dB, en las dos corridas). Con un tramo de
+  Blender (fixture de 15 s): en fila 291 s, `--paralelo 3` 239 s, con los tramos three.js a 49–67 dB (mínimo) del de
+  fila. En fila, dos corridas dan el mismo video bit a bit. El vigía no mató ningún proceso: el mayor hueco sin cuadro
+  nuevo fue 0.3–0.5 s (umbral 90 s; cada `render.log` lo dice). Lectura: con 3 a la vez, la carga mueve unos píxeles (no
+  se ve, pero ya no es «idéntico»); con 2, la mitad del tiempo y sin diferencias medidas. Si se enciende, `--paralelo 2`.
+- **La placa de Blender adelantada (m580, siempre):** la placa de cada tramo de Blender que falte se manda a la caché en
+  un hilo aparte mientras HyperFrames graba los demás tramos, y esos tramos van al final (`maqueta_tramos.placas_antes`;
+  `MAQUETA_PLACA_ANTES=0` lo apaga). Misma maqueta, mismo Blender, misma huella: solo cambia cuándo se hace. Fixture de
+  15 s con un tramo de Blender, los dos formatos: 346 s → 291 s; el 9:16 sale idéntico y el 4:5 a 66 dB mínimo en su
+  placa (el ruido de Cycles entre dos corridas). Se probó también saltar el pase de HyperFrames de un tramo de Blender
+  sin marcas (dos pasadas) y se descartó: ese pase también dibuja los titulares de la capa, y el video cambiaba (39.9 dB
+  mínimo); con una pasada (oficio ≥ 2) el pase del tramo ya es el único. Ningún tramo de Blender entregado está sin marcas.
+- **Storyboard y hojas en lote (m581):** `video3d.py storyboard` saca el storyboard y la hoja de cada mundo con UN
+  snapshot por tramo (todos sus segundos, a la vez entre tramos) y uno de la capa por hoja, y guarda el cuadro del mundo
+  de cada tramo por su huella en `render3d/<formato>/cuadros/` (`scripts/maqueta_cuadros.py`; `maqueta3d.py cuadro
+  --escenas DIR --cache DIR`): en la vuelta siguiente el tramo que no cambió no abre el navegador. Los PNG salen IGUALES
+  a los de antes (110 de 110 en «El sismo»; con todas las fotos en un solo proyecto de la capa, 4 salían a > 100 dB:
+  por eso la capa va por hoja). «El sismo», los dos formatos: 81.5 s → 36 s (22 s con la caché); el fixture con Blender, 69.7 s → 34 s (11 s), 56 de 56 iguales. Con la
+  máquina cargada Chrome a veces no arranca en 30 s: el snapshot se reintenta una vez.
 - **El pie se arma solo con lo que el video dibuja** (las capas de sus mundos, agrupadas por fuente); `guion.pie` lo fija
   a mano cuando hay una fuente propia (una traza, un tratado).
 - **La carpeta de entrega lleva la fecha de la entrega**; volver a entregar el mismo video reutiliza su carpeta.

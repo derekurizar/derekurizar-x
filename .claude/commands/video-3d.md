@@ -71,7 +71,14 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    `reanudar_opcional`: `mejoras_aprobadas` (`true` o sus números: 1 = la primera) y `correcciones_texto` (lo anterior
    sale de la caché): el director pone el cierre, aplica las mejoras, rehace el caption desde el cierre elegido y deja
    `guion --check` y el storyboard → `listo_para_voz` (con `sin_aplicar[]` para el reporte). Esta fase («Antes de la
-   voz») no tiene todavía una corrida real: en la primera, mira su retorno con cuidado y anota lo que falle. Nada de eso se hace ya a mano ni con agentes
+   voz») no tiene todavía una corrida real: en la primera, mira su retorno con cuidado y anota lo que falle.
+   **Antes de que elija** (m591), enséñale `ver` (el storyboard y una hoja por mundo, 9:16 y 4:5; si `ver.hojas` es
+   null, `video3d.py ver <TRABAJO> --generar`) y la línea de `mapa` (C3D20); si `previa.recomendada` (tema nuevo) o él
+   la pide, súmala con `previa: true` y, tras `listo_para_voz`, corre sus `comandos` (una copia, voz falsa, ≈ 7 min),
+   enséñale el video y borra la copia antes de la voz real.
+   **Parada única** (m584, solo si el usuario la pidió: `una_parada: true` en los args; el defecto son las dos paradas):
+   el Workflow no para en el gancho y para una vez con `elegir_gancho_y_cierre` (ganchos, cierres, mejoras, `mapa`,
+   `ver`, `previa`); reanuda con `reanudar` llenando `gancho` y `cierre` (`flujo-video3d.md`, «Parada única»). Nada de eso se hace ya a mano ni con agentes
    sueltos; un ajuste suelto posterior va con `video3d.py aplicar` (también `--elemento caption`, `--agregar`, `--voz`). Con
    `veredicto: "no_es_3d"`, propón el flujo de la `nota`.
    **Tres paradas ya no llegan casi nunca: el Workflow las resuelve dentro** (m583). Si al guion le falta una cifra, un
