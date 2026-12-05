@@ -22,14 +22,15 @@ export const meta = {
 // `maqueta3d.py catalogo` y lo valida el gate. ESCENAS_*, GANCHO_VOZ_S y DURACION_* son espejos de scripts/video3d.py (W15),
 // igual que los rangos C3D1–C3D<N> y M3D1–M3D<N> que nombran las directivas (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO).
 // ESCENAS_MAX = 9 NO es el tope de escenas: es el PISO del tope (C3D1: max(9, duración objetivo // 7) → 10 a 75 s, 12 a
-// 90 s). Aquí el Workflow no conoce la duración del TRABAJO: admite hasta ESCENAS_TOPE y el gate decide (m594).
+// 90 s). Aquí el Workflow no conoce la duración del TRABAJO: admite hasta ESCENAS_TOPE_EF (≈ una cada 7 s del tope: 180 s,
+// o 360 s en una parte de serie) y el gate decide (m594).
 const ESCENAS_MIN = 4, ESCENAS_MAX = 9
 const GANCHO_VOZ_S = 6.0
 const DURACION_MIN_S = 20, DURACION_MAX_S = 180
+const DURACION_MAX_PARTE_S = 360   // 2026-12-05: una parte de serie 3D no va a YouTube y llega a 6 min (W15: video3d.py)
 const CANDIDATOS = 5, CIERRES_N = 5, BRIEFS_MAX = 12, BRIEFS_POR_MUNDO = 3, CONSTRUCTORES_MAX = 3   // encargos al constructor: ≤ 3 por mundo, ≤ 12 por video, 3 a la vez
 const BRIEFS_CORRECCION = 2   // lo que la corrección de un retoque puede pedir al constructor
 const TANDA_MUNDOS = 3, TANDA_DESDE = 5   // retoque: con 5 o más mundos de cerca, el director trabaja de 3 en 3 (una pasada con 7 llegó a 325 K de contexto)
-const ESCENAS_TOPE = Math.max(ESCENAS_MAX, Math.floor(DURACION_MAX_S / 7))   // un video largo lleva las que necesite (video3d.py: SEG_POR_ESCENA)
 const VERIFICADORES_MAX = 3, PUNTAJE_ESCENA_MIN = 3
 const PUNTAJES_ESCENA = ['detalle', 'vida', 'realismo', 'claridad']
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3
@@ -56,7 +57,10 @@ if (SAGA && !SAGAS.includes(SAGA)) throw new Error(`args.modo: ${SAGAS.join(', '
 // Serie 3D (solo si el usuario la pidió; la sesión la prepara con `preparar --serie`): {slug, parte, de, titulo, puente?}
 const SE = A.serie && typeof A.serie === 'object' ? A.serie : null
 if (SE && !(SE.slug && SE.parte >= 1 && SE.de >= 2 && SE.de <= 3 && SE.parte <= SE.de)) throw new Error('args.serie: {slug, parte, de} con de 2 o 3 y parte de 1 a de (lo de video3d.json → serie).')
-const SERIE = SE ? ` SERIE 3D «${SE.slug}»: ESTA ES LA PARTE ${SE.parte} DE ${SE.de}${SE.titulo ? ` («${SE.titulo}»)` : ''} (referencias/flujo-video3d.md § «Serie 3D»; el digesto trae lo que ya contaron las otras partes). Se entiende sola y trae lo nuevo (≤ 2 hechos ya contados, en una frase; nunca «como vimos»); guion.serie = {slug, parte, de, titulo}; el titular del gancho lleva el kicker «Parte ${SE.parte} de ${SE.de}»; cada caption dice «Parte ${SE.parte} de ${SE.de}»${SE.parte > 1 ? ' y «Empieza por la Parte 1, fijada en mi perfil»; el estilo global, la paleta y, si se puede, el mundo `pais` son los de la parte 1 (no elijas otro estilo: confianza alta)' : ''}; ${SE.parte < SE.de ? `el cierre lleva \`invitacion\`, la última oración de la voz tras la frase final («Sígueme: en la … parte, …», ≤ 18 palabras, sin adelantar una cifra)${SE.puente ? `: el puente acordado es «${SE.puente}»` : ''}` : 'es la última: sin `invitacion`, paga lo que las partes anteriores dejaron abierto'}. Gates S3D1–S3D6 en \`guion --check\`.` : ''
+// una parte de serie llega a 6 min (no va a YouTube): el tope de escenas y de duración del Workflow es el suyo
+const DURACION_TOPE = SE ? DURACION_MAX_PARTE_S : DURACION_MAX_S
+const ESCENAS_TOPE_EF = Math.max(ESCENAS_MAX, Math.floor(DURACION_TOPE / 7))   // un video largo lleva las que necesite (video3d.py: SEG_POR_ESCENA)
+const SERIE = SE ? ` SERIE 3D «${SE.slug}»: ESTA ES LA PARTE ${SE.parte} DE ${SE.de}${SE.titulo ? ` («${SE.titulo}»)` : ''} (referencias/flujo-video3d.md § «Serie 3D»; el digesto trae lo que ya contaron las otras partes). La parte va a TikTok, Instagram y Facebook, NUNCA a YouTube: caption sin \`shorts\` y hasta ${DURACION_MAX_PARTE_S} s (la duración es la de video3d.json). Se entiende sola y trae lo nuevo (≤ 2 hechos ya contados, en una frase; nunca «como vimos»); guion.serie = {slug, parte, de, titulo}; el titular del gancho lleva el kicker «Parte ${SE.parte} de ${SE.de}»; cada caption (tiktok, instagram, facebook) dice «Parte ${SE.parte} de ${SE.de}»${SE.parte > 1 ? ' y «Empieza por la Parte 1, fijada en mi perfil»; el estilo global, la paleta y, si se puede, el mundo `pais` son los de la parte 1 (no elijas otro estilo: confianza alta)' : ''}; ${SE.parte < SE.de ? `el cierre lleva \`invitacion\`, la última oración de la voz tras la frase final («Sígueme: en la … parte, …», ≤ 18 palabras, sin adelantar una cifra)${SE.puente ? `: el puente acordado es «${SE.puente}»` : ''}` : 'es la última: sin `invitacion`, paga lo que las partes anteriores dejaron abierto'}. Gates S3D1–S3D6 en \`guion --check\`.` : ''
 const ELIGE_USUARIO = !(A.auto || !!A.fixture)   // regla de oro 11: el usuario elige estilo dudoso, gancho y cierre
 // m584 · UNA SOLA PARADA (opción, apagada por defecto; el usuario sigue eligiendo gancho y cierre entre 5, regla 11): el
 // guion se escribe con el gancho que recomienda el crítico y el Workflow para UNA vez, tras los cierres, con los 5 ganchos,
@@ -639,8 +643,8 @@ let ACEPTA_M3D = false, M3D_PIEZAS = null
 const soloM3D = (r) => ACEPTA_M3D && r.gate !== 'ok' && (r.fallas || []).length > 0 && r.fallas.every((x) => /\bM3D\d+/.test(x)) && (r.briefs || []).length > 0
 const validarGuion = (r) => ((r.faltan_datos || []).length && r.gate !== 'ok') ? (FALTAN = r, []) : soloM3D(r) ? (M3D_PIEZAS = r, []) : r.gate !== 'ok' ? fallasDe(r, 'video3d.py guion --check') : [
   ...archivoEs(r, 'guion.json'),
-  ...(r.escenas < ESCENAS_MIN || r.escenas > ESCENAS_TOPE ? [`${r.escenas} escenas; van ${ESCENAS_MIN}–${ESCENAS_TOPE} (≈ una cada 7 s del objetivo)`] : []),
-  ...(r.estimado_s > DURACION_MAX_S * 1.2 ? [`estimado ${r.estimado_s} s: el tope es ${DURACION_MAX_S} s`] : []),
+  ...(r.escenas < ESCENAS_MIN || r.escenas > ESCENAS_TOPE_EF ? [`${r.escenas} escenas; van ${ESCENAS_MIN}–${ESCENAS_TOPE_EF} (≈ una cada 7 s del objetivo)`] : []),
+  ...(r.estimado_s > DURACION_TOPE * 1.2 ? [`estimado ${r.estimado_s} s: el tope es ${DURACION_TOPE} s`] : []),
   ...(!r.storyboard ? ['corre python3 scripts/video3d.py storyboard y devuelve la ruta de la hoja'] : []),
 ]
 const directivaGuion = (extra) => director('guion') +

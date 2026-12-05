@@ -78,8 +78,8 @@ lo escribe y lo registra; si te devuelve `reutilizado`, usa el tipo que ya exist
 
 La directiva dice «SERIE 3D … PARTE N DE M» y trae sus reglas; el digesto, lo que ya contaron las otras partes.
 `guion.serie`, el kicker «Parte N de M» en el titular del gancho, lo nuevo de esta parte (≤ 2 hechos ya contados, en
-una frase), el mismo estilo global y, si se puede, el mismo mundo de país de la parte 1, los captions con «Parte N de M»
-(y «Empieza por la Parte 1, fijada en mi perfil» desde la 2) y, si no es la última, `invitacion` en la escena de
+una frase), el mismo estilo global y, si se puede, el mismo mundo de país de la parte 1, los captions de TikTok, Instagram y Facebook con «Parte N de M», sin `shorts` (la parte no va a YouTube y puede durar
+hasta 360 s) (y «Empieza por la Parte 1, fijada en mi perfil» desde la 2) y, si no es la última, `invitacion` en la escena de
 cierre: la última oración de la voz, tras la frase final («Sígueme: en la segunda parte, …»).
 
 ## Lo que no se negocia

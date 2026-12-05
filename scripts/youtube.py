@@ -55,7 +55,9 @@ Subcomandos:
   --revisar SERIE                               lo que preparar comprueba, sin escribir
 
 Gates:
-  YT1 referencias: cada escena de cada parte aparece una vez, en orden, en el capítulo de su parte; un capítulo por parte
+  YT1 referencias: cada escena de cada parte aparece una vez, en orden, en los capítulos de su parte; cada parte en uno o
+      más capítulos seguidos (2026-12-05: una parte larga se parte donde empieza un acto, y una serie de 2 partes junta
+      así los ≥ 3 capítulos de YouTube)
   YT2 formato corto: ni «Sígueme», ni «parte» con ordinal, ni «capítulo», ni anuncios en la voz que queda
   YT3 uniones: 1–2 oraciones de ≤ 160 caracteres, sin anunciar, con hechos `confirmado|una_fuente` y números con respaldo
   YT4 repetición: cada hecho una vez (reprise ≤ 3, con razón); sin frases de ≥ 8 palabras repetidas; una presentación
@@ -112,6 +114,7 @@ SILENCIO_CORTE_S = 0.08                           # YT6
 REVOZAR_MAX = 3                                   # YT6
 DURACION_S = (480, 1200)                          # YT7: 8–20 min
 CAPITULO_MIN_S = 60                               # YT7 (YouTube pide ≥ 10 s)
+CAPITULOS_MIN = 3                                 # YT11: YouTube muestra capítulos con ≥ 3 (una serie de 2 partes los parte por acto)
 PROMESA_ANTES_S = 15                              # YT8: la promesa global se oye antes de este segundo
 PAGO_DESDE = 0.60                                 # YT8: la promesa se paga en el último 40 %
 CAPITULO_S = 2.8                                  # el rótulo de capítulo: sin voz
@@ -391,17 +394,37 @@ def revisar_serie(S, base):
     return f
 
 
+def inicia_acto(actos, j):
+    """¿La escena j abre un acto 2 o 3 (su acto es otro que el último numerado antes de ella)? El gancho y el cierre no
+    llevan acto: un capítulo nunca empieza en ellos ni tras el gancho (YT1, borrador)."""
+    previos = [a for a in actos[:j] if a is not None]
+    return actos[j] is not None and bool(previos) and actos[j] != previos[-1]
+
+
+def S_fecha(Y):
+    """La fecha de la serie de un video largo (su serie.json): desde el 2026-12-05 sus partes no están en YouTube."""
+    try:
+        return leer(os.path.join(RAIZ, Y.get("serie") or "")).get("fecha")
+    except (OSError, ValueError):
+        return None
+
+
 def borrador(idx, S):
     caps = []
+    partir = len(S["partes"]) < CAPITULOS_MIN   # 2026-12-05: con 2 partes, cada parte se parte en sus actos (YT11: ≥ 3)
     for p in S["partes"]:
-        es = []
+        es, actos = [], []
         for x in [x for x in idx if x["parte"] == p["n"]]:
             e = {"ref": x["id"], "op": "quitar" if x["marca"] else "usar"}
             if x["marca"]:
                 e["razon"] = x["marca"]
                 e["fija"] = True
             es.append(e)
-        caps.append({"parte": p["n"], "titulo": p.get("titulo") or "Parte %d" % p["n"], "puente": None, "escenas": es})
+            actos.append(x.get("acto"))
+        titulo = p.get("titulo") or "Parte %d" % p["n"]
+        cortes = [j for j in range(1, len(es)) if partir and inicia_acto(actos, j)]
+        for k, (a, b) in enumerate(zip([0] + cortes, cortes + [len(es)])):
+            caps.append({"parte": p["n"], "titulo": titulo if k == 0 else "%s (%d)" % (titulo, k + 1), "puente": None, "escenas": es[a:b]})
     return {"version": 1, "titulo": S.get("tema"), "promesa": None, "capitulos": caps}
 
 
@@ -698,19 +721,33 @@ def revisar_montaje(M, Y, idx, S_de, partes):
     f, av = [], []
     por_id = {x["id"]: x for x in idx}
     caps = M.get("capitulos") or []
-    # YT1
-    if [c.get("parte") for c in caps] != [p["n"] for p in Y["partes"]]:
-        f.append("YT1 un capítulo por parte, en orden (%s); llegó %s" % ([p["n"] for p in Y["partes"]], [c.get("parte") for c in caps]))
+    # YT1: cada parte en uno o más capítulos seguidos; uno que no es el primero de su parte empieza donde empieza un acto
+    orden = [c.get("parte") for c in caps]
+    seguidos = [k for j, k in enumerate(orden) if j == 0 or orden[j - 1] != k]
+    if seguidos != [p["n"] for p in Y["partes"]]:
+        f.append("YT1 cada parte en uno o más capítulos seguidos, en orden (%s); llegó %s" % ([p["n"] for p in Y["partes"]], orden))
+    por_parte = {}
     for c in caps:
-        k = c.get("parte")
+        por_parte.setdefault(c.get("parte"), []).append(c)
+    for k, cs in por_parte.items():
         esperadas = [x["id"] for x in idx if x["parte"] == k]
-        dadas = [e.get("ref") for e in c.get("escenas") or []]
+        dadas = [e.get("ref") for c in cs for e in c.get("escenas") or []]
         if dadas != esperadas:
             faltan = [r for r in esperadas if r not in dadas]
             sobran = [r for r in dadas if r not in esperadas]
-            f.append("YT1 capítulo %s: van todas sus escenas una vez y en orden (op quitar para sacarlas)%s%s%s" % (
+            f.append("YT1 parte %s: van todas sus escenas una vez y en orden (op quitar para sacarlas)%s%s%s" % (
                 k, "; faltan " + ", ".join(faltan) if faltan else "", "; sobran " + ", ".join(map(str, sobran)) if sobran else "",
                 "; el orden cambió" if not faltan and not sobran else ""))
+            continue
+        actos = [(por_id.get(r) or {}).get("acto") for r in esperadas]
+        for c in cs[1:]:
+            r0 = ((c.get("escenas") or [{}])[0]).get("ref")
+            j = esperadas.index(r0) if r0 in esperadas else 0
+            if not c.get("escenas") or not j or not inicia_acto(actos, j):
+                f.append("YT1 el capítulo «%s» parte la parte %s fuera de un acto: un capítulo dentro de una parte empieza donde "
+                         "empieza su acto 2 o 3 (el rótulo de acto ya ubica)" % (c.get("titulo") or "", k))
+    for c in caps:
+        k = c.get("parte")
         if not (c.get("titulo") or "").strip() or len(c.get("titulo") or "") > 60:
             f.append("YT1 capítulo %s: título de 1–60 caracteres" % k)
         for e in c.get("escenas") or []:
@@ -957,7 +994,8 @@ def cmd_montaje(a):
 
 
 def aplicar_cambios(M, cambios):
-    """Cambios: [{op: escena, ref, set: {...}} | {op: puente, parte, valor} | {op: promesa, valor} | {op: titulo, parte, valor}]."""
+    """Cambios: [{op: escena, ref, set: {...}} | {op: puente, parte|capitulo, valor} | {op: promesa, valor} |
+    {op: titulo, parte|capitulo, valor}] (con `parte`, el primer capítulo de esa parte)."""
     M = copy.deepcopy(M)
     for c in cambios:
         if c.get("op") == "escena":
@@ -969,14 +1007,15 @@ def aplicar_cambios(M, cambios):
                                 e.pop(k, None)
                             else:
                                 e[k] = v
-        elif c.get("op") == "puente":
-            for cap in M["capitulos"]:
-                if cap["parte"] == c.get("parte"):
-                    cap["puente"] = c.get("valor")
-        elif c.get("op") == "titulo":
-            for cap in M["capitulos"]:
-                if cap["parte"] == c.get("parte"):
-                    cap["titulo"] = c.get("valor")
+        elif c.get("op") in ("puente", "titulo"):
+            # `capitulo` (1…) elige uno; sin él, el primer capítulo de `parte` (una parte puede ir en varios: YT1)
+            if c.get("capitulo"):
+                cap = M["capitulos"][int(c["capitulo"]) - 1] if 1 <= int(c["capitulo"]) <= len(M["capitulos"]) else None
+            else:
+                cap = next((x for x in M["capitulos"] if x["parte"] == c.get("parte")), None)
+            if cap is None:
+                raise ValueError("cambio %s: no hay capítulo %s" % (c.get("op"), c.get("capitulo") or "de la parte %s" % c.get("parte")))
+            cap[c["op"]] = c.get("valor")
         elif c.get("op") == "promesa":
             M["promesa"] = c.get("valor")
         else:
@@ -2026,8 +2065,11 @@ def cmd_teaser(a):
           "-movflags", "+faststart", out)
     open(os.path.join(sal, "teaser.md"), "w", encoding="utf-8").write("\n".join([
         "# Teaser del video largo", "",
-        "`teaser.mp4` (9:16, %.0f s): el arranque de la Parte 1 y la pantalla «Video completo». Súbelo como Short, Reel y "
-        "TikTok el día que publiques el largo; en YouTube Studio ponle el video largo como «Video relacionado»." % VD.ffprobe_dur(out), "",
+        ("`teaser.mp4` (9:16, %.0f s): el arranque de la Parte 1 y la pantalla «Video completo». Súbelo como Reel, TikTok y "
+         "Facebook el día que publiques el largo: a YouTube va solo el video completo (2026-12-05)." % VD.ffprobe_dur(out))
+        if VD.serie_larga(S_fecha(Y)) else
+        ("`teaser.mp4` (9:16, %.0f s): el arranque de la Parte 1 y la pantalla «Video completo». Súbelo como Short, Reel y "
+         "TikTok el día que publiques el largo; en YouTube Studio ponle el video largo como «Video relacionado»." % VD.ffprobe_dur(out)), "",
         "```", "%s\nEl documental completo%s está en YouTube: %s" % (titulo, " (%d min)" % minutos if minutos else "", yt),
         "#Guatemala #documental", "```", ""]))
     print("teaser %.1f s (%.1f s de la Parte 1 + %.1f s de pantalla final) → %s" % (VD.ffprobe_dur(out), corte, TEASER_FINAL_S, rel(out)))
@@ -2125,7 +2167,7 @@ def geodatos_plano(trabajo):
     return list(dict.fromkeys(c for c in (YH.credito_maqueta(M["maqueta"]) for M in mesas if M.get("clase") == "maqueta" and M.get("maqueta")) if c))
 
 
-def revisar_capitulos(caps, total, minimo=3):
+def revisar_capitulos(caps, total, minimo=CAPITULOS_MIN):
     f = []
     if len(caps) < minimo:
         f.append("YT11 YouTube muestra capítulos con ≥ 3 (hay %d)" % len(caps))
@@ -2209,10 +2251,13 @@ def cmd_entregar(a):
                "capítulo (cabe en un comentario). La lista completa por hecho está en `fuentes.md`.", "",
                "## Al publicar", "",
                "- Audiencia: «No, no está hecho para niños».",
-               "- Lista de reproducción: una con el nombre de la serie; añade ahí también los Shorts de las partes.",
+               ("- Lista de reproducción: una con el nombre de la serie." if VD.serie_larga(S_fecha(Y)) else
+                "- Lista de reproducción: una con el nombre de la serie; añade ahí también los Shorts de las partes."),
                "- Etiquetas: %s" % ", ".join(dict.fromkeys([Y.get("tema") or ""] + [h.lstrip("#") for h in yt.get("hashtags") or []] + ["Guatemala", "documental"])),
-               "- Miniatura: sube %s a «Probar y comparar» si hay más de una." % (", ".join(minis) or "`miniatura.png`"),
-               "- En cada Short de la serie (YouTube Studio → Video relacionado), enlaza este video largo:", ""] + partes_md + [""]
+               "- Miniatura: sube %s a «Probar y comparar» si hay más de una." % (", ".join(minis) or "`miniatura.png`")] + (
+               ["- Las partes no están en YouTube (van a TikTok, Instagram y Facebook): este es el único video de la serie en "
+                "YouTube. Las partes:", ""] if VD.serie_larga(S_fecha(Y)) else
+               ["- En cada Short de la serie (YouTube Studio → Video relacionado), enlaza este video largo:", ""]) + partes_md + [""]
     open(os.path.join(dest, "caption.md"), "w", encoding="utf-8").write("\n".join(caption))
     nuevas = os.path.join(trabajo, "nuevas", "audio", "creditos.json")
     creditos = leer(nuevas).get("total") if os.path.exists(nuevas) else 0

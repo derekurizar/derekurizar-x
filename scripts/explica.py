@@ -66,10 +66,54 @@ FORMATOS = {"corto": ("explica-corto", 60, 0.25, (125, 150), (105, 175)),
             # «serie» (/serie, motor temario): una parte de ≈ 90 s (75–110), con el piso de 61 s (scripts/serie.py)
             "serie": ("explica-serie", 90, 0.22, (190, 250), (170, 265))}
 DURACION_DEFECTO, DURACION_MAX_S = "medio", 180
+DURACION_SHORTS_S = DURACION_MAX_S   # una parte de serie nueva (2026-12-05) no va a Shorts: su tope es VD.PARTE_SERIE_MAX_S
+TARJETAS_MAX = {"corto": 3, "medio": 5, "largo": 7, "serie": 4}
+GOLPES_MAX = {"corto": 4, "medio": 7, "largo": 9, "serie": 6}
 for _d, (_k, _s, _tol, _p, _pd) in FORMATOS.items():
-    VD.registrar_duracion(_k, {"s": _s, "tarjetas": (0, {"corto": 3, "medio": 5, "largo": 7, "serie": 4}[_d]),
-                               "golpes": (0, {"corto": 4, "medio": 7, "largo": 9, "serie": 6}[_d]), "tol": _tol})
+    VD.registrar_duracion(_k, {"s": _s, "tarjetas": (0, TARJETAS_MAX[_d]), "golpes": (0, GOLPES_MAX[_d]), "tol": _tol})
 CLAVE_DE = {v[0]: k for k, v in FORMATOS.items()}
+RESUMEN_EXTRA_S = 30   # SE14: la última parte de una serie suma su resumen (≈ 72 palabras), como en historia.aplicar_formato
+
+
+def parte_larga(st):
+    """¿Una parte de /serie con las reglas del 2026-12-05 (2–3 partes de hasta 6 min, sin Shorts)?"""
+    return (CLAVE_DE.get((st or {}).get("duracion")) == "serie" and bool((st or {}).get("objetivo_s"))
+            and VD.serie_larga((st or {}).get("fecha")))
+
+
+def formato_de(st):
+    """(duración, objetivo s, tolerancia, palabras de aviso, palabras de falla) del TRABAJO. Una parte de serie nueva los
+    saca de su objetivo_s (VD.rangos_parte); la última parte de cualquier serie suma su resumen (SE14) a las palabras."""
+    d = CLAVE_DE.get((st or {}).get("duracion"), DURACION_DEFECTO)
+    _, s_, tol, pal, pal_d = FORMATOS[d]
+    tope_pal = 10 ** 6
+    if parte_larga(st):
+        r = VD.rangos_parte(st["objetivo_s"])
+        s_, tol, pal, pal_d = r["OBJETIVO_S"], 0.2, r["PALABRAS"], r["PALABRAS_DURO"]
+        tope_pal = round((VD.PARTE_SERIE_MAX_S - 10) * VD.PALABRAS_POR_MIN / 60)
+    ser = (st or {}).get("serie") if isinstance((st or {}).get("serie"), dict) else {}
+    if d == "serie" and ser.get("de") and ser.get("parte") == ser.get("de"):
+        extra = round(RESUMEN_EXTRA_S * VD.PALABRAS_POR_MIN / 60)
+        pal, pal_d = (pal[0], min(tope_pal, pal[1] + extra)), (pal_d[0], min(tope_pal, pal_d[1] + extra))
+    return d, s_, tol, pal, pal_d
+
+
+def aplicar_formato_parte(trabajo):
+    """Una parte de serie nueva: V4 con su objetivo (tarjetas y golpes escalados desde «largo»), el tope de 360 s y las
+    escenas que caben en su duración (E5). Cualquier otro TRABAJO vuelve a los valores de su formato."""
+    global DURACION_MAX_S, ESCENAS_MAX
+    ruta = os.path.join(trabajo or "", "video.json")
+    st = leer(ruta) if trabajo and os.path.exists(ruta) else {}
+    k, s_, tol = FORMATOS["serie"][:3]
+    if parte_larga(st):
+        obj = int(st["objetivo_s"])
+        VD.registrar_duracion(k, {"s": obj, "tarjetas": (0, VD.escala_parte(TARJETAS_MAX["largo"], FORMATOS["largo"][1], obj)),
+                                  "golpes": (0, VD.escala_parte(GOLPES_MAX["largo"], FORMATOS["largo"][1], obj)), "tol": 0.2})
+        DURACION_MAX_S, ESCENAS_MAX = VD.PARTE_SERIE_MAX_S, VD.escenas_max_parte(obj)
+    else:
+        VD.registrar_duracion(k, {"s": s_, "tarjetas": (0, TARJETAS_MAX["serie"]), "golpes": (0, GOLPES_MAX["serie"]), "tol": tol})
+        DURACION_MAX_S, ESCENAS_MAX = DURACION_SHORTS_S, ESCENAS_MAX_BASE
+    return st
 TIPOS_PROPIOS = ("cuenta",)
 TIPOS = VD.TIPOS + TIPOS_PROPIOS   # W13: espejo literal en .claude/workflows/explica.js
 CARACTERES = {"cuenta": (30, 260)}
@@ -79,6 +123,7 @@ CARACTERES_VIDEO_EN_EXPLICA = {"tarjeta": (40, 260), "explica": (40, 260), "golp
 # los tres actos del explicador (los nombres del encuadre; la estructura es la de /historia)
 ACTOS = (("pregunta", 1), ("mecanismo", 2), ("en_tu_vida", 3))
 ESCENAS_MAX, SEGUIDAS_MAX, GIRO_ENTRE = 19, 3, (0.40, 0.75)
+ESCENAS_MAX_BASE = ESCENAS_MAX   # una parte de serie nueva escala (aplicar_formato_parte)
 EXPLICA_MAX, CUENTAS_MAX = 2, 3
 ROTULO_TIPOS = ("tarjeta", "golpe", "definicion", "explica", "cuenta", "escala", "mapa", "ranking", "tiempo")
 ROTULO_ETIQUETA, ROTULO_TITULO = 12, 4
@@ -660,6 +705,7 @@ def aplicar_extension(trabajo):
     TRABAJO_ACTUAL = trabajo
     E_ACTUAL = leer(os.path.join(trabajo, "explicacion.json")) if os.path.exists(os.path.join(trabajo, "explicacion.json")) else {}
     fijar_modo(trabajo)
+    aplicar_formato_parte(trabajo)   # 2026-12-05: una parte de serie nueva, con su objetivo y el tope de 360 s
     if ORIGINALES:
         return
     orig = VD.registrar_flujo(
@@ -710,7 +756,8 @@ def estructura_explica(g, st, dur, tarjetas):
     tipos = [e.get("tipo") for e in escenas]
     n = len(escenas)
     if n > ESCENAS_MAX:
-        f.append("E5 %d escenas: van ≤ %d (más el cierre son los 20 nodos que ElevenLabs genera de una vez)" % (n, ESCENAS_MAX))
+        f.append("E5 %d escenas: van ≤ %d (%s)" % (n, ESCENAS_MAX, "más el cierre son los 20 nodos que ElevenLabs genera de una "
+                 "vez" if ESCENAS_MAX == ESCENAS_MAX_BASE else "el tope de una parte de serie de su duración"))
     if tipos.count("explica") > EXPLICA_MAX:
         f.append("E5 %d escenas explica; máximo %d" % (tipos.count("explica"), EXPLICA_MAX))
     if tipos.count("cuenta") > CUENTAS_MAX:
@@ -995,8 +1042,7 @@ def revisar_verdad(g, X, trabajo):
 def revisar_narracion(g, st):
     """E9: la narración de corrido (H15 de /historia: cada acto es la suma literal de sus voces), las palabras de la
     duración, el flujo (conectores por acto, aperturas, cortes por minuto: H16) y el presupuesto de «según» (H19)."""
-    d = CLAVE_DE.get(st["duracion"], DURACION_DEFECTO)
-    pal_av, pal_duro = FORMATOS[d][3], FORMATOS[d][4]
+    d, obj_s, _, pal_av, pal_duro = formato_de(st)
     f = VD.revisar_reparto(g, cod="E9")
     narr = VD.narracion_de(g)
     if not narr or [a for a, _ in narr] != [1, 2, 3] or not all(t for _, t in narr):
@@ -1005,9 +1051,9 @@ def revisar_narracion(g, st):
     if narr:
         total = sum(VD.palabras(t) for _, t in narr)
         if not pal_duro[0] <= total <= pal_duro[1]:
-            f.append("E9 %d palabras de narración; «%s» pide %d–%d (≈ %d s a 145 palabras por minuto)" % (total, d, *pal_av, FORMATOS[d][1]))
+            f.append("E9 %d palabras de narración; «%s» pide %d–%d (≈ %d s a 145 palabras por minuto)" % (total, d, *pal_av, obj_s))
         elif not pal_av[0] <= total <= pal_av[1]:
-            print("AVISO E9 %d palabras de narración: apunta a %d–%d (≈ %d s)" % (total, *pal_av, FORMATOS[d][1]))
+            print("AVISO E9 %d palabras de narración: apunta a %d–%d (≈ %d s)" % (total, *pal_av, obj_s))
     # un explicador cambia de imagen más seguido que una historia: más de 6.5 cortes por minuto es aviso, como en /video
     f += VD.revisar_hilo_voz(g_narr, cod="E9", conectores_min=1 if d == "corto" else CONECTORES_MIN_POR_ACTO, cortes_falla=False)
     f += VD.revisar_segun(g_narr, cod="E9", maximo=SEGUN_MAX_VIDEO, por_acto_max=SEGUN_MAX_ACTO)
@@ -1030,8 +1076,8 @@ def cmd_narracion(a):
         con = VD.CONECTORES_NARRACION.findall(VD.sin_pausas(t))
         total_p, total_s = total_p + pal, total_s + seg
         print("acto %s · %d palabras · %.0f s · %d conector(es) · %d «según»" % (ac, pal, seg, len(con), len(VD.RE_SEGUN.findall(t))))
-    d = CLAVE_DE.get(st["duracion"], DURACION_DEFECTO)
-    print("total %d palabras · %.0f s de voz · «%s» pide %d–%d palabras (≈ %d s con las colas)" % (total_p, total_s, d, *FORMATOS[d][3], FORMATOS[d][1]))
+    d, obj_s, _, pal_av, _ = formato_de(st)
+    print("total %d palabras · %.0f s de voz · «%s» pide %d–%d palabras (≈ %d s con las colas)" % (total_p, total_s, d, *pal_av, obj_s))
     if not a.check:
         return 0
     f = revisar_narracion(dict(g, escenas=[]), st)
@@ -1091,7 +1137,8 @@ def cmd_guion(a):
         escribir(loc, L)
         print("E1–E12 ok · escenas con números de ejemplo (chip «Ejemplo»): %s" % (", ".join(map(str, ilustrativas)) or "ninguna"))
         if L["estimado_s"] > DURACION_MAX_S:
-            print("AVISO %.0f s estimados: pasa de %d s (el tope de YouTube Shorts)" % (L["estimado_s"], DURACION_MAX_S))
+            print("AVISO %.0f s estimados: pasa de %d s (%s)" % (L["estimado_s"], DURACION_MAX_S, "el tope de una parte de serie"
+                  if DURACION_MAX_S != DURACION_SHORTS_S else "el tope de YouTube Shorts"))
     print("RETORNO " + json.dumps(retorno_guion(trabajo, g, ok, todas, ilustrativas), ensure_ascii=False))
     return 0 if ok else 1
 
@@ -1252,7 +1299,8 @@ def cmd_tiempos(a):
     E["cierre"]["rotulo"] = (g.get("cierre") or {}).get("rotulo") or CIERRE_ROTULO
     escribir(ruta, E)
     if E["total_s"] + VD.BUCLE_S > DURACION_MAX_S:
-        print("AVISO duración real %.1f s: pasa de %d s (el tope de YouTube Shorts)" % (E["total_s"] + VD.BUCLE_S, DURACION_MAX_S))
+        print("AVISO duración real %.1f s: pasa de %d s (%s)" % (E["total_s"] + VD.BUCLE_S, DURACION_MAX_S, "el tope de una parte "
+              "de serie" if DURACION_MAX_S != DURACION_SHORTS_S else "el tope de YouTube Shorts"))
     return 0
 
 
@@ -1415,8 +1463,8 @@ def cmd_digesto(a):
             "palabras, como se lo dirías a un amigo. Si no puedes, dilo: es la confusión más grave."]))
         return 0
     rec_g = st.get("ganchos_recientes") or {}
-    d = CLAVE_DE.get(st["duracion"], DURACION_DEFECTO)
-    base = ["# Explica · %s (%s, %d s · paleta %s · música %s)" % (st.get("tema"), d, FORMATOS[d][1], st["paleta"], st["musica"]), ""] + \
+    d, obj_s, _, pal_av, _ = formato_de(st)
+    base = ["# Explica · %s (%s, %d s · paleta %s · música %s)" % (st.get("tema"), d, obj_s, st["paleta"], st["musica"]), ""] + \
         lineas_encuadre(enc) + [""] + lineas_verificado(X)
     if a.para == "gancho":
         out = base + ["", "## Ganchos del explicador (4–5 candidatos de familias distintas; ≥ 2 con visual)",
@@ -1442,7 +1490,7 @@ def cmd_digesto(a):
                   "- PRIMERO la narración: guion.narracion = [{acto: 1, texto}, {acto: 2, texto}, {acto: 3, texto}] (%d–%d palabras en "
                   "total ≈ %d s; con dígitos). Mídela con python3 scripts/explica.py narracion <TRABAJO> --check. DESPUÉS repártela en "
                   "escenas SIN cambiar una palabra (la suma de las voces de cada acto, más el cierre en el 3, es la narración: E9)"
-                  % (*FORMATOS[d][3], FORMATOS[d][1]),
+                  % (*pal_av, obj_s),
                   "- Actos: 1 LA PREGUNTA (gancho, promesa y la escena «intuicion»: true que dice la idea equivocada con justicia; "
                   "termina en el detonante «pero eso no es lo que pasa»), 2 EL MECANISMO (definicion, cuenta, explica; la escena "
                   "«corrige»: true rompe la intuición; el punto medio es el «ajá»; el «giro»: true es la otra cara del mecanismo, "
@@ -1542,8 +1590,9 @@ def cmd_entregar(a):
     escribir(os.path.join(destino, "guion.json"), entrega)
     open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8").write(HI.con_geodatos(fuentes_md(st, escenas_g, X), trabajo))   # m191: «Geodatos: …» de las maquetas del plano
     open(os.path.join(destino, "ejemplos.md"), "w", encoding="utf-8").write(ejemplos_md(st, X))
-    print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Shorts) + video_4x5.mp4 (feed) · caption.md · fuentes.md · ejemplos.md%s"
-          % (VD.rel(destino), entrega["duracion_s"], "" if entrega["creditos_voz"] is None else " · %s créditos de voz" % entrega["creditos_voz"]))
+    print("entregado en %s (%.1f s) · video.mp4 (%s) + video_4x5.mp4 (feed) · caption.md · fuentes.md · ejemplos.md%s"
+          % (VD.rel(destino), entrega["duracion_s"], "TikTok, Reels, Facebook; parte de serie: no va a YouTube" if VD.es_parte_serie(st)
+             else "TikTok, Reels, Shorts", "" if entrega["creditos_voz"] is None else " · %s créditos de voz" % entrega["creditos_voz"]))
     return 0
 
 

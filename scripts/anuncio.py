@@ -54,6 +54,13 @@ LOGOS = (".svg", ".png", ".jpg", ".jpeg", ".webp")
 PROHIBIDO = re.compile(r"https?://|#[0-9a-fA-F]{3,8}\b|rgb\(|Math\.random|setTimeout|setInterval")
 
 
+def techo(st):
+    """AD2: el techo que el anuncio no puede pasar: 180 s (Shorts); una parte de serie desde el 2026-12-05 no va a YouTube
+    y su tope es el de la parte (video.PARTE_SERIE_MAX_S). → (segundos, de qué)."""
+    import video as VD   # aquí: video.py lee MENSAJE de este módulo
+    return (float(VD.PARTE_SERIE_MAX_S), "una parte de serie") if VD.es_parte_serie(st or {}) else (SHORTS_MAX_S, "Shorts")
+
+
 def leer(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -322,8 +329,9 @@ def inyectar(trabajo, mid, plantilla=None, tras=None, sin_aprobar=False):
         if dur > DUR_MAX:
             return 1, "AD2 la voz de la marca dura %.1f s: con su entrada y su aire el anuncio pasaría de %g s" % (dv, DUR_MAX)
     TR = E.get("transicion_s", 0.3)
-    if total + dur - TR > SHORTS_MAX_S:
-        return 1, "AD2 con el anuncio el video duraría %.0f s: pasa de los %d s de Shorts" % (total + dur - TR, SHORTS_MAX_S)
+    tope, de = techo(st)
+    if total + dur - TR > tope:
+        return 1, "AD2 con el anuncio el video duraría %.0f s: pasa de los %d s de %s" % (total + dur - TR, tope, de)
     i, fr = colocar(E, tras)
     if i is None:
         return 1, fr
@@ -397,8 +405,9 @@ def revisar(trabajo):
             t = t_3d(st3, T["escenas"])
             if t is None or not VENTANA_AMPLIA[0] <= t / float(T["total_s"]) <= VENTANA_AMPLIA[1]:
                 f.append("AD3 el anuncio (tras %s) no cae entre el %d y el %d %% del video" % (an.get("tras"), VENTANA_AMPLIA[0] * 100, VENTANA_AMPLIA[1] * 100))
-            if float(T["total_s"]) + float(an.get("dur") or 0) > SHORTS_MAX_S:
-                f.append("AD2 con el anuncio el video pasa de los %d s de Shorts" % SHORTS_MAX_S)
+            tope, de = techo(st3)
+            if float(T["total_s"]) + float(an.get("dur") or 0) > tope:
+                f.append("AD2 con el anuncio el video pasa de los %d s de %s" % (tope, de))
         if an.get("marca") != LIBRE:
             f += revisar_marca(an.get("marca") or "")
         return f
@@ -427,8 +436,9 @@ def revisar(trabajo):
     if no:
         f.append(no)
     _, total_con = offs_de(E)
-    if total_con > SHORTS_MAX_S:
-        f.append("AD2 con el anuncio el video dura %.0f s: pasa de los %d s de Shorts" % (total_con, SHORTS_MAX_S))
+    tope, de = techo(st)
+    if total_con > tope:
+        f.append("AD2 con el anuncio el video dura %.0f s: pasa de los %d s de %s" % (total_con, tope, de))
     es = E["escenas"]
     pago = (E.get("pago") or {}).get("n")
     fr = offs_de(E)[0][i] / total
@@ -668,8 +678,9 @@ def inyectar_3d(trabajo, fv, st, mid, plantilla, tras, sin_aprobar):
         dur = max(dur, VOZ_ENTRA_S + dv + VOZ_AIRE_S)
         if dur > DUR_MAX:
             return 1, "AD2 la voz de la marca dura %.1f s: con su entrada y su aire el anuncio pasaría de %g s" % (dv, DUR_MAX)
-    if total + dur > SHORTS_MAX_S:
-        return 1, "AD2 con el anuncio el video duraría %.0f s: pasa de los %d s de Shorts" % (total + dur, SHORTS_MAX_S)
+    tope, de = techo(st)
+    if total + dur > tope:
+        return 1, "AD2 con el anuncio el video duraría %.0f s: pasa de los %d s de %s" % (total + dur, tope, de)
     E = {"transicion_s": 0.0, "escenas": [{"n": e["n"], "dur": e["dur"], "tipo": "gancho" if k == 0 else "cierre" if k == len(es) - 1 else "escena"}
                                           for k, e in enumerate(es)]}
     i, fr = colocar(E, tras)

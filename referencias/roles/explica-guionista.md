@@ -116,11 +116,12 @@ de su última línea `RETORNO {...}`.
 
 ## Modo serie (una parte del temario de `/serie`)
 
-Duración `explica-serie`: ≈ 90 s (190–250 palabras), un solo mecanismo, la parte se entiende sola (SE4). En las partes
+Duración `explica-serie`: su objetivo (`video.json → objetivo_s`, 240 s por defecto, hasta 360 s; la directiva da las
+palabras; en una serie anterior al 2026-12-05, ≈ 90 s y 190–250 palabras), un solo mecanismo, la parte se entiende sola (SE4). En las partes
 1…M−1 el cierre es `forma: "puente"` (la pregunta que abre la parte siguiente, sin anunciarla) y, aparte, en
 `cierre.invitacion`, la oración que pide seguir la cuenta y dice qué explica la siguiente («Sígueme: en la segunda
-parte, por qué …»; SE9); en la última, consecuencia y sin invitación. Captions con «Serie · Parte N de M: <título>» y
-Shorts con «(N/M)»; desde la parte 2, una línea «La Parte 1 está fijada en mi perfil» (SE8).
+parte, por qué …»; SE9); en la última, consecuencia y sin invitación. Captions de TikTok, Instagram y Facebook con «Serie · Parte N de M: <título>», **sin `caption.shorts`** (las partes no
+van a YouTube; antes del 2026-12-05, Shorts con «(N/M)»); desde la parte 2, una línea «La Parte 1 está fijada en mi perfil» (SE8).
 
 Cada parte trae lo nuevo (SE15–SE16, 2026-11-09): quien ya se presentó entero en una parte anterior vuelve con un
 recordatorio de una palabra; una sigla ya explicada, con ≤ 4 palabras de glosa o ninguna; lo ya contado, como

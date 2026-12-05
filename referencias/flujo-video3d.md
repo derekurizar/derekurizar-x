@@ -1,6 +1,6 @@
 # /video-3d: la maqueta que vuela
 
-Un video vertical 100 % en 3D (9:16 + 4:5, de 45 s a 3 min como los demás videos; `--duracion S`, 20–180, por defecto 45; C3D9 falla por encima de 180 s estimados o reales): un mundo simple (el relieve del país, una ciudad, una plaza)
+Un video vertical 100 % en 3D (9:16 + 4:5, de 45 s a 3 min como los demás videos; `--duracion S`, 20–180, por defecto 45; C3D9 falla por encima de 180 s estimados o reales; una parte de una serie 3D llega a 360 s, ver «Serie 3D»): un mundo simple (el relieve del país, una ciudad, una plaza)
 que una cámara recorre mientras la voz cuenta, con una capa 2D encima (titular, pines que siguen al 3D, cifras,
 subtítulos). Sirve cuando **el lugar o el mecanismo se entienden mejor viéndolos moverse** (2026-11-15; antes: «cuando el
 lugar es la información»): una falla que cruza el país, una ruta, una cuenca, un cierre vial; o cómo se forma una cola,
@@ -667,8 +667,16 @@ El esquema de la crítica de `video3d.js` admite `3C1`–`3C14` y `C1`–`C12`; 
 ## Serie 3D (2 o 3 partes; solo si el usuario la pide)
 
 No es un comando nuevo: es `/video-3d` con una serie declarada. **Se activa solo si el usuario lo dice** («serie», «en
-3 partes», «parte 2 de 3», o una serie del § 11 de `ideas/video-3d.md`); nunca se infiere del tema. Más de 3 partes es
-de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
+3 partes», «parte 2 de 3», o una serie del § 11 de `ideas/video-3d.md`); nunca se infiere del tema. Ninguna serie pasa de
+3 partes (tampoco `/serie`, desde el 2026-12-05). Las sagas (`pueblo`, `relieve`) no llevan serie.
+
+**Partes largas, sin YouTube (decisión del usuario, 2026-12-05).** Las partes van a TikTok, Instagram y Facebook, nunca a
+YouTube: con `--serie`, `--duracion` llega a **360 s** (`DURACION_MAX_PARTE_S`; C3D9 con ese tope, estimado y real; un
+video suelto, una saga o una noticia express siguen en 180 s o menos) y el caption va **sin `shorts`** (V5 y S3D4 no lo
+piden; `caption.md` sale sin su sección). El tope de escenas sube con la duración (≈ una cada 7 s: 51 a 360 s). A YouTube
+va **solo el video completo** de la serie, en 16:9 (Fase 5 del plan del 2026-12-05: zona 16:9 en la maqueta y
+`video3d.py largo`, con un piloto antes); mientras no exista, la serie 3D no va a YouTube. Render: ≈ 1.7–2.2× la
+duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por formato); en Blender, más de 2 h por formato.
 
 1. **Plan** (la sesión, con el usuario): el título de la serie y, por parte, título, qué cuenta de nuevo y el puente
    hacia la siguiente. El usuario lo aprueba antes de preparar.
@@ -689,7 +697,7 @@ de `/serie`. Las sagas (`pueblo`, `relieve`) no llevan serie.
 | S3D1 | `guion.serie` = `{slug, parte, de, titulo}`, lo de `video3d.json`; 2 o 3 partes |
 | S3D2 | El titular del gancho lleva el kicker «Parte N de M»; ninguna escena dice «como vimos», «en la parte anterior» |
 | S3D3 | Partes 1…M−1: el cierre lleva `invitacion`, la última oración de la voz tras la frase final («Sígueme: en la segunda parte, …», ≤ 18 palabras); la última parte no la lleva |
-| S3D4 | Cada caption dice «Parte N de M»; desde la parte 2, «Empieza por la Parte 1, fijada en mi perfil» en los captions y en la pantalla del cierre (la pone el script) |
+| S3D4 | Cada caption (TikTok, Instagram y Facebook; sin Shorts desde el 2026-12-05) dice «Parte N de M»; desde la parte 2, «Empieza por la Parte 1, fijada en mi perfil» en los captions y en la pantalla del cierre (la pone el script) |
 | S3D5 | Un mundo: el estilo global y la paleta son los de la parte 1 |
 | S3D6 | Ninguna parte repite el gancho ni la frase final de otra |
 | S3D7 | `serie --check`: todas las partes con guion aprobado antes de grabar la primera voz |

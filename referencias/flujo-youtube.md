@@ -1,7 +1,10 @@
 # Flujo · `/youtube-long` (una serie → un video largo de YouTube)
 
-Una serie de `/serie` entrega partes verticales de 90–150 s, cada una hecha para entenderse **sola**. `/youtube-long`
-las convierte en **un video 16:9 de 8–20 min** que se oye como UN documental. No es un guion nuevo: es un **montaje** de
+Una serie de `/serie` entrega 2–3 partes verticales de hasta 6 min (antes del 2026-12-05, 3–8 de 90–150 s), cada una
+hecha para entenderse **sola**. `/youtube-long` las convierte en **un video 16:9 de 8–20 min** que se oye como UN
+documental. **Es lo único de la serie que va a YouTube** (decisión del usuario, 2026-12-05): las partes van a TikTok,
+Instagram y Facebook, nunca a YouTube ni como Shorts; por eso una serie nueva junta ≥ 600 s (SE1) y el montaje llega a
+sus 8 min tras los cortes. No es un guion nuevo: es un **montaje** de
 escenas ya verificadas y grabadas, con cortes y unas pocas piezas de voz nueva.
 
 ## Por qué una serie pegada se siente repetitiva
@@ -164,8 +167,9 @@ Las páginas conservan su layout `?f=169` porque los tableros lo usan.
 - **Pantalla final**: «Suscríbete» con el handle de YouTube; la mitad derecha queda libre para los elementos finales.
 - **Música**: con `musica_tema` en `youtube.json`, las pistas del tema alternan por capítulo.
 - **Entrega**: `fuentes.md` solo con los hechos de las escenas que quedaron y sin URL repetidas; `comentario.txt`
-  (≤ 9,500 caracteres) para el comentario fijado; `caption.md` con etiquetas, playlist, miniaturas a probar y los Shorts
-  que deben enlazar al largo; la hoja de contacto toma un cuadro por escena en su estado final.
+  (≤ 9,500 caracteres) para el comentario fijado; `caption.md` con etiquetas, playlist y miniaturas a probar (en una
+  serie anterior al 2026-12-05, también los Shorts de las partes que deben enlazar al largo; desde entonces las partes no
+  están en YouTube); la hoja de contacto toma un cuadro por escena en su estado final.
 - **YT8** pide además la promesa antes del segundo 15 y `promesa.pregunta` (P6).
 
 ## El adelanto y el teaser (2026-11-10)
@@ -178,12 +182,13 @@ YouTube mide la intro en los primeros 30 s, y nada llevaba de los cortos al larg
   sitio. YT8 lo revisa (escena que queda en el video, ni gancho ni cierre, duración). No anuncia nada: es la historia.
 - **Teaser** (`youtube.py teaser <TRABAJO>`): un 9:16 de ≈ 20 s con el arranque de la Parte 1 ya entregada (hasta el
   final de una escena, 12–26 s) y una pantalla final «Video completo · En YouTube». Deja `salida/teaser.mp4` y
-  `teaser.md` con su texto. Se publica como Short, Reel y TikTok el día del largo.
+  `teaser.md` con su texto. Se publica como Reel, TikTok y Facebook el día del largo (en una serie anterior al
+  2026-12-05, también como Short): a YouTube va solo el video completo.
 ## Gates
 
 | Gate | Qué exige |
 |---|---|
-| YT1 | Cada escena de cada parte, una vez y en orden, en el capítulo de su parte. Un capítulo por parte, con título de ≤ 60 caracteres. El gancho de la parte 1 se usa. Toda op que no sea usar lleva `razon` |
+| YT1 | Cada escena de cada parte, una vez y en orden, en los capítulos de su parte. Cada parte en uno o más capítulos seguidos (2026-12-05): uno que no es el primero de su parte empieza donde empieza su acto 2 o 3, y así una serie de 2 partes junta los ≥ 3 capítulos de YouTube (el borrador ya los parte); títulos de ≤ 60 caracteres. El gancho de la parte 1 se usa. Toda op que no sea usar lleva `razon` |
 | YT2 | Las marcas del formato corto se quitan. Nada de «Sígueme», «parte» con ordinal, «capítulo» ni anuncios en la voz que queda (en la voz nueva, tampoco P2/META_PROMESA) |
 | YT3 | Puentes de 1–2 oraciones de ≤ 160 caracteres, con hechos `confirmado | una_fuente`, una foto de la serie y un titular de 1–7 palabras. Sus números pasan V2 |
 | YT4 | Cada hecho una vez (`reprise` ≤ 3, con razón). Sin frases de ≥ 8 palabras repetidas. Una presentación y una glosa por persona y por sigla (tras 5 min, un recordatorio es aviso) |

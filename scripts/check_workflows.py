@@ -26,13 +26,13 @@ El sandbox del Workflow no importa módulos, así que hilo.js, dato.js e ideas.j
   W11 (retirado el 2026-11-14 con /noticias y /semana: era el espejo del workflow de noticias; los demás conservan su número)
   W12 historia.js: TIPOS (los de video.py más foto, cita y capitulo), FAMILIAS, VISUALES y PUNTAJES (y los escalares de la
      narración, también EJES_MAX_SERIE y PALABRAS_SERIE de /serie) son espejos literales de
-      scripts/historia.py
+      scripts/historia.py; PARTE_SERIE_MAX_S y PALABRAS_POR_MIN (las partes largas del 2026-12-05), de scripts/video.py
   W13 explica.js: TIPOS (los de video.py más cuenta), FAMILIAS, VISUALES, PUNTAJES y MODELOS son espejos literales de
-      scripts/explica.py, y SEGUN_MAX es su SEGUN_MAX_VIDEO; la tabla MODOS de explica.js (hoy solo explica) tiene las claves
+      scripts/explica.py, SEGUN_MAX es su SEGUN_MAX_VIDEO y PARTE_SERIE_MAX_S el de video.py; la tabla MODOS de explica.js (hoy solo explica) tiene las claves
       de explica.MODOS y, por modo, las mismas familias, visuales, puntajes y ejes_obligatorios
   W14 youtube.js: PUNTAJES y los límites del montaje (PUENTE_ORACIONES, PUENTE_CARACTERES, REPRISE_MAX, REVOZAR_MAX,
       DURACION_MIN/MAX) son espejos literales de scripts/youtube.py
-  W15 video3d.js: ESCENAS_MIN/MAX, GANCHO_VOZ_S y DURACION_MIN_S/MAX_S son espejos de scripts/video3d.py; y ni video3d.js ni
+  W15 video3d.js: ESCENAS_MIN/MAX, GANCHO_VOZ_S, DURACION_MIN_S/MAX_S y DURACION_MAX_PARTE_S son espejos de scripts/video3d.py; y ni video3d.js ni
       plano.js listan a mano tipos del vocabulario de la maqueta (design/sets3d/vocabulario.json): los agentes leen
       `maqueta3d.py catalogo` y el gate valida. Los rangos completos de gates que nombran los workflows, los comandos y las
       guías de /video-3d (C3D1–C3D<N>, M3D1–M3D<N>) son los del código (video3d.C3D_ULTIMO, maqueta3d.M3D_ULTIMO), y las
@@ -276,7 +276,9 @@ def historia_workflow():
                  "EJES_MAX_SERIE": HI.EJES_MAX_SERIE, "PALABRAS_SERIE_MIN": HI.PALABRAS_SERIE[0], "PALABRAS_SERIE_MAX": HI.PALABRAS_SERIE[1],
                  "PALABRAS_CASO_MIN": HI.FORMATOS["historia-caso"]["PALABRAS"][0], "PALABRAS_CASO_MAX": HI.FORMATOS["historia-caso"]["PALABRAS"][1],
                  # SE14 (m132): la última parte suma el resumen; el workflow topa con los mismos números
-                 "RESUMEN_EXTRA_S": HI.RESUMEN_EXTRA_S, "RESUMEN_EXTRA_PAL": round(HI.RESUMEN_EXTRA_S * 145 / 60)}
+                 "RESUMEN_EXTRA_S": HI.RESUMEN_EXTRA_S, "RESUMEN_EXTRA_PAL": round(HI.RESUMEN_EXTRA_S * 145 / 60),
+                 # 2026-12-05: las partes largas (2–3 partes de hasta 6 min) sacan sus palabras de su objetivo
+                 "PARTE_SERIE_MAX_S": HI.VD.PARTE_SERIE_MAX_S, "PALABRAS_POR_MIN": HI.VD.PALABRAS_POR_MIN}
     for nombre, py in escalares.items():
         m = re.search(r"\b%s = (\d+)" % nombre, src)
         if not m:
@@ -297,7 +299,8 @@ def video3d_workflow():
         err("W15 no se pudo importar scripts/video3d.py: %s" % ex)
         return
     escalares = {"ESCENAS_MIN": V3.ESCENAS[0], "ESCENAS_MAX": V3.ESCENAS[1], "GANCHO_VOZ_S": V3.GANCHO_VOZ_S,
-                 "DURACION_MIN_S": V3.DURACION_MIN_S, "DURACION_MAX_S": V3.DURACION_MAX_S}
+                 "DURACION_MIN_S": V3.DURACION_MIN_S, "DURACION_MAX_S": V3.DURACION_MAX_S,
+                 "DURACION_MAX_PARTE_S": V3.DURACION_MAX_PARTE_S}   # 2026-12-05: una parte de serie 3D llega a 6 min
     for nombre, py in escalares.items():
         m = re.search(r"\b%s = ([\d.]+)" % nombre, src)
         if not m:
@@ -438,6 +441,9 @@ def explica_workflow():
     m = re.search(r"\bSEGUN_MAX = (\d+)", src)
     if not m or int(m.group(1)) != EX.SEGUN_MAX_VIDEO:
         err("W13 explica.js SEGUN_MAX = %s ≠ explica.py SEGUN_MAX_VIDEO %s" % (m.group(1) if m else "?", EX.SEGUN_MAX_VIDEO))
+    m = re.search(r"\bPARTE_SERIE_MAX_S = (\d+)", src)
+    if not m or int(m.group(1)) != EX.VD.PARTE_SERIE_MAX_S:
+        err("W13 explica.js PARTE_SERIE_MAX_S = %s ≠ video.py %s" % (m.group(1) if m else "?", EX.VD.PARTE_SERIE_MAX_S))
     # la tabla MODOS: mismas claves y, por modo, las mismas familias, visuales, puntajes y ejes
     js_modos = modos_explica(src)
     if js_modos is None:

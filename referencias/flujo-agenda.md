@@ -9,11 +9,15 @@ qué hora, y qué hay que producir para llenar cada espacio. Comando: `.claude/c
 Sin noticieros: el usuario no los publica (2026-11-03) y `/noticias` y `/semana` se retiraron del framework el
 2026-11-14.
 
-- **A · pieza fuerte**, 09:00: historia, explica, parte de serie, `/video` o `/video-3d`.
+- **A · pieza fuerte**, 09:00: historia, explica, parte de serie, `/video`, `/video-3d` o el video completo de una serie
+  (`youtube`, de `/youtube-long`).
 - **B · pieza corta**, 19:30: «¿Sabías que…?» o departamento.
 - **C · carrusel** (opcional), 13:00.
 
-Como máximo 2 videos al día; cada video va a las cuatro plataformas en 9:16, con su 4:5 al feed.
+Como máximo 2 videos al día; cada video va a las cuatro plataformas en 9:16, con su 4:5 al feed. **Salvo las series
+(2026-12-05)**: una parte de una serie nueva (`/serie` o serie 3D) va a TikTok, Instagram y Facebook, **nunca a YouTube**,
+y el video completo de la serie (`/youtube-long`, 16:9) va **solo a YouTube**. Cada espacio guarda sus `plataformas`
+(`agenda.plataformas_de`: `sin_youtube` en las partes) y AG8 las coteja; `publicado` cierra el espacio con las suyas.
 
 En Facebook, cada video lleva un estilo de descripción que rota (historia, pregunta, dato, lista). La sesión la escribe
 con `agenda.py facebook`, y `metricas.py rendimiento --por estilo_fb` mide cuál rinde.
@@ -23,7 +27,10 @@ con `agenda.py facebook`, y `metricas.py rendimiento --por estilo_fb` mide cuál
 En este orden:
 
 1. Lo listo sin publicar, cruzando `memoria/` con `memoria/metricas.json`: lo corto al B, lo demás al A.
-2. Las partes de `/serie` que ya se pueden publicar (A): la parte N se publica cuando la N+1 tiene el guion aprobado.
+2. Las partes de `/serie` que ya se pueden publicar (A): la parte N se publica cuando la N+1 tiene el guion aprobado. Las
+   partes de una serie 3D entran por el paso 1, en orden de parte. Después, el video completo de una serie ya entregado
+   por `/youtube-long` (`memoria/youtube.json`, estado `publicable`): el primer espacio A libre tras la última parte que
+   esa semana programa.
 3. ≤ 2 fechas del calendario (`ideas/calendario.json`): un dato a «¿Sabías que…?» en el B, un hilo a `/video` en el A,
    nunca antes de su fecha.
 4. El siguiente `/departamento` (B).

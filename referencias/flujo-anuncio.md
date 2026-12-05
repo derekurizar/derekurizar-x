@@ -14,7 +14,8 @@ las plantillas y las marcas viven en `design/anuncios/`.
   «Anuncio», el filo de la tarjeta y el filo del mensaje del cierre. Ninguna paleta lo usa.
 - **Rótulo y pagador a la vista**: «Anuncio» arriba y «Espacio pagado por …» abajo durante toda la pausa (AD4).
 - **Se guarda la versión sin anuncio**: `salida/sin_anuncio/` y `escenas.sin_anuncio.json`.
-- **Los techos de duración de cada flujo miden la historia sin el anuncio**; el de Shorts (180 s) sí lo cuenta (AD2).
+- **Los techos de duración de cada flujo miden la historia sin el anuncio**; el de Shorts (180 s) sí lo cuenta (AD2). Una
+  parte de serie desde el 2026-12-05 no va a YouTube: su techo con el anuncio es el de la parte (360 s).
 - **La voz**: por ahora El Faraon 4 lee la frase (`voz` en la ficha de la marca, cambiable); se graba UNA vez por marca
   (`design/anuncios/marcas/<id>/voz.mp3`) y se reutiliza en cada video. Sin audio grabado, la pausa va con música.
 - **El mensaje del cierre** — «Si quieres anunciarte con nosotros, mándanos mensaje.» (`anuncio.MENSAJE`) — sale bajo
@@ -51,7 +52,7 @@ aparta al menos 6 s).
 | | |
 |---|---|
 | AD1 | Un solo anuncio por video; si `video.json` lo pide, `escenas.json` lo trae |
-| AD2 | 6–10 s; con él, el video no pasa de 180 s |
+| AD2 | 6–10 s; con él, el video no pasa de 180 s (una parte de serie desde el 2026-12-05, de 360 s) |
 | AD3 | Entre el 40 y el 60 %, lejos del gancho, del pago y del cierre |
 | AD4 | Rótulo y «Espacio pagado por …» a la vista |
 | AD5 | Ficha de marca completa, plantilla válida y marca aprobada |

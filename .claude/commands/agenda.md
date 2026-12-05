@@ -19,7 +19,8 @@ publiques: el usuario publica, tú preparas.
    - `python3 scripts/agenda.py plan [--desde AAAA-MM-DD]`. Arma `agenda/<AAAA-Wnn>/agenda.json` y `agenda.md`, llenando
      los espacios así:
      1. lo listo sin publicar (con aviso si se parece a algo publicado hace < 30 días);
-     2. las partes de `/serie` que ya se pueden publicar;
+     2. las partes de `/serie` que ya se pueden publicar (sin YouTube) y, tras ellas, el video completo de la serie (solo
+        YouTube, 16:9);
      3. ≤ 2 fechas del calendario;
      4. el siguiente `/departamento`;
      5. la mezcla de formatos con ≥ 3 historias.
@@ -53,7 +54,8 @@ publiques: el usuario publica, tú preparas.
    - **Producir hoy y mañana**: los comandos exactos, en orden. Lo de mañana, el día de antes, para historia, explica y
      departamento.
    - **Publicar hoy**: lo que imprime `python3 scripts/agenda.py hoy`, que trae:
-     - los archivos (9:16 a TikTok, Reels y Shorts; 4:5 al feed);
+     - los archivos (9:16 a TikTok, Reels y Shorts; 4:5 al feed; una parte de serie, sin YouTube; el video completo de
+       una serie, 16:9 solo a YouTube);
      - los bloques de `caption.md` que hay que copiar tal cual;
      - la pregunta de audiencia de YouTube.
    - Las piezas publicadas solo en algunas plataformas (`incompletas`), por si conviene completarlas.

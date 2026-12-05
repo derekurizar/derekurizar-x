@@ -2269,10 +2269,11 @@ assert S.revisar_invitacion('Sígueme: en la cuarta parte, el juicio.', 3, 3, {}
 assert not S.revisar_invitacion('Sígueme: en la tercera parte te cuento el juicio.', 2, 3, {'siguiente': {'titulo': 'El juicio', 'pregunta': '¿Quién pagó?'}})
 assert S.RE_PARTE1_PERFIL.search('¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.') and not S.RE_PARTE1_PERFIL.search('Serie · Parte 2 de 4: La caída')"
 paso "serie gate: la forma «puente» fuera de /serie → F1 (video.reglas_cierre)" python3 -c "import sys; sys.path.insert(0,'scripts'); import video as V; f=V.reglas_cierre({'tipo':'pregunta','forma':'puente','final':'¿Qué pasará con el lago?','texto':'x. ¿Qué pasará con el lago?'}, {}, {'tema':'el lago'}, [], []); assert any('puente' in x for x in f), f"
-paso "serie plan: 2 partes → SE1; un puente que la parte siguiente no abre → SE2; periodos que se pisan → SE2" python3 -c "
+paso "serie plan: 2 partes en una serie de antes del 2026-12-05 → SE1 (y 4 en una nueva); un puente que la parte siguiente no abre → SE2; periodos que se pisan → SE2" python3 -c "
 import json,sys,copy; sys.path.insert(0,'scripts'); import serie as S
 enc=json.load(open('sesiones/_fixture_serie/encuadre.json'))
-e=copy.deepcopy(enc); e['serie']['partes']=e['serie']['partes'][:2]; assert any(x.startswith('SE1') for x in S.revisar_plan(e,'historia')[0])
+e=copy.deepcopy(enc); e['serie']['partes']=e['serie']['partes'][:2]; assert any(x.startswith('SE1') for x in S.revisar_plan(e,'historia',fecha='2026-11-20')[0])
+e=copy.deepcopy(enc); e['serie']['partes']=e['serie']['partes']+[dict(e['serie']['partes'][-1], n=4)]; assert any(x.startswith('SE1') and 'van 2–3' in x for x in S.revisar_plan(e,'historia',fecha='2026-12-05')[0])
 e=copy.deepcopy(enc); e['serie']['partes'][0]['puente']='¿Quién heredó la receta?'; assert any('SE2' in x and 'no lo abre' in x for x in S.revisar_plan(e,'historia')[0])
 e=copy.deepcopy(enc); e['serie']['partes'][1]['periodo']['desde']='1970'; assert any('se pisan' in x for x in S.revisar_plan(e,'historia')[0])
 assert not S.revisar_plan(enc,'historia')[0]"
@@ -2305,6 +2306,8 @@ PY
     grep -q "FALLA $1" <<<"$out"
   }
   paso "youtube gate: falta una escena de la parte → YT1" yt_neg "YT1" 'M["capitulos"][1]["escenas"].pop(3)'
+  paso "youtube gate: un capítulo que parte una parte fuera de un acto → YT1" yt_neg "YT1 el capítulo «Sigue» parte la parte 1 fuera de un acto" 'c=M["capitulos"][0]; M["capitulos"].insert(1, {"parte": 1, "titulo": "Sigue", "puente": None, "escenas": c["escenas"][4:]}); c["escenas"]=c["escenas"][:4]'
+  paso "youtube: una parte partida donde empieza su acto 2 no falla YT1, y con 2 partes el borrador ya viene partido (2026-12-05)" bash -c "d='$TMP/youtube_acto'; rm -rf \$d; cp -R '$YT' \$d; python3 -c \"import json,sys; p=sys.argv[1]+'/montaje.json'; M=json.load(open(p)); c=M['capitulos'][0]; M['capitulos'].insert(1, {'parte': 1, 'titulo': 'El primer local', 'puente': None, 'escenas': c['escenas'][3:]}); c['escenas']=c['escenas'][:3]; json.dump(M, open(p, 'w'), ensure_ascii=False)\" \$d; ! python3 scripts/youtube.py montaje \$d --check 2>&1 | grep -q 'FALLA YT1' && python3 -c \"import json,sys; B=json.load(open(sys.argv[1]+'/montaje.borrador.json')); assert len(B['capitulos']) >= 3 and [c['parte'] for c in B['capitulos']] == sorted(c['parte'] for c in B['capitulos']), B['capitulos']\" '$YT'"
   paso "youtube gate: el gancho de la parte 2 se usa → YT2" yt_neg "YT2" 'E["P2.e1"]["op"] = "usar"'
   paso "youtube gate: un puente que anuncia («En este capítulo…») → YT2" yt_neg "YT2" 'M["capitulos"][1]["puente"]["texto"] = "En este capítulo te cuento cómo creció la panadería."'
   paso "youtube gate: un puente de tres oraciones y sin hechos → YT3" yt_neg "YT3" 'M["capitulos"][1]["puente"].update(texto="Pasaron los años. El horno siguió. La ciudad creció.", hechos=[])'
@@ -2639,6 +2642,7 @@ paso "núcleo mesa ↔ youtube (m216): mesa.py y mesa_nucleo.py no importan yout
 paso "render de la mesa por tramos con caché (m216, piloto; sin render): los tramos cubren [0, N), cada clip se ve en los mismos cuadros que en el entero, la huella es estable y solo cambia la del tramo mutado, unir suma cuadros y sin --por-tramos el render es el de siempre" python3 scripts/pruebas/mesa_tramos.py
 paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" python3 scripts/pruebas/gates_sin_negativo.py
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
+paso "series largas (2026-12-05): 2–3 partes de hasta 6 min sin YouTube (SE1, SE7, SE8, M16, V5, H35, C3D9, S3D4, AD2, AG8) y lo viejo con sus reglas" python3 scripts/pruebas/series_largas.py
 paso "check_docs.py D0–D7 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
 paso "check_docs.py: cada regla D0–D7 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py

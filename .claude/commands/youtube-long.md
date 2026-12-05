@@ -1,5 +1,5 @@
 ---
-description: Una serie ya entregada convertida en UN video largo 16:9 para YouTube: un montaje que quita lo repetido, une los capítulos y reutiliza la voz grabada; entrega video, miniatura, capítulos, subtítulos y fuentes (uso — /youtube-long &lt;serie|ultima&gt; [sin-voz|fixture])
+description: Una serie ya entregada convertida en UN video largo 16:9 para YouTube (lo único de la serie que va a YouTube: sus partes van a TikTok, Instagram y Facebook): un montaje que quita lo repetido, une los capítulos y reutiliza la voz grabada; entrega video, miniatura, capítulos, subtítulos y fuentes (uso — /youtube-long &lt;serie|ultima&gt; [sin-voz|fixture])
 ---
 
 Argumentos: `$ARGUMENTS`

@@ -38,6 +38,9 @@ const EJES_MAX_SERIE = 5, PALABRAS_SERIE_MIN = 190, PALABRAS_SERIE_MAX = 250   /
 const RESUMEN_EXTRA_S = 30, RESUMEN_EXTRA_PAL = 72   // W12: SE14, la última parte suma el resumen de la serie (historia.aplicar_formato)
 const PALABRAS_CASO_MIN = 290, PALABRAS_CASO_MAX = 350   // W12: FORMATOS['historia-caso'].PALABRAS de historia.py
 const CANDIDATOS = 5, CIERRES_N = 5, GANCHO_USUARIO = 'gu', DURACION_MAX_S = 180
+// 2026-12-05 (usuario): una serie va en 2–3 partes de hasta 6 min y sus partes no van a YouTube; el objetivo de cada parte
+// llega en args.serie.objetivo_s (lo imprime `serie.py parte`) y de él salen sus palabras (video.rangos_parte)
+const PARTE_SERIE_MAX_S = 360, PALABRAS_POR_MIN = 145   // W12: PARTE_SERIE_MAX_S y PALABRAS_POR_MIN de video.py
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3
 
 // ── Argumentos ───────────────────────────────────────────────────────────────
@@ -57,14 +60,26 @@ const HASTA = String(A.hasta || '')
 if (!['', 'consolidar'].includes(HASTA)) throw new Error('args.hasta: "consolidar" (la investigación compartida de /serie) o nada.')
 const SERIE = A.serie && typeof A.serie === 'object' ? A.serie : null
 const PARTE = SERIE && SERIE.parte ? SERIE : null
-if (HASTA && !(SERIE && SERIE.partes)) throw new Error('args.hasta: "consolidar" es de /serie: pasa args.serie = {partes: 3–5 (3–8 con caso: true)}.')
+if (HASTA && !(SERIE && SERIE.partes)) throw new Error('args.hasta: "consolidar" es de /serie: pasa args.serie = {partes: 2–3, objetivo_s, caso?} (una serie anterior al 2026-12-05: 3–5, 3–8 con caso: true, sin objetivo_s).')
 if (DESDE_GANCHOS && !PARTE) throw new Error('args.desde: "ganchos" es de una parte de /serie: pasa args.serie = {parte, de, titulo, siguiente}.')
 const ULTIMA_PARTE = !!(PARTE && PARTE.de && PARTE.parte === PARTE.de)   // SE14: lleva el resumen de la serie (+30 s ≈ 72 palabras, m132)
-const P_MIN = PARTE ? (PARTE.caso ? PALABRAS_CASO_MIN : PALABRAS_SERIE_MIN) : PALABRAS_MIN
-const P_MAX = (PARTE ? (PARTE.caso ? PALABRAS_CASO_MAX : PALABRAS_SERIE_MAX) : PALABRAS_MAX) + (ULTIMA_PARTE ? RESUMEN_EXTRA_PAL : 0)
-const OBJ_S = (PARTE ? (PARTE.caso ? 130 : 90) : 150) + (ULTIMA_PARTE ? RESUMEN_EXTRA_S : 0)
+// una parte de serie nueva (2026-12-05): sus rangos salen de su objetivo, como en video.rangos_parte
+const LARGA = !!(PARTE && Number(PARTE.objetivo_s) > 0), OBJ_PARTE = LARGA ? Number(PARTE.objetivo_s) : 0
+const DURO_PARTE = LARGA ? Math.min(Math.round(OBJ_PARTE * 1.2), PARTE_SERIE_MAX_S) : 0
+const TOPE_PAL = Math.round((PARTE_SERIE_MAX_S - 10) * PALABRAS_POR_MIN / 60)
+const W_PARTE = OBJ_PARTE * PALABRAS_POR_MIN / 60
+const P_MIN = LARGA ? Math.round(W_PARTE * 0.87) : PARTE ? (PARTE.caso ? PALABRAS_CASO_MIN : PALABRAS_SERIE_MIN) : PALABRAS_MIN
+const P_MAX = LARGA ? Math.min(TOPE_PAL, Math.min(Math.round(W_PARTE * 1.13), TOPE_PAL) + (ULTIMA_PARTE ? RESUMEN_EXTRA_PAL : 0))
+  : (PARTE ? (PARTE.caso ? PALABRAS_CASO_MAX : PALABRAS_SERIE_MAX) : PALABRAS_MAX) + (ULTIMA_PARTE ? RESUMEN_EXTRA_PAL : 0)
+const OBJ_S = LARGA ? OBJ_PARTE + (ULTIMA_PARTE ? RESUMEN_EXTRA_S : 0) : (PARTE ? (PARTE.caso ? 130 : 90) : 150) + (ULTIMA_PARTE ? RESUMEN_EXTRA_S : 0)
+const DURACION_MAX_EF = LARGA ? PARTE_SERIE_MAX_S : DURACION_MAX_S
+const DURACION_PARTE = LARGA ? `≈ ${OBJ_PARTE} s (${Math.round(OBJ_PARTE * 0.8)}–${DURO_PARTE}${ULTIMA_PARTE ? `, +${RESUMEN_EXTRA_S} s del resumen sin pasar de ${PARTE_SERIE_MAX_S}` : ''}; una parte larga: va a TikTok, Instagram y Facebook, nunca a YouTube)`
+  : PARTE && PARTE.caso ? '≈ 130 s (115–150)' : '≈ 90 s (75–110)'
+// en modo caso, ≥ 8 hechos por cada 130 s de parte (SE10, serie.minimo_escalado)
+const OBJ_SERIE = SERIE && Number(SERIE.objetivo_s) > 0 ? Number(SERIE.objetivo_s) : 0
+const HECHOS_CASO = OBJ_SERIE ? Math.max(8, Math.ceil(8 * OBJ_SERIE / 130)) : 8
 const EJES_MAX_EF = SERIE && SERIE.partes ? EJES_MAX_SERIE : EJES_MAX
-const MODO_SERIE = SERIE ? ` MODO SERIE (lee «Modo serie» en tu guía y referencias/flujo-serie.md): ${PARTE ? `esta es la PARTE ${PARTE.parte} de ${PARTE.de} («${PARTE.titulo || ''}»), ${PARTE.caso ? '≈ 130 s (115–150; modo caso: cuenta con detalle los hechos que se le repartieron, ≥ 60 % de ellos citados por id en sus escenas, y nada de lo que se reparte a partes siguientes: SE12)' : '≈ 90 s (75–110)'}, contada sola (nada de «como vimos»), solo lo que su periodo cubre; ${PARTE.parte < PARTE.de ? `cierre con forma «puente»: la pregunta que abre la parte ${PARTE.parte + 1} («${(PARTE.siguiente || {}).titulo || ''}»), sin anunciarla en la frase final («en la próxima parte»: P2); DESPUÉS, en cierre.invitacion (aparte de cierre.texto y de la narración), una oración que pide seguir la cuenta y dice qué cuenta la parte ${PARTE.parte + 1}: «Sígueme: en la ${['', '', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava'][PARTE.parte + 1] || ''} parte te cuento …» (SE9: ≤ 18 palabras, sin cifras ni revelaciones); los hilos que siguen abiertos van con pasa_a: ${PARTE.parte + 1}` : 'es la ÚLTIMA: todos los hilos se pagan o se declaran sin respuesta; sin cierre.invitacion'}; captions que abren con «Serie · Parte ${PARTE.parte} de ${PARTE.de}: <título>» y el título de Shorts con «(${PARTE.parte}/${PARTE.de})»${PARTE.parte > 1 ? '; TikTok, Instagram y Facebook llevan además una línea que manda al inicio («¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.»)' : ''} (SE8).` : `la investigación compartida de una serie de ${SERIE.partes} partes.`}` : ''
+const MODO_SERIE = SERIE ? ` MODO SERIE (lee «Modo serie» en tu guía y referencias/flujo-serie.md): ${PARTE ? `esta es la PARTE ${PARTE.parte} de ${PARTE.de} («${PARTE.titulo || ''}»), ${PARTE.caso ? `${DURACION_PARTE}; modo caso: cuenta con detalle los hechos que se le repartieron, ≥ 60 % de ellos citados por id en sus escenas, y nada de lo que se reparte a partes siguientes: SE12` : DURACION_PARTE}, contada sola (nada de «como vimos»), solo lo que su periodo cubre; ${PARTE.parte < PARTE.de ? `cierre con forma «puente»: la pregunta que abre la parte ${PARTE.parte + 1} («${(PARTE.siguiente || {}).titulo || ''}»), sin anunciarla en la frase final («en la próxima parte»: P2); DESPUÉS, en cierre.invitacion (aparte de cierre.texto y de la narración), una oración que pide seguir la cuenta y dice qué cuenta la parte ${PARTE.parte + 1}: «Sígueme: en la ${['', '', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava'][PARTE.parte + 1] || ''} parte te cuento …» (SE9: ≤ 18 palabras, sin cifras ni revelaciones); los hilos que siguen abiertos van con pasa_a: ${PARTE.parte + 1}` : 'es la ÚLTIMA: todos los hilos se pagan o se declaran sin respuesta; sin cierre.invitacion'}; captions ${LARGA ? 'de TikTok, Instagram y Facebook (sin caption.shorts: las partes no van a YouTube) ' : ''}que abren con «Serie · Parte ${PARTE.parte} de ${PARTE.de}: <título>»${LARGA ? '' : ` y el título de Shorts con «(${PARTE.parte}/${PARTE.de})»`}${PARTE.parte > 1 ? '; TikTok, Instagram y Facebook llevan además una línea que manda al inicio («¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.»)' : ''} (SE8).` : `la investigación compartida de una serie de ${SERIE.partes} partes.`}` : ''
 const notas = String(A.notas || '').trim()
 // angulo: lo que el usuario pidió para esta historia (el enfoque, el gancho); manda sobre el criterio de cada agente
 const angulo = String(A.angulo || '').trim()
@@ -314,7 +329,7 @@ const directivaEncuadre = REENCUADRE
     `${PERIODOS_MIN}–${PERIODOS_MAX} periodos (el reparto de los ejes entre investigadores, cada uno con su pregunta), ${EJES_MIN}–${EJES_MAX} ejes con id de 2–6 letras y sus periodos, paleta del tema, dominios_propios (también el sitio de la marca), no_afirma y sensibles. `
 const directivaPlan = SERIE && SERIE.partes
   ? ` PLAN DE LA SERIE (SE1, SE2): además escribe en encuadre.json serie = {partes: [${SERIE.partes} × {n, titulo (≤ 6 palabras), pregunta (la que abre esa parte), periodo {desde, hasta} (AAAA o AAAA-MM: los hechos de esa parte; las partes van en orden y no se pisan), actos (3, como arriba pero de la parte), espina (4 puntos de la parte), hilos (2–4 ids de la parte), revelaciones (2–3 que paga ESA parte), puente (la pregunta que deja abierta y abre la parte siguiente; la última: null)}]}. La parte N+1 abre con el puente de la N. Los ejes cubren TODA la serie (hasta ${EJES_MAX_SERIE}). Corre python3 scripts/serie.py plan ${trabajo} --check hasta 0 fallas.`
-    + (SERIE.caso ? ` MODO CASO (/serie … caso; SE10–SE11; lee «Modo caso» en referencias/flujo-serie.md): las partes van por TEMA, no solo por periodo (los periodos pueden pisarse). serie.columna = los temas del caso en orden (cómo se descubrió, cómo cobraban, quiénes eran, la plaza, la caída, el juicio, lo que quedó…); cada parte lleva tema (uno de la columna) y hechos = [los ids de hechos, cifras y citas que cuenta ESA parte, ≥ 8 hechos; un id en una sola parte] y obligatorio = [los que no pueden faltar]; serie.fuera = {id: motivo} para lo que no entra. ≥ 85 % de lo publicable repartido. Las partes duran ≈ 130 s (115–150).` : '')
+    + (SERIE.caso ? ` MODO CASO (/serie … caso; SE10–SE11; lee «Modo caso» en referencias/flujo-serie.md): las partes van por TEMA, no solo por periodo (los periodos pueden pisarse). serie.columna = los temas del caso en orden (cómo se descubrió, cómo cobraban, quiénes eran, la plaza, la caída, el juicio, lo que quedó…); cada parte lleva tema (uno de la columna) y hechos = [los ids de hechos, cifras y citas que cuenta ESA parte, ≥ ${HECHOS_CASO} hechos; un id en una sola parte] y obligatorio = [los que no pueden faltar]; serie.fuera = {id: motivo} para lo que no entra. ≥ 85 % de lo publicable repartido. Las partes duran ${OBJ_SERIE ? `≈ ${OBJ_SERIE} s (hasta ${PARTE_SERIE_MAX_S})` : '≈ 130 s (115–150)'}.` : '')
   : ''
 const directivaActos = `ACTOS (la espina del documental): actos = exactamente ${ACTOS} {n, nombre: planteamiento | nudo | desenlace, titulo (≤ 4 palabras: es el rótulo), periodo, que_cuenta, termina_en}; ` +
   `espina = {detonante (acto 1), punto_medio (acto 2), climax (acto 2 o 3), resolucion (acto 3)} cada uno {frase, acto, ejes}; hilos = ${HILOS_MIN}–${HILOS_MAX} preguntas que la historia abre y debe pagar o declarar sin respuesta {id: h1…, pregunta, eje}; ` +
@@ -408,7 +423,7 @@ if (PREM && PREM.cambios) log(`Premisas: ${PREM.cambios} textos del encuadre cor
 if (HASTA === 'consolidar' && SERIE && SERIE.caso) {
   phase('Reparto')
   const REP = await conReparacion('Reparto', (fallos) => agentRol(
-    `MODO CASO · REPARTO (lee «Personajes y modo caso» en referencias/roles/historia-editor.md y «Modo caso» en referencias/flujo-serie.md). TRABAJO = ${trabajo} · «${tema}» en ${SERIE.partes} partes de ≈ 130 s. ` +
+    `MODO CASO · REPARTO (lee «Personajes y modo caso» en referencias/roles/historia-editor.md y «Modo caso» en referencias/flujo-serie.md). TRABAJO = ${trabajo} · «${tema}» en ${SERIE.partes} partes de ${OBJ_SERIE ? `≈ ${OBJ_SERIE} s` : '≈ 130 s'}. ` +
       `La investigación ya está consolidada; no investigues ni cambies hechos: solo reparte. Con python3 scripts/historia.py digesto ${trabajo} --para editor (y --para guionista para cifras y citas) escribe en encuadre.json → serie: ` +
       `columna (${SERIE.partes} temas en orden, uno por parte); en cada parte tema (de la columna), hechos (ids de hechos, cifras y citas de ESA parte: ≥ 8 hechos, idealmente 12–20 elementos; un id en una sola parte; puede contar en su tema algo que se reveló después) y obligatorio (3–6 ids); ` +
       `fuera = {id: motivo} para lo que no entra (≥ 85 % de lo publicable repartido o con motivo). Ajusta títulos, preguntas, puentes y revelaciones si no casan con los temas. ` +
@@ -534,7 +549,7 @@ const validarGuion = (r) => {
     ...(r.actos !== ACTOS ? [`${r.actos} actos (van ${ACTOS})`] : []),
     ...(r.palabras < P_MIN - 40 || r.palabras > P_MAX + 30 ? [`${r.palabras} palabras de narración (van ${P_MIN}–${P_MAX})`] : []),
     ...(r.segun > SEGUN_MAX ? [`${r.segun} «según» en voz (van ≤ ${SEGUN_MAX})`] : []),
-    ...(r.estimado_s > DURACION_MAX_S ? [`${r.estimado_s} s estimados (máximo ${DURACION_MAX_S})`] : []),
+    ...(r.estimado_s > DURACION_MAX_EF ? [`${r.estimado_s} s estimados (máximo ${DURACION_MAX_EF})`] : []),
     ...(r.tipos.length !== r.escenas ? [`tipos trae ${r.tipos.length} elementos: debe traer el tipo de CADA escena, en orden (${r.escenas})`] : []),
     ...(r.tipos.length === r.escenas ? r.explica_sin_animacion.filter((n) => r.tipos[n - 1] !== 'explica').map((n) => `la escena ${n} no es explica`) : []),
   ]
@@ -619,7 +634,7 @@ for (let vuelta = 1; vuelta <= VUELTAS + 1; vuelta++) {
       (O ? `${trabajo}/oyente.json (lo que un oyente que SOLO oyó la voz no entendió: cada confusión y cada salto se resuelve con una falta bloquea de H-C3 ` +
            `—H-C2 si es la promesa— con su arreglo exacto, o se justifica en critica.json → oyente_descartadas[]{escena, motivo}; cada pregunta_sin_responder que coincide con un hilo del encuadre ` +
            `no pagado ni declarado es una falta bloquea de H-C3 con escena null que la cite; las demás las descartas con {escena: null, pregunta: «la pregunta literal», motivo}; sus repeticiones las juzgas tú) y ` : '') +
-      `python3 scripts/historia.py digesto ${trabajo} --para critico (la NARRACIÓN DE CORRIDO, la espina, los hilos, la cronología y las revelaciones). Duración objetivo ${PARTE ? (PARTE.caso ? '130 s (115–150)' : '90 s (75–110)') : '150 s (135–165)'}.${MODO_SERIE} ` +
+      `python3 scripts/historia.py digesto ${trabajo} --para critico (la NARRACIÓN DE CORRIDO, la espina, los hilos, la cronología y las revelaciones). Duración objetivo ${PARTE ? DURACION_PARTE : '150 s (135–165)'}.${MODO_SERIE} ` +
       `H-C2: la espina está entera y en orden (detonante cierra el acto 1, punto medio en el 2, clímax y resolución en el 3) y la escena promesa.pago cuenta la revelación promesa.revela; ` +
       `H-C3: cada persona u organización llega presentada y cada hilo se paga o se declara; H-C4 FLUJO (no ritmo): lee la narración de corrido como un texto: ¿una sola voz que cuenta o tarjetas leídas? ` +
       `(bloquea una escena que arranca con un conector hueco, un salto de tiempo o de tema sin decirlo, aperturas repetidas); H-C5: lo una_fuente va con la fuente en pantalla y solo lo en_disputa o de parte se atribuye en voz (≤ ${SEGUN_MAX} «según»); H-C6, legado = gente haciendo algo hoy, no es neutro. ` +

@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""/serie: un tema contado en 3–5 partes de ≈ 90 s, una investigación compartida y un plan versionado. Solo stdlib.
+"""/serie: un tema contado en 2–3 partes de hasta 6 min, una investigación compartida y un plan versionado. Solo stdlib.
+
+Desde el 2026-12-05 (usuario, VD.SERIE_LARGA_DESDE) las partes NO van a YouTube: TikTok, Instagram y Facebook; a YouTube va
+solo el video completo (/youtube-long). Las series empezadas antes conservan sus reglas (3–5 partes de ≈ 90 s, caso 3–8 de
+≈ 130 s, título de Shorts).
 
 Motor: /historia (una historia por periodos) o /explica (un temario: un mecanismo por parte). La serie reutiliza el
 motor entero (editor, investigador y verificador por eje, consolidar, ganchos, guionista, oyente, crítico, voz, render)
 y añade el plan, la cadena de puentes entre partes y los gates SE1–SE9.
 
-Estado de la serie (versionado): series/<fecha>-<slug>/serie.json + serie.md (orden, captions, playlist, qué fijar).
-  {version, slug, tema, motor, fecha, carpeta, trabajo, n_partes, paleta, musica, plan_aprobado, estado,
+Estado de la serie (versionado): series/<fecha>-<slug>/serie.json + serie.md (orden, captions, qué fijar, dónde va).
+  {version, slug, tema, motor, fecha, carpeta, trabajo, n_partes, objetivo_s, paleta, musica, plan_aprobado, estado,
    partes[] {n, titulo, pregunta, periodo {desde, hasta} | mecanismo, puente, hilos[], revelaciones[], estado
    (plan|lista|guion|entregada), trabajo, ruta, duracion_s}, historial[] {version, fecha, nota, partes}}
 
 Subcomandos:
-  preparar TEMA [--partes 3] [--motor historia|explica] [--slug S] [--paleta P] [--carpeta DIR] [--fixture]
+  preparar TEMA [--partes 2|3] [--duracion S] [--caso] [--motor historia|explica] [--slug S] [--paleta P] [--carpeta DIR] [--fixture]
       crea serie.json (estado plan) y el TRABAJO de la investigación compartida (sesiones/serie-<slug>) con el preparar del
-      motor; imprime SERIE y TRABAJO (la última línea).
+      motor; imprime SERIE y TRABAJO (la última línea). --duracion: el objetivo de cada parte (por defecto 240 s, 300 en
+      caso o con 2 partes; de ⌈600/M⌉ a 300 s: partes × objetivo ≥ 600 s para que el video completo llegue a 8 min).
   plan TRABAJO --check [--aprobar]
-      SE1 (3–5 partes, cada una con título, pregunta, periodo o mecanismo, actos y espina, hilos y revelaciones) y SE2 (la
+      SE1 (2–3 partes, cada una con título, pregunta, periodo o mecanismo, actos y espina, hilos y revelaciones) y SE2 (la
       cadena de puentes: el puente de la parte N lo abre la pregunta de la N+1; ningún puente dice un número de una
       revelación de una parte posterior; los periodos van en orden y no se pisan) sobre encuadre.json → serie; con
       --aprobar (el usuario vio el plan) lo marca aprobado. Un plan que cambia sube la versión. Con /historia, además
@@ -26,11 +31,12 @@ Subcomandos:
       reparto de lo publicable del eje por parte (por periodo o por ejes); con --aplicar lo suma a partes[].hechos
       (modo caso). Luego: serie.py plan TRABAJO --check (el plan cambia y se vuelve a aprobar).
   cobertura TRABAJO --check
-      consolida la investigación y comprueba SE3: ≥ 4 hechos publicables por parte (en su periodo; con /explica, ≥ 2
-      afirmaciones o cifras por parte) y la foto del protagonista (/historia).
+      consolida la investigación y comprueba SE3: ≥ 4 hechos publicables por cada 90 s de parte (en su periodo; con
+      /explica, ≥ 2 afirmaciones o cifras) y la foto del protagonista (/historia).
   parte SERIE N
       arma sesiones/serie-<slug>/parte-N: la investigación copiada, el encuadre de la parte, video.json con formato
-      historia-serie | explica-serie (≈ 90 s), la paleta y la música de la serie y la parte siguiente; consolida (una
+      historia-serie | historia-caso | explica-serie y su objetivo_s, la paleta y la música de la serie y la parte
+      siguiente; consolida (una
       parte de /historia solo ve los hechos hasta el fin de su periodo). Imprime el TRABAJO de la parte. Reparte la
       espina por los actos de la parte (punto_medio en el acto 2: m430) y escribe `trabajo` en serie.json ANTES de los
       gates (m432: si fallan, `completa` ya encuentra la parte).
@@ -39,7 +45,8 @@ Subcomandos:
   renombrar SERIE N "<título>"
       cambia el título de la parte N en todos lados (m134): el plan (encuadre.json y serie.json, sube la versión), el
       video.json y el encuadre de la parte, el «siguiente» de la parte anterior y el prefijo de los captions (SE8:
-      «Serie · Parte N de M: <título>», «(N/M)» de Shorts). Lo ya grabado se rehace con historia.py producir.
+      «Serie · Parte N de M: <título>»; en una serie anterior al 2026-12-05, «(N/M)» de Shorts). Lo ya grabado se rehace
+      con historia.py producir.
   completa SERIE --check [--aprobar | --cambios JSON]
       SE17: la serie entera antes de la voz (todas las partes con guion, cruces, puentes, SE20 y H36 de cada parte:
       m429). --cambios {"N": [cambios de historia.py probar], …} prueba los arreglos sobre COPIAS (m434): nada se toca.
@@ -53,9 +60,11 @@ Gates de cada parte (los llama historia.py / explica.py en guion --check):
   SE5 la paleta es la de la serie y la música, de su familia (una pista del tema por parte)
   SE6 cierre «puente» en las partes 1…M−1 (la pregunta que abre la siguiente, sin anunciarla); en la última, ningún
       hilo pasa_a y el cierre no es puente
-  SE7 75–110 s estimados (< 61 s falla; 61–75 aviso)
-  SE8 captions que abren con «Serie · Parte N de M: <título>» y título de Shorts con «(N/M)»; en las partes 2…M, los de
-      TikTok, Instagram y Facebook dicen que la Parte 1 está fijada en el perfil
+  SE7 de 0.8× a 1.2× el objetivo de la parte, nunca más de 360 s (la última suma 30 s de su resumen SE14, con el mismo
+      tope); < 61 s falla. Una serie anterior al 2026-12-05: 75–110 s (caso 115–150)
+  SE8 captions de TikTok, Instagram y Facebook que abren con «Serie · Parte N de M: <título>»; en las partes 2…M dicen que
+      la Parte 1 está fijada en el perfil. Las partes no van a Shorts (sin caption.shorts); una serie anterior al
+      2026-12-05 lleva además el título de Shorts con «(N/M)»
   SE9 partes 1…M−1: cierre.invitacion, la última oración de la voz (tras la frase final): pide seguir la cuenta
       («Sígueme»), nombra la parte siguiente en palabras («en la segunda parte») y dice qué cuenta (comparte una raíz con
       su título o su pregunta); ≤ 18 palabras, sin cifras; en la última parte no hay invitación
@@ -79,11 +88,18 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import video as VD  # noqa: E402
 
 MOTORES = ("historia", "explica")
-PARTES = (3, 5)
-PARTES_CASO = (3, 8)          # modo caso (/serie <tema> 7 caso): un caso complejo contado por temas, más partes y más largas
+# 2026-12-05 (usuario): toda serie va en 2–3 partes de hasta 6 min, y sus partes no van a YouTube (VD.SERIE_LARGA_DESDE);
+# las empezadas antes (La Línea 7 partes, Bancafé 5…) conservan su rango: rango_partes() elige por la fecha de la serie
+PARTES = PARTES_CASO = (2, 3)
+PARTES_ANTES, PARTES_CASO_ANTES = (3, 5), (3, 8)   # modo caso: un caso complejo contado por temas
 FORMATO_DE = {"historia": "historia-serie", "explica": "explica-serie"}
-OBJETIVO_S, DURACION = 90, (75, 110)
+OBJETIVO_S, DURACION = 90, (75, 110)              # una parte de una serie anterior al 2026-12-05
 OBJETIVO_CASO_S, DURACION_CASO = 130, (115, 150)
+# 2026-12-05: el objetivo de cada parte lo fija la serie (preparar --duracion S); por defecto 240 s (300 en caso), y la
+# serie entera junta ≥ VD.SERIE_TOTAL_MIN_S (600 s) para que el montaje de /youtube-long llegue a sus 8 min (YT7). Va de
+# ⌈600/M⌉ (300 con 2 partes, 200 con 3) a VD.PARTE_OBJETIVO_MAX_S (300: su 1.2× es el tope de 360 s)
+OBJETIVO_PARTE_DEF = {"serie": 240, "caso": 300}
+FIXTURE_FECHA = "2026-12-04"   # las maquetas se congelaron con partes de ≈ 90 s: corren con las reglas de antes del 2026-12-05
 DURACION_DE = {"historia-serie": DURACION, "explica-serie": DURACION, "historia-caso": DURACION_CASO}
 INVENTARIO_MIN, HECHOS_CASO_MIN, DENSIDAD_MIN = 0.85, 8, 0.60   # SE10, SE12
 PISO_S = 61
@@ -128,6 +144,48 @@ def rel(p):
 def falla(m):
     print("ERROR:", m, file=sys.stderr)
     return 1
+
+
+# ---------- reglas por fecha (2026-12-05) ----------
+def rango_partes(caso, fecha):
+    """Cuántas partes admite una serie empezada en `fecha`: 2–3 desde el 2026-12-05; antes, 3–5 (caso 3–8)."""
+    if VD.serie_larga(fecha):
+        return PARTES_CASO if caso else PARTES
+    return PARTES_CASO_ANTES if caso else PARTES_ANTES
+
+
+def objetivo_rango(M):
+    """El objetivo de cada parte de una serie de M partes: de ⌈SERIE_TOTAL_MIN_S/M⌉ a PARTE_OBJETIVO_MAX_S."""
+    return -(-VD.SERIE_TOTAL_MIN_S // max(1, M)), VD.PARTE_OBJETIVO_MAX_S
+
+
+def objetivo_defecto(M, caso):
+    return min(VD.PARTE_OBJETIVO_MAX_S, max(OBJETIVO_PARTE_DEF["caso" if caso else "serie"], objetivo_rango(M)[0]))
+
+
+def objetivo_de(S):
+    """El objetivo de las partes de una serie nueva (serie.json → objetivo_s); None en una anterior al 2026-12-05."""
+    if not VD.serie_larga((S or {}).get("fecha")):
+        return None
+    return (S or {}).get("objetivo_s") or objetivo_defecto(len((S or {}).get("partes") or []) or (S or {}).get("n_partes") or 3,
+                                                           (S or {}).get("modo") == "caso")
+
+
+def minimo_escalado(n, base_s, S):
+    """SE3, SE10: un mínimo por parte del formato viejo (n por base_s segundos), escalado al objetivo de una serie nueva."""
+    obj = objetivo_de(S)
+    return VD.escala_parte(n, base_s, obj) if obj else n
+
+
+def rango_parte(st, ultima):
+    """SE7: (mínimo, máximo) estimados de una parte. En una serie nueva salen de su objetivo (VD.rangos_parte) y la última
+    suma su resumen (SE14) sin pasar de VD.PARTE_SERIE_MAX_S; en una anterior, los de su formato (+30 s en la última)."""
+    if VD.serie_larga(st.get("fecha")) and st.get("objetivo_s"):
+        r = VD.rangos_parte(st["objetivo_s"])
+        hi = min(VD.PARTE_SERIE_MAX_S, r["OBJETIVO_DURO_S"] + RESUMEN_EXTRA_S) if ultima else r["OBJETIVO_DURO_S"]
+        return r["OBJETIVO_MIN_S"], hi
+    dur = DURACION_DE.get(st.get("formato"), DURACION)
+    return (dur[0], dur[1] + RESUMEN_EXTRA_S) if ultima else dur
 
 
 def motor_mod(motor):
@@ -190,11 +248,15 @@ def publicable(S, p):
 def escribir_md(ruta, S):
     M = S.get("n_partes") or len(S.get("partes") or [])
     L = ["# Serie · %s" % S.get("tema"), "",
-         "Motor: /%s · %d partes · versión %s del plan%s · paleta %s · música %s" % (
-             S.get("motor"), M, S.get("version"), " (aprobado)" if S.get("plan_aprobado") else " (por aprobar)",
-             S.get("paleta"), S.get("musica")), "",
-         "**Publicación**: la parte N sale cuando la N+1 ya tiene el guion aprobado. Fija la Parte 1 en el perfil y arma una "
-         "playlist (YouTube) o una lista (TikTok) con las partes en orden: «%s»." % S.get("tema"), "",
+         "Motor: /%s · %d partes%s · versión %s del plan%s · paleta %s · música %s" % (
+             S.get("motor"), M, " de ≈ %d s" % objetivo_de(S) if objetivo_de(S) else "", S.get("version"),
+             " (aprobado)" if S.get("plan_aprobado") else " (por aprobar)", S.get("paleta"), S.get("musica")), "",
+         ("**Publicación**: la parte N sale cuando la N+1 ya tiene el guion aprobado. Las partes van a TikTok, Instagram y "
+          "Facebook (9:16 y su 4:5), **nunca a YouTube**: fija la Parte 1 en el perfil y arma una lista (TikTok) con las partes "
+          "en orden: «%s». **A YouTube va solo el video completo**: `/youtube-long %s` cuando todas las partes estén "
+          "entregadas." % (S.get("tema"), S.get("slug")) if VD.serie_larga(S.get("fecha")) else
+          "**Publicación**: la parte N sale cuando la N+1 ya tiene el guion aprobado. Fija la Parte 1 en el perfil y arma una "
+          "playlist (YouTube) o una lista (TikTok) con las partes en orden: «%s»." % S.get("tema")), "",
          "| Parte | Título | Pregunta | Puente | Estado | Publicar |", "|---|---|---|---|---|---|"]
     for p in S.get("partes") or []:
         L.append("| %d de %d | %s | %s | %s | %s | %s |" % (p["n"], M, p.get("titulo") or "", p.get("pregunta") or "",
@@ -225,14 +287,31 @@ def cmd_preparar(a):
     slug = slug_de(a.slug or a.tema)
     if not slug:
         return falla("el tema no da un slug")
-    rango = PARTES_CASO if getattr(a, "caso", False) else PARTES
+    caso = getattr(a, "caso", False)
+    hoy = datetime.date.today().isoformat()
+    ruta_prev = os.path.join(os.path.abspath(a.carpeta or os.path.join(RAIZ, "series", "%s-%s" % (hoy, slug))), "serie.json")
+    # la fecha de la serie decide sus reglas: una serie que se vuelve a preparar conserva la suya; la maqueta, FIXTURE_FECHA
+    fecha = (leer(ruta_prev).get("fecha") if os.path.exists(ruta_prev) else None) or (FIXTURE_FECHA if a.fixture else hoy)
+    rango = rango_partes(caso, fecha)
     if not rango[0] <= a.partes <= rango[1]:
-        print("--partes: %d–%d" % rango, file=sys.stderr)
+        print("--partes: %d–%d (desde el 2026-12-05 toda serie va en 2–3 partes de hasta 6 min)" % rango
+              if VD.serie_larga(fecha) else "--partes: %d–%d" % rango, file=sys.stderr)
         return 2
-    if getattr(a, "caso", False) and a.motor != "historia":
+    if caso and a.motor != "historia":
         print("--caso va con el motor historia", file=sys.stderr)
         return 2
-    hoy = datetime.date.today().isoformat()
+    objetivo = None
+    if VD.serie_larga(fecha):
+        lo, hi = objetivo_rango(a.partes)
+        objetivo = getattr(a, "duracion", None) or objetivo_defecto(a.partes, caso)
+        if not lo <= objetivo <= hi:
+            print("--duracion: %d–%d s por parte con %d partes (las partes juntan ≥ %d s para que el video completo de YouTube "
+                  "llegue a 8 min, y una parte no pasa de %d s)" % (lo, hi, a.partes, VD.SERIE_TOTAL_MIN_S, VD.PARTE_SERIE_MAX_S),
+                  file=sys.stderr)
+            return 2
+    elif getattr(a, "duracion", None):
+        print("--duracion es de las series desde el 2026-12-05 (esta es del %s: sus partes van con su formato)" % fecha, file=sys.stderr)
+        return 2
     carpeta = os.path.abspath(a.carpeta or os.path.join(RAIZ, "series", "%s-%s" % (hoy, slug)))
     trabajo = os.path.abspath(a.trabajo or os.path.join(RAIZ, "sesiones", "serie-" + slug))
     M = motor_mod(a.motor)
@@ -247,6 +326,7 @@ def cmd_preparar(a):
         return rc
     st = VD.estado(trabajo)
     st["serie"] = {"carpeta": rel(carpeta), "partes": a.partes, "motor": a.motor}
+    st["fecha"] = fecha   # las partes la heredan: sus gates van con las reglas de la serie (SERIE_LARGA_DESDE)
     if a.fixture:   # la maqueta no rota contra lo producido (el motor explica se prepara aquí sin --fixture: su maqueta es otra)
         st.update(ganchos_recientes={"familias": [], "visuales": []}, cierres_recientes={"tipos": [], "formas": [], "mecanismos": []},
                   promesas_recientes=[], animaciones_recientes=[])
@@ -260,13 +340,16 @@ def cmd_preparar(a):
             dibujar_fotos(fx, trabajo)
     ruta = os.path.join(carpeta, "serie.json")
     previo = leer(ruta) if os.path.exists(ruta) else {}
-    S = {"version": previo.get("version") or 0, "slug": slug, "tema": a.tema, "motor": a.motor, "fecha": previo.get("fecha") or hoy,
-         "carpeta": rel(carpeta), "trabajo": rel(trabajo), "n_partes": a.partes, "paleta": st.get("paleta"),
+    S = {"version": previo.get("version") or 0, "slug": slug, "tema": a.tema, "motor": a.motor, "fecha": fecha,
+         "carpeta": rel(carpeta), "trabajo": rel(trabajo), "n_partes": a.partes, "objetivo_s": objetivo, "paleta": st.get("paleta"),
          "musica": st.get("musica"), "plan_aprobado": False, "estado": "plan", "partes": previo.get("partes") or [],
          "historial": previo.get("historial") or [], "fixture": bool(a.fixture),
          "modo": "caso" if getattr(a, "caso", False) else "serie"}
     guardar_serie(ruta, S)
-    print("serie «%s» · %d partes · motor /%s · %s" % (a.tema, a.partes, a.motor, rel(ruta)))
+    print("serie «%s» · %d partes%s · motor /%s · %s" % (a.tema, a.partes, " de ≈ %d s (hasta %d s)" % (
+        objetivo, VD.rangos_parte(objetivo)["OBJETIVO_DURO_S"]) if objetivo else "", a.motor, rel(ruta)))
+    if objetivo:   # el Workflow de la investigación (historia.js / explica.js) recibe el objetivo de las partes
+        print("args.serie: %s" % json.dumps({"partes": a.partes, "objetivo_s": objetivo, **({"caso": True} if caso else {})}))
     print("SERIE %s" % rel(carpeta))
     print(rel(trabajo))
     return 0
@@ -288,16 +371,22 @@ def fecha_clave(x):
     return str(x or "").strip()
 
 
-def revisar_plan(enc, motor, M_esperado=None, caso=False):
+def revisar_plan(enc, motor, M_esperado=None, caso=False, fecha=None, objetivo_s=None):
     """SE1 + SE2 sobre encuadre.json → serie.partes. → (fallas, partes normalizadas). En modo caso las partes van por
-    tema: los periodos pueden pisarse (SE2 no lo mira) y el reparto lo revisan SE10–SE11 (revisar_inventario)."""
+    tema: los periodos pueden pisarse (SE2 no lo mira) y el reparto lo revisan SE10–SE11 (revisar_inventario). `fecha`
+    es la de la serie: desde el 2026-12-05, 2–3 partes que juntan ≥ SERIE_TOTAL_MIN_S con su objetivo (sin fecha, las
+    reglas nuevas)."""
     f = []
     partes = ((enc.get("serie") or {}).get("partes")) or []
-    rango = PARTES_CASO if caso else PARTES
+    rango = rango_partes(caso, fecha)
     if not rango[0] <= len(partes) <= rango[1]:
-        return ["SE1 encuadre.serie.partes: %d partes (van %d–%d)" % (len(partes), *rango)], []
+        return ["SE1 encuadre.serie.partes: %d partes (van %d–%d%s)" % (
+            len(partes), *rango, "; desde el 2026-12-05 una serie va en 2–3 partes de hasta 6 min" if VD.serie_larga(fecha) else "")], []
     if M_esperado and len(partes) != M_esperado:
         f.append("SE1 el plan trae %d partes y la serie se preparó con %d (serie.py preparar --partes)" % (len(partes), M_esperado))
+    if VD.serie_larga(fecha) and objetivo_s and len(partes) * objetivo_s < VD.SERIE_TOTAL_MIN_S:
+        f.append("SE1 %d partes de ≈ %d s juntan %d s: van ≥ %d s para que el video completo de YouTube (/youtube-long) llegue a "
+                 "8 min (serie.py preparar --duracion)" % (len(partes), objetivo_s, len(partes) * objetivo_s, VD.SERIE_TOTAL_MIN_S))
     # la promesa de la serie ENTERA (2026-11-10): la pregunta que se responde al terminar las M partes. La parte 1 la
     # dice y la última la responde (SE18); en pantalla sale solo en ese pago (P6)
     prom = (enc.get("serie") or {}).get("promesa") or {}
@@ -389,7 +478,7 @@ def revisar_plan(enc, motor, M_esperado=None, caso=False):
     return f, norm
 
 
-def revisar_inventario(enc, H):
+def revisar_inventario(enc, H, hechos_min=HECHOS_CASO_MIN):
     """SE10 inventario y SE11 columna (modo caso). SE10: cada hecho, cifra o cita publicable de la investigación va a
     una parte (`partes[].hechos`, ids) o a `serie.fuera` {id: motivo}; ≥ 85 % repartido y ≥ 8 hechos por parte; un id
     no se reparte en dos partes. SE11: `serie.columna` (los temas del caso, en orden) y cada parte declara su `tema`
@@ -408,8 +497,8 @@ def revisar_inventario(enc, H):
                 f.append("SE10 «%s» está en las partes %s y %s: cada id va a una sola parte" % (i, vistos[i], p.get("n")))
             vistos.setdefault(i, p.get("n"))
         n_h = sum(1 for i in p.get("hechos") or [] if pub.get(i) == "hechos")
-        if n_h < HECHOS_CASO_MIN:
-            f.append("SE10 parte %s: %d hechos repartidos (van ≥ %d)" % (p.get("n"), n_h, HECHOS_CASO_MIN))
+        if n_h < hechos_min:
+            f.append("SE10 parte %s: %d hechos repartidos (van ≥ %d)" % (p.get("n"), n_h, hechos_min))
     sin = [i for i in pub if i not in vistos and i not in fuera]
     cubierto = (len(pub) - len(sin)) / max(1, len(pub))
     if cubierto < INVENTARIO_MIN:
@@ -490,12 +579,12 @@ def cmd_plan(a):
     if not os.path.exists(enc_r):
         return falla("falta %s (el editor escribe el encuadre con el plan de la serie)" % rel(enc_r))
     caso = S.get("modo") == "caso"
-    f, norm = revisar_plan(leer(enc_r), S["motor"], S.get("n_partes"), caso=caso)
+    f, norm = revisar_plan(leer(enc_r), S["motor"], S.get("n_partes"), caso=caso, fecha=S.get("fecha"), objetivo_s=objetivo_de(S))
     if S["motor"] == "historia" and not f:   # m420: con SE1 en 0 (actos y espina presentes), H8 de cada parte
         f += h8_partes(leer(enc_r), caso=caso)
     if caso:
         hj = os.path.join(trabajo, "historia.json")
-        f += revisar_inventario(leer(enc_r), leer(hj) if os.path.exists(hj) else {})
+        f += revisar_inventario(leer(enc_r), leer(hj) if os.path.exists(hj) else {}, minimo_escalado(HECHOS_CASO_MIN, OBJETIVO_CASO_S, S))
     for x in f:
         print("FALLA", x)
     if f:
@@ -625,20 +714,22 @@ def cmd_cobertura(a):
     f = []
     if S["motor"] == "historia":
         H = leer(os.path.join(trabajo, "historia.json"))
+        minimo = minimo_escalado(HECHOS_POR_PARTE, OBJETIVO_S, S)   # 4 por cada 90 s de parte
         for p in S["partes"]:
             n = sum(1 for h in H["hechos"] if en_periodo(h.get("fecha"), p.get("periodo") or {}))
             print("parte %d · %s · %d hechos en %s–%s" % (p["n"], p["titulo"], n, (p.get("periodo") or {}).get("desde"), (p.get("periodo") or {}).get("hasta")))
-            if n < HECHOS_POR_PARTE:
+            if n < minimo:
                 f.append("SE3 parte %d: %d hechos publicables en su periodo (van ≥ %d): investiga más ese periodo o júntala con otra"
-                         % (p["n"], n, HECHOS_POR_PARTE))
+                         % (p["n"], n, minimo))
     else:
         E = leer(os.path.join(trabajo, "explicacion.json")) if os.path.exists(os.path.join(trabajo, "explicacion.json")) else {}
         items = (E.get("afirmaciones") or []) + (E.get("cifras") or [])
+        minimo = minimo_escalado(AFIRMACIONES_POR_PARTE, OBJETIVO_S, S)
         for p in S["partes"]:
             n = sum(1 for x in items if x.get("eje") in (p.get("ejes") or []))
             print("parte %d · %s · %d afirmaciones o cifras" % (p["n"], p["titulo"], n))
-            if n < AFIRMACIONES_POR_PARTE:
-                f.append("SE3 parte %d: %d afirmaciones o cifras verificadas para su mecanismo (van ≥ %d)" % (p["n"], n, AFIRMACIONES_POR_PARTE))
+            if n < minimo:
+                f.append("SE3 parte %d: %d afirmaciones o cifras verificadas para su mecanismo (van ≥ %d)" % (p["n"], n, minimo))
     for x in f:
         print("FALLA", x)
     st = VD.estado(trabajo)   # consolidar fija la paleta del encuadre: la de toda la serie
@@ -732,7 +823,7 @@ def cmd_parte(a):
     st.pop("serie", None)
     st.update({"slug": "%s-parte-%d" % (S["slug"], a.n), "hilo": rel(os.path.join(destino, "base")),
                "formato": "historia-caso" if S.get("modo") == "caso" else FORMATO_DE[S["motor"]],
-               "objetivo_s": OBJETIVO_CASO_S if S.get("modo") == "caso" else OBJETIVO_S, "piso_s": PISO_S,
+               "objetivo_s": objetivo_de(S) or (OBJETIVO_CASO_S if S.get("modo") == "caso" else OBJETIVO_S), "piso_s": PISO_S,
                **({"duracion": "explica-serie"} if S["motor"] == "explica" else {}),
                "paleta": S["paleta"], "musica": musica_parte, "musica_forzada": musica_parte,
                "serie": {"carpeta": S["carpeta"], "slug": S["slug"], "parte": a.n, "de": M, "titulo": plan.get("titulo"),
@@ -763,8 +854,13 @@ def cmd_parte(a):
     p.update(estado="lista" if p.get("estado") in (None, "plan") else p["estado"], trabajo=rel(destino))
     S["estado"] = "en_produccion"
     guardar_serie(ruta, S)
-    print("parte %d de %d · «%s» · formato %s · paleta %s · música %s%s" % (a.n, M, plan.get("titulo"), st["formato"], S["paleta"],
-                                                                       S["musica"], " · siguiente: «%s»" % sig["titulo"] if sig else " · última"))
+    print("parte %d de %d · «%s» · formato %s · objetivo %d s (hasta %d) · paleta %s · música %s%s" % (
+        a.n, M, plan.get("titulo"), st["formato"], st["objetivo_s"], rango_parte(st, sig is None)[1], S["paleta"], S["musica"],
+        " · siguiente: «%s»" % sig["titulo"] if sig else " · última"))
+    if objetivo_de(S):   # el Workflow saca de aquí el rango de palabras de la parte (historia.js / explica.js)
+        print("args.serie: %s" % json.dumps({"parte": a.n, "de": M, "titulo": plan.get("titulo"), "objetivo_s": st["objetivo_s"],
+                                              "siguiente": {"n": sig["n"], "titulo": sig["titulo"]} if sig else None,
+                                              **({"caso": True} if S.get("modo") == "caso" else {})}, ensure_ascii=False))
     print(rel(destino))
     return 0
 
@@ -805,9 +901,7 @@ def revisar_parte(g, st, trabajo):
             f.append("SE6 la última parte no pasa hilos (%s): se pagan o se declaran sin respuesta" % ", ".join(hilos_pasan))
     f += revisar_invitacion(inv, n, M, ser)
     est = sum(VD.segundos_voz(t) for t in voces) + VD.COLA * (len(escenas) + 1)
-    dur_r = DURACION_DE.get(st.get("formato"), DURACION)
-    if n and M and n == M:   # SE14: el resumen de la última parte se suma al límite
-        dur_r = (dur_r[0], dur_r[1] + RESUMEN_EXTRA_S)
+    dur_r = rango_parte(st, bool(n and M and n == M))   # SE14: el resumen de la última parte se suma al límite
     if est < PISO_S:
         f.append("SE7 la parte dura ≈ %.0f s estimados: menos de %d s no cuenta para Creator Rewards; van %d–%d" % (est, PISO_S, *dur_r))
     elif est < dur_r[0]:
@@ -845,7 +939,7 @@ def revisar_parte(g, st, trabajo):
             f.append("SE8 caption.%s de la parte %d: una línea que mande al inicio («¿Llegaste por aquí? La Parte 1 está "
                      "fijada en mi perfil»): quien no vio la Parte 1 la busca ahí" % (k, n))
     sh = (cap.get("shorts") or "").splitlines()[0] if cap.get("shorts") else ""
-    if "(%d/%d)" % (n or 0, M or 0) not in sh:
+    if not VD.serie_larga(st.get("fecha")) and "(%d/%d)" % (n or 0, M or 0) not in sh:   # desde el 2026-12-05 no van a Shorts
         f.append("SE8 el título de Shorts (1.ª línea de caption.shorts) lleva «(%d/%d)»" % (n or 0, M or 0))
     f += citas_repetidas(g, n, trabajo)
     f19 = fotos_repetidas(g, n, trabajo)
@@ -1732,9 +1826,13 @@ def revisar_serie(S, raiz_rel=None):
     if S.get("motor") not in MOTORES:
         f.append("M16 motor %r (historia|explica)" % S.get("motor"))
     ps = S.get("partes") or []
-    rango = PARTES_CASO if S.get("modo") == "caso" else PARTES
+    rango = rango_partes(S.get("modo") == "caso", S.get("fecha"))
     if ps and not rango[0] <= len(ps) <= rango[1]:
         f.append("M16 %d partes (van %d–%d)" % (len(ps), *rango))
+    if VD.serie_larga(S.get("fecha")) and S.get("objetivo_s") is not None:
+        lo, hi = objetivo_rango(len(ps) or S.get("n_partes") or 3)
+        if not (isinstance(S["objetivo_s"], int) and lo <= S["objetivo_s"] <= hi):
+            f.append("M16 objetivo_s %r (van %d–%d s por parte con %d partes)" % (S["objetivo_s"], lo, hi, len(ps) or S.get("n_partes") or 3))
     for i, p in enumerate(ps, 1):
         if p.get("n") != i:
             f.append("M16 partes[%d].n = %r" % (i - 1, p.get("n")))
@@ -1760,8 +1858,10 @@ def main():
     sub = ap.add_subparsers(dest="cmd")
     q = sub.add_parser("preparar")
     q.add_argument("tema")
-    q.add_argument("--partes", type=int, default=3)
-    q.add_argument("--caso", action="store_true", help="modo caso: 3–8 partes de ≈ 130 s repartidas por temas (SE10–SE12)")
+    q.add_argument("--partes", type=int, default=3, help="2–3 (desde el 2026-12-05; antes 3–5, caso 3–8)")
+    q.add_argument("--duracion", type=int, help="el objetivo de cada parte en segundos (por defecto 240; 300 en caso o con 2 "
+                   "partes): de ⌈600/partes⌉ a 300, y nunca más de 360 s reales")
+    q.add_argument("--caso", action="store_true", help="modo caso: un caso complejo repartido por temas (SE10–SE12), 2–3 partes")
     q.add_argument("--motor", choices=MOTORES, default="historia")
     q.add_argument("--slug")
     q.add_argument("--paleta")

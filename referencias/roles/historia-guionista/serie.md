@@ -2,16 +2,18 @@
 
 > Parte de `referencias/roles/historia-guionista.md` (léelo primero); aquí está solo lo de este modo.
 
-La parte dura ≈ 90 s (190–250 palabras; H15 con el formato `historia-serie`) y solo ve los hechos hasta el fin de su
-periodo. Se entiende sola (SE4): quien llega por la parte 3 no vio las otras, así que lo que hace falta lo cuentas en una
+La parte dura su objetivo (`video.json → objetivo_s`, 240 s por defecto: 505–655 palabras, hasta 360 s; el digesto y la
+directiva dan su rango; H15 con el formato `historia-serie` o `historia-caso`; en una serie anterior al 2026-12-05,
+≈ 90 s y 190–250 palabras) y solo ve los hechos hasta el fin de su periodo. Una parte larga es casi una historia entera:
+su propio arco de tres actos, con tensión que se abre y se paga en cada tercio (H25). Se entiende sola (SE4): quien llega por la parte 3 no vio las otras, así que lo que hace falta lo cuentas en una
 oración, sin «como vimos» ni «en la parte anterior». En las partes 1…M−1 el cierre es `tipo: pregunta` (o remate) con
 `forma: "puente"`: la frase final deja la pregunta del puente del plan, que abre la parte siguiente, sin anunciarla
 («en la próxima parte» lo rechazan P2 y F9). Después, en `cierre.invitacion` (aparte de `cierre.texto` y de la
 narración), una oración que pide seguir la cuenta y dice qué cuenta la parte siguiente: «Sígueme: en la segunda parte te
 cuento cómo …» (SE9: «Sígueme», la parte en palabras, su tema, ≤ 18 palabras, sin cifras ni revelaciones); un hilo que sigue abierto va `{id, pasa_a: N+1}` (H17). En la última, todos
 los hilos se pagan o se declaran sin respuesta y el cierre es legado o consecuencia. Captions: TikTok, Instagram y
-Facebook abren con «Serie · Parte N de M: <título>»; el título de Shorts lleva «(N/M)»; desde la parte 2, esos tres
-captions llevan una línea que manda al inicio («¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.») (SE8). La
+Facebook abren con «Serie · Parte N de M: <título>»; **sin `caption.shorts`** (las partes no van a YouTube; en una serie
+anterior al 2026-12-05, el título de Shorts lleva «(N/M)»); desde la parte 2, esos tres captions llevan una línea que manda al inicio («¿Llegaste por aquí? La Parte 1 está fijada en mi perfil.») (SE8). La
 última parte no lleva invitación. El chip «Parte N de M» y la
 línea «Parte N+1 · título» del cierre los pone el script.
 

@@ -80,7 +80,15 @@ REDES = [{"red": "tiktok", "nombre": "TikTok", "handle": "@derekurizargt"},
 PLATAFORMAS = (("tiktok", "TikTok"), ("instagram", "Instagram Reels (y feed con video_4x5.mp4)"),
                ("facebook", "Facebook Reels (y feed con video_4x5.mp4)"), ("shorts", "YouTube Shorts"))
 SHORTS_MAX_S, SHORTS_TITULO = 180, 100
-VELOCIDAD = 1.1      # la voz se acelera con atempo (sin cambiar el tono); los tiempos de Scribe se dividen igual
+# Series (decisión del usuario, 2026-12-05): una serie (/serie y la serie 3D) va en 2–3 partes de hasta 6 min y sus partes
+# NO se suben a YouTube: van a TikTok, Instagram y Facebook; a YouTube va solo el video completo (/youtube-long, 16:9).
+# Lo empezado antes de SERIE_LARGA_DESDE sigue con sus reglas (3–5 o 3–8 partes, 180 s, caption de Shorts).
+SERIE_LARGA_DESDE = "2026-12-05"
+PARTE_SERIE_MAX_S = 360          # el tope de una parte, con el resumen SE14 y un anuncio incluidos
+SERIE_TOTAL_MIN_S = 600          # partes × objetivo: el montaje de /youtube-long llega a sus 8 min (YT7) tras los cortes
+PALABRAS_POR_MIN = 145           # la voz real (medido en /historia: 416 palabras en 172 s)
+PARTE_OBJETIVO_MAX_S = 300       # el objetivo de una parte: su 1.2× (el máximo que el gate deja pasar) es el tope de 360 s
+VELOCIDAD = 1.1     # la voz se acelera con atempo (sin cambiar el tono); los tiempos de Scribe se dividen igual
 # SE14 (/serie, 2026-11-07): la escena `resumen_serie` de la última parte repasa toda la serie en 20–30 s de voz: no cuenta
 # como explica en V1, tiene su propio rango de caracteres y su duración se suma al presupuesto de V4
 RESUMEN_SERIE_CARACTERES = (300, 480)
@@ -787,6 +795,46 @@ def estado(trabajo):
     global TRABAJO_ACTUAL
     TRABAJO_ACTUAL = trabajo
     return leer(os.path.join(trabajo, "video.json"))
+
+
+def serie_larga(fecha):
+    """¿Una serie (o su parte) empezada en `fecha` va con las reglas del 2026-12-05 (2–3 partes de hasta 6 min, sin Shorts)?"""
+    return str(fecha or "9") >= SERIE_LARGA_DESDE
+
+
+def es_parte_serie(st):
+    """¿El TRABAJO (su video.json) es una parte de una serie nueva? Esas partes no van a YouTube (SERIE_LARGA_DESDE)."""
+    ser = (st or {}).get("serie")
+    return isinstance(ser, dict) and bool(ser.get("de")) and serie_larga((st or {}).get("fecha"))
+
+
+def plataformas_de(st):
+    """Las plataformas (clave, nombre) del caption de un TRABAJO: sin Shorts en una parte de serie nueva."""
+    return tuple(p for p in PLATAFORMAS if not (p[0] == "shorts" and es_parte_serie(st)))
+
+
+def rangos_parte(objetivo_s):
+    """Los rangos de una parte de serie nueva (2026-12-05) salen de su objetivo (video.json → objetivo_s): mínimo 0.8×,
+    aviso 1.1×, falla min(1.2×, PARTE_SERIE_MAX_S); palabras a PALABRAS_POR_MIN (aviso −13 %/+13 %, falla −22 %/+17 %),
+    nunca más de las que caben en el tope. Las mismas claves que los FORMATOS de historia.py."""
+    s = int(objetivo_s)
+    duro = min(round(s * 1.2), PARTE_SERIE_MAX_S)
+    w = s * PALABRAS_POR_MIN / 60.0
+    tope = round((PARTE_SERIE_MAX_S - 10) * PALABRAS_POR_MIN / 60.0)   # ≈ 10 s de colas entre escenas
+    return {"OBJETIVO_S": s, "OBJETIVO_MIN_S": round(s * 0.8), "OBJETIVO_AVISO_S": min(round(s * 1.1), duro),
+            "OBJETIVO_DURO_S": duro, "PALABRAS": (round(w * 0.87), min(round(w * 1.13), tope)),
+            "PALABRAS_DURO": (round(w * 0.78), min(round(w * 1.17), tope))}
+
+
+def escala_parte(n, base_s, objetivo_s):
+    """Un mínimo (o un tope) que en el formato viejo valía `n` para `base_s` segundos, llevado al objetivo de la parte."""
+    return max(int(n), math.ceil(n * float(objetivo_s) / float(base_s)))
+
+
+def escenas_max_parte(objetivo_s, base=19):
+    """Escenas de una parte nueva: las 19 de /historia valen para ≈ 170 s (el tope de 20 nodos ya no aplica: la voz va por
+    secuencias de ≤ 5 escenas y en lotes de ≤ 3 nodos; referencias/fragmentos/voz-mcp.md)."""
+    return max(base, math.ceil(base * rangos_parte(objetivo_s)["OBJETIVO_DURO_S"] / 170.0))
 
 
 def fotos_trabajo(trabajo=None):
@@ -2839,11 +2887,11 @@ def cmd_guion(a):
     cierre_pantalla = " ".join([ct, " ".join(cierre.get("resumen") or []), fin])
     if PROHIBIDO_CIERRE.search(cierre_pantalla):
         fallas.append("V5 el cierre no menciona fuentes, el hilo, la marca ni «sígueme» (va solo en pantalla)")
-    for k, _ in PLATAFORMAS:
+    for k, _ in plataformas_de(st):   # una parte de serie nueva no va a Shorts: no se pide caption.shorts (2026-12-05)
         if not ((g.get("caption") or {}).get(k) or "").strip():
             fallas.append("V5 falta caption.%s" % k)
     sh = ((g.get("caption") or {}).get("shorts") or "").strip()
-    if sh:
+    if sh and not es_parte_serie(st):
         titulo = sh.splitlines()[0].strip()
         if len(titulo) > SHORTS_TITULO:
             fallas.append("V5 caption.shorts: la primera línea es el título de YouTube (≤ %d caracteres; llegó %d)" % (SHORTS_TITULO, len(titulo)))
@@ -6080,13 +6128,17 @@ def titulo_para_teclear(cap, clave=None, tope=TECLEAR_MAX):
     return titulo, (trae(titulo) if claves else None)
 
 
-def escribir_caption(ruta, cap, redes, dur, clave=None):
+def escribir_caption(ruta, cap, redes, dur, clave=None, plataformas=None):
     """caption.md: arriba, el título corto para quien lo teclea (m215) y la palabra clave si el guion la trae; después, una
-    sección por plataforma (PLATAFORMAS). Un guion anterior a los cuatro captions toma el de TikTok para Instagram y Shorts."""
+    sección por plataforma (`plataformas`, por defecto PLATAFORMAS; una parte de serie nueva va sin Shorts: plataformas_de).
+    Un guion anterior a los cuatro captions toma el de TikTok para Instagram y Shorts."""
+    plataformas = tuple(plataformas or PLATAFORMAS)
+    con_shorts = any(k == "shorts" for k, _ in plataformas)
     tk = (cap.get("tiktok") or "").strip()
-    txt = {"tiktok": tk, "instagram": (cap.get("instagram") or tk).strip(), "facebook": (cap.get("facebook") or tk).strip(),
-           "shorts": (cap.get("shorts") or titulo_shorts(tk)).strip()}
-    if txt["shorts"] and len(txt["shorts"].splitlines()) == 1 and len(tk.splitlines()) > 1:
+    txt = {"tiktok": tk, "instagram": (cap.get("instagram") or tk).strip(), "facebook": (cap.get("facebook") or tk).strip()}
+    if con_shorts:
+        txt["shorts"] = (cap.get("shorts") or titulo_shorts(tk)).strip()
+    if con_shorts and txt["shorts"] and len(txt["shorts"].splitlines()) == 1 and len(tk.splitlines()) > 1:
         # un Short con solo el título se publica sin descripción: lleva el cuerpo del caption de TikTok (y, en una serie,
         # su línea «La Parte 1 está fijada en mi perfil»)
         txt["shorts"] += "\n" + "\n".join(tk.splitlines()[1:])
@@ -6097,21 +6149,25 @@ def escribir_caption(ruta, cap, redes, dur, clave=None):
         # m215: quien publica desde el teléfono suele teclear; que al menos teclee esto (corto, sin signos raros, con la
         # palabra que la gente busca). Va antes de todo y fuera de las secciones «## <app>» (agenda.py y metricas.py las leen)
         partes += ["**Si lo vas a teclear** (en vez de copiar y pegar el bloque de la app): escribe este título tal cual. "
-                   "Tiene %d caracteres (máximo %d), sin comillas ni rayas, y las cifras van en dígitos; en YouTube añádele #Shorts."
-                   % (len(titulo), TECLEAR_MAX), "```", titulo, "```"]
+                   "Tiene %d caracteres (máximo %d), sin comillas ni rayas, y las cifras van en dígitos%s."
+                   % (len(titulo), TECLEAR_MAX, "; en YouTube añádele #Shorts" if con_shorts else ""), "```", titulo, "```"]
         if claves:
             partes += ["Palabra clave (que no falte al teclear): **%s**%s" % (
                 claves[0], "" if con_clave else " · el título corto no la trae: escríbela también")]
         partes += [""]
-    partes += ["Un solo video para las cuatro apps: **video.mp4** (9:16). Para el feed de Facebook e Instagram, "
+    partes += ["Un solo video para las %s apps: **video.mp4** (9:16). Para el feed de Facebook e Instagram, "
               "**video_4x5.mp4**. Miniatura: una de las portada_*.png (lo importante queda en el 3:4 central, que es lo "
-              "que muestran las cuadrículas de perfil).", "",
-              # m059 (/analyze-improve 2026-11-03): 17 de 20 piezas se publicaron con un título escrito a mano, sin las
-              # palabras de búsqueda y con erratas del autocorrector («confundador», «coñac de fuego»)
-              "**Antes de publicar** (referencias/analisis/publicacion.md): copia el bloque de cada app tal cual (no lo "
-              "reescribas en el teléfono: el autocorrector cambia palabras); en YouTube Studio → Audiencia responde «No, no "
-              "está hecho para niños» (sin respuesta, el Short no se distribuye); una sola subida por app.", ""]
-    for k, nombre in PLATAFORMAS:
+              "que muestran las cuadrículas de perfil)." % ("cuatro" if con_shorts else "tres"), ""]
+    if not con_shorts:   # una parte de serie (2026-12-05): a YouTube va solo el video completo
+        partes += ["**Parte de una serie: no se sube a YouTube** (ni como Short). A YouTube va solo el video completo de la "
+                   "serie (`/youtube-long`), cuando todas las partes estén entregadas.", ""]
+    # m059 (/analyze-improve 2026-11-03): 17 de 20 piezas se publicaron con un título escrito a mano, sin las palabras de
+    # búsqueda y con erratas del autocorrector («confundador», «coñac de fuego»)
+    partes += ["**Antes de publicar** (referencias/analisis/publicacion.md): copia el bloque de cada app tal cual (no lo "
+               "reescribas en el teléfono: el autocorrector cambia palabras); %suna sola subida por app." % (
+                   "en YouTube Studio → Audiencia responde «No, no está hecho para niños» (sin respuesta, el Short no se "
+                   "distribuye); " if con_shorts else ""), ""]
+    for k, nombre in plataformas:
         partes += ["## " + nombre]
         if k == "shorts":
             partes += ["Título (primera línea, ≤ %d caracteres) y descripción." % SHORTS_TITULO]
@@ -6137,7 +6193,7 @@ def cmd_montar(a):
             sal = os.path.join(trabajo, "salida")
             redes = " · ".join("%s %s" % (r["nombre"], r["handle"]) for r in REDES)
             escribir_caption(os.path.join(sal, "caption.md"), g["caption"], redes, ffprobe_dur(os.path.join(sal, "video.mp4")),
-                             g.get("palabra_clave") or st.get("palabra_clave"))
+                             g.get("palabra_clave") or st.get("palabra_clave"), plataformas_de(st))
             if mesa("portada", trabajo):
                 return falla("la portada de la mesa no se dibujó")
         return 0
@@ -6268,7 +6324,8 @@ def cmd_montar(a):
     # subtítulos, caption y portada
     open(os.path.join(sal, "subtitulos.srt"), "w", encoding="utf-8").write(texto_srt(E["escenas"], offs))
     redes = " · ".join("%s %s" % (r["nombre"], r["handle"]) for r in REDES)
-    escribir_caption(os.path.join(sal, "caption.md"), g["caption"], redes, ffprobe_dur(video), g.get("palabra_clave") or st.get("palabra_clave"))
+    escribir_caption(os.path.join(sal, "caption.md"), g["caption"], redes, ffprobe_dur(video), g.get("palabra_clave") or st.get("palabra_clave"),
+                     plataformas_de(st))
     e1 = E["escenas"][0]
     if e1.get("tipo") in ("gancho", "golpe"):  # la portada se lee en silencio: cifra completa, línea entera y el visual completo
         fin_visual = max([x["t"] for x in e1.get("eventos") or [] if x["tipo"] in ("desborde_fin", "pareja_fin", "destacadas_fin", "pin_fin")] or [0])
@@ -7102,9 +7159,13 @@ def cmd_entregar(a):
         r = subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "animaciones.py"), "--registrar", aid, "--video", st["slug"]],
                            capture_output=True, text=True)
         print(r.stdout.strip() if r.returncode == 0 else "AVISO no se sumó el uso de «%s» al catálogo: %s" % (aid, r.stdout.strip()))
-    print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Shorts) + video_4x5.mp4 (feed) · caption.md con %d "
-          "plataformas" % (rel(destino), entrega["duracion_s"], len(PLATAFORMAS)))
-    if entrega["duracion_s"] > SHORTS_MAX_S:
+    if es_parte_serie(st):   # 2026-12-05: las partes no van a YouTube; a YouTube, solo el video completo (/youtube-long)
+        print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Facebook) + video_4x5.mp4 (feed) · caption.md con %d "
+              "plataformas · parte de serie: no va a YouTube" % (rel(destino), entrega["duracion_s"], len(plataformas_de(st))))
+    else:
+        print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Shorts) + video_4x5.mp4 (feed) · caption.md con %d "
+              "plataformas" % (rel(destino), entrega["duracion_s"], len(PLATAFORMAS)))
+    if entrega["duracion_s"] > SHORTS_MAX_S and not es_parte_serie(st):
         print("AVISO dura %.0f s: pasa de los %d s de YouTube Shorts (súbelo como video normal)" % (entrega["duracion_s"], SHORTS_MAX_S))
     return 0
 

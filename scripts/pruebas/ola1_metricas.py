@@ -182,12 +182,13 @@ ok(MT.dias_de_vida(porid["tiktok-t6"]) == 1 and MT.vistas_dia(porid["tiktok-t6"]
 ok(MT.vistas_dia({"snapshots": [{"fecha": "2026-11-14", "views": 10}]}) is None and MT.vistas_dia({}) is None, "vistas/día: sin fecha de publicación no hay dato")
 
 # ---------- rendimiento: duracion, promesa, plataforma, parte ----------
-for d, tramo in ((20, "< 35 s"), (34.9, "< 35 s"), (35, "35–70 s"), (69.9, "35–70 s"), (70, "70–120 s"), (120, "70–120 s"), (120.1, "> 120 s"),
-                 (745, "> 120 s"), (None, None), (0, None)):
+for d, tramo in ((20, "< 35 s"), (34.9, "< 35 s"), (35, "35–70 s"), (69.9, "35–70 s"), (70, "70–120 s"), (120, "70–120 s"), (120.1, "120–180 s"),
+                 (180, "120–180 s"), (180.1, "180–360 s"), (360, "180–360 s"), (745, "> 360 s"), (None, None), (0, None)):
     ok(MT.tramo_duracion(d) == tramo, "tramo_duracion(%r) = %r (se esperaba %r)" % (d, MT.tramo_duracion(d), tramo))
 R = MT.rendimiento("duracion", M)
-ok(set(R) == {"< 35 s", "> 120 s"} and R["< 35 s"]["n"] == 2 and R["> 120 s"]["n"] == 4, "rendimiento --por duracion: %s" % {k: v["n"] for k, v in R.items()})
-ok(R["< 35 s"]["views_dia"] == 295.0 and R["< 35 s"]["views"] == 295.0 and R["> 120 s"]["views_dia"] == 250.0 and R["> 120 s"]["views"] == 1000.0,
+ok(set(R) == {"< 35 s", "120–180 s", "> 360 s"} and R["< 35 s"]["n"] == 2 and R["120–180 s"]["n"] == 3 and R["> 360 s"]["n"] == 1,
+   "rendimiento --por duracion: %s" % {k: v["n"] for k, v in R.items()})
+ok(R["< 35 s"]["views_dia"] == 295.0 and R["< 35 s"]["views"] == 295.0 and R["120–180 s"]["views_dia"] == 250.0 and R["120–180 s"]["views"] == 1000.0,
    "rendimiento --por duracion: vistas y vistas/día medianas: %s" % {k: (v["views"], v["views_dia"]) for k, v in R.items()})
 R = MT.rendimiento("promesa", M)
 ok(set(R) == {"pregunta", "secreto", "presagio", "contradiccion"} and R["presagio"]["n"] == 2,
@@ -199,12 +200,12 @@ ok(set(R) == {"tiktok", "instagram", "youtube"} and R["tiktok"]["n"] == 5 and R[
    "rendimiento --por plataforma: %s" % {k: v["n"] for k, v in R.items()})
 ok(R["tiktok"]["views"] == 600.0 and R["tiktok"]["views_dia"] == 250.0 and R["tiktok"]["hold3"] == 0.6 and R["youtube"]["hold3"] is None,
    "rendimiento --por plataforma: medianas: %s" % R["tiktok"])
-for por, pistas in (("duracion", ("vistas/día", "edad", "< 35 s", "> 120 s")), ("plataforma", ("vistas/día", "avg/dur", "tiktok")),
+for por, pistas in (("duracion", ("vistas/día", "edad", "< 35 s", "120–180 s")), ("plataforma", ("vistas/día", "avg/dur", "tiktok")),
                     ("parte", ("la-prueba", "P1 1000 [250/día]", "→ P2 600 [150/día] (60%)", "por día")), ("promesa", ("pregunta", "vistas/día"))):
     rc, salida = callado(MT.cmd_rendimiento, argparse.Namespace(por=por, md=False))
     ok(rc == 0 and all(x in salida for x in pistas), "rendimiento --por %s no imprime %s:\n%s" % (por, pistas, salida))
 rc, salida = callado(MT.cmd_rendimiento, argparse.Namespace(por="duracion", md=False))
-ok(salida.index("< 35 s") < salida.index("> 120 s") and salida.splitlines()[0].startswith("Columnas"), "rendimiento --por duracion: los tramos van en orden y con su leyenda")
+ok(salida.index("< 35 s") < salida.index("120–180 s") and salida.splitlines()[0].startswith("Columnas"), "rendimiento --por duracion: los tramos van en orden y con su leyenda")
 lin = MT.lineas_rendimiento(("flujo",))
 ok("por día de vida" in lin[0] and "/día)" in lin[0], "el «Rendimiento real» de los digestos no trae las vistas por día: %s" % lin[0][:200])
 

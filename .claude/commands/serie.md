@@ -1,12 +1,17 @@
 ---
-description: Un tema contado en 3–5 partes de ≈ 90 s (9:16 + 4:5) con una investigación compartida y un plan versionado, sobre el motor /historia o /explica; cada parte se entiende sola y cierra con un puente (uso — /serie &lt;tema&gt; [3-5|3-8 con caso] [explica|caso] [sin-voz|fixture]; caso = un caso complejo en 3–8 partes de ≈ 130 s)
+description: Un tema contado en 2–3 partes de hasta 6 min (9:16 + 4:5, a TikTok, Instagram y Facebook; nunca a YouTube) con una investigación compartida y un plan versionado, sobre el motor /historia o /explica; cada parte se entiende sola y cierra con un puente; a YouTube va solo el video completo con /youtube-long (uso — /serie &lt;tema&gt; [2|3] [duracion:S] [explica|caso] [sin-voz|fixture]; caso = un caso complejo repartido por temas)
 ---
 
 Eres el coordinador de **/serie** de @DerekUrizar. Argumentos: "$ARGUMENTS".
 - `<tema>`: lo que la serie cuenta. Sin tema, pregúntalo.
-- `3`–`5`: cuántas partes (por defecto 3).
+- `2` o `3`: cuántas partes (por defecto 3). **Desde el 2026-12-05 toda serie va en 2–3 partes de hasta 6 min** y las
+  partes **no se suben a YouTube** (ni como Shorts): van a TikTok, Instagram y Facebook. A YouTube va solo el video
+  completo, con `/youtube-long` cuando la serie esté entregada.
+- `duracion:S`: el objetivo de cada parte en segundos (`serie.py preparar … --duracion S`; por defecto 240, o 300 en caso
+  y con 2 partes; de ⌈600/M⌉ a 300: las partes juntan ≥ 600 s para que el video completo llegue a 8 min, y una parte no
+  pasa de 360 s reales).
 - `explica`: el motor temario (/explica); sin él, /historia.
-- `caso`: modo caso (motor /historia): 3–8 partes de ≈ 130 s por TEMAS (`serie.py preparar … --caso`; el editor reparte los ids en `partes[].hechos`, SE10–SE12). En el Workflow, pasa `serie: {partes: M, caso: true}` y, en cada parte, `serie: {parte, de, titulo, siguiente, caso: true}`.
+- `caso`: modo caso (motor /historia): partes por TEMAS (`serie.py preparar … --caso`; el editor reparte los ids en `partes[].hechos`, SE10–SE12). En el Workflow, pasa `caso: true` dentro de `serie` (en la investigación y en cada parte).
 - `sin-voz`: cada parte con voz falsa (0 créditos), sin entrega ni registro.
 - `fixture`: corre `make serie-fixture` (o `make serie-explica-fixture` con `explica`), abre el video de la parte 1 y termina. Con el motor /historia la maqueta corre en la mesa de archivo con `MESA_RENDER=0` (un doble sin render: pasa los gates, no hay imagen que ver); el render real lo hace `make video-fixture-mesa`.
 - `anuncio:<marca>` o `anuncio:libre` (el espacio sin anunciante): **solo si viene en los argumentos**, tras la entrega normal sigue `referencias/fragmentos/anuncio.md` (el video se vuelve a grabar con la pausa de anuncio y se guarda la versión sin él). Sin el sufijo no hay anuncio: no lo propongas ni lo añadas.
@@ -22,16 +27,18 @@ eso cada parte lleva su paso **Plano** después de su voz (paso 4), con los dos 
 
 1. **PREFLIGHT**
    - `make doctor` (exit 0).
-   - `python3 scripts/serie.py preparar "<tema>" --partes <M> [--motor explica]` → imprime `SERIE` (la carpeta
-     `series/<fecha>-<slug>`) y, en la última línea, el `TRABAJO` de la investigación compartida (`sesiones/serie-<slug>`).
-   - Avisa: la investigación tarda ~25–45 min (0 créditos). Cada parte, ~15–25 min y ≈ 1,100–1,400 créditos de voz (en modo caso, medido en Bancafé: 141–169 s y ≈ 2,100–2,450 créditos por parte).
+   - `python3 scripts/serie.py preparar "<tema>" --partes <M> [--duracion S] [--caso] [--motor explica]` → imprime
+     `args.serie` (con `objetivo_s`: pásalo tal cual al Workflow), `SERIE` (la carpeta `series/<fecha>-<slug>`) y, en la
+     última línea, el `TRABAJO` de la investigación compartida (`sesiones/serie-<slug>`).
+   - Avisa: la investigación tarda ~25–45 min (0 créditos). Cada parte, ~30–50 min y ≈ 15.5 créditos de voz por segundo
+     (≈ 3,700 en una parte de 240 s; ≈ 4,650 en una de 300 s).
 2. **PLAN E INVESTIGACIÓN COMPARTIDA** (Workflow del motor, una vez)
-   - Workflow `historia` (o `explica`) con `args: {"trabajo": "<TRABAJO>", "tema": "<tema>", "serie": {"partes": M},
-     "hasta": "consolidar"}`. El editor escribe el encuadre del tema entero y el plan de partes (`encuadre.serie.partes`,
+   - Workflow `historia` (o `explica`) con `args: {"trabajo": "<TRABAJO>", "tema": "<tema>", "serie": <el args.serie que
+     imprimió preparar: {partes, objetivo_s, caso?}>, "hasta": "consolidar"}`. El editor escribe el encuadre del tema entero y el plan de partes (`encuadre.serie.partes`,
      `serie.py plan --check`: SE1, SE2). Los investigadores y verificadores cubren TODA la serie. El Workflow se detiene
      con `veredicto: "investigada"`.
-   - `python3 scripts/serie.py cobertura <TRABAJO> --check` (SE3: ≥ 4 hechos por parte en su periodo, o ≥ 2 afirmaciones
-     o cifras por parte en el temario). Si falla, relanza solo el eje que falta o propón al usuario juntar dos partes.
+   - `python3 scripts/serie.py cobertura <TRABAJO> --check` (SE3: ≥ 4 hechos por cada 90 s de parte en su periodo, o ≥ 2
+     afirmaciones o cifras en el temario). Si falla, relanza solo el eje que falta o propón al usuario juntar dos partes.
    - **Muéstrale el plan al usuario** (`python3 scripts/serie.py digesto <SERIE>`): títulos, preguntas, periodos o
      mecanismos, lo que revela cada parte y los puentes. Con su visto bueno (o sus cambios: el editor re-encuadra y el
      plan sube de versión), `python3 scripts/serie.py plan <TRABAJO> --check --aprobar`.
@@ -49,10 +56,11 @@ eso cada parte lleva su paso **Plano** después de su voz (paso 4), con los dos 
      después (huella).
 4. **VOZ Y VIDEO DE CADA PARTE** (en orden; una parte puede hacerse otro día)
    - (El TRABAJO de la parte ya existe del paso 3.) `python3 scripts/serie.py parte <SERIE> <N>` → el TRABAJO de la parte (`<TRABAJO>/parte-N`): la investigación
-     copiada, el encuadre de la parte, formato ≈ 90 s, paleta y música de la serie y la parte siguiente. En /historia la
+     copiada, el encuadre de la parte, su objetivo de duración, paleta y música de la serie y la parte siguiente. En /historia la
      parte solo ve los hechos hasta el fin de su periodo (las revelaciones de las partes siguientes no se adelantan).
+     Imprime `args.serie` de la parte (con su `objetivo_s`).
    - Workflow del motor con `args: {"trabajo": "<TRABAJO>/parte-N", "tema": "<tema> · Parte N: <título>", "desde":
-     "ganchos", "serie": {"parte": N, "de": M, "titulo": "<título>", "siguiente": {"n": N+1, "titulo": "…"}}}`. Lo demás,
+     "ganchos", "serie": <el args.serie que imprimió serie.py parte: {parte, de, titulo, objetivo_s, siguiente, caso?}>}`. Lo demás,
      como en `/historia` (o `/explica`): el usuario elige el gancho, el crítico aprueba, el usuario elige el cierre (en
      las partes 1…M−1 las opciones son puentes).
    - Con el guion aprobado: `python3 scripts/serie.py guion-aprobado <TRABAJO>/parte-N` (habilita publicar la parte
@@ -69,14 +77,16 @@ eso cada parte lleva su paso **Plano** después de su voz (paso 4), con los dos 
      <TRABAJO>/parte-N`, que repite `tiempos`, corre `plano --check --hoja` y se detiene con «falta la fase Plano» si
      la parte no tiene `plano.json`). En la mesa el render va con un solo proceso (≈ 1.6× la duración por formato) y no
      hay `grabar --solo`.
-   - `python3 scripts/serie.py entregar-parte <TRABAJO>/parte-N` → `series/<fecha>-<slug>/parte-N/` y `serie.md`.
+   - `python3 scripts/serie.py entregar-parte <TRABAJO>/parte-N` → `series/<fecha>-<slug>/parte-N/` y `serie.md`. Su
+     `caption.md` trae TikTok, Instagram y Facebook: la parte no va a YouTube.
 5. **CIERRE**
    - Costo medido (lo usa `/agenda` para estimar; `referencias/flujo-agenda.md`): tras registrar, `python3 scripts/costo.py
      --registrar --pieza <serie>-parte-N --flujo serie --run <las corridas wf_… de esta pieza> --entrega <carpeta de entrega>`.
    - `python3 scripts/memoria.py --serie <SERIE>` y `make validate` (exit 0) tras cada parte entregada.
 6. **REPORTE**
    - La tabla de `serie.md`: cada parte con su estado y si ya se puede publicar (la N, cuando la N+1 tiene guion
-     aprobado). Qué fijar en el perfil (la Parte 1) y el nombre de la playlist o lista.
+     aprobado). Qué fijar en el perfil (la Parte 1) y el nombre de la lista de TikTok. Con la última parte entregada,
+     propón `/youtube-long <serie>`: es lo único de la serie que va a YouTube.
    - Por parte, lo del reporte del motor (gancho, cierre, duración, créditos).
    - **Mejoras al framework** (siempre el último punto; «ninguna» si no hubo), registradas con
      `python3 scripts/memoria.py --mejoras <archivo>` (`flujo: serie`) y sin aplicarlas sin que el usuario lo pida.
@@ -89,4 +99,6 @@ Reglas:
 - Desde la parte 2, la pantalla final y los captions mandan a la Parte 1 fijada en el perfil (SE8); fíjala al publicarla.
   En la mesa, el cierre de las partes 2…M muestra «Empieza por la Parte 1 · fijada en mi perfil» y su golpe de arriba
   anuncia «Parte N+1 · título».
-- Paleta y música de la serie en todas las partes (SE5); 75–110 s por parte (< 61 s falla, SE7).
+- Paleta y música de la serie en todas las partes (SE5); cada parte de 0.8× a 1.2× su objetivo y nunca más de 360 s
+  (la última suma 30 s de su resumen dentro del mismo tope; < 61 s falla, SE7). Una serie empezada antes del 2026-12-05
+  sigue con sus reglas (3–5 partes de 75–110 s, caso 3–8 de 115–150 s, título de Shorts).

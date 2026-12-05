@@ -87,6 +87,7 @@ from mesa_nucleo import INSTITUCION, es_persona, claves_personaje, retrato_de_pe
 
 # ---- formato (decisiones del usuario, 2026-10-24) ----
 OBJETIVO_S, DURACION_MAX_S = 150, 180       # «regularmente 2 o 3 minutos»; 180 s es el tope de YouTube Shorts
+DURACION_SHORTS_S = DURACION_MAX_S          # aplicar_formato pone DURACION_MAX_S = 360 en una parte de serie nueva (no va a Shorts)
 OBJETIVO_MIN_S, OBJETIVO_AVISO_S = 135, 165  # «apunta a 150 (135–165)»: el gate avisa (H5) si pasa de 165; 180 es para emergencias
 OBJETIVO_DURO_S = 170   # H5 falla por encima (m023, m033, m052: guiones de 176 s aprobados y recortados después con un retoque)
 VD.registrar_duracion("historia", {"s": OBJETIVO_S, "tarjetas": (0, 6), "golpes": (0, 10), "tol": 0.2})   # V4: 120–180 s
@@ -110,21 +111,40 @@ FORMATOS = {"historia": {"OBJETIVO_S": 150, "OBJETIVO_MIN_S": 135, "OBJETIVO_AVI
 RESUMEN_EXTRA_S = 30   # SE14: segundos de más que puede durar la última parte de una serie por su resumen
 
 
+def parte_larga(st):
+    """¿Una parte de /serie con las reglas del 2026-12-05 (2–3 partes de hasta 6 min, sin Shorts)? Sus rangos salen de
+    video.json → objetivo_s (VD.rangos_parte) en lugar de los fijos de su formato."""
+    return ((st or {}).get("formato") in ("historia-serie", "historia-caso") and bool((st or {}).get("objetivo_s"))
+            and VD.serie_larga((st or {}).get("fecha")))
+
+
 def aplicar_formato(trabajo):
-    """Los objetivos de duración y palabras del TRABAJO (video.json → formato): «historia» (150 s) o «historia-serie»
-    (≈ 90 s, una parte de /serie). Rebinda los globales que leen el gate, la narración y el digesto."""
+    """Los objetivos de duración y palabras del TRABAJO (video.json → formato): «historia» (150 s), «historia-serie» o
+    «historia-caso» (una parte de /serie: ≈ 90 o 130 s en una serie anterior al 2026-12-05; desde entonces, su objetivo_s
+    de hasta 300 s con el tope de 360 s). Rebinda los globales que leen el gate, la narración y el digesto."""
     ruta = os.path.join(trabajo or "", "video.json")
     st = leer(ruta) if trabajo and os.path.exists(ruta) else {}
-    fo = dict(FORMATOS.get(st.get("formato") or "historia", FORMATOS["historia"]))
+    formato = st.get("formato") or "historia"
+    fo = dict(FORMATOS.get(formato, FORMATOS["historia"]))
+    larga = parte_larga(st)
+    tope = VD.PARTE_SERIE_MAX_S if larga else DURACION_SHORTS_S
+    if larga:   # 2026-12-05: los rangos, los hechos y las escenas escalan con el objetivo de la parte
+        obj, base = int(st["objetivo_s"]), FORMATOS[formato]
+        fo.update(VD.rangos_parte(obj))
+        fo["HECHOS_MIN"] = VD.escala_parte(base["HECHOS_MIN"], base["OBJETIVO_S"], obj)
+        fo["HILOS"] = (base["HILOS"][0], max(base["HILOS"][1], 6))
+    fo["DURACION_MAX_S"] = tope
+    fo["ESCENAS_MAX"] = VD.escenas_max_parte(st["objetivo_s"]) if larga else ESCENAS_MAX_BASE
     ser = st.get("serie") if isinstance(st.get("serie"), dict) else {}
     if ser.get("de") and ser.get("parte") == ser.get("de"):
         # SE14 (decisión del usuario, 2026-11-07): la última parte de una serie lleva el resumen de toda la serie
-        # (20–30 s) y puede durar esos segundos de más; el tope sigue en DURACION_MAX_S (180 s, YouTube Shorts)
+        # (20–30 s) y puede durar esos segundos de más, sin pasar del tope (180 s de Shorts; 360 s en una serie nueva)
         extra, pal = RESUMEN_EXTRA_S, round(RESUMEN_EXTRA_S * 145 / 60)
-        fo.update({"OBJETIVO_AVISO_S": fo["OBJETIVO_AVISO_S"] + extra,
-                   "OBJETIVO_DURO_S": min(DURACION_MAX_S, fo["OBJETIVO_DURO_S"] + extra),
-                   "PALABRAS": (fo["PALABRAS"][0], fo["PALABRAS"][1] + pal),
-                   "PALABRAS_DURO": (fo["PALABRAS_DURO"][0], fo["PALABRAS_DURO"][1] + pal)})
+        tope_pal = round((tope - 10) * VD.PALABRAS_POR_MIN / 60) if larga else 10 ** 6
+        fo.update({"OBJETIVO_AVISO_S": min(tope, fo["OBJETIVO_AVISO_S"] + extra),
+                   "OBJETIVO_DURO_S": min(tope, fo["OBJETIVO_DURO_S"] + extra),
+                   "PALABRAS": (fo["PALABRAS"][0], min(tope_pal, fo["PALABRAS"][1] + pal)),
+                   "PALABRAS_DURO": (fo["PALABRAS_DURO"][0], min(tope_pal, fo["PALABRAS_DURO"][1] + pal))})
     if (st.get("formato") or "historia") == "historia" and str(st.get("fecha") or "9") < GATES_1117_DESDE:
         fo["PALABRAS_DURO"] = (fo["PALABRAS_DURO"][0], max(fo["PALABRAS_DURO"][1], 410))   # m242: lo ya aprobado no se tumba
     globals().update(fo)
@@ -156,7 +176,8 @@ CIFRA_CARACTERES, ETIQUETA_CARACTERES = 18, 30
 CAP_TITULO_PALABRAS, CAP_TITULO_CARACTERES, CAP_ANIO_CARACTERES = 4, 28, 12
 CITA_FRASE_CARACTERES, CREDITO_CARACTERES, ETIQUETA_GANCHO = 170, 60, 30
 TRADUCCION_CARACTERES = 140                           # la traducción de una cita en otro idioma (renglón bajo la frase)
-ESCENAS_MAX = 19          # + el cierre = 20 nodos: el tope de creative_run_flow_nodes (y de una llamada de estado sin Scribe)
+ESCENAS_MAX = ESCENAS_MAX_BASE = 19   # + el cierre = 20 nodos: el tope de creative_run_flow_nodes (y de una llamada de estado
+# sin Scribe). Una parte de serie nueva escala (VD.escenas_max_parte): su voz va por secuencias y en lotes de ≤ 3 nodos
 FOTO_USOS_MAX = 2         # una misma imagen (por sha1) en ≤ 2 escenas, contando el gancho y los retratos
 # H11 hilo: un demostrativo («esos 40 niños», «ese alimento») apunta a algo que ya se dijo antes en el video; si la
 # cifra o la palabra no salió en ninguna escena anterior (ni antes en la misma), la escena quedó colgada (p. ej. tras
@@ -1745,7 +1766,7 @@ def cmd_consolidar(a):
     st = VD.estado(trabajo)
     print("→ %s · base %s · paleta %s · música %s" % (VD.rel(os.path.join(trabajo, "historia.json")), st["hilo"], st["paleta"], st["musica"]))
     if len(H["hechos"]) < HECHOS_MIN:
-        return falla("H1 solo %d hechos publicables (van ≥ %d para contar una historia de 2–3 min)" % (len(H["hechos"]), HECHOS_MIN))
+        return falla("H1 solo %d hechos publicables (van ≥ %d para contar una historia de ≈ %d s)" % (len(H["hechos"]), HECHOS_MIN, OBJETIVO_S))
     prot = protagonistas(trabajo)
     caidas = premisas_caidas(H, encuadre(trabajo))
     if caidas:
@@ -2293,7 +2314,8 @@ def estructura_historia(g, st, dur, tarjetas):
                 print("AVISO H4 escena %d: «%s» coincide con un %s: si la atribución no basta, quítalo (m041)" % (i, m.group(), vetados[n]))
     f += revisar_vetados(g, H, fotos)
     if len(escenas) > ESCENAS_MAX:
-        f.append("H8 %d escenas: van ≤ %d (más el cierre son los 20 nodos que ElevenLabs genera de una vez)" % (len(escenas), ESCENAS_MAX))
+        f.append("H8 %d escenas: van ≤ %d (%s)" % (len(escenas), ESCENAS_MAX, "más el cierre son los 20 nodos que ElevenLabs "
+                 "genera de una vez" if ESCENAS_MAX == ESCENAS_MAX_BASE else "el tope de una parte de serie de su duración"))
     for i, e in enumerate(escenas, 1):
         if e.get("enlace") not in (None, "") and e.get("enlace") not in VD.ENLACES:
             f.append("H8 escena %d: enlace «%s» no es pero|por_eso|y (es opcional: solo decide el efecto de sonido)" % (i, e.get("enlace")))
@@ -3040,7 +3062,7 @@ def fuente_en_pantalla(e):
     return VD._plano(" ".join(filter(None, (e.get("fuente"), gr.get("fuente")))))
 
 
-def revisar_verdad(g, H, valores):
+def revisar_verdad(g, H, valores, sin_shorts=False):
     """H3 y H4: años y números con respaldo; presunción de inocencia; ATRIBUCIÓN (v3): la voz atribuye o matiza solo lo
     `en_disputa` y lo de parte (`tipo_hecho` alegato | estimacion | opinion) y dice quién habla antes de leer una cita;
     lo `una_fuente` se narra llano con la fuente en pantalla (o ya nombrada en el mismo acto)."""
@@ -3109,7 +3131,7 @@ def revisar_verdad(g, H, valores):
         f.append("H4 caption: el año %s no está en ningún hecho verificado" % y)
     if VETADAS.search(cap):
         f.append("H3 caption: «%s» sin sentencia firme" % VETADAS.search(cap).group())
-    f += revisar_hashtags(g.get("caption") or {})
+    f += revisar_hashtags(g.get("caption") or {}, sin_shorts)
     f += revisar_huecos(g)
     return f
 
@@ -3161,11 +3183,13 @@ RE_HASHTAG = re.compile(r"(?<![\w&])#\w+")
 HASHTAGS = {"tiktok": (3, 5), "instagram": (3, 5), "shorts": (2, 3), "facebook": (0, 2)}
 
 
-def revisar_hashtags(cap):
+def revisar_hashtags(cap, sin_shorts=False):
     """H35: TikTok e Instagram con 3–5 hashtags (#Guatemala, el sujeto y #historia); Shorts con #Shorts y #Guatemala;
-    Facebook 0–2. #Guatemala no falta en TikTok, Instagram ni Shorts."""
+    Facebook 0–2. #Guatemala no falta en TikTok, Instagram ni Shorts. Una parte de serie nueva no va a Shorts (sin_shorts)."""
     f = []
     for k, (lo, hi) in HASHTAGS.items():
+        if sin_shorts and k == "shorts":
+            continue
         tags = RE_HASHTAG.findall(cap.get(k) or "")
         bajos = [t.lower() for t in tags]
         if not lo <= len(tags) <= hi:
@@ -3741,7 +3765,7 @@ def cmd_guion(a):
     fallas = construir_tarjetas(trabajo, g, st)
     aplicar_extension(trabajo)
     valores, _, _ = VD.valores_respaldo(VD.estado(trabajo)["hilo"])
-    fallas += revisar_verdad(g, H, valores)
+    fallas += revisar_verdad(g, H, valores, VD.es_parte_serie(st))
     fallas += revisar_narracion(g, H, encuadre(trabajo))
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):   # las FALLA de video.py (V1–V5, V9, F1–F8, H8–H14) van también al RETORNO
@@ -5535,7 +5559,8 @@ def cmd_tiempos(a):
                       "tras descargar" % (S["n"], S["n"], VD.rel(trabajo), S["n"]))
     escribir(ruta, E)
     if E["total_s"] + VD.BUCLE_S > DURACION_MAX_S:
-        print("AVISO H5 duración real %.1f s: pasa de %d s (el tope de YouTube Shorts)" % (E["total_s"] + VD.BUCLE_S, DURACION_MAX_S))
+        print("AVISO H5 duración real %.1f s: pasa de %d s (%s)" % (E["total_s"] + VD.BUCLE_S, DURACION_MAX_S, "el tope de una "
+              "parte de serie" if DURACION_MAX_S != DURACION_SHORTS_S else "el tope de YouTube Shorts"))
     f9 = gancho_real_largo(E.get("escenas") or [], VD.rel(trabajo))
     if f9:
         print("FALLA", f9)
@@ -6109,11 +6134,13 @@ def cmd_entregar(a):
     escribir(os.path.join(destino, "guion.json"), entrega)
     open(os.path.join(destino, "fuentes.md"), "w", encoding="utf-8").write(con_geodatos(fuentes_md(st, escenas_g, H), trabajo))
     open(os.path.join(destino, "cronologia.md"), "w", encoding="utf-8").write(cronologia_md(st, escenas_g, H))
-    print("entregado en %s (%.1f s) · video.mp4 (TikTok, Reels, Shorts) + video_4x5.mp4 (feed) · caption.md · fuentes.md · "
-          "cronologia.md%s" % (VD.rel(destino), entrega["duracion_s"],
+    print("entregado en %s (%.1f s) · video.mp4 (%s) + video_4x5.mp4 (feed) · caption.md · fuentes.md · "
+          "cronologia.md%s" % (VD.rel(destino), entrega["duracion_s"], "TikTok, Reels, Facebook; parte de serie: no va a YouTube"
+                               if VD.es_parte_serie(st) else "TikTok, Reels, Shorts",
                                "" if entrega["creditos_voz"] is None else " · %s créditos de voz" % entrega["creditos_voz"]))
     if entrega["duracion_s"] > DURACION_MAX_S:
-        print("AVISO dura %.0f s: pasa de %d s (YouTube lo publica como video normal, no como Short)" % (entrega["duracion_s"], DURACION_MAX_S))
+        print("AVISO dura %.0f s: pasa de %d s (%s)" % (entrega["duracion_s"], DURACION_MAX_S, "el tope de una parte de serie"
+              if VD.es_parte_serie(st) else "YouTube lo publica como video normal, no como Short"))
     return 0
 
 

@@ -260,7 +260,7 @@ consecuencia}` con las reglas F1–F8 de `referencias/cierres.md`.
   Bloquea en H-C6. Sin «según» en el `final` (H9): se apoya en un hecho confirmado. La emoción la pone el hecho, no
   los adjetivos («desgarrador», «lamentablemente»).
 - `caption {tiktok, instagram, facebook (con «Fuentes en el primer comentario»), shorts (primera línea ≤ 100 con
-  #Shorts)}`.
+  #Shorts)}`. Una parte de `/serie` desde el 2026-12-05 va sin `shorts`: no va a YouTube (modo serie).
 - **`palabra_clave` obligatoria (V19, m218)**: 1–3 palabras que la gente busca (casi siempre el protagonista: «Tortrix»);
   suena en la voz de la escena 1 antes de 3 s, se lee en su pantalla, abre la 1.ª línea de cada caption y cae en los
   primeros 100 caracteres de `caption.tiktok`.

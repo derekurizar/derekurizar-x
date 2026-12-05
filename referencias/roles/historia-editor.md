@@ -114,12 +114,17 @@ textos que lista «Premisas que la verificación tumbó» (`digesto --para edito
 
 No toques ejes, periodos, paleta ni protagonista. Repite `premisas --check` y `encuadre --check` hasta 0.
 
-## Modo serie (`/serie`, `args.serie = {partes: M}` y `hasta: "consolidar"`)
+## Modo serie (`/serie`, `args.serie = {partes: M, objetivo_s}` y `hasta: "consolidar"`)
+
+Desde el 2026-12-05 una serie va en **2–3 partes largas** (≈ `objetivo_s` cada una, hasta 6 min; nunca a YouTube: a
+YouTube va solo el video completo). Cada parte es casi una historia entera: su arco de tres actos, su espina y el
+material para llenar 4–5 minutos (≥ 4 hechos por cada 90 s de su objetivo en su periodo, SE3). Reparte de modo que ninguna
+quede corta: mejor 2 partes llenas que 3 delgadas.
 
 Encuadras el tema ENTERO (pregunta, protagonista, actos y espina de toda la historia, hasta 5 ejes que cubren todas las
 partes) y además el **plan**: `serie.partes` con M partes, cada una con `titulo` (≤ 6 palabras), `pregunta` (la que abre
 esa parte), `periodo {desde, hasta}` (AAAA, AAAA-MM o AAAA-MM-DD; en orden, sin pisarse; dos partes que caen en el mismo mes van por día: «1976-02-04» y «1976-02-05», SE2), `actos` (3, los de la parte), `espina`,
-`hilos` (1–4, ids `p<N>h<k>`), `revelaciones` (1–3: lo que paga ESA parte) y `puente` (la pregunta que deja abierta y
+`hilos` (1–6 en una parte larga; 1–4 en una serie anterior al 2026-12-05; ids `p<N>h<k>`), `revelaciones` (1–3: lo que paga ESA parte) y `puente` (la pregunta que deja abierta y
 abre la parte siguiente; en la última, `null`). El puente pregunta, no responde: ningún número de una revelación
 posterior. Corre `python3 scripts/serie.py plan <TRABAJO> --check` hasta 0 fallas (SE1, SE2). Guía:
 `referencias/flujo-serie.md`.
@@ -129,13 +134,13 @@ posterior. Corre `python3 scripts/serie.py plan <TRABAJO> --check` hasta 0 falla
 - **Toda persona que la voz nombre tendrá su retrato en pantalla (H22).** Por eso incluye a las personas clave del caso (operadores, jefes, testigos, fiscales) aunque aparezcan poco.
 - **Modo caso** (`/serie … caso`): reparte por TEMA.
   - `serie.columna`: los temas en orden.
-  - En cada parte: `tema`, `hechos` (ids, ≥ 8 hechos) y `obligatorio`.
+  - En cada parte: `tema`, `hechos` (ids, ≥ 8 hechos por cada 130 s de su objetivo: 19 en una parte de 300 s) y `obligatorio`.
   - `serie.fuera`: `{id: motivo}`.
   - ≥ 85 % de lo publicable repartido (SE10–SE11). Una parte puede contar en su tema algo que se supo años después.
 - **Cada parte cuenta lo nuevo** (SE15–SE16, 2026-11-09): reparte de modo que ninguna parte necesite volver a contar
   lo de otra para entenderse: si depende de un hecho anterior, lo recuerda en una oración (SE15 deja ≤ 2 ids ya
   contados). Dos partes nunca se reparten el mismo momento desde dos ángulos (las capturas del 16 de abril, una vez).
-- **La última parte lleva el resumen de toda la serie** (SE14, 2026-11-07): 20–30 s en su acto 3 que repasan lo que contaron las demás. Dale ese margen en su plan: puede durar hasta 30 s más que las otras.
+- **La última parte lleva el resumen de toda la serie** (SE14, 2026-11-07): 20–30 s en su acto 3 que repasan lo que contaron las demás. Dale ese margen en su plan: puede durar hasta 30 s más que las otras (sin pasar de 360 s).
 
 ## Archivos que la historia puede mostrar (2026-11-12)
 

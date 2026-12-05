@@ -108,7 +108,8 @@ VENTANA_SERIE = (-1, 45)
 SUELTAS = ("serie", "youtube")
 TOLERANCIA_DUR = 6.0         # s entre la duración publicada y la del registro
 TOLERANCIA_LARGO = 12.0      # un largo de YouTube solo casa con una publicación de su duración (nunca con un corto)
-TRAMOS_DURACION = ("< 35 s", "35–70 s", "70–120 s", "> 120 s")   # rendimiento --por duracion
+# rendimiento --por duracion; 2026-12-05: las partes de serie llegan a 6 min (no van a YouTube) y el largo pasa de 8
+TRAMOS_DURACION = ("< 35 s", "35–70 s", "70–120 s", "120–180 s", "180–360 s", "> 360 s")
 UMBRAL_AUTO, MARGEN_AUTO = 2.0, 1.0   # puntaje mínimo para vincular solo y ventaja sobre el segundo candidato
 STOP = set("de del la el los las en y a o que un una al lo se es su sus por para con como mas hoy datos dato video "
            "guatemala guatemalteco guatemalteca gt shorts fue era".split())
@@ -775,7 +776,9 @@ def diagnosticar(M, desde=None):
         if s.get("completion") is not None and dur and dur > 90 and s["completion"] < 0.1:
             H.append(hallazgo("AN5", "duracion", pid, "completado %.1f%% en %.0f s (tiempo medio %.0f s)" % (
                 s["completion"] * 100, dur, s.get("avg_s") or 0),
-                propuesta="Probar un corte de 60–90 s para TikTok/Facebook/Reels y dejar el largo en YouTube."))
+                propuesta="Probar un corte de 60–90 s para TikTok/Facebook/Reels y dejar el largo en YouTube." if p.get("flujo") != "serie"
+                else "Una parte de serie no va a YouTube (2026-12-05): probar una parte más corta (su objetivo, serie.py preparar --duracion) "
+                     "o más tensión por tercio (H25) antes de partir la serie en más partes."))
         # AN6 restricción: la pieza casi no se vio en una plataforma donde las demás piezas sí se ven
         for pl, pb in r["pubs"].items():
             v = ultimo(pb).get("views")
@@ -939,10 +942,11 @@ def categoria(p, por):
 
 
 def tramo_duracion(d):
-    """El tramo de TRAMOS_DURACION de una duración en segundos: < 35 · 35–70 (35 ≤ d < 70) · 70–120 (70 ≤ d ≤ 120) · > 120."""
+    """El tramo de TRAMOS_DURACION de una duración en segundos: < 35 · 35–70 (35 ≤ d < 70) · 70–120 (70 ≤ d ≤ 120) ·
+    120–180 (≤ 180) · 180–360 (≤ 360: una parte de serie larga) · > 360 (el video completo de YouTube)."""
     if not isinstance(d, (int, float)) or d <= 0:
         return None
-    return TRAMOS_DURACION[0 if d < 35 else 1 if d < 70 else 2 if d <= 120 else 3]
+    return TRAMOS_DURACION[0 if d < 35 else 1 if d < 70 else 2 if d <= 120 else 3 if d <= 180 else 4 if d <= 360 else 5]
 
 
 def rendimiento(por="familia", M=None):

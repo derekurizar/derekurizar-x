@@ -114,8 +114,11 @@ import video3d_ver as VER  # noqa: E402  (m591: lo que el usuario ve antes de la
 FPS = 30
 OBJETIVO_S, TOL = 45, 0.2            # duración por defecto y tolerancia de C3D9
 DURACION_MIN_S, DURACION_MAX_S = 20, 180   # C3D9: de 20 s a 3 min, como los demás videos (el tope de Shorts; usuario, 2026-11-15)
+# una parte de una serie 3D (2026-12-05, usuario): no va a YouTube, así que puede durar hasta 6 min; solo con --serie (las
+# sagas y la noticia express no llevan serie, así que no se aflojan). A YouTube va solo el video completo de la serie
+DURACION_MAX_PARTE_S = VD.PARTE_SERIE_MAX_S
 C3D_ULTIMO = 20                      # el último gate C3D que existe (m594): lo leen el mensaje de `guion --check`, W15 de check_workflows.py (los rangos que escriben los workflows y las guías) y scripts/pruebas/rangos_gates.py (que lo coteja con este archivo)
-ESCENAS = (4, 9)                     # contando el gancho y el cierre. El 9 NO es el tope del video: es el PISO del tope (C3D1: tope = max(9, duración objetivo // SEG_POR_ESCENA) → 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s)
+ESCENAS = (4, 9)                     # contando el gancho y el cierre. El 9 NO es el tope del video: es el PISO del tope (C3D1: tope = max(9, duración objetivo // SEG_POR_ESCENA) → 9 hasta 69 s, 10 a 75 s, 12 a 90 s, 25 a 180 s; 51 en una parte de serie de 360 s)
 SEG_POR_ESCENA = 7                   # un video largo lleva las escenas que necesite: ≈ una cada 7 s del objetivo
 GANCHO_VOZ_S = 6.0                   # la voz del gancho (medido con /analyze-improve: ≤ 6 s)
 SFX_AVISO_S = 60.0                   # m403, m413: un video 3D más largo que esto sin ningún `sfx` sale mudo de efectos (C3D9 aviso)
@@ -287,6 +290,11 @@ def serie_de(st):
     return s if isinstance(s, dict) and s.get("slug") and s.get("parte") and s.get("de") else None
 
 
+def tope_duracion(st):
+    """C3D9: el tope de un video 3D: 180 s (Shorts); una parte de serie nueva no va a YouTube: 360 s (2026-12-05)."""
+    return DURACION_MAX_PARTE_S if serie_de(st or {}) and VD.es_parte_serie(st) else DURACION_MAX_S
+
+
 def ruta_plan_serie(slug):
     return os.path.join(RAIZ, "sesiones", "video3d-serie-" + slug, "serie.json")
 
@@ -337,10 +345,10 @@ def revisar_serie(g, st, loc):
         f.append("S3D3 la última parte no lleva `invitacion`: todo se paga y el cierre es el de la serie")
     # S3D4 desde la parte 2: «Empieza por la Parte 1 · fijada en mi perfil» en pantalla (la pone el script) y en cada caption
     cap = g.get("caption") if isinstance(g.get("caption"), dict) else {}
-    for k, _ in VD.PLATAFORMAS:
+    for k, _ in VD.plataformas_de(st):   # 2026-12-05: una parte no va a Shorts (sin caption.shorts)
         t = cap.get(k) or ""
         if t and not re.search(r"parte\s*%d\s*(de|/)\s*%d" % (n, M), t, re.I):
-            f.append("S3D4 caption.%s dice «Parte %d de %d» (en Shorts, «(%d/%d)» en el título)" % (k, n, M, n, M))
+            f.append("S3D4 caption.%s dice «Parte %d de %d»%s" % (k, n, M, " (en Shorts, «(%d/%d)» en el título)" % (n, M) if k == "shorts" else ""))
         if t and n > 1 and not SR.RE_PARTE1_PERFIL.search(t):
             f.append("S3D4 caption.%s manda a la Parte 1: «Empieza por la Parte 1, fijada en mi perfil»" % k)
     # S3D5 un mundo: la serie comparte estilo y paleta con su parte 1
@@ -736,15 +744,25 @@ def familias_recientes(st):
     return [f for f in ((v.get("gancho") or {}).get("familia") for v in hechos[-ROTACION_GANCHOS:]) if f]
 
 
-def revisar_caption(g):
+def texto_caption(st):
+    """La línea del digesto sobre `caption` (V5): con Shorts, o sin él en una parte de serie nueva (2026-12-05)."""
+    if not any(k == "shorts" for k, _ in VD.plataformas_de(st or {})):
+        return ("`caption` (obligatorio, V5): tiktok, instagram y facebook, **sin shorts** (una parte de serie no va a YouTube; "
+                "a YouTube va solo el video completo); las cifras en dígitos, sin anunciar el video.")
+    return ("`caption` (obligatorio, V5): tiktok, instagram, facebook y shorts (título ≤ %d caracteres en la primera línea + #Shorts); "
+            "las cifras en dígitos, sin anunciar el video." % VD.SHORTS_TITULO)
+
+
+def revisar_caption(g, st=None):
     """V5 de los demás flujos (scripts/video.py, cmd_guion) sobre `guion.caption`: un caption por plataforma, el de Shorts
     con su título de ≤ SHORTS_TITULO caracteres en la primera línea y #Shorts, ninguna cifra en palabras, sin anunciar el
     video y sin «en suma». Las reglas están escritas dentro de video.cmd_guion (no se pueden llamar): aquí se repiten con
-    sus mismas constantes. → fallas."""
+    sus mismas constantes. Una parte de serie nueva no va a Shorts (VD.plataformas_de). → fallas."""
     cap = g.get("caption") if isinstance(g.get("caption"), dict) else {}
-    fallas = ["V5 falta caption.%s" % k for k, _ in VD.PLATAFORMAS if not (cap.get(k) or "").strip()]
+    plats = VD.plataformas_de(st or {})
+    fallas = ["V5 falta caption.%s" % k for k, _ in plats if not (cap.get(k) or "").strip()]
     sh = (cap.get("shorts") or "").strip()
-    if sh:
+    if sh and any(k == "shorts" for k, _ in plats):
         titulo = sh.splitlines()[0].strip()
         if len(titulo) > VD.SHORTS_TITULO:
             fallas.append("V5 caption.shorts: la primera línea es el título de YouTube (≤ %d caracteres; llegó %d)" % (VD.SHORTS_TITULO, len(titulo)))
@@ -1286,7 +1304,7 @@ def revisar_guion(g, st, trabajo):
             avisos.append("3C13 escena %s: la voz habla de mujeres («%s») y las figuras de su mundo son `persona`: quien las representa es el "
                           "objeto `mujer` (usuario, 2026-11-27; m491)" % (e.get("n"), RE_MUJERES.search(e.get("texto") or "").group()))
     # V5 el texto para publicar: un caption por plataforma (sin él, entregar no escribe caption.md)
-    fallas += revisar_caption(g)
+    fallas += revisar_caption(g, st)
     g_cap, a_cap = revisar_caption_datos(g, valores, por_id, trabajo, st)
     (fallas if de_ola_i(st) else avisos).extend(g_cap)
     avisos += a_cap
@@ -1305,8 +1323,10 @@ def revisar_guion(g, st, trabajo):
     estimado = sum(x["estimado_s"] for x in loc)
     if not objetivo * (1 - TOL) <= estimado <= objetivo * (1 + TOL):
         fallas.append("C3D9 duración estimada %.0f s; el objetivo es %d s (±%d %%)" % (estimado, objetivo, TOL * 100))
-    if estimado > DURACION_MAX_S:
-        fallas.append("C3D9 duración estimada %.0f s: un video 3D dura a lo más %d s (3 min)" % (estimado, DURACION_MAX_S))
+    tope = tope_duracion(st)
+    if estimado > tope:
+        fallas.append("C3D9 duración estimada %.0f s: %s dura a lo más %d s (%d min)" % (
+            estimado, "una parte de serie 3D" if tope != DURACION_MAX_S else "un video 3D", tope, tope // 60))
     of_g = M3.OFICIO_MAX if str(st.get("fecha") or "") >= OFICIO_DESDE else 1   # el oficio que `construir` le pondrá
     por_ficha = of_g >= 2 and any(M3.sfx_de(ev, of_g) for e in escenas for ev in e.get("eventos") or [])   # m608
     if estimado > SFX_AVISO_S and not tiene_sfx(escenas) and not por_ficha:
@@ -1695,14 +1715,18 @@ def revisar_maqueta(ruta, formato="ambos"):
 
 # ---------- comandos ----------
 def cmd_preparar(a):
-    if not DURACION_MIN_S <= a.duracion <= DURACION_MAX_S:
-        print("ERROR: --duracion %d: un video 3D dura de %d a %d s (3 min)" % (a.duracion, DURACION_MIN_S, DURACION_MAX_S), file=sys.stderr)
-        return 2
     # una serie 3D (solo si el usuario la pidió): 2 o 3 partes que comparten investigación, paleta, música y estilo
     serie = plan = None
     for k in ("serie", "parte", "de", "titulo", "modo"):   # quien llama desde Python puede no traerlos
         if not hasattr(a, k):
             setattr(a, k, None)
+    # 2026-12-05: una parte de serie no va a YouTube y puede durar hasta 6 min; un video suelto, hasta 3 min (Shorts)
+    tope = DURACION_MAX_PARTE_S if a.serie else DURACION_MAX_S
+    if not DURACION_MIN_S <= a.duracion <= tope:
+        print("ERROR: --duracion %d: %s dura de %d a %d s (%d min)%s" % (
+            a.duracion, "una parte de serie 3D" if a.serie else "un video 3D", DURACION_MIN_S, tope, tope // 60,
+            "" if a.serie else "; una parte de serie (--serie) llega a %d s" % DURACION_MAX_PARTE_S), file=sys.stderr)
+        return 2
     if a.serie or a.parte or a.de:
         if not (a.serie and a.parte and a.de):
             print("ERROR: una serie 3D lleva --serie SLUG --parte N --de M (los tres)", file=sys.stderr)
@@ -2414,8 +2438,7 @@ def cmd_digesto(a):
             import sonido3d as SO
             print("\n" + "\n".join(SO.lineas_digesto()))
         if "caption" in P["reglas"]:
-            print("\n`caption` (obligatorio, V5): tiktok, instagram, facebook y shorts (título ≤ %d caracteres en la primera línea + #Shorts); "
-                  "las cifras en dígitos, sin anunciar el video." % VD.SHORTS_TITULO)
+            print("\n" + texto_caption(st))
         return 0
     print("\n## Rendimiento real (TikTok, YouTube; /analyze-improve)\n")
     print("\n".join(VD.lineas_rendimiento_real(("familia", "visual", "cierre", "duracion"))))
@@ -2423,8 +2446,7 @@ def cmd_digesto(a):
           "\n\nEl mapa es un momento (C3D20): lo que la voz nombra y tiene cuerpo (una presa, una planta, unas torres, un edificio) se ve "
           "de cerca y en 3D, como es. Un mundo `pais` se queda ≤ %d s seguidos y ≤ %d %% del video, y no abre un video que tiene mundos de "
           "cerca; solo si lo que se cuenta ES el territorio, `mundos.<id>.mapa_razon` (una frase) lo deja quedarse."
-          "\n\n`caption` (obligatorio, V5): tiktok, instagram, facebook y shorts (título ≤ %d caracteres en la primera línea + #Shorts); "
-          "las cifras en dígitos, sin anunciar el video." % (MAPA_MOMENTO_S, round(100 * MAPA_TOTAL), VD.SHORTS_TITULO))
+          "\n\n%s" % (MAPA_MOMENTO_S, round(100 * MAPA_TOTAL), texto_caption(st)))
     return 0
 
 
@@ -2861,9 +2883,10 @@ def cmd_tiempos(a):
         print("FALLA", x)
     objetivo = estado(trabajo).get("duracion_s") or OBJETIVO_S
     print("voz real: %.1f s (objetivo %d s) → %s" % (tiempos["total_s"], objetivo, rel(ruta)))
-    if tiempos["total_s"] > DURACION_MAX_S + 0.5:
-        print("FALLA C3D9 la voz real dura %.1f s: un video 3D dura a lo más %d s (3 min); acorta la narración y regraba esas escenas"
-              % (tiempos["total_s"], DURACION_MAX_S))
+    tope = tope_duracion(estado(trabajo))
+    if tiempos["total_s"] > tope + 0.5:
+        print("FALLA C3D9 la voz real dura %.1f s: %s dura a lo más %d s (%d min); acorta la narración y regraba esas escenas"
+              % (tiempos["total_s"], "una parte de serie 3D" if tope != DURACION_MAX_S else "un video 3D", tope, tope // 60))
         return 1
     f_mapa, av_mapa, l_mapa = revisar_mapa(estado(trabajo), maqueta, tiempos["total_s"], real=True)   # C3D20, con la voz real
     if l_mapa:
@@ -3222,7 +3245,7 @@ def cmd_entregar(a):
     if not (os.path.exists(cred) and leer(cred).get("total")) and not a.salida:
         return falla("sin créditos de voz (voz falsa): una maqueta de prueba no se entrega; para verla usa --salida DIR")
     # un video sale en 9:16 y 4:5, con su caption por plataforma y su portada: lo que falte es una falla, no un hueco
-    faltan = revisar_caption(g)
+    faltan = revisar_caption(g, st)
     if not os.path.exists(os.path.join(sal, "video_4x5.mp4")) and not a.sin_4x5:
         faltan.append("falta salida/video_4x5.mp4 (el 4:5 del feed): corre render y montar con --formato 4:5 (o entrega solo el "
                       "9:16 con --sin-4x5)")
@@ -3306,7 +3329,7 @@ def cmd_entregar(a):
         fh.write("\n".join(lineas) + "\n")
     redes = " · ".join("%s %s" % (r["nombre"], r["handle"]) for r in VD.REDES)
     VD.escribir_caption(os.path.join(destino, "caption.md"), g["caption"], redes, VD.ffprobe_dur(os.path.join(sal, "video.mp4")),
-                        clave=g.get("palabra_clave"))
+                        clave=g.get("palabra_clave"), plataformas=VD.plataformas_de(st))
     with open(os.path.join(os.path.dirname(destino), ".gitignore"), "w") as fh:
         fh.write("*.mp4\n")
     st["estado"], st["ruta"] = "listo", rel(destino)

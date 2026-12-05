@@ -40,6 +40,8 @@ const MODOS = {
 }
 const EJES_MAX_SERIE = 5   // /serie: la investigación compartida del temario cubre todas las partes
 const EJES_MIN = 1, EJES_MAX = 3, CANDIDATOS = 5, CIERRES_N = 5, GANCHO_USUARIO = 'gu', DURACION_MAX_S = 180
+// 2026-12-05 (usuario): una serie va en 2–3 partes de hasta 6 min y sus partes no van a YouTube (args.serie.objetivo_s)
+const PARTE_SERIE_MAX_S = 360   // W13: PARTE_SERIE_MAX_S de video.py
 const VUELTAS_CRITICA = 2, PUNTAJE_MIN = 3, SEGUN_MAX = 2
 
 // ── Argumentos ───────────────────────────────────────────────────────────────
@@ -61,10 +63,13 @@ const HASTA = String(A.hasta || '')
 if (!['', 'consolidar'].includes(HASTA)) throw new Error('args.hasta: "consolidar" (la investigación compartida de /serie) o nada.')
 const SERIE = A.serie && typeof A.serie === 'object' ? A.serie : null
 const PARTE = SERIE && SERIE.parte ? SERIE : null
-if (HASTA && !(SERIE && SERIE.partes)) throw new Error('args.hasta: "consolidar" es de /serie: pasa args.serie = {partes: 3–5}.')
+if (HASTA && !(SERIE && SERIE.partes)) throw new Error('args.hasta: "consolidar" es de /serie: pasa args.serie = {partes: 2–3, objetivo_s} (una serie anterior al 2026-12-05: 3–5, sin objetivo_s).')
 if (DESDE_GANCHOS && !PARTE) throw new Error('args.desde: "ganchos" es de una parte de /serie: pasa args.serie = {parte, de, titulo, siguiente}.')
 const EJES_MAX_EF = SERIE && SERIE.partes ? EJES_MAX_SERIE : EJES_MAX
-const MODO_SERIE = SERIE ? ` MODO SERIE (lee «Modo serie» en tu guía y referencias/flujo-serie.md): ${PARTE ? `PARTE ${PARTE.parte} de ${PARTE.de} («${PARTE.titulo || ''}»), ≈ 90 s (75–110; explica-serie), un solo mecanismo, contada sola (nada de «como vimos»); ${PARTE.parte < PARTE.de ? `cierre con forma «puente»: la pregunta que abre la parte ${PARTE.parte + 1} («${(PARTE.siguiente || {}).titulo || ''}»), sin anunciarla en la frase final (P2); DESPUÉS, en cierre.invitacion (aparte de cierre.texto y de la narración), una oración que pide seguir la cuenta y dice qué explica la parte ${PARTE.parte + 1}: «Sígueme: en la ${['', '', 'segunda', 'tercera', 'cuarta', 'quinta'][PARTE.parte + 1] || ''} parte, …» (SE9: ≤ 18 palabras, sin cifras)` : 'es la ÚLTIMA: cierra con consecuencia, sin cierre.invitacion'}; captions que abren con «Serie · Parte ${PARTE.parte} de ${PARTE.de}: <título>» y Shorts con «(${PARTE.parte}/${PARTE.de})»${PARTE.parte > 1 ? '; TikTok, Instagram y Facebook llevan además «La Parte 1 está fijada en mi perfil»' : ''} (SE8).` : `la investigación compartida de un temario de ${SERIE.partes} partes.`}` : ''
+const LARGA = !!(PARTE && Number(PARTE.objetivo_s) > 0), OBJ_PARTE = LARGA ? Number(PARTE.objetivo_s) : 0
+const DURACION_MAX_EF = LARGA ? PARTE_SERIE_MAX_S : DURACION_MAX_S
+const DURACION_PARTE = LARGA ? `≈ ${OBJ_PARTE} s (${Math.round(OBJ_PARTE * 0.8)}–${Math.min(Math.round(OBJ_PARTE * 1.2), PARTE_SERIE_MAX_S)}; una parte larga: va a TikTok, Instagram y Facebook, nunca a YouTube)` : '≈ 90 s (75–110; explica-serie)'
+const MODO_SERIE = SERIE ? ` MODO SERIE (lee «Modo serie» en tu guía y referencias/flujo-serie.md): ${PARTE ? `PARTE ${PARTE.parte} de ${PARTE.de} («${PARTE.titulo || ''}»), ${DURACION_PARTE}, un solo mecanismo, contada sola (nada de «como vimos»); ${PARTE.parte < PARTE.de ? `cierre con forma «puente»: la pregunta que abre la parte ${PARTE.parte + 1} («${(PARTE.siguiente || {}).titulo || ''}»), sin anunciarla en la frase final (P2); DESPUÉS, en cierre.invitacion (aparte de cierre.texto y de la narración), una oración que pide seguir la cuenta y dice qué explica la parte ${PARTE.parte + 1}: «Sígueme: en la ${['', '', 'segunda', 'tercera', 'cuarta', 'quinta'][PARTE.parte + 1] || ''} parte, …» (SE9: ≤ 18 palabras, sin cifras)` : 'es la ÚLTIMA: cierra con consecuencia, sin cierre.invitacion'}; captions ${LARGA ? 'de TikTok, Instagram y Facebook (sin caption.shorts: las partes no van a YouTube) ' : ''}que abren con «Serie · Parte ${PARTE.parte} de ${PARTE.de}: <título>»${LARGA ? '' : ` y Shorts con «(${PARTE.parte}/${PARTE.de})»`}${PARTE.parte > 1 ? '; TikTok, Instagram y Facebook llevan además «La Parte 1 está fijada en mi perfil»' : ''} (SE8).` : `la investigación compartida de un temario de ${SERIE.partes} partes.`}` : ''
 const notas = String(A.notas || '').trim()
 if (RETOQUE && !notas) throw new Error('args.notas: en modo retoque, lo que pidió el usuario (otro gancho, reescribir la escena 5, otro cierre…).')
 // VUELTAS = correcciones que el crítico puede pedir; el crítico pasa VUELTAS + 1 veces, es decir VUELTAS_CRITICA
@@ -443,7 +448,7 @@ const validarGuion = (r) => {
     ...(r.actos !== 3 ? [`${r.actos} actos (van 3)`] : []),
     ...(r.intuicion === null || r.corrige === null ? ['falta la escena intuicion (acto 1) o la corrige (acto 2)'] : []),
     ...(r.segun > SEGUN_MAX ? [`${r.segun} «según» en voz (van ≤ ${SEGUN_MAX})`] : []),
-    ...(r.estimado_s > DURACION_MAX_S ? [`${r.estimado_s} s estimados (máximo ${DURACION_MAX_S})`] : []),
+    ...(r.estimado_s > DURACION_MAX_EF ? [`${r.estimado_s} s estimados (máximo ${DURACION_MAX_EF})`] : []),
     ...(r.tipos.length !== r.escenas ? [`tipos trae ${r.tipos.length} elementos: debe traer el tipo de CADA escena, en orden (${r.escenas})`] : []),
     ...(r.tipos.length === r.escenas ? r.explica_sin_animacion.filter((n) => r.tipos[n - 1] !== 'explica').map((n) => `la escena ${n} no es explica`) : []),
   ]

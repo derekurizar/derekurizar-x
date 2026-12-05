@@ -9,14 +9,16 @@ sin tope de créditos (el plan muestra la estimación). Corrido a mitad de seman
 o con tema elegido se conserva.
 
 Espacios: A · pieza fuerte 09:00 · B · pieza corta 19:30 · C · carrusel 13:00 (opcional). Cada video va a TikTok,
-Instagram Reels, Facebook Reels y YouTube Shorts en 9:16 y el 4:5 al feed de Instagram y Facebook. **Facebook**: cada video
+Instagram Reels, Facebook Reels y YouTube Shorts en 9:16 y el 4:5 al feed de Instagram y Facebook, salvo (2026-12-05) una
+parte de serie nueva, que no va a YouTube, y el video completo de una serie (/youtube-long, formato `youtube`), que va solo
+a YouTube en 16:9 tras la última parte (AG8 con las plataformas de cada espacio: plataformas_de). **Facebook**: cada video
 lleva un estilo de descripción que rota (historia, pregunta, dato, lista: ESTILOS_FB); la sesión la escribe con
 `facebook SLOT --texto` y `metricas.py rendimiento --por estilo_fb` compara cuál funciona.
 
 Cómo se llenan los espacios (en orden):
 1. Lo listo sin publicar (registros de memoria/ cruzados con memoria/metricas.json; aviso si se parece a algo publicado
    hace < 30 días): lo corto al B, lo demás al A.
-2. Partes de /serie que ya se pueden publicar (A).
+2. Partes de /serie que ya se pueden publicar (A) y, después de ellas, el video completo de la serie (A, solo YouTube).
 3. Fechas del calendario (≤ 2): un dato → /dato + /sabias en el B; un hilo → /hilo + /video en el A. Nunca antes de su
    fecha.
 4. El siguiente /departamento (≤ 1 por semana, B).
@@ -78,6 +80,10 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 
 PLATAFORMAS_VIDEO = ("tiktok", "instagram", "facebook", "youtube")
 PLATAFORMAS_CARRUSEL = ("instagram", "facebook", "tiktok")
+# 2026-12-05 (usuario): una parte de serie (/serie o serie 3D, desde video.SERIE_LARGA_DESDE) no va a YouTube; a YouTube
+# va solo el video completo de la serie (/youtube-long), que tampoco va a las otras tres
+PLATAFORMAS_PARTE = ("tiktok", "instagram", "facebook")
+PLATAFORMAS_YOUTUBE = ("youtube",)
 HORA = {"A": "09:00", "B": "19:30", "C": "13:00"}
 VIDEOS_POR_DIA = 2
 CARRUSELES_POR_DIA = 1
@@ -93,8 +99,10 @@ FORMATOS = {
     "video": ("/video <slug>", 1, 30, 1700),
     "video3d": ("/video-3d <tema>", 1, 40, 700),
     "carrusel": ("/carrusel <slug>", 0, 10, 0),
+    # el video completo de una serie (16:9, solo YouTube): entra cuando /youtube-long lo entregó, tras las partes
+    "youtube": ("/youtube-long <serie>", 1, 120, 900),
 }
-FUERTES = ("historia", "explica", "serie", "video", "video3d")    # espacio A (video3d = la maqueta que vuela)
+FUERTES = ("historia", "explica", "serie", "video", "video3d", "youtube")    # espacio A (video3d = la maqueta que vuela)
 CORTAS = ("sabias", "departamento", "congreso")                    # espacio B (20–90 s)
 ROTACION_CORTAS = ("sabias",)                                      # lo que llena el espacio B
 # flujos retirados cuyo registro sigue en el inventario (sus publicaciones están medidas en memoria/metricas.json) pero
@@ -116,12 +124,13 @@ DIAS_REPETIDO, DIAS_PARECIDO = 60, 30
 ESTADOS = ("propuesto", "tema", "producido", "publicado")
 MIN_OPCIONES, MAX_OPCIONES = 2, 3   # opciones de tema por espacio (la primera queda como tema: la semana queda lista)
 FLUJO_DE_FORMATO = {"historia": "historia", "explica": "explica", "sabias": "sabias", "congreso": "congreso", "video": "video", "video3d": "video3d",
-                    "departamento": "video", "serie": "serie", "carrusel": "carrusel"}
+                    "departamento": "video", "serie": "serie", "carrusel": "carrusel", "youtube": "youtube"}
 REGISTROS = (("videos.json", "videos", "video", "ruta_video"), ("historias.json", "historias", "historia", "ruta"),
              ("noticias.json", "noticieros", "noticias", "ruta"),   # histórico (RETIRADOS): cuenta para AG4 y AG7, no se programa
              ("sabias.json", "sabias", "sabias", "ruta"), ("congreso.json", "congreso", "congreso", "ruta"),
              ("explicaciones.json", "explicaciones", "explica", "ruta"),
-             ("carruseles.json", "carruseles", "carrusel", "ruta"), ("videos3d.json", "videos3d", "video3d", "ruta"))
+             ("carruseles.json", "carruseles", "carrusel", "ruta"), ("videos3d.json", "videos3d", "video3d", "ruta"),
+             ("youtube.json", "videos", "youtube", "carpeta"))   # los largos: estado «publicable» (largos_publicables)
 DIAS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 STOP = set("de del la el los las en y a o que un una al lo se por para con como su sus es guatemala historia maqueta publica "
            "publicacion anterior mensual frente pais datos".split())
@@ -201,6 +210,7 @@ def inventario(memdir):
             k = (flujo, v.get("id"))
             out.append({"flujo": flujo, "id": v.get("id"), "slug": v.get("slug") or v.get("id"), "tema": v.get("tema") or "",
                         "fecha": v.get("fecha"), "ruta": v.get(campo), "estado": v.get("estado"), "modo": v.get("modo"), "evento": v.get("evento"),
+                        "serie": v.get("serie") if isinstance(v.get("serie"), dict) else None,
                         "publicadas": sorted(plats.get(k, [])), "fecha_pub": fechas_pub.get(k) or (v.get("fecha") if v.get("estado") == "publicado" else None),
                         "claves": sorted(claves(v.get("tema"), v.get("slug") or v.get("id")))})
     return out
@@ -208,6 +218,36 @@ def inventario(memdir):
 
 def formato_de_pieza(x):
     return x["flujo"]
+
+
+def serie_larga(fecha_):
+    """¿Una serie empezada en esa fecha va con las reglas del 2026-12-05 (sus partes no van a YouTube)?"""
+    import video as VD
+    return VD.serie_larga(fecha_)
+
+
+def sin_youtube_pieza(x):
+    """Una parte de una serie 3D nueva (registro con `serie`) no va a YouTube."""
+    return bool(x.get("serie")) and serie_larga(x.get("fecha"))
+
+
+def plataformas_de(formato, sin_youtube=False):
+    """Adónde va un espacio: el carrusel a sus tres; el video completo de una serie solo a YouTube; una parte de serie
+    nueva a TikTok, Instagram y Facebook; lo demás, a las cuatro (AG8)."""
+    if formato == "carrusel":
+        return PLATAFORMAS_CARRUSEL
+    if formato == "youtube":
+        return PLATAFORMAS_YOUTUBE
+    return PLATAFORMAS_PARTE if sin_youtube else PLATAFORMAS_VIDEO
+
+
+def plataformas_pieza(x):
+    return plataformas_de(x["flujo"], sin_youtube_pieza(x))
+
+
+def largos_publicables(inv):
+    """Los videos completos de /youtube-long entregados y sin publicar: solo YouTube, en el espacio A tras las partes."""
+    return [x for x in inv if x["flujo"] == "youtube" and not x["publicadas"] and x.get("estado") in ("publicable", "listo")]
 
 
 def listas(inv):
@@ -236,7 +276,7 @@ def extras(inv):
 
 def incompletas(inv):
     """Piezas publicadas en algunas plataformas y no en todas (se listan aparte para completarlas, no ocupan espacio)."""
-    return [x for x in inv if x["publicadas"] and x["flujo"] != "carrusel" and set(x["publicadas"]) != set(PLATAFORMAS_VIDEO)]
+    return [x for x in inv if x["publicadas"] and x["flujo"] != "carrusel" and not set(plataformas_pieza(x)) <= set(x["publicadas"])]
 
 
 # ---------- fuentes de espacios ----------
@@ -273,7 +313,7 @@ def series_publicables(memdir=None):
             for p in S.get("partes") or []:
                 if SR.publicable(S, p) and not p.get("publicada"):
                     out.append({"serie": S["slug"], "n": p["n"], "de": len(S["partes"]), "titulo": p["titulo"], "ruta": p.get("ruta"),
-                                "carpeta": S["carpeta"]})
+                                "carpeta": S["carpeta"], "larga": SR.VD.serie_larga(S.get("fecha"))})
         except Exception:  # noqa: BLE001
             continue
     return out
@@ -418,7 +458,9 @@ def origen_de(s, campo):
 def espacio(d, slot, formato, **kw):
     hora = HORA[slot]
     com, antes, minutos, cred = FORMATOS[formato]
-    plataformas = PLATAFORMAS_CARRUSEL if formato == "carrusel" else PLATAFORMAS_VIDEO
+    if not kw.get("sin_youtube"):   # solo las partes de serie nuevas lo llevan (AG8 lo lee)
+        kw.pop("sin_youtube", None)
+    plataformas = plataformas_de(formato, kw.get("sin_youtube"))
     s = {"id": "%s-%s" % (d.isoformat(), slot), "fecha": d.isoformat(), "dia": DIAS[d.weekday()], "slot": slot, "hora": hora,
          "formato": formato, "pieza": None, "tema": None, "comando": com, "producir_el": (d - datetime.timedelta(days=antes)).isoformat(),
          "minutos": minutos, "creditos": cred, "origen": {"minutos": ESTIMADO, "creditos": ESTIMADO},
@@ -494,14 +536,18 @@ def armar(desde, memdir, previo=None, ahora=None):
         libres[slot].remove(d)
         asignados[slot][d] = s
     # 1) lo listo sin publicar: lo corto al espacio B, lo demás al A
-    videos_listos = [x for x in listos if x["flujo"] != "carrusel"]
+    videos_listos = [x for x in listos if x["flujo"] not in ("carrusel", "youtube")]
     carr_listos = [x for x in listos if x["flujo"] == "carrusel"]
-    for x in sorted(videos_listos, key=lambda x: (x.get("aviso") is not None, x.get("fecha") or "")):
+    # las partes de una serie 3D, en orden de parte (AG3 ya las separa un día)
+    for x in sorted(videos_listos, key=lambda x: (x.get("aviso") is not None, x.get("fecha") or "",
+                                                   (x.get("serie") or {}).get("slug") or "", (x.get("serie") or {}).get("parte") or 0)):
         fmt = formato_de_pieza(x)
         slot = "B" if fmt in CORTAS else "A"
         d = next((dd for dd in libres[slot] if not vecino(slot, dd, fmt)), None)
         if d:
-            poner(slot, d, con_pieza(espacio(d, slot, fmt), x))
+            ser = x.get("serie") or {}
+            extra = {"tema": "%s · Parte %s de %s: %s" % (ser.get("slug"), ser.get("parte"), ser.get("de"), ser.get("titulo") or x.get("tema"))} if ser else {}
+            poner(slot, d, dict(con_pieza(espacio(d, slot, fmt, sin_youtube=sin_youtube_pieza(x)), x), **extra))
     # 2) partes de /serie (espacio A)
     for sp in series_publicables(memdir):
         if not libres["A"]:
@@ -510,8 +556,17 @@ def armar(desde, memdir, previo=None, ahora=None):
         if d is None:
             continue
         poner("A", d, espacio(d, "A", "serie", tema="%s · Parte %d de %d: %s" % (sp["serie"], sp["n"], sp["de"], sp["titulo"]),
-                              estado="producido" if sp.get("ruta") else "tema",
+                              estado="producido" if sp.get("ruta") else "tema", sin_youtube=sp.get("larga") or None,
                               pieza={"flujo": "serie", "id": "%s-parte-%d" % (sp["serie"], sp["n"]), "ruta": sp.get("ruta")}))
+    # 2b) el video completo de una serie (/youtube-long, solo YouTube): el primer espacio A libre después de la última parte
+    # de su serie que esta semana programa (2026-12-05: a YouTube va solo el video completo)
+    for x in [y for y in largos_publicables(inv) if (y["flujo"], y["id"]) not in usados and y["id"] not in {o["id"] for o in omitidas}]:
+        serie_slug = x.get("slug")
+        partes = [dd for dd, s in asignados["A"].items() if s["formato"] == "serie" and str((s.get("pieza") or {}).get("id") or "").startswith(serie_slug + "-parte-")]
+        desde_d = max(partes) if partes else None
+        d = next((dd for dd in libres["A"] if (desde_d is None or dd > desde_d) and not vecino("A", dd, "youtube")), None)
+        if d:
+            poner("A", d, dict(con_pieza(espacio(d, "A", "youtube"), x), tema="%s · el video completo (YouTube)" % (x.get("tema") or serie_slug)))
     # 3) el calendario: un dato → «¿Sabías que…?» en el espacio B; un hilo → /video en el A (respetando la reserva de historias)
     hist = sum(1 for s in list(asignados["A"].values()) + espacios if s["slot"] == "A" and s["formato"] == "historia")
     cupo_a = max(0, len(libres["A"]) - min(len(libres["A"]), max(0, MEZCLA_MIN["historia"] - hist)))
@@ -575,7 +630,7 @@ def armar(desde, memdir, previo=None, ahora=None):
     return {"version": 2, "semana": semana_iso(desde), "desde": desde.isoformat(), "hasta": hasta.isoformat(),
             "generado": datetime.date.today().isoformat(), "espacios": espacios, "omitidas": omitidas,
             "pospuestas": [{"id": c["id"], "fecha": c["fecha"], "titulo": c["titulo"]} for c in pospuestas],
-            "incompletas": [{"flujo": x["flujo"], "id": x["id"], "ruta": x["ruta"], "faltan": [p for p in PLATAFORMAS_VIDEO if p not in x["publicadas"]]}
+            "incompletas": [{"flujo": x["flujo"], "id": x["id"], "ruta": x["ruta"], "faltan": [p for p in plataformas_pieza(x) if p not in x["publicadas"]]}
                             for x in incompletas(inv)]}
 
 
@@ -682,8 +737,11 @@ def revisar(A, memdir, listo=False):
             x = inv.get((s["pieza"]["flujo"], s["pieza"]["id"]))
             if x and x["publicadas"] and not s.get("publicado"):
                 f.append("AG7 %s: %s ya está publicada en %s" % (s["id"], s["pieza"]["id"], ", ".join(x["publicadas"])))
-        if s["formato"] != "carrusel" and set(s.get("plataformas") or []) != set(PLATAFORMAS_VIDEO):
-            f.append("AG8 %s: un video va a %s (llegó %s)" % (s["id"], ", ".join(PLATAFORMAS_VIDEO), ", ".join(s.get("plataformas") or [])))
+        esperadas = plataformas_de(s["formato"], s.get("sin_youtube"))
+        if s["formato"] != "carrusel" and set(s.get("plataformas") or []) != set(esperadas):
+            f.append("AG8 %s: %s va a %s (llegó %s)" % (
+                s["id"], "el video completo de una serie" if s["formato"] == "youtube" else "una parte de serie" if s.get("sin_youtube")
+                else "un video", ", ".join(esperadas), ", ".join(s.get("plataformas") or [])))
         if s.get("estado") not in ESTADOS:
             f.append("M18 %s: estado %r" % (s["id"], s.get("estado")))
     return f
@@ -693,7 +751,8 @@ def revisar(A, memdir, listo=False):
 def escribir_md(ruta, A):
     L = ["# Agenda %s (%s → %s)" % (A["semana"], A["desde"], A["hasta"]), "",
          "2 videos al día como máximo: una pieza fuerte (09:00) y una corta (19:30); el carrusel va aparte. Cada video va a TikTok, "
-         "Instagram Reels, Facebook Reels y YouTube Shorts (9:16) y su 4:5 al feed. Copia el texto de `caption.md`; en Facebook, "
+         "Instagram Reels, Facebook Reels y YouTube Shorts (9:16) y su 4:5 al feed; una parte de serie no va a YouTube y el video "
+         "completo de una serie va solo a YouTube (16:9). Copia el texto de `caption.md`; en Facebook, "
          "la descripción en el estilo que le toca (columna Facebook).",
          "", "| Día | Hora | Espacio | Formato | Pieza o tema | Estado | Producir | Créditos | Facebook | Avisos |", "|---|---|---|---|---|---|---|---|---|---|"]
     total, pend, medidos = 0, 0, 0
@@ -819,6 +878,12 @@ def escribir_html(ruta, A):
             if ruta_p:
                 if s["formato"] == "carrusel":
                     arch = "<p class='f'>Láminas: <code>%s/*.png</code> (4:5) · <code>%s/9x16/*.png</code> (TikTok, modo foto)</p>" % (e(ruta_p), e(ruta_p))
+                elif s["formato"] == "youtube":
+                    arch = ("<p class='f'>16:9 → YouTube (video normal): <code>%s/video.mp4</code> · miniatura, capítulos y subtítulos en "
+                            "<code>%s/caption.md</code><br>YouTube Studio → Audiencia: «No, no está hecho para niños»</p>" % (e(ruta_p), e(ruta_p)))
+                elif s.get("sin_youtube"):
+                    arch = ("<p class='f'>9:16 → TikTok, Reels, Facebook Reels: <code>%s/video.mp4</code><br>4:5 → feed de Instagram y "
+                            "Facebook: <code>%s/video_4x5.mp4</code><br>Parte de serie: no va a YouTube</p>" % (e(ruta_p), e(ruta_p)))
                 else:
                     arch = ("<p class='f'>9:16 → TikTok, Reels, Facebook Reels, Shorts: <code>%s/video.mp4</code><br>4:5 → feed de Instagram y "
                             "Facebook: <code>%s/video_4x5.mp4</code><br>YouTube Studio → Audiencia: «No, no está hecho para niños»</p>" % (e(ruta_p), e(ruta_p)))
@@ -866,7 +931,7 @@ button.ok{color:var(--ok);border-color:var(--ok)}.dia{margin-bottom:22px}.dia.ho
 .fb{font-size:13px;margin:6px 0 0;padding:6px 8px;border-radius:6px;background:var(--code)}.caps{display:grid;gap:6px;margin-top:8px}.caph{display:flex;justify-content:space-between;align-items:center}
 .tot{color:var(--mut);margin-top:12px;font-size:13px}ul{padding-left:18px}
 </style></head><body><main>
-<h1>Agenda %(semana)s</h1><p class="sub">%(desde)s → %(hasta)s · como máximo 2 videos al día (una pieza fuerte a las 09:00 y una corta a las 19:30), el carrusel aparte; en Facebook, el estilo de descripción que toca · cada video a TikTok, Instagram, Facebook y YouTube · generado %(gen)s</p>
+<h1>Agenda %(semana)s</h1><p class="sub">%(desde)s → %(hasta)s · como máximo 2 videos al día (una pieza fuerte a las 09:00 y una corta a las 19:30), el carrusel aparte; en Facebook, el estilo de descripción que toca · cada video a TikTok, Instagram, Facebook y YouTube (una parte de serie, sin YouTube; el video completo de una serie, solo YouTube) · generado %(gen)s</p>
 <div class="grid"><div class="panel"><h2>Órdenes de trabajo, en orden</h2>%(ordenes)s<p class="tot">Créditos de voz estimados para lo que falta producir: ≈ %(total)s</p>%(extra)s</div>
 <div>%(dias)s</div></div></main>
 <script>function copiar(b){var c=b.closest('.ord,.cap');var t=(c.querySelector('code,pre')||{}).innerText||'';
@@ -1109,6 +1174,11 @@ def caption_de(ruta):
             lineas = [l for l in (b.group(1) if b else cuerpo).strip().splitlines()
                       if l.strip() and not re.match(r"^(Título \(|\*\*Este video)", l.strip())]   # caption.md viejo, sin bloques
             out[k] = "\n".join(lineas)
+    if not out:   # el video completo de /youtube-long: «## Título» y «## Descripción» van a YouTube
+        bloques = {plano(m.group(1)): re.search(r"```\n(.*?)\n```", m.group(2), re.S)
+                   for m in re.finditer(r"^## (.+?)\n(.*?)(?=^## |\Z)", texto, re.S | re.M)}
+        if bloques.get("titulo") and bloques.get("descripcion"):
+            out["youtube"] = bloques["titulo"].group(1).strip() + "\n" + bloques["descripcion"].group(1).strip()
     return out
 
 
@@ -1171,6 +1241,11 @@ def cmd_hoy(a):
         if ruta:
             if s["formato"] == "carrusel":
                 print("    archivos: %s/*.png (4:5) y %s/9x16/*.png" % (ruta, ruta))
+            elif s["formato"] == "youtube":   # el video completo de una serie: solo YouTube, 16:9
+                print("    16:9 → YouTube (video normal): %s/video.mp4 · título, descripción, capítulos y miniatura en %s/caption.md" % (ruta, ruta))
+                print("    YouTube Studio → Audiencia: «No, no está hecho para niños»")
+            elif s.get("sin_youtube"):   # una parte de serie (2026-12-05): no va a YouTube
+                print("    9:16 → TikTok, Instagram Reels, Facebook Reels: %s/video.mp4 · 4:5 → feed: %s/video_4x5.mp4 · parte de serie: no va a YouTube" % (ruta, ruta))
             else:
                 print("    9:16 → TikTok, Instagram Reels, Facebook Reels, YouTube Shorts: %s/video.mp4 · 4:5 → feed: %s/video_4x5.mp4" % (ruta, ruta))
                 print("    YouTube Studio → Audiencia: «No, no está hecho para niños»")

@@ -1,6 +1,7 @@
 # Rol · editor del video largo (`youtube-editor`)
 
-Conviertes una serie ya entregada (3–8 partes verticales, cada una hecha para entenderse **sola**) en **un video
+Conviertes una serie ya entregada (2–3 partes verticales de hasta 6 min desde el 2026-12-05; antes, 3–8 de 90–150 s;
+cada una hecha para entenderse **sola**) en **un video
 largo 16:9 de YouTube** que se oye como UN documental. No escribes un guion nuevo: escribes un **montaje**
 (`montaje.json`), la lista de las escenas ya verificadas y grabadas, con cortes y unas pocas piezas de voz nueva.
 Cortar no cuesta nada; cada palabra nueva cuesta créditos y pasa por el verificador del gate.
@@ -47,7 +48,9 @@ así que lo que en la parte era claridad aquí es **repetición**:
 | `puente` | Hay un salto de tiempo o de tema entre capítulos, o un hilo que retomar | Ver abajo |
 | `op: revozar` | Último recurso: un corte que el audio no permite y la escena hace falta | `{ref, op: "revozar", texto, razon}`, solo escenas `foto`, ≤ 3 por video. Cuesta créditos y cambia la voz de esa escena |
 
-**No reordenes.** Cada capítulo lista todas las escenas de su parte, en su orden. El orden de una parte ya pasó por su
+**No reordenes.** Los capítulos de una parte listan todas sus escenas, en su orden. Una parte puede ir en varios
+capítulos (2026-12-05: las partes largas) si el corte cae donde empieza su acto 2 o 3 (YT1); con 2 partes hace falta
+para llegar a los 3 capítulos de YouTube, y `montaje.borrador.json` ya viene partido así. El orden de una parte ya pasó por su
 crítico.
 
 ## El puente: unir sin anunciar

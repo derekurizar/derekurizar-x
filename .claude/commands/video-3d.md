@@ -1,5 +1,5 @@
 ---
-description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5, de 45 s a 3 min), para temas donde el lugar o el mecanismo se entienden mejor viéndolos moverse: una cámara recorre un mundo simple mientras la voz cuenta (uso — /video-3d &lt;tema|desde:&lt;pieza&gt;&gt; [serie de 2–3 partes, solo si se pide] [sin-voz])
+description: Un video vertical 100 % en 3D, la «maqueta que vuela» (9:16 + 4:5, de 45 s a 3 min; una parte de serie, hasta 6 min y sin YouTube), para temas donde el lugar o el mecanismo se entienden mejor viéndolos moverse: una cámara recorre un mundo simple mientras la voz cuenta (uso — /video-3d &lt;tema|desde:&lt;pieza&gt;&gt; [serie de 2–3 partes, solo si se pide] [sin-voz])
 ---
 
 # /video-3d $ARGUMENTS
@@ -14,13 +14,14 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    toca y no sigas.
    **¿Es una serie?** Solo si el usuario lo dice en su pedido («serie», «en 2/3 partes», «parte 2 de 3», o el nombre de
    una serie del § 11 de `ideas/video-3d.md`): nunca la infieras del tema ni la propongas a mitad de la corrida. Si la
-   pide: tope 3 partes (más es de `/serie`); acuerda con él el plan (título de la serie y, por parte, título, lo nuevo y
+   pide: tope 3 partes (ninguna serie pasa de 3); cada parte puede durar hasta 360 s (`--duracion`, con `--serie`) y va a
+   TikTok, Instagram y Facebook, **nunca a YouTube** (caption sin `shorts`); acuerda con él el plan (título de la serie y, por parte, título, lo nuevo y
    el puente) y sigue «Serie 3D» de la guía: `preparar … --serie <slug> --parte N --de M` por parte, una investigación
    compartida, el Workflow por parte con `args.serie = {slug, parte, de, titulo, puente}` y **`video3d.py serie <slug>
    --check` en 0 antes de grabar cualquier voz** (S3D7). Si una parte ya está entregada como video suelto, dilo: entra a
    la serie rehaciendo su gancho y su cierre, no tal cual.
 2. **Preparar.** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --musica-tema <tema de MUSICA_TEMAS>
-   [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
+   [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; una parte de serie, hasta 360 s; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
 3. **Investigación.** Lo que falte se investiga y verifica con los agentes de /historia (`historia-investigador` ⇢
    `historia-verificador`, cita literal guardada con `historia.py leer`). **Los geodatos también se verifican**: qué
    tramo, de dónde a dónde, hacia dónde. Los agentes **sí corren** `historia.py digesto <TRABAJO> --para

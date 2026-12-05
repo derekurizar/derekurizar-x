@@ -19,15 +19,15 @@ carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del
 | `/investigacion <tema\|idea:<id>\|desde:<slug>>` | Informe PDF Letter de 14–30 páginas (estilo clásico) y el hilo cuyas tarjetas son sus figuras | `flujo-investigacion.md` | `investigacion/<fecha>-<slug>/` · `informes.json` |
 | `/video <slug\|ultimo> [corto\|medio\|largo]` | Un hilo entregado → video narrado (~2 min por defecto) | `flujo-video.md` | `hilos/<fecha>-<slug>/video/` · `videos.json` |
 | `/historia <tema>` | Un evento o una historia de principio a fin, 2–3 min, en tres actos | `flujo-historia.md` | `historias/<fecha>-<slug>/` · `historias.json` |
-| `/serie <tema> [3-5] [explica\|caso]` | Un tema en 3–5 partes de ≈ 90 s (caso: 3–8 de ≈ 130 s) con investigación compartida y plan versionado | `flujo-serie.md` | `series/<fecha>-<slug>/parte-N` · `series.json` |
+| `/serie <tema> [2\|3] [explica\|caso]` | Un tema en 2–3 partes de hasta 6 min (nunca a YouTube) con investigación compartida y plan versionado | `flujo-serie.md` | `series/<fecha>-<slug>/parte-N` · `series.json` |
 | `/explica <tema> [corto\|medio\|largo]` | Un concepto, un proceso o una regla en ~2 min: la pregunta, el mecanismo, en tu vida | `flujo-explica.md` | `explicaciones/<fecha>-<slug>/` · `explicaciones.json` |
 | `/sabias <slug\|ultimo\|pista>` | «¿Sabías que en Guatemala…?» de 20–30 s desde un dato de `/dato` | `flujo-sabias.md` | `datos/<fecha>-<slug>/video/` · `sabias.json` |
 | `/departamento <nombre\|siguiente\|tablero>` | La serie de los 22: `/perfil` con el canon de dimensiones y luego `/video` en modo departamento | `flujo-departamento.md` | `videos.json` (`serie`, `sujeto`) |
 | `/congreso [<iniciativa N>\|<tema>]` | Una ley del Congreso en < 1 min: qué buscaba, los votos frente al umbral, diputados de cada lado | `flujo-congreso.md` | `congreso/<fecha>-<slug>/` · `congreso.json` |
-| `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min, 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
+| `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min (una parte de serie, hasta 6 min), 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
 | `/pueblo-100 [tema]` · `/relieve [tema]` | Las sagas de `/video-3d`: «si Guatemala fuera un pueblo de 100» y el mapa de un dato (22 departamentos o los municipios de UNO); sin tema buscan, verifican y producen; la escena la elige la forma del dato | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
 | `/noticia-express <qué pasó>` | Un hecho que acaba de pasar (sismo, ley, crimen, desastre) en un video 100 % 3D de ≤ 60 s: verificado, lo preliminar con su hora de corte, sobre una plantilla ya aprobada; una sola parada (gancho y cierre) | `flujo-express.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
-| `/youtube-long <serie\|ultima>` | Una serie entregada → UN video 16:9 de 8–20 min: un montaje que reutiliza la voz grabada | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
+| `/youtube-long <serie\|ultima>` | Una serie entregada → UN video 16:9 de 8–20 min, lo único de la serie que va a YouTube: un montaje que reutiliza la voz grabada | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
 | `/inyectar-anuncio <slug\|ultimo\|carpeta> anuncio:<marca\|libre>` | Una pausa de anuncio de 6–10 s a la mitad de un video ya entregado (mesa o 3D), con la misma voz; guarda la versión sin anuncio | `flujo-anuncio.md` | `<entrega>/sin_anuncio/` · `anuncio.json` |
 | `/carrusel <slug\|ultimo\|carpeta> [9:16]` | 5–10 láminas 4:5 y su 9:16 desde un hilo o un dato; sin voz, créditos ni agentes | `flujo-carrusel.md` | `<original>/carrusel/` · `carruseles.json` |
 | `/agenda [hoy\|semana\|AAAA-MM-DD] [replan]` | El content manager: qué se publica cada día, dónde, a qué hora, y qué producir | `flujo-agenda.md` | `agenda/<AAAA-Wnn>/` |
@@ -140,6 +140,10 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-11-30 · en /video-3d el mapa es un momento**: lo que tiene cuerpo (una presa, una planta, unas torres) se ve
   primero de cerca y en 3D, como es; el mapa del país con sus líneas entra ≤ 8 s para decir dónde y no abre el video,
   salvo que lo contado sea el territorio (`mapa_razon`, que el usuario ve antes de la voz; C3D20, `flujo-video3d.md`).
+
+- **2026-12-05 · series de 2–3 partes de hasta 6 min**, en `/serie` y en `/video-3d`: las partes van a TikTok, Instagram
+  y Facebook, nunca a YouTube; a YouTube va solo el video completo (`/youtube-long`). Lo empezado antes conserva sus
+  reglas (`video.SERIE_LARGA_DESDE`; `flujo-serie.md`).
 
 - **2026-11-30 · /noticia-express**: un hecho, no un noticiero. Siempre 3D y bien detallado (plantillas de escenario
   que el usuario aprueba una vez); el hecho central con 1 fuente oficial o 2 medios de grupos distintos; lo de una sola
