@@ -91,6 +91,31 @@ def main():
     sin.pop("serie")
     ok(any("invitacion" in x for x in V.revisar_guion(g, sin, t)[0]), "C3D8: `invitacion` fuera de una serie falla")
 
+    # ganchos --check en una parte: el guion de prueba de cada candidato lleva la serie (S3D1) y su cierre de prueba no
+    # pide la invitación (S3D3, del cierre real); el kicker «Parte N de M» sí se mide (S3D2). Corrida real 2026-12-05.
+    tg = os.path.join(BASE, "ganchos")
+    os.makedirs(os.path.join(tg, "base"), exist_ok=True)
+    shutil.copyfile(os.path.join(FX, "datos.json"), os.path.join(tg, "base", "datos.json"))
+    gf = json.load(open(os.path.join(FX, "guion.json"), encoding="utf-8"))
+    V.escribir(os.path.join(tg, "video3d.json"), dict(json.load(open(os.path.join(FX, "video3d.json"), encoding="utf-8")),
+                                                      serie={"slug": SERIE + "-g", "parte": 1, "de": 3, "titulo": "x"}, duracion_s=27))
+
+    def ganchos(kicker):
+        e0 = {k: v for k, v in gf["escenas"][0].items() if k not in ("n", "tipo", "acto")}
+        e0["titular"] = dict(e0["titular"], kicker=kicker)
+        G = {k: gf.get(k) for k in ("estilo", "idea_visual", "protagonista", "mundo", "pie")}
+        G["candidatos"] = [{"id": "g%d" % (i + 1), "familia": fa, "porque": "x", "escena": e0}
+                           for i, fa in enumerate(("contraste", "pregunta", "cifra", "escena", "secreto"))]
+        V.escribir(os.path.join(tg, "ganchos.json"), G)
+        ns = argparse.Namespace(trabajo=tg, check=True, cuadros=False, clips=False, usar=None, por="usuario", formato="9:16")
+        try:
+            sys.stdout = sys.stderr = silencio
+            return V.cmd_ganchos(ns)
+        finally:
+            sys.stdout, sys.stderr = salida, error
+    ok(ganchos("Parte 1 de 3") == 0, "ganchos --check: los candidatos de una parte pasan (sin S3D1 ni S3D3 del guion entero)")
+    ok(ganchos("4 DE FEBRERO DE 1976") == 1, "ganchos --check: el kicker sin «Parte 1 de 3» falla (S3D2)")
+
     # C3D1: el estilo dominante (registro sintético)
     real = V.hechos_3d
     try:

@@ -2814,6 +2814,8 @@ def cmd_ganchos(a):
     for c in cands:
         g = {"estilo": G.get("estilo"), "idea_visual": G.get("idea_visual"), "protagonista": G.get("protagonista"),
              "mundo": G.get("mundo"), "pie": G.get("pie"), "aviso": G.get("aviso"), "escenas": [dict(c["escena"], n=1, tipo="gancho", acto=1), dict(cierre, acto=1)]}
+        if G.get("serie") or st.get("serie"):   # una parte de serie: el kicker del gancho (S3D2) se mide aquí; la invitación (S3D3) es del cierre real
+            g["serie"] = G.get("serie") or st.get("serie")
         if isinstance(G.get("mundos"), dict):   # varios mundos: el candidato abre en el suyo (y el cierre de prueba, ahí mismo)
             mid = c["escena"].get("mundo") or next(iter(G["mundos"]))
             g = dict(g, mundos={mid: G["mundos"].get(mid) or {}}, mundo=None)
@@ -2826,7 +2828,7 @@ def cmd_ganchos(a):
             g.pop("mundo")
         f, _, loc = revisar_guion(g, dict(st, duracion_s=0), trabajo)
         f = [x for x in f if not x.startswith(("C3D1 %d escenas" % 2, "C3D9", "C3D7", "V5 ", "V19",
-                                               "NX3", "NX7", "NX8", "NX9"))]   # el caption, la palabra clave, la duración, el corte y la plantilla son del guion entero
+                                               "NX3", "NX7", "NX8", "NX9", "S3D3 "))]   # el caption, la palabra clave, la duración, el corte, la plantilla y la invitación son del guion entero
         for x in f:
             fallas.append("%s · %s" % (c["id"], x))
         if (a.cuadros or a.clips) and not f and isinstance(loc, dict):
