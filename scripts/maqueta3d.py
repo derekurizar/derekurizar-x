@@ -362,6 +362,14 @@ ZONAS = {
             "cifra_ancho": 620, "fila_y": 1026, "fin_marcas": 1008, "subs_y": 1100, "subs_px": 54, "pie_y": 1284, "marca_px": 32,
             "seguir_y": 84, "seguir_der": 85, "cierre_y": 190, "cierre_gap": 56, "frase_px": 72, "red_px": 52, "red_txt": 42,
             "red_gap": 14, "sombra_arriba": 420, "sombra_abajo": 620, "centro_y": 650},
+    # 16:9 (2026-12-05, Fase 5 · PILOTO): el video completo de una serie 3D para YouTube (las partes no van a YouTube). No
+    # entra en «ambos»: se pide con --formato 16:9. Sin zona de teléfono; el titular y la cifra en una columna a la
+    # izquierda (como un rótulo de documental) y el mundo a lo ancho; la medida definitiva sale del piloto.
+    "16:9": {"W": 1920, "H": 1080, "izq": 140, "der": 1220, "corte": 0, "sup": 0, "iconos_x": 99999, "iconos_y": 99999,
+             "barra_y": 54, "tit_y": 84, "tit_px": 76, "banda_sin": 110, "cifra_fin": 840, "cifra_px": 150, "rotulo_px": 38,
+             "cifra_ancho": 760, "fila_y": 870, "fin_marcas": 852, "subs_y": 920, "subs_px": 46, "pie_y": 1012, "marca_px": 30,
+             "seguir_y": 84, "seguir_der": 140, "cierre_y": 170, "cierre_gap": 44, "frase_px": 68, "red_px": 46, "red_txt": 38,
+             "red_gap": 12, "sombra_arriba": 320, "sombra_abajo": 400, "centro_y": 560},
 }
 # m599 · LA PORTADA se compone para sí misma (oficio ≥ 2): no lleva subtítulos, así que la fila (ESQUEMA · @handle), el pie
 # y lo más bajo de una cifra bajan casi al borde y el punto que mira la cámara cae en el centro de lo que queda libre entre
@@ -384,7 +392,7 @@ def zona_portada(formato, titular=None):
     return dict(ZONA_PORTADA[formato], centro_y=int(round((y1 + 40 + Z["fin_marcas"]) / 2.0)))
 
 
-CARPETA = {"9:16": "9x16", "4:5": "4x5"}
+CARPETA = {"9:16": "9x16", "4:5": "4x5", "16:9": "16x9"}
 MARGEN_PIEZA = 40     # px: en modo pieza las marcas guardan este margen con los bordes del lienzo
 TRABADO_S = 1.5       # M3D14: lo que la cámara sigue no se queda quieto más de esto
 SEPARACION_PX = 60     # M3D11: lo mínimo entre el ancla de una marca y la pieza de la que se declara separada
@@ -2127,7 +2135,7 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
         redes = "".join('<div class="c">%s<span class="h">%s</span></div>' % (
             '<div class="i"><svg viewBox="0 0 24 24">%s</svg></div>' % ICONOS[normal(r.get("nombre"))] if normal(r.get("nombre")) in ICONOS else "", esc(r.get("handle", ""))) for r in ci["redes"])
         Lc.append(clipc("cierre", ci["t"], Dc - ci["t"], p0 + 4, '<div class="col"><div class="frase">%s</div><div class="sigue%s"><div class="fila"><span class="t">Sígueme en</span>%s</div>%s%s</div></div>'
-                      % (frase, " enfila" if formato == "4:5" else "", boton, redes,
+                      % (frase, " enfila" if formato in ("4:5", "16:9") else "", boton, redes,
                          ('<div class="nota">%s</div>' % esc(ci["nota"]) if ci.get("nota") else "")
                          # el mensaje fijo del cierre (usuario, 2026-11-30): entra con «Sígueme en»
                          + '<div class="anm"><svg viewBox="0 0 22 18"><path d="M1 1H21V13H9L4 17V13H1Z"/></svg><span>%s</span></div>' % esc(AN_.MENSAJE))))
@@ -3390,7 +3398,7 @@ def main():
     ap = argparse.ArgumentParser(description="Maqueta 3D de /video-3d: gates M3D, cuadros sueltos y render. El estilo decide el motor: three.js en HyperFrames, o Blender (la placa) + la capa 2D de HyperFrames.",
                                  epilog="Contrato: referencias/diseno/maqueta3d.md · Sets: scripts/build_set3d.py")
     sub = ap.add_subparsers(dest="cmd")
-    fmt = dict(choices=["9:16", "4:5", "ambos"], help="formato (por defecto: %(default)s)")
+    fmt = dict(choices=["9:16", "4:5", "ambos", "16:9"], help="formato (por defecto: %(default)s; 16:9 = el video completo de una serie 3D para YouTube, fuera de «ambos»)")
     lz = dict(metavar="ANCHOxALTO", help="lienzo del modo pieza (p. ej. 950x1040, 1120x1080, 1920x1080)")
     pz = dict(action="store_true", help="modo pieza: solo el mundo y sus pines, en el lienzo de --lienzo")
     p = sub.add_parser("check", help="gates M3D sobre los datos (los que le tocan a esa maqueta; un video de /video-3d, hasta M3D%d)" % M3D_ULTIMO); p.add_argument("maqueta"); p.add_argument("--formato", default="ambos", **fmt)

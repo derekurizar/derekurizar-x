@@ -675,7 +675,12 @@ YouTube: con `--serie`, `--duracion` llega a **360 s** (`DURACION_MAX_PARTE_S`; 
 video suelto, una saga o una noticia express siguen en 180 s o menos) y el caption va **sin `shorts`** (V5 y S3D4 no lo
 piden; `caption.md` sale sin su sección). El tope de escenas sube con la duración (≈ una cada 7 s: 51 a 360 s). A YouTube
 va **solo el video completo** de la serie, en 16:9 (Fase 5 del plan del 2026-12-05: zona 16:9 en la maqueta y
-`video3d.py largo`, con un piloto antes); mientras no exista, la serie 3D no va a YouTube. Render: ≈ 1.7–2.2× la
+`video3d.py largo`, con un piloto antes); mientras no exista, la serie 3D no va a YouTube. **Piloto (2026-12-05)**:
+`maqueta3d.ZONAS["16:9"]` (1920×1080; titular y cifra en una columna a la izquierda, el mundo a lo ancho; fuera de
+«ambos»: `maqueta3d.py cuadro|render --formato 16:9`). Kaminaljuyú re-renderizado con sus mismas cámaras y su mezcla en
+`sesiones/_piloto_16x9/kaminaljuyu/` (`piloto_16x9.mp4`, `comparacion_9x16_16x9.jpg`; 2.0 s de render por segundo).
+Pendiente de su visto bueno: sin subtítulos quemados ni barra de progreso en el 16:9 (van al `.srt`, como en
+`/youtube-long`) y `video3d.py largo`. Render: ≈ 1.7–2.2× la
 duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por formato); en Blender, más de 2 h por formato.
 
 1. **Plan** (la sesión, con el usuario): el título de la serie y, por parte, título, qué cuenta de nuevo y el puente
