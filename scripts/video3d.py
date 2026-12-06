@@ -1489,7 +1489,11 @@ def en_tramos(maqueta, g, segmentos, total, de_escena):
             tr = tramos[tramo_de(de_escena[id(o)])]
             o = dict(o, t=cuadro(min(max(o["t"], tr["desde"]), tr["hasta"])))
             if clave == "eventos":
-                o["dur"] = round(max(0.1, min(o["dur"], tr["hasta"] - o["t"])), 3)
+                lim = tr["hasta"] - o["t"]
+                d = round(min(o["dur"], lim), 3)
+                if d > lim:   # redondear hacia arriba lo sacaba del tramo (82.1337 > 82.1333: M3D13 con la voz real, 2026-12-06)
+                    d = int(lim * 1000) / 1000   # hacia abajo (lim > 0)
+                o["dur"] = max(0.1, d)
             elif "hasta" in o:
                 o["hasta"] = cuadro(min(o["hasta"], tr["hasta"]))
             tr[clave].append(o)
