@@ -221,8 +221,8 @@ def resolver(ctx, P):
                 fallas.append("YT18 %s: `\"tablero\": false` solo vale en una escena %s; la de esta mesa (%s) se graba con su animación"
                               % (nom, " o ".join(regla(ctx, "TABLERO_PIEZAS") or ()) or "(ninguna en este formato)", "/".join(sorted(tipos & set(TABLERO)))))
                 continue
-        if tipos & set(PROPIAS):
-            fallas.append("YT18 %s: los rótulos de capítulo y el cierre los arma el script: quítalos del plano" % nom)
+        if tipos & set(PROPIAS) or any(es[i].get("_propia") for i in idx):
+            fallas.append("YT18 %s: los rótulos de capítulo, el temario de la serie y el cierre los arma el script: quítalos del plano" % nom)
             continue
         if tipos & set(TABLERO) and len(idx) > 1:
             fallas.append("YT18 %s: una escena %s (tablero) va sola en su mesa" % (nom, "/".join(sorted(tipos & set(TABLERO)))))
@@ -275,8 +275,8 @@ def resolver(ctx, P):
     for i, S in enumerate(es):
         if i in cubiertas:
             continue
-        if S["tipo"] in PROPIAS:
-            mesas.append({"idx": [i], "golpes": [], "clase": S["tipo"]})
+        if S["tipo"] in PROPIAS or S.get("_propia"):   # `_propia`: el temario de una serie (video_hf.contexto_v, SE21)
+            mesas.append({"idx": [i], "golpes": [], "clase": S.get("_propia") or S["tipo"]})
         elif S["tipo"] in TABLERO:
             mesas.append({"idx": [i], "golpes": [], "clase": "tablero"})
         else:

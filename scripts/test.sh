@@ -2630,7 +2630,7 @@ paso "ola I · /video-3d (tiempos reales intactos, aplicar caption/--agregar/--v
 paso "ola I · herramientas de la maqueta (lista_numeros, camara_prueba y base_prueba, _prueba y la maqueta sin el módulo, ambiente que no cabe, M3D18 por parte, M3D21, antes_m)" python3 scripts/pruebas/olai_maqueta.py
 paso "ola I · subtítulos: un nombre propio no se parte y la regla es la misma en comun.js, capa.js y video_hf.py (m470)" python3 scripts/pruebas/olai_subtitulos.py
 paso "ola I · regla 4 en lo que renderiza HyperFrames: ninguna familia tipográfica fuera de design/fonts/ (un «Georgia» de respaldo bajaba EB Garamond de Google Fonts)" python3 scripts/pruebas/olai_sin_red.py
-paso "/video-3d · serie de 2 o 3 partes (preparar --serie, S3D1–S3D5, invitación y letrero de la Parte 1) y el estilo dominante (C3D1)" python3 scripts/pruebas/video3d_serie.py
+paso "/video-3d · serie de 2 o 3 partes (preparar --serie, S3D1–S3D5, S3D8, invitación, letrero de la Parte 1, sello, etiqueta y temario en la capa) y el estilo dominante (C3D1)" python3 scripts/pruebas/video3d_serie.py
 paso "/video-3d · motor Blender: geografía del set y anotaciones sobre la placa (gates, mundo_placa) y la tinta de la capa por tramo" python3 scripts/pruebas/maqueta_blender_geografia.py
 paso "ola 1 · métricas (partes de serie y largos, 3D, duracion|promesa|plataforma, vistas por día)" python3 scripts/pruebas/ola1_metricas.py
 paso "métricas · largos de YouTube (formato, CTR, curva_pct, capítulos) y búsqueda de TikTok (m221)" python3 scripts/pruebas/metricas_largos_busqueda.py
@@ -2643,6 +2643,7 @@ paso "render de la mesa por tramos con caché (m216, piloto; sin render): los tr
 paso "gates sin negativo (SE17–SE19, CG8, CG9, C3D5, C3D7, M3D7; sin render)" python3 scripts/pruebas/gates_sin_negativo.py
 paso "serie · mejoras 2026-11-20 (SE20, H8 del plan por parte, espina por actos, H36 en completa, completa --cambios, trabajo antes de los gates, eje)" python3 scripts/pruebas/serie_mejoras.py
 paso "series largas (2026-12-05): 2–3 partes de hasta 6 min sin YouTube (SE1, SE7, SE8, M16, V5, H35, C3D9, S3D4, AD2, AG8) y lo viejo con sus reglas" python3 scripts/pruebas/series_largas.py
+paso "series: el temario de la parte 1 y el sello «PARTE N DE M» (2026-12-06: SE21, SE22, la mesa propia del temario, su corte en /youtube-long, los topes de la parte 1) y lo viejo sin cambios" python3 scripts/pruebas/serie_temario.py
 paso "check_docs.py D0–D7 (CLAUDE.md corto, nada perdido, rutas y secciones citadas, anclas, mapa al día, sin flujos retirados, guías por modo)" python3 scripts/check_docs.py
 paso "check_docs.py: cada regla D0–D7 muerde (negativos sobre una raíz fabricada)" python3 scripts/pruebas/check_docs_neg.py
 paso "resto · video (MV13 un solo acento con crema, escucha V11 con caché por huella, glosario y Scribe, cierres con el gate completo y forma obligatoria, título para teclear en caption.md)" python3 scripts/pruebas/resto_video.py

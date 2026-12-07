@@ -73,6 +73,11 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
   color: var(--ink); border: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 6px; white-space: nowrap; }
 .vchip.acento { color: var(--acento, var(--a1)); border-color: var(--acento, var(--a1)); }
 .vchip.tenue { color: color-mix(in srgb, var(--ink) 62%, transparent); border-color: color-mix(in srgb, var(--ink) 28%, transparent); }
+/* el sello de una parte de serie (SE22, 2026-12-06): «PARTE N DE M» grande en el acento y, desde la parte 2, por dónde empezar */
+.vchip.sello { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding: 10px 14px 9px; border-width: 3px; white-space: normal; text-align: right;
+  background: color-mix(in srgb, var(--bg) 82%, transparent); }
+.vchip.sello b { font: 900 56px/.9 'Archivo', sans-serif; font-stretch: 62.5%; letter-spacing: .01em; white-space: nowrap; }
+.vchip.sello span { font: 600 17px/1.28 'JetBrains Mono', monospace; letter-spacing: .1em; color: var(--ink); white-space: nowrap; }
 html.f45 .vchips.arriba { top: 18px; right: 85px; }
 html.f45 .vchips.abajo { top: 1015px; }
 /* «Sígueme» a mitad del video (V.seguir: S.seguir de escenas.json, gate V25): el botón propio (no la interfaz de ninguna

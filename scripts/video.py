@@ -88,6 +88,15 @@ PARTE_SERIE_MAX_S = 360          # el tope de una parte, con el resumen SE14 y u
 SERIE_TOTAL_MIN_S = 600          # partes × objetivo: el montaje de /youtube-long llega a sus 8 min (YT7) tras los cortes
 PALABRAS_POR_MIN = 145           # la voz real (medido en /historia: 416 palabras en 172 s)
 PARTE_OBJETIVO_MAX_S = 300       # el objetivo de una parte: su 1.2× (el máximo que el gate deja pasar) es el tope de 360 s
+# El temario y el sello (decisión del usuario, 2026-12-06; /serie SE21–SE22, serie 3D S3D2 y S3D8): la parte 1 dice tras el
+# gancho (en la mesa, tras la promesa: P5–P6) qué cuenta cada parte, en UNA escena `temario_serie` (voz + la lista de las
+# partes en pantalla, que pone el script), y cada parte abre con el sello «PARTE N DE M» grande (desde la 2, con «Empieza
+# por la Parte 1 · fijada en mi perfil») durante SELLO_S; después queda la etiqueta chica. Desde SERIE_TEMARIO_DESDE: las
+# únicas partes de esa fecha son las de «Cómo se armó la capital», que se rehízo con la regla.
+SERIE_TEMARIO_DESDE = "2026-12-05"
+SELLO_S = 3.0                    # el sello grande se ve al menos esto (y en 3D, hasta pasado el cuadro de la portada)
+TEMARIO_EXTRA_S = 10             # la escena del temario se suma al límite de la parte 1 (SE7, H5, V4, C3D9), sin pasar del tope
+SELLO_RECORDATORIO = "Empieza por la Parte 1 · fijada en mi perfil"
 VELOCIDAD = 1.1     # la voz se acelera con atempo (sin cambiar el tono); los tiempos de Scribe se dividen igual
 # SE14 (/serie, 2026-11-07): la escena `resumen_serie` de la última parte repasa toda la serie en 20–30 s de voz: no cuenta
 # como explica en V1, tiene su propio rango de caracteres y su duración se suma al presupuesto de V4
@@ -806,6 +815,45 @@ def es_parte_serie(st):
     """¿El TRABAJO (su video.json) es una parte de una serie nueva? Esas partes no van a YouTube (SERIE_LARGA_DESDE)."""
     ser = (st or {}).get("serie")
     return isinstance(ser, dict) and bool(ser.get("de")) and serie_larga((st or {}).get("fecha"))
+
+
+def serie_temario(st):
+    """¿El TRABAJO es una parte de serie con el temario y el sello (SERIE_TEMARIO_DESDE)? Sin fecha, no (lo viejo sigue igual)."""
+    ser = (st or {}).get("serie")
+    fe = str((st or {}).get("fecha") or "")
+    return isinstance(ser, dict) and bool(ser.get("de")) and bool(fe) and fe >= SERIE_TEMARIO_DESDE
+
+
+def sello_de(st):
+    """El sello de una parte de serie ({texto, nota, parte, de}) o None si no le toca (serie_temario)."""
+    if not serie_temario(st):
+        return None
+    ser = st["serie"]
+    n, M = int(ser.get("parte") or 0), int(ser.get("de") or 0)
+    if not (n and M):
+        return None
+    return {"texto": "Parte %d de %d" % (n, M), "nota": SELLO_RECORDATORIO if n > 1 else "", "parte": n, "de": M,
+            "etiqueta": "Parte %d/%d" % (n, M)}
+
+
+def chips_parte(st, tipo, S):
+    """Los chips de la parte de una serie en el motor propio (video/comun.js V.chip) → lista para S["chips"]. Desde
+    SERIE_TEMARIO_DESDE: en el gancho, el sello grande «Parte N de M» (con por dónde empezar desde la parte 2) SELLO_S s y
+    después el chip chico; en las demás escenas (menos el cierre y la que lleva «Sígueme», que usa ese hueco), el chip chico
+    «Parte N/M». Antes: el chip «Parte N de M» solo en el gancho, desde el cuadro 0."""
+    ser = serie_de(st)
+    if not ser.get("parte"):
+        return []
+    n, M = int(ser["parte"]), int(ser.get("de") or ser["parte"])
+    se = sello_de(st)
+    if not se:
+        return [{"texto": "Parte %d de %d" % (n, M), "tono": "acento", "pos": "arriba", "desde": 0}] if tipo == "gancho" else []
+    if tipo == "gancho":
+        return [{"texto": se["texto"], "tono": "acento", "pos": "arriba", "desde": 0, "hasta": SELLO_S, "sello": True, "nota": se["nota"], "id": "sello"},
+                {"texto": se["etiqueta"], "tono": "acento", "pos": "arriba", "desde": SELLO_S, "id": "etq"}]
+    if tipo == "cierre" or isinstance((S or {}).get("seguir"), dict):
+        return []
+    return [{"texto": se["etiqueta"], "tono": "tenue", "pos": "arriba", "desde": 0, "id": "etq"}]
 
 
 def plataformas_de(st):
@@ -2786,6 +2834,7 @@ def pantalla_escena1(e):
     out = [e.get(k) for k in ("pantalla", "linea", "golpe", "titulo", "titular", "termino", "pregunta") if isinstance(e.get(k), str)]
     if isinstance(e.get("chip"), dict):
         out.append(e["chip"].get("texto") or "")
+    out += [c.get("texto") or "" for c in e.get("chips") or [] if isinstance(c, dict)]
     return [x for x in out if x]
 
 
@@ -5434,6 +5483,8 @@ def marcar_seguir(escenas, total=None):
     _, desde, S = min(cands, key=lambda x: x[0])
     desde = round(desde, 3)
     S["seguir"] = {"desde": desde}
+    if S.get("chips"):   # la etiqueta chica de una serie (chips_parte) le deja su hueco al «Sígueme»
+        S["chips"] = [c for c in S["chips"] if c.get("id") != "etq"]
     S["eventos"] = sorted((S.get("eventos") or []) + [{"t": desde, "tipo": "seguir"}], key=lambda x: x["t"])
     sfx = list(S.get("sfx") or [])
     for dt, k in ((SEGUIR_CLIC_S, "voto"), (SEGUIR_CLIC_S + SEGUIR_CAMPANA_S, "tic")):

@@ -63,15 +63,21 @@ const V = (() => {
     if (!caja) { caja = document.createElement('div'); caja.className = 'vchips ' + pos; document.body.appendChild(caja); }
     const el = document.createElement('div');
     if (o.id) el.id = o.id;
-    el.className = 'vchip ' + (TONOS.includes(o.tono) ? o.tono : 'ink');
-    el.textContent = String(o.texto ?? '');
+    el.className = 'vchip ' + (TONOS.includes(o.tono) ? o.tono : 'ink') + (o.sello ? ' sello' : '');
+    if (o.sello) {   // el sello de una parte de serie (2026-12-06, SE22): «PARTE N DE M» grande y, desde la 2, por dónde empezar
+      const b = document.createElement('b'); b.textContent = String(o.texto ?? ''); el.appendChild(b);
+      if (o.nota) { const s = document.createElement('span'); s.innerHTML = String(o.nota).split('·').map((x) => x.trim().replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])).join('<br>'); el.appendChild(s); }
+    } else el.textContent = String(o.texto ?? '');
     caja.appendChild(el);
-    const desde = Math.max(0, Number(o.desde) || 0);
-    CHIPS.push({ el, desde });
+    const desde = Math.max(0, Number(o.desde) || 0), hasta = Number(o.hasta) > 0 ? Number(o.hasta) : null;
+    CHIPS.push({ el, desde, hasta });
     if (desde > 0) el.style.opacity = '0';
     return el;
   }
-  const seekChips = (t) => { for (const c of CHIPS) if (c.desde > 0) c.el.style.opacity = eo((t - c.desde) / D.rapida).toFixed(3); };
+  // un chip con `hasta` se apaga ahí y deja su lugar (display: none) al que entra después en la misma pila
+  const seekChips = (t) => { for (const c of CHIPS) {
+    if (c.hasta !== null) { const v = t < c.hasta; c.el.style.display = v ? '' : 'none'; if (!v) continue; }
+    if (c.desde > 0) c.el.style.opacity = eo((t - c.desde) / D.rapida).toFixed(3); } };
 
   // escenas.json → { todo, S, trozos }: la paleta como variables CSS (--bg, --ink, --resalte-bg…) y la escena ?n=N
   // (o la que elija `buscar`)
@@ -86,6 +92,7 @@ const V = (() => {
     if (S && S.ejemplo) chip({ texto: 'Ejemplo', tono: 'ink', id: 'ejemplo' });
     // cualquier escena: el chip o sello que pongan los scripts en escenas.json (S.chip = {texto, tono, desde, pos})
     if (S && S.chip && S.chip.texto) chip(S.chip);
+    for (const c of (S && S.chips) || []) if (c && c.texto) chip(c);   // varios (la parte de una serie: el sello y luego la etiqueta)
     if (S && S.seguir && !portada) pintarSeguir(S.seguir);
     if (S && S.pregunta && S.pregunta.texto && !portada) pintarPregunta(S.pregunta);
     ACTUAL = S;

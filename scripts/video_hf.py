@@ -76,7 +76,7 @@ PIEZAS_NUEVAS_V = MS.PIEZAS_OFICIO   # la mesa con oficio (2026-11-18): regla de
 import anuncio as AN   # la pausa de anuncio y el mensaje del cierre (referencias/flujo-anuncio.md)
 
 REGLAS = {"MESA_S": (3.0, 24.0), "MESA_PIEZAS": 6, "HUECO_MAX_S": 4.0, "ENTRE_GOLPES_S": 0.4, "FOTO_USOS_MAX": 1, "FOTO_SEPARACION_S": 0,
-          "PROPIAS": ("cierre", AN.TIPO), "TABLERO": TABLEROS_V, "TIPOS": MS.TIPOS + PIEZAS_V + PIEZAS_NUEVAS_V + MS.MARCAS_MESA, "ARCHIVO": MS.ARCHIVO + ("red", "cambio"),
+          "PROPIAS": ("cierre", AN.TIPO, "temario"), "TABLERO": TABLEROS_V, "TIPOS": MS.TIPOS + PIEZAS_V + PIEZAS_NUEVAS_V + MS.MARCAS_MESA, "ARCHIVO": MS.ARCHIVO + ("red", "cambio"),
           "TABLERO_PIEZAS": ("tarjeta",),   # m320: la tarjeta puede contarse con piezas (`"tablero": false` en la mesa: una `barra`)
           "TABLERO_SOLO": True, "HUECO_TABLERO_S": 6.0,
           # la maqueta 3D (mesa.py): un clip del lienzo del tablero para los dos formatos; en un vertical caben pocas
@@ -317,8 +317,14 @@ def contexto_v(trabajo):
     # suyos (sale en `plano --check`) y sale por stderr. Solo se atrapa lo que pasa al leer datos (MS.DATOS_ILEGIBLES).
     avisos, hechos_de = [], {}
     try:
+        temario = set()
         for k, e in enumerate(leer(os.path.join(trabajo, "guion.json")).get("escenas") or []):
             hechos_de["e%d" % (k + 1)] = e.get("hechos") or []
+            if e.get("temario_serie") and VD.serie_temario(st):   # SE21: la lista de las partes la dibuja el script, no el plano
+                temario.add(k + 1)
+        for S in es:
+            if S["n"] in temario:
+                S["_propia"] = "temario"
     except MS.DATOS_ILEGIBLES as ex:
         hechos_de = {}
         MS.aviso_datos(avisos, "MV4", "no se pudo leer %s, que dice qué hechos verificados cuenta cada escena; un número o un nombre en "
@@ -451,7 +457,7 @@ def resolver_v(ctx, P):
     es, offs = ctx["es"], ctx["offs"]
     for M in mesas:
         M["golpes"] = [g for g in M["golpes"] if not g.get("_acto")]
-        R = acto_de(ctx, M)
+        R = acto_de(ctx, M) if M["clase"] != "temario" else None
         if not R:
             continue
         i0 = M["idx"][0]
@@ -494,7 +500,7 @@ def resolver_v(ctx, P):
         M["fin"] = mesas[k + 1]["ini"] if k + 1 < len(mesas) else ctx["total"]
     previo = ""
     for M in mesas:   # el golpe de arriba que sigue en pantalla cuando una mesa no trae el suyo
-        if M["clase"] in ("cierre", AN.TIPO):
+        if M["clase"] in ("cierre", AN.TIPO, "temario"):
             continue
         M.pop("_hereda", None)
         propio = titulos_de(ctx, M)
@@ -522,7 +528,7 @@ def titulos_de(ctx, M):
     """Los golpes de arriba de una mesa: [(segundo global, texto)]. El del plano (`titulo`) o el que la escena ya trae."""
     es, E = ctx["es"], ctx["E"]
     S = es[M["idx"][0]]
-    if M["clase"] == AN.TIPO:
+    if M["clase"] in (AN.TIPO, "temario"):
         return []
     if M["clase"] == "cierre":
         ci, T = E.get("cierre") or {}, S.get("T") or {}
@@ -1391,6 +1397,36 @@ def mesa_html_v(ctx, M, F, elenco, usados, fmt, primera=False, ultima=False):
         m.sfx += [(M["ini"] + 0.25, "campanilla"), (M["fin"] - 0.3, "whoosh")]
         m.barrer = False
         return m.cerrar(), m.sfx, {"cab": cab, "tits": [(M["ini"], "")], "piezas": [], "compactas": [], "fallas": []}
+    if M["clase"] == "temario":
+        # SE21 (2026-12-06): la parte 1 de una serie dice qué cuenta cada parte; en pantalla, la lista de las partes (la de hoy
+        # encendida) y cada una se enciende cuando la voz dice su ordinal («en la segunda…»). Nada más en pantalla
+        import serie as SR   # noqa: E402
+        cab = cabeza(ctx, Fz, "")
+        x0, col = Fz["x0"], Fz["x1b" if fmt == "9:16" else "x1"] - Fz["x0"]
+        y = cab["barra"] + (90 if fmt == "9:16" else 56)
+        partes = SR.partes_de(ctx["st"]) or [{"n": k, "titulo": "Parte %d" % k} for k in range(1, int((ctx["E"].get("serie") or {}).get("de") or 1) + 1)]
+        pal = S.get("palabras") or []
+        px = 74 if fmt == "9:16" else 62
+        m.html.append('<div id="%s-k" class="cie clip" data-start="0" data-duration="%.3f" data-track-index="1" style="left:%dpx;top:%dpx;width:%dpx">'
+                      '<div id="%s-k-in" class="mono" style="font-size:26px;font-weight:600;color:%s">%s</div></div>'
+                      % (m.id, d, x0, y - 54, col, m.id, C["acento"], esc("En %s partes" % SR.CARDINAL.get(len(partes), len(partes)))))
+        m.tl.append('tl.fromTo("#%s-k-in",{opacity:0},{opacity:1,duration:.3,ease:"none"},0.05);' % m.id)
+        for j, p in enumerate(partes):
+            n_ = int(p.get("n") or j + 1)
+            w = next((w for w in pal if VD._plano(w.get("text") or "").strip(".,;:") == VD._plano(SR.ORDINAL.get(n_, "@"))), None) if n_ > 1 else None
+            t_on = 0.1 if n_ == 1 else (w["start"] if w else d * (n_ - 1) / max(1, len(partes)))
+            tit = str(p.get("titulo") or "")
+            m.html.append('<div id="%s-t%d" class="cie clip" data-start="0" data-duration="%.3f" data-track-index="%d" style="left:%dpx;top:%dpx;width:%dpx">'
+                          '<div id="%s-t%d-in" class="li cond" style="display:flex;gap:26px;font-size:%dpx"><span style="color:%s;flex:none">%d</span><span>%s</span></div></div>'
+                          % (m.id, j, d, 2 + j, x0, y, col, m.id, j, px, C["acento"], n_, esc(tit)))
+            y += int(px * 0.96) * renglones(tit, px, col - 70) + 46
+            m.tl.append('tl.fromTo("#%s-t%d-in",{x:-50,opacity:0},{x:0,opacity:.3,duration:.35,ease:"power3.out"},%.3f);' % (m.id, j, 0.05 + 0.08 * j))
+            m.tl.append('tl.fromTo("#%s-t%d-in",{opacity:.3},{opacity:1,duration:.25,ease:"none",immediateRender:false},%.3f);' % (m.id, j, max(0.45, t_on)))
+            m.sfx.append((M["ini"] + max(0.45, t_on), "papel"))
+        m.tl.append('tl.to("#%s-k-in, %s",{opacity:0,duration:.25,ease:"none"},%.3f);'
+                    % (m.id, ", ".join("#%s-t%d-in" % (m.id, j) for j in range(len(partes))), max(0.5, d - 0.3)))
+        m.barrer = False
+        return m.cerrar(), m.sfx, {"cab": cab, "tits": [(M["ini"], "")], "piezas": [], "compactas": [], "fallas": []}
     if M["clase"] == "cierre":
         E = ctx["E"]
         ci, T = E.get("cierre") or {}, S.get("T") or {}
@@ -1759,9 +1795,21 @@ def armar(trabajo, fmt, portada=False):
         efectos.append((trans["tA"], "obturador"))
     sobre = sangres + sobre
     serie = ctx["E"].get("serie") or {}
+    # SE22 (usuario, 2026-12-06): el sello «PARTE N DE M» grande (desde la parte 2, con por dónde empezar) en el cuadro 0 y
+    # SELLO_S s, donde va el kicker; luego el kicker chico de siempre es la etiqueta. La barra entra cuando se va el sello
+    sello = VD.sello_de(ctx.get("st") or {})
+    t_k = VD.SELLO_S if sello else 0.0
     if serie.get("parte"):
-        sobre.append('      <div id="kick" class="clip mono" data-start="0" data-duration="%.4f" data-track-index="6" data-layout-ignore style="left:%dpx;top:%dpx;width:%dpx">'
-                     'Parte %s de %s%s</div>' % (DT, x0, cab0["kicker"], col, serie["parte"], serie.get("de"), " · " + esc(serie["titulo"]) if serie.get("titulo") else ""))
+        sobre.append('      <div id="kick" class="clip mono" data-start="%.3f" data-duration="%.4f" data-track-index="6" data-layout-ignore style="left:%dpx;top:%dpx;width:%dpx">'
+                     'Parte %s de %s%s</div>' % (t_k, DT - t_k, x0, cab0["kicker"], col, serie["parte"], serie.get("de"), " · " + esc(serie["titulo"]) if serie.get("titulo") else ""))
+    if sello:
+        nota = '<span class="mono" style="font-size:%dpx">%s</span>' % (20 if fmt == "9:16" else 18, "<br>".join(esc(x.strip()) for x in sello["nota"].split("·"))) if sello["nota"] else ""
+        sobre.append('      <div id="sello" class="clip" data-start="0" data-duration="%.3f" data-track-index="6" data-layout-ignore style="left:%dpx;top:%dpx;width:%dpx">'
+                     '<b class="cond" style="font-size:%dpx">%s</b>%s</div>' % (VD.SELLO_S, x0, cab0["kicker"] - 18, col, 52 if fmt == "9:16" else 46, esc(sello["texto"]), nota))
+        if tr:
+            tl += ['tl.set("#barra",{opacity:0},0);', 'tl.to("#barra",{opacity:1,duration:.25,ease:"none"},%.3f);' % VD.SELLO_S]
+        if t_k:
+            tl.append('tl.fromTo("#kick",{opacity:0},{opacity:1,duration:.25,ease:"none"},%.3f);' % t_k)
     # el chip «Ejemplo» (/explica: números ilustrativos que calculó el script, E3–E4): arriba a la derecha, en la línea del
     # kicker, mientras está la mesa de una escena con `ejemplo` (en un tablero también: su clip se graba sin chip)
     tramos = []
@@ -1832,6 +1880,10 @@ def armar(trabajo, fmt, portada=False):
       #barra i { position: relative; display: block; height: 7px; border-radius: 4px; background: %(filo)s; overflow: hidden; }
       #barra b { position: absolute; inset: 0; display: block; background: %(papel)s; }
       #kick { position: absolute; z-index: 800; font-size: 22px; font-weight: 600; color: %(acento)s; white-space: nowrap; overflow: hidden; }
+      #sello { position: absolute; z-index: 805; display: flex; align-items: center; gap: 22px; width: auto !important; padding: 8px 18px 6px 16px;
+        background: color-mix(in srgb, %(fondo)s 80%%, transparent); border-left: 7px solid %(acento)s; border-radius: 4px; }
+      #sello b { color: %(acento)s; line-height: .92; white-space: nowrap; font-weight: 900; text-shadow: 0 2px 18px %(fondo)s; }
+      #sello span { color: %(papel)s; line-height: 1.28; font-weight: 600; letter-spacing: .1em; text-shadow: 0 1px 10px %(fondo)s; }
       .tit { position: absolute; z-index: 800; color: %(papel)s; }
       .sangre { position: absolute; inset: 0; z-index: 700; overflow: hidden; }
       .sangre-fondo { position: absolute; inset: 0; background: %(fondo)s; }
@@ -2495,6 +2547,9 @@ def cmd_digesto(a):
             continue
         if S["tipo"] == AN.TIPO:
             print("\n%s  %s · anuncio de %.0f s (lo arma el script; no va en el plano)" % (VD_mmss(offs[i]), S["clave"], S["dur"]))
+            continue
+        if S.get("_propia") == "temario":
+            print("\n%s  %s · el temario de la serie (lo arma el script: la lista de las partes; no va en el plano)" % (VD_mmss(offs[i]), S["clave"]))
             continue
         tab = S["tipo"] in TABLEROS_V
         print("\n%s  %s · %s%s · %.1f s%s" % (VD_mmss(offs[i]), S["clave"], S["tipo"], " (TABLERO: va sola; un golpe tuyo entra ≥ 1 s después de su último paso y la retira)" if tab else "",

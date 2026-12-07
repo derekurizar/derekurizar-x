@@ -95,6 +95,9 @@ def formato_de(st):
     if d == "serie" and ser.get("de") and ser.get("parte") == ser.get("de"):
         extra = round(RESUMEN_EXTRA_S * VD.PALABRAS_POR_MIN / 60)
         pal, pal_d = (pal[0], min(tope_pal, pal[1] + extra)), (pal_d[0], min(tope_pal, pal_d[1] + extra))
+    if d == "serie" and VD.serie_temario(st) and ser.get("parte") == 1:   # SE21: la escena del temario (≈ 9 s) va aparte
+        extra = round(VD.TEMARIO_EXTRA_S * VD.PALABRAS_POR_MIN / 60)
+        pal, pal_d = (pal[0], min(tope_pal, pal[1] + extra)), (pal_d[0], min(tope_pal, pal_d[1] + extra))
     return d, s_, tol, pal, pal_d
 
 
@@ -109,7 +112,7 @@ def aplicar_formato_parte(trabajo):
         obj = int(st["objetivo_s"])
         VD.registrar_duracion(k, {"s": obj, "tarjetas": (0, VD.escala_parte(TARJETAS_MAX["largo"], FORMATOS["largo"][1], obj)),
                                   "golpes": (0, VD.escala_parte(GOLPES_MAX["largo"], FORMATOS["largo"][1], obj)), "tol": 0.2})
-        DURACION_MAX_S, ESCENAS_MAX = VD.PARTE_SERIE_MAX_S, VD.escenas_max_parte(obj)
+        DURACION_MAX_S, ESCENAS_MAX = VD.PARTE_SERIE_MAX_S, VD.escenas_max_parte(obj) + (1 if VD.serie_temario(st) and VD.serie_de(st).get("parte") == 1 else 0)
     else:
         VD.registrar_duracion(k, {"s": s_, "tarjetas": (0, TARJETAS_MAX["serie"]), "golpes": (0, GOLPES_MAX["serie"]), "tol": tol})
         DURACION_MAX_S, ESCENAS_MAX = DURACION_SHORTS_S, ESCENAS_MAX_BASE
@@ -1245,8 +1248,8 @@ def post_explica(S, e, ps, pal, fin_voz, dur, g, ev, sfx):
     tipo = S.get("tipo")
     S["ejemplo"] = bool(e.get("ejemplo"))
     ser = VD.serie_de(VD.estado(TRABAJO_ACTUAL)) if TRABAJO_ACTUAL else {}
-    if tipo == "gancho" and ser.get("parte") and not S.get("chip"):   # /serie: «Parte N de M» desde el cuadro 0 (SE8)
-        S["chip"] = {"texto": "Parte %d de %d" % (ser["parte"], ser.get("de") or ser["parte"]), "tono": "acento", "pos": "arriba", "desde": 0}
+    if ser.get("parte") and not S.get("chip") and not S.get("chips"):   # /serie: «Parte N de M» (SE8; desde el 2026-12-06 el sello, SE22)
+        S["chips"] = VD.chips_parte(VD.estado(TRABAJO_ACTUAL), tipo, S)
     if tipo not in ("gancho", "cierre", "adivina"):
         R = rotulo_de(esc)
         if R:

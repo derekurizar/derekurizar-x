@@ -179,11 +179,12 @@ def minimo_escalado(n, base_s, S):
 
 def rango_parte(st, ultima):
     """SE7: (mínimo, máximo) estimados de una parte. En una serie nueva salen de su objetivo (VD.rangos_parte) y la última
-    suma su resumen (SE14) sin pasar de VD.PARTE_SERIE_MAX_S; en una anterior, los de su formato (+30 s en la última)."""
+    suma su resumen (SE14) sin pasar de VD.PARTE_SERIE_MAX_S; la parte 1 con temario (SE21) suma VD.TEMARIO_EXTRA_S; en una
+    anterior, los de su formato (+30 s en la última)."""
     if VD.serie_larga(st.get("fecha")) and st.get("objetivo_s"):
         r = VD.rangos_parte(st["objetivo_s"])
-        hi = min(VD.PARTE_SERIE_MAX_S, r["OBJETIVO_DURO_S"] + RESUMEN_EXTRA_S) if ultima else r["OBJETIVO_DURO_S"]
-        return r["OBJETIVO_MIN_S"], hi
+        extra = (RESUMEN_EXTRA_S if ultima else 0) + (VD.TEMARIO_EXTRA_S if VD.serie_temario(st) and VD.serie_de(st).get("parte") == 1 else 0)
+        return r["OBJETIVO_MIN_S"], min(VD.PARTE_SERIE_MAX_S, r["OBJETIVO_DURO_S"] + extra)
     dur = DURACION_DE.get(st.get("formato"), DURACION)
     return (dur[0], dur[1] + RESUMEN_EXTRA_S) if ultima else dur
 
@@ -829,6 +830,8 @@ def cmd_parte(a):
                "serie": {"carpeta": S["carpeta"], "slug": S["slug"], "parte": a.n, "de": M, "titulo": plan.get("titulo"),
                          "periodo": plan.get("periodo"), "mecanismo": plan.get("mecanismo"), "puente": plan.get("puente"),
                          "siguiente": {"n": sig["n"], "titulo": sig["titulo"], "pregunta": sig.get("pregunta")} if sig else None,
+                         # SE21 (2026-12-06): la parte 1 dice qué cuenta cada parte; el sello y la lista del temario las nombran
+                         "partes": [{"n": x["n"], "titulo": x.get("titulo"), "pregunta": x.get("pregunta")} for x in S["partes"]],
                          "paleta": S["paleta"], "musica": musica_parte, "modo": S.get("modo") or "serie",
                          "promesa": ((enc.get("serie") or {}).get("promesa") or {}).get("pregunta"), "en_juego": plan.get("en_juego"),
                          # modo caso: lo que cuenta esta parte (sus ids) y lo que no puede adelantar (los de las siguientes)
@@ -860,6 +863,8 @@ def cmd_parte(a):
     if objetivo_de(S):   # el Workflow saca de aquí el rango de palabras de la parte (historia.js / explica.js)
         print("args.serie: %s" % json.dumps({"parte": a.n, "de": M, "titulo": plan.get("titulo"), "objetivo_s": st["objetivo_s"],
                                               "siguiente": {"n": sig["n"], "titulo": sig["titulo"]} if sig else None,
+                                              **({"temario": [{"n": x["n"], "titulo": x.get("titulo"), "pregunta": x.get("pregunta")}
+                                                              for x in S["partes"]]} if a.n == 1 and VD.serie_temario(st) else {}),
                                               **({"caso": True} if S.get("modo") == "caso" else {})}, ensure_ascii=False))
     print(rel(destino))
     return 0
@@ -900,6 +905,13 @@ def revisar_parte(g, st, trabajo):
         if hilos_pasan:
             f.append("SE6 la última parte no pasa hilos (%s): se pagan o se declaran sin respuesta" % ", ".join(hilos_pasan))
     f += revisar_invitacion(inv, n, M, ser)
+    if VD.serie_temario(st):   # SE21 (2026-12-06): el temario de la serie en la parte 1, tras la promesa
+        fT, aT = revisar_temario(escenas, partes_de(st), n, M, (TEMARIO_ESCENA_MESA,))
+        f += fT
+        for x in aT:
+            print("AVISO", x)
+    elif temario_de(escenas):
+        f.append("SE21 el temario de la serie (`temario_serie`) va solo en las series desde el %s" % VD.SERIE_TEMARIO_DESDE)
     est = sum(VD.segundos_voz(t) for t in voces) + VD.COLA * (len(escenas) + 1)
     dur_r = rango_parte(st, bool(n and M and n == M))   # SE14: el resumen de la última parte se suma al límite
     if est < PISO_S:
@@ -1203,7 +1215,7 @@ def items_voz(g):
     escenas = g.get("escenas") or []
     out = []
     for i, e in enumerate(escenas + [g.get("cierre") or {}], 1):
-        if e.get("resumen_serie"):
+        if e.get("resumen_serie") or e.get("temario_serie"):   # SE14 / SE21: repasan o anuncian a propósito
             continue
         out.append({"n": i if i <= len(escenas) else "cierre", "texto": VD.sin_pausas(e.get("texto") or ""), "ids": ids_de_escena(e)})
     return out
@@ -1327,7 +1339,7 @@ FRASE_REPETIDA_PALABRAS = 8   # SE13: una frase de la voz de ≥ 8 palabras ya d
 def _frases_largas(g):
     out = set()
     for e in (g.get("escenas") or []) + [g.get("cierre") or {}]:
-        if e.get("resumen_serie"):   # SE14: el resumen de la última parte repasa a propósito
+        if e.get("resumen_serie") or e.get("temario_serie"):   # SE14 / SE21: el resumen repasa y el temario nombra lo que viene
             continue
         for fr in re.split(r"(?<=[.:?!;])\s+", VD.sin_pausas(e.get("texto") or "")):
             w = re.sub(r"[^\wáéíóúüñ ]", "", fr.lower()).split()
@@ -1474,6 +1486,106 @@ def revisar_invitacion(inv, n, M, ser):
     if m:
         f.append("SE9 «%s» es cebo de interacción: la invitación solo pide seguir la cuenta" % m.group())
     return f
+
+
+# ---------- SE21 / S3D8 (decisión del usuario, 2026-12-06): el temario de la serie en la parte 1 ----------
+# Tras la intro que engancha, la parte 1 dice qué cuenta cada parte y sigue: UNA escena `temario_serie: true` (en la mesa,
+# la 3: P5–P6 dejan la escena 2 a la promesa; en 3D, la 2 o la 3) de ≤ TEMARIO_PALABRAS palabras y ≤ 9 s de voz (falla a los
+# 11), que dice cuántas partes son («tres partes»), lo de hoy («Hoy, …», nunca «en la primera parte»: SE4) y cada parte
+# siguiente con su ordinal en palabras («en la segunda, …») y una raíz de su título o su pregunta. Sin cifras ni años: cada
+# parte solo ve los hechos de su periodo (H4, V2) y el temario no adelanta nada. En pantalla, la lista de las partes con la de
+# hoy encendida (la pone el script). Queda fuera de SE13 y SE15 (nombra lo que viene a propósito) y /youtube-long la quita.
+TEMARIO_PALABRAS = 28
+TEMARIO_S = (9.0, 11.0)   # aviso, falla (segundos de voz estimados; también con la voz real)
+TEMARIO_NO_NUMERO = {"un", "uno", "una", "primero"}   # artículos y el «primero» de una enumeración: no son una cifra
+TEMARIO_ESCENA_MESA = 3   # en la mesa la escena 2 es de la promesa (P5: ≤ 12 s; P6: la abre y empieza antes del segundo 10)
+
+
+def partes_de(st):
+    """[{n, titulo, pregunta}] de todas las partes de la serie de un TRABAJO (video.json → serie.partes, o el serie.json)."""
+    ser = VD.serie_de(st)
+    if ser.get("partes"):
+        return ser["partes"]
+    r = ruta_serie(ser.get("slug")) if ser.get("slug") else None
+    S = leer(r) if r and os.path.exists(r) else {}
+    return [{"n": p.get("n"), "titulo": p.get("titulo"), "pregunta": p.get("pregunta")} for p in S.get("partes") or []]
+
+
+def temario_de(escenas):
+    """[(número de escena, escena)] con `temario_serie`."""
+    return [(i, e) for i, e in enumerate(escenas or [], 1) if isinstance(e, dict) and e.get("temario_serie")]
+
+
+def tramos_temario(texto, M):
+    """{k: lo que dice el temario de la parte k}: la parte 1 es lo de antes del primer ordinal; la k ≥ 2, desde su ordinal
+    («segunda») hasta el siguiente. Sin el ordinal, la k no está."""
+    t = VD.sin_pausas(texto or "")
+    pos = {}
+    for k in range(2, M + 1):
+        m = re.search(r"\b%s\b" % ORDINAL.get(k, "@"), t, re.I)
+        if m:
+            pos[k] = m.start()
+    cortes = sorted(pos.values())
+    out = {1: t[:cortes[0]] if cortes else t}
+    for k, p in pos.items():
+        sig = [c for c in cortes if c > p]
+        out[k] = t[p:sig[0] if sig else len(t)]
+    return out
+
+
+def revisar_temario(escenas, partes, n, M, posiciones, gate="SE21", seg_real=None):
+    """SE21 (/serie) y S3D8 (serie 3D): el temario de la parte 1 → (fallas, avisos). `partes`: [{n, titulo, pregunta|tema}];
+    `posiciones`: los números de escena donde puede ir; `seg_real`: los segundos de su voz grabada, si ya la hay."""
+    T = temario_de(escenas)
+    if not (n and M):
+        return [], []
+    if n > 1:
+        return (["%s el temario va solo en la parte 1 (escena %s): esta parte abre con su sello, que dice qué parte es"
+                 % (gate, ", ".join(str(i) for i, _ in T))] if T else []), []
+    if len(T) != 1:
+        return ["%s la parte 1 lleva UNA escena `temario_serie: true` (hay %d), la escena %s: tras la intro, la voz dice qué cuenta "
+                "cada parte («Son %s partes. Hoy, …; en la %s, …») y sigue la historia; la lista de las partes la pone el script"
+                % (gate, len(T), " o ".join(str(p) for p in posiciones), CARDINAL.get(M, M), ORDINAL.get(2, ""))], []
+    i, e = T[0]
+    f, av = [], []
+    if i not in posiciones:
+        f.append("%s el temario va en la escena %s (hoy, en la %d): justo después de la intro"
+                 % (gate, " o ".join(str(p) for p in posiciones), i))
+    t = VD.sin_pausas(e.get("texto") or "")
+    w = VD.palabras(t)
+    if w > TEMARIO_PALABRAS:
+        f.append("%s el temario tiene %d palabras (≤ %d): una línea por parte" % (gate, w, TEMARIO_PALABRAS))
+    s = seg_real if seg_real is not None else VD.segundos_voz(t)
+    if s > TEMARIO_S[1]:
+        f.append("%s el temario dura ≈ %.1f s de voz (≤ %.0f; falla a los %.0f): acórtalo" % (gate, s, TEMARIO_S[0], TEMARIO_S[1]))
+    elif s > TEMARIO_S[0]:
+        av.append("%s el temario dura ≈ %.1f s de voz (≤ %.0f)" % (gate, s, TEMARIO_S[0]))
+    if not re.search(r"\b%s\s+partes\b" % CARDINAL.get(M, "@"), t, re.I):
+        f.append("%s el temario dice cuántas partes son, en palabras: «%s partes»" % (gate, CARDINAL.get(M, M)))
+    sin_m = re.sub(r"\b%s\s+partes\b" % CARDINAL.get(M, "@"), " ", t, flags=re.I)
+    nums = [x for x in VD.tokens_escucha(sin_m) if VD.es_numeral(x) and x not in TEMARIO_NO_NUMERO]
+    if nums:
+        f.append("%s el temario no lleva cifras ni años («%s»): cada parte solo tiene los datos de su periodo y el temario no "
+                 "adelanta nada" % (gate, " ".join(nums[:4])))
+    for rx, motivo in ((NO_SOLA, "la parte de hoy se dice «hoy» o «esta», no «en la primera parte»"),
+                       (VD.META_PROMESA, "el temario dice de qué trata cada parte, sin anunciar el video"),
+                       (VD.CEBO, "sin cebo de interacción")):
+        m = rx.search(t)
+        if m:
+            f.append("%s «%s» en el temario: %s" % (gate, m.group(), motivo))
+    por_n = {int(p.get("n")): p for p in partes or [] if p.get("n")}
+    tramos = tramos_temario(t, M)
+    for k in range(1, M + 1):
+        p = por_n.get(k) or {}
+        ref = " ".join(str(p.get(c) or "") for c in ("titulo", "pregunta", "tema"))
+        if k > 1 and k not in tramos:
+            f.append("%s el temario nombra la parte %d con su ordinal en palabras: «en la %s, …»" % (gate, k, ORDINAL.get(k, "")))
+        elif ref.strip() and not (raices(tramos.get(k, "")) & raices(ref)):
+            f.append("%s el temario no dice qué cuenta la parte %d («%s»): nombra su tema con una palabra de su título o su "
+                     "pregunta" % (gate, k, (p.get("titulo") or "")[:60]))
+    if not por_n:
+        av.append("%s no encuentro los títulos de las partes (serie.partes o serie.json): no puedo cotejar qué dice de cada una" % gate)
+    return f, av
 
 
 # ---------- digesto, estado, entregar ----------

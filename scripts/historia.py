@@ -145,6 +145,14 @@ def aplicar_formato(trabajo):
                    "OBJETIVO_DURO_S": min(tope, fo["OBJETIVO_DURO_S"] + extra),
                    "PALABRAS": (fo["PALABRAS"][0], min(tope_pal, fo["PALABRAS"][1] + pal)),
                    "PALABRAS_DURO": (fo["PALABRAS_DURO"][0], min(tope_pal, fo["PALABRAS_DURO"][1] + pal))})
+    if VD.serie_temario(st) and ser.get("parte") == 1:
+        # SE21 (2026-12-06): la parte 1 suma la escena del temario (≈ 9 s de voz) a sus escenas y a su duración, sin pasar del tope
+        extra, pal = VD.TEMARIO_EXTRA_S, round(VD.TEMARIO_EXTRA_S * 145 / 60)
+        tope_pal = round((tope - 10) * VD.PALABRAS_POR_MIN / 60) if larga else 10 ** 6
+        fo.update({"OBJETIVO_AVISO_S": min(tope, fo["OBJETIVO_AVISO_S"] + extra), "OBJETIVO_DURO_S": min(tope, fo["OBJETIVO_DURO_S"] + extra),
+                   "PALABRAS": (fo["PALABRAS"][0], min(tope_pal, fo["PALABRAS"][1] + pal)),
+                   "PALABRAS_DURO": (fo["PALABRAS_DURO"][0], min(tope_pal, fo["PALABRAS_DURO"][1] + pal)),
+                   "ESCENAS_MAX": fo["ESCENAS_MAX"] + 1})
     if (st.get("formato") or "historia") == "historia" and str(st.get("fecha") or "9") < GATES_1117_DESDE:
         fo["PALABRAS_DURO"] = (fo["PALABRAS_DURO"][0], max(fo["PALABRAS_DURO"][1], 410))   # m242: lo ya aprobado no se tumba
     globals().update(fo)
@@ -5326,8 +5334,8 @@ def post_historia(S, e, ps, pal, fin_voz, dur, g, ev, sfx):
     esc = escena_guion(S, g)
     tipo = S.get("tipo")
     ser = VD.serie_de(VD.estado(TRABAJO_ACTUAL)) if TRABAJO_ACTUAL else {}
-    if tipo == "gancho" and ser.get("parte") and not S.get("chip"):   # /serie: «Parte N de M» desde el cuadro 0 (SE8)
-        S["chip"] = {"texto": "Parte %d de %d" % (ser["parte"], ser.get("de") or ser["parte"]), "tono": "acento", "pos": "arriba", "desde": 0}
+    if ser.get("parte") and not S.get("chip") and not S.get("chips"):   # /serie: «Parte N de M» (SE8; desde el 2026-12-06 el sello, SE22)
+        S["chips"] = VD.chips_parte(VD.estado(TRABAJO_ACTUAL), tipo, S)
     if tipo not in TIPOS_PROPIOS + ("gancho", "cierre"):
         R = rotulo_de(esc)
         if R:
@@ -5565,7 +5573,29 @@ def cmd_tiempos(a):
     if f9:
         print("FALLA", f9)
         return 1
+    ft = temario_real_largo(trabajo, E.get("escenas") or [])
+    if ft:
+        print("FALLA", ft)
+        return 1
     return 0
+
+
+def temario_real_largo(trabajo, escenas):
+    """SE21 con la voz REAL: el temario de la parte 1 de una serie va ≤ 9 s (aviso) y falla pasados los 11. None si cabe."""
+    import serie as SR   # noqa: E402
+    st = VD.estado(trabajo)
+    if not VD.serie_temario(st):
+        return None
+    g = leer(os.path.join(trabajo, "guion.json"))
+    for n, _ in SR.temario_de(g.get("escenas") or []):
+        x = next((S for S in escenas if S.get("n") == n), None)
+        v = (x or {}).get("fin_voz")
+        if isinstance(v, (int, float)) and v > SR.TEMARIO_S[0]:
+            msg = "SE21 el temario (escena %d) dura %.1f s de voz real (≤ %.0f; falla a los %.0f): acórtalo y graba solo esa escena" % (n, v, *SR.TEMARIO_S)
+            if v > SR.TEMARIO_S[1]:
+                return msg
+            print("AVISO", msg)
+    return None
 
 
 def gancho_real_largo(escenas, trabajo="TRABAJO"):

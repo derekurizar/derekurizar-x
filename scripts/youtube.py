@@ -245,6 +245,8 @@ def construir_indice(partes):
                 marca = "cierre de la parte %d (pregunta-puente e invitación): el capítulo siguiente sigue de corrido" % P["n"]
             elif eg.get("resumen_serie"):
                 marca = "resumen de la serie (SE14): repasa lo que el espectador acaba de ver"
+            elif eg.get("temario_serie"):
+                marca = "temario de la serie (SE21): nombra las partes («en la segunda…»); el video largo tiene sus capítulos"
             idx.append({"id": "P%d.e%d" % (P["n"], n), "parte": P["n"], "n": n, "tipo": tipo, "dur": S["dur"],
                         "fin_voz": S.get("fin_voz"), "acto": S.get("acto"), "hechos": eg.get("hechos") or [],
                         "cita": eg.get("cita"), "foto": eg.get("foto"), "resumen": bool(eg.get("resumen_serie")),
