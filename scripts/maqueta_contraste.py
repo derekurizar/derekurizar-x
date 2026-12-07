@@ -212,11 +212,20 @@ def cajas_cifra(Z, o):
     return out
 
 
+def alto_kicker(Z, o):
+    """Lo que ocupa sobre el texto de un titular su kicker (40 px con su margen) o, en el gancho de una parte de serie desde
+    el 2026-12-06, el sello «PARTE N DE M» (capa.css .kicker.sello: su renglón condensado y su margen). El hueco del sello
+    se queda toda la vida del titular aunque el sello se apague antes: el texto no salta."""
+    if isinstance(o.get("sello"), dict):
+        return int(round(Z.get("sello_px", 66) * 0.92 + 16 + 18))   # el renglón, su placa (9 + 7 px) y su margen
+    return 40 if o.get("kicker") else 0
+
+
 def caja_titular(Z, o):
     por_renglon = max(8, int((Z["der"] - Z["izq"]) / (Z["tit_px"] * 0.44)))
     n = len(str(o.get("texto") or ""))
     renglones = max(1, int(math.ceil(n / float(por_renglon))))
-    y0 = Z["tit_y"] + (40 if o.get("kicker") else 0)
+    y0 = Z["tit_y"] + alto_kicker(Z, o)
     return (Z["izq"], y0, Z["izq"] + min(Z["der"] - Z["izq"], Z["tit_px"] * 0.44 * min(n, por_renglon)), y0 + renglones * Z["tit_px"] * 0.94)
 
 

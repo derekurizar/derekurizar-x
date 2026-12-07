@@ -356,12 +356,12 @@ ZONAS = {
              "barra_y": 222, "tit_y": 256, "tit_px": 84, "banda_sin": 300, "cifra_fin": 1270, "cifra_px": 190, "rotulo_px": 44,
              "cifra_ancho": 620, "fila_y": 1300, "fin_marcas": 1282, "subs_y": 1400, "subs_px": 60, "pie_y": 1574, "marca_px": 34,
              "seguir_y": 272, "seguir_der": 62, "cierre_y": 430, "cierre_gap": 96, "frase_px": 88, "red_px": 64, "red_txt": 52,
-             "red_gap": 22, "sombra_arriba": 600, "sombra_abajo": 900, "centro_y": 880},
+             "red_gap": 22, "sombra_arriba": 600, "sombra_abajo": 900, "centro_y": 880, "sello_px": 66, "temario_px": 64},
     "4:5": {"W": 1080, "H": 1350, "izq": 85, "der": 995, "corte": 0, "sup": 0, "iconos_x": 99999, "iconos_y": 99999,
             "barra_y": 56, "tit_y": 86, "tit_px": 72, "banda_sin": 120, "cifra_fin": 1000, "cifra_px": 150, "rotulo_px": 38,
             "cifra_ancho": 620, "fila_y": 1026, "fin_marcas": 1008, "subs_y": 1100, "subs_px": 54, "pie_y": 1284, "marca_px": 32,
             "seguir_y": 84, "seguir_der": 85, "cierre_y": 190, "cierre_gap": 56, "frase_px": 72, "red_px": 52, "red_txt": 42,
-            "red_gap": 14, "sombra_arriba": 420, "sombra_abajo": 620, "centro_y": 650},
+            "red_gap": 14, "sombra_arriba": 420, "sombra_abajo": 620, "centro_y": 650, "sello_px": 56, "temario_px": 54},
     # 16:9 (2026-12-05, Fase 5 · PILOTO): el video completo de una serie 3D para YouTube (las partes no van a YouTube). No
     # entra en «ambos»: se pide con --formato 16:9. Sin zona de teléfono; el titular y la cifra en una columna a la
     # izquierda (como un rótulo de documental) y el mundo a lo ancho; la medida definitiva sale del piloto.
@@ -369,7 +369,7 @@ ZONAS = {
              "barra_y": 54, "tit_y": 84, "tit_px": 76, "banda_sin": 110, "cifra_fin": 840, "cifra_px": 150, "rotulo_px": 38,
              "cifra_ancho": 760, "fila_y": 870, "fin_marcas": 852, "subs_y": 920, "subs_px": 46, "pie_y": 1012, "marca_px": 30,
              "seguir_y": 84, "seguir_der": 140, "cierre_y": 170, "cierre_gap": 44, "frase_px": 68, "red_px": 46, "red_txt": 38,
-             "red_gap": 12, "sombra_arriba": 320, "sombra_abajo": 400, "centro_y": 560},
+             "red_gap": 12, "sombra_arriba": 320, "sombra_abajo": 400, "centro_y": 560, "sello_px": 56, "temario_px": 52},
 }
 # m599 · LA PORTADA se compone para sí misma (oficio ≥ 2): no lleva subtítulos, así que la fila (ESQUEMA · @handle), el pie
 # y lo más bajo de una cifra bajan casi al borde y el punto que mira la cámara cae en el centro de lo que queda libre entre
@@ -1191,7 +1191,10 @@ def resolver(m, formato, avisos=None):
                 **({"anuncio": (C.get("progreso") or {})["anuncio"]} if (C.get("progreso") or {}).get("anuncio") else {})),
             "seguir": C.get("seguir"), "aviso": C.get("aviso") or "", "pie": C.get("pie") or "", "handle": C.get("handle") or "", "subs_hasta": dur + 1,
             "aviso_ventanas": C.get("aviso_ventanas"),   # video con tramos: el aviso «Esquema» solo mientras se ve un esquema
-            "pie_ventanas": C.get("pie_ventanas")}       # … y el pie de fuentes solo mientras se ve un mapa
+            "pie_ventanas": C.get("pie_ventanas"),       # … y el pie de fuentes solo mientras se ve un mapa
+            # una parte de serie desde el 2026-12-06 (S3D2, S3D8): la etiqueta «Parte N/M» junto a la barra tras el sello del
+            # gancho, y en la parte 1 la lista de las partes mientras la voz dice el temario
+            "etiqueta": C.get("etiqueta"), "temario": C.get("temario")}
     # … y la tinta de la capa, la del estilo del mundo que se ve en cada ventana ([[desde, hasta, estilo], …] → sus variables)
     capa["tinta_ventanas"] = []
     # `capa.sub_no` (m192: la opacidad de las palabras aún no dichas del subtítulo; sin la clave, el .38 de capa.css): la
@@ -1259,7 +1262,7 @@ def resolver(m, formato, avisos=None):
         "motor": est["motor"], "blender": est.get("blender"),
         "col": col, "estilo_cfg": cfg, "capa_col": {k: color(v) for k, v in est["capa"].items() if isinstance(v, str)}, "radio": est["capa"]["radio"],
         "capa_num": {k: capa_de(est["id"], of).get(k, 1) for k in ("sombra_op", "vineta_op")},   # m611: con oficio ≥ 2 rige `capa.oficio` (sombra_op de color y contorno)
-        "exageracion": exag, "zona": Z, "protagonista": prota, "pieza": bool(Z.get("pieza")), "anfitrion": pal["fondo"],
+        "exageracion": exag, "zona": Z, "protagonista": prota, "pieza": bool(Z.get("pieza")), "anfitrion": pal["fondo"], "acento": pal["acento"],
         "solo_mundo": bool(m.get("_tramo")), "oficio": oficio(m),
         # m512: la maqueta de prueba de un módulo (maqueta_modulo.py check) lleva `_prueba: {tiempos}`: el motor ensaya esos
         # cuadros al cargar y un error del módulo deja de quedarse en la consola
@@ -1305,7 +1308,7 @@ def banda_titular(R, t):
         if o.get("t", 0) <= t < o.get("hasta", 0):
             por_renglon = max(8, int((Z["der"] - Z["izq"]) / (Z["tit_px"] * 0.44)))
             renglones = max(1, math.ceil(len(str(o.get("texto") or "")) / por_renglon))
-            y = max(y, Z["tit_y"] + (40 if o.get("kicker") else 0) + renglones * Z["tit_px"] * 0.94 + 30)
+            y = max(y, Z["tit_y"] + CT.alto_kicker(Z, o) + renglones * Z["tit_px"] * 0.94 + 30)
     return y
 
 
@@ -2039,11 +2042,11 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
     vars_css = {"w": "%dpx" % Z["W"], "h": "%dpx" % Z["H"], "bg": R["col"]["fondo"], "ink": cc["ink"], "tinta": cc["tinta"], "sombra": cc["sombra"],
                 "tarjeta-bg": cc["tarjeta_bg"], "tarjeta-ink": cc["tarjeta_ink"], "radio": "%dpx" % R["radio"], "izq": "%dpx" % Z["izq"],
                 "col": "%dpx" % (Z["der"] - Z["izq"]), "sombra-op": R["capa_num"]["sombra_op"], "vineta-op": R["capa_num"]["vineta_op"],
-                "anfitrion": R["anfitrion"]}
+                "anfitrion": R["anfitrion"], "acento": R.get("acento") or cc["ink"]}
     import anuncio as AN_   # el amarillo del anuncio (solo suyo): el tramo de la barra y el filo del mensaje del cierre
     vars_css.update({"an": AN_.colores()["anuncio"], "an-filo": AN_.colores()["anunciofilo"]})
     for k in ("barra_y", "tit_y", "tit_px", "cifra_fin", "cifra_px", "rotulo_px", "cifra_ancho", "fila_y", "subs_y", "subs_px", "pie_y", "marca_px", "seguir_y",
-              "seguir_der", "cierre_y", "cierre_gap", "frase_px", "red_px", "red_txt", "red_gap", "sombra_arriba", "sombra_abajo"):
+              "seguir_der", "cierre_y", "cierre_gap", "frase_px", "red_px", "red_txt", "red_gap", "sombra_arriba", "sombra_abajo", "sello_px", "temario_px"):
         vars_css[k.replace("_", "-")] = "%dpx" % Z[k]
     capa_est = capa_de(R["estilo"], R["oficio"])
     for k, (var, _) in CAPA_OPCIONALES.items():   # m192, m604: solo si el estilo la define (con oficio ≥ 2 rige su `capa.oficio`); sin ella capa.css deja su valor
@@ -2084,9 +2087,20 @@ def escribir_proyecto(m, formato, destino, fotos=None, placa_externa=False):
                              for x in AN.tramos_barra3d(C["progreso"]["actos"], Dc, C["progreso"]["anuncio"]["t"]))
         else:
             barras = "<i><b></b></i>" * len(C["progreso"]["actos"])
-        Lc.append(clipc("arriba", 0, Dc, 3, '<div id="progreso">%s</div>' % barras))
+        Lc.append(clipc("arriba", 0, Dc, 3, '<div id="progreso"%s>%s</div>' % (' class="con-etq"' if C.get("etiqueta") else "", barras)))
+    if C.get("etiqueta"):   # la etiqueta chica «Parte N/M» al final de la barra, del sello a la pantalla final (S3D2)
+        et = C["etiqueta"]
+        Lc.append(clipc("etq-c", et["t"], et["hasta"] - et["t"], 3, '<div id="etq">%s</div>' % esc(et["texto"])))
+    if C.get("temario"):   # la parte 1: las partes de la serie mientras la voz dice el temario; cada una se enciende al nombrarla (S3D8)
+        tm = C["temario"]
+        filas = "".join('<div class="tm-f%s"><span class="n">%d</span><span class="t">%s</span></div>' % (" hoy" if p["n"] == tm.get("parte", 1) else "", p["n"], esc(p["titulo"]))
+                        for p in tm["partes"])
+        Lc.append(clipc("temario-c", tm["t"], tm["hasta"] - tm["t"], 4, '<div class="temario"><div class="tm-k">%s</div>%s</div>' % (esc(tm.get("kicker") or "La serie"), filas)))
     for n, o in enumerate(C["titulares"]):
         k = '<div class="kicker">%s</div>' % esc(o["kicker"]) if o.get("kicker") else ""
+        if isinstance(o.get("sello"), dict):   # el gancho de una parte de serie: el sello «PARTE N DE M» (y desde la 2, por dónde empezar)
+            nota = str(o["sello"].get("nota") or "")
+            k = '<div class="kicker sello"><b>%s</b>%s</div>' % (esc(o["sello"]["texto"]), '<span>%s</span>' % "<br>".join(esc(x.strip()) for x in nota.split("·")) if nota else "")
         Lc.append(clipc("tit-%d" % n, o["t"], o["hasta"] - o["t"], 4, '<div class="titulo">%s<div class="texto">%s</div></div>' % (k, esc(o.get("texto", "")))).replace(
             'class="clip marco"', 'class="clip marco" style="visibility: hidden"' if solo_mundo and not CV else 'class="clip marco"'))
     for n, o in enumerate(C["cifras"]):

@@ -57,7 +57,10 @@
   // progreso
   const ACTOS = (C.progreso && C.progreso.actos) || [0], BARRAS = [...document.querySelectorAll('#progreso i b')];
   // titulares, cifras y marcas
-  const TIT = (C.titulares || []).map((o, i) => ({ o, el: document.querySelector('#tit-' + i + ' .titulo') }));
+  const TIT = (C.titulares || []).map((o, i) => ({ o, el: document.querySelector('#tit-' + i + ' .titulo'), sello: document.querySelector('#tit-' + i + ' .kicker.sello') }));
+  // serie (2026-12-06): la etiqueta «Parte N/M» tras el sello y, en la parte 1, la lista del temario (cada parte se enciende al nombrarla)
+  const ETQ = C.etiqueta ? document.querySelector('#etq') : null, TMR = C.temario ? document.querySelector('.temario') : null;
+  const TMF = TMR ? [...TMR.querySelectorAll('.tm-f')] : [];
   const CIF = (C.cifras || []).map((o, i) => ({ o, el: document.querySelector('#cifra-' + i + ' .cifra') }));
   const MAR = (M.marcas || []).map((o, i) => { const el = document.querySelector('#marca-' + i + ' .pin'); return { o, el, card: el.querySelector('.card') }; });
   const seg = document.querySelector('#seguir .vseguir'), segBt = seg && seg.querySelector('.bt'), segCam = seg && seg.querySelector('.cam');
@@ -173,9 +176,13 @@
     BARRAS.forEach((b, i) => { const a = ACTOS[i], z = i + 1 < ACTOS.length ? ACTOS[i + 1] : DUR; b.style.width = (clamp((T - a) / Math.max(0.01, z - a)) * 100).toFixed(2) + '%'; });
     // titulares: suben 26 px y aparecen; salen desvaneciéndose
     let bandaTit = Z.banda_sin;
-    TIT.forEach(({ o, el }, i) => { let [e, s] = vida(T, o.t, o.hasta); if (o.t <= 0.1) e = 1;   // el cuadro 0 es la portada: ese titular ya está completo
+    TIT.forEach(({ o, el, sello }, i) => { let [e, s] = vida(T, o.t, o.hasta); if (o.t <= 0.1) e = 1;   // el cuadro 0 es la portada: ese titular ya está completo
       el.style.opacity = MEDIR ? '0' : (e * s).toFixed(3); el.style.transform = 'translateY(' + ((1 - e) * 26).toFixed(2) + 'px)';
+      if (sello && o.sello) sello.style.opacity = clamp(1 - (T - o.sello.hasta) / 0.3).toFixed(3);   // el sello se apaga; su hueco se queda
       if (T >= o.t && T < o.hasta) bandaTit = Math.max(bandaTit, medidas.tit[i] + 14); });
+    if (ETQ) ETQ.style.opacity = MEDIR ? '0' : (vida(T, C.etiqueta.t, C.etiqueta.hasta, 0.3, 0.25)[0] * vida(T, C.etiqueta.t, C.etiqueta.hasta, 0.3, 0.25)[1]).toFixed(3);
+    if (TMR) { const [e, s] = vida(T, C.temario.t, C.temario.hasta, 0.3, 0.3); TMR.style.opacity = MEDIR ? '0' : (e * s).toFixed(3);
+      TMF.forEach((f, i) => { const p = C.temario.partes[i]; f.style.opacity = (0.45 + 0.55 * clamp((T - p.t_on) / 0.25)).toFixed(3); }); }
     // cifras: el valor crece un poco al entrar
     CIF.forEach(({ o, el }) => { const [e, s] = vida(T, o.t, o.hasta, 0.35, 0.25);
       el.style.opacity = MEDIR ? '0' : (e * s).toFixed(3); el.style.transform = 'scale(' + (0.9 + 0.1 * e).toFixed(4) + ')'; });

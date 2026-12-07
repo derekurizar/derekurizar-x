@@ -91,6 +91,71 @@ def main():
     sin.pop("serie")
     ok(any("invitacion" in x for x in V.revisar_guion(g, sin, t)[0]), "C3D8: `invitacion` fuera de una serie falla")
 
+    # el sello y el temario (usuario, 2026-12-06): desde VD.SERIE_TEMARIO_DESDE el sello lo pone el script en el titular del
+    # gancho (S3D2: el kicker ya no dice la parte), la etiqueta «Parte N/M» sigue hasta el cierre y la parte 1 lleva el temario (S3D8)
+    os.remove(os.path.join(BASE, "p1", "guion.json"))   # el de la prueba de S3D5 (el mismo gancho: S3D6)
+    stn = dict(st, fecha="2026-12-06")
+    V.escribir(os.path.join(t, "video3d.json"), stn)   # construir lee el video3d.json del TRABAJO
+    ok(any(x.startswith("S3D2") and "no repite la parte" in x for x in V.revisar_guion(g, stn, t)[0]), "S3D2 nuevo: el kicker del gancho no repite «Parte 2 de 3»")
+    gn = json.loads(json.dumps(g))
+    gn["escenas"][0]["titular"].pop("kicker", None)
+    f, _, loc = V.revisar_guion(gn, stn, t)
+    ok(not f, "S3D2 nuevo: la parte 2 sin kicker de parte pasa (%s)" % "; ".join(f[:3]))
+    if isinstance(loc, dict):
+        m, _, _ = V.construir(t, gn, loc, real=False)
+        ti0 = m["capa"]["titulares"][0]
+        ok((ti0.get("sello") or {}).get("texto") == "Parte 2 de 3" and (ti0["sello"].get("nota") or "").startswith("Empieza por la Parte 1")
+           and ti0["sello"]["hasta"] >= 3.0, "el titular del gancho lleva el sello «Parte 2 de 3» con por dónde empezar, ≥ 3 s")
+        et = m["capa"].get("etiqueta") or {}
+        ok(et.get("texto") == "Parte 2/3" and abs(et.get("t", 0) - ti0["sello"]["hasta"]) < 0.05 and et.get("hasta") == m["capa"]["cierre"]["t"],
+           "la etiqueta «Parte 2/3» va del fin del sello a la pantalla final")
+        ok(not m["capa"].get("temario"), "la parte 2 no lleva la lista del temario")
+    V.escribir(os.path.join(t, "video3d.json"), st)
+    m_viejo, _, _ = V.construir(t, g, V.revisar_guion(g, st, t)[2], real=False)
+    V.escribir(os.path.join(t, "video3d.json"), stn)
+    ok(not m_viejo["capa"]["titulares"][0].get("sello") and not m_viejo["capa"].get("etiqueta"), "una parte anterior a la regla sale sin sello ni etiqueta")
+    gt = json.loads(json.dumps(gn))
+    gt["escenas"].insert(1, {"tipo": "desarrollo", "acto": 1, "temario_serie": True, "texto": "Son tres partes. Hoy, la falla; en la segunda, x; en la tercera, y."})
+    for i, e in enumerate(gt["escenas"], 1):
+        e["n"] = i
+    ok(any(x.startswith("S3D8") and "solo en la parte 1" in x for x in V.revisar_guion(gt, stn, t)[0]), "S3D8: la parte 2 no lleva temario")
+    # la parte 1 (de 3): serie.json con los títulos de las tres partes
+    t1 = os.path.join(BASE, "p1")
+    shutil.copyfile(os.path.join(FX, "datos.json"), os.path.join(t1, "base", "datos.json"))
+    plan = V.plan_serie(SERIE)
+    for x in plan["partes"]:
+        x["titulo"] = {1: "La falla de Motagua", 2: "Las casas de adobe"}.get(x["n"], x.get("titulo"))
+    plan["partes"].append({"n": 3, "slug": "p3", "titulo": "La ciudad que se reconstruyó", "tema": "la reconstrucción"})
+    V.escribir(V.ruta_plan_serie(SERIE), plan)
+    st1n = dict(st, fecha="2026-12-06", serie=dict(st1["serie"]), duracion_s=40)
+    V.escribir(os.path.join(t1, "video3d.json"), st1n)
+    g1 = json.loads(json.dumps(gn))
+    g1["serie"] = dict(st1["serie"])
+    g1["escenas"][-1]["invitacion"] = "Sígueme: en la segunda parte, por qué cayeron las casas de adobe."
+    g1["caption"] = {k: v.replace("Parte 2 de 3. Empieza por la Parte 1, fijada en mi perfil.", "Parte 1 de 3.") for k, v in g["caption"].items()}
+    ok(any(x.startswith("S3D8") and "UNA escena" in x for x in V.revisar_guion(g1, st1n, t1)[0]), "S3D8: la parte 1 sin temario falla")
+    temario = {"tipo": "desarrollo", "acto": 1, "temario_serie": True, **({"secuencia": g1["escenas"][0]["secuencia"]} if g1["escenas"][0].get("secuencia") else {}),
+               "texto": "Son tres partes. Hoy, la falla de Motagua; en la segunda, las casas de adobe; en la tercera, la ciudad que se reconstruyó."}
+    g1["escenas"].insert(1, temario)
+    for i, e in enumerate(g1["escenas"], 1):
+        e["n"] = i
+    f, av, loc = V.revisar_guion(g1, st1n, t1)
+    ok(not f, "S3D8: la parte 1 con su temario pasa (%s)" % "; ".join(f[:3]))
+    if isinstance(loc, dict):
+        m, _, _ = V.construir(t1, g1, loc, real=False)
+        tm = m["capa"].get("temario") or {}
+        ok([p["titulo"] for p in tm.get("partes") or []] == ["La falla de Motagua", "Las casas de adobe", "La ciudad que se reconstruyó"],
+           "la lista del temario trae los títulos de serie.json")
+        ok(len(tm.get("partes") or []) == 3 and tm["partes"][0]["t_on"] <= tm["partes"][1]["t_on"] <= tm["partes"][2]["t_on"] < tm["hasta"],
+           "cada parte se enciende en orden, dentro de la escena del temario")
+        ok(all(not (o["t"] < tm["t"] < o["hasta"]) for o in m["capa"]["titulares"] + m["marcas"]), "nada del gancho sigue vivo cuando entra la lista")
+        ok(not (m["capa"]["titulares"][0].get("sello") or {}).get("nota"), "el sello de la parte 1 no manda a la Parte 1")
+    for malo, que in (("Son tres partes. En la primera parte, la falla; en la segunda, las casas de adobe; en la tercera, la ciudad que se reconstruyó.", "«en la primera parte»"),
+                      ("Son tres partes. Hoy, la falla de 1976; en la segunda, las casas de adobe; en la tercera, la ciudad que se reconstruyó.", "un año"),
+                      ("Son tres partes. Hoy, la falla de Motagua; en la segunda, las casas de adobe. Vas a ver por qué.", "«vas a ver» y sin la tercera")):
+        g1["escenas"][1]["texto"] = malo
+        ok(any(x.startswith("S3D8") for x in V.revisar_guion(g1, st1n, t1)[0]), "S3D8 falla con %s" % que)
+
     # ganchos --check en una parte: el guion de prueba de cada candidato lleva la serie (S3D1) y su cierre de prueba no
     # pide la invitación (S3D3, del cierre real); el kicker «Parte N de M» sí se mide (S3D2). Corrida real 2026-12-05.
     tg = os.path.join(BASE, "ganchos")

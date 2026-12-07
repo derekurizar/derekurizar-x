@@ -43,6 +43,7 @@ Subcomandos (TRABAJO = sesiones/video3d-<slug>):
   aplicar TRABAJO --escena N --elemento CLASE:I --borrar            quita ese elemento entero (m559)
   aplicar TRABAJO --elemento caption --set tiktok="…"              el texto de publicación, sin tocar los tiempos (m467)
   aplicar TRABAJO --voz N --cambia "frase" --por-texto "frase"     cambia una frase de la voz y sus anclas; luego se regraba (m531)
+  aplicar TRABAJO --insertar N --escena-json '{…}' --despues-de "frase"   una escena entera nueva (el temario, S3D8); luego se graba
   aplicar TRABAJO --sugerir bucle    el cierre termina en el encuadre del gancho, si pasa los gates (C3D10, m460)
   aplicar TRABAJO --elemento mundos.<mundo>.<pieza> --set claves:2.t=31.5      una pieza de mundo (m542); sus claves pueden
                                      llevar `dice` (una frase de la voz): `tiempos` las ancla a la voz real
@@ -308,6 +309,15 @@ def parte_serie(plan, n):
     return next((x for x in (plan or {}).get("partes") or [] if x.get("n") == n), None)
 
 
+TEMARIO_ESCENAS_3D = (2, 3)   # S3D8: el temario va justo tras el gancho (la 2), o tras la escena 2 si esa abre la promesa
+SR_TEMARIO_PALABRAS = 28      # espejo de serie.TEMARIO_PALABRAS (para el digesto, sin importar serie.py)
+
+
+def partes_plan(plan):
+    """[{n, titulo, tema}] de las partes del plan de una serie 3D (serie.json)."""
+    return [{"n": p.get("n"), "titulo": p.get("titulo"), "tema": p.get("tema")} for p in (plan or {}).get("partes") or []]
+
+
 def revisar_serie(g, st, loc):
     """S3D1–S3D6 sobre el guion de una parte de una serie 3D. → (fallas, avisos)"""
     import serie as SR  # noqa: E402  (las mismas palabras de /serie: la invitación y «Parte 1 · perfil»)
@@ -319,10 +329,34 @@ def revisar_serie(g, st, loc):
     if (gs.get("slug"), gs.get("parte"), gs.get("de")) != (S["slug"], n, M):
         f.append("S3D1 guion.serie = {\"slug\": \"%s\", \"parte\": %d, \"de\": %d, \"titulo\": …} (lo de video3d.json)" % (S["slug"], n, M))
     escenas = escenas_de(g)
-    # S3D2 el gancho dice qué parte es (en el kicker del titular) y la parte se entiende sola
-    kick = ((escenas[0].get("titular") or {}).get("kicker") or "") if escenas else ""
-    if not re.search(r"parte\s*%d\b" % n, kick, re.I):
-        f.append("S3D2 el titular del gancho lleva el kicker «Parte %d de %d» (hoy: «%s»)" % (n, M, kick))
+    # S3D2 el gancho dice qué parte es y la parte se entiende sola. Desde el 2026-12-06 (VD.serie_temario) lo dice el SELLO, que
+    # pone el script en el titular del gancho (capa_serie): el gancho lleva titular desde el cuadro 0 y su kicker no lo repite.
+    # Antes, el kicker «Parte N de M» del titular del gancho.
+    ti0 = (escenas[0].get("titular") or {}) if escenas else {}
+    kick = ti0.get("kicker") or ""
+    if VD.serie_temario(st):
+        if not ti0.get("texto"):
+            f.append("S3D2 el gancho lleva titular desde el cuadro 0: ahí pone el script el sello «Parte %d de %d»" % (n, M))
+        elif ti0.get("dice"):
+            f.append("S3D2 el titular del gancho entra en el cuadro 0 (sin `dice`): el sello «Parte %d de %d» va con él y sale en la portada" % (n, M))
+        if re.search(r"\bparte\b", kick, re.I):
+            f.append("S3D2 el kicker del gancho («%s») no repite la parte: el sello ya dice «Parte %d de %d»" % (kick, n, M))
+        fT, aT = SR.revisar_temario(escenas, partes_plan(plan), n, M, TEMARIO_ESCENAS_3D, gate="S3D8")
+        f += fT
+        av += aT
+        for e in escenas:
+            if e.get("temario_serie"):
+                sobra = [c for c in ("titular", "marcas", "cifras", "eventos", "anotaciones") if e.get(c)]
+                if sobra:
+                    f.append("S3D8 la escena %s (el temario) no lleva %s: lo que entra es la lista de las partes (la pone el script); "
+                             "la cámara sigue en el mundo del gancho" % (e.get("n"), ", ".join(sobra)))
+                if escenas and mundo_de_escena(g, e) != mundo_de_escena(g, escenas[0]):
+                    f.append("S3D8 la escena %s (el temario) se queda en el mundo del gancho («%s»)" % (e.get("n"), mundo_de_escena(g, escenas[0])))
+    else:
+        if not re.search(r"parte\s*%d\b" % n, kick, re.I):
+            f.append("S3D2 el titular del gancho lleva el kicker «Parte %d de %d» (hoy: «%s»)" % (n, M, kick))
+        if any(e.get("temario_serie") for e in escenas):
+            f.append("S3D8 el temario de la serie (`temario_serie`) va solo en las series desde el %s" % VD.SERIE_TEMARIO_DESDE)
     for e in escenas:
         m = SR.NO_SOLA.search(e.get("texto") or "")
         if m:
@@ -1031,6 +1065,9 @@ def revisar_guion(g, st, trabajo):
         for _, w_id in cambios_e:
             lugares_e.update(lug_m.get(w_id) or {})
         norm = [VD._norm(w["text"]) for w in hab]
+        if e.get("temario_serie") and VD.serie_temario(st):   # S3D8: la lista de las partes entra con la escena y cada parte se enciende al nombrarla
+            cambios.append((t0, "el temario E%d" % n))
+            cambios += [(t0 + w["start"], "el temario E%d" % n) for w in hab if VD._norm(w["text"]) in ("segunda", "tercera")]
         # V2 cada número de la voz con respaldo
         sin = VM.sueltos(VD.sin_direcciones(x["pantalla"]), valores, ())   # m509: «zona 18» nombra un lugar, no es una cifra
         if sin:
@@ -1121,7 +1158,7 @@ def revisar_guion(g, st, trabajo):
             toks = list(toks)
             dicho = any(norm[i:i + len(toks)] == toks for i in range(len(norm) - len(toks) + 1))
             escrito = any(r[i:i + len(toks)] == toks for r in rotulos for i in range(len(r) - len(toks) + 1))
-            if dicho and not (ids & ids_e) and not escrito:
+            if dicho and not (ids & ids_e) and not escrito and not e.get("temario_serie"):   # S3D8: el temario nombra lo de las otras partes
                 fallas.append("C3D3 escena %d: la voz nombra «%s» y no hay marca ni la cámara lo mira: lo que se oye se ve"
                               % (n, lugares_e[sorted(ids)[0]].get("nombre")))
         vivas = [m for m in marcas_e if isinstance(m.get("hasta"), int) and m["hasta"] > n]
@@ -1563,6 +1600,61 @@ def anclar_piezas(g, por_n):
     return g
 
 
+def capa_serie(capa, g, st, tl, total, eventos=(), marcas=()):
+    """El sello, la etiqueta y el temario de una parte de serie (decisión del usuario, 2026-12-06; VD.serie_temario): el
+    titular del gancho lleva el sello «PARTE N DE M» (desde la parte 2, con por dónde empezar) hasta max(SELLO_S, la
+    portada + 0.3 s); después, la etiqueta «Parte N/M» al final de la barra hasta la pantalla final; y en la parte 1, durante
+    la escena `temario_serie`, la lista de las partes (cada una se enciende cuando la voz dice su ordinal). Lo pone el
+    script: el director no lo escribe. Una parte anterior a la regla no cambia."""
+    sello = VD.sello_de(st)
+    if not sello:
+        return
+    tits = capa["titulares"]
+    fin = (capa.get("cierre") or {}).get("t", total)
+    ti0 = tits[0] if tits and tits[0]["t"] <= 0.1 else None
+    if ti0:
+        pt = g.get("portada_t")   # el segundo de la portada (portada_t): el sello tiene que salir en ella
+        if pt == "evento":
+            evs = [e for e in eventos if e["t"] <= EVENTO_GANCHO_S]
+            pt = min(evs, key=lambda e: e["t"])["t"] + min(evs, key=lambda e: e["t"])["dur"] if evs else 0.0
+        pt = float(pt) if isinstance(pt, (int, float)) and not isinstance(pt, bool) else 0.0
+        ti0["sello"] = {"texto": sello["texto"], "nota": sello["nota"], "hasta": cuadro(min(ti0["hasta"], max(VD.SELLO_S, pt + 0.3)))}
+        ti0["kicker"] = ""   # el sello ocupa el lugar del kicker
+    tem = next((e for e in escenas_de(g) if e.get("temario_serie")), None)
+    x = next((x for x in tl if tem and x["n"] == tem.get("n")), None)
+    if x and sello["parte"] == 1:
+        temario_capa(capa, st, sello, x, marcas)
+    t_etq = ti0["sello"]["hasta"] if ti0 else 0.0
+    if fin - t_etq > 0.5:
+        capa["etiqueta"] = {"texto": sello["etiqueta"], "t": cuadro(t_etq), "hasta": cuadro(fin)}
+
+
+def temario_capa(capa, st, sello, x, marcas):
+    """S3D8: la lista de las partes durante la escena del temario (x: su entrada de la línea de tiempo)."""
+    import serie as SR   # noqa: E402
+    tits = capa["titulares"]
+    plan = plan_serie(serie_de(st)["slug"]) or {}
+    por_n = {p.get("n"): p for p in plan.get("partes") or []}
+    habladas = x.get("habladas") or []
+    partes = []
+    for k in range(1, sello["de"] + 1):
+        t_on = x["off"]
+        if k > 1:
+            w = next((w for w in habladas if VD._plano(w.get("text") or "").strip(".,;:") == VD._plano(SR.ORDINAL.get(k, "@"))), None)
+            t_on = x["off"] + (w["start"] if w else x["dur"] * (k - 1) / sello["de"])
+        partes.append({"n": k, "titulo": (por_n.get(k) or {}).get("titulo") or "Parte %d" % k, "t_on": cuadro(t_on)})
+    a, b = cuadro(x["off"]), cuadro(x["off"] + x["dur"])
+    capa["temario"] = {"t": a, "hasta": b, "parte": 1, "kicker": "En %s partes" % SR.CARDINAL.get(sello["de"], sello["de"]), "partes": partes}
+    for ti in tits:   # nada más en pantalla mientras está la lista (M3D5): el titular que venía se va cuando entra
+        if ti["t"] < a < ti["hasta"]:
+            ti["hasta"] = a
+            if isinstance(ti.get("sello"), dict):
+                ti["sello"]["hasta"] = min(ti["sello"]["hasta"], a)
+    for o in list(capa.get("cifras") or []) + list(marcas or []):   # … ni la cifra ni la marca que seguían vivas
+        if o["t"] < a < o["hasta"]:
+            o["hasta"] = a
+
+
 def construir(trabajo, g, loc, real, solo_escenas=None):
     """maqueta.json (referencias/diseno/maqueta3d.md) desde el guion y la línea de tiempo."""
     st = estado(trabajo)
@@ -1689,6 +1781,7 @@ def construir(trabajo, g, loc, real, solo_escenas=None):
                           "redes": [{"nombre": r["nombre"], "handle": r["handle"]} for r in VD.REDES]}
         if serie_de(st) and serie_de(st)["parte"] > 1:   # S3D4 (como SE9 de /serie)
             capa["cierre"]["nota"] = "Empieza por la Parte 1 · fijada en mi perfil"
+    capa_serie(capa, g, st, tl, total, eventos, marcas)
     maqueta = {"version": 1, "video": True, "estilo": (g.get("estilo") or {}).get("id"), "paleta": st.get("paleta"), "fps": FPS,
                "duracion_s": total, "protagonista": g.get("protagonista"), "mundo": mundo, "camara": camara,
                "eventos": sorted(eventos, key=lambda v: v["t"]), "marcas": marcas, "capa": capa}
@@ -2386,15 +2479,35 @@ def cmd_digesto(a):
         for x in plan.get("partes") or []:
             gx = os.path.join(RAIZ, x.get("trabajo") or "", "guion.json")
             ex = escenas_de(leer(gx)) if os.path.exists(gx) else []
-            print("- parte %d · %s%s" % (x["n"], x.get("titulo"), " (ESTA)" if x["n"] == S["parte"] else ""))
+            print("- parte %d · %s%s%s" % (x["n"], x.get("titulo"), " (ESTA)" if x["n"] == S["parte"] else "",
+                                            " · cuenta: %s" % x["tema"][:160] if x.get("tema") and VD.serie_temario(st) else ""))
             if ex and x["n"] != S["parte"]:
                 print("    ya contó: gancho «%s» · final «%s»%s" % (ex[0].get("texto") or "", ex[-1].get("final") or "",
                                                               " · puente: «%s»" % ex[-1]["invitacion"] if ex[-1].get("invitacion") else ""))
                 print("    estilo `%s` · mundos: %s" % ((leer(gx).get("estilo") or {}).get("id"), ", ".join(mundos_de(leer(gx)))))
-        print("\nReglas: el kicker del gancho dice «Parte %d de %d»; se entiende sola (sin «como vimos»); comparte el estilo global, "
-              "la paleta y, si puede, el mundo `pais` de la parte 1; trae lo nuevo (≤ 2 hechos ya contados, en una frase)%s" % (
-                  S["parte"], S["de"], "; el cierre lleva `invitacion` («Sígueme: en la … parte, …»): la última oración de la voz."
-                  if S["parte"] < S["de"] else "; es la última: sin `invitacion`, todo lo que las partes abrieron se paga aquí."))
+        if VD.serie_temario(st):   # 2026-12-06: el sello lo pone el script; la parte 1 lleva el temario (S3D2, S3D8)
+            faltan = [n_ for n_ in range(1, S["de"] + 1) if n_ not in {x.get("n") for x in plan.get("partes") or []}]
+            if faltan and S["parte"] == 1:
+                print("\nAVISO S3D8: faltan en serie.json las partes %s: prepáralas antes del Workflow de la parte 1 (el temario las nombra)"
+                      % ", ".join(map(str, faltan)))
+            print("\nReglas: el gancho lleva titular desde el cuadro 0 (sin `dice`) y su kicker NO dice la parte: el script le pone el "
+                  "sello «PARTE %d DE %d»%s y después la etiqueta chica (S3D2). Se entiende sola (sin «como vimos»); comparte el estilo "
+                  "global, la paleta y, si puede, el mundo `pais` de la parte 1; trae lo nuevo (≤ 2 hechos ya contados, en una frase)%s%s" % (
+                      S["parte"], S["de"], " con «Empieza por la Parte 1 · fijada en mi perfil»" if S["parte"] > 1 else "",
+                      "; el cierre lleva `invitacion` («Sígueme: en la … parte, …»): la última oración de la voz."
+                      if S["parte"] < S["de"] else "; es la última: sin `invitacion`, todo lo que las partes abrieron se paga aquí.",
+                      ("\nTEMARIO (S3D8): la escena 2 (o la 3, si la 2 abre la promesa) lleva `temario_serie: true` y su voz dice, en ≤ %d "
+                       "palabras y ≈ ≤ 9 s, cuántas partes son y qué cuenta cada una: «Son %s partes. Hoy, <lo de esta>; en la segunda, "
+                       "<lo de la 2>%s.» Una raíz del título o del tema de cada parte; sin cifras ni años; «hoy», nunca «en la primera parte»; "
+                       "sin «vas a ver». Esa escena sigue en el mundo del gancho, con una clave de cámara lenta y sin titular, marcas, "
+                       "cifras ni eventos: la lista de las partes la pone el script. Varía la forma (no siempre «Son tres partes»)."
+                       % (SR_TEMARIO_PALABRAS, {2: "dos", 3: "tres"}.get(S["de"], S["de"]), "; en la tercera, <lo de la 3>" if S["de"] > 2 else ""))
+                      if S["parte"] == 1 else ""))
+        else:
+            print("\nReglas: el kicker del gancho dice «Parte %d de %d»; se entiende sola (sin «como vimos»); comparte el estilo global, "
+                  "la paleta y, si puede, el mundo `pais` de la parte 1; trae lo nuevo (≤ 2 hechos ya contados, en una frase)%s" % (
+                      S["parte"], S["de"], "; el cierre lleva `invitacion` («Sígueme: en la … parte, …»): la última oración de la voz."
+                      if S["parte"] < S["de"] else "; es la última: sin `invitacion`, todo lo que las partes abrieron se paga aquí."))
     sets = os.path.join(RAIZ, "design", "sets3d")
     if P:
         imprimir_lugares_modo(trabajo, P["lugares"], sets_uso, st.get("modo") == "express")
@@ -2894,6 +3007,15 @@ def cmd_tiempos(a):
         print("FALLA C3D9 la voz real dura %.1f s: %s dura a lo más %d s (%d min); acorta la narración y regraba esas escenas"
               % (tiempos["total_s"], "una parte de serie 3D" if tope != DURACION_MAX_S else "un video 3D", tope, tope // 60))
         return 1
+    if VD.serie_temario(estado(trabajo)):   # S3D8 con la voz real: el temario ≤ 9 s (falla pasados los 11)
+        import serie as SR   # noqa: E402
+        for n, _ in SR.temario_de(escenas_de(g)):
+            v = next((x["fin_voz"] for x in tiempos["escenas"] if x["n"] == n), None)
+            if isinstance(v, (int, float)) and v > SR.TEMARIO_S[0]:
+                print("%s S3D8 el temario (escena %d) dura %.1f s de voz real (≤ %.0f; falla a los %.0f): acórtalo (aplicar --voz) y graba solo esa escena"
+                      % ("FALLA" if v > SR.TEMARIO_S[1] else "AVISO", n, v, *SR.TEMARIO_S))
+                if v > SR.TEMARIO_S[1]:
+                    return 1
     f_mapa, av_mapa, l_mapa = revisar_mapa(estado(trabajo), maqueta, tiempos["total_s"], real=True)   # C3D20, con la voz real
     if l_mapa:
         print(l_mapa)
@@ -3655,7 +3777,75 @@ def aplicar_voz(a, trabajo, ruta, original, g):
         return falla("`guion --check` falla con la frase nueva: deshecho (guion.json como estaba)")
     print("voz cambiada · escena %d · «%s» → «%s» · %d ancla(s)%s%s · guion --check ok" % (a.voz, viejo, nuevo, len(tocadas), " (%s)" % ", ".join(tocadas) if tocadas else "",
                                                                                  "" if en_narracion or not g.get("narracion") else " · AVISO: `narracion` no traía la frase literal"))
-    print("sigue: python3 scripts/video3d.py voz %s --sueltas %d  →  regrabar esa escena  →  python3 scripts/video3d.py tiempos %s" % (rel(trabajo), a.voz, rel(trabajo)))
+    print("sigue: python3 scripts/video3d.py voz %s --pendientes --sueltas --solo %d --plan  →  regrabar esa escena  →  python3 scripts/video3d.py tiempos %s" % (rel(trabajo), a.voz, rel(trabajo)))
+    return 0
+
+
+def renumerar_escenas(g, desde):
+    """Corre una posición las referencias a escenas N ≥ `desde` (el `n` de cada escena, los `hasta: N` de sus elementos y
+    `promesa.pago`) antes de insertar una escena en `desde`."""
+    for e in g.get("escenas") or []:
+        if isinstance(e.get("n"), int) and e["n"] >= desde:
+            e["n"] += 1
+        for clase in ("titular",) + CLASES_AGREGAR:
+            for o in ([e.get(clase)] if isinstance(e.get(clase), dict) else e.get(clase) or []):
+                if isinstance(o, dict) and isinstance(o.get("hasta"), int) and not isinstance(o.get("hasta"), bool) and o["hasta"] >= desde:
+                    o["hasta"] += 1
+    pr = g.get("promesa")
+    if isinstance(pr, dict) and isinstance(pr.get("pago"), int) and pr["pago"] >= desde:
+        pr["pago"] += 1
+
+
+def aplicar_insertar(a, trabajo, ruta, original, g):
+    """Una escena ENTERA nueva en un guion que ya tiene voz (el temario de una parte 1 de serie, S3D8; el espejo de
+    `historia.py aplicar` con {"insertar": N}, m108): --insertar N --escena-json '{…}' --despues-de "frase literal de la
+    narración". Corre las escenas N… una posición (sus `hasta` y `promesa.pago`), mete su texto en `guion.narracion` tras
+    esa frase, corre guion --check (que rehace locucion.json) y, si pasa, corre también sus voces (VD.renumerar_audio: la
+    secuencia que la escena parte va a audio/_previo/); si falla, deshace. Después: `voz --sueltas N` y `producir --desde tiempos`."""
+    N = a.insertar
+    try:
+        nueva = json.loads(open(a.escena_json, encoding="utf-8").read() if os.path.exists(a.escena_json or "") else a.escena_json or "")
+    except (OSError, ValueError) as ex:
+        return falla("--escena-json: %s" % ex)
+    escenas = g.get("escenas") or []
+    if not isinstance(nueva, dict) or not (nueva.get("texto") or "").strip():
+        return falla("--escena-json es la escena entera (un objeto con su `texto`, `tipo`, `acto`, `mundo`, `camara`…)")
+    if not 2 <= N <= len(escenas):
+        return falla("--insertar N: de 2 a %d (el gancho es la 1 y el cierre va al final)" % len(escenas))
+    despues = (a.despues_de or "").strip()
+    narr = g.get("narracion")
+    if isinstance(narr, str):
+        if not despues or narr.count(despues) != 1:
+            return falla("--despues-de: una frase de `guion.narracion`, literal y única, tras la que va el texto de la escena nueva")
+        g["narracion"] = narr.replace(despues, despues + " " + nueva["texto"].strip(), 1)
+    a_, b_ = escenas[N - 2], escenas[N - 1]   # la que queda antes y la que queda después
+    if "secuencia" not in nueva and a_.get("secuencia") is not None and a_.get("secuencia") == b_.get("secuencia"):
+        nueva["secuencia"] = a_["secuencia"]   # V9: la escena nueva va dentro de la secuencia que parte
+    renumerar_escenas(g, N)
+    nueva["n"] = N
+    escenas.insert(N - 1, nueva)
+    g["escenas"] = escenas
+    g.setdefault("ajustes", []).append({"fecha": datetime.date.today().isoformat(), "escena": N, "elemento": "insertar", "antes": None,
+                                        "cambios": {"escena": nueva}, "quita": [], "por": a.por or ""})
+    if getattr(a, "lote", None):   # lo que solo pasa junto con la escena nueva (el kicker del gancho que el sello reemplaza), ya con la numeración nueva
+        try:
+            err = PR.aplicar_cambios(sys.modules[__name__], g, PR.leer_cambios(sys.modules[__name__], trabajo, a.lote), a.por or "")
+        except (OSError, ValueError) as ex:
+            err = "--lote ilegible: %s" % ex
+        if err:
+            return falla(err)
+    escribir(ruta, g)
+    paso, fallas = gates_aplicar([["guion", trabajo, "--check"]], False)
+    if paso:
+        print("\n".join(fallas)[:3000])
+        with open(ruta, "w", encoding="utf-8") as f:
+            f.write(original)
+        subprocess.run([sys.executable, os.path.abspath(__file__), "guion", trabajo, "--check"], cwd=RAIZ, capture_output=True)
+        return falla("`guion --check` falla con la escena nueva: deshecho (guion.json como estaba)")
+    VD.renumerar_audio(trabajo, [N])
+    print("escena %d insertada · las de después corren una posición (voces incluidas) · guion --check ok" % N)
+    print("sigue: python3 scripts/video3d.py voz %s --pendientes --sueltas --solo %d --plan  →  grabar esa escena  →  python3 scripts/video3d.py producir %s --desde tiempos"
+          % (rel(trabajo), N, rel(trabajo)))
     return 0
 
 
@@ -3737,7 +3927,7 @@ def cmd_aplicar(a):
     duración de un titular) sin editar guion.json a mano ni lanzar un retoque del Workflow por un campo. Solo toca los
     elementos de una escena (nunca su voz), deja el rastro en guion.ajustes y vuelve a correr los gates (guion --check y,
     con voz real, tiempos); si fallan, deshace el cambio."""
-    if getattr(a, "lote", None):   # m568: varias operaciones en un solo ajuste (scripts/video3d_probar.py)
+    if getattr(a, "lote", None) and getattr(a, "insertar", None) is None:   # m568: varias operaciones en un solo ajuste (scripts/video3d_probar.py)
         return PR.cmd_lote(sys.modules[__name__], a)
     trabajo = os.path.abspath(a.trabajo)
     ruta = os.path.join(trabajo, "guion.json")
@@ -3745,6 +3935,8 @@ def cmd_aplicar(a):
     g = json.loads(original)
     if getattr(a, "voz", None) is not None:
         return aplicar_voz(a, trabajo, ruta, original, g)
+    if getattr(a, "insertar", None) is not None:
+        return aplicar_insertar(a, trabajo, ruta, original, g)
     if getattr(a, "sugerir", None) == "bucle":
         return aplicar_bucle(a, trabajo, ruta, original, g)
     if getattr(a, "borrar", False):
@@ -4027,6 +4219,11 @@ def main():
     s.add_argument("--agregar", metavar="CLASE", help="m514: crea un elemento nuevo de esa clase en la escena (marcas, cifras, anotaciones, eventos, camara) con los --set")
     s.add_argument("--borrar", action="store_true", help="m559: quita el elemento entero (--escena N --elemento CLASE:I), con rastro y los mismos gates")
     s.add_argument("--voz", type=int, metavar="N", help="m531: cambia una frase de la VOZ de la escena N (con --cambia y --por-texto) y sus anclas; después se regraba esa escena")
+    s.add_argument("--insertar", type=int, metavar="N", help="una escena ENTERA nueva en la posición N (con --escena-json y --despues-de): las de "
+                   "después corren una posición, sus voces también; luego `voz --sueltas N` (el temario de una parte 1, S3D8)")
+    s.add_argument("--escena-json", dest="escena_json", metavar="JSON|ARCHIVO", help="con --insertar: la escena nueva entera")
+    s.add_argument("--despues-de", dest="despues_de", help="con --insertar: la frase de guion.narracion (literal, única) tras la que va su texto "
+                   "(con --lote, los cambios que solo pasan junto con ella, ya con la numeración nueva)")
     s.add_argument("--cambia", help="con --voz: la frase de hoy, literal")
     s.add_argument("--por-texto", dest="por_texto", help="con --voz: la frase nueva")
     s.add_argument("--set", action="append", help="CLAVE=VALOR (VALOR en JSON si se puede); se repite; ELEMENTO@CLAVE=VALOR toca otro elemento de la escena en el mismo ajuste (dos claves de cámara que solo pasan juntas)")

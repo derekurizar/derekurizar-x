@@ -40,6 +40,30 @@ html, body { width: var(--w); height: var(--h); overflow: hidden; background: va
    cuadro (48 dB). Solo `opacity`: cada cuadro se dibuja a su escala. */
 .titulo { position: absolute; top: var(--tit-y); left: var(--izq); width: var(--col); will-change: opacity; }
 .titulo .kicker { font: 600 26px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 85%, transparent); margin-bottom: 14px; }
+/* EL SELLO DE PARTE (serie, 2026-12-06, S3D2): en el gancho de cada parte, «PARTE N DE M» grande en el acento de la paleta
+   (la única excepción a «nada en acento»: lo pidió el usuario para que quien llega por la parte 2 sepa que le falta la 1)
+   y, desde la parte 2, por dónde empezar en dos renglones a su lado. Se apaga al cumplir su tiempo; su hueco se queda
+   mientras viva el titular (el texto no salta: maqueta_contraste.alto_kicker). */
+.titulo .kicker.sello { display: inline-flex; align-items: center; gap: 22px; margin-bottom: 18px; padding: 9px 18px 7px 16px; font: inherit; color: inherit; letter-spacing: 0; text-transform: none;
+  background: color-mix(in srgb, var(--sombra) 78%, transparent); border-left: 7px solid var(--acento); border-radius: 4px; }
+.titulo .kicker.sello b { font: 900 var(--sello-px)/.92 Archivo, sans-serif; font-stretch: 62.5%; text-transform: uppercase; letter-spacing: .01em; white-space: nowrap;
+  color: var(--acento); text-shadow: 0 2px 22px color-mix(in srgb, var(--sombra) 85%, transparent); }
+.titulo .kicker.sello span { font: 600 22px/1.28 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--sombra) 85%, transparent); }
+/* … tras el sello, la etiqueta chica al final de la barra hasta la pantalla final */
+#progreso.con-etq { width: calc(var(--col) - 170px); }
+#etq { position: absolute; top: calc(var(--barra-y) - 9px); left: calc(var(--izq) + var(--col) - 150px); width: 150px; text-align: right; will-change: opacity;
+  font: 700 22px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--acento);
+  text-shadow: 0 1px 10px color-mix(in srgb, var(--sombra) 85%, transparent); }
+/* EL TEMARIO (parte 1 de una serie, S3D8): las partes en la zona del titular mientras la voz las nombra; la de hoy, encendida */
+.temario { position: absolute; top: calc(var(--tit-y) + 10px); left: var(--izq); width: var(--col); display: flex; flex-direction: column; gap: 18px; will-change: opacity; isolation: isolate; }
+/* una placa del color de la sombra detrás de la lista: las partes aún no nombradas se leen sobre un mundo claro */
+.temario::before { content: ''; position: absolute; z-index: -1; inset: -18px -30px -26px -30px; border-radius: var(--radio); background: var(--sombra); opacity: .62; }
+.temario .tm-k { font: 600 24px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); margin-bottom: 6px; }
+.temario .tm-f { display: flex; align-items: baseline; gap: 22px; opacity: .45; will-change: opacity; }
+.temario .tm-f .n { flex: none; font: 900 var(--temario-px)/.9 Archivo, sans-serif; font-stretch: 62.5%; color: var(--acento); min-width: .7em; }
+.temario .tm-f .t { font: 900 var(--temario-px)/.94 Archivo, sans-serif; font-stretch: 62.5%; text-transform: uppercase; letter-spacing: -.005em; text-wrap: balance;
+  text-shadow: 0 2px 22px color-mix(in srgb, var(--sombra) 80%, transparent); }
 .titulo .texto { font: 900 var(--tit-px)/.94 Archivo, sans-serif; font-stretch: 62.5%; text-transform: uppercase; letter-spacing: -.005em;
   text-shadow: 0 2px 22px color-mix(in srgb, var(--sombra) 80%, transparent); text-wrap: balance; }
 /* cifra: el valor en Archivo condensado 900, su rótulo y la fuente */
