@@ -165,7 +165,15 @@ pasan los mismos gates y dejan las mismas salidas (ver «Motor Blender»).
   una con `tipo`, `t`, `hasta` y sus parámetros; sus anclas son lugares o algo que se mueve (§ «Anotaciones»). Opcional.
 - **`capa`**: el cuadro 2D, de la familia de `video/comun.css` (Noche: crema, Archivo condensado, JetBrains Mono).
   - `titulares`: `kicker` + `texto` (≤ 3 renglones), arriba a la izquierda bajo la barra, de `t` a `hasta`. Un titular
-    con `t ≤ 0.1` está completo desde el cuadro 0 (sin animación de entrada); los demás entran animados.
+    con `t ≤ 0.1` está completo desde el cuadro 0 (sin animación de entrada); los demás entran animados. El del gancho de
+    una parte de serie (desde el 2026-12-05) lleva `sello: {texto, nota, hasta}` en lugar del kicker: «PARTE N DE M» en el
+    acento sobre una placa oscura (y desde la parte 2, por dónde empezar); se apaga en `hasta` y su hueco se queda mientras
+    viva el titular (`maqueta_contraste.alto_kicker`). Lo pone `video3d.capa_serie`, no el guion.
+  - `etiqueta` (serie): `{texto: "Parte N/M", t, hasta}`, chica al final de la barra (la barra se acorta) del fin del sello
+    a la pantalla final.
+  - `temario` (parte 1 de una serie, S3D8): `{t, hasta, parte, kicker, partes: [{n, titulo, t_on}]}`, la lista de las
+    partes en la zona del titular sobre una placa; cada una se enciende en `t_on` (cuando la voz dice su ordinal). Nada
+    más va en pantalla mientras está (el titular, la cifra y la marca que venían se cortan al entrar).
   - `cifras`: `valor` grande + `rotulo` + `fuente` (se pinta «Fuente: …»), abajo a la izquierda sobre los subtítulos.
     Una a la vez.
   - `palabras`: la voz palabra por palabra (`text`, `start`, `end`), para los subtítulos (trozos de ≤ 26 caracteres,

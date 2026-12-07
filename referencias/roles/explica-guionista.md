@@ -123,6 +123,11 @@ palabras; en una serie anterior al 2026-12-05, ≈ 90 s y 190–250 palabras), u
 parte, por qué …»; SE9); en la última, consecuencia y sin invitación. Captions de TikTok, Instagram y Facebook con «Serie · Parte N de M: <título>», **sin `caption.shorts`** (las partes no
 van a YouTube; antes del 2026-12-05, Shorts con «(N/M)»); desde la parte 2, una línea «La Parte 1 está fijada en mi perfil» (SE8).
 
+La parte 1 de una serie desde el 2026-12-05 lleva el **temario** (SE21): la escena 3, después de la promesa, con
+`temario_serie: true`; su voz dice cuántas partes son y qué explica cada una («Son tres partes. Hoy, …; en la segunda, …;
+en la tercera, …»), ≤ 28 palabras y ≤ 9 s, sin cifras ni años, «hoy» y nunca «en la primera parte», sin «vas a ver».
+La lista de las partes y el sello «PARTE N DE M» los pone el script (`flujo-serie.md` § «El temario y el sello»).
+
 Cada parte trae lo nuevo (SE15–SE16, 2026-11-09): quien ya se presentó entero en una parte anterior vuelve con un
 recordatorio de una palabra; una sigla ya explicada, con ≤ 4 palabras de glosa o ninguna; lo ya contado, como
 contexto en ≤ 2 escenas.

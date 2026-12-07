@@ -28,7 +28,9 @@ de cada mundo). Aquí escribes la narración y la repartes en escenas que el mot
 6. `guion.json` lleva también `idea_visual`, `estilo`, `protagonista`, `mundos` (o `mundo` si es uno solo),
    `no_afirmar`, `promesa` si la hay, el cierre (`tipo: "cierre"`, `final` ≤ 160 caracteres, sin anunciar el final, con
    su cámara que vuelve al gancho) y el `caption` (obligatorio, V5: `tiktok`, `instagram`, `facebook` y `shorts`, este
-   con el título de ≤ 100 caracteres en la primera línea y `#Shorts`; una parte de serie va sin `shorts`, no va a YouTube; las cifras en dígitos, sin anunciar el video, cada
+   con el título de ≤ 100 caracteres en la primera línea y `#Shorts`; una parte de serie va sin `shorts`, no va a YouTube
+   (y desde el 2026-12-05 su gancho lleva titular en el cuadro 0 sin «Parte N» en el kicker: el sello lo pone el script,
+   S3D2; la parte 1 lleva el temario en la escena 2, S3D8: las reglas en el digesto); las cifras en dígitos, sin anunciar el video, cada
    número con su cifra verificada y su alcance) con su `palabra_clave` (obligatoria, V19 m218: 1–3 palabras que la gente
    busca, en los primeros 100 caracteres de `caption.tiktok`).
 7. `python3 scripts/video3d.py guion <TRABAJO> --check --breve` hasta 0 fallas (los rangos C3D, V2–V5, H37 y M3D los

@@ -535,6 +535,12 @@ lo que se ve sin tocar la voz, deja el rastro en `guion.ajustes` y vuelve a corr
   corre con la voz real (m542).
 - **`--voz N --cambia "frase" --por-texto "frase"`:** para una retoma que pide otra frase (V23): cambia el texto de la
   escena, la narración y toda ancla que la cite; corre `guion --check` y deja dicho qué regrabar (`voz --sueltas N`) (m531).
+- **`--insertar N --escena-json '{…}' --despues-de "frase"`:** una escena ENTERA nueva en la posición N de un guion que ya
+  tiene voz (el temario de una parte 1, S3D8; el espejo de `historia.py aplicar` con `insertar`, m108): corre una
+  posición las escenas N…, sus `hasta: N` y `promesa.pago`, mete su texto en `guion.narracion` tras esa frase, toma la
+  `secuencia` de sus vecinas si la comparten, corre `guion --check` y corre también las voces (`renumerar_audio`); con
+  `--lote`, los cambios que solo pasan junto con ella (el kicker del gancho que el sello reemplaza), ya con la numeración
+  nueva. Después: `voz --pendientes --sueltas --solo N --plan` y `producir --desde tiempos`.
 - **`--lote JSON|ARCHIVO`** (m568): varios cambios en **un** ajuste (un `borrar` con un `set` de otro elemento, dos fallas
   que dependen una de otra). Se prueban juntos en una copia y solo se escriben si pasan (con voz real, también si no
   dejan ninguna falla nueva y arreglan alguna); cada cambio deja su rastro. Las formas: `video3d.py probar --help`.
@@ -680,7 +686,7 @@ va **solo el video completo** de la serie, en 16:9 (Fase 5 del plan del 2026-12-
 «ambos»: `maqueta3d.py cuadro|render --formato 16:9`). Kaminaljuyú re-renderizado con sus mismas cámaras y su mezcla en
 `sesiones/_piloto_16x9/kaminaljuyu/` (`piloto_16x9.mp4`, `comparacion_9x16_16x9.jpg`; 2.0 s de render por segundo).
 Pendiente de su visto bueno: sin subtítulos quemados ni barra de progreso en el 16:9 (van al `.srt`, como en
-`/youtube-long`) y `video3d.py largo`. Render: ≈ 1.7–2.2× la
+`/youtube-long`) y `video3d.py largo`, que quita la escena del temario (S3D8) y no lleva sello ni etiqueta de parte. Render: ≈ 1.7–2.2× la
 duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por formato); en Blender, más de 2 h por formato.
 
 1. **Plan** (la sesión, con el usuario): el título de la serie y, por parte, título, qué cuenta de nuevo y el puente
@@ -693,6 +699,8 @@ duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por format
 4. **Workflow `video3d` por parte**, en orden, con `args.serie = {slug, parte, de, titulo, puente}`. La parte 1 elige el
    estilo (y lo decide el usuario si hace falta); las demás lo heredan sin preguntar. El digesto de cada parte trae lo que
    ya contaron las otras.
+   Desde el 2026-12-05 **prepara las M partes antes del Workflow de la parte 1**: su temario (S3D8) nombra las otras con
+   los títulos de `serie.json` (el digesto avisa si falta alguna).
 5. **La serie entera antes de la voz**: `video3d.py serie <slug-serie> --check` (S3D7) sale 0 solo cuando todas las
    partes tienen guion y pasan sus gates. Ninguna parte se graba antes.
 6. Voz, `producir` y `entregar` por parte, como siempre. `memoria/videos3d.json` guarda `serie`.
@@ -700,12 +708,13 @@ duración por formato en three.js (una parte de 5 min, ≈ 9–11 min por format
 | Gate | Qué revisa (`guion --check`) |
 |---|---|
 | S3D1 | `guion.serie` = `{slug, parte, de, titulo}`, lo de `video3d.json`; 2 o 3 partes |
-| S3D2 | El titular del gancho lleva el kicker «Parte N de M»; ninguna escena dice «como vimos», «en la parte anterior» |
+| S3D2 | Ninguna escena dice «como vimos», «en la parte anterior». Desde el 2026-12-05 el gancho lleva titular desde el cuadro 0 (sin `dice`) y su kicker no dice la parte: el script le pone el **sello** «PARTE N DE M» (y desde la parte 2, «Empieza por la Parte 1 · fijada en mi perfil») hasta max(3 s, la portada + 0.3 s) y luego la **etiqueta** «Parte N/M» al final de la barra hasta la pantalla final. Antes, el kicker «Parte N de M» del titular del gancho |
 | S3D3 | Partes 1…M−1: el cierre lleva `invitacion`, la última oración de la voz tras la frase final («Sígueme: en la segunda parte, …», ≤ 18 palabras); la última parte no la lleva |
 | S3D4 | Cada caption (TikTok, Instagram y Facebook; sin Shorts desde el 2026-12-05) dice «Parte N de M»; desde la parte 2, «Empieza por la Parte 1, fijada en mi perfil» en los captions y en la pantalla del cierre (la pone el script) |
 | S3D5 | Un mundo: el estilo global y la paleta son los de la parte 1 |
 | S3D6 | Ninguna parte repite el gancho ni la frase final de otra |
 | S3D7 | `serie --check`: todas las partes con guion aprobado antes de grabar la primera voz |
+| S3D8 | Desde el 2026-12-05, la parte 1 lleva el **temario** (las reglas de SE21, `serie.revisar_temario`): la escena 2 (o la 3, si la 2 abre la promesa) con `temario_serie: true`, su voz dice en ≤ 28 palabras y ≤ 9 s (falla a los 11, también con la voz real en `tiempos`) cuántas partes son y qué cuenta cada una (ordinal + una palabra de su título o tema), sin cifras ni años, «hoy» y nunca «en la primera parte», sin anuncio; se queda en el mundo del gancho, sin titular, marcas, cifras ni eventos (la lista de las partes la pone el script en la capa: `capa.temario`, cada parte se enciende cuando la voz dice su ordinal; lo que venía del gancho se corta al entrar). Las partes 2…M no lo llevan |
 
 ## Costos (medidos el 2026-11-14 en un M4 Max)
 

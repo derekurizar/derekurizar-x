@@ -23,6 +23,31 @@ Shorts, una serie se cuenta en menos partes y más largas:
   75–110 s (caso 3–8 de 115–150 s), el tope de 180 s y el título de Shorts con «(N/M)». Las maquetas corren con
   `FIXTURE_FECHA` (2026-12-04): sus guiones se congelaron con partes de ≈ 90 s.
 
+## El temario y el sello (decisión del usuario, 2026-12-06)
+
+Quien cae en una parte tiene que saber qué parte es y, en la 1, qué viene. Desde `video.SERIE_TEMARIO_DESDE` (2026-12-05:
+la primera serie con la regla, «Cómo se armó la capital», se rehízo con ella; lo anterior no cambia):
+
+- **El temario (SE21).** La parte 1, justo después de la intro (en la mesa, la escena 3: la 2 es de la promesa, P5–P6),
+  lleva UNA escena `temario_serie: true` cuya voz dice cuántas partes son y qué cuenta cada una, y sigue la historia:
+  «Son tres partes. Hoy, el primer horno; en la segunda, el terremoto; en la tercera, la última hornada.» Reglas
+  (`serie.revisar_temario`, la misma que S3D8 en 3D): ≤ 28 palabras y ≤ 9 s de voz (falla a los 11, también con la voz
+  real en `tiempos`); el número de partes en palabras; cada parte siguiente con su ordinal en palabras y una palabra de su
+  título o su pregunta; la de hoy es «hoy» o «esta», nunca «en la primera parte» (SE4); **sin cifras ni años** (cada
+  parte solo ve los hechos de su periodo y el temario no adelanta nada); sin «vas a ver» ni «te cuento» (META_PROMESA).
+  La forma rota: no siempre «Son tres partes». En pantalla, la lista de las partes (sus títulos del plan, la de hoy
+  encendida; cada una se enciende cuando la voz dice su ordinal): la dibuja el script, así que la escena no va en el
+  plano (es una mesa propia, como el cierre) y el temario no es la promesa. Suma una escena (H8, E5) y 10 s (SE7, H5) a
+  la parte 1; queda fuera de SE13 y SE15 y `/youtube-long` la quita fija (el video largo tiene sus capítulos). Cada parte
+  conoce los títulos y las preguntas de todas (`video.json → serie.partes`; `serie.py parte` los escribe y le pasa el
+  temario al Workflow de la parte 1).
+- **El sello (SE22).** Cada parte abre con «PARTE N DE M» grande, en el acento y sobre una placa oscura, en el cuadro 0
+  y durante `SELLO_S` (3 s); desde la parte 2, a su lado, «Empieza por la Parte 1 · fijada en mi perfil». Después queda
+  la etiqueta chica: en la mesa, el kicker «Parte N de M · título» de siempre (la barra entra cuando se va el sello); en
+  el motor propio, el chip «Parte N/M» en cada escena menos el cierre y la del «Sígueme». La voz no lo dice (SE4). Lo
+  pone el script (`video_hf.py`, `video/comun.js` desde `video.chips_parte`): el guionista no escribe nada. La Portada A
+  conserva su «0N/0M».
+
 | Motor | Qué parte la serie | La parte | Fixture |
 |---|---|---|---|
 | `/historia` | los periodos de la historia (cada parte, un tramo de tiempo) | formato `historia-serie` con su objetivo (240 s: 192–288 s, 505–655 palabras, ≥ 11 hechos; antes del 2026-12-05, 75–110 s y 190–250 palabras) | `sesiones/_fixture_serie` (La Espiga en 3 partes de ≈ 90 s) · `make serie-fixture` |
@@ -84,6 +109,8 @@ investigación que la sostienen), en lugar de `periodo`, `actos`, `espina` e `hi
 | SE8 | `guion --check` | captions de TikTok, Instagram y Facebook que abren con «Serie · Parte N de M: <título>»; en las partes 2…M, esos tres captions dicen que la Parte 1 está fijada en el perfil; sin Shorts (antes del 2026-12-05, el título de Shorts con «(N/M)») |
 | SE9 | `guion --check` | partes 1…M−1: `cierre.invitacion`, la última oración de la voz (después de la frase final): pide seguir la cuenta («Sígueme»), nombra la parte siguiente en palabras («en la segunda parte») y dice qué cuenta (una raíz de su título o su pregunta); ≤ 18 palabras, sin cifras, sin cebo; la última parte no lleva |
 | SE20 | `guion --check` de la parte y `serie.py completa --check` | nada de `serie.fuera` vuelve a entrar (m382): un id suyo en `hechos`, `cifras` o `cita` de una escena, o uno de sus `terminos` (`{id: {motivo, terminos: […]}}`) en la voz, la pantalla o un caption, falla. Un id que salió por duplicado («duplica…», «mismo hecho…») puede ir como segunda fuente. En una serie anterior al 2026-11-20, aviso en la parte |
+| SE21 | `guion --check` de la parte (y `tiempos`, con la voz real) | la parte 1 de una serie desde el 2026-12-05 lleva su temario (§ «El temario y el sello»): una escena `temario_serie` en la 3, ≤ 28 palabras y ≤ 9 s (falla a los 11), «N partes», cada parte siguiente con su ordinal y su tema, sin cifras, sin «en la primera parte» ni anuncio; las partes 2…M no lo llevan |
+| SE22 | el script (`video_hf.py`, `video.chips_parte`) | el sello «PARTE N DE M» (desde la parte 2, con «Empieza por la Parte 1 · fijada en mi perfil») en el cuadro 0 y 3 s, y después la etiqueta chica; `scripts/pruebas/serie_temario.py` lo cuida |
 | H36 | `serie.py completa --check` | el hueco de un tablero de la mesa (H36 de `historia.py`) falla aquí en cada parte, aunque la parte sea anterior al gate: en el plano no tiene arreglo (m429) |
 | M16 | `validate.py`, `serie.py --revisar` | `memoria/series.json` y cada `serie.json`: campos, 2–3 partes en orden (3–5, o 3–8 en caso, antes del 2026-12-05) con su `objetivo_s` en rango, estados conocidos, entregada ⇒ `guion.json` |
 
@@ -174,7 +201,8 @@ lo que pasó, y con impacto (termina en lo que más pesa).
 
 (Motor propio: el chip y `video/cierre.html`. En la mesa, ver «Con la mesa de archivo», abajo.)
 
-- Chip «Parte N de M» en el acento desde el cuadro 0 del gancho (`V.chip`).
+- Chip «Parte N de M» en el acento desde el cuadro 0 del gancho (`V.chip`); desde el 2026-12-05, el sello y luego el chip
+  «Parte N/M» en cada escena (SE22).
 - En la pantalla final, sobre «Sígueme en»: «Parte N+1 · <título>» (`video/cierre.html`, `escenas.json → serie`), que
   entra cuando la voz empieza la invitación.
 - En las partes 2…M, debajo: «Empieza por la Parte 1 · fijada en mi perfil» (solo texto; la voz no lo dice: SE4).
@@ -188,7 +216,8 @@ motor viejo (una serie empezada con un motor termina con ese motor). Las del mot
 - **El Plano va por parte.** Con la voz de esa parte ya grabada y medida (`tiempos`), y antes de `grabar`: Workflow
   `plano` con `trabajo: "<TRABAJO>/parte-N"`. Cada parte tiene su `plano.json` y su `plano.md`; no se copian entre
   partes. `historia.py producir <TRABAJO>/parte-N` se detiene con «falta la fase Plano» si no existe.
-- **En pantalla**: el kicker «Parte N de M · título» va en el acento sobre la barra de progreso, en lugar del chip. En
+- **En pantalla**: el kicker «Parte N de M · título» va en el acento sobre la barra de progreso, en lugar del chip (desde
+  el 2026-12-05, tras el sello de 3 s: SE22; la escena del temario de la parte 1 la arma el script, SE21). En
   el cierre, el golpe de arriba anuncia «Parte N+1 · título» y, en las partes 2…M, se lee «Empieza por la Parte 1 ·
   fijada en mi perfil» (solo texto: SE4 y SE8 no cambian).
 - **Fotos**: SE19 (una foto en ≤ 2 partes) cuenta las fotos del **guion** de cada parte y las del `plano.json` de las

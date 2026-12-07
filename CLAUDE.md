@@ -145,6 +145,10 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
   y Facebook, nunca a YouTube; a YouTube va solo el video completo (`/youtube-long`). Lo empezado antes conserva sus
   reglas (`video.SERIE_LARGA_DESDE`; `flujo-serie.md`).
 
+- **2026-12-06 · el temario y el sello**: la parte 1 de una serie dice tras la intro qué cuenta cada parte (voz + lista);
+  cada parte abre con «PARTE N DE M» grande 3 s (desde la 2, «Empieza por la Parte 1») y después una etiqueta chica
+  (SE21–SE22, S3D2, S3D8; `flujo-serie.md`).
+
 - **2026-11-30 · /noticia-express**: un hecho, no un noticiero. Siempre 3D y bien detallado (plantillas de escenario
   que el usuario aprueba una vez); el hecho central con 1 fuente oficial o 2 medios de grupos distintos; lo de una sola
   fuente, atribuido y «Preliminar» con su hora de corte; gancho y cierre en una sola parada; extra en `/agenda` (NX1–NX10).

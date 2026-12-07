@@ -37,7 +37,8 @@ animación de un corte. Un hueco o un texto sin tiempo **dentro** de un tablero 
 no es tuyo: no gastes reparaciones; dilo en `nota` con la escena. Una `tarjeta` que en el marco queda chica (barras-h)
 puede ir como piezas: `"tablero": false` en su mesa y una `barra` con sus valores (m320).
 
-El **cierre** lo arma el motor. El **rótulo de acto** (chip de acto: título, lugar · periodo) también, pero lo controlas por
+El **cierre** lo arma el motor, y también la escena del **temario** de la parte 1 de una serie (SE21: la lista de las
+partes; el digesto la marca «lo arma el script») y el **sello** «PARTE N DE M» del cuadro 0 (SE22): ninguno va en el plano. El **rótulo de acto** (chip de acto: título, lugar · periodo) también, pero lo controlas por
 mesa: `"rotulo": false` lo apaga y `"acto_dice": "<palabras de la voz>"` lo hace entrar cuando la voz las dice. Sin
 `acto_dice`, el motor lo hace entrar con la primera palabra de su título que dice la voz de la mesa, o lo deja genérico al
 abrirla si la voz no dice ninguna (m386); `"rotulo": true` lo deja al abrir la mesa. Úsalos

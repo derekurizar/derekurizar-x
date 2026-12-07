@@ -18,8 +18,10 @@ Guía completa: `referencias/flujo-video3d.md` (léela antes de empezar). Contra
    TikTok, Instagram y Facebook, **nunca a YouTube** (caption sin `shorts`); acuerda con él el plan (título de la serie y, por parte, título, lo nuevo y
    el puente) y sigue «Serie 3D» de la guía: `preparar … --serie <slug> --parte N --de M` por parte, una investigación
    compartida, el Workflow por parte con `args.serie = {slug, parte, de, titulo, puente}` y **`video3d.py serie <slug>
-   --check` en 0 antes de grabar cualquier voz** (S3D7). Si una parte ya está entregada como video suelto, dilo: entra a
-   la serie rehaciendo su gancho y su cierre, no tal cual.
+   --check` en 0 antes de grabar cualquier voz** (S3D7). Prepara las M partes antes del Workflow de la parte 1: su
+   **temario** (S3D8, usuario 2026-12-06) nombra las otras partes tras el gancho; cada parte abre con el **sello**
+   «PARTE N DE M» que pone el script (S3D2: el kicker del gancho ya no dice la parte). Si una parte ya está entregada como
+   video suelto, dilo: entra a la serie rehaciendo su gancho y su cierre, no tal cual.
 2. **Preparar.** `python3 scripts/video3d.py preparar <slug> --tema "<tema>" --musica-tema <tema de MUSICA_TEMAS>
    [--desde <trabajo o entrega ya investigada>] [--duracion 45]` (de 20 a 180 s: hasta 3 min, como los demás videos; una parte de serie, hasta 360 s; elige la duración por lo que hay que recorrer, y un estilo de Blender en un video largo tarda más de una hora por formato). Con `desde:` se reutilizan las cifras verificadas.
 3. **Investigación.** Lo que falte se investiga y verifica con los agentes de /historia (`historia-investigador` ⇢

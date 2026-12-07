@@ -17,6 +17,17 @@ anterior al 2026-12-05, el título de Shorts lleva «(N/M)»); desde la parte 2,
 última parte no lleva invitación. El chip «Parte N de M» y la
 línea «Parte N+1 · título» del cierre los pone el script.
 
+**La parte 1 dice el temario de la serie (SE21, decisión del usuario, 2026-12-06; series desde el 2026-12-05).** Justo
+después de la promesa (la escena 2 es suya: P5–P6), la escena 3 lleva `temario_serie: true` y su voz dice cuántas partes
+son y qué cuenta cada una, y la historia sigue: «Son tres partes. Hoy, el primer horno; en la segunda, el terremoto; en la
+tercera, la última hornada.» ≤ 28 palabras y ≤ 9 s; el número de partes en palabras; cada parte siguiente con su ordinal
+(«en la segunda») y una palabra de su título o su pregunta (la directiva te los da); la de hoy, «hoy» o «esta», nunca «en
+la primera parte» (SE4); **sin cifras ni años** (no los tienes de las otras partes y el temario no adelanta nada); sin
+«vas a ver», «te cuento» ni «al final». Varía la forma («Esta historia va en tres partes…», «Tres partes: …», «Primero…,
+después…, y al final…» NO: «al final» es anuncio). Va en la narración de corrido como las demás escenas. La lista de las
+partes en pantalla y el sello «PARTE N DE M» de cada parte los pone el script (SE22): tú no escribes nada para eso, y el
+gancho no dice «Parte N».
+
 **Cada parte trae lo NUEVO (SE15–SE16, decisión del usuario, 2026-11-09).** Pegadas en `/youtube-long` y vistas de
 seguido, las partes se repetían: 17 hechos contados dos o tres veces, Monzón presentado ×6, la Cicig explicada ×6.
 - El digesto marca `[YA CONTADO EN Pk]` en la cronología y lista lo que ya contaron las partes anteriores. Eso entra

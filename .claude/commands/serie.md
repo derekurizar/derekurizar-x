@@ -99,6 +99,10 @@ Reglas:
 - Desde la parte 2, la pantalla final y los captions mandan a la Parte 1 fijada en el perfil (SE8); fíjala al publicarla.
   En la mesa, el cierre de las partes 2…M muestra «Empieza por la Parte 1 · fijada en mi perfil» y su golpe de arriba
   anuncia «Parte N+1 · título».
+- **El temario y el sello** (usuario, 2026-12-06; series desde el 2026-12-05): la parte 1, tras la promesa, dice qué cuenta
+  cada parte en su escena `temario_serie` (SE21; la lista de las partes la dibuja el script); cada parte abre con el sello
+  «PARTE N DE M» grande 3 s (desde la 2, «Empieza por la Parte 1 · fijada en mi perfil») y luego la etiqueta chica (SE22).
+  `flujo-serie.md` § «El temario y el sello».
 - Paleta y música de la serie en todas las partes (SE5); cada parte de 0.8× a 1.2× su objetivo y nunca más de 360 s
   (la última suma 30 s de su resumen dentro del mismo tope; < 61 s falla, SE7). Una serie empezada antes del 2026-12-05
   sigue con sus reglas (3–5 partes de 75–110 s, caso 3–8 de 115–150 s, título de Shorts).

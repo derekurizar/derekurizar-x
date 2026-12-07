@@ -16,8 +16,9 @@ Una parte de /serie supone un espectador que llega de cero. En el video largo es
 así que lo que en la parte era claridad aquí es **repetición**:
 
 1. **El formato corto.** Cada parte abre con su gancho, que reinicia la historia y dice «Guatemala» otra vez, y cierra
-   con una pregunta-puente y «Sígueme: en la tercera parte…». **Ya están quitados** en el borrador (`fija: true`): no
-   los toques.
+   con una pregunta-puente y «Sígueme: en la tercera parte…»; la parte 1 de una serie desde el 2026-12-05 dice además su
+   temario («Son tres partes. Hoy, …; en la segunda, …», SE21). **Ya están quitados** en el borrador (`fija: true`): no
+   los toques (el video largo tiene sus capítulos).
 2. **El mismo hecho contado otra vez.** Las partes repiten el contexto que necesitan: las capturas del 16 de abril,
    quién era Monzón, la escucha que lo destapó todo. El informe lista cada hecho (id) que aparece en dos partes. Por
    cada uno decides:
