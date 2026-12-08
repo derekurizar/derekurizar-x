@@ -4,11 +4,13 @@
 Es el modo `express` de /video-3d (scripts/video3d.py preparar --modo express): mismo motor, misma entrega. Aquí vive
 lo propio de una noticia de última hora: el hecho (`evento.json`), la frescura, el mínimo para publicar, los datos
 PRELIMINARES con su hora de corte, la atribución, lo sensible y las plantillas de escenario. Guía:
-referencias/flujo-express.md. Decisiones del usuario (2026-11-30): siempre 3D y bien detallado; el hecho central con
+referencias/flujo-express.md. La misma verdad sirve a /noticia-express-historia (scripts/express_historia.py: el hecho
+en 2D, sobre la mesa de archivo, sin plantilla): usa `evento`, `leer`, `reloj`, los digestos y `gates_texto` (NX1–NX7 y
+NX9); NX8 y NX10 son del 3D. En la mesa el hecho puede ser de cualquier tipo de TIPOS_MESA (usuario, 2026-12-08). Decisiones del usuario (2026-11-30): siempre 3D y bien detallado; el hecho central con
 1 fuente oficial o 2 medios de grupos distintos; lo de una sola fuente, atribuido y «Preliminar» con su hora de corte;
 lo que nadie sostiene no se dice; una sola parada (gancho y cierre juntos); extra en la agenda.
 
-Archivos del TRABAJO (sesiones/video3d-<slug>/):
+Archivos del TRABAJO (sesiones/video3d-<slug>/; en la mesa, sesiones/express-<slug>/):
   evento.json            {tipo, que, donde {nombre, depto, lon, lat}, cuando «AAAA-MM-DDTHH:MM», central (id del hecho),
                           personas [{nombre, papel victima|senalado|detenido|autoridad|otro, menor, identidad [ids],
                           sentencia_firme}], inicio (cuándo arrancó la corrida)}
@@ -46,7 +48,7 @@ Subcomandos:
   admitir NOMBRE --desde TRABAJO [--tipos T…] [--para "…"] [--aprobada]
                                     congela el guion de un TRABAJO como plantilla: exige `guion --check` en 0 y el crítico
                                     ≥ 4 en cada mundo de cerca (critica.json); solo --aprobada (el usuario vio la hoja) la admite
-  digesto TRABAJO --para investigador|verificador|director   el encargo de cada agente
+  digesto TRABAJO --para investigador|verificador|director|guionista   el encargo de cada agente (guionista: la mesa)
   reloj TRABAJO [--fin]             minutos desde que arrancó la corrida; --fin lo deja escrito al entregar
 Salida: 0 ok · 1 falla · 2 uso incorrecto
 """
@@ -65,6 +67,10 @@ sys.path.insert(0, os.path.join(RAIZ, "scripts"))
 import fuentes_web as FW  # noqa: E402
 
 TIPOS = ("sismo", "ley", "crimen", "desastre")
+# /noticia-express-historia (la mesa de archivo, 2D) no depende de una plantilla de escenario: cuenta cualquier hecho
+# verificable (usuario, 2026-12-08). El 3D sigue en TIPOS: sin plantilla admitida de su tipo no hay mundo (NX8).
+TIPOS_MESA = TIPOS + ("justicia", "politica", "accidente", "servicio", "otro")
+TIPO_MESA = "express_historia"   # video.json → tipo de un TRABAJO de la mesa (scripts/express_historia.py)
 PLANTILLAS = os.path.join(RAIZ, "design", "sets3d", "express")
 ZONA = datetime.timezone(datetime.timedelta(hours=-6))   # la hora de Guatemala (sin horario de verano)
 VENTANA_H = 48                 # NX1: el hecho pasó hace a lo más esto
@@ -109,7 +115,36 @@ FUENTES_TIPO = {
     "desastre": ["CONRED (conred.gob.gt): boletín informativo con evacuados, albergados, daños y su hora de corte",
                  "INSIVUMEH (insivumeh.gob.gt): lluvia, ríos, actividad volcánica",
                  "prensa (≥ 2 grupos) para el lugar y lo que se ve; nunca un video o una foto de redes como fuente"],
+    "justicia": ["Ministerio Público (mp.gob.gt), Organismo Judicial (oj.gob.gt) y Corte de Constitucionalidad (cc.gob.gt): la "
+                 "resolución, la captura o la audiencia, con su fecha; el estado del caso, a la fecha",
+                 "AGN (agn.gt) y prensa (≥ 2 grupos) para lo que resolvió el juez y lo que sigue; nadie es culpable sin sentencia firme",
+                 "la defensa y el señalado: lo que digan va atribuido y como cita"],
+    "politica": ["Presidencia y ministerios (*.gob.gt), Congreso (congreso.gob.gt), TSE (tse.org.gt): el comunicado, el acuerdo o el "
+                 "resultado, con su hora",
+                 "Diario de Centro América (dca.gob.gt) si es un nombramiento, una destitución o un acuerdo: hasta que se publica no rige",
+                 "AGN (agn.gt) y prensa (≥ 2 grupos); una renuncia o un anuncio sin documento oficial = atribuido y preliminar"],
+    "accidente": ["PNC y su Departamento de Tránsito (pnc.gob.gt), CONRED (conred.gob.gt), PROVIAL / CIV (civ.gob.gt): qué pasó, dónde "
+                  "(ruta y kilómetro) y el paso; heridos y fallecidos siempre con su hora de corte",
+                  "bomberos (CBM, CVB) por medio de la prensa que los cita: la cita literal lleva su nombre",
+                  "prensa (≥ 2 grupos); nunca la causa ni un culpable que la autoridad no haya dicho"],
+    "servicio": ["la institución o la empresa que da el servicio (INDE, EEGSA, Energuate, EMPAGUA, la municipalidad, la SAT, el IGSS): "
+                 "qué falla, dónde, desde cuándo y cuándo vuelve, con su hora",
+                 "el regulador (CNEE, SIT, CONRED si hay emergencia) y AGN (agn.gt)",
+                 "prensa (≥ 2 grupos) para el alcance; el comunicado de una empresa privada cuenta como una sola fuente no oficial: atribuido"],
+    "otro": ["la institución oficial del tema (*.gob.gt) y AGN (agn.gt): el hecho central con 1 fuente oficial",
+             "prensa: ≥ 2 medios de grupos distintos (scripts/fuentes_web.py MEDIOS) si la oficial aún no publica",
+             "lo que puede cambiar en las próximas horas, siempre con su hora de corte"],
 }
+
+# La mesa abre con una foto (Portada A; usuario, 2026-12-08: foto siempre, en cascada). Lo que cambia en los encargos:
+FOTOS_INVESTIGADOR = ("Fotos: en `fotos[]`, la candidata del cuadro 0 (qué muestra y de qué nota es: `express.py leer` dice "
+                      "«og:image: sí» cuando la nota trae una) y, si la hay, una oficial; nunca una de redes, de víctimas ni de menores.")
+FOTO_VERIFICADOR = (
+    "- La foto del cuadro 0 es OBLIGATORIA y la bajas tú, en cascada (≤ 3 descargas): 1) la oficial del hecho (`python3 "
+    "scripts/historia.py foto %(t)s --id nx-f01 --de-fuente <url de la nota oficial ya leída> --descripcion \"…\" --protagonista`); "
+    "2) la de un medio de la lista, con su crédito (el mismo comando con la nota del medio); 3) una de referencia del lugar o de "
+    "la institución (`--commons \"File:…\" --referencia --lugar \"…\"`, o `--de-fuente … --referencia`). Nunca un icono, un "
+    "mapa, una captura de redes, un cuerpo, una víctima ni un menor. `python3 scripts/historia.py foto --help` trae las banderas.")
 
 
 def leer(ruta, defecto=None):
@@ -177,6 +212,16 @@ def evento(trabajo):
     return leer(os.path.join(trabajo, "evento.json"), {}) or {}
 
 
+def es_mesa(trabajo):
+    """¿El TRABAJO es de /noticia-express-historia (la mesa de archivo, video.json → tipo express_historia)?"""
+    return bool(trabajo) and (leer(os.path.join(trabajo, "video.json"), {}) or {}).get("tipo") == TIPO_MESA
+
+
+def tipos_de(trabajo):
+    """Los tipos de hecho que admite ese TRABAJO: en la mesa, cualquiera de TIPOS_MESA; en el 3D, los que tienen plantilla."""
+    return TIPOS_MESA if es_mesa(trabajo) else TIPOS
+
+
 def verificaciones(trabajo):
     """[(archivo, json)] de los verificacion_*.json del TRABAJO (sin los de referencia visual)."""
     try:
@@ -225,8 +270,8 @@ def revisar_evento(trabajo):
     if not E:
         return ["NX1 falta evento.json: python3 scripts/express.py evento %s --tipo … --que … --cuando … --donde …" % rel(trabajo)], [], {}
     # NX1 · el hecho y su frescura
-    if E.get("tipo") not in TIPOS:
-        fallas.append("NX1 evento.tipo «%s» (hay: %s)" % (E.get("tipo"), ", ".join(TIPOS)))
+    if E.get("tipo") not in tipos_de(trabajo):
+        fallas.append("NX1 evento.tipo «%s» (hay: %s)" % (E.get("tipo"), ", ".join(tipos_de(trabajo))))
     if len((E.get("que") or "").strip()) < 12:
         fallas.append("NX1 evento.que: qué pasó, en una frase")
     if not ((E.get("donde") or {}).get("nombre") or "").strip():
@@ -305,7 +350,7 @@ def revisar_evento(trabajo):
     return fallas, avisos, R
 
 
-# ---------- NX3–NX9 sobre el guion (video3d.py guion --check) ----------
+# ---------- NX3–NX10 sobre el guion (video3d.py guion --check; en la mesa, express_historia.py guion --check) ----------
 def plantilla(tipo):
     return leer(os.path.join(PLANTILLAS, "%s.json" % tipo))
 
@@ -317,9 +362,24 @@ def _tipos_del_guion(g):
     return {t for t in piezas | eventos if t}
 
 
-def gates(g, trabajo, textos=(), estimado=None):
-    """Los gates del guion de una noticia express → (fallas, avisos). `textos`: [(dónde, texto, n de escena | None)] de
-    video3d.textos_guion (voz, pantalla, final y captions); `estimado`: los segundos estimados (NX7)."""
+def usados_en(g):
+    """{id: [n de las escenas que lo dicen]} por `hechos` o por una cifra; los de `hechos_voz`, sin escena."""
+    usados = {}
+    for e in g.get("escenas") or []:
+        for i in list(e.get("hechos") or []) + [c.get("cifra") for c in e.get("cifras") or []]:
+            if i:
+                usados.setdefault(i, []).append(e.get("n"))
+    for i in g.get("hechos_voz") or []:
+        usados.setdefault(i, [])
+    return usados
+
+
+def gates_texto(g, trabajo, textos=(), estimado=None):
+    """Lo que NO depende del motor (NX1–NX7 y NX9): los datos del hecho, lo preliminar con su corte, la atribución, la
+    magnitud, lo sensible, la duración y los captions → (fallas, avisos). Lo usan el 3D (dentro de `gates`) y la mesa
+    (/noticia-express-historia). `g`: {escenas [{n, texto, hechos, cifras [{cifra, valor, fuente}]}], aviso, corte_dice,
+    hechos_voz, caption}; `textos`: [(dónde, texto, n de escena | None)] con la voz, la pantalla, el final y los captions;
+    `estimado`: los segundos estimados (NX7)."""
     fallas, avisos = [], []
     E, its = evento(trabajo), items(trabajo)
     f0, a0, R = revisar_evento(trabajo)
@@ -327,13 +387,7 @@ def gates(g, trabajo, textos=(), estimado=None):
     avisos += a0
     escenas = g.get("escenas") or []
     voz_de = {e.get("n"): e.get("texto") or "" for e in escenas}
-    usados = {}   # id → escenas que lo dicen (por `hechos` o por una cifra)
-    for e in escenas:
-        for i in list(e.get("hechos") or []) + [c.get("cifra") for c in e.get("cifras") or []]:
-            if i:
-                usados.setdefault(i, []).append(e.get("n"))
-    for i in g.get("hechos_voz") or []:
-        usados.setdefault(i, [])
+    usados = usados_en(g)
     # NX3 · preliminar en pantalla y en la voz
     prelim = {i: its[i] for i in usados if i in its and its[i].get("preliminar")}
     if prelim:
@@ -399,6 +453,25 @@ def gates(g, trabajo, textos=(), estimado=None):
     if estimado is not None and not DURACION_S[0] <= estimado <= DURACION_S[1]:
         fallas.append("NX7 duración estimada %.0f s: una noticia express dura %d–%d s (≤ %d con la voz real)"
                       % (estimado, DURACION_S[0], DURACION_S[1], TECHO_REAL_S))
+    # NX9 · los captions dicen la hora de corte
+    corte_g = None
+    cortes = sorted({x.get("corte") for x in its.values() if x.get("id") in usados and hora(x.get("corte"))})
+    if cortes:
+        corte_g = hhmm(cortes[-1])
+    cap = g.get("caption") or {}
+    if corte_g and isinstance(cap, dict):
+        for k, v in cap.items():
+            if isinstance(v, str) and corte_g not in v:
+                fallas.append("NX9 caption.%s: dice hasta cuándo valen los datos («Datos a las %s»)" % (k, corte_g))
+    return fallas, avisos
+
+
+def gates(g, trabajo, textos=(), estimado=None):
+    """Los gates del guion de una noticia express en 3D → (fallas, avisos): los del texto (`gates_texto`) más los del
+    mundo, NX8 (la plantilla) y NX10 (lo dibujado). `textos`: los de video3d.textos_guion."""
+    fallas, avisos = gates_texto(g, trabajo, textos, estimado)
+    E = evento(trabajo)
+    escenas = g.get("escenas") or []
     # NX8 · la plantilla (con `evento.en_obra`, el TRABAJO con el que se está HACIENDO una plantilla, solo avisa)
     P = plantilla(g.get("plantilla")) if g.get("plantilla") else None
     if E.get("en_obra"):
@@ -424,16 +497,6 @@ def gates(g, trabajo, textos=(), estimado=None):
                     and not (e.get("hechos") or [c for c in e.get("cifras") or [] if c.get("cifra")]):
                 fallas.append("NX10 escena %s: `%s` dibuja daños (`danos` %s) y la escena no ancla ningún hecho ni cifra que los sostenga: "
                               "pon `danos: 0` (solo se mece) o el id del daño reportado en `hechos`" % (e.get("n"), ev["tipo"], ev.get("danos", DANOS_TIPOS[ev["tipo"]])))
-    # NX9 · los captions dicen la hora de corte
-    corte_g = None
-    cortes = sorted({x.get("corte") for x in its.values() if x.get("id") in usados and hora(x.get("corte"))})
-    if cortes:
-        corte_g = hhmm(cortes[-1])
-    cap = g.get("caption") or {}
-    if corte_g and isinstance(cap, dict):
-        for k, v in cap.items():
-            if isinstance(v, str) and corte_g not in v:
-                fallas.append("NX9 caption.%s: dice hasta cuándo valen los datos («Datos a las %s»)" % (k, corte_g))
     return fallas, avisos
 
 
@@ -482,11 +545,16 @@ def cmd_evento(a):
             print("→ %s · NX1–NX6 ok" % rel(ruta))
         return 1 if f else 0
     if not os.path.isdir(trabajo):
-        print("ERROR: no existe %s (python3 scripts/video3d.py preparar <slug> --modo express …)" % a.trabajo, file=sys.stderr)
+        print("ERROR: no existe %s (python3 scripts/video3d.py preparar <slug> --modo express …; en la mesa, python3 "
+              "scripts/express_historia.py preparar <slug> --tema …)" % a.trabajo, file=sys.stderr)
         return 2
     faltan = [k for k in ("tipo", "que", "cuando", "donde") if not getattr(a, k)]
     if faltan:
         print("ERROR: evento: faltan --%s" % ", --".join(faltan), file=sys.stderr)
+        return 2
+    if a.tipo not in tipos_de(trabajo):
+        print("ERROR: --tipo %s: en el 3D el hecho es de %s (cada tipo sale de una plantilla de escenario); cualquier otro "
+              "hecho va en 2D con /noticia-express-historia" % (a.tipo, ", ".join(TIPOS)), file=sys.stderr)
         return 2
     if not hora(a.cuando):
         print("ERROR: --cuando es AAAA-MM-DDTHH:MM (hora de Guatemala)", file=sys.stderr)
@@ -526,6 +594,8 @@ def cmd_leer(a):
     print("%s · %s · publicada %s · leída %s · %d caracteres" % (meta.get("dominio"), clase or "NO CUENTA", meta.get("fecha") or "s. f.",
                                                                 leida.strftime("%H:%M"), meta.get("caracteres") or 0))
     print("título: %s" % (meta.get("titulo") or ""))
+    if meta.get("og_image"):   # la mesa abre con una foto: la de la nota ya leída se baja con historia.py foto --de-fuente
+        print("og:image: sí · foto candidata (python3 scripts/historia.py foto %s --id nx-f01 --de-fuente \"%s\" --descripcion \"…\")" % (rel(trabajo), a.url))
     print("archivo (el que va en la fuente; esta copia no cambia aunque la nota se actualice): %s" % rel(copia))
     if clase is None:
         print("NO CUENTA para confirmar: no es oficial ni un medio de la lista (scripts/fuentes_web.py, scripts/historia.py)")
@@ -538,8 +608,8 @@ def cmd_leer(a):
 
 
 def cmd_fuentes(a):
-    for t in ([a.tipo] if a.tipo else TIPOS):
-        print("## %s" % t)
+    for t in ([a.tipo] if a.tipo else TIPOS_MESA):
+        print("## %s%s" % (t, "" if t in TIPOS else " (solo en la mesa: /noticia-express-historia)"))
         for x in FUENTES_TIPO[t]:
             print("- " + x)
     return 0
@@ -660,7 +730,8 @@ def cmd_digesto(a):
     E = evento(trabajo)
     if not E:
         return falla("falta evento.json")
-    print("# /noticia-express · %s\n" % os.path.basename(trabajo))
+    mesa = es_mesa(trabajo)
+    print("# %s · %s\n" % ("/noticia-express-historia" if mesa else "/noticia-express", os.path.basename(trabajo)))
     print("HECHO (%s): %s\nDónde: %s%s · Cuándo: %s (hora de Guatemala) · ahora: %s\n" % (
         E.get("tipo"), E.get("que"), (E.get("donde") or {}).get("nombre"), " (%s)" % E["donde"]["depto"] if (E.get("donde") or {}).get("depto") else "",
         E.get("cuando"), ahora().strftime("%Y-%m-%dT%H:%M")))
@@ -684,14 +755,17 @@ def cmd_digesto(a):
     if a.para == "investigador":
         print("\n## Tu encargo (investigador, eje `%s`)\n" % (a.eje or "oficial"))
         print("≤ 6 búsquedas y ≤ 8 lecturas, ≤ 8 min. Escribe %s/hallazgos_%s.json con la forma de referencias/roles/historia-investigador.md "
-              "(hechos[] y cifras[] con evidencia [{medio, url, archivo, cita, fecha}]), ids `%s-hNN` y `%s-cNN`. Sin fotos. Lo primero: el "
-              "hecho central y su hora; después lo que se sabe (con su corte) y lo que la autoridad pide hacer." % (rel(trabajo), a.eje or "oficial", a.eje or "oficial", a.eje or "oficial"))
+              "(hechos[] y cifras[] con evidencia [{medio, url, archivo, cita, fecha}]), ids `%s-hNN` y `%s-cNN`. %s Lo primero: el "
+              "hecho central y su hora; después lo que se sabe (con su corte) y lo que la autoridad pide hacer."
+              % (rel(trabajo), a.eje or "oficial", a.eje or "oficial", a.eje or "oficial", FOTOS_INVESTIGADOR if mesa else "Sin fotos."))
     elif a.para == "verificador":
         print("\n## Tu encargo (verificador)\n")
         print("≤ 6 búsquedas y ≤ 8 lecturas, ≤ 8 min. Con los hallazgos_*.json, escribe %s/verificacion_nx.json (eje `nx`, ids `nx-hNN` y "
               "`nx-cNN`; la forma de referencias/roles/historia-verificador.md, sin fotos), con `preliminar` y `corte` donde toque, y pon en "
               "evento.json `central` (el id del hecho que dice qué pasó) y `personas`. Cierra con `python3 scripts/historia.py hechos %s "
               "--check --eje nx --sin-fotos` y `python3 scripts/express.py evento %s --check` en 0." % (rel(trabajo), rel(trabajo), rel(trabajo)))
+        if mesa:
+            print(FOTO_VERIFICADOR % {"t": rel(trabajo)})
         for n, d in verificaciones(trabajo):
             print("  ya existe %s: %d hechos, %d cifras" % (n, len(d.get("hechos") or []), len(d.get("cifras") or [])))
     else:
@@ -702,8 +776,16 @@ def cmd_digesto(a):
             return 1
         F, _ = forma(trabajo)
         print("\n## Lo que se puede decir (solo esto)\n\n" + resumen(F))
-        print("\n## Plantillas de «%s»\n" % E.get("tipo"))
-        cmd_plantillas(argparse.Namespace(tipo=E.get("tipo")))
+        if a.para == "guionista":   # la mesa: no hay plantilla ni mundo; el guion es texto con sus anclas
+            print("\n## El guion (la mesa de archivo)\n")
+            print("Cada escena ancla lo que dice en `hechos` (ids de arriba) y cada cifra en `cifras` [{cifra, valor, fuente}]; lo que no "
+                  "está en esa lista no se dice (H37). Con un dato PRELIMINAR: `aviso` («Preliminar · datos a las HH:MM», el rótulo fijo "
+                  "de la pantalla), `corte_dice` (la frase de la voz que dice la hora, una vez), la `fuente` de esa cifra («CONRED · "
+                  "preliminar HH:MM») y «Datos a las HH:MM» en cada caption. Lo marcado ATRIBUIR lleva «según…», «informó…» o "
+                  "«reportó…» en la voz de su escena.")
+        else:
+            print("\n## Plantillas de «%s»\n" % E.get("tipo"))
+            cmd_plantillas(argparse.Namespace(tipo=E.get("tipo")))
     return 0
 
 
@@ -729,7 +811,7 @@ def main():
     p = sub.add_parser("evento", help="crea evento.json o lo revisa (NX1–NX6)")
     p.add_argument("trabajo")
     p.add_argument("--check", action="store_true")
-    p.add_argument("--tipo", choices=TIPOS)
+    p.add_argument("--tipo", choices=TIPOS_MESA, help="en el 3D, solo %s; en la mesa (/noticia-express-historia), cualquiera" % ", ".join(TIPOS))
     p.add_argument("--que")
     p.add_argument("--cuando")
     p.add_argument("--donde")
@@ -744,7 +826,7 @@ def main():
     p.add_argument("--buscar", help="una cita: dice si está en el texto guardado")
     p.set_defaults(fn=cmd_leer)
     p = sub.add_parser("fuentes", help="dónde mirar primero según el tipo de hecho")
-    p.add_argument("tipo", nargs="?", choices=TIPOS)
+    p.add_argument("tipo", nargs="?", choices=TIPOS_MESA)
     p.set_defaults(fn=cmd_fuentes)
     p = sub.add_parser("sismo", help="los sismos recientes según el USGS")
     p.add_argument("--horas", type=int, default=24)
@@ -766,7 +848,7 @@ def main():
     p.set_defaults(fn=cmd_admitir)
     p = sub.add_parser("digesto", help="el encargo de cada agente")
     p.add_argument("trabajo")
-    p.add_argument("--para", choices=("investigador", "verificador", "director"), required=True)
+    p.add_argument("--para", choices=("investigador", "verificador", "director", "guionista"), required=True)
     p.add_argument("--eje", choices=("oficial", "prensa"))
     p.set_defaults(fn=cmd_digesto)
     p = sub.add_parser("reloj", help="minutos desde que arrancó la corrida")
