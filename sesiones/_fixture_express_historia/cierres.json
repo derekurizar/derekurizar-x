@@ -1,0 +1,69 @@
+{
+ "candidatos": [
+  {
+   "id": "c1",
+   "texto": "Para los guatemaltecos, la agenda del Congreso sigue en las mismas manos.",
+   "final": "Para los guatemaltecos, la agenda del Congreso sigue en las mismas manos.",
+   "tipo": "remate",
+   "forma": "consecuencia",
+   "consecuencia": {
+    "mecanismo": "quien",
+    "quien": "guatemaltecos",
+    "verbo": "sigue"
+   },
+   "por_que": "la consecuencia para quien mira"
+  },
+  {
+   "id": "c2",
+   "texto": "Los guatemaltecos ya conocen a quienes dirigen el Congreso desde la toma de posesión.",
+   "final": "Los guatemaltecos ya conocen a quienes dirigen el Congreso desde la toma de posesión.",
+   "tipo": "remate",
+   "forma": "consecuencia",
+   "consecuencia": {
+    "mecanismo": "quien",
+    "quien": "guatemaltecos",
+    "verbo": "conocen"
+   },
+   "por_que": "la consecuencia para quien mira"
+  },
+  {
+   "id": "c3",
+   "texto": "Las familias que piden una ley siguen tocando la misma puerta del Congreso.",
+   "final": "Las familias que piden una ley siguen tocando la misma puerta del Congreso.",
+   "tipo": "remate",
+   "forma": "consecuencia",
+   "consecuencia": {
+    "mecanismo": "quien",
+    "quien": "familias",
+    "verbo": "siguen"
+   },
+   "por_que": "la consecuencia para quien mira"
+  },
+  {
+   "id": "c4",
+   "texto": "La gente que sigue al Congreso ya tiene los nombres de la nueva directiva.",
+   "final": "La gente que sigue al Congreso ya tiene los nombres de la nueva directiva.",
+   "tipo": "remate",
+   "forma": "consecuencia",
+   "consecuencia": {
+    "mecanismo": "quien",
+    "quien": "gente",
+    "verbo": "tiene"
+   },
+   "por_que": "la consecuencia para quien mira"
+  },
+  {
+   "id": "c5",
+   "texto": "Los vecinos con un trámite en el Congreso tratan con la directiva de siempre.",
+   "final": "Los vecinos con un trámite en el Congreso tratan con la directiva de siempre.",
+   "tipo": "remate",
+   "forma": "consecuencia",
+   "consecuencia": {
+    "mecanismo": "quien",
+    "quien": "vecinos",
+    "verbo": "tratan"
+   },
+   "por_que": "la consecuencia para quien mira"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "eje": "nx",
+ "_nota": "MAQUETA: hecho, fuentes y cifras SINTÉTICOS para probar /noticia-express-historia; no es una noticia real.",
+ "hechos": [
+  {
+   "id": "nx-h01",
+   "fecha": "2026-03-10",
+   "precision": "dia",
+   "texto": "El Congreso de Guatemala eligió a su Junta Directiva para el próximo año",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "Congreso de la República",
+     "url": "https://congreso.gob.gt/nota-junta",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-junta.txt",
+     "cita": "El pleno del Congreso de la República eligió este martes a la Junta Directiva que dirigirá el Organismo Legislativo el próximo año, con 92 votos a favor",
+     "fecha": "2026-03-10"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://prensalibre.com/nota-pl",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-pl.txt",
+     "cita": "Con 92 votos, el Congreso eligió a su nueva Junta Directiva en una sesión que terminó antes del mediodía",
+     "fecha": "2026-03-10"
+    }
+   ]
+  },
+  {
+   "id": "nx-h02",
+   "fecha": "2026-03-10",
+   "precision": "dia",
+   "texto": "La sesión terminó antes del mediodía",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre",
+     "url": "https://prensalibre.com/nota-pl",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-pl.txt",
+     "cita": "Con 92 votos, el Congreso eligió a su nueva Junta Directiva en una sesión que terminó antes del mediodía",
+     "fecha": "2026-03-10"
+    },
+    {
+     "medio": "Soy502",
+     "url": "https://soy502.com/nota-s5",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-s5.txt",
+     "cita": "La planilla ganadora obtuvo 92 votos y la sesión terminó antes del mediodía, informaron diputados",
+     "fecha": "2026-03-10"
+    }
+   ]
+  },
+  {
+   "id": "nx-h03",
+   "fecha": "2026-03-10",
+   "precision": "dia",
+   "texto": "La nueva Junta Directiva asume en enero",
+   "estado": "una_fuente",
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "La Hora",
+     "url": "https://lahora.gt/nota-lh-enero",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-lh-enero.txt",
+     "cita": "La nueva Junta Directiva asumirá en enero, cuando empiece el siguiente periodo de sesiones",
+     "fecha": "2026-03-10"
+    }
+   ]
+  },
+  {
+   "id": "nx-h04",
+   "fecha": "2026-03-10",
+   "precision": "dia",
+   "texto": "La Junta Directiva actual sigue en funciones y fija la agenda del pleno hasta la toma de posesión",
+   "estado": "confirmado",
+   "tipo_hecho": "acto",
+   "fuentes": [
+    {
+     "medio": "Congreso de la República",
+     "url": "https://congreso.gob.gt/nota-funciones",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-funciones.txt",
+     "cita": "La Junta Directiva actual seguirá en funciones y fijará la agenda del pleno hasta la toma de posesión",
+     "fecha": "2026-03-10"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://prensalibre.com/nota-pl-agenda",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-pl-agenda.txt",
+     "cita": "Hasta la toma de posesión, la agenda del pleno la seguirá fijando la Junta Directiva actual",
+     "fecha": "2026-03-10"
+    }
+   ]
+  }
+ ],
+ "cifras": [
+  {
+   "id": "nx-c01",
+   "texto": "votos de la planilla ganadora",
+   "valor": 92,
+   "unidad": "votos",
+   "anio": 2026,
+   "estado": "confirmado",
+   "fuentes": [
+    {
+     "medio": "Congreso de la República",
+     "url": "https://congreso.gob.gt/nota-junta",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-junta.txt",
+     "cita": "El pleno del Congreso de la República eligió este martes a la Junta Directiva que dirigirá el Organismo Legislativo el próximo año, con 92 votos a favor",
+     "fecha": "2026-03-10"
+    },
+    {
+     "medio": "Prensa Libre",
+     "url": "https://prensalibre.com/nota-pl",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-pl.txt",
+     "cita": "Con 92 votos, el Congreso eligió a su nueva Junta Directiva en una sesión que terminó antes del mediodía",
+     "fecha": "2026-03-10"
+    }
+   ]
+  },
+  {
+   "id": "nx-c02",
+   "texto": "diputados con excusa por no asistir",
+   "valor": 14,
+   "unidad": "diputados",
+   "anio": 2026,
+   "estado": "una_fuente",
+   "preliminar": true,
+   "corte": "2026-03-10T15:00",
+   "fuentes": [
+    {
+     "medio": "AGN",
+     "url": "https://agn.gt/nota-agn",
+     "archivo": "sesiones/_fixture_express_historia/fuentes/nota-agn.txt",
+     "cita": "Hasta las 15:00 horas, 14 diputados habían presentado excusa por no asistir a la sesión, informó la Dirección Legislativa",
+     "fecha": "2026-03-10"
+    }
+   ]
+  }
+ ],
+ "citas": [],
+ "fotos": [
+  "nx-f01"
+ ],
+ "descartados": []
+}

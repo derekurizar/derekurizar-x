@@ -38,8 +38,8 @@ GLOBALES = ("DURACIONES", "NARRACION_VIDEO", "CIERRE_ANTES_S", "GANCHO_ORACION_S
             "FAMILIAS", "VISUALES", "VISUALES_DE", "ROTACION_FAMILIAS", "RE_GUATEMALA", "ICONO_TIPOS", "TRANSICIONES",
             "CONSTRUCTORES", "TRANSICION_DE", "POST_CONSTRUCTORES", "NO_APLICA_REAL",
             "validar_estructura", "reglas_gancho", "visual_del_gancho", "colores")
-FLUJOS = ("historia", "explica", "congreso", "sabias")
-CASOS = ("video", "importar", "sabias", "congreso", "explica", "historia", "historia-serie", "apilado")
+FLUJOS = ("historia", "explica", "congreso", "sabias", "express_historia")
+CASOS = ("video", "importar", "sabias", "congreso", "explica", "historia", "historia-serie", "express_historia", "apilado")
 
 # Lo único que puede seguir mutando un global de video.py desde otro script: (archivo, global, operación) → por qué.
 LISTA_BLANCA = {
@@ -120,10 +120,14 @@ def aplicadores(caso, tmp):
         import historia as M
         M.aplicar_extension(trabajo_historia(tmp, formato))
 
+    def express_historia():
+        import express_historia as M
+        M.aplicar_extension(os.path.join(RAIZ, "sesiones", "_fixture_express_historia"))
+
     def importar():
-        import historia, explica, congreso, sabias  # noqa: F401,E401
+        import historia, explica, congreso, sabias, express_historia  # noqa: F401,E401
     return {"video": [], "importar": [importar], "sabias": [sabias], "congreso": [congreso], "explica": [explica],
-            "historia": [historia], "historia-serie": [lambda: historia("historia-serie")],
+            "historia": [historia], "historia-serie": [lambda: historia("historia-serie")], "express_historia": [express_historia],
             "apilado": [historia, explica, congreso, sabias]}[caso]
 
 

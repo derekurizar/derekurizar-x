@@ -1,0 +1,96 @@
+{
+ "contexto_superior": "Congreso · 10 de marzo",
+ "aviso": "Preliminar · datos a las 15:00",
+ "corte_dice": "Hasta las tres de la tarde",
+ "escenas": [
+  {
+   "tipo": "gancho",
+   "familia": "resultado",
+   "visual": "foto",
+   "visual_datos": {
+    "foto": "nx-f01",
+    "etiqueta": "Congreso · 10 mar 2026"
+   },
+   "pantalla": "Nueva Junta Directiva",
+   "linea": "del Congreso, con 92 votos",
+   "verbo": "ganó",
+   "texto": "La nueva Junta Directiva del Congreso de Guatemala ganó este martes con 92 votos.",
+   "hechos": [
+    "nx-h01"
+   ],
+   "cifra": {
+    "id": "nx-c01",
+    "texto": "92",
+    "etiqueta": "votos",
+    "fuente": "Congreso de la República"
+   }
+  },
+  {
+   "tipo": "golpe",
+   "pantalla": "Antes del mediodía",
+   "linea": "terminó la sesión del pleno",
+   "verbo": "terminó",
+   "texto": "La sesión del pleno terminó antes del mediodía, y la planilla ganadora fue la única que alcanzó los votos necesarios.",
+   "hechos": [
+    "nx-h02"
+   ]
+  },
+  {
+   "tipo": "golpe",
+   "pantalla": "14 excusas",
+   "linea": "por no asistir a la sesión",
+   "verbo": "presentaron",
+   "texto": "Hasta las tres de la tarde, 14 diputados presentaron excusa por no asistir, informó la Dirección Legislativa del Congreso.",
+   "cifra": {
+    "id": "nx-c02",
+    "texto": "14",
+    "etiqueta": "excusas",
+    "fuente": "AGN · preliminar 15:00"
+   }
+  },
+  {
+   "tipo": "golpe",
+   "enlace": "pero",
+   "pantalla": "Asume en enero",
+   "linea": "la nueva Junta Directiva",
+   "verbo": "asume",
+   "texto": "Pero el cambio no es inmediato: según el diario La Hora, la nueva directiva asume en enero, con el siguiente periodo de sesiones.",
+   "hechos": [
+    "nx-h03"
+   ]
+  },
+  {
+   "tipo": "golpe",
+   "enlace": "por_eso",
+   "pantalla": "La agenda no cambia",
+   "linea": "hasta la toma de posesión",
+   "verbo": "fija",
+   "texto": "Por eso, hasta la toma de posesión, la directiva actual fija todavía la agenda del pleno y decide qué se discute.",
+   "hechos": [
+    "nx-h04"
+   ]
+  }
+ ],
+ "cierre": {
+  "texto": "Para los guatemaltecos, la agenda del Congreso sigue en las mismas manos.",
+  "final": "Para los guatemaltecos, la agenda del Congreso sigue en las mismas manos.",
+  "resumen": [],
+  "tipo": "remate",
+  "forma": "consecuencia",
+  "consecuencia": {
+   "mecanismo": "quien",
+   "quien": "guatemaltecos",
+   "verbo": "sigue"
+  },
+  "hechos": [
+   "nx-h04"
+  ]
+ },
+ "palabra_clave": "Congreso",
+ "caption": {
+  "tiktok": "El Congreso de Guatemala eligió a su nueva Junta Directiva con 92 votos. Datos a las 15:00 del 10 de marzo. #Guatemala #Congreso #JuntaDirectiva",
+  "instagram": "Nueva Junta Directiva en el Congreso: 92 votos. Asume en enero. Datos a las 15:00. #Guatemala #Congreso",
+  "facebook": "El Congreso eligió a la Junta Directiva del próximo año con 92 votos. Hasta las 15:00 había 14 excusas por no asistir. Datos a las 15:00.",
+  "shorts": "El Congreso eligió nueva Junta Directiva\n92 votos. Datos a las 15:00. #Shorts #Guatemala"
+ }
+}

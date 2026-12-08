@@ -320,6 +320,8 @@ def contexto_v(trabajo):
         temario = set()
         for k, e in enumerate(leer(os.path.join(trabajo, "guion.json")).get("escenas") or []):
             hechos_de["e%d" % (k + 1)] = e.get("hechos") or []
+            ci = e.get("cifra") if isinstance(e.get("cifra"), dict) else {}   # /noticia-express-historia: la cifra de la escena lleva su id verificado
+            hechos_de["e%d" % (k + 1)] = hechos_de["e%d" % (k + 1)] + [i for i in [ci.get("id")] + list(ci.get("otras") or []) if i]
             if e.get("temario_serie") and VD.serie_temario(st):   # SE21: la lista de las partes la dibuja el script, no el plano
                 temario.add(k + 1)
         for S in es:
@@ -570,11 +572,15 @@ def seguir_sitio(ctx, Fz, M, tits):
     return 104, cab["y0"]
 
 
+AVISO_ALTO = 40   # el renglón que el rótulo fijo «Preliminar · datos a las HH:MM» le pide a la cabecera (XH4)
+
+
 def cabeza(ctx, Fz, texto):
     """La geometría de la cabecera con un golpe de arriba dado: {kicker, barra, titulo, px, renglones, y0} (y0 = donde empieza
     la mesa). El golpe va en uno o dos renglones que NO se parten solos (el ancho de la condensada se estima; si un renglón
     sale algo más largo, sigue dentro de la zona segura: a esa altura llega hasta x 1023)."""
-    serie = 36 if ctx["E"].get("serie") else 0
+    # el renglón del kicker: lo ocupa el de la serie o el rótulo fijo de una noticia express (`aviso`); la barra baja
+    serie = 36 if ctx["E"].get("serie") else (AVISO_ALTO if (ctx["E"].get("aviso") or "").strip() else 0)
     barra = Fz["arriba"] + serie
     col = Fz["x1b"] - Fz["x0"]
     texto = " ".join((texto or "").split())
@@ -1822,6 +1828,14 @@ def armar(trabajo, fmt, portada=False):
     for j, (a_, b) in enumerate(tramos):
         sobre.append('      <div id="ejm%d" class="clip mono ejm" data-start="%.3f" data-duration="%.3f" data-track-index="9" data-layout-ignore style="right:%dpx;top:%dpx">Ejemplo</div>'
                      % (j, a_, b - a_, W - (Fz["x1b"] if fmt == "9:16" else Fz["x1"]), cab0["kicker"] - 10))
+    # el rótulo fijo de una noticia express en mesa (/noticia-express-historia; XH4, NX3): «Preliminar · datos a las HH:MM»
+    # desde el cuadro 0 hasta el cierre, a la izquierda en la línea del kicker (una noticia no es parte de serie: está libre).
+    # El texto llega en escenas.json → aviso (express_historia.py tiempos lo copia del guion)
+    rotulo = (ctx["E"].get("aviso") or "").strip()
+    if rotulo and not serie.get("parte"):
+        fin_r = min([M["ini"] for M in mesas if M["clase"] == "cierre"] + [DT])
+        sobre.append('      <div id="aviso" class="clip mono avs" data-start="0" data-duration="%.3f" data-track-index="9" data-layout-ignore style="left:%dpx;top:%dpx">%s</div>'
+                     % (max(0.1, fin_r), x0, cab0["kicker"] - 2, esc(rotulo)))
     titulos.sort(key=lambda x: x[0])
     if an_t is not None and not portada:
         antes = [x for x in titulos if x[0] < an_t[0] - 0.01]
@@ -1898,6 +1912,7 @@ def armar(trabajo, fmt, portada=False):
       .sg-sello { position: absolute; border: 8px solid %(papel)s; color: %(papel)s; padding: 18px 28px 12px; transform: rotate(-9deg); letter-spacing: .08em; white-space: nowrap; }
       .sg-sello .mono { font-size: .4em; letter-spacing: .2em; margin-top: 8px; }
       .ejm { position: absolute; z-index: 820; background: %(papel)s; color: %(tinta)s; font-size: 24px; font-weight: 700; padding: 8px 14px 6px; white-space: nowrap; }
+      .avs { position: absolute; z-index: 820; background: %(papel)s; color: %(tinta)s; font-size: 20px; font-weight: 700; padding: 5px 10px 4px; white-space: nowrap; }
       .sbt { position: absolute; z-index: 850; left: %(x0)dpx; width: %(col)dpx; text-align: center; font: 800 60px/1.24 'Archivo', sans-serif; color: %(papel)s; }
       .sbt span { opacity: .38; border-radius: 12px; padding: 0 .14em; }
       #seguir { position: absolute; z-index: 900; }
@@ -2779,6 +2794,30 @@ def vetados_plano(trabajo, P):
     return f
 
 
+def sensibles_plano(trabajo, P):
+    """NX6 sobre el plano de una noticia express (el TRABAJO tiene evento.json): lo que una pieza escribe en pantalla también
+    se afirma: nadie es culpable sin sentencia firme, sin detalle morboso y sin el nombre de un menor ni de una víctima sin
+    identidad dada por la autoridad (express.sensibles). El titular real de un recorte no se reescribe: si falla, va otra pieza."""
+    if not os.path.exists(os.path.join(trabajo, "evento.json")):
+        return []
+    import express as NX   # noqa: E402
+
+    def textos(x):
+        if isinstance(x, str):
+            yield x
+        elif isinstance(x, dict):
+            for kk, v in x.items():
+                if kk not in MV20_SIN_TEXTO:
+                    yield from textos(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from textos(v)
+    ts = [("mesa %d golpe %d (%s)" % (k, j, g.get("tipo")), " ".join(textos(g)), None)
+          for k, M in enumerate(P.get("mesas") or [], 1) for j, g in enumerate(M.get("golpes") or [], 1)]
+    ts += [("mesa %d · título" % k, M.get("titulo"), None) for k, M in enumerate(P.get("mesas") or [], 1) if M.get("titulo")]
+    return NX.sensibles(trabajo, ts)
+
+
 def cmd_plano(a):
     trabajo = os.path.abspath(a.trabajo)
     ctx = contexto_v(trabajo)
@@ -2803,6 +2842,7 @@ def cmd_plano(a):
     mesas, f0 = resolver_v(ctx, P)
     f, av, med = revisar_v(ctx, P, mesas, f0)
     f += vetados_plano(trabajo, P)
+    f += sensibles_plano(trabajo, P)
     if a.hoja:
         open(os.path.join(trabajo, "plano.md"), "w", encoding="utf-8").write(hoja_v(ctx, mesas))
         print("hoja de golpes → %s" % rel(os.path.join(trabajo, "plano.md")))

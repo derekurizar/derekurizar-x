@@ -112,13 +112,36 @@ def hechos_serie(Y):
     except TypeError:   # sin TRABAJO base
         return {}
     if not os.path.exists(f):
-        return {}
+        return hechos_express(os.path.dirname(f))
     try:
         return {h["id"]: h for h in leer(f).get("hechos") or []}
     except DATOS_ILEGIBLES as ex:
         aviso_datos(None, "YT3/YT16", "no se pudieron leer los hechos verificados (%s); lo que una unión o una pieza diga solo pasa si la voz "
                                 "lo dice" % os.path.relpath(f, RAIZ), ex)
         return {}
+
+
+def hechos_express(trabajo):
+    """/noticia-express-historia no tiene cronología (historia.json): sus hechos y cifras verificados están en los
+    verificacion_*.json del TRABAJO, junto a evento.json. → {id: hecho | cifra} de lo publicable (confirmado | una_fuente);
+    {} si el TRABAJO no es una noticia. Con ellos el digesto del realizador trae cada nota leída (un recorte posible) y MV4
+    acepta en pantalla lo que la escena tiene verificado."""
+    if not os.path.exists(os.path.join(trabajo, "evento.json")):
+        return {}
+    out = {}
+    for ruta in sorted(glob.glob(os.path.join(trabajo, "verificacion*.json"))):
+        if "_visual_" in os.path.basename(ruta):
+            continue
+        try:
+            d = leer(ruta)
+        except DATOS_ILEGIBLES as ex:
+            aviso_datos(None, "MV4", "no se pudo leer %s (lo verificado de la noticia)" % os.path.relpath(ruta, RAIZ), ex)
+            continue
+        for clase in ("hechos", "cifras"):
+            for h in d.get(clase) or []:
+                if isinstance(h, dict) and h.get("id") and h.get("estado") in ("confirmado", "una_fuente"):
+                    out.setdefault(h["id"], h)
+    return out
 
 
 def fotos_serie(Y):

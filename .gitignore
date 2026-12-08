@@ -15,6 +15,9 @@ sesiones/_fixture_historia/trabajo/
 !sesiones/_fixture_congreso/
 sesiones/_fixture_congreso/trabajo/
 sesiones/_fixture_congreso/salida/
+!sesiones/_fixture_express_historia/
+sesiones/_fixture_express_historia/trabajo/
+sesiones/_fixture_express_historia/salida/
 !sesiones/_fixture_sabias/
 sesiones/_fixture_sabias/trabajo/
 sesiones/_fixture_sabias/salida/
@@ -74,3 +77,4 @@ sesiones/_fixture_agenda/salida/
 # la mesa de archivo congelada (scripts/pruebas/mesa_congelada.py): escenas, planos y fichas sin render ni imágenes; se rehace con --congelar
 !sesiones/_fixture_mesa_congelada/
 congreso/*/*.mp4
+express-historia/*/*.mp4

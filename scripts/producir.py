@@ -51,7 +51,8 @@ import time
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(RAIZ, "scripts")
 PAUSA = 3
-SCRIPT_DE = {"historia": "historia.py", "explica": "explica.py", "sabias": "sabias.py", "congreso": "congreso.py", "video3d": "video3d.py"}
+SCRIPT_DE = {"historia": "historia.py", "explica": "explica.py", "sabias": "sabias.py", "congreso": "congreso.py", "video3d": "video3d.py",
+             "express_historia": "express_historia.py"}
 ESTADO = "producir.json"
 BITACORA = "producir.log"   # m590: una línea JSON por paso corrido (lo lee scripts/costo.py: los minutos activos de la pieza)
 

@@ -1,0 +1,101 @@
+{
+ "candidatos": [
+  {
+   "id": "g1",
+   "familia": "resultado",
+   "visual": "foto",
+   "visual_datos": {
+    "foto": "nx-f01",
+    "etiqueta": "Congreso · 10 mar 2026"
+   },
+   "pantalla": "Nueva Junta Directiva",
+   "linea": "del Congreso, con 92 votos",
+   "verbo": "ganó",
+   "texto": "La nueva Junta Directiva del Congreso de Guatemala ganó este martes con 92 votos.",
+   "hechos": [
+    "nx-h01"
+   ],
+   "por_que": "el resultado y su cifra en una oración",
+   "cifra": {
+    "id": "nx-c01",
+    "texto": "92",
+    "etiqueta": "votos",
+    "fuente": "Congreso de la República"
+   }
+  },
+  {
+   "id": "g2",
+   "familia": "paradoja",
+   "visual": "foto",
+   "visual_datos": {
+    "foto": "nx-f01",
+    "etiqueta": "Congreso · 10 mar 2026"
+   },
+   "pantalla": "Todavía no manda",
+   "linea": "la nueva Junta Directiva del Congreso",
+   "verbo": "eligió",
+   "texto": "El pleno del Congreso de Guatemala eligió este martes una directiva que todavía no manda.",
+   "hechos": [
+    "nx-h01"
+   ],
+   "por_que": "la paradoja de elegir a quien todavía no dirige"
+  },
+  {
+   "id": "g3",
+   "familia": "contraste",
+   "visual": "foto",
+   "visual_datos": {
+    "foto": "nx-f01",
+    "etiqueta": "Congreso · 10 mar 2026"
+   },
+   "pantalla": "Junta Directiva nueva",
+   "linea": "el Congreso votó este martes",
+   "verbo": "votó",
+   "texto": "A su nueva Junta Directiva, el Congreso de Guatemala la votó este martes.",
+   "hechos": [
+    "nx-h01"
+   ],
+   "por_que": "el contraste entre elegir y asumir"
+  },
+  {
+   "id": "g4",
+   "familia": "escala",
+   "visual": "foto",
+   "visual_datos": {
+    "foto": "nx-f01",
+    "etiqueta": "Congreso · 10 mar 2026"
+   },
+   "pantalla": "92 votos",
+   "linea": "cambian la Junta Directiva del Congreso",
+   "verbo": "bastaron",
+   "texto": "Para cambiar la directiva del Congreso de Guatemala bastaron este martes 92 votos.",
+   "hechos": [
+    "nx-h01"
+   ],
+   "por_que": "la escala de la votación",
+   "cifra": {
+    "id": "nx-c01",
+    "texto": "92",
+    "etiqueta": "votos",
+    "fuente": "Congreso de la República"
+   }
+  },
+  {
+   "id": "g5",
+   "familia": "lugar",
+   "visual": "foto",
+   "visual_datos": {
+    "foto": "nx-f01",
+    "etiqueta": "Congreso · 10 mar 2026"
+   },
+   "pantalla": "Palacio Legislativo",
+   "linea": "nueva Junta Directiva del Congreso",
+   "verbo": "eligió",
+   "texto": "Desde el Palacio Legislativo, el Congreso de Guatemala eligió este martes otra directiva.",
+   "hechos": [
+    "nx-h01"
+   ],
+   "por_que": "el lugar donde pasó"
+  }
+ ]
+}

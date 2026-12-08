@@ -374,6 +374,37 @@ def usados_en(g):
     return usados
 
 
+def sensibles(trabajo, textos, E=None, its=None, R=None):
+    """NX6 sobre textos sueltos [(dónde, texto, _)] → [fallas]: nadie es culpable sin sentencia firme, sin detalle morboso
+    y sin el nombre de un menor ni el de una víctima cuya identidad no dio la autoridad ni 2 medios. Lo usan el guion
+    (`gates_texto`) y el plano de la mesa (video_hf.py: lo que una pieza escribe en pantalla también se afirma)."""
+    E = evento(trabajo) if E is None else E
+    its = items(trabajo) if its is None else its
+    if R is None:
+        R = {i: respaldo(its[i], trabajo) for p in E.get("personas") or [] for i in p.get("identidad") or [] if i in its}
+    fallas = []
+    personas = E.get("personas") or []
+    con_sentencia = any(p.get("sentencia_firme") for p in personas)
+    callar = [(p.get("nombre") or "").strip() for p in personas if p.get("menor") and (p.get("nombre") or "").strip()]
+    callar += [(p.get("nombre") or "").strip() for p in personas if p.get("papel") == "victima" and not p.get("menor")
+               and (p.get("nombre") or "").strip() and not any(i in its and (R.get(i, {}).get("oficial") or len(R.get(i, {}).get("grupos", [])) >= 2)
+                                                             for i in p.get("identidad") or [])]
+    for donde, texto, _n in textos:
+        t = texto or ""
+        m = VETADAS.search(t)
+        if m and not con_sentencia:
+            fallas.append("NX6 %s: «%s» califica de culpable a alguien sin sentencia firme: di lo que hizo la autoridad (capturó, señala, "
+                          "investiga)" % (donde, m.group()))
+        m = MORBO.search(t)
+        if m:
+            fallas.append("NX6 %s: «%s» es detalle morboso: no es información" % (donde, m.group()))
+        for nombre in callar:
+            if nombre and plano(nombre) in plano(t):
+                fallas.append("NX6 %s: nombra a «%s» (un menor, o una víctima cuya identidad no dio la autoridad ni 2 medios): no se nombra"
+                              % (donde, nombre))
+    return fallas
+
+
 def gates_texto(g, trabajo, textos=(), estimado=None):
     """Lo que NO depende del motor (NX1–NX7 y NX9): los datos del hecho, lo preliminar con su corte, la atribución, la
     magnitud, lo sensible, la duración y los captions → (fallas, avisos). Lo usan el 3D (dentro de `gates`) y la mesa
@@ -430,25 +461,7 @@ def gates_texto(g, trabajo, textos=(), estimado=None):
                         fallas.append("NX5 escena %s: la magnitud %s %s: la voz dice de quién es" % (
                             n, i, "no es la única (hay %s)" % " y ".join(sorted(valores)) if len(valores) > 1 else "no viene directo de INSIVUMEH"))
     # NX6 · lo sensible en la voz, la pantalla y los captions
-    personas = E.get("personas") or []
-    con_sentencia = any(p.get("sentencia_firme") for p in personas)
-    callar = [(p.get("nombre") or "").strip() for p in personas if p.get("menor") and (p.get("nombre") or "").strip()]
-    callar += [(p.get("nombre") or "").strip() for p in personas if p.get("papel") == "victima" and not p.get("menor")
-               and (p.get("nombre") or "").strip() and not any(i in its and (R.get(i, {}).get("oficial") or len(R.get(i, {}).get("grupos", [])) >= 2)
-                                                             for i in p.get("identidad") or [])]
-    for donde, texto, _n in textos:
-        t = texto or ""
-        m = VETADAS.search(t)
-        if m and not con_sentencia:
-            fallas.append("NX6 %s: «%s» califica de culpable a alguien sin sentencia firme: di lo que hizo la autoridad (capturó, señala, "
-                          "investiga)" % (donde, m.group()))
-        m = MORBO.search(t)
-        if m:
-            fallas.append("NX6 %s: «%s» es detalle morboso: no es información" % (donde, m.group()))
-        for nombre in callar:
-            if nombre and plano(nombre) in plano(t):
-                fallas.append("NX6 %s: nombra a «%s» (un menor, o una víctima cuya identidad no dio la autoridad ni 2 medios): no se nombra"
-                              % (donde, nombre))
+    fallas += sensibles(trabajo, textos, E, its, R)
     # NX7 · la duración
     if estimado is not None and not DURACION_S[0] <= estimado <= DURACION_S[1]:
         fallas.append("NX7 duración estimada %.0f s: una noticia express dura %d–%d s (≤ %d con la voz real)"
@@ -778,7 +791,7 @@ def cmd_digesto(a):
         print("\n## Lo que se puede decir (solo esto)\n\n" + resumen(F))
         if a.para == "guionista":   # la mesa: no hay plantilla ni mundo; el guion es texto con sus anclas
             print("\n## El guion (la mesa de archivo)\n")
-            print("Cada escena ancla lo que dice en `hechos` (ids de arriba) y cada cifra en `cifras` [{cifra, valor, fuente}]; lo que no "
+            print("Cada escena ancla lo que dice en `hechos` (ids de arriba) y su cifra en `cifra` {id, texto, etiqueta, fuente}; lo que no "
                   "está en esa lista no se dice (H37). Con un dato PRELIMINAR: `aviso` («Preliminar · datos a las HH:MM», el rótulo fijo "
                   "de la pantalla), `corte_dice` (la frase de la voz que dice la hora, una vez), la `fuente` de esa cifra («CONRED · "
                   "preliminar HH:MM») y «Datos a las HH:MM» en cada caption. Lo marcado ATRIBUIR lleva «según…», «informó…» o "

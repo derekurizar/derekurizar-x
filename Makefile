@@ -7,7 +7,7 @@ PALETAS ?= cielo
 ESTILO ?= noche
 PALETA ?= cielo
 
-.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixturevideo-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture musica whisper iconos
+.PHONY: help nuevo render visual catalogo validate tabla pdf ensamblar limpiar test doctor costo contacto digesto fuentes ideas calendario informe informe-ejemplo informe-catalogo informe-fixture verificacion auditoria-rehacer podar podar-intermedios video-fixturevideo-fixture-4x5 historia-fixture explica-fixture sabias-fixture congreso-fixture express-historia-fixture carrusel-fixture departamento-fixture analisis-fixture agenda-fixture serie-fixture serie-explica-fixture youtube-fixture video-fixture-mesa video-fixture-maqueta video3d-fixture musica whisper iconos
 
 help:
 	@echo "make nuevo T=<plantilla> OUT=<ruta.html> [PALETA=cielo]  ensambla una tarjeta (base + plantilla)"
@@ -34,6 +34,7 @@ help:
 	@echo "make historia-fixture [FPS=10]                           /historia de prueba (maqueta: una panadería inventada, voz falsa, 0 créditos) → sesiones/_fixture_historia/trabajo/salida"
 	@echo "make explica-fixture [FPS=10]                            /explica de prueba (maqueta: el interés compuesto con fuentes de ejemplo, voz falsa, 0 créditos) → sesiones/_fixture_explica/salida"
 	@echo "make congreso-fixture [FPS=10]                           /congreso de prueba (la Ley de Ciberseguridad, iniciativa 6347, voz falsa, 0 créditos) → sesiones/_fixture_congreso/salida"
+	@echo "make express-historia-fixture [FPS=10]                   /noticia-express-historia de prueba (un hecho SINTÉTICO ya verificado, voz falsa, 0 créditos) → sesiones/_fixture_express_historia/salida"
 	@echo "make sabias-fixture [FPS=10]                             /sabias de prueba (el dato de sesiones/_fixture_dato, voz falsa, 0 créditos) → sesiones/_fixture_sabias/salida"
 	@echo "make departamento-fixture [FPS=10]                       /departamento de prueba (perfil de Huehuetenango con cifras de maqueta → video corto con mapa y ranking en ventana, D1–D9, voz falsa) → sesiones/_fixture_departamento/salida"
 	@echo "make video-fixture-mesa [FPS=10]                         la mesa de archivo de punta a punta con render real: la parte 1 de la maqueta de /serie por los comandos de siempre (plano MV1–MV14 → grabar → montar → revisar), 9:16 en HyperFrames y 4:5 sin render"
@@ -207,7 +208,7 @@ escenas-prueba:   # las escenas con archivos reales de /historia (vias, lupa, de
 
 # Las maquetas de los flujos que dibuja la mesa de archivo no renderizan con HyperFrames (MESA_RENDER=0: un doble de la duración exacta;
 # el proyecto sí pasa `hyperframes check`). El render real lo prueba `make video-fixture-mesa`.
-historia-fixture serie-fixture explica-fixture serie-explica-fixture sabias-fixture congreso-fixture departamento-fixture: export MESA_RENDER = 0
+historia-fixture serie-fixture explica-fixture serie-explica-fixture sabias-fixture congreso-fixture express-historia-fixture departamento-fixture: export MESA_RENDER = 0
 historia-fixture:   # maqueta de /historia: hechos verificados de ejemplo, fotos generadas, voz falsa, 9:16 y 4:5
 	rm -rf $(HF)/trabajo
 	python3 scripts/historia.py preparar "La panadería La Espiga de Xela (historia de ejemplo)" --slug la-espiga-maqueta --trabajo $(HF)/trabajo --fixture
@@ -293,6 +294,26 @@ congreso-fixture:   # maqueta de /congreso: votación, ley y fotos de la 6347 co
 	python3 scripts/congreso.py montar $(CGF)/trabajo --formato 4:5
 	python3 scripts/congreso.py revisar $(CGF)/trabajo --formato 4:5
 	python3 scripts/congreso.py entregar $(CGF)/trabajo --salida $(CGF)/salida
+
+XHF := sesiones/_fixture_express_historia
+express-historia-fixture: export EXPRESS_AHORA = 2026-03-10T15:30
+express-historia-fixture:   # maqueta de /noticia-express-historia: un hecho SINTÉTICO con sus fuentes, su foto y su guion fijos, voz falsa, 9:16 y 4:5
+	rm -rf $(XHF)/trabajo $(XHF)/salida
+	python3 scripts/express_historia.py preparar junta-directiva-congreso --tema "El Congreso de Guatemala eligió a su Junta Directiva (maqueta)" --musica-tema politica --semilla $(XHF) --trabajo $(XHF)/trabajo --fixture
+	python3 scripts/express.py evento $(XHF)/trabajo --check
+	python3 scripts/express_historia.py fotos $(XHF)/trabajo --check
+	python3 scripts/express_historia.py ganchos $(XHF)/trabajo --check
+	python3 scripts/express_historia.py cierres $(XHF)/trabajo --check
+	python3 scripts/express_historia.py guion $(XHF)/trabajo --check
+	python3 scripts/express_historia.py voz-falsa $(XHF)/trabajo
+	python3 scripts/express_historia.py tiempos $(XHF)/trabajo
+	python3 scripts/express_historia.py grabar $(XHF)/trabajo --fps $(FPS)
+	python3 scripts/express_historia.py montar $(XHF)/trabajo
+	python3 scripts/express_historia.py revisar $(XHF)/trabajo
+	python3 scripts/express_historia.py grabar $(XHF)/trabajo --fps $(FPS) --formato 4:5
+	python3 scripts/express_historia.py montar $(XHF)/trabajo --formato 4:5
+	python3 scripts/express_historia.py revisar $(XHF)/trabajo --formato 4:5
+	python3 scripts/express_historia.py entregar $(XHF)/trabajo --salida $(XHF)/salida
 
 SER := sesiones/_fixture_serie
 serie-fixture:   # maqueta de /serie (motor /historia): plan, investigación compartida, parte 1 con su guion fijo, voz falsa, 9:16 y 4:5

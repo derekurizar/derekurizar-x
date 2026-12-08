@@ -1047,11 +1047,12 @@ MUSICA_TEMAS = {
 # entregada. Las pruebas apuntan MEMORIA_DIR a un árbol fabricado.
 MEMORIA_DIR = os.path.join(RAIZ, "memoria")
 REGISTROS_FEED = (("videos", "video"), ("historias", "historia"), ("series", "serie"), ("explicaciones", "explica"),
-                  ("sabias", "sabias"), ("congreso", "congreso"), ("videos3d", "video3d"))
+                  ("sabias", "sabias"), ("congreso", "congreso"), ("videos3d", "video3d"),
+                  ("express_historia", "express_historia"))
 REGISTROS_SOLO_MUSICA = ("series", "noticias")   # la música cuenta además la pista base de cada serie y el histórico de noticieros (/noticias se retiró el 2026-11-14)
 # flujos cuyo gancho lleva el visual que dicta el formato (la foto a sangre de /historia y de las partes de /serie, el
 # pleno de /congreso): no bloquean el visual de la pieza siguiente (R9 rota lo que se elige)
-VISUAL_FIJO = ("historia", "serie", "congreso")
+VISUAL_FIJO = ("historia", "serie", "congreso", "express_historia")
 CAMPOS_ROTACION = ("familia", "visual", "promesa", "promesa_forma", "cierre_tipo", "cierre_forma", "cierre_mecanismo")
 
 
@@ -2027,7 +2028,7 @@ def cmd_preparar(a):
            % (" | ".join(PROMESA_FORMAS), *BISAGRA_CARACTERES),
            "7. `calculo` (opcional en tarjetas y gancho; obligatorio en un golpe con un número nuevo): ids del digesto (%s), literales de "
            "datos.json, constantes 7/12/24/30/31/52/100/365/1000 y + − × ÷ ( ); su resultado debe aparecer escrito en la escena "
-           "(«1 de cada 3», «×5», «52%%»)." % ", ".join(sorted(cifras)[:3] + [sorted(cifras)[0] + ".serie[0]", sorted(cifras)[0] + ".partes[1]"]),
+           "(«1 de cada 3», «×5», «52%%»)." % ", ".join(sorted(cifras)[:3] + [(sorted(cifras) or ["<id>"])[0] + ".serie[0]", (sorted(cifras) or ["<id>"])[0] + ".partes[1]"]),   # sin cifras aún: /noticia-express-historia prepara antes de verificar
            "8. Escena `definicion` (opcional, ≤ 1; escena de texto): `termino` (≤ %d palabras, ≤ %d caracteres), `definicion` (≤ %d "
            "caracteres, en lenguaje llano), `enlace` y `texto` que dice el término. Para el término que la cifra necesita y el espectador "
            "no leyó (Fase 3+ de la CIF, anomalía ONI). La voz **anuncia el concepto antes de decir el término** («Para "
@@ -4012,7 +4013,8 @@ def correr_gates(trabajo, script=None):
 
 # el gate completo de cada flujo (lo que corre tras `cierres --usar`, `probar` y `aplicar`): su script y sus comandos
 GATES_DE = {"historia": ("historia.py", ("narracion", "guion")), "explica": ("explica.py", ("narracion", "guion")),
-            "sabias": ("sabias.py", ("guion",)), "congreso": ("congreso.py", ("guion",))}
+            "sabias": ("sabias.py", ("guion",)), "congreso": ("congreso.py", ("guion",)),
+            "express_historia": ("express_historia.py", ("guion",))}
 COPIA_SIN = ("audio", "salida", "revision", "clips*", "segs*", "hf", "tablero", "variante_b", "maquetas", "nuevas", "_probar-*", "_cierres-*")
 
 
@@ -4451,7 +4453,8 @@ def script_de_trabajo(trabajo):
         tipo = leer(os.path.join(trabajo, "video.json")).get("tipo")
     except (OSError, ValueError):
         tipo = None
-    return {"historia": "historia.py", "explica": "explica.py", "sabias": "sabias.py", "congreso": "congreso.py"}.get(tipo, "video.py")
+    return {"historia": "historia.py", "explica": "explica.py", "sabias": "sabias.py", "congreso": "congreso.py",
+            "express_historia": "express_historia.py"}.get(tipo, "video.py")
 
 
 def plan_voz(trabajo, loc, nodos, lotes, creditos, banderas=""):

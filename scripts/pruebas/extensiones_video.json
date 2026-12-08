@@ -1413,6 +1413,401 @@
    "valor": "video.visual_del_gancho"
   }
  },
+ "express_historia": {
+  "CARACTERES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "cierre",
+    "foto",
+    "cita"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": [
+     40,
+     200
+    ],
+    "cierre": [
+     40,
+     160
+    ],
+    "cita": [
+     30,
+     210
+    ],
+    "definicion": [
+     30,
+     160
+    ],
+    "escala": [
+     30,
+     170
+    ],
+    "explica": [
+     40,
+     230
+    ],
+    "foto": [
+     30,
+     210
+    ],
+    "gancho": [
+     30,
+     130
+    ],
+    "golpe": [
+     20,
+     180
+    ],
+    "mapa": [
+     40,
+     230
+    ],
+    "ranking": [
+     40,
+     230
+    ],
+    "tarjeta": [
+     40,
+     230
+    ],
+    "tiempo": [
+     40,
+     230
+    ]
+   }
+  },
+  "CIERRE_ANTES_S": {
+   "tipo": "float",
+   "valor": 0.0
+  },
+  "CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "orden": [
+    "gancho",
+    "foto",
+    "cita"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "cita": "historia.t_cita",
+    "foto": "historia.t_foto",
+    "gancho": "video.t_gancho_foto"
+   }
+  },
+  "DURACIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "corto",
+    "medio",
+    "largo",
+    "prueba",
+    "express_historia",
+    "historia"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "corto": {
+     "golpes": [
+      1,
+      2
+     ],
+     "s": 60,
+     "tarjetas": [
+      3,
+      4
+     ]
+    },
+    "express_historia": {
+     "golpes": [
+      0,
+      5
+     ],
+     "s": 49.5,
+     "tarjetas": [
+      0,
+      0
+     ],
+     "tol": 0.15151515151515152
+    },
+    "historia": {
+     "golpes": [
+      0,
+      10
+     ],
+     "s": 150,
+     "tarjetas": [
+      0,
+      6
+     ],
+     "tol": 0.2
+    },
+    "largo": {
+     "golpes": [
+      3,
+      6
+     ],
+     "s": 240,
+     "tarjetas": [
+      11,
+      15
+     ]
+    },
+    "medio": {
+     "golpes": [
+      2,
+      4
+     ],
+     "s": 120,
+     "tarjetas": [
+      6,
+      8
+     ]
+    },
+    "prueba": {
+     "golpes": [
+      0,
+      2
+     ],
+     "s": 55,
+     "tarjetas": [
+      2,
+      3
+     ],
+     "tol": 0.18
+    }
+   }
+  },
+  "FAMILIAS": {
+   "tipo": "tuple",
+   "valor": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ]
+  },
+  "GANCHO_ORACION_S": {
+   "tipo": "float",
+   "valor": 6.0
+  },
+  "ICONO_TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "golpe",
+    "definicion"
+   ]
+  },
+  "NARRACION_VIDEO": {
+   "tipo": "bool",
+   "valor": false
+  },
+  "NO_APLICA_REAL": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": [
+    "express_historia.de_video_que_no_aplica"
+   ]
+  },
+  "ORIGINALES": {
+   "express_historia": {
+    "estructura": "video.validar_estructura",
+    "reglas": "video.reglas_gancho"
+   },
+   "historia": {}
+  },
+  "POST_CONSTRUCTORES": {
+   "mismo_objeto": true,
+   "tipo": "list",
+   "valor": []
+  },
+  "RE_GUATEMALA": {
+   "tipo": "Pattern",
+   "valor": {
+    "flags": 34,
+    "re": "\\bguatemal\\w*|\\bchap[ií]n\\w*"
+   }
+  },
+  "ROTACION_FAMILIAS": {
+   "tipo": "int",
+   "valor": 2
+  },
+  "SIN_HUECO": {
+   "tipo": "tuple",
+   "valor": [
+    "cierre",
+    "explica",
+    "foto",
+    "cita",
+    "golpe"
+   ]
+  },
+  "TIPOS": {
+   "tipo": "tuple",
+   "valor": [
+    "gancho",
+    "tarjeta",
+    "golpe",
+    "definicion",
+    "adivina",
+    "mapa",
+    "ranking",
+    "escala",
+    "tiempo",
+    "explica",
+    "foto",
+    "cita"
+   ]
+  },
+  "TRANSICIONES": {
+   "mismo_objeto": true,
+   "orden": [
+    "primera",
+    "tarjeta",
+    "texto",
+    "adivina",
+    "completa",
+    "giro",
+    "cierre",
+    "seguida",
+    "avanza",
+    "retrocede",
+    "bucle"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "adivina": "circleopen",
+    "avanza": "slideleft",
+    "bucle": "fade",
+    "cierre": "fade",
+    "completa": "circleopen",
+    "giro": "slideup",
+    "primera": "smoothleft",
+    "retrocede": "slideright",
+    "seguida": "fade",
+    "tarjeta": "slideleft",
+    "texto": "smoothleft"
+   }
+  },
+  "TRANSICION_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "foto",
+    "cita"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "cita": "texto",
+    "foto": "tarjeta"
+   }
+  },
+  "VISUALES": {
+   "tipo": "tuple",
+   "valor": [
+    "cifra",
+    "llenado",
+    "pareja",
+    "figuras",
+    "lugar",
+    "foto"
+   ]
+  },
+  "VISUALES_DE": {
+   "mismo_objeto": true,
+   "orden": [
+    "contraste",
+    "paradoja",
+    "lugar",
+    "escala",
+    "tu",
+    "pregunta",
+    "ranking",
+    "resultado"
+   ],
+   "tipo": "dict",
+   "valor": {
+    "contraste": [
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ],
+    "escala": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "foto"
+    ],
+    "lugar": [
+     "lugar",
+     "llenado",
+     "cifra",
+     "foto"
+    ],
+    "paradoja": [
+     "pareja",
+     "figuras",
+     "cifra",
+     "foto"
+    ],
+    "pregunta": [
+     "cifra",
+     "pareja",
+     "llenado",
+     "foto"
+    ],
+    "ranking": [
+     "cifra",
+     "lugar",
+     "foto"
+    ],
+    "resultado": [
+     "cifra",
+     "pareja",
+     "figuras",
+     "foto"
+    ],
+    "tu": [
+     "figuras",
+     "llenado",
+     "pareja",
+     "cifra",
+     "foto"
+    ]
+   }
+  },
+  "colores": {
+   "tipo": "function",
+   "valor": "video.colores"
+  },
+  "reglas_gancho": {
+   "tipo": "function",
+   "valor": "express_historia.reglas_gancho"
+  },
+  "validar_estructura": {
+   "tipo": "function",
+   "valor": "express_historia.estructura"
+  },
+  "visual_del_gancho": {
+   "tipo": "function",
+   "valor": "video.visual_del_gancho"
+  }
+ },
  "historia": {
   "CARACTERES": {
    "mismo_objeto": true,
@@ -2478,7 +2873,8 @@
     "explica-largo",
     "explica-serie",
     "congreso",
-    "sabias"
+    "sabias",
+    "express_historia"
    ],
    "tipo": "dict",
    "valor": {
@@ -2552,6 +2948,18 @@
       4
      ],
      "tol": 0.22
+    },
+    "express_historia": {
+     "golpes": [
+      0,
+      5
+     ],
+     "s": 49.5,
+     "tarjetas": [
+      0,
+      0
+     ],
+     "tol": 0.15151515151515152
     },
     "historia": {
      "golpes": [
@@ -2650,6 +3058,7 @@
   "ORIGINALES": {
    "congreso": {},
    "explica": {},
+   "express_historia": {},
    "historia": {},
    "sabias": {}
   },
