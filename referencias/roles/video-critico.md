@@ -20,6 +20,7 @@ La directiva dice el modo. Cada uno trae sus insumos, su presupuesto, sus reglas
 | explica | `explica.md` + `recompensa.md` | `/explica` |
 | sabías | `sabias.md` | `/sabias` |
 | congreso | `congreso.md` | `/congreso` |
+| express-historia | `express-historia.md` | `/noticia-express-historia` |
 | largo | `largo.md` + `recompensa.md` | `/youtube-long` |
 | 3D | `3d.md` | `/video-3d` |
 

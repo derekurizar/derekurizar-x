@@ -40,6 +40,7 @@ Subcomandos:
   guion TRABAJO --check              XH1–XH5 + NX + los de video.py → locucion.json
   tiempos TRABAJO                    los de video.py + NX7 con la voz real + el rótulo a escenas.json
   entregar TRABAJO [--salida DIR]    → express-historia/<fecha>-<slug>/ (cierra el reloj, lleva evento.json y fuentes.md)
+  probar | aplicar TRABAJO --cambios '[{"escena": N, "texto": "…"}]'    un arreglo de texto, primero en una copia (el crítico)
   voz · voz-falsa · descargar · escuchar · plano · grabar · montar · revisar · producir    los de video.py
 Salida: 0 ok · 1 falla · 2 uso incorrecto (· 3 pausa por el plano en `producir`)
 """
@@ -610,6 +611,52 @@ def cmd_guion(a):
     return VD.cmd_guion(argparse.Namespace(trabajo=trabajo, check=True))
 
 
+def con_cambios(a, real):
+    """`probar` (en una copia) y `aplicar` (en el TRABAJO, con respaldo en guion.previo.json y vuelta atrás si el gate lo
+    rechaza): los cambios de video.py ([{escena, texto} | {escena, campo, valor} | {cierre}]) contra el gate de ESTE flujo
+    (`guion --check`: V, R, F, XH y NX). → 0 pasa · 1 lo rechaza · 2 mal dado."""
+    trabajo = os.path.abspath(a.trabajo)
+    try:
+        cambios = VD.leer_cambios(a.cambios)
+    except (OSError, ValueError) as ex:
+        print("FALLA --cambios ilegible: %s" % ex)
+        return 2
+    destino = trabajo
+    if not real:
+        destino = os.path.join(os.path.dirname(trabajo), "_probar-%s-%d" % (os.path.basename(trabajo), os.getpid()))
+        shutil.copytree(trabajo, destino, ignore=shutil.ignore_patterns(*VD.COPIA_SIN))
+    try:
+        rg, rk = os.path.join(destino, "guion.json"), os.path.join(destino, "ganchos.json")
+        g, gan = leer(rg), (leer(rk) if os.path.exists(rk) else None)
+        previo, previo_k = json.dumps(g, ensure_ascii=False), (json.dumps(gan, ensure_ascii=False) if gan is not None else None)
+        rc, msg, escenas = VD.aplicar_cambios(g, gan, cambios)
+        if rc:
+            print(msg)
+            return rc
+        if real:
+            escribir(os.path.join(destino, "guion.previo.json"), json.loads(previo))
+        escribir(rg, g)
+        if gan is not None:
+            escribir(rk, gan)
+        fallas = VD.fallas_de_gates(destino, os.path.abspath(__file__), ("guion",))
+        for x in fallas:
+            print("FALLA", x)
+        if real and fallas:   # el gate lo rechaza: el TRABAJO queda como estaba
+            escribir(rg, json.loads(previo))
+            if previo_k is not None:
+                escribir(rk, json.loads(previo_k))
+        if real:
+            print("aplicar: %s" % ("aplicado; el gate pasa (respaldo: guion.previo.json)" if not fallas else "el gate lo rechaza: el guion queda como estaba"))
+            if not fallas:
+                print("RETORNO %s" % json.dumps({"escenas_cambiadas": sorted(escenas or [])}, ensure_ascii=False))
+        else:
+            print("probar: %s" % ("pasa el gate" if not fallas else "el gate lo rechaza: ajusta el arreglo o dalo como mejora con esta falla"))
+        return 1 if fallas else 0
+    finally:
+        if not real:
+            shutil.rmtree(destino, ignore_errors=True)
+
+
 def cmd_tiempos(a):
     trabajo = os.path.abspath(a.trabajo)
     aplicar_extension(trabajo)
@@ -725,10 +772,16 @@ def main():
     q.add_argument("trabajo")
     q.add_argument("--check", action="store_true", required=True)
     sub.add_parser("tiempos").add_argument("trabajo")
+    for nombre in ("probar", "aplicar"):
+        q = sub.add_parser(nombre)
+        q.add_argument("trabajo")
+        q.add_argument("--cambios", required=True, help="JSON en línea o archivo: [{escena, texto} | {escena, campo, valor} | {cierre}]")
     q = sub.add_parser("entregar")
     q.add_argument("trabajo")
     q.add_argument("--salida")
     a = p.parse_args()
+    if a.cmd in ("probar", "aplicar"):
+        return con_cambios(a, a.cmd == "aplicar")
     return {"preparar": cmd_preparar, "datos": cmd_datos, "fotos": cmd_fotos, "digesto": cmd_digesto, "ganchos": cmd_ganchos,
             "cierres": cmd_cierres, "guion": cmd_guion, "tiempos": cmd_tiempos, "entregar": cmd_entregar}[a.cmd](a)
 

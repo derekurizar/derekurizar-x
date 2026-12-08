@@ -30,7 +30,8 @@ por adelantado en `design/sets3d/express/<nombre>.json`:
 `video3d.py guion --check` en 0 (M3D15–M3D19 con la vara), el crítico le da **≥ 4** en detalle, vida, realismo y
 claridad a cada mundo de cerca (un video cualquiera pide 3) y **el usuario vio su hoja y la aprobó** (`--aprobada`).
 Sin eso NX8 no deja usarla. El detalle se garantiza ahí, no en cada video. Lo que hoy no cabe en ninguna plantilla no
-sale por express: se dice, y se ofrece `/video-3d` o construir la plantilla aparte.
+sale por express en 3D: se dice, y se ofrece `/noticia-express-historia` (el mismo hecho en 2D, sobre la mesa de archivo:
+la misma verificación, sin plantilla; `referencias/flujo-express-historia.md`), `/video-3d` o construir la plantilla aparte.
 
 Todas abren de cerca y dejan el mapa del país como un momento (C3D20); solo el sismo lleva `mapa_razon` (la onda cruza
 el territorio).

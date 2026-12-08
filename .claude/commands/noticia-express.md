@@ -12,7 +12,8 @@ abras caminos que la guía no pide.
 
 1. **Preflight.** `make doctor`. Decide el **tipo** del hecho (`sismo`, `ley`, `crimen`, `desastre`) y mira si hay
    plantilla admitida: `python3 scripts/express.py plantillas <tipo>`. Si no la hay, o el hecho no es de ninguno de esos
-   tipos, **dilo y para**: ofrece `/video-3d` (lento) o construir la plantilla aparte; en express no se improvisa el
+   tipos, **dilo y para**: ofrece primero `/noticia-express-historia` (el mismo hecho en 2D, sobre la mesa de archivo:
+   no necesita plantilla), y `/video-3d` (lento) o construir la plantilla aparte; en express no se improvisa el
    mundo. Para un sismo: `python3 scripts/express.py sismo` (hora, epicentro y magnitud del USGS, como apoyo).
 2. **Preparar** (arranca el reloj). `python3 scripts/video3d.py preparar <slug> --tema "<qué pasó>" --modo express
    --musica-tema <tema de MUSICA_TEMAS> --duracion 50`; luego `python3 scripts/express.py evento <TRABAJO> --tipo <tipo>

@@ -21,9 +21,9 @@ import sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FUENTE = os.path.join(RAIZ, "scripts", "workflow_comun.js")
-WORKFLOWS = ["hilo.js", "dato.js", "investigacion.js", "video.js", "historia.js", "explica.js", "youtube.js", "plano.js", "video3d.js", "express.js"]
+WORKFLOWS = ["hilo.js", "dato.js", "investigacion.js", "video.js", "historia.js", "explica.js", "youtube.js", "plano.js", "video3d.js", "express.js", "express_historia.js"]
 INI, FIN = "// <comun>", "// </comun>"
-SOLO_NUCLEO = ("video3d.js", "express.js")   # m594: sin la verificación mecánica ni el rechequeo, que no usan
+SOLO_NUCLEO = ("video3d.js", "express.js", "express_historia.js")   # m594: sin la verificación mecánica ni el rechequeo, que no usan
 VER_INI, VER_FIN = "// <verificacion>", "// </verificacion>"
 NOTA_NUCLEO = "// Solo núcleo (armar_workflows.SOLO_NUCLEO): sin la verificación mecánica ni el rechequeo. Requiere antes del bloque: `A` (args) y `meta`.\n"
 

@@ -150,6 +150,21 @@ def main():
     rc, out = correr("cierres", T, "--check")
     ok(rc == 0, "cierres --check: los 5 cierres de la maqueta pasan F1–F9: %s" % [x for x in out.splitlines() if x.startswith("FALLA")][:2])
 
+    # ---------- el crítico prueba un arreglo antes de escribirlo (en una copia) y `aplicar` lo deshace si el gate lo rechaza ----------
+    escribir(os.path.join(T, "ganchos.json"), Gn)   # sin elegido: el guion vuelve a ser el de la maqueta (g1)
+    rc, f = gate(G)
+    ok(rc == 0, "de vuelta al guion de la maqueta: %s" % f[:2])
+    bueno = '[{"escena": 2, "texto": "La sesión del pleno terminó antes del mediodía, y solo la planilla ganadora alcanzó los votos que hacían falta ese día."}]'
+    malo = '[{"escena": 4, "texto": "Pero el cambio no es inmediato: la nueva directiva asume en enero, con el siguiente periodo de sesiones del Congreso."}]'
+    rc, out = correr("probar", T, "--cambios", bueno)
+    ok(rc == 0 and leer(os.path.join(T, "guion.json")) == G, "probar: un arreglo que pasa el gate se prueba en una copia (el TRABAJO no cambia)")
+    rc, out = correr("probar", T, "--cambios", malo)
+    ok(rc == 1 and "NX4" in out, "probar: quitar la atribución de una sola fuente lo rechaza el gate del flujo (NX4)")
+    rc, out = correr("aplicar", T, "--cambios", malo)
+    ok(rc == 1 and leer(os.path.join(T, "guion.json")) == G, "aplicar: si el gate lo rechaza, el guion queda como estaba")
+    rc, out = correr("aplicar", T, "--cambios", bueno)
+    ok(rc == 0 and "RETORNO" in out and leer(os.path.join(T, "guion.json"))["escenas"][1]["texto"].endswith("ese día."), "aplicar: el arreglo que pasa queda en el guion")
+
     # ---------- NX6 sobre lo que la mesa escribe en pantalla ----------
     ok(any("NX6" in x for x in NX.sensibles(T, [("mesa 1 golpe 1 (recorte)", "Capturan a los asesinos del caso", None)])),
        "express.sensibles: un texto del plano que llama culpable a alguien falla NX6")

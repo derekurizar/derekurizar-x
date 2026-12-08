@@ -312,6 +312,12 @@ imprime el gate (trae `tipos` con el tipo de cada escena, sin el cierre, y adem�
     una escena revierte **solo esa escena** (su texto de `guion.aprobado.json`, con `aplicar`); una mejora de
     precisión (H-C5) se queda aunque confunda.
 
+## Modo express (`/noticia-express-historia`)
+
+Si la directiva dice MODO express (una noticia de última hora en mesa de archivo, ≤ 60 s): lee **solo**
+`referencias/roles/historia-guionista/express.md`. Ese modo no usa este núcleo: no hay actos, promesa ni narración de
+corrido.
+
 ## Modo serie (una parte de `/serie`)
 
 Si la directiva dice MODO SERIE (escribes una parte de `/serie`): lee `referencias/roles/historia-guionista/serie.md`

@@ -217,6 +217,7 @@ def main():
     youtube_workflow()
     video3d_workflow()
     express_workflow()
+    express_historia_workflow()
     return fin(quiet)
 
 
@@ -395,6 +396,28 @@ def express_workflow():
         a_mano = sorted(set(re.findall(r"'([a-z_]+)'", m.group(1))) & tipos)
         if len(a_mano) >= 2:
             err("W16 express.js lista tipos del vocabulario a mano (%s): el director lee la plantilla y el digesto" % ", ".join(a_mano))
+
+
+def express_historia_workflow():
+    """W17: express_historia.js frente a scripts/express.py (la duración) y scripts/express_historia.py (las escenas)."""
+    src = fuente("express_historia.js", opcional=True)
+    if not src:
+        return
+    try:
+        import express as NX
+        import express_historia as XH
+    except Exception as ex:  # noqa: BLE001
+        err("W17 no se pudo importar scripts/express_historia.py: %s" % ex)
+        return
+    for nombre, py in {"DURACION_MIN_S": NX.DURACION_S[0], "DURACION_MAX_S": NX.DURACION_S[1], "TECHO_REAL_S": NX.TECHO_REAL_S,
+                       "ESCENAS_MIN": XH.ESCENAS[0], "ESCENAS_MAX": XH.ESCENAS[1]}.items():
+        m = re.search(r"\b%s = ([\d.]+)" % nombre, src)
+        if not m:
+            err("W17 express_historia.js: no se encontró `%s = N`" % nombre)
+        elif float(m.group(1)) != float(py):
+            err("W17 express_historia.js %s = %s ≠ %s en los scripts" % (nombre, m.group(1), py))
+    if re.search(r"video3d\.py|plantilla", src):
+        err("W17 express_historia.js menciona video3d.py o una plantilla: la noticia en mesa no tiene mundo 3D")
 
 
 def youtube_workflow():
