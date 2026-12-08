@@ -68,6 +68,7 @@ ANCLAS = [
     (r"\bS1\b", "referencias/flujo-sabias.md"),
     (r"\bD1\b", "referencias/flujo-departamento.md"),
     (r"\bCG1\b", "referencias/flujo-congreso.md"),
+    (r"\bXH1\b", "referencias/flujo-express-historia.md"),
     (r"\bCA1\b", "referencias/flujo-carrusel.md"),
     (r"\bAN1\b", "referencias/flujo-analisis.md"),
     (r"\bAG1\b", "referencias/flujo-agenda.md"),

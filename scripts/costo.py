@@ -126,7 +126,7 @@ def runs_disponibles(proyecto):
 
 # ---------- la pieza de cada corrida (m338, m351, m359, m362) ----------
 # Prefijos de las carpetas de sesión por flujo (sesiones/<prefijo>-<slug>); `video` vive en sesiones/<slug>/video.
-PREFIJOS_TRABAJO = ("video3d", "historia", "serie", "explica", "sabias", "congreso", "departamento", "youtube", "carrusel",
+PREFIJOS_TRABAJO = ("video3d", "express", "historia", "serie", "explica", "sabias", "congreso", "departamento", "youtube", "carrusel",
                     "noticias", "video", "dato", "hilo", "investigacion")
 
 

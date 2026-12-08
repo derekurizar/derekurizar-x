@@ -13,6 +13,9 @@ Sin noticieros: el usuario no los publica (2026-11-03) y `/noticias` y `/semana`
   (`youtube`, de `/youtube-long`).
 - **B · pieza corta**, 19:30: «¿Sabías que…?» o departamento.
 - **C · carrusel** (opcional), 13:00.
+- **Extra · noticia express** (`/noticia-express` y `/noticia-express-historia`; registro con `modo: express`,
+  `agenda.EXTRAS`): no ocupa espacio ni cuenta para el tope; `agenda.py hoy` la lista aparte con su hora de corte y se
+  publica en cuanto está.
 
 Como máximo 2 videos al día; cada video va a las cuatro plataformas en 9:16, con su 4:5 al feed. **Salvo las series
 (2026-12-05)**: una parte de una serie nueva (`/serie` o serie 3D) va a TikTok, Instagram y Facebook, **nunca a YouTube**,

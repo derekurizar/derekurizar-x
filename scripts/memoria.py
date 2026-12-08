@@ -61,6 +61,10 @@
 --congreso <congreso/<fecha>-<slug>> [--estado listo|incompleto] [--dry-run]
   memoria/congreso.json → congreso[] {id (= congreso-<slug>), slug, fecha, ruta, iniciativa, ley, votacion, nombrados,
   paleta, musica, duracion_s, creditos_voz, estado, frases}; el mismo slug reemplaza (conserva «publicado»).
+--express-historia <express-historia/<fecha>-<slug>> [--estado listo|incompleto] [--dry-run]
+  memoria/express_historia.json → express_historia[] {id (= express-<slug>), slug, tema, fecha, ruta, modo (= express: un
+  extra en /agenda), evento {tipo, que, cuando, donde, corte, minutos}, paleta, musica, duracion_s, creditos_voz, estado,
+  frases}; el mismo slug reemplaza (conserva «publicado»). Una maqueta (fixture) no se registra.
 --video3d <videos3d/<fecha>-<slug>> [--estado listo|incompleto] [--dry-run]
   memoria/videos3d.json → videos3d[] {id (= video3d-<slug>), slug, tema, fecha, ruta, estilo, motor, set, idea_visual,
   gancho {id, familia, texto}, cierre {id, final}, paleta, musica, duracion_s, creditos_voz, desde, estado}; registrar
@@ -187,6 +191,12 @@ VACIO_CONGRESO = {
     "_comentario": "Registro de videos de /congreso (una ley del Congreso en menos de un minuto). Lo escribe SOLO scripts/memoria.py --congreso <congreso/<fecha>-<slug>>; scripts/congreso.py lo lee para rotar la familia del gancho, el cierre y la paleta. estado: listo | publicado | incompleto.",
     "congreso": [],
 }
+EXPRESS_HISTORIA = os.path.join(RAIZ, "memoria", "express_historia.json")
+VACIO_EXPRESS_HISTORIA = {
+    "version": 1,
+    "_comentario": "Registro de videos de /noticia-express-historia (un hecho que acaba de pasar, en 2D sobre la mesa de archivo, ≤ 60 s). Lo escribe SOLO scripts/memoria.py --express-historia <express-historia/<fecha>-<slug>>. modo: express (en /agenda es un extra, fuera del tope de videos al día). evento.corte: hasta qué hora valen los datos preliminares. estado: listo | publicado | incompleto.",
+    "express_historia": [],
+}
 CARRUSELES = os.path.join(RAIZ, "memoria", "carruseles.json")
 VACIO_CARRUSELES = {
     "version": 1,
@@ -221,7 +231,7 @@ REGISTRO_COSTO = {"hilo": ("HILOS", "hilos"), "dato": ("DATOS", "datos"), "inves
                   "video": ("VIDEOS", "videos"), "departamento": ("VIDEOS", "videos"), "historia": ("HISTORIAS", "historias"),
                   "explica": ("EXPLICACIONES", "explicaciones"), "sabias": ("SABIAS", "sabias"), "congreso": ("CONGRESO", "congreso"),
                   "video3d": ("VIDEOS3D", "videos3d"), "serie": ("SERIES", "series"), "youtube": ("YOUTUBE", "videos"),
-                  "carrusel": ("CARRUSELES", "carruseles")}
+                  "carrusel": ("CARRUSELES", "carruseles"), "express_historia": ("EXPRESS_HISTORIA", "express_historia")}
 FLUJOS_COSTO = tuple(REGISTRO_COSTO)
 FUENTES = os.path.join(RAIZ, "memoria", "fuentes.json")
 VACIO_DATOS = {
@@ -883,6 +893,46 @@ def registrar_video3d(d, estado, dry_run=False):
     return 0
 
 
+def registrar_express_historia(d, estado, dry_run=False):
+    """--express-historia DIR: registra en memoria/express_historia.json la noticia express en mesa entregada en DIR
+    (express-historia/<fecha>-<slug>, con el guion.json de entrega de scripts/express_historia.py entregar)."""
+    ruta = os.path.normpath(os.path.relpath(os.path.abspath(d), RAIZ)) if os.path.isabs(d) else os.path.normpath(d)
+    g = leer(os.path.join(RAIZ, ruta, "guion.json"), obligatorio=False)
+    if not g or g.get("tipo") != "express_historia" or not g.get("id"):
+        print("ERROR: %s no tiene guion.json de entrega de /noticia-express-historia (scripts/express_historia.py entregar)" % ruta, file=sys.stderr)
+        return 1
+    if g.get("fixture") and not dry_run:   # regla de oro 7: una maqueta nunca entra a la memoria
+        print("ERROR: %s es una maqueta (fixture): no se registra" % ruta, file=sys.stderr)
+        return 1
+    fv = frases_video(g)
+    frases = {k: fv.get(k) for k in ("gancho", "cierre", "cierre_tipo", "cierre_forma", "cierre_mecanismo", "visual", "familia", "aperturas")}
+    frases.update(eleccion_video(g))
+    reg = {"id": g["id"], "slug": g["slug"], "tema": g.get("tema", ""), "fecha": g["fecha"], "ruta": ruta, "modo": g.get("modo") or "express",
+           "evento": g.get("evento") or {}, "paleta": g["paleta"], "musica": g["musica"], "duracion_s": g["duracion_s"],
+           "creditos_voz": g.get("creditos_voz"), "estado": estado, "frases": frases}
+    ms = leer(EXPRESS_HISTORIA, obligatorio=False) or json.loads(json.dumps(VACIO_EXPRESS_HISTORIA))
+    previos = [i for i, v in enumerate(ms["express_historia"]) if v.get("slug") == reg["slug"]]
+    if previos:
+        if ms["express_historia"][previos[0]].get("estado") == "publicado" and estado == "listo":
+            reg["estado"] = "publicado"
+        ms["express_historia"][previos[0]] = reg
+    else:
+        ms["express_historia"].append(reg)
+    ms["express_historia"].sort(key=lambda v: (v["fecha"], v["id"]))
+    ev = reg["evento"]
+    print("noticia express (mesa) %s · %s · %.0f s%s · cierre %s · %s" % (reg["id"], ev.get("tipo"), reg["duracion_s"],
+                                                                        " · datos a las %s" % str(ev["corte"])[11:] if ev.get("corte") else "",
+                                                                        frases["cierre_forma"], reg["estado"]))
+    print(linea_eleccion(frases))
+    if dry_run:
+        print("[dry-run] no se escribió nada")
+        return 0
+    escribir(EXPRESS_HISTORIA, ms)
+    print("escrito memoria/express_historia.json (%d)" % len(ms["express_historia"]))
+    marcar_agenda("express_historia", reg["id"], ruta, tema=reg["tema"], slug=reg["slug"], fixture=bool(g.get("fixture")))
+    return 0
+
+
 def registrar_congreso(d, estado, dry_run=False):
     """--congreso DIR: registra en memoria/congreso.json el video de /congreso entregado en DIR (congreso/<fecha>-<slug>,
     con el guion.json de entrega de scripts/congreso.py entregar)."""
@@ -1282,6 +1332,7 @@ def main():
     g.add_argument("--informes", nargs="?", const="", metavar="TEMA", help="lista los informes de memoria/informes.json (/investigacion) y el siguiente N.º; con TEMA filtra")
     g.add_argument("--video", metavar="DIR", help="registra el video de /video entregado en DIR (hilos/<fecha>-<slug>/video) en memoria/videos.json")
     g.add_argument("--congreso", metavar="DIR", help="registra el video de /congreso entregado en DIR (congreso/<fecha>-<slug>) en memoria/congreso.json")
+    g.add_argument("--express-historia", dest="express_historia", metavar="DIR", help="registra la noticia express en mesa entregada en DIR (express-historia/<fecha>-<slug>) en memoria/express_historia.json")
     g.add_argument("--video3d", metavar="DIR", help="registra el video de /video-3d entregado en DIR (videos3d/<fecha>-<slug>) en memoria/videos3d.json")
     g.add_argument("--sabias", metavar="DIR", help="registra el «¿Sabías que…?» de /sabias entregado en DIR (datos/<fecha>-<slug>/video) en memoria/sabias.json")
     g.add_argument("--historia", metavar="DIR", help="registra la historia de /historia entregada en DIR (historias/<fecha>-<slug>) en memoria/historias.json")
@@ -1338,6 +1389,8 @@ def main():
         return registrar_sabias(a.sabias, a.estado, a.dry_run)
     if a.congreso:
         return registrar_congreso(a.congreso, a.estado, a.dry_run)
+    if a.express_historia:
+        return registrar_express_historia(a.express_historia, a.estado, a.dry_run)
     if a.historia:
         return registrar_historia(a.historia, a.estado, a.dry_run)
     if a.explica:

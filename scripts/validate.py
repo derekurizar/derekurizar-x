@@ -63,6 +63,9 @@ Comprueba:
      lo revisa scripts/metricas.py (revisar)
   M11 memoria/mejoras.json (si existe; mejoras al framework de cada video): campos, ids únicos mNNN, flujo conocido,
      estado pendiente|hecha|descartada, archivo relativo a la raíz
+  M23 memoria/express_historia.json (si existe; /noticia-express-historia): campos, ids únicos, estado, paleta, música, modo
+     express, evento con tipo, qué y cuándo, duración ≤ 60 s, la entrega (guion.json de tipo express_historia, caption.md,
+     fuentes.md, evento.json) y aviso si falta el mp4
   M22 memoria/costos.json (si existe; lo medido por costo.py --registrar, vía memoria.py --costo): campos de cada corrida
      (pieza, flujo, run, fecha, minutos, agentes, tokens.total), run único, flujo de memoria.FLUJOS_COSTO, fecha
      AAAA-MM-DD, números válidos (también `minutos_activos` ≥ 0 y `minutos_producir` > 0 si vienen, m590), entrega relativa
@@ -764,6 +767,49 @@ def validar_video3d(paletas):
             warn("M21 videos3d[%d] %s/video.mp4 no está (fuera de git: se regenera con /video-3d)" % (i, r))
 
 
+def validar_express_historia(paletas):
+    """M23 memoria/express_historia.json (registro de /noticia-express-historia: la noticia express en mesa de archivo)."""
+    rel_mem = "memoria/express_historia.json"
+    if not os.path.exists(os.path.join(RAIZ, rel_mem)):  # ausente = ok: memoria.py --express-historia lo crea con la primera
+        return
+    d = cargar(rel_mem) or {}
+    musica = {p.get("id") for p in (cargar("design/musica/catalogo.json") or {}).get("pistas", [])}
+    ids = set()
+    for i, v in enumerate(d.get("express_historia", [])):
+        for campo in ("id", "slug", "fecha", "ruta", "modo", "evento", "paleta", "musica", "duracion_s", "estado", "frases"):
+            if campo not in v:
+                err("M23 express_historia[%d] sin %s" % (i, campo))
+        if v.get("id") in ids:
+            err("M23 express_historia: id repetido %s" % v.get("id"))
+        ids.add(v.get("id"))
+        if v.get("estado") not in ("listo", "publicado", "incompleto"):
+            err("M23 express_historia[%d] estado %r" % (i, v.get("estado")))
+        if v.get("modo") != "express":
+            err("M23 express_historia[%d] modo %r: es «express» (un extra en /agenda)" % (i, v.get("modo")))
+        ev = v.get("evento") if isinstance(v.get("evento"), dict) else {}
+        for campo in ("tipo", "que", "cuando"):
+            if not ev.get(campo):
+                err("M23 express_historia[%d] evento sin %s" % (i, campo))
+        if paletas and v.get("paleta") not in paletas:
+            err("M23 express_historia[%d] paleta %r desconocida" % (i, v.get("paleta")))
+        if v.get("musica") not in musica:
+            err("M23 express_historia[%d] música %r no está en el catálogo" % (i, v.get("musica")))
+        if isinstance(v.get("duracion_s"), (int, float)) and v["duracion_s"] > 60.5:
+            err("M23 express_historia[%d] dura %.1f s: una noticia express va en ≤ 60 s (NX7)" % (i, v["duracion_s"]))
+        r = str(v.get("ruta", ""))
+        if os.path.isabs(r):
+            err("M23 express_historia[%d] la ruta debe ser relativa a la raíz" % i)
+            continue
+        for f in ("guion.json", "caption.md", "fuentes.md", "evento.json"):
+            if not os.path.exists(os.path.join(RAIZ, r, f)):
+                err("M23 express_historia[%d] %s sin %s" % (i, r, f))
+        g = cargar(os.path.join(r, "guion.json")) if os.path.exists(os.path.join(RAIZ, r, "guion.json")) else {}
+        if g and g.get("tipo") != "express_historia":
+            err("M23 express_historia[%d] %s/guion.json no es de /noticia-express-historia (tipo %r)" % (i, r, g.get("tipo")))
+        if not os.path.exists(os.path.join(RAIZ, r, "video.mp4")):
+            warn("M23 express_historia[%d] %s/video.mp4 no está (fuera de git)" % (i, r))
+
+
 def validar_congreso(paletas):
     """M19 memoria/congreso.json (registro de /congreso)."""
     rel_mem = "memoria/congreso.json"
@@ -878,7 +924,7 @@ def validar_explicaciones(paletas):
             warn("M12 explicaciones[%d] %s/video.mp4 no está (fuera de git: se regenera con /explica)" % (i, r))
 
 
-FLUJOS_MEJORA = ("video", "noticias", "historia", "explica", "sabias", "carrusel", "analisis", "serie", "congreso", "youtube", "video3d")   # «noticias»: mejoras históricas (flujo retirado el 2026-11-14)
+FLUJOS_MEJORA = ("video", "noticias", "historia", "explica", "sabias", "carrusel", "analisis", "serie", "congreso", "youtube", "video3d", "express_historia")   # «noticias»: mejoras históricas (flujo retirado el 2026-11-14)
 
 
 def validar_agendas():
@@ -1071,6 +1117,7 @@ def main():
     validar_sabias(paletas)
     validar_video3d(paletas)
     validar_congreso(paletas)
+    validar_express_historia(paletas)
     validar_carruseles(paletas)
     validar_mejoras()
     validar_costos()

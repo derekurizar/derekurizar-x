@@ -108,8 +108,9 @@ ROTACION_CORTAS = ("sabias",)                                      # lo que llen
 # flujos retirados cuyo registro sigue en el inventario (sus publicaciones están medidas en memoria/metricas.json) pero
 # que nunca se programan: /noticias se retiró el 2026-11-14
 RETIRADOS = ("noticias",)
-# piezas que no ocupan espacio ni cuentan para AG1 (≤ 2 videos al día): el modo `express` de /video-3d, una noticia de
-# última hora que se publica en cuanto está lista (usuario, 2026-11-30; referencias/flujo-express.md)
+# piezas que no ocupan espacio ni cuentan para AG1 (≤ 2 videos al día): el modo `express` de /video-3d y el de
+# /noticia-express-historia (su registro propio, también con `modo: express`), una noticia de última hora que se publica en
+# cuanto está lista (usuario, 2026-11-30 y 2026-12-08; referencias/flujo-express.md, referencias/flujo-express-historia.md)
 EXTRAS = ("express",)
 # estilos de la descripción de Facebook (rotan; /analyze-improve compara cuál funciona). Ninguno pide comentar, compartir ni
 # etiquetar (F4: Meta lo penaliza)
@@ -130,6 +131,7 @@ REGISTROS = (("videos.json", "videos", "video", "ruta_video"), ("historias.json"
              ("sabias.json", "sabias", "sabias", "ruta"), ("congreso.json", "congreso", "congreso", "ruta"),
              ("explicaciones.json", "explicaciones", "explica", "ruta"),
              ("carruseles.json", "carruseles", "carrusel", "ruta"), ("videos3d.json", "videos3d", "video3d", "ruta"),
+             ("express_historia.json", "express_historia", "express_historia", "ruta"),   # siempre extra (modo express): no se programa
              ("youtube.json", "videos", "youtube", "carpeta"))   # los largos: estado «publicable» (largos_publicables)
 DIAS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 STOP = set("de del la el los las en y a o que un una al lo se por para con como su sus es guatemala historia maqueta publica "

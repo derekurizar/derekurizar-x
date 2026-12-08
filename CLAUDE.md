@@ -26,7 +26,7 @@ carga cada agente de cada corrida: aquí van solo las reglas, las decisiones del
 | `/congreso [<iniciativa N>\|<tema>]` | Una ley del Congreso en < 1 min: qué buscaba, los votos frente al umbral, diputados de cada lado | `flujo-congreso.md` | `congreso/<fecha>-<slug>/` · `congreso.json` |
 | `/video-3d <tema\|desde:<pieza>>` | La maqueta que vuela: de 45 s a 3 min (una parte de serie, hasta 6 min), 100 % en 3D, cuando el lugar o el mecanismo se entienden viéndolos moverse; tantos mundos (tramos), eventos y escenas como la historia necesite | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` |
 | `/pueblo-100 [tema]` · `/relieve [tema]` | Las sagas de `/video-3d`: «si Guatemala fuera un pueblo de 100» y el mapa de un dato (22 departamentos o los municipios de UNO); sin tema buscan, verifican y producen; la escena la elige la forma del dato | `flujo-video3d.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
-| `/noticia-express <qué pasó>` | Un hecho que acaba de pasar (sismo, ley, crimen, desastre) en un video 100 % 3D de ≤ 60 s: verificado, lo preliminar con su hora de corte, sobre una plantilla ya aprobada; una sola parada (gancho y cierre) | `flujo-express.md` | `videos3d/<fecha>-<slug>/` · `videos3d.json` (`modo`) |
+| `/noticia-express <qué pasó>` · `/noticia-express-historia <qué pasó>` | Un hecho que acaba de pasar en ≤ 60 s, verificado y con la hora de corte de lo preliminar; una sola parada. El primero, 100 % 3D sobre una plantilla aprobada; el segundo, 2D en mesa de archivo, cualquier hecho | `flujo-express.md` · `flujo-express-historia.md` | `videos3d.json` (`modo`) · `express-historia/<fecha>-<slug>/` · `express_historia.json` |
 | `/youtube-long <serie\|ultima>` | Una serie entregada → UN video 16:9 de 8–20 min, lo único de la serie que va a YouTube: un montaje que reutiliza la voz grabada | `flujo-youtube.md` | `series/<fecha>-<slug>/youtube/` · `youtube.json` |
 | `/inyectar-anuncio <slug\|ultimo\|carpeta> anuncio:<marca\|libre>` | Una pausa de anuncio de 6–10 s a la mitad de un video ya entregado (mesa o 3D), con la misma voz; guarda la versión sin anuncio | `flujo-anuncio.md` | `<entrega>/sin_anuncio/` · `anuncio.json` |
 | `/carrusel <slug\|ultimo\|carpeta> [9:16]` | 5–10 láminas 4:5 y su 9:16 desde un hilo o un dato; sin voz, créditos ni agentes | `flujo-carrusel.md` | `<original>/carrusel/` · `carruseles.json` |
@@ -152,6 +152,7 @@ Mandan sobre el criterio de cualquier agente. La fecha dice desde cuándo; la gu
 - **2026-11-30 · /noticia-express**: un hecho, no un noticiero. Siempre 3D y bien detallado (plantillas de escenario
   que el usuario aprueba una vez); el hecho central con 1 fuente oficial o 2 medios de grupos distintos; lo de una sola
   fuente, atribuido y «Preliminar» con su hora de corte; gancho y cierre en una sola parada; extra en `/agenda` (NX1–NX10).
+  **2026-12-08 · /noticia-express-historia**: su versión 2D; foto siempre en el cuadro 0 (XH1–XH5).
 
 - **2026-11-30 · anuncios**: solo si el usuario escribe `anuncio:<marca>` o `anuncio:libre` (el «sin anunciante» tampoco entra
   solo); una pausa de 6–10 s a la mitad, con el amarillo que es solo suyo; nunca en videos de menos de 60 s; se guarda

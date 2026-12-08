@@ -98,7 +98,8 @@ TRANSICION = 0.3   # = video.TRANSICION (sin importar video.py: este script no d
 REGISTROS = (("videos.json", "videos", "video", "ruta_video"), ("historias.json", "historias", "historia", "ruta"),
              ("noticias.json", "noticieros", "noticias", "ruta"),   # histórico: /noticias se retiró el 2026-11-14 (12 publicaciones medidas)
              ("sabias.json", "sabias", "sabias", "ruta"), ("explicaciones.json", "explicaciones", "explica", "ruta"),
-             ("congreso.json", "congreso", "congreso", "ruta"), ("videos3d.json", "videos3d", "video3d", "ruta"))
+             ("congreso.json", "congreso", "congreso", "ruta"), ("videos3d.json", "videos3d", "video3d", "ruta"),
+             ("express_historia.json", "express_historia", "express_historia", "ruta"))
 VENTANA_DIAS = (-1, 6)       # publicada entre un día antes y seis después del registro
 # Las partes de /serie (memoria/series.json → una pieza por parte entregada, flujo «serie», id <serie>-parte-N: el mismo
 # que usa /agenda) y los largos de /youtube-long (memoria/youtube.json, flujo «youtube») se publican días o semanas
@@ -578,6 +579,8 @@ def escenas_de(p):
         cand.append("sesiones/congreso-%s/escenas.json" % p["slug"])
     elif p["flujo"] == "explica":
         cand.append("sesiones/explica-%s/escenas.json" % p["slug"])
+    elif p["flujo"] == "express_historia":
+        cand.append("sesiones/express-%s/escenas.json" % p["slug"])
     guion = leer(os.path.join(RAIZ, p["ruta"] or "", "guion.json")) or {}
     por_n = {int(e.get("n") or k): e for k, e in enumerate(guion.get("escenas") or [], 1)}
     fuente = next((c for c in cand if os.path.exists(os.path.join(RAIZ, c))), None)
@@ -1017,7 +1020,7 @@ def rendimiento_facebook(M=None):
                 "distribucion": mediana([x["dist"] for x in xs]), "piezas": [x["pieza"] for x in xs]} for e, xs in tabla.items()}
 
 
-FLUJO_AGENDA = {"explica": "explica", "historia": "historia", "video": "video", "sabias": "sabias", "congreso": "congreso", "video3d": "video3d"}
+FLUJO_AGENDA = {"explica": "explica", "historia": "historia", "video": "video", "sabias": "sabias", "congreso": "congreso", "video3d": "video3d", "express_historia": "express_historia"}
 
 
 def pct(v):
