@@ -256,6 +256,32 @@
    "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
   },
   {
+   "tipo": "caballo",
+   "grupo": "animal",
+   "cuando": "un caballo que camina, trota o pasta: el campo, el transporte de antes, la finca, la historia",
+   "alto_m": 1.95,
+   "contiene": [
+    "cuello largo y arqueado con crin",
+    "cabeza larga de orejas en punta",
+    "patas largas y finas",
+    "cola larga",
+    "color por instancia"
+   ]
+  },
+  {
+   "tipo": "cerdo",
+   "grupo": "animal",
+   "cuando": "un cerdo de patio que hoza, camina o está echado: la crianza de traspatio, el mercado, la economía familiar",
+   "alto_m": 0.66,
+   "contiene": [
+    "cuerpo de barril y patas cortas",
+    "hocico chato",
+    "orejas caídas",
+    "cola enroscada",
+    "color por instancia"
+   ]
+  },
+  {
    "tipo": "jaguar",
    "grupo": "animal",
    "cuando": "un jaguar adulto que camina, trota, bebe o está echado: la selva de Petén, un área protegida, la fauna en peligro",
@@ -269,6 +295,42 @@
    "traje": "jaguar",
    "titulo": "Jaguar (Panthera onca) de Guatemala",
    "estado": "verificada"
+  },
+  {
+   "tipo": "mula",
+   "grupo": "animal",
+   "cuando": "una mula de carga que camina o espera: el camino real, el comercio de antes, la carga, la montaña",
+   "alto_m": 1.85,
+   "contiene": [
+    "orejas largas",
+    "cuello corto con crin",
+    "cuerpo compacto",
+    "color por instancia"
+   ]
+  },
+  {
+   "tipo": "perro",
+   "grupo": "animal",
+   "cuando": "un perro mediano de calle (un chucho): el barrio, el pueblo, la casa; camina, trota, come o está echado",
+   "alto_m": 0.76,
+   "contiene": [
+    "orejas en punta y hocico largo",
+    "cuerpo delgado de patas largas",
+    "cola hacia arriba",
+    "color por instancia"
+   ]
+  },
+  {
+   "tipo": "vaca",
+   "grupo": "animal",
+   "cuando": "una vaca de campo que pasta, camina o está echada: la ganadería, el potrero, la leche, la deforestación por ganado",
+   "alto_m": 1.5,
+   "contiene": [
+    "cuerpo de barril y lomo recto",
+    "cabeza larga con cuernos cortos",
+    "blanca con manchas",
+    "cola con mechón"
+   ]
   }
  ]
 }

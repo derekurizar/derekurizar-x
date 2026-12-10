@@ -1,0 +1,13 @@
+{
+  "titulo": "Personajes 3D · animales domésticos",
+  "sub": "Perro, vaca, caballo, mula y cerdo sobre el kit de fauna: genéricos (sin raza afirmada), a escala, con las poses quieto, caminar, trotar, comer y echado. El pelaje liso cambia de color por instancia.",
+  "columnas": 2,
+  "tiras": [
+    {"rotulo": "Perro y cerdo", "figuras": ["perro", "perro@perfil", "cerdo", "cerdo@perfil:comer"], "vista": "frente", "paso": 1.5},
+    {"rotulo": "Vaca", "figuras": ["vaca", "vaca@perfil:comer"], "vista": "frente"},
+    {"rotulo": "Caballo y mula", "figuras": ["caballo", "mula"], "vista": "frente"},
+    {"rotulo": "Caminando · con una persona, a escala", "figuras": ["caballo@camina", "campesino@camina", "perro@camina"], "vista": "frente", "paso": 2.2},
+    {"rotulo": "Echados y otros colores", "figuras": ["perro@frente:echado", "perro", "perro", "cerdo@frente:echado"], "vista": "frente", "paso": 1.4},
+    {"rotulo": "De perfil", "figuras": ["caballo@perfil", "vaca@perfil"], "vista": "frente"}
+  ]
+}

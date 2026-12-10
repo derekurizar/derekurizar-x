@@ -20,7 +20,14 @@
 (function (MAQ) {
   const TAU = 2 * Math.PI, POSES = ["quieto", "caminar", "trotar", "comer", "echado"];
   const fr = (x) => x - Math.floor(x);
-  function cuadrupedo(plan) {
+  // `dx` del plan: corre todo el animal a lo largo (para que su caja quede centrada en el origen)
+  const mover = (p, dx) => { const f = (a) => a.map((r) => [r[0] + dx].concat(r.slice(1))), q = Object.assign({}, p, { dx: 0 });
+    q.tronco = f(p.tronco); q.cuello = f(p.cuello); q.cola = f(p.cola);
+    for (const k of ["hombro", "codo", "cadera", "corva"]) q[k] = [p[k][0] + dx].concat(p[k].slice(1));
+    if (p.pie_x !== undefined) q.pie_x = p.pie_x + dx;
+    return q; };
+  function cuadrupedo(plan0) {
+    const plan = plan0.dx ? mover(plan0, plan0.dx) : plan0;
     const H = plan.hombro, CD = plan.codo, CA = plan.cadera, CV = plan.corva, CL = plan.cola, NK = plan.cuello;
     const grupos = {
       cuerpo: { pivote: [0, 0, 0] },
@@ -35,13 +42,15 @@
     };
     return {
       medidas: plan.medidas, poses: POSES, grupos, plan,
+      // `tintes` (nombres de la paleta): el pelaje liso toma el color de la instancia (un perro, un caballo de otro color)
+      variantes(ctx) { return (plan.tintes || ["blanco"]).map((n) => MAQ.FORMA.color(ctx, n)); },
       partes(ctx) {
-        const Fm = MAQ.FORMA, TL = MAQ.TELA, T = ctx.THREE, C = (n) => Fm.color(ctx, n), out = [];
-        const pon = (geo, col, grupo, mas) => out.push(Fm.parte(geo, geo.attributes && geo.attributes.color ? new T.Color(1, 1, 1) : col && col.isColor ? col : C(col), grupo, mas));
+        const Fm = MAQ.FORMA, TL = MAQ.TELA, T = ctx.THREE, C = (n) => Fm.color(ctx, n), out = [], blanco = new T.Color(1, 1, 1);
+        const pon = (geo, col, grupo, mas) => { const tin = col === "tinte"; out.push(Fm.parte(geo, tin || (geo.attributes && geo.attributes.color) ? blanco : col && col.isColor ? col : C(col), grupo, tin ? Object.assign({ tinte: true }, mas) : mas)); };
         const pj = plan.pelaje(C, TL), cel = plan.celda || 0.01;
         // una malla con pelaje: la rejilla se calcula por el tamaño de la celda
         const piel = (anillos, grupo, motivo, op = {}) => {
-          if (!motivo) { pon(Fm.malla(T, anillos, Object.assign({ seg: 14, sub: 3, frente: [0, 1, 0] }, op)), pj.liso, grupo); return; }
+          if (!motivo) { pon(Fm.malla(T, anillos, Object.assign({ seg: 14, sub: 3, frente: [0, 1, 0] }, op)), op.color || pj.liso, grupo, op.mas); return; }
           let largo = 0, rmax = 0; for (let k = 0; k < anillos.length; k++) { const a = anillos[k]; rmax = Math.max(rmax, a.rz); if (k) largo += Math.hypot(a.c[0] - anillos[k - 1].c[0], a.c[1] - anillos[k - 1].c[1]); }
           const c2 = op.celda || cel, seg = Math.max(10, Math.min(128, Math.round(6.6 * rmax / c2))), sub = Math.max(1, Math.min(40, Math.ceil(largo / (c2 * (anillos.length - 1)))));
           pon(Fm.malla(T, anillos, Object.assign({ frente: [0, 1, 0] }, op, { seg, sub, motivo })), pj.liso, grupo);
@@ -50,7 +59,7 @@
         // el tronco: de la grupa al pecho
         piel(plan.tronco.map((a) => ({ c: [a[0], a[1], 0], rz: a[2], rx: [a[3], a[4]] })), "lomo", pj.tronco, { tapa0: true, tapa1: true });
         piel(NK.map((a) => ({ c: [a[0], a[1], 0], rz: a[2], rx: [a[3] || a[2], a[4] || a[2]] })), "cuello", pj.tronco);
-        for (const q of plan.cabeza(K)) out.push(q);
+        for (const q of (typeof plan.cabeza === "function" ? plan.cabeza(K) : cabeza(plan.cabeza, K, NK[NK.length - 1]))) out.push(q);
         // las patas: brazo y antebrazo, muslo y pierna, cada una con su garra
         const g = plan.garra;
         for (const [s, sg] of [["d", 1], ["i", -1]]) {
@@ -119,5 +128,32 @@
       },
     };
   }
-  MAQ.FAUNA = { cuadrupedo, POSES };
+  // LA CABEZA GENÉRICA de un cuadrúpedo, desde el final del cuello: {largo, ancho, alto, hocico (su radio), cae (cuánto
+  // baja la punta), orejas: {tipo: redonda | punta | caida | larga, alto, x}, cuernos: {largo, color}, nariz, ojo,
+  // color (por defecto el liso del pelaje), hocico_color}
+  function cabeza(c, K, cuello) {
+    const { T, Fm, C, pj } = K, out = [], x0 = cuello[0] - c.largo * 0.12, y0 = cuello[1] + (c.sube || 0), L = c.largo, cae = c.cae === undefined ? L * 0.22 : c.cae, base = c.color || pj.liso;
+    const blanco = new T.Color(1, 1, 1), pon = (geo, col, mas) => { const tin = col === "tinte"; out.push(Fm.parte(geo, tin || geo.attributes.color ? blanco : col && col.isColor ? col : C(col), "cabeza", tin ? Object.assign({ tinte: true }, mas) : mas)); };
+    const an = (f, rz, a, b) => ({ c: [x0 + L * f, y0 - cae * f * f, 0], rz, rx: [a, b] }), w = c.ancho / 2, h = c.alto / 2, r = c.hocico;
+    const anillos = [an(0, w * 0.6, h * 0.62, h * 0.6), an(0.22, w, h, h * 0.96), an(0.42, w * 0.98, h * 0.94, h), an(0.62, (w + r) / 2, (h + r) * 0.42, (h + r) * 0.5), an(0.84, r * 1.04, r * 0.82, r * 0.96), an(1, r * 0.8, r * 0.6, r * 0.74)];
+    if (pj.cabeza) pon(Fm.malla(T, anillos, { seg: 48, sub: 6, frente: [0, 1, 0], tapa0: true, tapa1: true, motivo: pj.cabeza }), blanco);
+    else pon(Fm.malla(T, anillos, { seg: 16, sub: 3, frente: [0, 1, 0], tapa0: true, tapa1: true }), base);
+    const px = x0 + L, py = y0 - cae;
+    pon(Fm.esfera(T, [r * 0.42, r * 0.4, r * 0.56], [px + r * 0.1, py + r * 0.12, 0], { seg: [8, 6] }), c.nariz || "nariz");
+    if (c.hocico_color) pon(Fm.esfera(T, [r * 1.2, r * 0.95, r * 1.08], [px - r * 0.55, py - r * 0.06, 0], { seg: [10, 7] }), c.hocico_color);
+    const o = c.orejas || { tipo: "redonda", alto: h * 0.7 }, ox = x0 + L * (o.x === undefined ? 0.2 : o.x), oy = y0 + h * 0.86;
+    for (const sg of [1, -1]) {
+      const oz = sg * w * 0.78;
+      if (o.tipo === "caida") pon(Fm.esfera(T, [o.alto * 0.42, o.alto * 0.62, o.alto * 0.16], [ox, oy - o.alto * 0.5, sg * (w + o.alto * 0.08)], { seg: [8, 6] }), o.color || base, { k: 0.8 });
+      else if (o.tipo === "redonda") pon(Fm.esfera(T, [o.alto * 0.4, o.alto, o.alto * 0.9], [ox, oy + o.alto * 0.3, oz], { seg: [8, 6] }), o.color || base, { k: 0.85 });
+      else pon(Fm.malla(T, [{ c: [ox, oy - o.alto * 0.1, oz], rz: o.alto * (o.tipo === "larga" ? 0.2 : 0.36), rx: o.alto * 0.12 }, { c: [ox - o.alto * 0.05, oy + o.alto * 0.5, oz * 1.12], rz: o.alto * (o.tipo === "larga" ? 0.17 : 0.24), rx: o.alto * 0.1 }, { c: [ox - o.alto * 0.08, oy + o.alto, oz * 1.2], rz: o.alto * 0.04, rx: o.alto * 0.03 }],
+        { seg: 8, frente: [1, 0, 0], tapa1: true }), o.color || base, { k: 0.85 });
+      pon(Fm.esfera(T, [w * 0.13, w * 0.15, w * 0.15], [x0 + L * 0.46, y0 - cae * 0.2 + h * 0.5, sg * w * 0.9], { seg: [7, 5] }), c.ojo || "ojo");
+      if (c.cuernos) { const q = c.cuernos, cx = ox + q.largo * 0.05, cy = oy + h * 0.1;
+        pon(Fm.malla(T, [{ c: [cx, cy, sg * w * 0.55], rz: q.largo * 0.1, rx: q.largo * 0.1 }, { c: [cx, cy + q.largo * 0.25, sg * (w * 0.55 + q.largo * 0.5)], rz: q.largo * 0.085, rx: q.largo * 0.085 }, { c: [cx + q.largo * 0.12, cy + q.largo * 0.7, sg * (w * 0.55 + q.largo * 0.62)], rz: q.largo * 0.03, rx: q.largo * 0.03 }],
+          { seg: 8, lado: [1, 0, 0], frente: [0, 1, 0], tapa1: true }), q.color || "hueso"); }
+    }
+    return out;
+  }
+  MAQ.FAUNA = { cuadrupedo, cabeza, POSES };
 })(window.MAQ = window.MAQ || { PIEZAS: {}, EVENTOS: {}, OBJETOS: {}, MUNDOS: {} });

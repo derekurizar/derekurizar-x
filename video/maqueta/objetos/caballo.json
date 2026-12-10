@@ -1,0 +1,52 @@
+{
+  "tipo": "caballo",
+  "clase": "objeto",
+  "cuando": "un caballo que camina, trota o pasta: el campo, el transporte de antes, la finca, la historia",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 2.5,
+    "ancho_m": 0.6,
+    "alto_m": 1.95
+  },
+  "ejemplo": {
+    "objeto": "caballo"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+  "nivel": "objeto",
+  "contiene": [
+    "cuello largo y arqueado con crin",
+    "cabeza larga de orejas en punta",
+    "patas largas y finas",
+    "cola larga",
+    "color por instancia"
+  ],
+  "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+  "gente": false,
+  "distancia_m": [
+    6,
+    80
+  ],
+  "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal"
+  }
+}

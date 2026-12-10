@@ -25,8 +25,8 @@ personajes llevan **rostro mínimo** (lo eligió con la hoja piloto).
 
 Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.py catalogo --para sesion`); cada ola
 tiene su hoja en `design/personajes/hojas/`. Hechos: el **piloto** (dos de gente de hoy, dos de pueblo, un gobernante
-maya y el jaguar) y la **gente de hoy por papel** (oficina, escuela, salud, campo, obra, transporte, tortillería, niñez y
-vejez). En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
+maya y el jaguar), la **gente de hoy por papel** (oficina, escuela, salud, campo, obra, transporte, tortillería, niñez y
+vejez) y los **animales domésticos** (perro, vaca, caballo, mula y cerdo). En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
 Quetzaltenango, Cobán, Chichicastenango, San Juan Sacatepéquez; después garífuna y xinka), mayas del Clásico (escriba,
 guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (domésticos y silvestres).
 
@@ -63,8 +63,10 @@ guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (doméstico
   `anciana`, `nino`, `nina`), peinados y prendas (`camisa`, `pantalon`, `falda`, `huipil`, `faja`, `cinturon`,
   `delantal`, `calzado`, `sombrero`, `gorra`, `casco`, `chaleco`, `corbata`, `lentes`, `estetoscopio`, `morral`,
   `canasto`, `rebozo`, `cinta`); lo propio de un traje va en `extra`.
-- **`fauna`**: `MAQ.FAUNA.cuadrupedo(plan)` → tronco, cuello, cabeza, cuatro patas de dos tramos y cola de tres, con las
-  poses `quieto`, `caminar`, `trotar`, `comer` y `echado`.
+- **`fauna`**: `MAQ.FAUNA.cuadrupedo(plan)` → tronco, cuello, cabeza (la genérica: largo, ancho, hocico, orejas, cuernos;
+  o una función propia), cuatro patas de dos tramos y cola de tres, con las poses `quieto`, `caminar`, `trotar`, `comer` y
+  `echado`. Con `tintes`, el pelaje liso toma el color de la instancia. Un animal **doméstico** es genérico (sin raza
+  afirmada) y no lleva ficha; uno **silvestre** lleva la suya verificada (medidas, forma y color) en `trajes/`.
 - **El motor** (`video/maqueta/motor.js`, `geoObjeto` y `flota`) acepta en una parte `suave` (conserva sus normales),
   `porVertice` (el color de cada vértice) y `tinte3` (el tercer color de la instancia, `variantes3`). Sin esas
   banderas dibuja lo de siempre: los videos entregados no cambian.

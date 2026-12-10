@@ -1,0 +1,51 @@
+{
+  "tipo": "vaca",
+  "clase": "objeto",
+  "cuando": "una vaca de campo que pasta, camina o está echada: la ganadería, el potrero, la leche, la deforestación por ganado",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 2.5,
+    "ancho_m": 0.7,
+    "alto_m": 1.5
+  },
+  "ejemplo": {
+    "objeto": "vaca"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+  "nivel": "objeto",
+  "contiene": [
+    "cuerpo de barril y lomo recto",
+    "cabeza larga con cuernos cortos",
+    "blanca con manchas",
+    "cola con mechón"
+  ],
+  "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+  "gente": false,
+  "distancia_m": [
+    6,
+    80
+  ],
+  "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+  ],
+  "usa": [],
+  "kits": [
+    "forma",
+    "tela",
+    "fauna"
+  ],
+  "personaje": {
+    "grupo": "animal"
+  }
+}

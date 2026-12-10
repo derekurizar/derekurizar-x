@@ -22,6 +22,7 @@
       "bodega",
       "bus",
       "buspasajeros",
+      "caballo",
       "cafeteria",
       "camion",
       "camioncana",
@@ -31,6 +32,7 @@
       "carruaje",
       "casa",
       "cayuco",
+      "cerdo",
       "cliente",
       "contenedor",
       "cosechador",
@@ -48,10 +50,12 @@
       "migrante",
       "moto",
       "mujer",
+      "mula",
       "nebaj_mujer",
       "nina",
       "nino",
       "oficinista",
+      "perro",
       "persona",
       "piloto_bus",
       "pin",
@@ -65,6 +69,7 @@
       "torre",
       "tortillera",
       "tostadora",
+      "vaca",
       "vecino_urbano",
       "vendedora_mercado",
       "volteo"
@@ -235,6 +240,7 @@
     "bodega",
     "bus",
     "buspasajeros",
+    "caballo",
     "cafeteria",
     "camion",
     "camioncana",
@@ -244,6 +250,7 @@
     "carruaje",
     "casa",
     "cayuco",
+    "cerdo",
     "cliente",
     "contenedor",
     "cosechador",
@@ -261,10 +268,12 @@
     "migrante",
     "moto",
     "mujer",
+    "mula",
     "nebaj_mujer",
     "nina",
     "nino",
     "oficinista",
+    "perro",
     "persona",
     "piloto_bus",
     "pin",
@@ -278,6 +287,7 @@
     "torre",
     "tortillera",
     "tostadora",
+    "vaca",
     "vecino_urbano",
     "vendedora_mercado",
     "volteo"
@@ -11475,6 +11485,7 @@
       "bodega",
       "bus",
       "buspasajeros",
+      "caballo",
       "cafeteria",
       "camion",
       "camioncana",
@@ -11484,6 +11495,7 @@
       "carruaje",
       "casa",
       "cayuco",
+      "cerdo",
       "cliente",
       "contenedor",
       "cosechador",
@@ -11501,10 +11513,12 @@
       "migrante",
       "moto",
       "mujer",
+      "mula",
       "nebaj_mujer",
       "nina",
       "nino",
       "oficinista",
+      "perro",
       "persona",
       "piloto_bus",
       "pin",
@@ -11518,6 +11532,7 @@
       "torre",
       "tortillera",
       "tostadora",
+      "vaca",
       "vecino_urbano",
       "vendedora_mercado",
       "volteo"
@@ -11607,6 +11622,7 @@
     "bodega",
     "bus",
     "buspasajeros",
+    "caballo",
     "cafeteria",
     "camion",
     "camioncana",
@@ -11616,6 +11632,7 @@
     "carruaje",
     "casa",
     "cayuco",
+    "cerdo",
     "cliente",
     "contenedor",
     "cosechador",
@@ -11633,10 +11650,12 @@
     "migrante",
     "moto",
     "mujer",
+    "mula",
     "nebaj_mujer",
     "nina",
     "nino",
     "oficinista",
+    "perro",
     "persona",
     "piloto_bus",
     "pin",
@@ -11650,6 +11669,7 @@
     "torre",
     "tortillera",
     "tostadora",
+    "vaca",
     "vecino_urbano",
     "vendedora_mercado",
     "volteo"
@@ -32017,6 +32037,60 @@
    "reglas": null
   },
   {
+   "tipo": "caballo",
+   "clase": "objeto",
+   "cuando": "un caballo que camina, trota o pasta: el campo, el transporte de antes, la finca, la historia",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 2.5,
+    "ancho_m": 0.6,
+    "alto_m": 1.95
+   },
+   "ejemplo": {
+    "objeto": "caballo"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+   "nivel": "objeto",
+   "contiene": [
+    "cuello largo y arqueado con crin",
+    "cabeza larga de orejas en punta",
+    "patas largas y finas",
+    "cola larga",
+    "color por instancia"
+   ],
+   "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+   "gente": false,
+   "distancia_m": [
+    6,
+    80
+   ],
+   "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal"
+   },
+   "modulo": "objetos/caballo.js",
+   "reglas": null
+  },
+  {
    "tipo": "cafeteria",
    "clase": "objeto",
    "cuando": "cafetería genérica de esquina en una ciudad (ladrillo, toldo, vitrina con luz, terraza con sombrilla; sin marca): donde se toma el café afuera",
@@ -32404,6 +32478,60 @@
    ],
    "notas": "Va sobre el agua (actor con `puntos` o `desde`/`hacia` sobre el lago o el mar; el origen es la línea de flotación). Sin pose: rema si avanza (> 0.3 m/s) o si nadie da la velocidad, quieto si no. La `variante` elige la madera del casco (no la carga): la carga de tul sale con la pose `tul` o `tul_quieto`. Sin redes ni aparejo de pesca: es transporte. Sin luces de noche.",
    "modulo": "objetos/cayuco.js",
+   "reglas": null
+  },
+  {
+   "tipo": "cerdo",
+   "clase": "objeto",
+   "cuando": "un cerdo de patio que hoza, camina o está echado: la crianza de traspatio, el mercado, la economía familiar",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 1.35,
+    "ancho_m": 0.46,
+    "alto_m": 0.66
+   },
+   "ejemplo": {
+    "objeto": "cerdo"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+   "nivel": "objeto",
+   "contiene": [
+    "cuerpo de barril y patas cortas",
+    "hocico chato",
+    "orejas caídas",
+    "cola enroscada",
+    "color por instancia"
+   ],
+   "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+   "gente": false,
+   "distancia_m": [
+    4,
+    50
+   ],
+   "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal"
+   },
+   "modulo": "objetos/cerdo.js",
    "reglas": null
   },
   {
@@ -33309,6 +33437,59 @@
    "reglas": null
   },
   {
+   "tipo": "mula",
+   "clase": "objeto",
+   "cuando": "una mula de carga que camina o espera: el camino real, el comercio de antes, la carga, la montaña",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 2.2,
+    "ancho_m": 0.55,
+    "alto_m": 1.85
+   },
+   "ejemplo": {
+    "objeto": "mula"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+   "nivel": "objeto",
+   "contiene": [
+    "orejas largas",
+    "cuello corto con crin",
+    "cuerpo compacto",
+    "color por instancia"
+   ],
+   "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+   "gente": false,
+   "distancia_m": [
+    6,
+    80
+   ],
+   "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal"
+   },
+   "modulo": "objetos/mula.js",
+   "reglas": null
+  },
+  {
    "tipo": "nebaj_mujer",
    "clase": "objeto",
    "cuando": "una mujer ixil de Santa María Nebaj (Quiché) con su traje de diario; solo cuando la voz o el lugar son Nebaj",
@@ -33598,6 +33779,59 @@
     "grupo": "ladino_mestizo"
    },
    "modulo": "objetos/oficinista.js",
+   "reglas": null
+  },
+  {
+   "tipo": "perro",
+   "clase": "objeto",
+   "cuando": "un perro mediano de calle (un chucho): el barrio, el pueblo, la casa; camina, trota, come o está echado",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.98,
+    "ancho_m": 0.26,
+    "alto_m": 0.76
+   },
+   "ejemplo": {
+    "objeto": "perro"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+   "nivel": "objeto",
+   "contiene": [
+    "orejas en punta y hocico largo",
+    "cuerpo delgado de patas largas",
+    "cola hacia arriba",
+    "color por instancia"
+   ],
+   "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+   "gente": false,
+   "distancia_m": [
+    4,
+    40
+   ],
+   "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal"
+   },
+   "modulo": "objetos/perro.js",
    "reglas": null
   },
   {
@@ -34237,6 +34471,59 @@
     20
    ],
    "modulo": "objetos/tostadora.js",
+   "reglas": null
+  },
+  {
+   "tipo": "vaca",
+   "clase": "objeto",
+   "cuando": "una vaca de campo que pasta, camina o está echada: la ganadería, el potrero, la leche, la deforestación por ganado",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 2.5,
+    "ancho_m": 0.7,
+    "alto_m": 1.5
+   },
+   "ejemplo": {
+    "objeto": "vaca"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md), sobre el kit fauna. Animal doméstico genérico (sin raza afirmada), a escala. Poses (actor → `pose`): quieto, caminar (por defecto si avanza), trotar, comer (el cuello abajo: pasta, bebe u hoza) y echado. Donde el pelaje es liso, su color es el de la instancia (`variante`).",
+   "nivel": "objeto",
+   "contiene": [
+    "cuerpo de barril y lomo recto",
+    "cabeza larga con cuernos cortos",
+    "blanca con manchas",
+    "cola con mechón"
+   ],
+   "animado": "según la pose: camina a cuatro tiempos con las patas ligadas al suelo, trota por diagonales, baja el cuello para comer, se echa; siempre respira, mira a los lados y mece la cola",
+   "gente": false,
+   "distancia_m": [
+    6,
+    80
+   ],
+   "poses": [
+    "quieto",
+    "caminar",
+    "trotar",
+    "comer",
+    "echado"
+   ],
+   "usa": [],
+   "kits": [
+    "forma",
+    "tela",
+    "fauna"
+   ],
+   "personaje": {
+    "grupo": "animal"
+   },
+   "modulo": "objetos/vaca.js",
    "reglas": null
   },
   {

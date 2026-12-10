@@ -23,6 +23,6 @@
     "maiz": "#E6C24A", "tomate": "#C8402F", "aguacate": "#3F6B3A", "banano": "#E3C84B", "flor": "#D9698C"
   },
   "pelaje": {
-    "jaguar": "#D9A441", "jaguar_lomo": "#C98F35", "jaguar_vientre": "#F2E6C8", "jaguar_mancha": "#2A1D14", "jaguar_ojo": "#C9A227", "nariz": "#3A2520", "garra": "#E8DEC6"
+    "jaguar": "#D9A441", "jaguar_lomo": "#C98F35", "jaguar_vientre": "#F2E6C8", "jaguar_mancha": "#2A1D14", "jaguar_ojo": "#C9A227", "nariz": "#3A2520", "cerdo": "#E0A898", "pezuna": "#3A2E28", "crin": "#2A201A", "hocico_claro": "#D9B9A0", "garra": "#E8DEC6"
   }
 }
