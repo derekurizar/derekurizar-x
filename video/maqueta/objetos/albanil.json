@@ -1,0 +1,71 @@
+{
+  "tipo": "albanil",
+  "clase": "objeto",
+  "cuando": "un albañil con casco y chaleco reflectivo: la obra, la construcción, el trabajo informal",
+  "parametros": {},
+  "escalas": [
+    "esquema",
+    "ciudad"
+  ],
+  "motores": [
+    "three"
+  ],
+  "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.75
+  },
+  "ejemplo": {
+    "objeto": "albanil"
+  },
+  "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+  "nivel": "objeto",
+  "contiene": [
+    "casco de obra",
+    "chaleco reflectivo con sus bandas",
+    "playera de manga corta",
+    "pantalón de lona",
+    "botas de trabajo"
+  ],
+  "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+  "gente": true,
+  "distancia_m": [
+    3,
+    40
+  ],
+  "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+  ],
+  "usa": [
+    "persona",
+    "bicicleta"
+  ],
+  "kits": [
+    "forma",
+    "tela",
+    "figura"
+  ],
+  "personaje": {
+    "grupo": "ladino_mestizo"
+  }
+}

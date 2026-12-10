@@ -13,6 +13,9 @@
      "descripcion": "qué es: uno de los objetos del catálogo",
      "defecto": "carro",
      "valores": [
+      "albanil",
+      "anciana",
+      "anciano",
       "arbol",
       "barco",
       "bicicleta",
@@ -23,6 +26,7 @@
       "camion",
       "camioncana",
       "camionsacos",
+      "campesino",
       "carro",
       "carruaje",
       "casa",
@@ -31,17 +35,25 @@
       "contenedor",
       "cosechador",
       "embarazada",
+      "enfermera",
+      "estudiante",
       "furgon",
       "grua",
       "guardia",
       "jaguar",
       "lobina",
+      "maestra",
       "maya_gobernante",
+      "medico",
       "migrante",
       "moto",
       "mujer",
       "nebaj_mujer",
+      "nina",
+      "nino",
+      "oficinista",
       "persona",
+      "piloto_bus",
       "pin",
       "pipa",
       "poc",
@@ -51,6 +63,7 @@
       "telefono",
       "todos_santos_hombre",
       "torre",
+      "tortillera",
       "tostadora",
       "vecino_urbano",
       "vendedora_mercado",
@@ -213,6 +226,9 @@
     "three"
    ],
    "usa": [
+    "albanil",
+    "anciana",
+    "anciano",
     "arbol",
     "barco",
     "bicicleta",
@@ -223,6 +239,7 @@
     "camion",
     "camioncana",
     "camionsacos",
+    "campesino",
     "carro",
     "carruaje",
     "casa",
@@ -231,17 +248,25 @@
     "contenedor",
     "cosechador",
     "embarazada",
+    "enfermera",
+    "estudiante",
     "furgon",
     "grua",
     "guardia",
     "jaguar",
     "lobina",
+    "maestra",
     "maya_gobernante",
+    "medico",
     "migrante",
     "moto",
     "mujer",
     "nebaj_mujer",
+    "nina",
+    "nino",
+    "oficinista",
     "persona",
+    "piloto_bus",
     "pin",
     "pipa",
     "poc",
@@ -251,6 +276,7 @@
     "telefono",
     "todos_santos_hombre",
     "torre",
+    "tortillera",
     "tostadora",
     "vecino_urbano",
     "vendedora_mercado",
@@ -11440,6 +11466,9 @@
      },
      "valores_de": "objetos",
      "valores": [
+      "albanil",
+      "anciana",
+      "anciano",
       "arbol",
       "barco",
       "bicicleta",
@@ -11450,6 +11479,7 @@
       "camion",
       "camioncana",
       "camionsacos",
+      "campesino",
       "carro",
       "carruaje",
       "casa",
@@ -11458,17 +11488,25 @@
       "contenedor",
       "cosechador",
       "embarazada",
+      "enfermera",
+      "estudiante",
       "furgon",
       "grua",
       "guardia",
       "jaguar",
       "lobina",
+      "maestra",
       "maya_gobernante",
+      "medico",
       "migrante",
       "moto",
       "mujer",
       "nebaj_mujer",
+      "nina",
+      "nino",
+      "oficinista",
       "persona",
+      "piloto_bus",
       "pin",
       "pipa",
       "poc",
@@ -11478,6 +11516,7 @@
       "telefono",
       "todos_santos_hombre",
       "torre",
+      "tortillera",
       "tostadora",
       "vecino_urbano",
       "vendedora_mercado",
@@ -11559,6 +11598,9 @@
     "three"
    ],
    "usa": [
+    "albanil",
+    "anciana",
+    "anciano",
     "arbol",
     "barco",
     "bicicleta",
@@ -11569,6 +11611,7 @@
     "camion",
     "camioncana",
     "camionsacos",
+    "campesino",
     "carro",
     "carruaje",
     "casa",
@@ -11577,17 +11620,25 @@
     "contenedor",
     "cosechador",
     "embarazada",
+    "enfermera",
+    "estudiante",
     "furgon",
     "grua",
     "guardia",
     "jaguar",
     "lobina",
+    "maestra",
     "maya_gobernante",
+    "medico",
     "migrante",
     "moto",
     "mujer",
     "nebaj_mujer",
+    "nina",
+    "nino",
+    "oficinista",
     "persona",
+    "piloto_bus",
     "pin",
     "pipa",
     "poc",
@@ -11597,6 +11648,7 @@
     "telefono",
     "todos_santos_hombre",
     "torre",
+    "tortillera",
     "tostadora",
     "vecino_urbano",
     "vendedora_mercado",
@@ -31506,6 +31558,226 @@
    "reglas": "scripts/maqueta_tipos/votarpleno.py"
   },
   {
+   "tipo": "albanil",
+   "clase": "objeto",
+   "cuando": "un albañil con casco y chaleco reflectivo: la obra, la construcción, el trabajo informal",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.75
+   },
+   "ejemplo": {
+    "objeto": "albanil"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "casco de obra",
+    "chaleco reflectivo con sus bandas",
+    "playera de manga corta",
+    "pantalón de lona",
+    "botas de trabajo"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/albanil.js",
+   "reglas": null
+  },
+  {
+   "tipo": "anciana",
+   "clase": "objeto",
+   "cuando": "una anciana de falda larga, suéter y rebozo: la vejez, las pensiones, el cuidado, la abuela",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.47
+   },
+   "ejemplo": {
+    "objeto": "anciana"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "blusa de manga larga",
+    "falda larga",
+    "rebozo sobre los hombros",
+    "pelo cano en moño",
+    "sandalias"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/anciana.js",
+   "reglas": null
+  },
+  {
+   "tipo": "anciano",
+   "clase": "objeto",
+   "cuando": "un anciano de sombrero, camisa y suéter: la vejez, las pensiones, el jubilado, el abuelo",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.7
+   },
+   "ejemplo": {
+    "objeto": "anciano"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "sombrero de ala corta",
+    "camisa de manga larga",
+    "chaleco de punto",
+    "pantalón de vestir con cinturón",
+    "lentes",
+    "zapatos"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/anciano.js",
+   "reglas": null
+  },
+  {
    "tipo": "arbol",
    "clase": "objeto",
    "cuando": "un árbol: un parque, una calle arbolada, el bosque que se tala o se quema",
@@ -31902,6 +32174,79 @@
    "reglas": null
   },
   {
+   "tipo": "campesino",
+   "clase": "objeto",
+   "cuando": "un campesino de sombrero de palma, camisa arremangada y botas de hule: la milpa, la cosecha, el campo",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.75
+   },
+   "ejemplo": {
+    "objeto": "campesino"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "sombrero de palma de ala ancha",
+    "camisa de manga larga",
+    "pantalón de lona con cinturón",
+    "botas de hule",
+    "morral al costado"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/campesino.js",
+   "reglas": null
+  },
+  {
    "tipo": "carro",
    "clase": "objeto",
    "cuando": "un carro: el tráfico de una autopista, el que la cámara sigue, el que llega a un lugar",
@@ -32213,6 +32558,151 @@
    "reglas": null
   },
   {
+   "tipo": "enfermera",
+   "clase": "objeto",
+   "cuando": "una enfermera de uniforme claro con gorra: el hospital, el centro de salud, la vacunación",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.56
+   },
+   "ejemplo": {
+    "objeto": "enfermera"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "filipina de manga corta",
+    "pantalón de uniforme",
+    "zapatos blancos",
+    "pelo recogido en moño"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/enfermera.js",
+   "reglas": null
+  },
+  {
+   "tipo": "estudiante",
+   "clase": "objeto",
+   "cuando": "una estudiante de uniforme (blusa blanca y falda azul) con mochila: la escuela, la matrícula, la educación",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.36
+   },
+   "ejemplo": {
+    "objeto": "estudiante"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "blusa blanca de cuello",
+    "falda azul plisada a la rodilla",
+    "mochila a la espalda",
+    "cola de caballo con moña",
+    "zapatos negros"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/estudiante.js",
+   "reglas": null
+  },
+  {
    "tipo": "furgon",
    "clase": "objeto",
    "cuando": "un furgón o microbús de pasajeros que se lee de cerca: la ruta corta, el que lleva gente a la frontera, la agencia de viaje",
@@ -32452,6 +32942,79 @@
    "reglas": null
   },
   {
+   "tipo": "maestra",
+   "clase": "objeto",
+   "cuando": "una maestra de blusa y falda con lentes: la escuela, el aula, el magisterio",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.58
+   },
+   "ejemplo": {
+    "objeto": "maestra"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "blusa de cuello con botones",
+    "falda a la rodilla",
+    "lentes",
+    "moño",
+    "zapatos bajos"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/maestra.js",
+   "reglas": null
+  },
+  {
    "tipo": "maya_gobernante",
    "clase": "objeto",
    "cuando": "un gobernante maya del Clásico con su atuendo ceremonial (Tikal y las tierras bajas de Petén, c. 250–900 d. C.)",
@@ -32525,6 +33088,79 @@
     "solo_si": "la voz habla de los mayas del periodo Clásico (c. 250–900 d. C.)"
    },
    "modulo": "objetos/maya_gobernante.js",
+   "reglas": null
+  },
+  {
+   "tipo": "medico",
+   "clase": "objeto",
+   "cuando": "un médico de bata blanca con estetoscopio: el hospital, la consulta, la salud pública",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.66
+   },
+   "ejemplo": {
+    "objeto": "medico"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "bata blanca hasta el muslo",
+    "camisa y pantalón de vestir",
+    "estetoscopio",
+    "lentes",
+    "zapatos"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/medico.js",
    "reglas": null
   },
   {
@@ -32748,6 +33384,223 @@
    "reglas": null
   },
   {
+   "tipo": "nina",
+   "clase": "objeto",
+   "cuando": "una niña de vestido y sandalias: la niñez, la desnutrición, la escuela, la familia",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.19
+   },
+   "ejemplo": {
+    "objeto": "nina"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "blusa de manga corta",
+    "falda corta de vuelo",
+    "dos trenzas con cinta",
+    "sandalias"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/nina.js",
+   "reglas": null
+  },
+  {
+   "tipo": "nino",
+   "clase": "objeto",
+   "cuando": "un niño de playera y pantalón corto: la niñez, la desnutrición, la escuela, la familia",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.23
+   },
+   "ejemplo": {
+    "objeto": "nino"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "playera de manga corta",
+    "pantalón corto",
+    "tenis",
+    "pelo corto"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/nino.js",
+   "reglas": null
+  },
+  {
+   "tipo": "oficinista",
+   "clase": "objeto",
+   "cuando": "un oficinista de camisa de manga larga, corbata y lentes: la oficina, el banco, el trámite, el funcionario",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.66
+   },
+   "ejemplo": {
+    "objeto": "oficinista"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "camisa de manga larga con cuello y botones",
+    "corbata",
+    "pantalón de vestir con cinturón",
+    "lentes",
+    "zapatos"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/oficinista.js",
+   "reglas": null
+  },
+  {
    "tipo": "persona",
    "clase": "objeto",
    "cuando": "una persona con pose: camina, cosecha, carga sacos, atiende, pedalea, empuja la balsa con la vara, hacha, empuja, habla, escribe sentada",
@@ -32803,6 +33656,78 @@
     "bicicleta"
    ],
    "modulo": "objetos/persona.js",
+   "reglas": null
+  },
+  {
+   "tipo": "piloto_bus",
+   "clase": "objeto",
+   "cuando": "un piloto de bus de camisa y gorra: el transporte, la camioneta, el pasaje, la extorsión al transporte",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.68
+   },
+   "ejemplo": {
+    "objeto": "piloto_bus"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "gorra con visera",
+    "camisa de manga corta con bolsa",
+    "pantalón de lona con cinturón",
+    "tenis"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/piloto_bus.js",
    "reglas": null
   },
   {
@@ -33204,6 +34129,79 @@
     600
    ],
    "modulo": "objetos/torre.js",
+   "reglas": null
+  },
+  {
+   "tipo": "tortillera",
+   "clase": "objeto",
+   "cuando": "una tortillera de blusa, falda y gabacha: la tortillería, el comal, el precio del maíz, la economía de barrio",
+   "parametros": {},
+   "escalas": [
+    "esquema",
+    "ciudad"
+   ],
+   "motores": [
+    "three"
+   ],
+   "medidas": {
+    "largo_m": 0.5,
+    "ancho_m": 0.5,
+    "alto_m": 1.52
+   },
+   "ejemplo": {
+    "objeto": "tortillera"
+   },
+   "notas": "Personaje de la biblioteca design/personajes/ (referencias/diseno/personajes.md). Cuerpo torneado del kit figura con el esqueleto y las poses de `persona` (pose, pose_param y sus accesorios valen igual). La ropa con tinte toma el color de la instancia (`variante`), la piel es el tercer color (un tono por instancia: nunca fijo; `piel` en el actor lo pide). Genérico: sin marca, sin rótulo, sin la vestimenta de ningún pueblo, sin persona real.",
+   "nivel": "objeto",
+   "contiene": [
+    "blusa de manga corta",
+    "falda larga plisada",
+    "gabacha con peto, bolsa y vuelito",
+    "dos trenzas",
+    "sandalias"
+   ],
+   "animado": "como persona: según la pose (camina con rodillas y codos, respira y mira alrededor de pie, se sienta, atiende, habla…)",
+   "gente": true,
+   "distancia_m": [
+    3,
+    40
+   ],
+   "poses": [
+    "de_pie",
+    "caminar",
+    "cosechar",
+    "rastrillar",
+    "cargar",
+    "sorber",
+    "sentado",
+    "atender",
+    "clasificar",
+    "descargar",
+    "sentado_sorber",
+    "pedalear",
+    "patinar",
+    "empujar_vara",
+    "hachar",
+    "empujar",
+    "hablar",
+    "gesticular",
+    "sentado_escribir",
+    "acostado",
+    "cuclillas"
+   ],
+   "usa": [
+    "persona",
+    "bicicleta"
+   ],
+   "kits": [
+    "forma",
+    "tela",
+    "figura"
+   ],
+   "personaje": {
+    "grupo": "ladino_mestizo"
+   },
+   "modulo": "objetos/tortillera.js",
    "reglas": null
   },
   {

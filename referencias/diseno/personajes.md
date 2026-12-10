@@ -23,13 +23,12 @@ personajes llevan **rostro mínimo** (lo eligió con la hoja piloto).
 
 ## El elenco
 
-Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.py catalogo --para sesion`). El piloto:
-`vecino_urbano` y `vendedora_mercado` (ladinos y mestizos), `nebaj_mujer` y `todos_santos_hombre` (pueblos), `maya_gobernante` (maya
-clásico) y `jaguar` (animal). Lo que sigue, por olas, con una hoja por ola: más gente de hoy por papel (oficinista,
-estudiante, campesino, albañil, maestra, enfermera, médico, tortillera, piloto, niña, niño, anciana, anciano), más
-pueblos (Sololá, Santiago Atitlán, Quetzaltenango, Cobán, Chichicastenango, San Juan Sacatepéquez; después garífuna y
-xinka), más mayas del Clásico (noble, escriba, guerrero, jugador de pelota, tejedora, milpero, cargador), históricos y
-más animales.
+Lo dice siempre `design/personajes/reparto.json` (o `python3 scripts/maqueta3d.py catalogo --para sesion`); cada ola
+tiene su hoja en `design/personajes/hojas/`. Hechos: el **piloto** (dos de gente de hoy, dos de pueblo, un gobernante
+maya y el jaguar) y la **gente de hoy por papel** (oficina, escuela, salud, campo, obra, transporte, tortillería, niñez y
+vejez). En camino, cada ola con su hoja y sus fichas verificadas: más pueblos con traje (Sololá, Santiago Atitlán,
+Quetzaltenango, Cobán, Chichicastenango, San Juan Sacatepéquez; después garífuna y xinka), mayas del Clásico (escriba,
+guerrero, jugador de pelota, tejedora, milpero, cargador) y animales (domésticos y silvestres).
 
 ## Reglas
 
@@ -62,7 +61,8 @@ más animales.
 - **`figura`**: `MAQ.FIGURA.crear(receta)` → un objeto con el **esqueleto y las poses de `persona`** (por eso la ficha
   lleva `"usa": ["persona", "bicicleta"]`). Complexiones (`hombre`, `mujer`, `robusto`, `robusta`, `anciano`,
   `anciana`, `nino`, `nina`), peinados y prendas (`camisa`, `pantalon`, `falda`, `huipil`, `faja`, `cinturon`,
-  `delantal`, `calzado`, `sombrero`, `morral`, `canasto`, `rebozo`, `cinta`); lo propio de un traje va en `extra`.
+  `delantal`, `calzado`, `sombrero`, `gorra`, `casco`, `chaleco`, `corbata`, `lentes`, `estetoscopio`, `morral`,
+  `canasto`, `rebozo`, `cinta`); lo propio de un traje va en `extra`.
 - **`fauna`**: `MAQ.FAUNA.cuadrupedo(plan)` → tronco, cuello, cabeza, cuatro patas de dos tramos y cola de tres, con las
   poses `quieto`, `caminar`, `trotar`, `comer` y `echado`.
 - **El motor** (`video/maqueta/motor.js`, `geoObjeto` y `flota`) acepta en una parte `suave` (conserva sus normales),

@@ -202,6 +202,9 @@
     camisa(p, K) {
       const { T, Fm, C, cu, pon, tela } = K, h = p.holgura === undefined ? 0.011 : p.holgura, y0 = p.largo === undefined ? 0.82 : p.largo, col = p.color || "tinte";
       const A = aTorso(cu, h), cuerpo = entre(A, y0, 1.452);
+      // una prenda larga (una bata, una túnica) abre bajo la cadera para que los muslos no la atraviesen
+      if (y0 < 0.8) { const f0 = (cu.fondo + h + 0.034), ab = (y) => (0.86 - y) * 0.06; cuerpo.shift();
+        cuerpo.unshift([y0, cu.cadera + h + 0.044 + ab(y0), [f0 + ab(y0), f0 + 0.01 + ab(y0)]], [0.74, cu.cadera + h + 0.044, [f0, f0 + 0.01]]); }
       const rd = y0 >= 0.9 ? -0.008 : 0.004;                 // fajada: el ruedo se mete bajo el pantalón o la falda
       cuerpo[0][1] += rd; if (Array.isArray(cuerpo[0][2])) cuerpo[0][2] = cuerpo[0][2].map((r) => r + rd);
       tela(p, cuerpo, "torso", { seg: 18 });
@@ -357,11 +360,36 @@
       for (let k = 0; k < 11; k++) { const a = k * 2.4, rr = (k < 7 ? 0.62 : 0.26) * r;
         pon(Fm.esfera(T, 0.046 + 0.008 * ((k * 7) % 3), [0.006 + Math.cos(a) * rr, y + 0.125 + (k < 7 ? 0 : 0.045), Math.sin(a) * rr], { seg: [8, 6] }), C(carga[k % carga.length]), "cabeza"); }
     },
+    // gorra (visera al frente) y casco (de obra, con su ala corta): sobre el pelo, en la cabeza
+    gorra(p, K) { const { T, Fm, pon } = K, hx = 0.012, hy = 1.612, col = p.color || "azul_marino";
+      pon(Fm.esfera(T, [0.117, 0.082, 0.105], [hx - 0.006, hy + 0.062, 0], { seg: [16, 10], deforma: (q) => [q[0], Math.max(q[1], -0.004), q[2]] }), col, "cabeza");
+      pon(Fm.esfera(T, [0.075, 0.009, 0.074], [hx + 0.118, hy + 0.062, 0], { seg: [12, 5], gira: -0.12 }), col, "cabeza", { k: 0.82 });
+      pon(Fm.esfera(T, 0.011, [hx - 0.006, hy + 0.146, 0], { seg: [6, 4] }), col, "cabeza", { k: 0.82 }); },
+    casco(p, K) { const { T, Fm, pon } = K, hx = 0.012, hy = 1.612, col = p.color || "amarillo";
+      pon(Fm.esfera(T, [0.128, 0.094, 0.118], [hx - 0.004, hy + 0.066, 0], { seg: [16, 10], deforma: (q) => [q[0], Math.max(q[1], -0.006), q[2]] }), col, "cabeza");
+      pon(Fm.malla(T, [[hy + 0.058, 0.118, [0.165, 0.128], hx], [hy + 0.068, 0.122, [0.17, 0.132], hx], [hy + 0.076, 0.112, [0.125, 0.12], hx]], { seg: 18, lineal: true }), col, "cabeza", { k: 0.9 });
+      pon(Fm.esfera(T, [0.11, 0.012, 0.016], [hx - 0.004, hy + 0.158, 0], { seg: [10, 5] }), col, "cabeza", { k: 0.88 }); },
+    // chaleco: sin mangas, abierto al frente, sobre la camisa; `bandas`: las cintas reflectivas de un chaleco de obra
+    chaleco(p, K) { const { T, Fm, cu, pon } = K, h = 0.028, col = p.color || "naranja", A = aTorso(cu, h);
+      pon(Fm.malla(T, entre(A, p.largo || 0.9, 1.435), { seg: 22, arco: [0.545, 1.455], doble: true }), col, "torso");
+      if (p.bandas !== false) for (const y of [1.06, 1.2]) pon(Fm.malla(T, entre(aTorso(cu, h + 0.004), y, y + 0.045), { seg: 22, arco: [0.545, 1.455], doble: true, lineal: true }), p.bandas || "plata", "torso"); },
+    corbata(p, K) { const { T, Fm, cu, pon } = K, col = p.color || "rojo_oscuro";
+      pon(Fm.malla(T, entre(aTorso(cu, 0.019), 1.06, 1.43), { seg: 3, arco: [0.476, 0.524], doble: true }), col, "torso");
+      pon(Fm.malla(T, entre(aTorso(cu, 0.021), 1.0, 1.08), { seg: 3, arco: [0.47, 0.53], doble: true }), col, "torso");
+      pon(Fm.esfera(T, [0.014, 0.018, 0.02], [0.075, 1.428, 0], { seg: [6, 5] }), col, "torso", { k: 0.85 }); },
+    lentes(p, K) { const { T, Fm, pon } = K, hx = 0.012, hy = 1.612, col = p.color || "negro";
+      for (const sg of [1, -1]) { pon(new T.TorusGeometry(0.0175, 0.0024, 5, 14).rotateY(Math.PI / 2).translate(hx + 0.0965, hy + 0.018, sg * 0.036), col, "cabeza", { suave: true });
+        pon(Fm.caja(T, [0.085, 0.004, 0.004], [hx + 0.052, hy + 0.022, sg * 0.062], 0.06), col, "cabeza"); }
+      pon(Fm.caja(T, [0.004, 0.004, 0.038], [hx + 0.098, hy + 0.022, 0]), col, "cabeza"); },
+    estetoscopio(p, K) { const { T, Fm, cu, pon } = K, col = p.color || "gris_oscuro";
+      pon(new T.TorusGeometry(0.105, 0.0065, 5, 20).scale(0.72, 1, 1).rotateX(Math.PI / 2 - 0.5).translate(0.03, 1.39, 0), col, "torso", { suave: true });
+      pon(Fm.esfera(T, [0.008, 0.02, 0.02], [cu.fondo + cu.busto + 0.03, 1.27, 0.01], { seg: [6, 5] }), "plata", "torso"); },
     // rebozo / perraje: el paño doblado sobre un hombro (`lado`) que cruza el pecho y la espalda, con sus flecos
     rebozo(p, K) {
       const { cu, tela } = K, sg = p.lado === -1 ? -1 : 1, h = 0.03, q = Object.assign({ color: "indigo" }, p);
       const A = aTorso(cu, h).map((a) => { const r = a.slice(); if (r[0] > 1.25 && r[0] < 1.41) r[1] += 0.03; return r; });
-      tela(q, entre(A, p.desde === undefined ? 1.12 : p.desde, 1.452), "torso", { arco: sg > 0 ? [0.02, 0.6] : [0.4, 0.98], doble: true });
+      // `chal`: sobre los dos hombros, abierto al frente; si no, cruzado sobre un hombro
+      tela(q, entre(A, p.desde === undefined ? 1.12 : p.desde, 1.452), "torso", { arco: p.chal ? [0.545, 1.455] : sg > 0 ? [0.02, 0.6] : [0.4, 0.98], doble: true });
     },
     // cinta: la banda que ciñe la cabeza (o el pelo enrollado como corona, `corona`): un aro con su motivo
     cinta(p, K) {

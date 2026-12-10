@@ -11,6 +11,172 @@
  },
  "personajes": [
   {
+   "tipo": "albanil",
+   "grupo": "ladino_mestizo",
+   "cuando": "un albañil con casco y chaleco reflectivo: la obra, la construcción, el trabajo informal",
+   "alto_m": 1.75,
+   "contiene": [
+    "casco de obra",
+    "chaleco reflectivo con sus bandas",
+    "playera de manga corta",
+    "pantalón de lona",
+    "botas de trabajo"
+   ]
+  },
+  {
+   "tipo": "anciana",
+   "grupo": "ladino_mestizo",
+   "cuando": "una anciana de falda larga, suéter y rebozo: la vejez, las pensiones, el cuidado, la abuela",
+   "alto_m": 1.47,
+   "contiene": [
+    "blusa de manga larga",
+    "falda larga",
+    "rebozo sobre los hombros",
+    "pelo cano en moño",
+    "sandalias"
+   ]
+  },
+  {
+   "tipo": "anciano",
+   "grupo": "ladino_mestizo",
+   "cuando": "un anciano de sombrero, camisa y suéter: la vejez, las pensiones, el jubilado, el abuelo",
+   "alto_m": 1.7,
+   "contiene": [
+    "sombrero de ala corta",
+    "camisa de manga larga",
+    "chaleco de punto",
+    "pantalón de vestir con cinturón",
+    "lentes",
+    "zapatos"
+   ]
+  },
+  {
+   "tipo": "campesino",
+   "grupo": "ladino_mestizo",
+   "cuando": "un campesino de sombrero de palma, camisa arremangada y botas de hule: la milpa, la cosecha, el campo",
+   "alto_m": 1.75,
+   "contiene": [
+    "sombrero de palma de ala ancha",
+    "camisa de manga larga",
+    "pantalón de lona con cinturón",
+    "botas de hule",
+    "morral al costado"
+   ]
+  },
+  {
+   "tipo": "enfermera",
+   "grupo": "ladino_mestizo",
+   "cuando": "una enfermera de uniforme claro con gorra: el hospital, el centro de salud, la vacunación",
+   "alto_m": 1.56,
+   "contiene": [
+    "filipina de manga corta",
+    "pantalón de uniforme",
+    "zapatos blancos",
+    "pelo recogido en moño"
+   ]
+  },
+  {
+   "tipo": "estudiante",
+   "grupo": "ladino_mestizo",
+   "cuando": "una estudiante de uniforme (blusa blanca y falda azul) con mochila: la escuela, la matrícula, la educación",
+   "alto_m": 1.36,
+   "contiene": [
+    "blusa blanca de cuello",
+    "falda azul plisada a la rodilla",
+    "mochila a la espalda",
+    "cola de caballo con moña",
+    "zapatos negros"
+   ]
+  },
+  {
+   "tipo": "maestra",
+   "grupo": "ladino_mestizo",
+   "cuando": "una maestra de blusa y falda con lentes: la escuela, el aula, el magisterio",
+   "alto_m": 1.58,
+   "contiene": [
+    "blusa de cuello con botones",
+    "falda a la rodilla",
+    "lentes",
+    "moño",
+    "zapatos bajos"
+   ]
+  },
+  {
+   "tipo": "medico",
+   "grupo": "ladino_mestizo",
+   "cuando": "un médico de bata blanca con estetoscopio: el hospital, la consulta, la salud pública",
+   "alto_m": 1.66,
+   "contiene": [
+    "bata blanca hasta el muslo",
+    "camisa y pantalón de vestir",
+    "estetoscopio",
+    "lentes",
+    "zapatos"
+   ]
+  },
+  {
+   "tipo": "nina",
+   "grupo": "ladino_mestizo",
+   "cuando": "una niña de vestido y sandalias: la niñez, la desnutrición, la escuela, la familia",
+   "alto_m": 1.19,
+   "contiene": [
+    "blusa de manga corta",
+    "falda corta de vuelo",
+    "dos trenzas con cinta",
+    "sandalias"
+   ]
+  },
+  {
+   "tipo": "nino",
+   "grupo": "ladino_mestizo",
+   "cuando": "un niño de playera y pantalón corto: la niñez, la desnutrición, la escuela, la familia",
+   "alto_m": 1.23,
+   "contiene": [
+    "playera de manga corta",
+    "pantalón corto",
+    "tenis",
+    "pelo corto"
+   ]
+  },
+  {
+   "tipo": "oficinista",
+   "grupo": "ladino_mestizo",
+   "cuando": "un oficinista de camisa de manga larga, corbata y lentes: la oficina, el banco, el trámite, el funcionario",
+   "alto_m": 1.66,
+   "contiene": [
+    "camisa de manga larga con cuello y botones",
+    "corbata",
+    "pantalón de vestir con cinturón",
+    "lentes",
+    "zapatos"
+   ]
+  },
+  {
+   "tipo": "piloto_bus",
+   "grupo": "ladino_mestizo",
+   "cuando": "un piloto de bus de camisa y gorra: el transporte, la camioneta, el pasaje, la extorsión al transporte",
+   "alto_m": 1.68,
+   "contiene": [
+    "gorra con visera",
+    "camisa de manga corta con bolsa",
+    "pantalón de lona con cinturón",
+    "tenis"
+   ]
+  },
+  {
+   "tipo": "tortillera",
+   "grupo": "ladino_mestizo",
+   "cuando": "una tortillera de blusa, falda y gabacha: la tortillería, el comal, el precio del maíz, la economía de barrio",
+   "alto_m": 1.52,
+   "contiene": [
+    "blusa de manga corta",
+    "falda larga plisada",
+    "gabacha con peto, bolsa y vuelito",
+    "dos trenzas",
+    "sandalias"
+   ]
+  },
+  {
    "tipo": "vecino_urbano",
    "grupo": "ladino_mestizo",
    "cuando": "un hombre de ciudad o de pueblo, de camisa y pantalón, con las poses de persona: camina, habla, se sienta, atiende",
